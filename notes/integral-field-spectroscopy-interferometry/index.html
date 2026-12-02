@@ -124,14 +124,14 @@
           </p>
           <ul>
             <li><strong>Strict Mask (High Precision):</strong> Retains only pixels exceeding strict $\mathrm{SNR}$ across multiple consecutive velocity channels—ideal when you need high-confidence detections.</li>
-            <li><strong>Broad Mask (High Completeness / Recall):</strong> Dilates strict multi-resolution masks outward to enclose faint outer cloud envelopes before integrating Moment-0 flux—paired afterwards with spatial footprint filtering &amp; `DETECT_MINAREA` noise rejection (Part 1) when cross-correlating Giant Molecular Clouds against young UVIT star clusters!</li>
+            <li><strong>Broad Mask (High Completeness / Recall):</strong> Dilates strict multi-resolution masks outward to enclose faint outer cloud envelopes before integrating Moment-0 flux—paired afterwards with spatial footprint filtering &amp; <code>DETECT_MINAREA</code> noise rejection (Part 1) when cross-correlating Giant Molecular Clouds against young UVIT star clusters!</li>
           </ul>
 
           <div class="callout-bridge">
             <div class="callout-bridge-title">Bridge to Hyperspectral EO, Radar &amp; Spatial Data Science</div>
             <p>
               Everything in Series I comes full circle inside modern multi-sensor AI systems:
-              <br>• <strong>IFU $(x, y, \lambda)$ Cubes $\equiv$ Satellite Hyperspectral Cubes:</strong> Every pixel of `OCM-3` / PRISMA / EnMAP is literally a coarse IFU spaxel; adaptive spatial aggregation, missing-footprint masking (strict vs. broad ocean/land water masks in <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>), and unmixing share the exact same linear algebra!
+              <br>• <strong>IFU $(x, y, \lambda)$ Cubes $\equiv$ Satellite Hyperspectral Cubes:</strong> Every pixel of <code>OCM-3</code> / PRISMA / EnMAP is literally a coarse IFU spaxel; adaptive spatial aggregation, missing-footprint masking (strict vs. broad ocean/land water masks in <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>), and unmixing share the exact same linear algebra!
               <br>• <strong>Radio Interferometry $(u,v) \leftrightarrow (x,y)$ $\equiv$ Synthetic Aperture Radar (SAR):</strong> C-band &amp; X-band orbital SAR (<a href="../../projects/geosar/"><code>GEOSAR</code></a>, <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>) synthesizes virtual kilometer-wide apertures coherently via phase history &amp; Fourier focusing—just like ALMA, only orbiting Earth at $7.5\ \mathrm{km\,s^{-1}}$!
             </p>
           </div>
