@@ -54,8 +54,8 @@
         <h1 class="project-page-title">KINETIC</h1>
         <p class="project-page-subtitle">Physics-Unrolled Tri-Band UV Super-Resolution &amp; Epistemic Uncertainty</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> 2024 – Nov 2025</span>
-          <span><strong>Context:</strong> DST-SERB Project Associate – I Extension (IIA)</span>
+          <span><strong>Timeline:</strong> Sep 2024 – Dec 2025 (IIA Research Origin) · Packaged 2026</span>
+          <span><strong>Context:</strong> DST-SERB Project Associate – I with Prof. Smitha Subramanian, IIA Bengaluru</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -75,45 +75,56 @@
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <p>
+              <strong>The problem:</strong> When two cameras observe the same scene at wildly different sharpness levels, classical science throws detail away by blurring the sharp image down to match the blurry one—while typical AI "super-resolution" models sharpen edges at the cost of inventing fake brightness that ruins real physical measurements.
+            </p>
+            <p>
+              <strong>What this builds:</strong> A physics-unrolled super-resolution pipeline (12-step unrolled Richardson–Lucy + SPADE U-Net) that sharpens blurry ultraviolet telescope images (4.2″) using high-resolution optical structure (1.3″) while strictly conserving total light (0.37% global flux error), mapping per-pixel uncertainty, and running in 141.8 ms via quantized ONNX CPU inference.
+            </p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
-          <!-- =========================================================================
-               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: How did struggling with GALEX&#x27;s coarse 4.2″ UV blur during your IIA post-merger project inspire KINETIC?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>While analyzing outer-disk star formation across 28 post-merger dwarf galaxies as DST-SERB Project Associate at IIA, one hardware limitation kept getting in the way: GALEX UV imagery suffers a broad ~4.2–5.3″ Point Spread Function compared to crisp ~1.4″ optical SDSS frames. Classic deconvolution sharpens visual arms at the cost of corrupting total photon counts—rendering restored galaxies useless for real physical photometry.</p>
+            <p>
+              Across multiple astrophysics projects, I kept running into the same frustrating rule: multi-wavelength instruments almost never share the same angular resolution, so the sharper image always has to suffer and get blurred down to match the coarsest instrument. I first saw this during my <strong>IFAS-VII</strong> collaboration combining crisp <em>Hubble Space Telescope</em> cutouts with coarser AstroSat/UVIT and Spitzer/IRAC observations—we bypassed PSF convolution only because we measured integrated galaxy fluxes rather than resolved inner structure.
+            </p>
+            <p>
+              The constraint hit directly during my <strong>NGC 4571</strong> MS thesis extension (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), where comparing radial surface-brightness profiles forced me to blur DECaLS <code>g</code> and <code>r</code> bands down to match UVIT FUV and NUV. Later, as DST-SERB Project Associate-I at IIA Bengaluru studying radial star formation in post-merger galaxies (<code>GALEX</code> vs. <code>SDSS</code>), the resolution mismatch became severe: native GALEX Far-UV (~4.2″ PSF, 1.5″/px) spans just ~27 × 27 pixels across a cutout where SDSS resolves 100 × 100, blurring away inner structure into coarse blended rings. Instead of degrading optical detail again, <strong>KINETIC</strong> asked the inverse question: could we sharpen the blurry UV channel upward without corrupting a single percent of measured photon flux?
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Instead of treating super-resolution as an unconstrained perceptual hallucination problem, KINETIC conditions a SPADE U-Net on high-res SDSS r-band structure while penalizing exact Poisson KL statistics, forward PSF-convolved consistency, and global flux conservation. Even more importantly, test-time D4 symmetry ensembling maps ±1σ epistemic uncertainty so astronomers know exactly which bright clumps to trust—and one outlier test galaxy is explicitly highlighted as an honest failure mode.</p>
-          
+          <p>
+            Standard super-resolution networks minimize pixel MSE or perceptual losses—which hallucinate bright optical structures into regions that are actually dead in UV (like red elliptical bulges). To prevent optical-only bulges from overwriting UV physics, KINETIC pairs three bands cleanly across 193 diverse galaxies: high-SNR GALEX <code>NUV</code> tells the model where UV-active star formation actually lives, while sharp <code>SDSS r-band</code> edges guide spatial structure through a 12-stage unrolled Richardson–Lucy backbone and SPADE-modulated U-Net.
+          </p>
+          <p>
+            Every output passes through an exact differentiable flux-conservation layer alongside forward PSF-convolved Poisson KL penalties—ensuring re-blurring the restored high-resolution image faithfully reproduces the raw telescope data. Finally, <code>D<sub>4</sub></code> dihedral symmetry ensembling maps per-pixel ±1σ uncertainty so downstream science knows which knots to trust, including auditing an honest failure outlier in the test suite.
+          </p>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Deconvolution Sharpness</div><div class="story-metric-val">Achieved <strong>+29.05%</strong> effective-radius sharpening and <strong>36.17 dB</strong> Wald Protocol PSNR across 193 galaxies.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Photometric Integrity</div><div class="story-metric-val">Held global aperture flux error to <strong>0.366%</strong> (1.3×–4.7× tighter outskirt conservation than Richardson-Lucy).</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Uncertainty Mapping</div><div class="story-metric-val">Built D4-equivariant ±1σ uncertainty maps averaging <strong>5.27%</strong> relative spread, auditing the 1/6 failure outlier.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Edge Deployment</div><div class="story-metric-val">Quantized ONNX INT8 model runs in <strong>141.8 ms</strong> on CPU (3.27× smaller, 0.0001% numerical drift).</div></div>
-          </div>
+          <ul>
+            <li><strong>Sharpened Real UV Structure:</strong> Delivered +29.05% effective-radius sharpening across all 24/24 unseen test galaxies and 36.17 dB PSNR under the Wald evaluation protocol (beating single-guide and bicubic baselines).</li>
+            <li><strong>Conserved Physical Photometry:</strong> Held global flux error to 0.366% (every test galaxy under 1.16%) and cut outer-disk 4″–16″ aperture error by 1.3× vs. Richardson–Lucy and 4.7× vs. bicubic.</li>
+            <li><strong>Mapped Calibrated Uncertainty:</strong> Computed test-time <code>D<sub>4</sub></code> equivariance spread averaging 5.27% per-pixel uncertainty across held-out profiles while auditing outlier failures transparently.</li>
+            <li><strong>Verified Tri-Band ONNX Edge Export:</strong> Quantized the 3-input model to 1.53 MB ONNX INT8 (3.27× smaller), running in 141.8 ms on CPU with 0.0001% flux drift (5/5 physics unit tests passing).</li>
+          </ul>
 
-          <!-- =========================================================================
-               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>KINETIC is the exact conceptual bridge of my career: treating deep neural imaging networks as flux-conserving physical measurement instruments.</p>
+            <p>
+              Going from blurring sharp DECaLS frames down in my thesis to inverting a three-band deconvolution problem in KINETIC taught me the exact engineering principle behind all scientific imaging: a neural super-resolution model is useless as a measurement instrument unless you constrain its forward physics and prove it conserves the underlying signal.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Method directly transferred from galaxies to Earth observation night-lights fusion (LUMEN) and optical/SAR fusion (RADAR-HSI).</p>
+          <p>This multi-resolution fusion and flux-conservation discipline transferred directly into multi-sensor Earth observation in <a href="../radar-hsi/"><code>RADAR-HSI</code></a> (fusing coarse 360 m ocean-color spectroscopy with 20 m SAR) and resolution-aware pixel alignment in <a href="../vistar/"><code>VISTAR</code></a>.</p>
 
           <div class="chapter-nav">
             <a href="../radar-hsi/">← RADAR-HSI</a>
-            <a href="../auto-gasp/">Next Story: AUTO-GASP →</a>
+            <a href="../pravaah/">Next Story: PRAVAAH →</a>
           </div>
         </article>
       </div>
