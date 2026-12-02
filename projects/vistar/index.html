@@ -89,19 +89,19 @@
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
             <p>
-              While working at IIA in Bengaluru across 2022–2023—right after building <a href="../auto-gasp/"><code>AUTO-GASP</code></a> to segment faint astronomical sources and mask boundary intruders—Karnataka suffered a severe 2023 southwest monsoon deficit, including an acute rainfall shortfall in Bengaluru by August 2023 that triggered drought declarations across the state. Seeing drought concerns mount right in the city made tracking local surface-water basins an urgent, tangible problem to explore.
+              Back in 2019, as a 21-year-old student in Pune, I was devastated when Chandrayaan-2's soft landing failed—yet stunned and overjoyed once I saw images from its Orbiter High Resolution Camera (OHRC), still the sharpest optical imager orbiting the Moon. Four years later, when Chandrayaan-3 returned for redemption in 2023 while I was based at IIA in Bengaluru, I traveled to Sriharikota with people I had met through a Reddit group. Watching that rocket lift off in person was surreal.
             </p>
             <p>
-              What clicked for me technically was how directly sub-meter 1.1 m ISRO <strong>Cartosat-3 MX</strong> imagery mirrored astrophysics. Separating high-fill ponds from dry, vegetated, or silted basins using spectral indices like <code>NDWI</code> and <code>NDVI</code> felt mathematically identical to measuring broadband optical (<code>g − r</code>) or ultraviolet (<code>FUV − NUV</code>) galaxy colors to distinguish high star-formation regions from quiescent systems. Even though I later engineered and packaged the codebase into a standalone GeoAI pipeline (<strong>VISTAR</strong>), its core motivation grew straight out of those 2023 Bengaluru observations and my astronomy segmentation roots.
+              Riding that curiosity to inspect India's sharpest Earth-observation imagers, I explored ISRO's Bhoonidhi portal, downloaded public sample scenes, and discovered the 1.1 m 4-band <strong>Cartosat-3 MX</strong> archive (Vizianagaram, Andhra Pradesh). Coming straight off building <a href="../auto-gasp/"><code>AUTO-GASP</code></a> to mask galaxy neighbors cleanly—right as Bengaluru's August 2023 monsoon rainfall collapsed into statewide drought alerts—applying sub-meter satellite data to map small village ponds came together naturally. Measuring how full a pond was using spectral indices like <code>NDWI</code> and <code>NDVI</code> felt mathematically identical to measuring optical (<code>g − r</code>) or ultraviolet (<code>FUV − NUV</code>) galaxy colors to distinguish high star-formation regions from quiescent sources.
             </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
           <p>
-            Early diagnostic checks revealed a systematic <strong>56-meter geolocation offset</strong> between raw un-orthorectified Cartosat-3 MX imagery and OpenStreetMap pond polygons—enough to shift small village tanks completely off their ground-truth labels. Rather than tuning neural network hyperparameters on misaligned pixels, I fixed geometric truth first using 2D FFT phase correlation between water indices and vector basins, boosting mask overlap by <strong>1.32×</strong> before training began.
+            When I first overlaid the green and blue OpenStreetMap pond boxes onto the raw Cartosat-3 scene, I didn't even need to inspect training metrics—I could see a consistent shift across the frame with my own eyes. Because the downloaded Bhoonidhi level product had no DEM orthorectification applied (<code>DEMCorrection=False</code>), a uniform <strong>56-meter geolocation offset</strong> was sliding small village tanks right off their labels and stalling early unaligned detector runs (<code>AP@50 = 0.1058</code>).
           </p>
           <p>
-            Pairing calibrated false-color (<code>NIR–Red–Green</code>) tiling with Earth-observation-safe augmentations and strict 5 × 5 spatial macro-block train/test splits allowed a lightweight YOLOv8n detector to separate genuine water basins from dark urban shadows cleanly—and flagged 15 vulnerable dry basins across 281 audited ponds for restoration.
+            Rather than tuning network weights on shifted coordinates, I fixed geometric truth first using automated 2D FFT cross-correlation between water indices and vector basins, lifting overlap by <strong>1.32×</strong> before training began. Pairing false-color (<code>NIR–Red–Green</code>) tiles with Earth-observation-safe augmentations and strict 5 × 5 spatial macro-block splits lifted YOLOv8n from <code>0.1058</code> to <code>0.3834 AP@50</code>—and cleanly mapped 281 water basins across Vizianagaram, isolating 15 dry or overgrown basins needing attention.
           </p>
           <figure class="readme-figure"><img src="../../images/projects/readme/vistar/09_prediction_overlays.webp" alt="VISTAR detection overlays compared against classical NDWI baselines" loading="lazy" /><figcaption>Sub-meter YOLOv8n pond delineations compared directly against classical NDWI/NDVI thresholding false alarms.</figcaption></figure>
           <figure class="readme-figure"><img src="../../images/projects/readme/vistar/14_pond_spatial_health_map.webp" alt="VISTAR spatial water-asset health audit map" loading="lazy" /><figcaption>Spatial ecological audit mapping surface-water persistence and flagging vulnerable dry basins for restoration.</figcaption></figure>
@@ -117,12 +117,12 @@
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
             <p>
-              Catching that 56-meter geolocation misalignment early saved weeks of fruitless model tuning—reminding me that most Earth-observation accuracy lives in coordinate registration and data hygiene rather than heavier backbones. Just as importantly, translating spectral-color intuition from ultraviolet and optical galaxies straight onto ISRO Cartosat-3 water indices proved that cross-domain fundamentals travel surprisingly well.
+              Spotting those shifted green and blue bounding boxes with my own eyes before ever checking a validation table reminded me why visual sanity checks come before every hyperparameter sweep: most Earth-observation accuracy lives in registration and data hygiene. Even though the underlying spark dates back to my 2023 Sriharikota trip and Bhoonidhi exploration, engineering VISTAR later into reproducible, ONNX-benchmarked software proved how directly optical astrophysics instincts transfer to sovereign geospatial data.
             </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Carried this remote-sensing registration and spatial-validation mindset into multi-domain environmental pipelines in <a href="../drishti/"><code>DRISHTI</code></a> (2024) and later multi-sensor SAR-to-optical alignment in <a href="../geosar/"><code>GEOSAR</code></a>.</p>
+          <p>This work carried my visual-sanity-check and coordinate-registration discipline into environmental ML pipelines in <a href="../drishti/"><code>DRISHTI</code></a> (2024) and later cross-modal SAR-to-optical alignment in <a href="../geosar/"><code>GEOSAR</code></a>.</p>
 
           <div class="chapter-nav">
             <a href="../drishti/">← DRISHTI</a>
