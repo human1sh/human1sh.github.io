@@ -54,8 +54,8 @@
         <h1 class="project-page-title">RADAR-HSI</h1>
         <p class="project-page-subtitle">All-Weather Maritime Domain Awareness fusing ISRO SAR &amp; Ocean-Color Spectroscopy</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Nov 2025 – 2026</span>
-          <span><strong>Context:</strong> Independent Researcher (Post-IIA)</span>
+          <span><strong>Timeline:</strong> Built 2026 (Nov – Dec 2026 Release)</span>
+          <span><strong>Context:</strong> Independent Maritime EO &amp; Multimodal CV Build</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -71,46 +71,58 @@
       <div class="wrap">
         <figure class="project-lead-figure">
           <img src="../../images/projects/readme/radar-hsi/01_aoi_multimodal_overview.webp" alt="RADAR-HSI primary diagnostic figure" />
-          <figcaption>Mumbai & Arabian Sea (3,255 km²) fusing ISRO EOS-04 Dual-Pol SAR (20 m) with EOS-06 OCM-3 10-band spectroscopy and leak-free 5×5 spatial validation blocks.</figcaption>
+          <figcaption>Mumbai &amp; Arabian Sea (3,255 km²) fusing ISRO EOS-04 Dual-Pol SAR (20 m) with EOS-06 OCM-3 10-band spectroscopy and leak-free 5×5 spatial validation blocks.</figcaption>
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <p>
+              <strong>The problem:</strong> Tracking pirates, sanction-evading tankers, smugglers, and illegal polluters across open oceans fails with ordinary cameras (blinded by monsoon clouds and night) and voluntary ship beacons (which rogue crews simply switch off to "go dark"). Even radar alone struggles because moving ships shift position on radar maps and calm ocean wind mimics oil spills.
+            </p>
+            <p>
+              <strong>What this builds:</strong> A sovereign maritime domain awareness pipeline fusing all-weather ISRO <code>EOS-04</code> radar imagery with 10-band <code>EOS-06 OCM-3</code> ocean spectroscopy over the Mumbai Arabian Sea approach (3,255 km²) and zero-shot Andaman–Malacca Strait corridor (2,474 km²)—catching moving vessels via physics-compensated beacon matching, filtering false oil-spill alerts, and benchmarking ONNX INT8 edge inference.
+            </p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
-          <!-- =========================================================================
-               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: How did shifting from astronomical multi-sensor fusion (KINETIC / UVIT) into maritime Earth observation spark RADAR-HSI? What drew you to ISRO EOS-04 SAR + OCM-3 workflows?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>After spending four years fusing mismatched space-telescope bands at IUCAA and IIA, I kept noticing the exact same unsolved multi-sensor problem in Indian maritime monitoring: clouds blind optical ocean-color satellites during monsoon months, while single-channel radar returns speckle noise and low-wind slicks that mimic oil spills. Modeled after IFC-IOR workflows, RADAR-HSI asks whether Indian open satellite streams—EOS-04 Dual-Pol SAR and EOS-06 OCM-3 VNIR spectroscopy—can work together as one physically grounded system rather than disconnected benchmarks.</p>
+            <p>
+              After years of fusing space-telescope bands across ultraviolet and optical cameras (<a href="../kinetic/"><code>KINETIC</code></a>, <a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), India's maritime security corridors caught my eye as a remarkably high-stakes parallel. Shipping lanes converging into Mumbai and the Arabian Sea—and choking through the Andaman and Nicobar / Malacca Strait gateway—sit at the crossroads of global energy trade, maritime piracy, unmonitored "dark fleet" transits, and coastal bilge pollution.
+            </p>
+            <p>
+              Standard tracking relies heavily on voluntary AIS radio transponders, which rogue vessels or pirates routinely turn off—and monsoon clouds block optical satellites precisely when surveillance matters most. Modeled on the Indian Navy's IFC-IOR multi-source fusion workflow, <strong>RADAR-HSI</strong> asks whether open Indian satellite streams—<strong>ISRO EOS-04 Dual-Pol SAR</strong> (20 m) paired with <strong>EOS-06 OCM-3 10-band spectroscopy</strong> (360 m)—can spot uncooperative hulls through clouds, track illegal marine slicks, and prove what actually generalizes across oceans.
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Two discipline habits carried straight over from astrophysics changed everything. First, standard hyperspectral benchmarks report ~95% accuracy on random pixel splits solely because neighboring pixels leak spatial texture; enforcing 5×5 macro-block spatial partitioning immediately dropped inflated numbers down to honest generalization reality (~51% vs. 95%). Second, physics gates replaced brute-force classification: Doppler azimuth displacement tracks moving hulls against AIS transponders, while Bragg wind-calm gating filters out 31 of 42 false low-wind dark spots in held-out Andaman scenes.</p>
-          <figure class="readme-figure"><img src="../../images/projects/readme/radar-hsi/03_dark_vessel_ais_correlation.webp" alt="RADAR-HSI figure" loading="lazy" /><figcaption>Doppler-shifted AIS dark-vessel correlation separating cooperative ships from uncooperative dark targets.</figcaption></figure>
-          <figure class="readme-figure"><img src="../../images/projects/readme/radar-hsi/09_andaman_zeroshot_mda_panel.webp" alt="RADAR-HSI figure" loading="lazy" /><figcaption>Zero-shot held-out transfer across 2,474 km² of Andaman & Malacca waters—documenting both cross-ocean success and honest water-regime domain shift.</figcaption></figure>
+          <p>
+            Two physics-first fixes transformed RADAR-HSI from a collection of noisy detectors into a trustworthy operational pipeline. First, on synthetic-aperture radar, a moving cargo vessel doesn't sit cleanly on top of its GPS/AIS ping—radial target motion introduces a systematic <strong>Doppler azimuth shift</strong>. Naive nearest-neighbor ship matching flagged <code>65.4%</code> of legitimate moving vessels as false "rogue" hits (Dark-Vessel <code>F1 = 0.368</code>). Adding Doppler-offset Hungarian assignment eliminated those false-dark alerts completely in stress tests (<code>F1 = 1.000</code>), while a compact 45K-parameter <code>DualPolVesselCNN</code> filtered SAR sea clutter cleanly to verify <strong>99 hulls at 100% precision</strong> (<code>0.9685 ROC-AUC</code>) on leak-free <code>5 × 5</code> spatial macro-blocks over Mumbai.
+          </p>
+          <p>
+            Second, enforcing geographic macro-block splits and multi-sensor physical gating prevented artificial inflation across coastal water spectroscopy. Whereas random pixel splits inflated hyperspectral accuracy to <code>~95%</code> via spatial neighborhood leakage, honest spatial blocking exposed real generalization limits—and pairing SAR Bragg low-wind gating with OCM-3 chlorophyll spectroscopy stripped away <code>31 of 42</code> benign calm-water patches in held-out Andaman scenes before issuing maritime alerts.
+          </p>
+          <figure class="readme-figure"><img src="../../images/projects/readme/radar-hsi/03_dark_vessel_ais_correlation.webp" alt="RADAR-HSI Doppler-compensated AIS dark-vessel matching figure" loading="lazy" /><figcaption>Doppler-shifted AIS dark-vessel correlation separating cooperative moving vessels from truly uncooperative dark targets.</figcaption></figure>
+          <figure class="readme-figure"><img src="../../images/projects/readme/radar-hsi/09_andaman_zeroshot_mda_panel.webp" alt="RADAR-HSI Andaman zero-shot domain transfer diagnostic panel" loading="lazy" /><figcaption>Zero-shot held-out transfer across 2,474 km² of Andaman &amp; Malacca waters—documenting both cross-ocean detection and honest water-regime domain shift.</figcaption></figure>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Mumbai Footprint (3,255 km²)</div><div class="story-metric-val">99 verified hulls at <strong>100% precision</strong> &amp; <strong>0.9685 ROC-AUC</strong> on strict 5×5 spatial blocks.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Spectral Unmixing (Andaman Zero-Shot)</div><div class="story-metric-val"><code>PhysicsUnmixingAE</code> reached <code>SAD = 0.0526 rad</code> and correlated cleanly with ISRO L2C-CHL (<em>r</em> = 0.831).</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Deployment & Testing</div><div class="story-metric-val">ONNX INT8 export benchmarked cleanly alongside Doppler-AIS pairing and automated validation checks.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Honest Limitation Observed</div><div class="story-metric-val">Zero-shot spectral regime classifier fell from <strong>91.50%</strong> (turbid Mumbai shelf) to <strong>33.22%</strong> in clear Andaman waters due to per-scene quantile normalization shifting baselines.</div></div>
-          </div>
+          <ul>
+            <li><strong>Verified Maritime Fleet Detection:</strong> Fused 20 m ISRO <code>EOS-04</code> HH/HV SAR with <code>OS-CFAR</code> and a compact 45K CNN over 3,255 km² near Mumbai, confirming 99 hulls at 100% precision and <code>0.9685 ROC-AUC</code> across strict 5 × 5 spatial blocks.</li>
+            <li><strong>Eliminated Rogue-Ship False Alarms:</strong> Fixed radar Doppler-azimuth drift using optimal Hungarian assignment, lifting AIS dark-vessel matching F1 from 0.368 (naive nearest-neighbor) to 1.000 under controlled stress tests.</li>
+            <li><strong>Zero-Shot Cross-Ocean Audit:</strong> Evaluated directly on 2,474 km² of Andaman and Malacca waters—filtering 31/42 low-wind lookalikes via Bragg/OCM-3 gates (<code>SAD = 0.0526 rad</code>, <em>r</em> = 0.831 vs. ISRO L2C-CHL) while transparently documenting a <code>91.50% → 33.22%</code> coastal-regime drop caused by per-scene quantile normalization across turbid vs. clear ocean waters.</li>
+            <li><strong>Edge Flight Readiness:</strong> Exported both detection and spectral transformers cleanly to ONNX INT8 (<code>0.36–0.77 ms</code> CPU latency, <code>0.00063 F1</code> drift) alongside QGIS-ready GeoJSON alerts and 16 passing unit tests.</li>
+          </ul>
 
-          <!-- =========================================================================
-               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>Reporting that oligotrophic Andaman regime drop honestly—instead of hiding behind in-domain scores—turned RADAR-HSI into the anchor case study for my transition interviews.</p>
+            <p>
+              Two lessons stood out in RADAR-HSI. First, understanding radar Doppler kinematics solved dark-vessel confusion far better than throwing a heavier detector at SAR chips. Second, publishing the sharp Andaman drop (<code>91.5% → 33.2%</code>) openly instead of hiding behind leaky random splits taught me more about real-world remote sensing domain shift than any curated benchmark table ever could.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Directly deepened my conviction that multi-sensor alignment and leak-free splits matter more than heavier backbones—carried forward alongside VISTAR and CELL-PINN.</p>
+          <p>Together with <a href="../vistar/"><code>VISTAR</code></a> (optical Cartosat-3) and <a href="../drishti/"><code>DRISHTI</code></a> (lunar photometry), RADAR-HSI anchors the Earth-observation side of my 2026 sprint—alongside physics-constrained environmental and energy modeling in <a href="../pravaah/"><code>PRAVAAH</code></a> and <a href="../cell-pinn/"><code>CELL-PINN</code></a>.</p>
 
           <div class="chapter-nav">
             <a href="../pravaah/">← PRAVAAH</a>
