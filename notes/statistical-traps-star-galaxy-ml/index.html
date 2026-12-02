@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Series II, Module 1: Statistical Traps &amp; SDSS Star–Galaxy Classification · Himanshu Bhisikar</title>
+  <meta name="description" content="BS/MS guide to ML for Astrophysics: why ordinary least squares fails heteroscedastic and censored sky data, SDSS star-galaxy feature engineering, Malmquist training bias, hidden QSO classes, and ROC thresholding." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series II · ML for Astrophysics (LSSTC-DSFP Blueprint) · Module 1</div>
+        <h1 class="project-page-title">Why Ordinary Least Squares Fails Astronomical Data &amp; Calibrated Star–Galaxy Separation</h1>
+        <p class="project-page-subtitle">
+          Every survey ML problem violates standard classroom i.i.d. assumptions: flux errors vary point-by-point, bright training spectra lie about the faint universe, and unresolved QSOs masquerade as stars unless you pair physical features with strict false-positive calibration.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: BS / MS Physics + ML</span>
+          <span class="tag">Heteroscedastic χ²</span>
+          <span class="tag">SDSS Star–Galaxy</span>
+          <span class="tag">Selection Bias &amp; ROC</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig_s2m1_survey_ml.webp" alt="Weighted vs unweighted least squares under heteroscedastic noise, SDSS psf-cModel morphological overlap, and Random Forest ROC threshold selection" />
+          <figcaption><strong>Figure 1.</strong> Statistical &amp; classification reality in wide-field sky surveys: (A) heteroscedastic errors ($\sigma_i$ growing at faint ends) corrupt naive OLS while $\chi^2$ inverse-variance weights recover the physical slope, (B) single hard cuts ($\mathrm{psfMag} - \mathrm{cModelMag} > 0.145$) miss compact galaxies and cannot separate unresolved quasars (QSOs), and (C) choosing decision thresholds explicitly on ROC curves (e.g., $\mathrm{FPR}=0.01$).</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. Why Classroom Statistics Breaks on Real Sky Surveys</h2>
+          <p>
+            Textbook regression usually starts by minimizing unweighted squared residuals: $\min_\theta \sum_i (y_i - f_\theta(x_i))^2$. That objective assumes every observation shares identical Gaussian noise variance $\sigma^2$, zero measurement error along the $x$-axis, and random uniform sampling across the population. Astronomical catalogs break <strong>all three</strong> assumptions simultaneously:
+          </p>
+          <ul>
+            <li><strong>Heteroscedastic Noise ($\sigma_i$ depends on brightness):</strong> Faint objects sit closer to the sky background floor (Series I Part 1), so their photometric error bars can be $5\text{–}20\times$ larger than bright objects. Unweighted OLS lets noisy faint points pull the fitted slope wildly off course (Figure 1A). Under maximum likelihood with known Gaussian uncertainties $\sigma_i$, each term weights inversely by its variance—giving physics' familiar weighted least squares ($\chi^2$):
+              $$\chi^2(\theta) = \sum_{i=1}^{N} \frac{\big(y_i - f_\theta(x_i)\big)^2}{\sigma_i^2}$$
+            </li>
+            <li><strong>Covariant Errors in Both Axes ($x$ and $y$):</strong> A flux-derived color $g - r$ and a luminosity both depend on uncertain photon counts! When predictor errors $\sigma_{x,i}$ are non-zero, standard regression biases fitted slopes flat ("attenuation bias"). Total-least-squares or hierarchical Bayesian errors-in-variables modeling becomes mandatory.</li>
+            <li><strong>Malmquist Bias &amp; Upper Limits (Censored Data):</strong> A flux-limited telescope only detects intrinsically bright objects at large distances, and non-detections aren't random missing values—they carry physical information ($F_i &lt; 3\sigma_{\text{sky}}$) that naive row deletion throws away!</li>
+          </ul>
+
+          <h2>2. The SDSS Star–Galaxy Problem: Hard Cuts vs. Physical Feature Engineering</h2>
+          <p>
+            Before any extragalactic science—whether counting relic compact galaxies or studying Vera C. Rubin LSST cosmic shear—you must answer a deceptively tricky binary question over hundreds of millions of objects: <strong>is this blob a foreground Milky Way star, or a resolved background galaxy?</strong>
+          </p>
+          <p>
+            In the Sloan Digital Sky Survey (SDSS), spectroscopy is expensive—we only get ground-truth labels for a tiny bright subset—while imaging records photometric magnitudes for vastly more sources using several physical light apertures:
+          </p>
+          <ul>
+            <li><code>psfMag</code>: Magnitude measured by fitting an empirical PSF point-source template (Series I Part 2). Exact for stars; severely misses extended galaxy wings!</li>
+            <li><code>cModelMag</code>: Magnitude from the optimal PSF-convolved linear combination of exponential ($n=1$) and de Vaucouleurs ($n=4$) profiles (Series I Part 4).</li>
+            <li><code>fiberMag</code>, <code>petroMag</code>, <code>deVMag</code>, <code>expMag</code>, <code>modelMag</code>: Magnitudes captured inside fixed fiber cores vs. radial Petrosian/parametric profiles.</li>
+          </ul>
+          <p>
+            Classical SDSS pipelines relied on a single physics-motivated threshold in one bandpass (say, $r$-band):
+          </p>
+          <p>
+            $$\Delta m_{\text{morph}} \equiv \mathrm{psfMag}_r - \mathrm{cModelMag}_r &gt; 0.145 \quad \Longrightarrow \quad \text{Classified as Galaxy}$$
+          </p>
+          <p>
+            Why does that hard cut fail right where modern science is most interesting? Because for small/compact galaxies (especially at faint magnitudes or high redshift), galaxy radii shrink beneath atmospheric seeing ($\mathrm{FWHM} \sim 1.4''$), collapsing $\mathrm{psfMag} - \mathrm{cModelMag}$ right down into the noisy stellar cloud around $0.0$ (Figure 1B)!
+          </p>
+          <pre><code class="language-python">import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_score
+
+# Translate raw magnitudes into scale- & dust-invariant morphological features:
+# differences relative to PSF magnitude + broadband optical colors (u-g, g-r, r-i, i-z)
+def build_sdss_morphology_features(df):
+    cols = ["fiberMag_r", "fiber2Mag_r", "petroMag_r", "deVMag_r", "expMag_r", "cModelMag_r"]
+    feats = {f"{c}_minus_psf": df[c] - df["psfMag_r"] for c in cols}
+    feats["cModel_r"] = df["cModelMag_r"]  # brightness SNR proxy
+    return np.column_stack(list(feats.values()))</code></pre>
+          <p>
+            Notice why normalization matters mathematically: absolute brightness depends on distance modulus $\mu$ (Series I Part 3), whereas magnitude <em>differences</em> (concentration gaps <code>cModel - psf</code>, <code>petro - fiber</code>, and broadband colors) isolate intrinsic light profile shape independent of distance—allowing a Random Forest ensemble across 8–12 engineered photometric features to outperform a 1D cut substantially (Figure 1C).
+          </p>
+
+          <h2>3. Three Production Traps Every Astronomer–ML Engineer Must Audit</h2>
+          <ol>
+            <li>
+              <strong>Spectroscopic Selection Bias (Covariate Shift $P_{\text{train}}(X) \neq P_{\text{deploy}}(X)$):</strong><br>
+              SDSS spectroscopic target selection deliberately oversampled stars at bright magnitudes and luminous galaxies toward faint limits. Evaluating accuracy uniformly on a biased spectroscopic test split flatters your classifier—you <em>must</em> check performance binned across faint magnitudes ($r &gt; 20\text{–}22$) and never trust random splits on spatial sky patches without spatial/field stratification.
+            </li>
+            <li>
+              <strong>The Hidden Class in the Open Universe (QSO / Quasar Contaminant Trap):</strong><br>
+              Suppose you train a crisp binary classifier <code>{0: Star, 1: Galaxy}</code> reaching 97%+ test accuracy, then run it on real photometric field data. Suddenly luminous active galactic nuclei / <strong>Quasars (QSOs)</strong> show up! At $z &gt; 0.5$, the bright point-like quasar nucleus completely outshines its host galaxy, giving QSOs $\mathrm{psfMag} - \mathrm{cModelMag} \approx 0.0$ (Figure 1B, orange outline). Morphologically they look identical to stars, so only <em>optical color space</em> or explicit 3-class framing (<code>Star / Galaxy / QSO</code>) plus out-of-distribution uncertainty prevents silent catalog pollution!
+            </li>
+            <li>
+              <strong>Accuracy Is Useless—Tune Decision Thresholds by Science Cost:</strong><br>
+              Predicting weak gravitational lensing shapes? Misclassifying a spiky PSF star as a galaxy ($\text{False Positive}$) injects catastrophic ellipticity bias, so you fix $\mathrm{FPR} \le 0.01$ on the ROC curve and read the exact threshold $P(\text{Galaxy}) &gt; \tau_{0.01}$ (Figure 1C). Hunting rare high-$z$ quasars? Optimize Precision–Recall AUC (<code>average_precision_score</code>) instead of unweighted accuracy!
+            </li>
+          </ol>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Applied ML &amp; Earth Observation Pipelines</div>
+            <p>
+              This exact statistical mindset powers my non-astronomy ML engineering systems:
+              <br>• <strong>Covariate Shift &amp; Split Leakage (<a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a> &amp; <a href="../../projects/vistar/"><code>VISTAR</code></a>):</strong> Just as SDSS spectroscopic selection flatters naive random splits, random pixel splitting in satellite hyperspectral/Cartosat-3 benchmarks leaks nearby textures and inflates metrics from ~51% to ~95%. Spatial-block splits expose true generalization.
+              <br>• <strong>Calibration &amp; Thresholding (<a href="../../projects/sparta/"><code>SPARTA</code></a> &amp; <a href="../../projects/drishti/"><code>DRISHTI</code></a>):</strong> Tuning decision thresholds explicitly at fixed low false-alarm budgets ($\mathrm{FPR}=0.01$) and calibrating model probabilities ($\mathrm{ECE} \le 0.035$) matters far more in satellite collision risk and rover safety than raw accuracy!
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../integral-field-spectroscopy-interferometry/">← Series I Part 6: IFU &amp; ALMA</a>
+            <a href="../">Back to Notes Syllabus →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
