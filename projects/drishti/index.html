@@ -54,8 +54,8 @@
         <h1 class="project-page-title">DRISHTI</h1>
         <p class="project-page-subtitle">Lunar South Pole Photometric Autonomy under Extreme Shadows (Chandrayaan-2 OHRC)</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> 2024 – 2025</span>
-          <span><strong>Context:</strong> Independent Space Imaging R&amp;D (Alongside IIT Indore)</span>
+          <span><strong>Timeline:</strong> Feb – Jun 2024 (Alongside IIT Indore · Initiated Late 2023)</span>
+          <span><strong>Context:</strong> Independent Space Autonomy R&amp;D · IIT Indore Visiting Tenure</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -75,44 +75,55 @@
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <p>
+              <strong>The problem:</strong> Near the Moon's South Pole, grazing sunlight casts long, pitch-black shadows across up to 81% of a camera frame—causing ordinary computer vision detectors to mistake harmless flat shadows for steep craters and sunlit ridges for safe flat terrain.
+            </p>
+            <p>
+              <strong>What this builds:</strong> A physics-conditioned navigation pipeline built on ISRO's 0.24–0.28 m/px Chandrayaan-2 OHRC strips and TMC-2 elevation maps that pairs lunar surface-reflectance physics with a compact 64.7K-parameter neural hazard estimator running at 31 FPS on CPU to route polar rovers around &gt;15° slopes safely.
+            </p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
-          <!-- =========================================================================
-               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: What sparked applying lunar photometric theory to Chandrayaan-2 OHRC strips, and how did shadow geometry shape your approach?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>Near the lunar South Pole, the Sun sits just degrees above the horizon—casting long razor-sharp shadows that black out up to 81% of a high-resolution camera frame. Standard RGB perception networks trained on Earth road scenes collapse instantly because shadows look black like craters, and bright slopes fool naive brightness detectors. Looking at real 0.24–0.28 m/px ISRO Chandrayaan-2 Orbiter High-Resolution Camera (OHRC) strips motivated DRISHTI.</p>
+            <p>
+              While I had watched Chandrayaan-3 launch in person before leaving Bengaluru, my Visiting Student Fellowship at IIA wrapped up soon after—so I watched the historic soft landing and Pragyan's lunar traverse from back home in Nagpur in August 2023. Seeing Pragyan roll across the regolith sparked a natural next question as momentum grew around heavier next-generation polar missions like ISRO and JAXA's LUPEX (Chandrayaan-5): if an explorer ten times larger needs to survive extreme South Pole shadows, how would it map safe routes autonomously using existing 0.25 m/px <strong>Chandrayaan-2 OHRC</strong> data?
+            </p>
+            <p>
+              At the same time, I was broadening my quantitative toolkit—forking the <strong>LSST Data Science Fellowship Program (DSFP)</strong> notebooks to master core statistical and machine learning practices for astronomy, before starting my February–June 2024 tenure at <strong>IIT Indore</strong> modeling post-starburst galaxy SEDs with <code>EAZY</code>, <code>FAST++</code>, and cosmological simulations. Over those months, DRISHTI grew into my longer-running parallel project bridging orbital planetary imaging with disciplined machine learning.
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Astrophysics photometry held the answer: lunar regolith obeys predictable Lommel-Seeliger reflectance relative to solar incidence and viewing azimuth. By pairing Shape-from-Shading slope reconstruction with a compact 64.7K-parameter solar-frame U-Net and &gt;15° slope-constrained A* planning, the system stopped hallucinating hazards inside benign flat shadows while running fast enough for onboard compute.</p>
-          
+          <p>
+            Working on IIT Indore SED modeling alongside DRISHTI revealed an unexpected methodological symmetry: both are inverse physical inference problems where raw observed brightness misleads unless inverted through a physical forward model. In post-starburst SED fitting (<code>EAZY</code> / <code>FAST++</code>), raw broadband colors tangle intrinsic star-formation histories with dust attenuation and age–metallicity degeneracies. On the lunar South Pole, raw OHRC intensity similarly entangles true surface topography with extreme <code>88°–90°</code> grazing sunlight—meaning naive pixel brightness cannot tell benign flat shadow apart from dangerous crater walls.
+          </p>
+          <p>
+            Applying that exact multi-cue discipline to DRISHTI solved the blind spot: inverting <strong>Lommel–Seeliger lunar reflectance</strong> and sunlit-normalized <strong>Frankot–Chellappa Shape-from-Shading</strong> alongside co-registered ISRO <strong>TMC-2 DEMs</strong> recovered physical slopes across shadowed regions. Training a compact <strong>64,707-parameter solar-frame U-Net</strong> on those physically grounded cues—paired with LSST DSFP-style probability calibration (<code>3.5%</code> Macro ECE), fragmentation power-law checks (<code>α = 2.93</code> boulders, <code>α = 1.044</code> craters), and slope-constrained (<code>≤ 15°</code>) connected-basin A* routing—produced fast, reliable edge navigation with zero synthetic terrain fallbacks.
+          </p>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Real Mission Imagery</div><div class="story-metric-val">Validated across <strong>4 ISRO Chandrayaan-2 OHRC strips</strong> (0.24–0.28 m/px, up to 81% shadow cover).</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Detection Under Shadows</div><div class="story-metric-val">Delivered <strong>+31.2% Crater F1</strong> (1.9× recall) at <strong>3.5% ECE</strong> and 0.038% shadow false-alarm rate.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Safer Traverse Planning</div><div class="story-metric-val">Cut A* rover hazard exposure by <strong>46–68%</strong> around crater walls and steep >15° slopes.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Lightweight Flight Speed</div><div class="story-metric-val">Compact 64.7K U-Net runs at <strong>31 FPS</strong> on CPU via ONNX without GPU dependencies.</div></div>
-          </div>
+          <ul>
+            <li><strong>Audited Real Mission Strips:</strong> Validated strictly across 4 pre-April 2024 ISRO Chandrayaan-2 OHRC strips (<code>0.24–0.28 m/px</code>, up to <code>81%</code> shadow cover) and 2 South Polar TMC-2 DTMs over LUPEX candidate terrain.</li>
+            <li><strong>Sharpened Shadow Crater Detection:</strong> Delivered <code>+31.2%</code> relative crater F1 improvement (<code>1.9×</code> crater recall) at <code>3.5%</code> calibration ECE and a <code>0.038%</code> shadow false-alarm rate against classical baselines.</li>
+            <li><strong>Cut Rover Traverse Risk:</strong> Reduced A* rover hazard exposure by <code>46.0%–67.7%</code> and mean slope by <code>28.7%–47.9%</code>, keeping every failsafe route safely below <code>4.06°</code> (hard <code>15°</code> tip-over cap).</li>
+            <li><strong>Verified Flight-Like Speed:</strong> Exported the 64.7K-parameter U-Net to single-file ONNX FP32 running at <code>31.04 FPS</code> (<code>32.22 ms</code> on CPU, <code>2.82×</code> faster than PyTorch) with 18 unit and physics tests passing.</li>
+          </ul>
 
-          <!-- =========================================================================
-               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>DRISHTI taught me how solar-illumination geometry turns an impossible visual shadow problem into a tractable physics-conditioned vision pipeline.</p>
+            <p>
+              Alternating between post-starburst galaxy SED fitting at IIT Indore, LSST DSFP notebooks, and Chandrayaan-2 South Pole terrain taught me a principle I still build every model around: raw sensor brightness never tells the full truth until you model the geometry and physics shaping the observation. When physical priors carry the heavy lifting, even a 65K-parameter neural model can outperform brute-force architectures while running effortlessly on lightweight CPU hardware.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Set the template for pairing domain physics priors with lightweight real-time ONNX inference in VISTAR and GEOSAR.</p>
+          <p>This combination of physics-constrained inference, probability calibration, and lightweight ONNX edge engineering carried directly into orbital collision risk modeling in <a href="../sparta/"><code>SPARTA</code></a>, geomagnetic forecasting in <a href="../guard/"><code>GUARD</code></a>, and multi-sensor satellite pipelines in <a href="../geosar/"><code>GEOSAR</code></a>.</p>
 
           <div class="chapter-nav">
-            <a href="../pravaah/">← PRAVAAH</a>
+            <a href="../sparta/">← SPARTA</a>
             <a href="../vistar/">Next Story: VISTAR →</a>
           </div>
         </article>
