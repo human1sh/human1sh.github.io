@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Series II, Module 2: Deep Vision, Equivariance &amp; Uncertainty for Low-SNR Imaging · Himanshu Bhisikar</title>
+  <meta name="description" content="MS-level guide to deep computer vision for astrophysics: flux-preserving losses, D4 rotational symmetry, test-time uncertainty maps, and temperature-scaled probability calibration." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>human1sh</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series II · ML for Astrophysics · Module 2</div>
+        <h1 class="project-page-title">Deep Vision, Rotational Symmetry &amp; Uncertainty for Low-SNR Imaging</h1>
+        <p class="project-page-subtitle">
+          An MS-level guide to why off-the-shelf computer vision fails on noisy scientific images—and how flux-conserving losses, D4 rotational symmetry, and simple temperature calibration make neural networks physically trustworthy.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: MS Physics + ML</span>
+          <span class="tag">Flux-Conserving Loss</span>
+          <span class="tag">D4 Symmetry</span>
+          <span class="tag">Calibration (ECE)</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig_s2m2_deep_vision.webp" alt="Flux conservation in CNN sharpening, D4 rotational symmetry across 8 orientations, and confidence calibration reliability curve" />
+          <figcaption><strong>Figure 2.</strong> Three pillars of scientific computer vision: (A) naive L2 sharpening rings and biases total photon flux, whereas a flux-conserving U-Net keeps integrated brightness intact; (B) averaging across the 8 dihedral ($D_4$) symmetries removes orientation drift and provides pixel-level uncertainty; (C) temperature scaling aligns predicted probabilities with real accuracy.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. Why Everyday Computer Vision Fails on Scientific Images</h2>
+          <p>
+            A smartphone photo of a cat has 8-bit pixels ($0\text{–}255$), crisp edges, and a clear "up" direction (gravity). A telescope frame—or a medical MRI or wafer-inspection scan—breaks every one of those assumptions:
+          </p>
+          <ul>
+            <li><strong>Huge Dynamic Range:</strong> A galaxy core can be $10^4\times$ brighter than its faint outer disk. Standard mean-squared error ($\mathrm{MSE}$) focuses almost entirely on bright central pixels and ignores faint structures. Using an $\mathrm{asinh}$ stretch (like SDSS) or $\mathrm{L1}$ loss stops bright cores from drowning out faint signals.</li>
+            <li><strong>Sharpening Without Breaking Photometry:</strong> In consumer photography, making an image look sharper is enough. In physics, every pixel count represents real photons. If a neural network invents or erases $10\%$ of the total flux while sharpening a blurry PSF (Figure 2A), any star-formation rate or stellar mass measured from that output is wrong.</li>
+          </ul>
+          <p>
+            The cleanest MS-level fix is to add an explicit <strong>flux-conservation term</strong> directly into the training loss:
+          </p>
+          $$\mathcal{L} = \underbrace{\|\hat{Y} - Y\|_1}_{\text{Pixel fidelity}} + \lambda_{\text{flux}} \cdot \frac{\left|\sum_{i,j} \hat{Y}_{i,j} - \sum_{i,j} Y_{i,j}\right|}{\sum_{i,j} Y_{i,j} + \epsilon}$$
+          <p>
+            Think of this as telling the U-Net: <em>"Redistribute light back into sharper clumps, but do not create or destroy total energy."</em>
+          </p>
+
+          <h2>2. Space Has No "Up": D4 Symmetry &amp; Free Uncertainty Maps</h2>
+          <p>
+            Unlike street scenes, a galaxy rotated by $90^\circ$ or flipped left-to-right is the exact same physical object. Yet an ordinary CNN often changes its prediction when you rotate the input cutout (Figure 2B, red dashed line) because convolutional kernels are not automatically rotation-invariant.
+          </p>
+          <p>
+            A square image has <strong>8 exact grid symmetries</strong>—four $90^\circ$ rotations with and without a horizontal flip—known as the <strong>dihedral group $D_4$</strong>. Even without complicated group-convolution layers, applying all 8 $D_4$ transforms at test time, inverting each output back to the original frame, and averaging gives you two huge wins in ten lines of PyTorch:
+          </p>
+          <ol>
+            <li><strong>Exact Orientation Consistency:</strong> Your output becomes invariant to arbitrary camera/sky roll angles.</li>
+            <li><strong>Empirical Pixel-Level Uncertainty:</strong> The standard deviation across the 8 orientations tells you <em>where</em> the network is guessing (typically faint noise fringes or ambiguous boundaries).</li>
+          </ol>
+
+<pre><code>import torch
+
+def d4_predict_with_uncertainty(model, x):
+    """Run all 8 D4 symmetries (4 rotations x 2 flips) and return (mean, std)."""
+    preds = []
+    for k in range(4):
+        for flip in (False, True):
+            xt = torch.rot90(x, k=k, dims=(-2, -1))
+            if flip:
+                xt = torch.flip(xt, dims=(-1,))
+            yt = model(xt)
+            # Invert transform back to original orientation
+            if flip:
+                yt = torch.flip(yt, dims=(-1,))
+            yt = torch.rot90(yt, k=-k, dims=(-2, -1))
+            preds.append(yt)
+    stack = torch.stack(preds, dim=0)
+    return stack.mean(dim=0), stack.std(dim=0)</code></pre>
+
+          <h2>3. Confidence Calibration: When "99% Sure" Is Wrong</h2>
+          <p>
+            Modern neural networks trained with cross-entropy loss are notoriously <strong>overconfident</strong>: when they output $P = 0.95$, they might only be right $75\%$ of the time on noisy test cutouts (Figure 2C). In astronomy or safety-critical perception, a miscalibrated probability breaks downstream Bayesian error propagation.
+          </p>
+          <p>
+            We measure this gap with <strong>Expected Calibration Error ($\mathrm{ECE}$)</strong>—grouping predictions into confidence bins $B_m$ and averaging $|\mathrm{acc}(B_m) - \mathrm{conf}(B_m)|$:
+          </p>
+          $$\mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{N} \left|\mathrm{acc}(B_m) - \mathrm{conf}(B_m)\right|$$
+          <p>
+            The simplest, surprisingly effective remedy is <strong>Temperature Scaling</strong>: after training, freeze the network weights and tune a single positive scalar $T &gt; 0$ on a held-out validation set to soften the logits $z$:
+          </p>
+          $$\hat{p} = \mathrm{softmax}\!\left(\frac{z}{T}\right)$$
+          <p>
+            Because dividing by $T &gt; 1$ does not change which class has the highest logit, it preserves $100\%$ of your model's accuracy while bringing predicted probabilities back in line with reality!
+          </p>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Applied Imaging, Semiconductor Inspection &amp; Medical AI</div>
+            <p>
+              These exact three habits transfer one-for-one out of astrophysics:
+              <br>• <strong>Flux-Preserving Super-Resolution &amp; Uncertainty (<a href="../../projects/kinetic/"><code>KINETIC</code></a> &amp; <a href="../../projects/drishti/"><code>DRISHTI</code></a>):</strong> Pairing physical reconstruction terms with $D_4$ uncertainty and temperature calibration ensures reliable measurements in UV galaxy imaging and lunar hazard segmentation.
+              <br>• <strong>Semiconductor Wafer Inspection &amp; Medical Imaging:</strong> Inspecting sub-micron chip defects or reconstructing low-SNR MRI/microscopy scans faces the exact same challenge—preserve true signal amplitude under optical/detector PSFs, stay invariant to sample orientation, and flag uncertain pixels rather than hallucinating crisp edges.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../statistical-traps-star-galaxy-ml/">← Module 1: Statistical Traps &amp; Star–Galaxy ML</a>
+            <a href="../bayesian-priors-physics-constrained-surrogates/">Next: Module 3 — Bayesian Priors &amp; Physics-Constrained ML →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

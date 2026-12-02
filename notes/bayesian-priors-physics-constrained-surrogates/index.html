@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Series II, Module 3: Bayesian Priors &amp; Physics-Constrained Surrogates · Himanshu Bhisikar</title>
+  <meta name="description" content="MS-level guide to Bayesian posteriors vs point estimates, hybrid algebraic-prior + residual neural networks, and PyTorch autograd physics constraints for out-of-distribution generalization." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>human1sh</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series II · ML for Astrophysics · Module 3</div>
+        <h1 class="project-page-title">Bayesian Priors &amp; Physics-Constrained Neural Surrogates</h1>
+        <p class="project-page-subtitle">
+          An MS-level bridge from Bayesian SED fitting to Scientific Machine Learning: why single point estimates hide physical degeneracies, and how combining a simple physical equation with an autograd derivative penalty keeps neural networks honest outside the training data.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: MS Physics + ML</span>
+          <span class="tag">Bayesian Posteriors</span>
+          <span class="tag">Hybrid PINNs</span>
+          <span class="tag">Autograd Constraints</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig_s2m3_bayesian_physics.webp" alt="Bimodal Bayesian posterior vs single chi-square best-fit, OOD extrapolation comparison between unconstrained MLP and hybrid PINN, and monotonicity violation tradeoff" />
+          <figcaption><strong>Figure 3.</strong> From Bayesian inference to physics-constrained ML: (A) a single $\chi^2$ minimum misses secondary physical modes (like the age–dust degeneracy), while a posterior distribution captures both; (B) outside the training domain, an unconstrained MLP bends unphysically while a hybrid prior + autograd model extrapolates cleanly; (C) adding a modest derivative penalty slashes physics violations with almost zero accuracy cost.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. Why One "Best-Fit" Number Isn't Enough (Bayes' Theorem in Practice)</h2>
+          <p>
+            In Series I Part 5 (SED fitting), we saw that two completely different galaxies—a young dusty starburst and an older dust-free galaxy—can produce nearly identical broadband colors. If you only minimize $\chi^2$, the optimizer hands you <strong>one single number</strong> (Figure 3A, red dashed line) and hides the fact that a second physical solution fits almost as well.
+          </p>
+          <p>
+            <strong>Bayesian inference</strong> solves this by treating unknown physical parameters $\theta$ (age, stellar mass, dust attenuation) as probability distributions rather than fixed points:
+          </p>
+          $$p(\theta \mid D) = \frac{p(D \mid \theta)\, p(\theta)}{p(D)}$$
+          <ul>
+            <li><strong>Likelihood $p(D \mid \theta)$:</strong> How well a forward physical model with parameters $\theta$ matches the observed measurements $D$ within their noise bars $\sigma_i$.</li>
+            <li><strong>Prior $p(\theta)$:</strong> Physical common sense encoded before seeing this specific object (for example, stellar ages cannot exceed the age of the Universe, and flux cannot be negative).</li>
+            <li><strong>Posterior $p(\theta \mid D)$:</strong> The full map of plausible parameters—typically sampled with <strong>Markov Chain Monte Carlo (MCMC)</strong> or grid integration (as in <code>EAZY</code> / <code>FAST++</code>) so you can report both medians and honest $16\text{th}\text{–}84\text{th}$ percentile error bars.</li>
+          </ul>
+
+          <h2>2. Hybrid Surrogates: Let Physics Do the Heavy Lifting</h2>
+          <p>
+            Exact physical simulators (radiative transfer, fluid dispersion, electrochemical PDEs) are accurate but slow, while unconstrained neural networks are fast but fail dramatically when asked to extrapolate into unseen regimes (Figure 3B, red dashed line).
+          </p>
+          <p>
+            A remarkably clean MS-level design pattern—used across modern Scientific ML—is the <strong>multiplicative hybrid surrogate</strong>:
+          </p>
+          $$\hat{y}(x) = \underbrace{y_{\text{phys}}(x)}_{\text{Simple analytical prior}} \cdot \underbrace{\exp\!\Big(\alpha \cdot \tanh\big(\text{MLP}_{\text{res}}(x)\big)\Big)}_{\text{Bounded learned correction}}$$
+          <p>
+            Why does this work so well?
+          </p>
+          <ol>
+            <li><strong>Built-in Positivity:</strong> If $y_{\text{phys}}(x) &gt; 0$, multiplying by $\exp(\cdot)$ guarantees $\hat{y}(x)$ can <em>never</em> predict negative concentrations, masses, or capacities.</li>
+            <li><strong>Safe Extrapolation:</strong> Because $\tanh(\cdot) \in (-1, 1)$, the neural network can only nudge the physics prior within a bounded range $[e^{-\alpha}, e^{+\alpha}]$—preventing wild runaway explosions on out-of-distribution inputs.</li>
+          </ol>
+
+          <h2>3. Enforcing Physical Laws via PyTorch Autograd</h2>
+          <p>
+            Even with a physical backbone, a residual MLP can still learn spurious correlations from noisy sensors—for instance, predicting that stronger wind increases pollution ($\partial \text{PM}_{2.5}/\partial v_{\text{wind}} &gt; 0$) or that battery capacity magically increases with age ($\partial \text{SOH}/\partial t &gt; 0$).
+          </p>
+          <p>
+            Because neural networks are differentiable, PyTorch's <code>autograd.grad</code> lets us compute the exact partial derivative of the model's output with respect to any physical input variable <em>during training</em>, and penalize any region where the sign violates physics:
+          </p>
+          $$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{data}}(\hat{y}, y) + \lambda_{\text{mono}}\,\mathbb{E}\!\left[\mathrm{ReLU}\!\left(\frac{\partial \hat{y}}{\partial v}\right)^2\right]$$
+
+<pre><code>import torch
+import torch.nn.functional as F
+
+def physics_monotonicity_loss(model, x, y_true, col_idx=0, lam_mono=5.0):
+    """Huber data loss + autograd penalty enforcing d(y_hat)/d(x[:, col_idx]) <= 0."""
+    x_req = x.detach().clone().requires_grad_(True)
+    y_hat = model(x_req)
+
+    # Exact partial derivative of predictions w.r.t. input features
+    grad_x = torch.autograd.grad(
+        outputs=y_hat.sum(),
+        inputs=x_req,
+        create_graph=True,
+    )[0]
+
+    # Penalize only positive slopes (violations of dilution / decay law)
+    dy_dv = grad_x[:, col_idx]
+    mono_penalty = torch.mean(F.relu(dy_dv) ** 2)
+
+    data_loss = F.huber_loss(y_hat, y_true)
+    return data_loss + lam_mono * mono_penalty</code></pre>
+
+          <p>
+            As illustrated in Figure 3C, tuning $\lambda_{\text{mono}}$ cuts unphysical predictions several-fold while keeping out-of-sample $R^2$ virtually unchanged—turning a black-box regressor into a physically consistent surrogate ready for counterfactual auditing.
+          </p>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Industrial Physics-AI, Energy Digital Twins &amp; Quantitative Modeling</div>
+            <p>
+              This exact inverse-prior + autograd pattern connects my astrophysics training directly to real-world Scientific ML systems:
+              <br>• <strong>Atmospheric &amp; Battery Physics (<a href="../../projects/pravaah/"><code>PRAVAAH</code></a> &amp; <a href="../../projects/cell-pinn/"><code>CELL-PINN</code></a>):</strong> The identical multiplicative prior + autograd monotonicity loss enforces wind-dilution physics across 4.18M CPCB air-quality hours and Arrhenius thermal decay across NASA lithium-ion battery cells.
+              <br>• <strong>Industrial Digital Twins &amp; Quantitative Modeling:</strong> Whether modeling subsurface flow, energy/grid loads, or weather-driven risk, pairing domain priors with strict out-of-sample validation and honest uncertainty bounds is what separates deployable scientific models from fragile curve fits.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../deep-vision-equivariance-low-snr-imaging/">← Module 2: Deep Vision &amp; Uncertainty</a>
+            <a href="../">Back to Notes Syllabus →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

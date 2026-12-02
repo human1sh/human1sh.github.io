@@ -61,13 +61,13 @@
     <section class="home-section wrap" aria-labelledby="astro-series-heading">
       <div class="home-heading">
         <h2 id="astro-series-heading">Published Subject Modules</h2>
-        <p>Filter by track — <strong>Series I: Astronomical Imaging (6 Parts)</strong> &amp; <strong>Series II: Statistical ML for Astrophysics</strong>.</p>
+        <p>Filter by track — <strong>Series I: Astronomical Imaging (6 Parts)</strong> &amp; <strong>Series II: ML for Astrophysics (3 Modules)</strong>.</p>
       </div>
 
       <div class="filter-bar" data-target=".note-card[data-cats]" role="group" aria-label="Filter notes by subject track">
-        <button class="filter-btn is-active" type="button" data-filter="all">All Notes (7)</button>
+        <button class="filter-btn is-active" type="button" data-filter="all">All Notes (9)</button>
         <button class="filter-btn" type="button" data-filter="series1">Series I: Astro Imaging (6)</button>
-        <button class="filter-btn" type="button" data-filter="series2">Series II: ML for Astro (1)</button>
+        <button class="filter-btn" type="button" data-filter="series2">Series II: ML for Astro (3)</button>
       </div>
 
       <div class="notes-grid">
@@ -207,12 +207,50 @@
           </div>
         </article>
 
+        <article class="note-card" data-cats="series2">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Published · Series II · Module 2</span>
+              <span class="note-meta">Deep Vision &amp; Uncertainty · ~11 min</span>
+            </div>
+            <h3><a href="deep-vision-equivariance-low-snr-imaging/">Deep Vision, Rotational Symmetry &amp; Uncertainty for Low-SNR Imaging</a></h3>
+            <p>
+              MS-level guide to scientific computer vision: flux-conserving losses for PSF sharpening, 8-fold D4 rotational symmetry with free pixel-level uncertainty maps in PyTorch, and temperature-scaled probability calibration (ECE).
+            </p>
+            <div class="tag-row">
+              <span class="tag">Flux-Conserving Loss</span><span class="tag">D4 Symmetry</span><span class="tag">ECE Calibration</span><span class="tag">PyTorch</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <a class="project-story-link" href="deep-vision-equivariance-low-snr-imaging/">Read Module 2 →</a>
+          </div>
+        </article>
+
+        <article class="note-card" data-cats="series2">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Published · Series II · Module 3</span>
+              <span class="note-meta">Bayesian &amp; Physics-ML · ~12 min</span>
+            </div>
+            <h3><a href="bayesian-priors-physics-constrained-surrogates/">Bayesian Priors &amp; Physics-Constrained Neural Surrogates</a></h3>
+            <p>
+              MS-level bridge from Bayesian SED posteriors to Scientific ML: why single χ² point estimates hide physical degeneracies, multiplicative prior × residual hybrids, and enforcing physical derivatives with <code>torch.autograd.grad</code>.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Bayesian Posteriors</span><span class="tag">Hybrid PINNs</span><span class="tag">Autograd Penalty</span><span class="tag">OOD Extrapolation</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <a class="project-story-link" href="bayesian-priors-physics-constrained-surrogates/">Read Module 3 →</a>
+          </div>
+        </article>
+
       </div>
 
       <div class="callout-bridge" style="margin-top: 40px;">
         <div class="callout-bridge-title">From Astrophysics Notes to Applied EO &amp; Scientific ML</div>
         <p>
-          These seven guides document the exact mathematical bridge behind my 2026 engineering systems: PSF calibration and multi-band photometry carry into <a href="../projects/vistar/"><code>VISTAR</code></a> and <a href="../projects/radar-hsi/"><code>RADAR-HSI</code></a>, while Bayesian SED inverse modeling and heteroscedastic calibration carry directly into <a href="../projects/drishti/"><code>DRISHTI</code></a>, <a href="../projects/cell-pinn/"><code>CELL-PINN</code></a>, and <a href="../projects/pravaah/"><code>PRAVAAH</code></a>.
+          These nine guides document the exact mathematical bridge behind my 2026 engineering systems: PSF calibration and multi-band photometry carry into <a href="../projects/vistar/"><code>VISTAR</code></a> and <a href="../projects/radar-hsi/"><code>RADAR-HSI</code></a>, while Bayesian SED inverse modeling, D4 uncertainty, and autograd physical priors carry directly into <a href="../projects/drishti/"><code>DRISHTI</code></a>, <a href="../projects/cell-pinn/"><code>CELL-PINN</code></a>, and <a href="../projects/pravaah/"><code>PRAVAAH</code></a>.
         </p>
       </div>
     </section>
