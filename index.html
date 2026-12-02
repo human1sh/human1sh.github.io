@@ -131,10 +131,9 @@
       </div>
 
       <div class="filter-bar" data-target=".project-card[data-cats]" role="group" aria-label="Filter projects by domain">
-        <button class="filter-btn is-active" type="button" data-filter="all">All (12)</button>
-        <button class="filter-btn" type="button" data-filter="eo">Earth Observation &amp; CV (3)</button>
-        <button class="filter-btn" type="button" data-filter="space">Space &amp; Aerospace (3)</button>
-        <button class="filter-btn" type="button" data-filter="sciml">Scientific ML (5)</button>
+        <button class="filter-btn is-active" type="button" data-filter="all">All (9)</button>
+        <button class="filter-btn" type="button" data-filter="eo">Earth Observation &amp; Space (3)</button>
+        <button class="filter-btn" type="button" data-filter="sciml">Scientific ML (2)</button>
         <button class="filter-btn" type="button" data-filter="astro">Astrophysics &amp; CompSci (4)</button>
       </div>
 
@@ -238,80 +237,8 @@
           </div>
         </article>
 
-        <!-- 6. CHAMP-PV -->
-        <article class="project-card" data-cats="sciml">
-          <a class="project-thumb" href="projects/champ-pv/" aria-label="Open CHAMP-PV project page">
-            <img src="images/projects/champ_pv.webp" alt="CHAMP-PV out-of-distribution aging extrapolation for photovoltaic systems" loading="lazy" />
-          </a>
-          <div class="project-body">
-            <div class="project-kicker-row">
-              <span class="theme-kicker">Scientific ML · Solar Clean Energy</span>
-              <span class="project-domain-pill">2026 · SciML</span>
-            </div>
-            <h3><a href="projects/champ-pv/">CHAMP-PV — Physics-Guided Solar PV Degradation Twin</a></h3>
-            <p>Constrained Hybrid Approach for Modeling Photovoltaics embedding cell thermal/irradiance efficiency &amp; monotonic degradation priors inside a bounded residual MLP.</p>
-            <div class="project-metric">
-              <strong>Benchmarks:</strong> Enables reliable <strong>≥10-year out-of-distribution aging extrapolation</strong> with physics-consistent anomaly detection for inverter fleets.
-            </div>
-            <div class="tag-row">
-              <span class="tag">Solar PV</span><span class="tag">Hybrid PINN</span><span class="tag">Autograd</span><span class="tag">PyTorch</span>
-            </div>
-            <div class="project-foot">
-              <a class="project-story-link" href="projects/champ-pv/">Read story &amp; outcomes →</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 7. GUARD -->
-        <article class="project-card" data-cats="space,sciml">
-          <a class="project-thumb" href="projects/guard/" aria-label="Open GUARD project page">
-            <img src="images/projects/guard.webp" alt="GUARD 1-hour ahead geomagnetic storm Dst forecast timeseries" loading="lazy" />
-          </a>
-          <div class="project-body">
-            <div class="project-kicker-row">
-              <span class="theme-kicker">Space Weather · L1 Telemetry</span>
-              <span class="project-domain-pill">2026 · Space & SciML</span>
-            </div>
-            <h3><a href="projects/guard/">GUARD — Geomagnetic Storm (Dst) Nowcasting</a></h3>
-            <p>1h-ahead geomagnetic storm index predictor using ballistic L1 solar-wind delay alignment, magnetospheric coupling terms (Akasofu, Newell, Burton), dilated TCN–LSTM &amp; storm loss.</p>
-            <div class="project-metric">
-              <strong>Benchmarks:</strong> Reaches <strong>R² = 0.845</strong> (r = 0.920) on real NOAA DSCOVR/ACE &amp; OMNI telemetry while preserving ring-current decay physics.
-            </div>
-            <div class="tag-row">
-              <span class="tag">TCN–LSTM</span><span class="tag">NOAA L1</span><span class="tag">Burton ODE</span><span class="tag">PyTorch</span>
-            </div>
-            <div class="project-foot">
-              <a class="project-story-link" href="projects/guard/">Read story &amp; outcomes →</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8. SPARTA -->
-        <article class="project-card" data-cats="space,sciml">
-          <a class="project-thumb" href="projects/sparta/" aria-label="Open SPARTA project page">
-            <img src="images/projects/sparta.webp" alt="SPARTA ROC and calibration curves for LEO conjunction collision risk" loading="lazy" />
-          </a>
-          <div class="project-body">
-            <div class="project-kicker-row">
-              <span class="theme-kicker">Space Situational Awareness · Astrodynamics</span>
-              <span class="project-domain-pill">2026 · Space & SciML</span>
-            </div>
-            <h3><a href="projects/sparta/">SPARTA — LEO Conjunction Risk &amp; Ephemeris PINN</a></h3>
-            <p>Spacecraft Physics &amp; Astrodynamic Risk Trajectory Assessment combining residual networks, autograd collision-monotonicity constraints (∂P/∂r<sub>miss</sub> ≤ 0), and L-BFGS calibration.</p>
-            <div class="project-metric">
-              <strong>Benchmarks:</strong> Achieves <strong>0.9818 ROC-AUC</strong> and <strong>0.011 ECE</strong> calibrated probability estimates for orbital collision avoidance screening.
-            </div>
-            <div class="tag-row">
-              <span class="tag">Astrodynamics</span><span class="tag">PINNs</span><span class="tag">Calibration</span><span class="tag">PyTorch</span>
-            </div>
-            <div class="project-foot">
-              <a class="project-story-link" href="projects/sparta/">Read story &amp; outcomes →</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 9. DRISHTI -->
-        <article class="project-card" data-cats="eo,space">
+        <!-- 6. DRISHTI -->
+        <article class="project-card" data-cats="eo">
           <a class="project-thumb" href="projects/drishti/" aria-label="Open DRISHTI project page">
             <img src="images/projects/drishti.webp" alt="DRISHTI Chandrayaan-2 OHRC hazard segmentation and A* rover routing" loading="lazy" />
           </a>
@@ -450,7 +377,7 @@
           <div>
             <div class="timeline-title">Independent Researcher — Scientific ML &amp; Computer Vision</div>
             <div class="timeline-org">Self-directed R&amp;D · Nagpur, India</div>
-            <p class="timeline-desc">Finalizing first-author <em>Astronomical Journal</em> manuscript while building applied Earth-observation, space-autonomy, and physics-constrained ML systems (<code>VISTAR</code>, <code>DRISHTI</code>, <code>SPARTA</code>, <code>GUARD</code>, <code>CHAMP-PV</code>, <code>PRAVAAH</code>, <code>RADAR-HSI</code>, <code>CELL-PINN</code>) from scratch with ONNX/C++17 deployment, Docker, and leak-free validation.</p>
+            <p class="timeline-desc">Finalizing first-author <em>Astronomical Journal</em> manuscript while building applied Earth-observation, space-autonomy, and physics-constrained ML systems (<code>VISTAR</code>, <code>DRISHTI</code>, <code>PRAVAAH</code>, <code>RADAR-HSI</code>, <code>CELL-PINN</code>) from scratch with ONNX/C++17 deployment, Docker, and leak-free validation.</p>
           </div>
         </li>
         <li>
