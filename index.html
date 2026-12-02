@@ -141,26 +141,26 @@
 
         
         
-        <!-- 1. CELL-PINN -->
+        <!-- 1. PRAVAAH -->
         <article class="project-card" data-cats="sciml">
-          <a class="project-thumb" href="projects/cell-pinn/" aria-label="Open CELL-PINN project page">
-            <img src="images/projects/cell_pinn.webp" alt="CELL-PINN out-of-distribution EOL extrapolation on NASA Ames 18650 cells" loading="lazy" />
+          <a class="project-thumb" href="projects/pravaah/" aria-label="Open PRAVAAH project page">
+            <img src="images/projects/pravaah.webp" alt="PRAVAAH NCAP 2024 meteorology-normalized PM2.5 audit across 73 CPCB stations" loading="lazy" />
           </a>
           <div class="project-body">
             <div class="project-kicker-row">
-              <span class="theme-kicker">Scientific ML · Energy Digital Twin</span>
-              <span class="project-domain-pill">Jan 2026 – Present · SciML</span>
+              <span class="theme-kicker">Scientific ML · Environmental Physics</span>
+              <span class="project-domain-pill">Dec 2026 · SciML</span>
             </div>
-            <h3><a href="projects/cell-pinn/">CELL-PINN — Li-ion Battery SOH &amp; EOL Extrapolation</a></h3>
-            <p>Causal physics-constrained SOH &amp; 80% End-of-Life digital twin across 16 NASA Ames 18650 cells (1,789 cycles at 4–43 °C), coupling Arrhenius fade laws with autograd monotonicity.</p>
+            <h3><a href="projects/pravaah/">PRAVAAH — Atmospheric Dispersion &amp; NCAP Compliance PINN</a></h3>
+            <p>Physics-Regularized Atmospheric &amp; Aerosol Hybrid modeling 3.35M CPCB station-hours (2019–2024, 73 stations) with an algebraic box dispersion prior &amp; wind-dilution autograd penalty.</p>
             <div class="project-metric">
-              <strong>Benchmarks:</strong> <strong>~4× lower EOL error</strong> vs. HistGBR (8.9 vs. 35.0 cycles), <strong>0.00% physics violations</strong>, <strong>4.81× C++17 ONNX</strong> speedup, Docker + CI.
+              <strong>Benchmarks:</strong> Cuts monotonicity violations <strong>11.3×</strong> (19.1% → 1.69%), unseen-station <strong>9.5×</strong> (10.3% → 1.09%), and <strong>3.45× ONNX FP32</strong> speedup (0.153 ms).
             </div>
             <div class="tag-row">
-              <span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker</span><span class="tag">FastAPI</span>
+              <span class="tag">CPCB 3.35M</span><span class="tag">SciML</span><span class="tag">ONNX FP32/INT8</span><span class="tag">pytest</span>
             </div>
             <div class="project-foot">
-              <a class="project-story-link" href="projects/cell-pinn/">Read story &amp; outcomes →</a>
+              <a class="project-story-link" href="projects/pravaah/">Read story &amp; outcomes →</a>
             </div>
           </div>
         </article>
@@ -173,7 +173,7 @@
           <div class="project-body">
             <div class="project-kicker-row">
               <span class="theme-kicker">Earth Observation · Maritime CV</span>
-              <span class="project-domain-pill">Jan 2026 – Present · EO & CV</span>
+              <span class="project-domain-pill">2026 · EO & CV</span>
             </div>
             <h3><a href="projects/radar-hsi/">RADAR-HSI — Maritime Domain Awareness &amp; Spectral Unmixing</a></h3>
             <p>All-weather sovereign maritime monitoring fusing ISRO EOS-04 Dual-Pol SAR (20 m) with EOS-06 OCM-3 10-band VNIR across Mumbai (3,255 km²) and zero-shot Andaman (2,474 km²).</p>
@@ -189,26 +189,26 @@
           </div>
         </article>
 
-        <!-- 3. PRAVAAH -->
+        <!-- 3. CELL-PINN -->
         <article class="project-card" data-cats="sciml">
-          <a class="project-thumb" href="projects/pravaah/" aria-label="Open PRAVAAH project page">
-            <img src="images/projects/pravaah.webp" alt="PRAVAAH NCAP 2024 meteorology-normalized PM2.5 audit across 73 CPCB stations" loading="lazy" />
+          <a class="project-thumb" href="projects/cell-pinn/" aria-label="Open CELL-PINN project page">
+            <img src="images/projects/cell_pinn.webp" alt="CELL-PINN out-of-distribution EOL extrapolation on NASA Ames 18650 cells" loading="lazy" />
           </a>
           <div class="project-body">
             <div class="project-kicker-row">
-              <span class="theme-kicker">Scientific ML · Environmental Physics</span>
-              <span class="project-domain-pill">2026 (2024 Data Audit) · SciML</span>
+              <span class="theme-kicker">Scientific ML · Energy Digital Twin</span>
+              <span class="project-domain-pill">2026 · SciML</span>
             </div>
-            <h3><a href="projects/pravaah/">PRAVAAH — Atmospheric Dispersion &amp; NCAP Compliance PINN</a></h3>
-            <p>Physics-Regularized Atmospheric &amp; Aerosol Hybrid modeling 3.35M CPCB station-hours (2019–2024, 73 stations) with an algebraic box dispersion prior &amp; wind-dilution autograd penalty.</p>
+            <h3><a href="projects/cell-pinn/">CELL-PINN — Li-ion Battery SOH &amp; EOL Extrapolation</a></h3>
+            <p>Causal physics-constrained SOH &amp; 80% End-of-Life digital twin across 16 NASA Ames 18650 cells (1,789 cycles at 4–43 °C), coupling Arrhenius fade laws with autograd monotonicity.</p>
             <div class="project-metric">
-              <strong>Benchmarks:</strong> Cuts monotonicity violations <strong>11.3×</strong> (19.1% → 1.69%), unseen-station <strong>9.5×</strong> (10.3% → 1.09%), and <strong>3.45× ONNX FP32</strong> speedup (0.153 ms).
+              <strong>Benchmarks:</strong> <strong>~4× lower EOL error</strong> vs. HistGBR (8.9 vs. 35.0 cycles), <strong>0.00% physics violations</strong>, <strong>4.81× C++17 ONNX</strong> speedup, Docker + CI.
             </div>
             <div class="tag-row">
-              <span class="tag">CPCB 3.35M</span><span class="tag">SciML</span><span class="tag">ONNX FP32/INT8</span><span class="tag">pytest</span>
+              <span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker</span><span class="tag">FastAPI</span>
             </div>
             <div class="project-foot">
-              <a class="project-story-link" href="projects/pravaah/">Read story &amp; outcomes →</a>
+              <a class="project-story-link" href="projects/cell-pinn/">Read story &amp; outcomes →</a>
             </div>
           </div>
         </article>
