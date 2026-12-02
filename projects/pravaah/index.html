@@ -54,8 +54,8 @@
         <h1 class="project-page-title">PRAVAAH</h1>
         <p class="project-page-subtitle">Physics-Regularized Atmospheric &amp; Aerosol Hybrid on 3.35M Indian CPCB Sensor-Hours</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Nov 2024 – Dec 2026</span>
-          <span><strong>Context:</strong> Independent SciML Investigation</span>
+          <span><strong>Timeline:</strong> Built 2026 (Dec 2026 Release · 2019–2024 NCAP Audit)</span>
+          <span><strong>Context:</strong> Independent SciML &amp; Clean-Air Policy Audit</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/PRAVAAH" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -71,45 +71,41 @@
       <div class="wrap">
         <figure class="project-lead-figure">
           <img src="../../images/projects/pravaah.webp" alt="PRAVAAH primary diagnostic figure" />
-          <figcaption>NCAP 2024 meteorology-normalized PM2.5 audit isolating true emission changes from favorable wind dispersion across 73 CPCB stations.</figcaption>
+          <figcaption>NCAP 2024 meteorology-normalized PM2.5 audit isolating true emission shifts from wind luck across Pune, Nagpur, and Delhi-NCR (73 CPCB stations).</figcaption>
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <p><strong>The problem:</strong> Raw urban PM2.5 averages mislead clean-air audits—a favorable winter breeze looks like a policy victory, while unconstrained neural networks and boosted trees routinely learn unphysical shortcuts where higher wind speeds somehow concentrate pollution.</p>
+            <p><strong>What I built:</strong> Using 3.35 million real hourly sensor records across 73 Indian stations, PRAVAAH embeds an algebraic ventilation-dilution backbone inside an autograd monotonicity constraint (<code>∂PM2.5/∂v_wind ≤ 0</code>), cutting physics violations 11.3× and separating genuine 2019–2024 NCAP emission trends from weather luck across Pune, Nagpur, and Delhi-NCR.</p>
+            <p><strong>The bottom line:</strong> Policy performance shifts under weather normalization—Pune drops below India’s 40 µg/m³ annual limit on raw readings (37.56 µg/m³) largely with wind help (39.88 µg/m³ normalized), Nagpur sits in the middle ground (47.83 observed vs. 49.06 normalized), and Delhi-NCR stays flat near ~102 µg/m³ despite 24,915 GRAP-IV severe hours.</p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
-          <!-- =========================================================================
-               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: What motivated building a clean-air physics PINN specifically on Indian CPCB stations across Delhi-NCR, Nagpur, and Pune?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>Growing up between Nagpur and Pune while seeing annual winter air-quality headlines across Delhi-NCR made me wonder how much year-over-year PM2.5 variation reflects genuine emission policy progress versus sheer wind luck. Originally prototyped under the codebase VAYU-PINN and later unified as PRAVAAH, this project applies the inverse physical-prior mindset from IIT Indore spectral modeling to 3.35 million real hourly 2019–2024 CPCB CAAQM sensor records.</p>
+            <p>Growing up between Nagpur and Pune while watching Delhi-NCR disappear into winter smog every November made me skeptical of headline air-quality scorecards. When India’s five-year National Clean Air Programme (NCAP, 2019–2024) and Swachh Vayu Survekshan rankings began reporting city-by-city PM2.5 improvements, I wanted to test a basic physical question across three contrasting cities: one crossing India’s 40 µg/m³ annual compliance mark on paper (Pune), one caught in the transitional middle ground (Nagpur), and one requiring structural emission reductions (Delhi-NCR). How much of each city’s change came from cleaner air versus favorable wind dispersion? Built in 2026 (prototyped internally under VAYU-PINN and released as PRAVAAH), this audit streams 3.35 million real hourly 2019–2024 CPCB CAAQM sensor records to separate policy signal from meteorology.</p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Rather than chasing an artificial accuracy win on noisy municipal sensors, I asked a cleaner scientific question: when standard boosted trees or neural nets learn spurious correlations, do they violate basic atmospheric dilution (predicting higher wind speed somehow concentrates PM2.5)? Coupling a simple algebraic ventilation-dilution box backbone with an autograd partial-derivative constraint (∂PM2.5/∂v_wind ≤ 0) forced the model to behave physically even on unseen stations and held-out 2024 winters.</p>
-          
+          <p>Chasing raw R² on municipal air sensors misses the actual scientific failure mode: on noisy tabular weather logs, unconstrained gradient-boosted trees and neural nets frequently predict higher PM2.5 when wind speed picks up. Drawing directly on the physical-prior inverse-modeling intuition from my IIT Indore spectroscopy work—and extending the exact algebraic-prior × bounded residual + autograd architecture validated in sibling model <a href="../cell-pinn/">CELL-PINN</a>—I coupled a deterministic ventilation-dilution box backbone with an exponential humidity-gated residual (<code>exp(1.2 · tanh(MLP_res(x)))</code>) and penalized positive wind gradients (<code>∂PM2.5/∂v_wind ≤ 0</code>) via autograd. Even when tested on completely unseen winter years and held-out CPCB stations, the constraint preserved physical dilution rather than memorizing spurious station quirks.</p>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Real National Telemetry</div><div class="story-metric-val"><strong>3.35M hourly records</strong> across <strong>73 CPCB stations</strong> (Delhi-NCR, Nagpur, Pune, 2019–2024).</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Physical Violation Cut</div><div class="story-metric-val">Reduced wind-dilution monotonicity violations <strong>11.3×</strong> on 2024 temporal OOD (19.1% → 1.69%) &amp; <strong>9.5×</strong> on unseen stations.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Honest Temporal Accuracy</div><div class="story-metric-val">Maintained competitive R² = <strong>0.488</strong> on noisy real 2024 out-of-sample hours while remaining lightweight.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Edge Export Footprint</div><div class="story-metric-val">Quantized ONNX FP32 (<strong>3.45×</strong> speedup, 0.153 ms, 35.6 KB) &amp; INT8 (23.6 KB) supporting NCAP 2024 audits.</div></div>
-          </div>
+          <ul>
+            <li><strong>National Sensor Scale:</strong> Streamed <strong>3.35M hourly IST records</strong> across <strong>73 CPCB CAAQM stations</strong> (54 modeling-eligible stations; 2.25M paired PM2.5 + wind hours across 2019–2024) using Parquet row-group pushdown (737 MB vs. 2.98 GB uncompressed).</li>
+            <li><strong>Physics Fidelity on Out-of-Sample Winters:</strong> Cut wind-dilution monotonicity violations <strong>11.3×</strong> on temporal 2024 test hours (19.1% → 1.69%, compared to 16.1% for HistGBR) and <strong>9.5×</strong> on unseen held-out stations (10.3% → 1.09%, vs. 9.7% HistGBR), while maintaining competitive noisy-telemetry accuracy (R² = <strong>0.488</strong>, MAE 37.4 µg/m³ vs. 38.4 µg/m³ HistGBR).</li>
+            <li><strong>Three-City NCAP (2019–2024) Counterfactual Audit:</strong> Counterfactual weather normalization exposes how meteorology masks true progress—<strong>Pune</strong> falls to 37.56 µg/m³ observed vs. <strong>39.88 µg/m³</strong> normalized (−2.32 µg/m³ weather assist over 2019–2023 baseline 41.55; 96 GRAP-IV hours); <strong>Nagpur</strong> stays non-compliant at 47.83 µg/m³ observed vs. <strong>49.06 µg/m³</strong> normalized (−1.24 µg/m³ weather assist, 36 GRAP-IV hours); and <strong>Delhi-NCR</strong> shows 99.56 µg/m³ observed vs. <strong>102.25 µg/m³</strong> normalized (entire −2.70 µg/m³ apparent dip attributable to wind, with <strong>24,915</strong> GRAP-IV hours above 250 µg/m³).</li>
+            <li><strong>Edge-Ready Export:</strong> Compiled cleanly to quantized <strong>ONNX FP32</strong> (0.153 ms latency, <strong>3.45×</strong> faster than PyTorch’s 0.527 ms, 35.6 KB) and <strong>INT8</strong> (23.6 KB, R² drift −0.0002, +0.007 µg/m³).</li>
+          </ul>
 
-          <!-- =========================================================================
-               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>Renamed from VAYU-PINN to PRAVAAH after deliberately deciding against redundant toy benchmarks—keeping only physically meaningful, societal-impact projects on my profile.</p>
+            <p>Two caveats in the CPCB telemetry taught me more than any benchmark table. First, Pune’s margin under the 40 µg/m³ NAAQS threshold is only 0.12 µg/m³ after weather normalization, and 73.9% of Pune’s raw station rows lacked active wind sensors—so paper compliance rests on fragile assumptions. Second, Nagpur’s jump from 42.21 µg/m³ (2019–2023) to 49.06 µg/m³ normalized (2024) cannot be blamed solely on worsening emissions: Nagpur expanded from 1 CPCB monitor in 2019–2022 to 4 stations in 2023–2024, changing what the city average actually samples. Auditing missingness and instrumentation shifts is as critical in Scientific ML as the differential equation itself.</p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Connects atmospheric radiative/sensor uncertainty directly with my Earth observation work across VISTAR and RADAR-HSI.</p>
+          <p>PRAVAAH caps the 2026 portfolio arc—bringing physical priors, out-of-distribution honesty, and sensor-aware uncertainty together across battery electrochemistry (<a href="../cell-pinn/">CELL-PINN</a>), maritime radar interference (<a href="../radar-hsi/">RADAR-HSI</a>), and urban atmospheric policy.</p>
 
           <div class="chapter-nav">
             <a href="../../#projects">← All Projects</a>
