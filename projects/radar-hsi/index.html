@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RADAR-HSI — Himanshu Bhisikar</title>
+  <meta name="description" content="All-Weather Maritime Monitoring &amp; Coastal Spectral Unmixing — Dual-Polarization Sentinel-1 SAR &amp; OCM-3 Hyperspectral Fusion with ONNX Edge Deployment">
+  <meta name="author" content="Himanshu Bhisikar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark">HB</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
+        <div class="theme-kicker">Earth Observation &amp; CV · Multimodal SAR + Edge</div>
+        <h1 class="project-page-title">RADAR-HSI</h1>
+        <p class="project-page-subtitle">All-Weather Maritime Monitoring &amp; Coastal Spectral Unmixing — Dual-Polarization Sentinel-1 SAR &amp; OCM-3 Hyperspectral Fusion with ONNX Edge Deployment</p>
+        <div class="project-cta-row">
+          <a class="button" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button-outline" href="../../#projects">All Projects</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Earth Observation &amp; CV</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        
+        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <article class="readme-body">
+          <h1>RADAR-HSI — Radar Anomaly, Dark-vessel &amp; AIS Reconnaissance · Hyperspectral Sea Intelligence</h1>
+<div class="badge-row"><a href="https://www.python.org/"><img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-blue.svg"></a>
+<a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-ee4c2c.svg"></a>
+<a href="https://onnxruntime.ai/"><img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX%20Runtime-FP32%20%2B%20INT8%20Guardrail-005ced.svg"></a>
+<a href="https://github.com/human1sh/RADAR-HSI/blob/main/tests/" target="_blank" rel="noopener noreferrer"><img alt="Tests" src="https://img.shields.io/badge/pytest-16%20passed-brightgreen.svg"></a>
+<a href="https://github.com/human1sh/RADAR-HSI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a></div>
+<p><strong>RADAR-HSI</strong> (<strong>R</strong>adar <strong>A</strong>nomaly, <strong>D</strong>ark-vessel &amp; <strong>A</strong>IS <strong>R</strong>econnaissance — <strong>H</strong>yperspectral <strong>S</strong>ea <strong>I</strong>ntelligence) is a 100% Indian, multi-sensor <strong>Maritime Domain Awareness (MDA)</strong> and <strong>coastal ocean-color spectroscopy</strong> pipeline modeled after the Indian Navy's <strong>Information Fusion Centre – Indian Ocean Region (IFC-IOR)</strong> workflow. It fuses <strong>ISRO EOS-04 Dual-Pol C-Band SAR (<code>MRS L2B</code>, <code>HH/HV</code>, <code>18 m</code> -&gt; <code>20 m</code> UTM grid)</strong> with <strong>ISRO EOS-06 Oceansat-3 10-Band VNIR Spectroscopy (<code>OCM-3 L2C-RRS</code>, <code>412–710 nm</code>, <code>360 m</code>)</strong> and official ISRO <strong><code>L2C-CHL</code> / <code>L2C-TSM</code></strong> geophysical products across <strong>Mumbai / Arabian Sea (Western Naval Command)</strong> and zero-shot over <strong>Andaman &amp; Nicobar / Malacca Approach (ANC)</strong>.</p>
+<ul>
+<li><strong>Operational Brief (IFC-IOR / Maritime Security):</strong> <a href="https://github.com/human1sh/RADAR-HSI/blob/main/outputs/reports/MARITIME_BRIEF.md" target="_blank" rel="noopener noreferrer">outputs/reports/MARITIME_BRIEF.md</a></li>
+<li><strong>Technical Ablation &amp; Verification Report:</strong> <a href="https://github.com/human1sh/RADAR-HSI/blob/main/outputs/reports/REPORT_TECHNICAL.md" target="_blank" rel="noopener noreferrer">outputs/reports/REPORT_TECHNICAL.md</a></li>
+<li><strong>Learning Guides (<code>113</code> pages total, LaTeX + Compiled PDFs):</strong></li>
+<li><a href="https://github.com/human1sh/RADAR-HSI/blob/main/docs/feynman_guide/RADAR_HSI_Feynman_Guide.pdf" target="_blank" rel="noopener noreferrer">RADAR-HSI Feynman-Style Guide (72 pages, PDF)</a> — Zero-jargon intuition-first guide with analogies, by-hand calculations, real Bhoonidhi pitfalls, all 9 figures embedded, zero-shot Andaman audit, symbol translator, self-check answer key, and a verbatim annotated walkthrough of the core <code>src/</code> modules.</li>
+<li><a href="https://github.com/human1sh/RADAR-HSI/blob/main/docs/first_principles_guide/RADAR_HSI_First_Principles_Guide.pdf" target="_blank" rel="noopener noreferrer">RADAR-HSI First-Principles Guide (41 pages, PDF)</a> — Graduate-level derivations (EOS-04 radiometry, Bragg damping, OS-CFAR, SAR azimuth Doppler shift, continuum removal, VCA/FISTA-FCLS, RX/ACE GLRT, Spectral Transformer + ONNX), formal proofs appendix, mathematical code walkthrough, and a 22-question Pixxel/GalaxEye/ISRO/TRDDC interview bank.</li>
+</ul>
+<hr>
+<h2>Architecture Overview</h2>
+<pre><code class="language-text">ISRO Bhoonidhi STAC (Online=&quot;Y&quot; CQL2)
+ ├── EOS-04 SAR MRS L2B (HH / HV, K_cal from product.xml) ──► Windowed UTM (20 m)
+ │      ├── CA-CFAR &amp; OS-CFAR + DualPolVesselCNN (~45K) ──► Verified Fleet + AIS Doppler-Hungarian Stress Test
+ │      └── SAR Dark-Spot Detector + Bragg Wind-Calm Gate ──┐
+ │                                                          ├──► Multi-Sensor Pollution Gate (GeoJSON Alerts)
+ └── EOS-06 OCM-3 L2C (10-Band RRS 412–710 nm + CHL + TSM) ─┘──► UTM (360 m, 5×5 Leak-Free Macro-Blocks)
+        ├── Spatially Adaptive Local Destriping (W=31) + Convex-Hull Continuum Removal + FLH/Turbidity
+        ├── VCA+FCLS vs. PhysicsUnmixingAE (ANC + ASC) ──► Validated vs. ISRO L2C-CHL &amp; L2C-TSM
+        ├── RX (Reed-Xiaoli) / ACE / AE Reconstruction Anomaly Detection
+        └── MaritimeSpectralTransformer + Differentiable Band Selector ──► ONNX FP32/INT8 Edge Deployment
+</code></pre>
+<hr>
+<h2>1. Sovereign Multi-Sensor Datasets &amp; Leak-Free Splits</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">AOI</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: center;">UTM CRS</th>
+<th style="text-align: center;">SAR Grid (<code>20 m</code>)</th>
+<th style="text-align: center;">OCM-3 Grid (<code>360 m</code>)</th>
+<th style="text-align: center;">Joint Valid Ocean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>mumbai_arabian_sea</code></strong> <em>(Western Naval Command)</em></td>
+<td style="text-align: left;">Train / Val / Test</td>
+<td style="text-align: center;"><code>EPSG:32643</code></td>
+<td style="text-align: center;"><code>5040 × 5328</code></td>
+<td style="text-align: center;"><code>280 × 296 × 10</code></td>
+<td style="text-align: center;"><strong><code>3,255.41 km²</code></strong> (<code>30.31%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>andaman_malacca</code></strong> <em>(Andaman &amp; Nicobar Command)</em></td>
+<td style="text-align: left;">Zero-Shot Held-Out</td>
+<td style="text-align: center;"><code>EPSG:32646</code></td>
+<td style="text-align: center;"><code>7182 × 5994</code></td>
+<td style="text-align: center;"><code>399 × 333 × 10</code></td>
+<td style="text-align: center;"><strong><code>2,473.84 km²</code></strong> (<code>14.37%</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>OCM-3 Wavelengths (<code>L2C-RRS</code>):</strong> <code>[412, 443, 490, 510, 555, 566, 620, 670, 681, 710]</code> nm (<code>10</code> ocean-color bands parsed from <code>BAND.nc</code>).</li>
+<li><strong>Leak-Free Partitioning:</strong> Disjoint <code>5 × 5</code> spatial macro-blocks stratified across the coastal-to-offshore gradient (<code>60%</code> train / <code>20%</code> val / <code>20%</code> test) with patch guard-band isolation.</li>
+</ul>
+<figure class="readme-figure"><img src="../../images/projects/readme/radar-hsi/01_aoi_multimodal_overview.webp" alt="Mumbai Multi-Sensor Overview" loading="lazy"><figcaption>Mumbai Multi-Sensor Overview</figcaption></figure>
+<hr>
+<h2>2. Dual-Pol SAR Vessel Detection &amp; Controlled AIS Stress Test (<code>mumbai_arabian_sea</code>)</h2>
+<ul>
+<li><strong>CFAR &amp; Deep Verification:</strong> <code>CA-CFAR</code> flagged <code>171</code> triggers (<code>5.25</code> / 100 km²), <code>OS-CFAR</code> flagged <code>141</code> candidates (<code>4.33</code> / 100 km²), and <code>DualPolVesselCNN</code> verified <strong><code>99</code> vessel hulls</strong> (<code>3.04</code> / 100 km²) with <strong><code>Accuracy = 93.98%</code></strong>, <strong><code>Precision = 100.00%</code></strong>, <strong><code>Recall = 88.64%</code></strong>, <strong><code>F1 = 0.9398</code></strong>, and <strong><code>ROC-AUC = 0.9685</code></strong> on held-out spatial blocks.</li>
+<li><strong>Doppler-Compensated AIS Correlation Stress Test:</strong> Over the <code>99</code> verified real SAR hulls (with controlled moving-target azimuth Doppler shifts and <code>8%</code> spoofed ghost AIS pings):</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Matching Strategy</th>
+<th style="text-align: center;">Dark-Vessel Precision</th>
+<th style="text-align: center;">Dark-Vessel Recall</th>
+<th style="text-align: center;">Dark-Vessel F1</th>
+<th style="text-align: center;">False-Dark Rate (↓)</th>
+<th style="text-align: center;">Spoof-Ping Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Naive Nearest-Neighbor (Uncompensated)</strong></td>
+<td style="text-align: center;">0.2319</td>
+<td style="text-align: center;">0.8889</td>
+<td style="text-align: center;">0.3678</td>
+<td style="text-align: center;">0.6543</td>
+<td style="text-align: center;">0.1356</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Doppler-Compensated Hungarian</strong></td>
+<td style="text-align: center;"><strong>1.0000</strong></td>
+<td style="text-align: center;"><strong>1.0000</strong></td>
+<td style="text-align: center;"><strong>1.0000</strong></td>
+<td style="text-align: center;"><strong>0.0000</strong></td>
+<td style="text-align: center;"><strong>1.0000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">SAR CFAR vs. Dual-Pol CNN</th>
+<th style="text-align: center;">Dark-Vessel AIS Correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img src="../../images/projects/readme/radar-hsi/02_sar_cfar_vs_cnn_vessels.webp" alt="SAR Vessel Detection" loading="lazy"></td>
+<td style="text-align: center;"><img src="../../images/projects/readme/radar-hsi/03_dark_vessel_ais_correlation.webp" alt="SAR-AIS Correlation" loading="lazy"></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>3. OCM-3 Spectroscopy, Physics-Constrained Unmixing &amp; Slick Physics Gate</h2>
+<ul>
+<li><strong>Unmixing vs. Official ISRO <code>L2C-CHL</code> &amp; <code>L2C-TSM</code> (Held-Out Test Blocks):</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Unmixing Engine</th>
+<th style="text-align: center;">Recon RMSE (↓)</th>
+<th style="text-align: center;">SAD (rad, ↓)</th>
+<th style="text-align: center;">Max CHL Pearson <code>r</code></th>
+<th style="text-align: center;">Max CHL Spearman <code>ρ</code></th>
+<th style="text-align: center;">Max TSM Pearson <code>r</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>VCA + FCLS</strong> <em>(Simplex Classical)</em></td>
+<td style="text-align: center;"><strong>0.00016</strong></td>
+<td style="text-align: center;"><strong>0.1064</strong></td>
+<td style="text-align: center;"><strong>0.777</strong> (<code>R² = 0.604</code>)</td>
+<td style="text-align: center;"><strong>0.750</strong></td>
+<td style="text-align: center;"><strong>0.155</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PhysicsUnmixingAE</strong> <em>(Softmax ANC+ASC)</em></td>
+<td style="text-align: center;">0.00064</td>
+<td style="text-align: center;">0.4396</td>
+<td style="text-align: center;">-0.516 (<code>R² = 0.267</code>)</td>
+<td style="text-align: center;">-0.385</td>
+<td style="text-align: center;">0.144</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Spectral Anomaly &amp; Oil-Slick Physics Gate:</strong></li>
+<li>Mumbai OCM-3 anomaly ROC-AUC: <strong><code>RX = 0.8162</code></strong>, <strong><code>ACE = 0.8731</code></strong>, <strong><code>AE Reconstruction = 0.7584</code></strong>.</li>
+<li>On Mumbai, <code>2</code> SAR dark-spot depressions passed both the Bragg wind-calm gate and OCM-3 algal/FLH gate as verified pollution alerts; on Andaman (<code>42</code> dark spots), the Bragg gate rejected <strong><code>31</code> low-wind calm-sea lookalikes</strong>, retaining <strong><code>11</code> verified slick alerts</strong>.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Continuum Removal &amp; Marine Indices</th>
+<th style="text-align: center;">Unmixing vs. ISRO CHL / TSM</th>
+<th style="text-align: center;">Multi-Sensor Oil-Slick Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img src="../../images/projects/readme/radar-hsi/04_ocm3_continuum_and_indices.webp" alt="OCM-3 Spectroscopy" loading="lazy"></td>
+<td style="text-align: center;"><img src="../../images/projects/readme/radar-hsi/05_spectral_unmixing_vs_isro_gt.webp" alt="Spectral Unmixing" loading="lazy"></td>
+<td style="text-align: center;"><img src="../../images/projects/readme/radar-hsi/06_multimodal_oil_slick_gate.webp" alt="Slick Gate" loading="lazy"></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>4. Spectral-Spatial Transformer, Band Pruning &amp; ONNX Edge Deployment</h2>
+<ul>
+<li><strong>Onboard Downlink Compression Ablation (<code>MaritimeSpectralTransformer</code>):</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Band Subset</th>
+<th style="text-align: left;">Selected Wavelengths (nm)</th>
+<th style="text-align: center;">Test Accuracy</th>
+<th style="text-align: center;">Kappa (<code>κ</code>)</th>
+<th style="text-align: center;">Macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>All 10 Bands</strong></td>
+<td style="text-align: left;"><code>412–710</code> nm</td>
+<td style="text-align: center;">91.50%</td>
+<td style="text-align: center;">0.8298</td>
+<td style="text-align: center;">0.9141</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Top-8 Learned</strong></td>
+<td style="text-align: left;"><code>412, 443, 490, 510, 555, 566, 620, 670</code></td>
+<td style="text-align: center;"><strong>91.60%</strong></td>
+<td style="text-align: center;"><strong>0.8319</strong></td>
+<td style="text-align: center;"><strong>0.9152</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Top-6 Learned</strong> <em>(40% bandwidth cut)</em></td>
+<td style="text-align: left;"><code>412, 443, 490, 510, 555, 620</code></td>
+<td style="text-align: center;"><strong>91.56%</strong></td>
+<td style="text-align: center;"><strong>0.8300</strong></td>
+<td style="text-align: center;"><strong>0.9145</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Top-6 Uniform</strong> <em>(baseline)</em></td>
+<td style="text-align: left;"><code>412, 443, 510, 566, 670, 710</code></td>
+<td style="text-align: center;">58.58%</td>
+<td style="text-align: center;">0.2265</td>
+<td style="text-align: center;">0.5814</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Top-4 Learned</strong></td>
+<td style="text-align: left;"><code>412, 443, 490, 510</code></td>
+<td style="text-align: center;">43.45%</td>
+<td style="text-align: center;">0.0111</td>
+<td style="text-align: center;">0.3770</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>ONNX Runtime CPU Edge Benchmark (<code>&lt;= 0.02</code> F1 Drift Guardrail):</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Runtime</th>
+<th style="text-align: center;">Mean Latency (ms)</th>
+<th style="text-align: center;">Throughput (FPS)</th>
+<th style="text-align: center;">Size (KB)</th>
+<th style="text-align: center;">F1</th>
+<th style="text-align: center;"><code>|Δ F1|</code></th>
+<th style="text-align: center;">Guardrail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>DualPolVesselCNN</code></td>
+<td style="text-align: left;">PyTorch FP32</td>
+<td style="text-align: center;">0.77</td>
+<td style="text-align: center;">1,300</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">0.9398</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">baseline</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DualPolVesselCNN</code></td>
+<td style="text-align: left;"><strong>ONNX FP32</strong></td>
+<td style="text-align: center;"><strong>0.13</strong></td>
+<td style="text-align: center;"><strong>7,886</strong></td>
+<td style="text-align: center;">164.9</td>
+<td style="text-align: center;">0.9398</td>
+<td style="text-align: center;"><strong>0.00000</strong></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DualPolVesselCNN</code></td>
+<td style="text-align: left;">ONNX INT8</td>
+<td style="text-align: center;">0.77</td>
+<td style="text-align: center;">1,293</td>
+<td style="text-align: center;"><strong>54.7</strong></td>
+<td style="text-align: center;">0.9398</td>
+<td style="text-align: center;"><strong>0.00000</strong></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MaritimeSpectralTransformer</code></td>
+<td style="text-align: left;">PyTorch FP32</td>
+<td style="text-align: center;">1.08</td>
+<td style="text-align: center;">924</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">0.9141</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">baseline</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MaritimeSpectralTransformer</code></td>
+<td style="text-align: left;">ONNX FP32</td>
+<td style="text-align: center;">0.53</td>
+<td style="text-align: center;">1,871</td>
+<td style="text-align: center;">222.9</td>
+<td style="text-align: center;">0.9141</td>
+<td style="text-align: center;"><strong>0.00000</strong></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MaritimeSpectralTransformer</code></td>
+<td style="text-align: left;"><strong>ONNX INT8</strong></td>
+<td style="text-align: center;"><strong>0.36</strong></td>
+<td style="text-align: center;"><strong>2,764</strong></td>
+<td style="text-align: center;"><strong>139.1</strong></td>
+<td style="text-align: center;">0.9148</td>
+<td style="text-align: center;"><strong>0.00063</strong></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Differentiable Band Selection Ablation</th>
+<th style="text-align: center;">ONNX CPU Edge Benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img src="../../images/projects/readme/radar-hsi/07_band_selection_and_transformer.webp" alt="Band Selection" loading="lazy"></td>
+<td style="text-align: center;"><img src="../../images/projects/readme/radar-hsi/08_onnx_edge_benchmark.webp" alt="ONNX Benchmark" loading="lazy"></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>5. Zero-Shot Held-Out Transfer: Andaman &amp; Nicobar / Malacca Approach</h2>
+<p>Applying the Mumbai-trained checkpoints directly to <strong><code>andaman_malacca</code></strong> (<code>2,473.84 km²</code> joint valid ocean) with <strong>zero retraining</strong>:<br>
+- <strong>SAR Fleet &amp; Slick Gate:</strong> <code>17</code> <code>OS-CFAR</code> candidates, <code>8</code> <code>DualPolVesselCNN</code>-verified vessels, and <code>31 / 42</code> low-wind SAR dark spots filtered by the Bragg gate (<code>11</code> verified slick alerts).<br>
+- <strong>Zero-Shot Unmixing &amp; Anomaly Detection:</strong> <code>PhysicsUnmixingAE</code> achieved <strong><code>SAD = 0.0526 rad</code></strong> and correlated strongly with official ISRO Andaman <code>L2C-CHL</code> (<strong><code>pearson_r = 0.831</code>, <code>spearman_rho = 0.915</code>, <code>R² = 0.691</code></strong>) and <code>L2C-TSM</code> (<code>pearson_r = -0.801</code>); <code>RX AUC = 0.7394</code>.<br>
+- <strong>Coastal Regime Domain Shift (Honest Limitation):</strong> Zero-shot <code>MaritimeSpectralTransformer</code> regime accuracy drops from <code>91.50%</code> (turbid Case-2 Mumbai shelf) to <strong><code>33.22%</code> (<code>Macro F1 = 0.2884</code>)</strong> in oligotrophic Andaman waters due to per-scene quantile normalization shifting spectral baselines across biomes.</p>
+<figure class="readme-figure"><img src="../../images/projects/readme/radar-hsi/09_andaman_zeroshot_mda_panel.webp" alt="Andaman Zero-Shot MDA Panel" loading="lazy"><figcaption>Andaman Zero-Shot MDA Panel</figcaption></figure>
+<hr>
+<h2>6. Methodological Scope &amp; Honest Limitations</h2>
+<ol>
+<li><strong>AIS &amp; Scatterometer API Availability:</strong> <code>Novasar-1_AIS</code> returned <code>HTTP 500</code> on Bhoonidhi and <code>EOS-06_SCAT_2B</code> had no <code>Online=&quot;Y&quot;</code> granules; consequently, AIS dark-vessel correlation is evaluated as a controlled Doppler/AIS-dropout stress test over the real Mumbai SAR vessel fleet, and wind-calm gating relies on calibrated SAR ocean $\sigma^0_{\text{HH}}$.</li>
+<li><strong>OCM-3 <code>L2C-RRS</code> Band Count:</strong> NRSC's <code>L2C-RRS</code> NetCDF delivers the <code>10</code> ocean-color bands (<code>412–710 nm</code>) and omits the <code>3</code> NIR atmospheric-correction bands (<code>780, 870, 1010 nm</code>).</li>
+</ol>
+<hr>
+<h2>7. Repository Structure &amp; Quickstart</h2>
+<pre><code class="language-text">8_RADAR-HSI/
+├── .github/workflows/ci.yml            # GitHub Actions CI (pytest on Python 3.11)
+├── configs/default.yaml                # Verified Bhoonidhi IDs, UTM grids, CFAR/spectral/ONNX params
+├── src/
+│   ├── config.py                       # YAML loader &amp; deterministic seeding
+│   ├── data/
+│   │   ├── bhoonidhi.py                # Bhoonidhi STAC client (Online=&quot;Y&quot; CQL2, polite backoff, Range resume)
+│   │   ├── ingest.py                   # Windowed EOS-04 SAR calibration + OCM-3 NetCDF UTM reprojection
+│   │   └── synthetic.py                # Synthetic maritime scene generator &amp; stratified 5x5 macro-blocks
+│   ├── radar/
+│   │   ├── cfar.py                     # Dual-Pol CA/OS-CFAR vessel detector + Bragg wind-calm gate
+│   │   ├── vessel_cnn.py               # DualPolVesselCNN (~45K params) trainer &amp; chip builder
+│   │   └── ais_fusion.py               # Azimuth Doppler shift + Hungarian AIS dark-vessel benchmark
+│   ├── spectral/
+│   │   ├── spectroscopy.py             # Local moving-window destriping, continuum removal, FLH &amp; turbidity
+│   │   ├── unmixing.py                 # VCA+FCLS vs. PhysicsUnmixingAE + ISRO CHL/TSM validation
+│   │   └── anomaly.py                  # RX, ACE, AE reconstruction anomaly + multi-sensor slick gate
+│   ├── models/spectral_transformer.py  # MaritimeSpectralTransformer + differentiable band selector
+│   ├── deploy/onnx_bench.py            # FP32/INT8 ONNX export &amp; &lt;= 0.02 F1 drift guardrail
+│   ├── viz/diagnostics.py              # 9 publication figures (300 DPI) + QGIS GeoJSON/GeoTIFF exporter
+│   └── pipeline.py                     # End-to-end orchestration &amp; Markdown/JSON reporting
+├── tests/                              # 16 self-contained pytest unit tests
+├── outputs/                            # Figures, QGIS GeoJSON/GeoTIFFs, and reports
+├── main.py                             # Unified CLI
+├── Makefile
+└── pyproject.toml
+</code></pre>
+<pre><code class="language-bash">pip install -r requirements.txt
+
+# Configure Bhoonidhi credentials (copy .env.example -&gt; .env)
+cp .env.example .env
+
+# Run full Mumbai pipeline (download -&gt; ingest -&gt; radar -&gt; spectral -&gt; transformer -&gt; onnx -&gt; reports)
+python main.py all
+
+# Run zero-shot transfer on Andaman &amp; Nicobar / Malacca Approach
+python main.py aoi --name andaman_malacca
+
+# Run self-contained unit tests (no raw satellite downloads required)
+pytest
+</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

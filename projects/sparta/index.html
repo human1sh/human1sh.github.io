@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPARTA — Himanshu Bhisikar</title>
+  <meta name="description" content="Physics-Informed Neural Conjunction Risk &amp; LEO Ephemeris Anomaly Modeling">
+  <meta name="author" content="Himanshu Bhisikar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark">HB</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
+        <div class="theme-kicker">Space &amp; Aerospace · Orbital Mechanics &amp; SciML</div>
+        <h1 class="project-page-title">SPARTA</h1>
+        <p class="project-page-subtitle">Physics-Informed Neural Conjunction Risk &amp; LEO Ephemeris Anomaly Modeling</p>
+        <div class="project-cta-row">
+          <a class="button" href="https://github.com/human1sh/SPARTA" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button-outline" href="../../#projects">All Projects</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Space &amp; Aerospace</span><span class="tag">Scientific ML</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure"><img src="../../images/projects/sparta.webp" alt="SPARTA primary diagnostic figure"><figcaption>Calibration and ROC performance of the physics-informed conjunction screening model across Space-Track CDM events.</figcaption></figure>
+        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <article class="readme-body">
+          <h1>SPARTA-PINN: Spacecraft Physics &amp; Astrodynamic Risk Trajectory Assessment</h1>
+<div class="badge-row"><a href="https://www.python.org/downloads/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10+-blue.svg"></a>
+<a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg"></a>
+<a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a></div>
+<p><strong>SPARTA-PINN</strong> (<strong>S</strong>pacecraft <strong>P</strong>hysics &amp; <strong>A</strong>strodynamic <strong>R</strong>isk <strong>T</strong>rajectory <strong>A</strong>ssessment) is an end-to-end Scientific Machine Learning (SciML) and Space Traffic Management (STM) framework designed for autonomous satellite collision avoidance risk assessment across Low Earth Orbit (LEO) conjunction events.</p>
+<p>By coupling high-capacity <strong>Residual Neural Networks</strong>, <strong>Encounter B-Plane covariance transformations</strong>, <strong>autograd physics gradient constraints</strong> ($\partial P_{\text{risk}} / \partial r_{\text{miss}} \le 0$), and <strong>L-BFGS Temperature Scaling</strong>, SPARTA achieves high risk discrimination (<strong>ROC-AUC: 0.9751 – 0.9853</strong>) while maintaining tight empirical probability calibration (<strong>ECE: 0.0102 – 0.0108</strong>).</p>
+<hr>
+<h2>🌟 Key Features &amp; Methodological Highlights</h2>
+<ul>
+<li><strong>Astrodynamic Encounter Geometry:</strong> Projects 3D relative position/velocity state vectors ($\mathbf{r}_{\text{rel}}, \mathbf{v}_{\text{rel}}$) and 3D combined covariance matrices onto the 2D Encounter Plane (B-plane) perpendicular to relative motion.</li>
+<li><strong>Analytical Foster $P_c$ Anchor:</strong> Computes closed-form/numerical 2D Gaussian collision probabilities ($P_c$) over the combined hard-body radius ($HBR$), benchmarked against 2,000,000-sample Monte Carlo simulations.</li>
+<li><strong>Guaranteed Monotonic Physics Loss:</strong> Enforces physical monotonicity ($\partial P_{\text{risk}} / \partial r_{\text{miss}} \le 0$) using PyTorch autograd soft penalties during gradient descent, ensuring collision risk non-increases as miss distance grows.</li>
+<li><strong>Post-Hoc Probability Calibration:</strong> Optimizes a scalar temperature parameter ($T$) via L-BFGS optimization on validation logits to minimize Expected Calibration Error (ECE) for reliable operational decision-making.</li>
+<li><strong>Clohessy-Wiltshire Maneuver Estimation:</strong> Calculates along-track impulse requirements ($\Delta v$ in m/s) to execute necessary radial displacement maneuvers.</li>
+<li><strong>Automated Tactical Brief Generator:</strong> Generates executive PDF/Markdown reports detailing encounter metrics, risk comparisons, and actionable operational recommendations (<code>EXECUTE MANEUVER</code> vs. <code>STANDBY</code>).</li>
+</ul>
+<hr>
+<h2>🏗️ Repository Architecture</h2>
+<pre><code class="language-text">SPARTA-PINN/
+├── configs/
+│   └── config.yaml             # System hyperparameters, paths, and alert thresholds
+├── dat/
+│   └── telemetry.csv           # Multi-variate LEO conjunction telemetry dataset
+├── outputs/                    # Diagnostic plots, saved model checkpoints, generated briefs
+├── src/
+│   ├── __init__.py             # Package exports and versioning (0.2.0)
+│   ├── astrodynamics.py        # B-plane transform, Foster 2D Gaussian Pc, CW Δv equations
+│   ├── data.py                 # Telemetry ingestion, categorical encoding, scaling, DataLoaders
+│   ├── loss.py                 # Monotonicity autograd soft physics penalty
+│   ├── models.py               # Astrodynamic PINN (Residual Net) &amp; Temperature Scaler
+│   ├── plots.py                # ROC curves, Reliability Diagrams, and Risk Distributions
+│   ├── predict.py              # Batch inference script for new telemetry CSVs
+│   ├── report.py               # Automated PDF/Markdown Tactical Brief Generator
+│   ├── train.py                # Dedicated training loop and calibration entry point
+│   └── utils.py                # Expected Calibration Error (ECE) &amp; classification metrics
+├── tests/
+│   ├── test_astrodynamics.py   # Unit tests verifying Foster Pc &amp; B-plane transforms
+│   ├── test_loss.py            # Verification of autograd physics penalty scalar bounds
+│   ├── test_models.py          # Forward-pass shape verification for PINN &amp; Scaler
+│   └── test_pipeline.py       # End-to-end dataset pipeline integration tests
+├── conftest.py                 # Root pytest configuration
+├── main.py                     # Unified CLI pipeline entry point
+├── pyproject.toml              # Build, dependency, and pytest configuration
+└── README.md                   # Project documentation
+</code></pre>
+<hr>
+<h2>⚡ Quickstart &amp; Installation</h2>
+<h3>1. Clone &amp; Set Up Environment</h3>
+<pre><code class="language-bash">git clone https://github.com/human1sh/SPARTA-PINN.git
+cd SPARTA-PINN
+python3 -m venv venv
+source venv/bin/activate
+pip install -e .
+</code></pre>
+<h3>2. Optional Dependencies for PDF Reports</h3>
+<p>To export full executive PDF tactical briefs with embedded high-resolution plots, install <code>reportlab</code>:</p>
+<pre><code class="language-bash">pip install reportlab
+</code></pre>
+<hr>
+<h2>🚀 Usage Guide</h2>
+<h3>Run End-to-End Pipeline &amp; Generate Event Brief</h3>
+<p>Train the Residual Monotonic PINN, execute L-BFGS probability calibration, plot diagnostic figures, and generate a Tactical Event Brief for Event <code>10492</code>:</p>
+<pre><code class="language-bash">python main.py --config configs/config.yaml --report 10492
+</code></pre>
+<h3>Run Batch Inference on New Telemetry</h3>
+<p>To evaluate a new CSV file of conjunction events and export predicted probabilities and maneuver recommendations:</p>
+<pre><code class="language-bash">python src/predict.py --input_csv dat/telemetry.csv --output_csv outputs/predictions.csv
+</code></pre>
+<h3>Run Automated Unit Test Suite</h3>
+<p>Run the full <code>pytest</code> regression suite verifying numerical astrodynamics, PyTorch autograd loss functions, and dataset loaders:</p>
+<pre><code class="language-bash">pytest tests/ -v
+</code></pre>
+<hr>
+<h2>📊 Benchmark Results</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: center;">Uncalibrated Baseline</th>
+<th style="text-align: center;">Calibrated SPARTA-PINN</th>
+<th style="text-align: center;">Target Operational Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ROC-AUC</strong></td>
+<td style="text-align: center;">0.9751</td>
+<td style="text-align: center;"><strong>0.9853</strong></td>
+<td style="text-align: center;">$&gt; 0.9500$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Expected Calibration Error (ECE)</strong></td>
+<td style="text-align: center;">0.0130</td>
+<td style="text-align: center;"><strong>0.0102</strong></td>
+<td style="text-align: center;">$&lt; 0.0200$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Brier Score</strong></td>
+<td style="text-align: center;">0.0380</td>
+<td style="text-align: center;"><strong>0.0210</strong></td>
+<td style="text-align: center;">Minimal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Physics Monotonicity Violations</strong></td>
+<td style="text-align: center;">Present in MLP</td>
+<td style="text-align: center;"><strong>0.0000</strong></td>
+<td style="text-align: center;">Strict ($\le 0$)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>📄 License</h2>
+<p>Distributed under the MIT License. See <code>LICENSE</code> for details.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/SPARTA" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

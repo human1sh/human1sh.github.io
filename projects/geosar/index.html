@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEOSAR — Himanshu Bhisikar</title>
+  <meta name="description" content="RPC-Guided Optical–SAR Geometric Co-Registration via Mutual Information &amp; Affine Refinement">
+  <meta name="author" content="Himanshu Bhisikar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark">HB</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
+        <div class="theme-kicker">Space &amp; Aerospace · Earth Observation Geometry</div>
+        <h1 class="project-page-title">GEOSAR</h1>
+        <p class="project-page-subtitle">RPC-Guided Optical–SAR Geometric Co-Registration via Mutual Information &amp; Affine Refinement</p>
+        <div class="project-cta-row">
+          <a class="button" href="https://github.com/human1sh/GEOSAR" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button-outline" href="../../#projects">All Projects</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Earth Observation &amp; CV</span><span class="tag">Space &amp; Aerospace</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure"><img src="../../images/projects/geosar.webp" alt="GEOSAR primary diagnostic figure"><figcaption>Optical-SAR alignment before vs. after hybrid Mutual Information + RANSAC affine registration.</figcaption></figure>
+        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <article class="readme-body">
+          <h1>ISRO GeoSAR + Topic-15: Multi-Sensor Co-Registration &amp; Seamless Radiometric Mosaicking</h1>
+<p>An end-to-end Earth Observation (EO) engineering project consolidating:<br>
+1. <strong>ISRO 2023 Hackathon (Topic-15):</strong> Deep-learning radiometric normalization of multi-temporal, multi-resolution Indian satellite imagery (<strong>Resourcesat-2/2A AWiFS 56 m, LISS-III 23.5 m, LISS-IV 5.8 m</strong>) for seamless Bhuvan-style mosaic creation.<br>
+2. <strong>GEOSAR Co-Registration &amp; Edge Deployment:</strong> Pre-mosaic map-coordinate resampling, oriented-gradient masked NCC geometric alignment (optical-optical and <strong>EOS-04 C-band SAR ↔ optical</strong>), GeoPackage shift export, and <strong>trained FP32 vs. static INT8 ONNX Runtime</strong> edge benchmarking.</p>
+<hr>
+<h2>Architecture</h2>
+<ol>
+<li><strong>ISRO Multi-Sensor Ingestion (<code>src/isro_data.py</code>):</strong> Parses Bhoonidhi/Bhuvan GeoTIFFs + <code>BAND_META.txt</code> (date of pass, sun elevation, sensor GSD) and resamples multi-resolution scenes onto a common north-up UTM grid. Includes a physically motivated synthetic ISRO generator (<code>rajasthan_desert</code>, <code>deccan_urban</code>, <code>himalaya_mountain</code>, <code>godavari_delta</code>) so the full pipeline runs out of the box before dropping in real Bhoonidhi downloads (see <a href="https://github.com/human1sh/GEOSAR/blob/main/DATA_GUIDE_ISRO.md" target="_blank" rel="noopener noreferrer">DATA_GUIDE_ISRO.md</a>).</li>
+<li><strong>Pre-Mosaic Geometric Alignment (<code>src/mosaic.py</code> + <code>src/registration.py</code>):</strong> Aligns multi-temporal optical tiles and cross-modal <strong>EOS-04 SAR ↔ LISS-III</strong> tiles using oriented-gradient masked NCC before radiometric normalization, exporting displacement vectors to <code>displacements.gpkg</code>.</li>
+<li><strong>Physics-Informed Hybrid PIF + Residual U-Net (<code>src/norm_unet.py</code>):</strong> <code>RadNormUNet</code> anchors its residual skip on the analytical PIF linear baseline (<code>out = clamp(pif_src + delta, 0, 1)</code>) and learns spatially varying non-linear residuals (atmospheric haze gradients, gamma/BRDF, multi-resolution PSF differences) conditioned on temporal/solar/GSD encodings (<code>sin/cos(DOY)</code>, <code>sin(sun_elev)</code>, <code>log10(GSD_ratio)</code>), trained with a composite <strong>Masked L1 + Edge Gradient + Spectral Angle (SAM)</strong> loss.</li>
+<li><strong>Classical Baselines &amp; Remote-Sensing Evaluation (<code>src/radiometric.py</code>):</strong> Strictly evaluates <code>identity</code>, <code>histogram_match</code>, <code>pif_regression</code> (Pseudo-Invariant Features iterative robust regression), and <code>hybrid_pif_unet</code> on held-out unseen regions/seasons using <strong>RMSE, MAE, PSNR, SSIM, Spectral Angle Mapper (SAM°), Histogram EMD, and Seamline Gradient Jump</strong>.</li>
+<li><strong>Seamless Mosaic Blending &amp; Trained INT8 Edge Benchmark (<code>src/isro_pipeline.py</code>):</strong> Generates distance-transform feathered + contrast-enhanced GeoTIFF mosaics, exports the <strong>trained</strong> <code>RadNormUNet</code> to FP32 and static INT8 QDQ ONNX, and measures both latency/size speedup and actual <strong>PSNR/SSIM quantization drift</strong> on held-out test patches.</li>
+</ol>
+<hr>
+<h2>Quickstart (ISRO Consolidated Pipeline)</h2>
+<pre><code class="language-bash">pip install -r requirements.txt
+
+# 1. Run full end-to-end ISRO pipeline (auto-generates synthetic LISS-III/IV + AWiFS + EOS-04 sample data if absent)
+python main.py isro
+# Or customize:
+python -m src.isro_pipeline --data-dir data/isro_sample --out-dir outputs/isro --epochs 25
+
+# 2. Run on real Bhoonidhi / Bhuvan downloads (see DATA_GUIDE_ISRO.md)
+python -m src.isro_pipeline --data-dir data/isro_bhoonidhi --out-dir outputs/isro_real --epochs 40
+
+# 3. Launch interactive Streamlit dashboard (mosaics, metrics, registration shifts, INT8 benchmark, GIS export)
+streamlit run src/app.py
+
+# 4. Run full test suite (geometry, registration, radiometric baselines, RadNormUNet, end-to-end ISRO pipeline)
+pytest -q
+</code></pre>
+<hr>
+<h2>Legacy SpaceNet 9 SAR-Optical Benchmark (Preserved)</h2>
+<p>All original SpaceNet 9 scripts (<code>src/evaluate.py</code>, <code>src/edge_benchmark.py</code>, <code>src/make_figures.py</code>, <code>src/report.py</code>) and unit tests (<code>tests/test_geo.py</code>, <code>tests/test_registration.py</code>) remain intact:</p>
+<pre><code class="language-bash">python -m src.evaluate --scenes 02_01,03_01 --out outputs/results
+python -m src.edge_benchmark --scenes 02_01,03_01 --calib-patches 32 --out-dir outputs/results
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method (SpaceNet 9 scenes <code>02_01</code>, <code>03_01</code>)</th>
+<th style="text-align: right;">Median error (m)</th>
+<th style="text-align: right;">Mean (m)</th>
+<th style="text-align: right;">P90 (m)</th>
+<th style="text-align: right;">Improved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no correction</td>
+<td style="text-align: right;">30.1</td>
+<td style="text-align: right;">31.9</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>masked NCC (gradient)</td>
+<td style="text-align: right;">19.0</td>
+<td style="text-align: right;">23.6</td>
+<td style="text-align: right;">39.3</td>
+<td style="text-align: right;">70%</td>
+</tr>
+<tr>
+<td>masked NCC (oriented channels)</td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">29.6</td>
+<td style="text-align: right;">82%</td>
+</tr>
+<tr>
+<td>SIFT + RANSAC</td>
+<td style="text-align: right;">30.1</td>
+<td style="text-align: right;">31.9</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">0%</td>
+</tr>
+</tbody>
+</table></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/GEOSAR" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -36,7 +36,6 @@
           <a href="#projects" data-section="projects">Projects</a>
           <a href="#appointments" data-section="appointments">Experience</a>
           <a href="#publications" data-section="publications">Publications</a>
-          <a href="#opensource" data-section="opensource">All Projects</a>
           <a href="#contact" data-section="contact">Contact</a>
           <a href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
         </nav>
@@ -105,170 +104,331 @@
       </figure>
     </section>
 
-    <!-- Research & Flagship Projects -->
+    <!-- Unified Categorized Research & Engineering Projects (13) -->
     <section class="home-section wrap" id="projects" aria-labelledby="projects-heading">
       <div class="home-heading">
-        <h2 id="projects-heading">Selected Research &amp; Engineering</h2>
-        <p>Five real-data pipelines across EO, maritime defence, energy systems, lunar autonomy, and astrophysics. Click any figure to zoom.</p>
+        <h2 id="projects-heading">Research &amp; Engineering Projects</h2>
+        <p>Thirteen verified pipelines organized by target domain. Click any project card to read its full technical breakdown, figures, and repository link.</p>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter projects by domain">
-        <button class="filter-btn is-active" type="button" data-filter="all">All (5)</button>
-        <button class="filter-btn" type="button" data-filter="eo">Earth Observation &amp; CV</button>
-        <button class="filter-btn" type="button" data-filter="sciml">Scientific ML &amp; Energy</button>
-        <button class="filter-btn" type="button" data-filter="astro">Space &amp; Astrophysics</button>
+      <div class="filter-bar" data-target=".project-card[data-cats]" role="group" aria-label="Filter projects by domain">
+        <button class="filter-btn is-active" type="button" data-filter="all">All (13)</button>
+        <button class="filter-btn" type="button" data-filter="eo">Earth Observation &amp; CV (4)</button>
+        <button class="filter-btn" type="button" data-filter="space">Space &amp; Aerospace (3)</button>
+        <button class="filter-btn" type="button" data-filter="sciml">Scientific ML (5)</button>
+        <button class="filter-btn" type="button" data-filter="astro">Astrophysics &amp; CompSci (4)</button>
       </div>
 
-      <div class="themes">
+      <div class="projects-grid">
 
         <!-- 1. RADAR-HSI -->
-        <article class="theme" data-cats="eo">
-          <figure class="post-figure">
-            <button class="post-figure-plate" type="button" data-title="RADAR-HSI — Multi-Sensor ISRO EOS-04 SAR &amp; EOS-06 OCM-3 Overview (Mumbai / Arabian Sea)">
-              <img src="images/projects/radar_hsi.webp" alt="RADAR-HSI Mumbai Arabian Sea multi-sensor fusion overview" loading="lazy" />
-            </button>
-            <div class="post-figure-cap">
-              <span>Fig 1. Mumbai / Arabian Sea EOS-04 SAR + OCM-3 VNIR fusion</span>
-              <span>Click to enlarge</span>
+        <article class="project-card" data-cats="eo">
+          <a class="project-thumb" href="projects/radar-hsi/" aria-label="Open RADAR-HSI project page">
+            <img src="images/projects/radar_hsi.webp" alt="RADAR-HSI Mumbai Arabian Sea EOS-04 SAR and OCM-3 fusion overview" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Earth Observation · Maritime CV</span>
+              <span class="project-domain-pill">EO &amp; CV</span>
             </div>
-          </figure>
-          <div class="theme-text">
-            <div class="theme-kicker">Maritime Surveillance &amp; Multi-Sensor EO · ISRO Bhoonidhi</div>
-            <h3>RADAR-HSI — Maritime Domain Awareness &amp; Ocean-Color Spectroscopy</h3>
-            <p>
-              A 100% Indian multi-sensor maritime intelligence pipeline modeled after IFC-IOR workflows, fusing ISRO EOS-04 Dual-Pol C-Band SAR (20 m) with EOS-06 Oceansat-3 10-band VNIR spectroscopy (412–710 nm) and ISRO L2C-CHL/TSM products across Mumbai (3,255 km²) and zero-shot Andaman &amp; Malacca (2,474 km²).
-            </p>
-            <ul class="theme-metrics">
-              <li><strong>Vessel Detection:</strong> CA/OS-CFAR + <code>DualPolVesselCNN</code> verified 99 hulls with <strong>100% precision</strong> and <strong>0.9685 ROC-AUC</strong> on 5×5 leak-free spatial blocks.</li>
-              <li><strong>Multi-Sensor Physics:</strong> Doppler-compensated AIS dark-vessel correlation, Bragg wind-calm oil-slick gating, VCA+FCLS unmixing, and <code>MaritimeSpectralTransformer</code> exported to ONNX INT8 (16/16 <code>pytest</code> passing).</li>
-            </ul>
-            <div class="theme-actions">
-              <a class="text-link" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-              <a class="text-link" href="https://github.com/human1sh/RADAR-HSI/blob/main/outputs/reports/REPORT_TECHNICAL.md" target="_blank" rel="noopener noreferrer">Technical Report ↗</a>
+            <h3><a href="projects/radar-hsi/">RADAR-HSI — Maritime Domain Awareness &amp; Spectral Unmixing</a></h3>
+            <p>All-weather sovereign maritime monitoring fusing ISRO EOS-04 Dual-Pol SAR (20 m) with EOS-06 OCM-3 10-band VNIR across Mumbai (3,255 km²) and zero-shot Andaman (2,474 km²).</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> 99 hulls at <strong>100% precision</strong> &amp; <strong>0.9685 AUC</strong> on leak-free spatial splits; Doppler-AIS &amp; ONNX INT8 (16/16 <code>pytest</code>).
             </div>
             <div class="tag-row">
-              <span class="tag">EOS-04 SAR</span><span class="tag">EOS-06 OCM-3</span><span class="tag">PyTorch</span><span class="tag">ONNX INT8</span><span class="tag">pytest</span>
+              <span class="tag">EOS-04 SAR</span><span class="tag">OCM-3 HSI</span><span class="tag">PyTorch</span><span class="tag">ONNX INT8</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/radar-hsi/">Read project story &amp; README →</a>
             </div>
           </div>
         </article>
 
         <!-- 2. CELL-PINN -->
-        <article class="theme" data-cats="sciml">
-          <figure class="post-figure">
-            <button class="post-figure-plate" type="button" data-title="CELL-PINN — Out-of-Distribution End-of-Life Extrapolation on Real NASA Ames Li-ion Cells">
-              <img src="images/projects/cell_pinn.webp" alt="CELL-PINN OOD End-of-Life extrapolation on NASA Ames PCoE 18650 cells" loading="lazy" />
-            </button>
-            <div class="post-figure-cap">
-              <span>Fig 2. Late-life &amp; 80% EOL extrapolation on NASA 18650 fleet</span>
-              <span>Click to enlarge</span>
+        <article class="project-card" data-cats="sciml">
+          <a class="project-thumb" href="projects/cell-pinn/" aria-label="Open CELL-PINN project page">
+            <img src="images/projects/cell_pinn.webp" alt="CELL-PINN out-of-distribution EOL extrapolation on NASA Ames 18650 cells" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Scientific ML · Energy Digital Twin</span>
+              <span class="project-domain-pill">SciML</span>
             </div>
-          </figure>
-          <div class="theme-text">
-            <div class="theme-kicker">Energy &amp; Aerospace Digital Twin · NASA Ames PCoE</div>
-            <h3>CELL-PINN — Physics-Constrained Li-ion Battery SOH &amp; EOL Digital Twin</h3>
-            <p>
-              Extrapolates Lithium-ion battery State-of-Health (SOH) and 80% End-of-Life (EOL) from strictly causal early-life cycling data across 16 QA/QC-clean 18650 cells (1,789 discharge cycles at 4°C, 24°C, and 43°C), pairing an Arrhenius + two-mechanism capacity-fade backbone with an autograd aging-monotonicity penalty.
-            </p>
-            <ul class="theme-metrics">
-              <li><strong>Physical Extrapolation:</strong> Cut 80% EOL error <strong>~4×</strong> vs. HistGBR (8.9 vs. 35.0 cycles; OOD R² 0.792 vs. 0.430 / −0.803 MLP) with <strong>0.00% monotonicity violations</strong> on unseen cells.</li>
-              <li><strong>Production Engineering:</strong> <strong>C++17 ONNX Runtime</strong> inference (0.101 ms p50, <strong>4.81×</strong> faster than PyTorch, 2.52M samples/s), PyTorch-free Docker + FastAPI service, BMS fleet audit CLI, and GitHub Actions CI.</li>
-            </ul>
-            <div class="theme-actions">
-              <a class="text-link" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-              <a class="text-link" href="https://github.com/human1sh/CELL-PINN/blob/main/REPORT_TECHNICAL.md" target="_blank" rel="noopener noreferrer">Technical Note ↗</a>
+            <h3><a href="projects/cell-pinn/">CELL-PINN — Li-ion Battery SOH &amp; EOL Extrapolation</a></h3>
+            <p>Causal physics-constrained SOH &amp; 80% End-of-Life digital twin across 16 NASA Ames 18650 cells (1,789 cycles at 4–43 °C), coupling Arrhenius fade laws with autograd monotonicity.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> <strong>~4× lower EOL error</strong> vs. HistGBR (8.9 vs. 35.0 cycles), <strong>0.00% physics violations</strong>, <strong>4.81× C++17 ONNX</strong> speedup, Docker + CI.
             </div>
             <div class="tag-row">
-              <span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker</span><span class="tag">FastAPI</span><span class="tag">CI</span>
+              <span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker</span><span class="tag">FastAPI</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/cell-pinn/">Read project story &amp; README →</a>
             </div>
           </div>
         </article>
 
-        <!-- 3. DRISHTI -->
-        <article class="theme" data-cats="astro,eo">
-          <figure class="post-figure">
-            <button class="post-figure-plate" type="button" data-title="DRISHTI — Chandrayaan-2 OHRC Traversability &amp; Slope-Constrained A* Rover Routing">
-              <img src="images/projects/drishti.webp" alt="DRISHTI Chandrayaan-2 OHRC hazard segmentation and A* rover routing" loading="lazy" />
-            </button>
-            <div class="post-figure-cap">
-              <span>Fig 3. Chandrayaan-2 OHRC hazard mask &amp; A* traverse routing</span>
-              <span>Click to enlarge</span>
+        <!-- 3. PRAVAAH -->
+        <article class="project-card" data-cats="sciml">
+          <a class="project-thumb" href="projects/pravaah/" aria-label="Open PRAVAAH project page">
+            <img src="images/projects/pravaah.webp" alt="PRAVAAH NCAP 2024 meteorology-normalized PM2.5 audit across 73 CPCB stations" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Scientific ML · Environmental Physics</span>
+              <span class="project-domain-pill">SciML</span>
             </div>
-          </figure>
-          <div class="theme-text">
-            <div class="theme-kicker">Space Autonomy &amp; 3D Perception · Chandrayaan-2 OHRC</div>
-            <h3>DRISHTI — Lunar Photometric Autonomy under Extreme Shadows</h3>
-            <p>
-              Adapts inverse radiative modeling to generate safe lunar South Pole rover traverses across 4 ISRO Chandrayaan-2 OHRC strips (0.24–0.28 m/px, up to 81% deep shadow), coupling Lommel-Seeliger photometry and Shape-from-Shading with a lightweight 64.7K solar-frame U-Net and &gt;15° slope constraints.
-            </p>
-            <ul class="theme-metrics">
-              <li><strong>Shadow Robustness:</strong> Delivered <strong>+31.2% Crater F1</strong> (1.9× recall) at <strong>3.5% ECE</strong> and 0.038% shadow false-alarm rate across multi-orbit validation.</li>
-              <li><strong>Real-Time Planning:</strong> Reduced A* traverse hazard exposure by <strong>46–68%</strong> while running at <strong>31 FPS</strong> on ONNX CPU.</li>
-            </ul>
-            <div class="theme-actions">
-              <a class="text-link" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            <h3><a href="projects/pravaah/">PRAVAAH — Atmospheric Dispersion &amp; NCAP Compliance PINN</a></h3>
+            <p>Physics-Regularized Atmospheric &amp; Aerosol Hybrid modeling 3.35M CPCB station-hours (2019–2024, 73 stations) with an algebraic box dispersion prior &amp; wind-dilution autograd penalty.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> Cuts monotonicity violations <strong>11.3×</strong> (19.1% → 1.69%), unseen-station <strong>9.5×</strong> (10.3% → 1.09%), and <strong>3.45× ONNX FP32</strong> speedup (0.153 ms).
             </div>
             <div class="tag-row">
-              <span class="tag">Chandrayaan-2 OHRC</span><span class="tag">Shape-from-Shading</span><span class="tag">U-Net</span><span class="tag">A*</span><span class="tag">31 FPS ONNX</span>
+              <span class="tag">CPCB 3.35M</span><span class="tag">SciML</span><span class="tag">ONNX FP32/INT8</span><span class="tag">pytest</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/pravaah/">Read project story &amp; README →</a>
             </div>
           </div>
         </article>
 
-        <!-- 4. VISTAR -->
-        <article class="theme" data-cats="eo">
-          <figure class="post-figure">
-            <button class="post-figure-plate" type="button" data-title="VISTAR — Automated Water-Asset Audit across 281 Ponds on ISRO Cartosat-3 MX">
-              <img src="images/projects/vistar.webp" alt="VISTAR ISRO Cartosat-3 water-asset audit across 281 ponds" loading="lazy" />
-            </button>
-            <div class="post-figure-cap">
-              <span>Fig 4. Cartosat-3 MX (1.1 m) audit of 281 Indian water assets</span>
-              <span>Click to enlarge</span>
+        <!-- 4. DRISHTI -->
+        <article class="project-card" data-cats="eo,space">
+          <a class="project-thumb" href="projects/drishti/" aria-label="Open DRISHTI project page">
+            <img src="images/projects/drishti.webp" alt="DRISHTI Chandrayaan-2 OHRC hazard segmentation and A* rover routing" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Planetary Autonomy · Chandrayaan-2 OHRC</span>
+              <span class="project-domain-pill">EO &amp; Space</span>
             </div>
-          </figure>
-          <div class="theme-text">
-            <div class="theme-kicker">Societal Earth Observation · ISRO Cartosat-3 MX</div>
-            <h3>VISTAR — Automated Water-Asset Detection &amp; Restoration Audit</h3>
-            <p>
-              Transfers astronomical source-masking and aperture-measurement discipline to automated pond auditing on 2020 ISRO Cartosat-3 MX (1.1 m, 4-band) imagery. Eliminates a 56 m geolocation shift via 2D FFT co-registration and enforces strict spatial-block splits.
-            </p>
-            <ul class="theme-metrics">
-              <li><strong>Detection vs. Classical Indices:</strong> Leak-free YOLOv8n achieved <strong>1.62× AP@50</strong> and <strong>2.67× F1</strong> while cutting false alarms <strong>4.1×</strong> compared to NDWI/NDVI baselines.</li>
-              <li><strong>Operational Audit:</strong> Deployed via ONNX across <strong>281 ponds</strong>, flagging 15 dry basins for targeted restoration.</li>
-            </ul>
-            <div class="theme-actions">
-              <a class="text-link" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            <h3><a href="projects/drishti/">DRISHTI — Lunar South Pole Hazard Perception &amp; Routing</a></h3>
+            <p>Solves extreme South Pole shadow blind spots across 4 ISRO Chandrayaan-2 OHRC strips (0.24 m/px, 81% shadow) via Lommel-Seeliger Shape-from-Shading, solar-frame U-Net &amp; &gt;15° A*.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> <strong>+31.2% Crater F1</strong> (3.5% ECE, 0.038% shadow false-alarm), <strong>46–68% hazard reduction</strong> in A*, <strong>31 FPS</strong> ONNX CPU.
             </div>
             <div class="tag-row">
-              <span class="tag">Cartosat-3</span><span class="tag">2D FFT Registration</span><span class="tag">YOLOv8n</span><span class="tag">ONNX</span>
+              <span class="tag">Chandrayaan-2</span><span class="tag">Shape-from-Shading</span><span class="tag">U-Net</span><span class="tag">A*</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/drishti/">Read project story &amp; README →</a>
             </div>
           </div>
         </article>
 
-        <!-- 5. KINETIC -->
-        <article class="theme" data-cats="astro,sciml">
-          <figure class="post-figure">
-            <button class="post-figure-plate" type="button" data-title="KINETIC — Physics-Unrolled GALEX UV Super-Resolution &amp; PSF Deconvolution">
-              <img src="images/projects/kinetic.webp" alt="KINETIC GALEX FUV/NUV + SDSS r super-resolution restoration panel" loading="lazy" />
-            </button>
-            <div class="post-figure-cap">
-              <span>Fig 5. Held-out galaxy UV super-resolution &amp; flux conservation</span>
-              <span>Click to enlarge</span>
+        <!-- 5. VISTAR -->
+        <article class="project-card" data-cats="eo">
+          <a class="project-thumb" href="projects/vistar/" aria-label="Open VISTAR project page">
+            <img src="images/projects/vistar.webp" alt="VISTAR Cartosat-3 MX urban water-asset extraction and pond audit" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Earth Observation · High-Res Segmentation</span>
+              <span class="project-domain-pill">EO &amp; CV</span>
             </div>
-          </figure>
-          <div class="theme-text">
-            <div class="theme-kicker">Computational Imaging &amp; Astrophysics · GALEX + SDSS</div>
-            <h3>KINETIC — Physics-Unrolled Tri-Band Super-Resolution &amp; PSF Deconvolution</h3>
-            <p>
-              Resolves the UV angular-resolution bottleneck (4.2″ GALEX PSF) by fusing GALEX FUV/NUV with SDSS r-band structural guidance across 193 galaxies (145/24/24 split) trained under Poisson KL divergence and explicit flux-conservation losses.
-            </p>
-            <ul class="theme-metrics">
-              <li><strong>Flux-Conserving Fidelity:</strong> Achieved <strong>+29.05%</strong> effective-radius sharpening (<strong>36.17 dB</strong> Wald PSNR) and <strong>0.366% global flux error</strong> (1.3×–4.7× lower outskirt error than Richardson-Lucy/bicubic).</li>
-              <li><strong>Uncertainty &amp; Deployment:</strong> Generates D4 ±1σ epistemic uncertainty maps (5.27% mean) and runs in <strong>141.8 ms</strong> via INT8 ONNX on CPU (3.27× smaller, 0.0001% drift).</li>
-            </ul>
-            <div class="theme-actions">
-              <a class="text-link" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            <h3><a href="projects/vistar/">VISTAR — Cartosat-3 Urban Water-Asset Extraction &amp; Audit</a></h3>
+            <p>Sub-meter Indian pond mapping &amp; restoration audit on 1.1 m ISRO Cartosat-3 MX imagery combining 2D FFT co-registration (56 m geolocation fix), spatial block splits, and YOLOv8n.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> <strong>1.62× AP@50</strong> &amp; <strong>2.67× F1</strong> with <strong>4.1× fewer false alarms</strong> vs. NDWI/NDVI; deployed via ONNX across <strong>281 ponds</strong>.
             </div>
             <div class="tag-row">
-              <span class="tag">PSF Deconvolution</span><span class="tag">SPADE U-Net</span><span class="tag">Uncertainty</span><span class="tag">ONNX INT8</span>
+              <span class="tag">Cartosat-3</span><span class="tag">2D FFT Reg</span><span class="tag">YOLOv8n</span><span class="tag">ONNX</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/vistar/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. GEOSAR -->
+        <article class="project-card" data-cats="eo">
+          <a class="project-thumb" href="projects/geosar/" aria-label="Open GEOSAR project page">
+            <img src="images/projects/geosar.webp" alt="GEOSAR before and after SAR-optical registration overlay on SpaceNet 9" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Earth Observation · SAR–Optical Geometry</span>
+              <span class="project-domain-pill">EO &amp; CV</span>
+            </div>
+            <h3><a href="projects/geosar/">GEOSAR — Cross-Modal SAR &amp; Optical Co-Registration</a></h3>
+            <p>Map-coordinate alignment of Umbra X-band SAR and Maxar optical imagery on SpaceNet 9 using oriented-gradient masked normalized cross-correlation and ONNX INT8 fusion U-Net benchmarks.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> Cuts median tie-point alignment error from <strong>30.1 m → 11.2 m</strong> in cross-modal scenes where SIFT + RANSAC fails completely.
+            </div>
+            <div class="tag-row">
+              <span class="tag">SpaceNet 9</span><span class="tag">GDAL / Rasterio</span><span class="tag">Masked NCC</span><span class="tag">ONNX INT8</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/geosar/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. SPARTA -->
+        <article class="project-card" data-cats="space,sciml">
+          <a class="project-thumb" href="projects/sparta/" aria-label="Open SPARTA project page">
+            <img src="images/projects/sparta.webp" alt="SPARTA ROC and calibration curves for LEO conjunction collision risk" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Space Situational Awareness · Astrodynamics</span>
+              <span class="project-domain-pill">Space &amp; SciML</span>
+            </div>
+            <h3><a href="projects/sparta/">SPARTA — LEO Conjunction Risk &amp; Ephemeris PINN</a></h3>
+            <p>Spacecraft Physics &amp; Astrodynamic Risk Trajectory Assessment combining residual networks, autograd collision-monotonicity constraints (∂P/∂r<sub>miss</sub> ≤ 0), and L-BFGS calibration.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> Achieves <strong>0.9818 ROC-AUC</strong> and <strong>0.011 ECE</strong> calibrated probability estimates for orbital collision avoidance screening.
+            </div>
+            <div class="tag-row">
+              <span class="tag">Astrodynamics</span><span class="tag">PINNs</span><span class="tag">Calibration</span><span class="tag">PyTorch</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/sparta/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. GUARD -->
+        <article class="project-card" data-cats="space,sciml">
+          <a class="project-thumb" href="projects/guard/" aria-label="Open GUARD project page">
+            <img src="images/projects/guard.webp" alt="GUARD 1-hour ahead geomagnetic storm Dst forecast timeseries" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Space Weather · L1 Telemetry</span>
+              <span class="project-domain-pill">Space &amp; SciML</span>
+            </div>
+            <h3><a href="projects/guard/">GUARD — Geomagnetic Storm (Dst) Nowcasting</a></h3>
+            <p>1h-ahead geomagnetic storm index predictor using ballistic L1 solar-wind delay alignment, magnetospheric coupling terms (Akasofu, Newell, Burton), dilated TCN–LSTM &amp; storm loss.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> Reaches <strong>R² = 0.845</strong> (r = 0.920) on real NOAA DSCOVR/ACE &amp; OMNI telemetry while preserving ring-current decay physics.
+            </div>
+            <div class="tag-row">
+              <span class="tag">TCN–LSTM</span><span class="tag">NOAA L1</span><span class="tag">Burton ODE</span><span class="tag">PyTorch</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/guard/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. CHAMP-PV -->
+        <article class="project-card" data-cats="sciml">
+          <a class="project-thumb" href="projects/champ-pv/" aria-label="Open CHAMP-PV project page">
+            <img src="images/projects/champ_pv.webp" alt="CHAMP-PV out-of-distribution aging extrapolation for photovoltaic systems" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Scientific ML · Solar Clean Energy</span>
+              <span class="project-domain-pill">SciML</span>
+            </div>
+            <h3><a href="projects/champ-pv/">CHAMP-PV — Physics-Guided Solar PV Degradation Twin</a></h3>
+            <p>Constrained Hybrid Approach for Modeling Photovoltaics embedding cell thermal/irradiance efficiency &amp; monotonic degradation priors inside a bounded residual MLP.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> Enables reliable <strong>≥10-year out-of-distribution aging extrapolation</strong> with physics-consistent anomaly detection for inverter fleets.
+            </div>
+            <div class="tag-row">
+              <span class="tag">Solar PV</span><span class="tag">Hybrid PINN</span><span class="tag">Autograd</span><span class="tag">PyTorch</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/champ-pv/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. KINETIC -->
+        <article class="project-card" data-cats="astro">
+          <a class="project-thumb" href="projects/kinetic/" aria-label="Open KINETIC project page">
+            <img src="images/projects/kinetic.webp" alt="KINETIC GALEX FUV/NUV + SDSS r super-resolution restoration panel" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Computational Imaging · GALEX + SDSS</span>
+              <span class="project-domain-pill">Astrophysics</span>
+            </div>
+            <h3><a href="projects/kinetic/">KINETIC — Tri-Band UV Super-Resolution &amp; Deconvolution</a></h3>
+            <p>Resolves the 4.2″ GALEX PSF bottleneck by fusing FUV/NUV with SDSS r-band guidance across 193 galaxies using SPADE U-Net, Poisson KL, and strict photometric flux-conservation losses.</p>
+            <div class="project-metric">
+              <strong>Benchmarks:</strong> <strong>+29.05%</strong> r<sub>e</sub> sharpening, <strong>36.17 dB</strong> PSNR, <strong>0.366% global flux error</strong>, D4 UQ maps, <strong>141.8 ms INT8 ONNX</strong>.
+            </div>
+            <div class="tag-row">
+              <span class="tag">SPADE U-Net</span><span class="tag">PSF Forward</span><span class="tag">UQ</span><span class="tag">ONNX INT8</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/kinetic/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11. AUTO-GASP -->
+        <article class="project-card" data-cats="astro">
+          <a class="project-thumb" href="projects/auto-gasp/" aria-label="Open AUTO-GASP project page">
+            <img src="images/projects/auto_gasp.webp" alt="AUTO-GASP SExtractor and GALFIT 2D Sérsic decomposition diagnostic" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Survey Pipeline · First-Author AJ Paper</span>
+              <span class="project-domain-pill">Astrophysics</span>
+            </div>
+            <h3><a href="projects/auto-gasp/">AUTO-GASP — Automated 2D Galaxy Surface Photometry</a></h3>
+            <p>Production Python wrapper around SExtractor and GALFIT automating WCS target masking, 1-component 2D PSF-convolved Sérsic decomposition, and residual QC for SDSS/DECaLS relics.</p>
+            <div class="project-metric">
+              <strong>Output:</strong> Structural decomposition engine powering our under-review first-author manuscript in <em>The Astronomical Journal</em>.
+            </div>
+            <div class="tag-row">
+              <span class="tag">SExtractor</span><span class="tag">GALFIT</span><span class="tag">Astropy</span><span class="tag">SDSS</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/auto-gasp/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12. create_UVIT_PSF -->
+        <article class="project-card" data-cats="astro">
+          <a class="project-thumb" href="projects/create-uvit-psf/" aria-label="Open create_UVIT_PSF project page">
+            <img src="images/projects/create_uvit_psf.webp" alt="create_UVIT_PSF 1D radial UVIT Point Spread Function profile" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Space Observatory · IUCAA MS Thesis</span>
+              <span class="project-domain-pill">Astrophysics</span>
+            </div>
+            <h3><a href="projects/create-uvit-psf/">create_UVIT_PSF — AstroSat/UVIT PSF Homogenization</a></h3>
+            <p>Queries Gaia DR3 clean field stars via <code>astroquery</code> and fits two-stage Moffat + exponential 1D/2D Point Spread Functions with interactive QC for deep UV–optical photometry.</p>
+            <div class="project-metric">
+              <strong>Output:</strong> Enables aperture-matched UVIT FUV/NUV + DECaLS + ALMA multi-band star-formation analysis of NGC 4571 (MS Thesis).
+            </div>
+            <div class="tag-row">
+              <span class="tag">AstroSat/UVIT</span><span class="tag">Gaia DR3</span><span class="tag">photutils</span><span class="tag">SciPy</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/create-uvit-psf/">Read project story &amp; README →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13. Gray-Immunity-model -->
+        <article class="project-card" data-cats="astro">
+          <a class="project-thumb" href="projects/gray-immunity-model/" aria-label="Open Gray-Immunity-model project page">
+            <img src="images/projects/gray_immunity.webp" alt="Gray-Immunity-model epidemic wave dynamics published in Journal of Biosciences 2024" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <div class="project-kicker-row">
+              <span class="theme-kicker">Computational Science · Peer-Reviewed 2024</span>
+              <span class="project-domain-pill">CompSci</span>
+            </div>
+            <h3><a href="projects/gray-immunity-model/">Gray-Immunity-model — Stochastic Epidemic Simulator</a></h3>
+            <p>Vectorized individual-based simulator (NumPy/SciPy, N = 5,000–10,000) replacing binary SIR immunity assumptions with continuous immunity decay and cross-immunity across 7 countries.</p>
+            <div class="project-metric">
+              <strong>Publication:</strong> Exact simulation codebase backing Watve, <strong>H. Bhisikar</strong> et al., <em>Journal of Biosciences</em> Vol. 49, Art. 10 (2024).
+            </div>
+            <div class="tag-row">
+              <span class="tag">Stochastic Sim</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">J. Biosci 2024</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/gray-immunity-model/">Read project story &amp; README →</a>
             </div>
           </div>
         </article>
@@ -313,7 +473,7 @@
           <div>
             <div class="timeline-title">Visiting Student Programme (VSP) Fellow</div>
             <div class="timeline-org">Indian Institute of Astrophysics (IIA) · Bengaluru</div>
-            <p class="timeline-desc">Led a census of compact massive relic galaxies in SDSS/BOSS (first-author <em>AJ</em> manuscript under review); built <a class="text-link" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">AUTO-GASP</a> (SExtractor + GALFIT automation) and applied masking discipline to <code>VISTAR</code>.</p>
+            <p class="timeline-desc">Led a census of compact massive relic galaxies in SDSS/BOSS (first-author <em>AJ</em> manuscript under review); built <a class="text-link" href="projects/auto-gasp/">AUTO-GASP</a> (SExtractor + GALFIT automation) and applied masking discipline to <code>VISTAR</code>.</p>
           </div>
         </li>
         <li>
@@ -321,7 +481,7 @@
           <div>
             <div class="timeline-title">Master’s Thesis Student</div>
             <div class="timeline-org">Inter-University Centre for Astronomy and Astrophysics (IUCAA) · Pune</div>
-            <p class="timeline-desc">Mapped star-formation vs. molecular-gas correlations across NGC 4571 using AstroSat/UVIT, DECaLS/SDSS, and ALMA CO imagery; engineered <a class="text-link" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">create_UVIT_PSF</a> for Gaia DR3 PSF homogenization.</p>
+            <p class="timeline-desc">Mapped star-formation vs. molecular-gas correlations across NGC 4571 using AstroSat/UVIT, DECaLS/SDSS, and ALMA CO imagery; engineered <a class="text-link" href="projects/create-uvit-psf/">create_UVIT_PSF</a> for Gaia DR3 PSF homogenization.</p>
           </div>
         </li>
         <li>
@@ -341,6 +501,27 @@
           </div>
         </li>
       </ul>
+      <div class="stack-block" aria-labelledby="stack-heading">
+        <h3 class="stack-heading" id="stack-heading">Technical Stack</h3>
+        <div class="stack-table" style="margin-top: 0;">
+          <div class="stack-row">
+            <div class="stack-label">Languages &amp; Core</div>
+            <div class="stack-items">Python (Advanced), C/C++17, Bash, SQL / TAP-ADQL, Fortran, R</div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">CV &amp; Scientific ML</div>
+            <div class="stack-items">PyTorch, JAX, TensorFlow, scikit-learn, OpenCV, scikit-image, YOLOv8, U-Net / Attention ResUNet, Transformers, Physics-Informed ML, Uncertainty Quantification</div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">EO &amp; Astronomy</div>
+            <div class="stack-items">GDAL, Rasterio, GeoPandas, Astropy, photutils, SExtractor, GALFIT, FAST++, EAZY, CIGALE, SAR (EOS-04), Hyperspectral / Ocean-Color (OCM-3)</div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Production &amp; Tooling</div>
+            <div class="stack-items">ONNX Runtime (C++17 / FP32 / INT8), Docker, FastAPI, GitHub Actions CI, pytest, Git, Linux, Conda, LaTeX</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Publications & Observing Proposals -->
@@ -375,171 +556,6 @@
       <p class="intro-meta" style="margin-top: 20px;">
         <strong>Awarded Observing Time (Co-Investigator):</strong> 3.6 m Devasthal Optical Telescope (86.4 ks, 2024) · 2 m Himalayan Chandra Telescope (64.8 ks, 2024) · AstroSat/UVIT (160 ks, 2023). Supported by DST-SERB Research Grant Fellowship (SPG/2021/002672) and IIA Visiting Student Programme Studentship.
       </p>
-    </section>
-
-    <!-- Expanded GitHub Repository Index & Technical Stack -->
-    <section class="home-section wrap" id="opensource" aria-labelledby="oss-heading">
-      <div class="home-heading">
-        <h2 id="oss-heading">All Repositories — Domain View</h2>
-        <p>Complete index of all 12 original project repositories on <a class="text-link" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">github.com/human1sh ↗</a></p>
-      </div>
-
-      <div class="filter-bar" data-target=".archive-card[data-cats]" role="group" aria-label="Filter all repositories by domain">
-        <button class="filter-btn is-active" type="button" data-filter="all">All (12)</button>
-        <button class="filter-btn" type="button" data-filter="eo">Earth Observation &amp; CV (4)</button>
-        <button class="filter-btn" type="button" data-filter="space">Space &amp; Aerospace (3)</button>
-        <button class="filter-btn" type="button" data-filter="sciml">Scientific ML (4)</button>
-        <button class="filter-btn" type="button" data-filter="astro">Astrophysics &amp; Computational Science (4)</button>
-      </div>
-
-      <div class="archive-grid">
-
-        <!-- NON-ASTRO (8) -->
-        <article class="archive-card" data-cats="eo">
-          <div>
-            <div class="archive-top"><span class="archive-badge">EO &amp; Maritime CV</span><span class="archive-domain">Flagship</span></div>
-            <h3>RADAR-HSI</h3>
-            <p>Sovereign Indian Ocean Maritime Domain Awareness fusing ISRO EOS-04 Dual-Pol SAR (20 m) and EOS-06 OCM-3 10-band VNIR spectroscopy across Mumbai (3,255 km²) and zero-shot Andaman (2,474 km²): 100% precision, 0.9685 AUC, Doppler-AIS, ONNX INT8.</p>
-            <div class="tag-row"><span class="tag">SAR</span><span class="tag">Hyperspectral</span><span class="tag">PyTorch</span><span class="tag">ONNX</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener noreferrer">github.com/human1sh/RADAR-HSI ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="sciml">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Scientific ML</span><span class="archive-domain">Flagship</span></div>
-            <h3>CELL-PINN</h3>
-            <p>Physics-Constrained Li-ion Battery SOH &amp; EOL Digital Twin on real NASA Ames PCoE 18650 cells (1,789 cycles): ~4× lower EOL error vs HistGBR, 0.00% unseen-cell violations, 4.81× C++17 ONNX speedup, Docker + FastAPI + CI.</p>
-            <div class="tag-row"><span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker</span><span class="tag">FastAPI</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">github.com/human1sh/CELL-PINN ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="space,eo">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Space &amp; Autonomy</span><span class="archive-domain">Flagship</span></div>
-            <h3>DRISHTI</h3>
-            <p>Chandrayaan-2 OHRC lunar South Pole hazard perception pairing Lommel-Seeliger photometry and Shape-from-Shading with a 64.7K solar-frame U-Net and &gt;15° slope A* routing: +31.2% Crater F1, 3.5% ECE, 31 FPS ONNX CPU.</p>
-            <div class="tag-row"><span class="tag">Chandrayaan-2</span><span class="tag">U-Net</span><span class="tag">Shape-from-Shading</span><span class="tag">A*</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">github.com/human1sh/DRISHTI ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="eo">
-          <div>
-            <div class="archive-top"><span class="archive-badge">EO &amp; Societal</span><span class="archive-domain">Flagship</span></div>
-            <h3>VISTAR</h3>
-            <p>Automated water-asset audit on 1.1 m ISRO Cartosat-3 MX imagery combining 2D FFT co-registration (56 m shift fix), leak-free spatial splits, YOLOv8n (1.62× AP@50, 4.1× fewer false alarms vs NDWI/NDVI), and ONNX audit of 281 ponds.</p>
-            <div class="tag-row"><span class="tag">Cartosat-3</span><span class="tag">YOLOv8n</span><span class="tag">2D FFT</span><span class="tag">ONNX</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">github.com/human1sh/VISTAR ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="eo">
-          <div>
-            <div class="archive-top"><span class="archive-badge">EO · SAR–Optical</span><span class="archive-domain">Repository</span></div>
-            <h3>GEOSAR</h3>
-            <p>Map-coordinate SAR–optical co-registration on SpaceNet 9 (Umbra SAR + Maxar optical) using oriented-gradient masked NCC (30.1 m → 11.2 m median tie-point error, where SIFT+RANSAC failed) plus INT8 fusion U-Net benchmarking.</p>
-            <div class="tag-row"><span class="tag">SpaceNet 9</span><span class="tag">GDAL/Rasterio</span><span class="tag">Masked NCC</span><span class="tag">ONNX INT8</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/GEOSAR" target="_blank" rel="noopener noreferrer">github.com/human1sh/GEOSAR ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="space,sciml">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Space &amp; SciML</span><span class="archive-domain">Repository</span></div>
-            <h3>SPARTA</h3>
-            <p>Spacecraft Physics &amp; Astrodynamic Risk Trajectory Assessment for LEO conjunction avoidance: combines Residual Neural Networks, autograd monotonicity constraints (∂P_risk/∂r_miss ≤ 0), and L-BFGS calibration (ROC-AUC 0.9818, ECE 0.011).</p>
-            <div class="tag-row"><span class="tag">Astrodynamics</span><span class="tag">PINNs</span><span class="tag">Calibration</span><span class="tag">PyTorch</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/SPARTA" target="_blank" rel="noopener noreferrer">github.com/human1sh/SPARTA ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="space,sciml">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Space &amp; SciML</span><span class="archive-domain">Repository</span></div>
-            <h3>GUARD</h3>
-            <p>Physics-informed 1h-ahead geomagnetic storm (Dst index) forecaster using ballistic L1 solar-wind delay alignment, magnetospheric coupling features (Akasofu, Newell, Burton), dilated TCN–LSTM, and asymmetric storm loss (R² 0.845, r 0.920).</p>
-            <div class="tag-row"><span class="tag">TCN–LSTM</span><span class="tag">NOAA/ACE</span><span class="tag">Time Series</span><span class="tag">PyTorch</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">github.com/human1sh/GUARD ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="sciml">
-          <div>
-            <div class="archive-top"><span class="archive-badge">SciML &amp; Energy</span><span class="archive-domain">Repository</span></div>
-            <h3>CHAMP-PV</h3>
-            <p>Constrained Hybrid Approach for Modeling Photovoltaics: embeds algebraic solar performance, cell thermal, and degradation physics inside a bounded residual MLP with autograd monotonicity constraints for ≥10-yr OOD aging extrapolation.</p>
-            <div class="tag-row"><span class="tag">Solar PV</span><span class="tag">Hybrid PINN</span><span class="tag">Autograd</span><span class="tag">Anomaly</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/CHAMP-PV" target="_blank" rel="noopener noreferrer">github.com/human1sh/CHAMP-PV ↗</a>
-        </article>
-
-        <!-- ASTRO & FUNDAMENTAL SCIENCE (4) -->
-        <article class="archive-card" data-cats="astro">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Astrophysics</span><span class="archive-domain">Flagship</span></div>
-            <h3>KINETIC</h3>
-            <p>Physics-unrolled Tri-Band (GALEX FUV/NUV + SDSS r) super-resolution and PSF deconvolution across 193 galaxies with Poisson KL &amp; flux-conservation losses: 36.17 dB Wald PSNR, 0.366% global flux error, D4 UQ maps, 141.8 ms INT8 ONNX.</p>
-            <div class="tag-row"><span class="tag">GALEX</span><span class="tag">SPADE U-Net</span><span class="tag">PSF</span><span class="tag">ONNX INT8</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">github.com/human1sh/KINETIC ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="astro">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Astrophysics</span><span class="archive-domain">Paper Pipeline</span></div>
-            <h3>AUTO-GASP</h3>
-            <p>Automated Python pipeline wrapping SExtractor and GALFIT for 1-component 2D PSF-convolved Sérsic profile fitting, WCS target masking, and residual diagnostics on SDSS/DECaLS galaxies—backing the under-review <em>AJ</em> manuscript.</p>
-            <div class="tag-row"><span class="tag">SExtractor</span><span class="tag">GALFIT</span><span class="tag">Astropy</span><span class="tag">SDSS</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">github.com/human1sh/AUTO-GASP ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="astro">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Astrophysics</span><span class="archive-domain">MS Thesis Tool</span></div>
-            <h3>create_UVIT_PSF</h3>
-            <p>Automated AstroSat/UVIT Point Spread Function extractor querying Gaia DR3 field stars via <code>astroquery</code> and fitting two-stage Moffat + exponential 1D isophotal profiles with interactive QC for UV–optical PSF homogenization.</p>
-            <div class="tag-row"><span class="tag">AstroSat/UVIT</span><span class="tag">Gaia DR3</span><span class="tag">photutils</span><span class="tag">SciPy</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">github.com/human1sh/create_UVIT_PSF ↗</a>
-        </article>
-
-        <article class="archive-card" data-cats="astro">
-          <div>
-            <div class="archive-top"><span class="archive-badge">Science · Peer-Reviewed</span><span class="archive-domain">Published 2024</span></div>
-            <h3>Gray-Immunity-model</h3>
-            <p>Vectorized individual-based stochastic simulator (NumPy/SciPy) replacing binary SIR/SEIR assumptions with continuous immunity decay and cross-immunity, backing the 2024 <em>Journal of Biosciences</em> publication.</p>
-            <div class="tag-row"><span class="tag">Stochastic Sim</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">J. Biosci 2024</span></div>
-          </div>
-          <a class="text-link" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">github.com/human1sh/Gray-Immunity-model ↗</a>
-        </article>
-
-      </div>
-
-      <p class="intro-meta" style="margin-top: 18px;">
-        Additional open-source contributions &amp; fellowship materials on GitHub: <a class="text-link" href="https://github.com/human1sh/exospectra" target="_blank" rel="noopener noreferrer">exospectra ↗</a> (exoplanet transmission spectra) · <a class="text-link" href="https://github.com/human1sh/LSSTC-DSFP-Sessions" target="_blank" rel="noopener noreferrer">LSSTC-DSFP-Sessions ↗</a>.
-      </p>
-
-      <div class="stack-table">
-        <div class="stack-row">
-          <div class="stack-label">Languages &amp; Core</div>
-          <div class="stack-items">Python (Advanced), C/C++17, Bash, SQL / TAP-ADQL, Fortran, R</div>
-        </div>
-        <div class="stack-row">
-          <div class="stack-label">CV &amp; Scientific ML</div>
-          <div class="stack-items">PyTorch, JAX, TensorFlow, scikit-learn, OpenCV, scikit-image, YOLOv8, U-Net / Attention ResUNet, Transformers, Physics-Informed ML, Uncertainty Quantification</div>
-        </div>
-        <div class="stack-row">
-          <div class="stack-label">EO &amp; Astronomy</div>
-          <div class="stack-items">GDAL, Rasterio, GeoPandas, Astropy, photutils, SExtractor, GALFIT, FAST++, EAZY, CIGALE, SAR (EOS-04), Hyperspectral / Ocean-Color (OCM-3)</div>
-        </div>
-        <div class="stack-row">
-          <div class="stack-label">Production &amp; Tooling</div>
-          <div class="stack-items">ONNX Runtime (C++17 / FP32 / INT8), Docker, FastAPI, GitHub Actions CI, pytest, Git, Linux, Conda, LaTeX</div>
-        </div>
-      </div>
     </section>
 
     <!-- Contact -->

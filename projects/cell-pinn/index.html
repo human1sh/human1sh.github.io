@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CELL-PINN — Himanshu Bhisikar</title>
+  <meta name="description" content="Physics-Informed Neural Networks for EV Battery State-of-Health &amp; End-of-Life Extrapolation">
+  <meta name="author" content="Himanshu Bhisikar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark">HB</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
+        <div class="theme-kicker">Scientific ML · Physics-Guided Prognostics</div>
+        <h1 class="project-page-title">CELL-PINN</h1>
+        <p class="project-page-subtitle">Physics-Informed Neural Networks for EV Battery State-of-Health &amp; End-of-Life Extrapolation</p>
+        <div class="project-cta-row">
+          <a class="button" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button-outline" href="../../#projects">All Projects</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Scientific ML</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        
+        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <article class="readme-body">
+          <h1>CELL-PINN</h1>
+<p><strong>Physics-Constrained Li-ion Battery State-of-Health &amp; End-of-Life Digital Twin (NASA Ames PCoE)</strong></p>
+<div class="badge-row"><a href="https://github.com/human1sh/CELL-PINN/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/human1sh/CELL-PINN/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://www.python.org/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue.svg"></a>
+<a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c.svg"></a>
+<a href="https://onnxruntime.ai/"><img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX%20Runtime-C%2B%2B17%20%2F%20FP32%20%2F%20INT8-005CED.svg"></a>
+<a href="https://fastapi.tiangolo.com/"><img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-Docker-009688.svg"></a></div>
+<p><code>CELL-PINN</code> is a compact Scientific Machine Learning (SciML) project applying physical-prior inverse modeling (motivated by my multi-wavelength SED modeling work at <strong>IIT Indore</strong>) to a real industrial and spacecraft Electrical Power System (EPS) reliability problem: <strong>extrapolating Lithium-ion battery State-of-Health (SOH) and 80% End-of-Life (EOL) from early cycling data</strong>.</p>
+<hr>
+<h2>Key Results (Real NASA Ames PCoE 18650 Fleet, 5-Seed Benchmark)</h2>
+<ul>
+<li><strong>Real Laboratory Dataset</strong>: Downloaded and parsed all <strong>29 NASA PCoE <code>.mat</code> files</strong> (<code>171.7 MB</code>), yielding <strong>16 QA/QC-clean 18650 cells</strong> (<code>1,789</code> discharge cycles across <code>4°C</code>, <code>24°C</code>, and <code>43°C</code>, with <code>12</code> cells crossing <code>80% SOH</code> EOL). Features are strictly causal (early-life cycles <code>1–15</code> only; zero future voltage/duration leakage).</li>
+<li><strong>Future-Cycle OOD Extrapolation (Train ≤ 50% life -&gt; Test &gt; 60% life / EOL):</strong></li>
+<li><code>HistGBR</code> flattens past the training cycle horizon, missing <code>80% SOH</code> End-of-Life by <strong>35.0 cycles</strong> (<code>R² = 0.430</code>, <code>MAE = 5.21%</code>).</li>
+<li><code>Unconstrained MLP</code> is unstable across seeds (<code>R² = -0.803 ± 2.800</code>, collapsing to <code>-6.38</code> on seed 303; <code>25.4%</code> monotonicity violations).</li>
+<li><strong><code>CELL-PINN</code></strong> (two-mechanism SEI diffusion <code>sqrt(N)</code> + cyclic active-material loss <code>N^z</code> backbone + bounded residual MLP) jumps to <strong><code>R² = 0.792 ± 0.012</code> (<code>MAE = 2.84%</code>)</strong> at <code>lam=0</code> and <strong><code>R² = 0.701 ± 0.082</code> (<code>MAE = 3.56%</code>, <code>0.47%</code> monotonicity violations)</strong> at <code>lam=15</code>, cutting End-of-Life error <strong>~4×</strong> vs. <code>HistGBR</code> (<code>8.9</code> vs. <code>35.0 cycles</code>).</li>
+<li><strong>Held-Out Unseen Cells (Zero Cell Overlap):</strong></li>
+<li><code>CELL-PINN</code> beats both <code>HistGBR</code> and <code>Unconstrained MLP</code> on SOH MAE (<strong><code>6.80%</code></strong> vs. <strong><code>7.82%</code></strong> and <strong><code>11.96%</code></strong>) with <strong><code>0.00%</code></strong> aging monotonicity violations (vs. <code>25.6%</code> for <code>HistGBR</code>).</li>
+<li><strong>Edge BMS CPU Deployment (PyTorch Python vs. ONNX Runtime Python vs. ONNX Runtime C++17):</strong></li>
+<li>Eliminating Python runtime overhead via the C++17 ONNX Runtime wrapper (<code>cpp/cell_pinn_bench.cpp</code>) cuts p50 latency to <strong><code>0.101 ms</code></strong> per batch of 256 (<strong>4.81×</strong> faster than PyTorch Python, <strong>2.52M samples/s</strong>). Dynamic INT8 passes the accuracy-drift guardrail (<code>ΔR² = 0.0006</code>, <code>ΔMAE = +0.008% SOH</code>).</li>
+</ul>
+<h3>CPU Inference Benchmark (Batch = 256, 4 Intra-Op Threads, FP32)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Runtime Backend</th>
+<th style="text-align: right;">p50 Latency</th>
+<th style="text-align: right;">p95 Latency</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">Speedup vs. PyTorch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>PyTorch (Python)</strong></td>
+<td style="text-align: right;"><code>0.4879 ms</code></td>
+<td style="text-align: right;"><code>0.7215 ms</code></td>
+<td style="text-align: right;"><code>524,689 samples/s</code></td>
+<td style="text-align: right;"><code>1.00×</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ONNX Runtime (Python)</strong></td>
+<td style="text-align: right;"><code>0.1715 ms</code></td>
+<td style="text-align: right;"><code>0.2041 ms</code></td>
+<td style="text-align: right;"><code>1,492,581 samples/s</code></td>
+<td style="text-align: right;"><code>2.84×</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ONNX Runtime (C++17)</strong></td>
+<td style="text-align: right;"><strong><code>0.1014 ms</code></strong></td>
+<td style="text-align: right;"><strong><code>0.1476 ms</code></strong></td>
+<td style="text-align: right;"><strong><code>2,524,543 samples/s</code></strong></td>
+<td style="text-align: right;"><strong><code>4.81×</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Dynamic INT8 (<code>cell_pinn_int8.onnx</code>, <code>29.5 KB</code>) runs at <code>0.2276 ms</code> (Python, <code>2.14×</code>) and <code>0.1152 ms</code> (C++17, <code>4.24×</code>, <code>2.22M samples/s</code>) while passing the accuracy-drift guardrail (<code>ΔR² = 0.0006</code>, <code>ΔMAE = +0.008% SOH</code>).</p>
+</blockquote>
+<figure class="readme-figure"><img src="../../images/projects/readme/cell-pinn/02_ood_eol_extrapolation.webp" alt="Late-Life &amp; End-of-Life OOD Extrapolation on Real NASA Li-ion Cells" loading="lazy"><figcaption>Late-Life &amp; End-of-Life OOD Extrapolation on Real NASA Li-ion Cells</figcaption></figure>
+<hr>
+<h2>Architecture</h2>
+<p>$$\widehat{\text{SOH}}(x) = \underbrace{\text{SOH}_0 - k_{\text{SEI}}(T, x_{\text{early}})\sqrt{\tfrac{N}{100}} - k_{\text{LAM}}(T, I, x_{\text{early}})\left(\tfrac{N}{100}\right)^z}_{\text{Arrhenius + Two-Mechanism Capacity-Fade Backbone } (\partial/\partial N &lt; 0)} + 0.12 \cdot \tanh(\text{MLP}_{\text{res}}(x_{\text{norm}}))$$</p>
+<p>Trained with dual optimizer learning rates (<code>lr_phys = 1e-2</code>, <code>lr_nn = 2e-3</code>) and an autograd aging-monotonicity penalty $\lambda_{\text{mono}} \cdot \mathbb{E}[\text{ReLU}(\partial \widehat{\text{SOH}} / \partial N)^2]$ evaluated on both observed and unlabeled future collocation cycles.</p>
+<hr>
+<h2>Quickstart &amp; Operational Deliverables</h2>
+<pre><code class="language-bash">pip install -r requirements.txt
+pytest -v
+
+# 1. Full reproducible pipeline (ingest -&gt; 5-seed benchmark -&gt; ONNX export -&gt; figures -&gt; fleet audit)
+python3 main.py all
+
+# 2. BMS Fleet Health &amp; Maintenance Alert Audit CLI (CSV + Markdown with RUL &amp; 95% CI across seeds)
+python3 main.py audit --scope fleet --alert-window 30 --eol-threshold 0.80
+
+# 3. Production FastAPI ONNX Runtime microservice (/health, /predict-soh, /predict-eol)
+uvicorn api.server:app --host 0.0.0.0 --port 8000
+# Or build the lightweight PyTorch-free Docker image:
+docker build -t cell-pinn-api .
+docker run -p 8000:8000 cell-pinn-api
+
+# 4. C++17 ONNX Runtime native benchmark (FP32 / INT8)
+cmake -S cpp -B cpp/build -DONNXRUNTIME_ROOT=&quot;$CONDA_PREFIX&quot;
+cmake --build cpp/build -j
+./cpp/build/cell_pinn_bench outputs/models/cell_pinn_fp32.onnx 256 15 100 4
+</code></pre>
+<h2>Reports &amp; Generated Artifacts</h2>
+<ul>
+<li><strong>Engineering / BMS &amp; Digital Twin Brief:</strong> <a href="https://github.com/human1sh/CELL-PINN/blob/main/REPORT_SIMPLE.md" target="_blank" rel="noopener noreferrer">REPORT_SIMPLE.md</a></li>
+<li><strong>Technical SciML Note:</strong> <a href="https://github.com/human1sh/CELL-PINN/blob/main/REPORT_TECHNICAL.md" target="_blank" rel="noopener noreferrer">REPORT_TECHNICAL.md</a></li>
+<li><strong>BMS Fleet Health &amp; Maintenance Alert Report:</strong> <a href="https://github.com/human1sh/CELL-PINN/blob/main/outputs/reports/fleet_health_audit.md" target="_blank" rel="noopener noreferrer">outputs/reports/fleet_health_audit.md</a> (<a href="https://github.com/human1sh/CELL-PINN/blob/main/outputs/reports/fleet_health_audit.csv" target="_blank" rel="noopener noreferrer">CSV</a>)</li>
+</ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

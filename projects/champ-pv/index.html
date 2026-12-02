@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHAMP-PV — Himanshu Bhisikar</title>
+  <meta name="description" content="Physics-Informed Solar PV Power Forecasting with Temperature-Irradiance &amp; Soiling Modeling">
+  <meta name="author" content="Himanshu Bhisikar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark">HB</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
+        <div class="theme-kicker">Scientific ML · Clean Energy Physics</div>
+        <h1 class="project-page-title">CHAMP-PV</h1>
+        <p class="project-page-subtitle">Physics-Informed Solar PV Power Forecasting with Temperature-Irradiance &amp; Soiling Modeling</p>
+        <div class="project-cta-row">
+          <a class="button" href="https://github.com/human1sh/CHAMP-PV" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button-outline" href="../../#projects">All Projects</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Scientific ML</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure"><img src="../../images/projects/champ_pv.webp" alt="CHAMP-PV primary diagnostic figure"><figcaption>Extrapolation of degraded PV output under out-of-distribution aging &amp; monotonic degradation priors.</figcaption></figure>
+        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <article class="readme-body">
+          <h1>CHAMP-PV: <strong>C</strong>onstrained <strong>H</strong>ybrid <strong>A</strong>pproach for <strong>M</strong>odeling <strong>P</strong>hotovoltaics</h1>
+<div class="badge-row"><a href="https://www.python.org/"><img alt="Python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-blue.svg"></a>
+<a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg"></a>
+<a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a></div>
+<p>This repository implements a <strong>Physics-Constrained Hybrid Neural Network (PCHNN)</strong> designed to predict daily Photovoltaic (PV) Performance Ratio ($\text{PR} = \text{Energy} / [\text{Capacity} \times \text{POA Irradiation}]$). The project tests a central hypothesis: <strong>Does incorporating explicit algebraic solar physics into a neural network enable robust extrapolation to older panels where purely data-driven machine learning models fail?</strong></p>
+<blockquote>
+<p><strong>Interdisciplinary Origin (Astrophysics SED Inverse Modeling $\leftrightarrow$ PV SciML):</strong><br>
+Developed alongside multi-wavelength <strong>UltraVISTA</strong> and <strong>KiDS+VIKING</strong> Spectral Energy Distribution (SED) inverse modeling (<strong>EAZY</strong> / <strong>FAST++</strong>), <code>CHAMP-PV</code> translates the same constrained physical-inference principle—inverting noisy multi-band/multi-sensor observations under explicit physical priors—into industrial energy reliability. Just as stellar-population priors prevent unphysical galaxy parameter fits, <code>CHAMP-PV</code>'s algebraic backbone and autograd monotonicity constraint ($\partial\text{PR}/\partial\text{age} \le 0$) prevent unphysical extrapolation on out-of-distribution aging panels ($\ge 10\text{ yr}$).</p>
+</blockquote>
+<hr>
+<h2>🏗️ 1. Mathematical Formulation &amp; Physics Backbone</h2>
+<p>Rather than treating PR prediction as an unconstrained black-box regression task, the model embeds domain-expert algebraic relationships for solar performance, cell thermal dynamics, soiling, and spectral degradation:</p>
+<p>$$\text{PR} = \eta_{\text{system}} \cdot \left[1 + \gamma \cdot (T_{\text{cell}} - 25)\right] \cdot (1 - d_{\text{tech}} \cdot \text{age}) \cdot (1 - \text{soiling}) \cdot \text{low}_{\text{light}} \cdot \left[1 + 0.25 \cdot \tanh(\text{NN}(x))\right]$$</p>
+<h2>2. Data Source &amp; Synthetic Nature</h2>
+<ul>
+<li><strong>Source</strong>: The dataset used in this repository is sourced from Kaggle: <a href="https://www.kaggle.com/datasets/vinay24baghira/solar-panel-degradation-output-prediction">Solar Panel Degradation Output Prediction</a>.</li>
+<li><strong>Dataset Characteristics</strong>: </li>
+<li>The dataset contains daily synthetic operational PV metrics (111k rows across 48 distinct systems).</li>
+<li>Feature variables include system age, POA irradiance ($G$), mean/max ambient temperatures, wind speed, particulate pollution ($\text{PM}_{10}$), humidity, days since rain, and days since cleaning.</li>
+<li>Around <strong>60% of Performance Ratio variance</strong> exists between systems, making per-system baseline efficiency modeling essential.</li>
+</ul>
+<h2>3. Physics Formulation &amp; Architecture</h2>
+<p>The model expresses the Performance Ratio through an algebraic system of physics relations combined with a neural correction factor:</p>
+<p>$$\text{PR} = \eta_{\text{system}} \cdot \left[1 + \gamma (T_{\text{cell}} - 25)\right] \cdot (1 - d_{\text{tech}} \cdot \text{age}) \cdot (1 - \text{soil}) \cdot \text{low}_{\text{light}} \cdot \left(1 + 0.25 \cdot \tanh(\text{NN}(x))\right)$$</p>
+<h3>Sub-Component Equations</h3>
+<h4>1. Per-System Baseline Efficiency ($\eta_{\text{system}}$)</h4>
+<p>$$\eta_{\text{system}} = 0.3 + \text{sigmoid}(\eta_{\text{raw}})$$</p>
+<p>Bounds system efficiency between $0.3$ and $1.3$.</p>
+<h4>2. Per-Technology Degradation Rate ($d_{\text{tech}}$)</h4>
+<p>$$d_{\text{tech}} = 0.03 \cdot \text{sigmoid}(d_{\text{raw}})$$</p>
+<p>Enforces degradation bounds between $0\%$ and $3\%/\text{year}$ per panel technology.</p>
+<h4>3. Cell Temperature Model ($T_{\text{cell}}$)</h4>
+<p>$$T_{\text{cell}} = T_{\text{mean}} + \beta \cdot (T_{\text{max}} - T_{\text{mean}}) + k \cdot G$$</p>
+<ul>
+<li>$\beta = 1.5 \cdot \text{sigmoid}(\beta_{\text{raw}})$ blends mean and maximum ambient temperatures.</li>
+<li>$k = 0.2 \cdot \text{sigmoid}(k_{\text{raw}})$ models irradiance-driven heating ($\sim 0.04 \ ^\circ\text{C}$ per $\text{W/m}^2$).</li>
+</ul>
+<h4>4. Temperature Correction Factor ($\text{temp}$)</h4>
+<p>$$\text{temp} = 1 + \text{softplus}(\gamma_{\text{raw}}) \cdot \gamma_0 \cdot (T_{\text{cell}} - 25.0)$$</p>
+<p>Scales the temperature coefficient relative to Standard Test Conditions ($25 \ ^\circ\text{C}$).</p>
+<h4>5. Soiling Accumulation Model ($\text{soil}$)</h4>
+<p>$$\text{soil} = a_0 \cdot \left(\frac{\text{PM}_{10}}{50}\right) \cdot \min\left(\frac{\text{days-since-rain}}{30}, 1.0\right) + a_1 \cdot \min\left(\frac{\text{days-since-cleaning}}{365}, 1.0\right)$$</p>
+<p>Captures particulate pollution accumulation and washout dynamics.</p>
+<h4>6. Low-Light Attenuation ($\text{low}_{\text{light}}$)</h4>
+<p>$$\text{low}_{\text{light}} = 1 - 0.5 \cdot \text{sigmoid}(ll_{\text{raw}}) \cdot \exp\left(-\frac{G}{150}\right)$$</p>
+<p>Models efficiency loss under low solar irradiance conditions.</p>
+<h4>7. Bounded Neural Residual Correction</h4>
+<p>$$\text{residual} = 1 + 0.25 \cdot \tanh(\text{NN}(x))$$</p>
+<p>The neural network operates as a small residual multiplier bounded to $\pm 25\%$ via $0.25 \cdot \tanh(\text{NN}(x))$.</p>
+<hr>
+<h2>🛡️ 4. Monotonicity Regularization</h2>
+<p>Pure machine learning models often learn spurious correlations, such as predicting that older solar panels perform <em>better</em> over time due to data artifacts. <br>
+- <strong>Soft Constraint Penalty:</strong> During training, autograd computes the partial derivative of predictions with respect to system age ($\frac{d\text{PR}}{d\text{age}}$). <br>
+- A penalty loss term $\lambda_{\text{mono}} \cdot \text{ReLU}\left(\frac{d\text{PR}}{d\text{age}}\right)$ is added to the MSE loss.<br>
+- Setting $\lambda_{\text{mono}} = 1.0$ suppresses physical monotonicity violations from $\approx 12\% - 18\%$ down to <strong>$&lt; 0.4\%$</strong>.</p>
+<hr>
+<h2>📂 5. Repository Structure</h2>
+<pre><code class="language-text">
+├── README.md               # Detailed project documentation
+├── requirements.txt        # Python package dependencies
+├── main.py                 # Main CLI pipeline entrypoint
+├── src/
+│   ├── __init__.py         # Package module exports
+│   ├── data.py             # Data loading, cleaning, feature encoding, &amp; splits
+│   ├── models.py           # PyTorch PCHNN, MLP baseline, and normalization modules
+│   ├── training.py         # Training loops with autograd penalties &amp; evaluation metrics
+│   └── visualization.py    # Publication-quality figure generation functions
+└── output/                 # Generated figures and evaluation plots (.png)
+</code></pre>
+<hr>
+<h2>🚀 6. How to Run the Code</h2>
+<h3>Step 1: Environment Setup</h3>
+<p>Ensure Python 3.8+ is installed. Clone the repository and install all required dependencies:</p>
+<pre><code class="language-bash">git clone https://github.com/your-username/solar-pv-hybrid-model.git
+cd solar-pv-hybrid-model
+pip install -r requirements.txt
+</code></pre>
+<h3>Step 2: Prepare Dataset</h3>
+<p>Ensure your dataset file (<code>solar_panel_degradation.csv</code>) is placed inside a <code>data/</code> directory relative to <code>main.py</code>:</p>
+<pre><code class="language-text">data/solar_panel_degradation.csv
+</code></pre>
+<h3>Step 3: Run the Complete Training &amp; Evaluation Pipeline</h3>
+<p>Execute the main entrypoint script from the root directory:</p>
+<pre><code class="language-bash"># Standard run using default settings
+python main.py
+</code></pre>
+<h4>Advanced Execution Examples:</h4>
+<pre><code class="language-bash"># Run with customized data path and output folder
+python main.py --data_path data/solar_panel_degradation.csv --output_dir my_figures
+
+# Run with a single random seed for quick testing
+python main.py --seeds 42
+
+# Display nested training epoch progress bars using tqdm
+python main.py --show_epoch_progress
+</code></pre>
+<h3>CLI Command Line Arguments:</h3>
+<ul>
+<li><code>--data_path</code>: Path to the raw solar dataset CSV file (default: <code>data/solar_panel_degradation.csv</code>).</li>
+<li><code>--output_dir</code>: Directory where all generated diagnostic plots will be saved (default: <code>output</code>).</li>
+<li><code>--seeds</code>: Space-separated list of integer random seeds for cross-seed evaluation (default: <code>0 1 2 3 4</code>).</li>
+<li><code>--show_epoch_progress</code>: Flag to enable epoch-level nested progress bars during training.</li>
+</ul>
+<hr>
+<h2>📊 7. Empirical Results &amp; Visualizations</h2>
+<p>The pipeline automatically evaluates models across strict train/test splits (never random rows) and generates 5 publication-quality diagnostic plots inside the specified <code>--output_dir</code> (e.g., <code>output/</code>):</p>
+<ol>
+<li><strong>Age Extrapolation (<code>vis_1_age_extrapolation.png</code>)</strong><br>
+   - <em>Finding:</em> Physics-constrained models successfully extrapolate across the 8–10 year missing gap to older panels (10–18 years). Data-driven baselines (<code>HistGradientBoosting</code>, <code>MLP</code>) drift and diverge outside their training envelope.</li>
+<li><strong>Monotonicity Violation Rates (<code>vis_2_monotonicity_violations.png</code>)</strong><br>
+   - <em>Finding:</em> Unconstrained MLPs exhibit 11.9%–18.7% violation rates ($\frac{d\text{PR}}{d\text{age}} &gt; 0$). Applying the autograd penalty ($\lambda_{\text{mono}}=1$) drops violations to $&lt;0.4\%$.</li>
+<li><strong>Residual Distribution (<code>vis_3_residual_distribution.png</code>)</strong><br>
+   - <em>Finding:</em> Confirms that the neural network correction factor remains tightly bound between $\pm25\%$, verifying that the physics backbone carries the primary predictive load.</li>
+<li><strong>Outage Detection ROC &amp; PR Curves (<code>vis_4_anomaly_detection_roc_pr.png</code>)</strong><br>
+   - <em>Finding:</em> Evaluates model prediction residuals on operational outage days, achieving an <strong>ROC-AUC of 1.0000</strong> and <strong>PR-AUCs $&gt;0.997$</strong> across all model variants.</li>
+<li><strong>Learned Technology Degradation (<code>vis_5_learned_degradation_rates.png</code>)</strong><br>
+   - <em>Finding:</em> Showcases effective annual degradation rates learned by the physics module across panel technologies (CdTe, TOPCon, mono-PERC, mono-Si, and poly-Si) against literature expectations ($0.3\% - 0.7\%$/year).</li>
+</ol>
+<hr>
+<h2>📄 8. License</h2>
+<p>Distributed under the MIT License. See <code>LICENSE</code> for more information.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/CHAMP-PV" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

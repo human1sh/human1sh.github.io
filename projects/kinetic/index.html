@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KINETIC — Himanshu Bhisikar</title>
+  <meta name="description" content="Self-Supervised Astronomical Deconvolution via PSF Convolution Forward Modeling">
+  <meta name="author" content="Himanshu Bhisikar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark">HB</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
+        <div class="theme-kicker">Astrophysics &amp; Computational Science · Inverse Imaging</div>
+        <h1 class="project-page-title">KINETIC</h1>
+        <p class="project-page-subtitle">Self-Supervised Astronomical Deconvolution via PSF Convolution Forward Modeling</p>
+        <div class="project-cta-row">
+          <a class="button" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button-outline" href="../../#projects">All Projects</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Astrophysics &amp; Computational Science</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        
+        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <article class="readme-body">
+          <h1>KINETIC</h1>
+<h3>Physics-Unrolled Tri-Band Super-Resolution &amp; Radiometric PSF Deconvolution</h3>
+<blockquote>
+<p><strong>Kernel-Informed Cross-Band Image Enhancement &amp; Radiometric Transfer</strong><br>
+<em>"In astronomical imaging — and Earth Observation — a model that sharpens an image but alters the flux has broken the measurement."</em><br>
+Author: <a href="https://github.com/human1sh">@human1sh</a> · IISER Pune BS-MS · DST-SERB Project Associate – I (IIA Bengaluru)</p>
+</blockquote>
+<hr>
+<h2>Executive Summary</h2>
+<p>During my DST-SERB research on GALEX UV + SDSS optical galaxies at IIA Bengaluru, studying <strong>radial variations in star formation</strong> hit a hard instrumental ceiling: native <strong>GALEX Far-UV</strong> (<code>~4.2″</code> FWHM PSF, <code>1.5″/px</code>) spans only <code>~27×27</code> pixels across a <code>40″</code> galaxy cutout, physically capping concentric photometry to <strong>~9–10 coarse radial apertures</strong> blended by PSF wings — whereas <strong>SDSS r-band</strong> (<code>~1.3″</code> FWHM, <code>0.396″/px</code>) resolves <code>100×100</code> pixels.</p>
+<p><strong>KINETIC</strong> is a general-purpose, <strong>morphology-agnostic Tri-Band (<code>FUV + NUV + SDSS r-band</code>) upward resolution-matching &amp; PSF deconvolution pipeline</strong> trained across <code>193</code> diverse galaxies (post-mergers, spirals, dwarfs, and quenched control galaxies). High-SNR <strong>GALEX NUV (<code>5.3″</code> PSF)</strong> identifies genuinely UV-active star-forming regions (preventing optical-only red bulges from overwriting FUV morphology), while <strong>SDSS r-band (<code>1.3″</code> PSF)</strong> supplies sharp spatial edges and an exact <strong>Poisson KL + differentiable flux-conservation</strong> formulation preserves both global and outer-disk UV light with <strong>$D_4$ equivariance <code>±1σ</code> uncertainty maps</strong>.</p>
+<h3>Headline Held-Out Test Results (<code>24</code> Unseen Galaxies, Leak-Free <code>145/24/24</code> Mass-Stratified Split)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Method</th>
+<th style="text-align: center;">Real Global FE (↓)</th>
+<th style="text-align: center;">Real Outskirt <code>4″–16″</code> FE (↓)</th>
+<th style="text-align: center;">Real $\Delta R_e$</th>
+<th style="text-align: center;">Real Fwd LR PSNR / SSIM</th>
+<th style="text-align: center;">Wald GT PSNR / SSIM</th>
+<th style="text-align: center;">Wald $R_e$ Err (↓)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Bicubic Upsampling</strong></td>
+<td style="text-align: center;"><code>0.145%</code></td>
+<td style="text-align: center;"><code>22.879%</code></td>
+<td style="text-align: center;"><code>-1.76%</code></td>
+<td style="text-align: center;"><code>23.56 dB</code> / <code>0.5676</code></td>
+<td style="text-align: center;"><code>30.28 dB</code> / <code>0.9069</code></td>
+<td style="text-align: center;"><code>59.86%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Richardson–Lucy (<code>15 iter</code>)</strong></td>
+<td style="text-align: center;"><code>0.275%</code></td>
+<td style="text-align: center;"><code>6.332%</code></td>
+<td style="text-align: center;"><code>+22.52%</code></td>
+<td style="text-align: center;"><strong><code>25.63 dB</code></strong> / <code>0.6380</code></td>
+<td style="text-align: center;"><code>35.56 dB</code> / <strong><code>0.9490</code></strong></td>
+<td style="text-align: center;"><code>5.57%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KINETIC (No-Guide)</strong></td>
+<td style="text-align: center;"><code>0.383%</code></td>
+<td style="text-align: center;"><strong><code>4.481%</code></strong></td>
+<td style="text-align: center;"><code>+27.31%</code></td>
+<td style="text-align: center;"><code>25.57 dB</code> / <strong><code>0.6382</code></strong></td>
+<td style="text-align: center;"><code>35.75 dB</code> / <code>0.9361</code></td>
+<td style="text-align: center;"><code>6.41%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KINETIC (SDSS-Only)</strong></td>
+<td style="text-align: center;"><code>0.370%</code></td>
+<td style="text-align: center;"><code>4.917%</code></td>
+<td style="text-align: center;"><code>+30.26%</code></td>
+<td style="text-align: center;"><code>25.51 dB</code> / <code>0.6365</code></td>
+<td style="text-align: center;"><code>36.10 dB</code> / <code>0.9357</code></td>
+<td style="text-align: center;"><code>8.28%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KINETIC (SDSS+NUV Tri-Band)</strong></td>
+<td style="text-align: center;"><strong><code>0.366%</code></strong> <em>(all 24/24 <code>&lt;1.16%</code>)</em></td>
+<td style="text-align: center;"><strong><code>4.866%</code></strong> <em>(1.3× vs RL, 4.7× vs Bicubic)</em></td>
+<td style="text-align: center;"><strong><code>+29.05%</code></strong> <em>(24/24 pos, <code>3.02×</code> peak)</em></td>
+<td style="text-align: center;"><code>25.57 dB</code> / <code>0.6369</code></td>
+<td style="text-align: center;"><strong><code>36.17 dB</code></strong> / <code>0.9348</code> <em>(best!)</em></td>
+<td style="text-align: center;"><strong><code>4.96%</code></strong> <em>(best! <code>1.67×</code> vs SDSS-Only)</em></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Exact $D_4$ Equivariance Uncertainty Quantification:</strong> Mean <code>±1σ</code> relative pixel uncertainty <code>5.27%</code> (<code>2.47%–7.21%</code>) across <code>24</code> test galaxies, providing calibrated confidence bands on radial surface-brightness profiles.</li>
+<li><strong>3-Input Tri-Band ONNX Runtime CPU Deployment (<code>100×100</code>, audited on all <code>24</code> test galaxies):</strong></li>
+<li><strong>ORT FP32 (<code>5.00 MB</code>):</strong> <code>159.1 ms</code> (<code>6.3 FPS</code>), <code>0.0000%</code> flux drift, <code>1.21e-07</code> max abs diff vs. PyTorch (<strong>ACCEPTED</strong>).</li>
+<li><strong>ORT INT8 (<code>1.53 MB</code>, <code>3.27×</code> smaller):</strong> <strong><code>141.8 ms</code> (<code>7.1 FPS</code>)</strong>, <code>0.0001%</code> flux drift, <code>+0.02 dB</code> PSNR drift (<strong>ACCEPTED</strong>).</li>
+<li><strong>Reports:</strong> Read the plain-language summary in <a href="https://github.com/human1sh/KINETIC/blob/main/outputs/reports/REPORT_SIMPLE.md" target="_blank" rel="noopener noreferrer">REPORT_SIMPLE.md</a> and the full methodological ablation &amp; failure-mode audit in <a href="https://github.com/human1sh/KINETIC/blob/main/outputs/reports/REPORT_TECHNICAL.md" target="_blank" rel="noopener noreferrer">REPORT_TECHNICAL.md</a>.</li>
+<li><strong>Learning Guides (<code>173</code> pages total, v2.0 Tri-Band Release, all <code>7</code> chronological figures embedded):</strong></li>
+<li><a href="https://github.com/human1sh/KINETIC/blob/main/docs/feynman_guide/KINETIC_Feynman_Guide.pdf" target="_blank" rel="noopener noreferrer">KINETIC Feynman-Style Guide (105 pages, PDF)</a> — Zero-jargon self-discovery guide from photon counting to Tri-Band ONNX edge deployment, calibrated AB surface brightness / $\Sigma_{\text{SFR}}$, radial <code>(FUV − r)</code> population discovery, EO twins, verbatim section-by-section code walkthroughs, and <code>33</code> worked exercises.</li>
+<li><a href="https://github.com/human1sh/KINETIC/blob/main/docs/first_principles_guide/KINETIC_First_Principles_Guide.pdf" target="_blank" rel="noopener noreferrer">KINETIC First-Principles Guide (68 pages, PDF)</a> — Graduate-level derivations (Bregman Poisson KL, $D_4$ orbit UQ, Kennicutt &amp; Evans $\Sigma_{\text{SFR}}$, flat-color invariance), formal proofs, full code walkthrough, and a <code>22</code>-question TRDDC/Pixxel/GalaxEye interview bank.</li>
+</ul>
+<figure class="readme-figure"><img src="../../images/projects/readme/kinetic/02_test_galaxies_restoration_panel.webp" alt="KINETIC 4-Panel Restoration" loading="lazy"><figcaption>KINETIC 4-Panel Restoration</figcaption></figure>
+<hr>
+<h2>Architecture: 3-Stage Physics-Unrolled Tri-Band <code>KineticNet</code></h2>
+<pre><code>GALEX FUV (4.2&quot; PSF)        SDSS r-band (1.3&quot; PSF)      GALEX NUV (5.3&quot; PSF, High-SNR)
+         │                            │                            │
+ [Poisson mean sky + WCS]    [CCD median sky + WCS]      [Poisson mean sky + WCS]
+         │                            │                            │
+   fuv_hr_init [1,100,100]   [sdr, ∂x, ∂y] + nuv_norm [4,100,100] ◄┘
+         │                            │
+Stage 1: 12-Step Unrolled RL          │
+         (exact 31×31 Moffat PSF)     │
+         │                            │
+Stage 2: Invertible Luptitude ◄── [SPADE Cross-Band Modulator]
+         Dual-Branch U-Net (±0.45)
+         │
+Stage 3: Differentiable Radiometric Flux-Conservation Layer (+ D4 Equivariance UQ)
+         │
+   fuv_hr_pred [1,100,100] (linear physical CPS flux)
+         │
+   ┌─────┴────────────┐
+[Moffat PSF ⊛ + ↓4×] [Photometry Audit]
+ fuv_lr_reproj [25×25] L1+L2 + ∂x,∂y + Poisson KL + Global &amp; 4″–16″ Flux Loss
+</code></pre>
+<hr>
+<h2>Quick Start</h2>
+<pre><code class="language-bash"># 0. Install dependencies
+pip install -r requirements.txt
+
+# 1. Run full end-to-end pipeline (inspect → preprocess → train → eval → export → visualize)
+python main.py
+
+# Or use Makefile targets:
+make test          # Run 5/5 physics, flux-conservation, Poisson sky, D4 UQ &amp; split unit tests
+make all           # Full end-to-end pipeline
+make docs          # Recompile both LaTeX learning guides
+</code></pre>
+<hr>
+<h2>Repository Structure</h2>
+<pre><code>6_KINETIC/
+├── .github/workflows/ci.yml          # GitHub Actions CI (pytest on Python 3.11)
+├── configs/default.yaml              # Physics, model, and training configuration
+├── data/                             # 193 paired GALEX FUV / NUV + SDSS r-band FITS &amp; NPZ tensors
+├── docs/
+│   ├── feynman_guide/                # 105-page Feynman-Style Guide v2.0 (.tex + compiled .pdf)
+│   └── first_principles_guide/       # 68-page First-Principles Mathematical Guide v2.0 (.tex + compiled .pdf)
+├── src/
+│   ├── fits_inspector.py             # FITS pairing &amp; header audit
+│   ├── wcs_aligner.py                # Poisson-safe FUV/NUV sky sub, TAN WCS alignment, flux rescaling
+│   ├── dataset.py                    # Mass-stratified 145/24/24 splits + D4 flux-preserving augmentation
+│   ├── psf_physics.py                # Differentiable Moffat/Gaussian PSF forward operator
+│   ├── model.py                      # 3-Stage Physics-Unrolled Tri-Band KineticNet + D4 UQ (~1.1M params)
+│   ├── loss.py                       # Forward-PSF + ∂x,∂y + Poisson KL + global &amp; 4″–16″ flux + TV + anti-leak
+│   ├── baselines.py                  # Flux-conserving Bicubic, Richardson–Lucy, and Wald-protocol helpers
+│   ├── photometry.py                 # Aperture flux, outskirt flux, R_e sharpening, PSNR/SSIM audit
+│   ├── train.py                      # Full-galaxy training + 5-way real &amp; Wald-protocol evaluation
+│   ├── export_onnx.py                # 3-input Tri-Band ONNX FP32/INT8 export + radiometric drift guardrail
+│   └── visualize.py                  # 7 chronological publication-grade figures (01_..07_, 300 DPI)
+├── tests/test_psf_physics.py         # 6/6 passing physics, flux, D4 UQ, Poisson sky, color &amp; split tests
+├── outputs/
+│   ├── checkpoints/kinetic_best.pt
+│   ├── onnx/                         # kinetic_net.onnx (FP32) &amp; kinetic_net_int8.onnx (INT8)
+│   ├── figures/                      # 01_... through 07_... chronological figures
+│   └── reports/                      # REPORT_SIMPLE.md, REPORT_TECHNICAL.md, JSON/CSV benchmarks
+├── LICENSE, CITATION.cff, Makefile, pyproject.toml, requirements.txt
+└── main.py
+</code></pre>
+<hr>
+<h2>Domain Transferability (Astro → Earth Observation)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Astronomical Domain</th>
+<th style="text-align: left;">Earth Observation Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">GALEX FUV (<code>4.2″</code>) + NUV (<code>5.3″</code>, high-SNR)</td>
+<td style="text-align: left;">Coarse thermal / SWIR + higher-SNR adjacent spectral bands</td>
+</tr>
+<tr>
+<td style="text-align: left;">SDSS r-band (<code>1.3″</code> PSF, <code>0.396″/px</code>)</td>
+<td style="text-align: left;">Sentinel-2 <code>10 m</code> / Cartosat panchromatic guide band</td>
+</tr>
+<tr>
+<td style="text-align: left;">Moffat PSF + Poisson KL forward consistency</td>
+<td style="text-align: left;">Sensor MTF + shot-noise radiometric consistency constraint</td>
+</tr>
+<tr>
+<td style="text-align: left;">Global &amp; <code>4″–16″</code> outskirt flux conservation</td>
+<td style="text-align: left;">Reflectance &amp; energy conservation in pan-sharpening</td>
+</tr>
+<tr>
+<td style="text-align: left;">$D_4$ equivariance <code>±1σ</code> uncertainty bands</td>
+<td style="text-align: left;">Per-pixel retrieval confidence for operational EO products</td>
+</tr>
+</tbody>
+</table></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
