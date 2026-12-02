@@ -77,10 +77,10 @@
         <article class="readme-body">
           <div class="plain-summary">
             <p>
-              <strong>The problem:</strong> Images taken by different cameras or telescopes never share the exact same sharpness—each lens and mirror blurs light into a different footprint. Comparing them pixel-for-pixel without matching that blur first produces false signals and distorted measurements.
+              <strong>The problem:</strong> Images taken by different cameras or telescopes never share the exact same sharpness—each lens and mirror blurs light into a slightly different footprint. Comparing them pixel for pixel without matching that blur first produces false signals and distorted color measurements.
             </p>
             <p>
-              <strong>What this builds:</strong> An automated Python calibration pipeline that queries clean reference stars from the <code>Gaia DR3</code> sky catalog, strips local background noise, models both the sharp optical core and extended halo of the blur, and outputs standardized convolution kernels with minimal manual input—the exact principle behind aligning multi-sensor satellite and medical imagery.
+              <strong>What this builds:</strong> An automated Python calibration pipeline that queries clean reference stars from the <code>Gaia DR3</code> sky catalog, removes local sky background noise, models both the sharp optical core and the extended outer halo of the blur, and outputs standardized convolution kernels with minimal manual input—the exact principle behind aligning multi-sensor satellite and medical imagery.
             </p>
           </div>
 
@@ -94,25 +94,24 @@
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
             <p>
-              It began in early 2021, right when the first batch of us 4th-year IISER Pune BS-MS students returned to campus and were undergoing mandatory quarantine in the middle of the thesis mailing season. With COVID-19 raging globally, any realistic route to an overseas thesis quickly closed off—even a late attempt with Prof. Jean-Michel Alimi (CNRS) fell through at the last moment. Still sitting in quarantine, I wrote broadly to faculty across IUCAA right in Pune and checked in with my earlier project mentor Dr. Ramana Athreya, who kindly offered to explore an option at NCRA. Out of all the IUCAA emails I sent out, <strong>Prof. Kanak Saha</strong> wrote back. We had a telephonic interview while I was still in quarantine, and my thesis offer was confirmed in March 2021 ahead of its official August 2021 start.
+              It began in early 2021, right when the first batch of fourth-year IISER Pune BS-MS students returned to campus and entered mandatory quarantine in the middle of the thesis mailing season. With COVID-19 surging globally, realistic prospects for an overseas thesis quickly closed off—even a late attempt with Prof. Jean-Michel Alimi (CNRS) fell through at the last moment. Still inside quarantine, I wrote broadly to faculty across IUCAA in Pune and checked in with my earlier project mentor, Dr. Ramana Athreya, who kindly offered to explore a possibility at NCRA. Out of all the emails I sent across IUCAA, <strong>Prof. Kanak Saha</strong> replied. We had a phone interview while I was still in quarantine, and my thesis offer was confirmed in March 2021 ahead of its official August 2021 start.
             </p>
             <p>
-              Although my submitted MS Thesis on NGC 4571 did not originally include formal Point Spread Function (PSF) matching across bands, once we moved toward preparing the work for journal publication—with most of the core photometry already built—standardizing resolutions across wavelengths became essential. Hand-picking isolated stars in every FUV and NUV field and fitting single Gaussians missed extended UV scattered-light wings and subtly biased outer aperture colors.
+              My submitted MS thesis on NGC 4571 did not originally include formal Point Spread Function (PSF) matching across bands. Once we began preparing the work for journal publication—with most of the core photometry already built—standardizing spatial resolution across wavelengths became essential. Hand-picking isolated stars in every FUV and NUV field and fitting single Gaussians missed extended UV scattered-light wings and subtly biased outer aperture colors.
             </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
           <p>
-            To fix resolution mismatches rigorously without turning every frame into hours of manual ds9 tweaking, I first prototyped a combined Jupyter notebook modeling both UVIT and SDSS PSFs. Soon after, I distilled the workflow into a focused, automated Python pipeline dedicated cleanly to AstroSat/UVIT FUV and NUV point-spread functions—requiring minimal human intervention: automatically identifying the filter, querying isolated Gaia DR3 field stars via <code>astroquery</code>, subtracting local sky backgrounds, fitting two-stage Moffat + Exponential profiles, and surfacing quick residual checks before saving final standardized kernels.
+            To resolve these resolution mismatches rigorously without turning every frame into hours of manual ds9 work, I first prototyped a combined Jupyter notebook modeling both UVIT and SDSS PSFs. Soon after, I distilled that prototype into a focused, automated Python pipeline dedicated cleanly to AstroSat/UVIT FUV and NUV point-spread functions. With minimal manual intervention, it identifies the filter, queries isolated Gaia DR3 field stars via <code>astroquery</code>, subtracts local sky backgrounds, fits two-stage Moffat + Exponential profiles, and surfaces quick residual checks before saving calibrated kernels.
           </p>
-          
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
           <ul>
-            <li><strong>Physics Model:</strong> Two-stage <strong>Moffat core + Exponential halo</strong> profile capturing both sharp optical centers and extended UV mirror-scatter tails cleanly.</li>
-            <li><strong>Gaia DR3 Automation:</strong> Cross-matches isolated astrometric point sources automatically via <code>astroquery.gaia</code> without legacy dependencies.</li>
-            <li><strong>Quality Verification:</strong> Interactive residual panel workflow ensuring trailed or blended field stars never contaminate downstream convolution kernels.</li>
-            <li><strong>Multi-Band Bridge:</strong> Enabled aperture-matched UVIT + DECaLS + ALMA photometry for our NGC 4571 publication workflow and my Series I technical notes.</li>
+            <li><strong>Two-Stage Optical Model:</strong> Modeled sharp Moffat cores alongside extended exponential halos to capture UV mirror-scattering tails accurately.</li>
+            <li><strong>Gaia DR3 Automation:</strong> Automated point-source cross-matching directly through <code>astroquery.gaia</code> with zero legacy external dependencies.</li>
+            <li><strong>Residual Quality Checks:</strong> Added interactive visual residual verification so trailed or blended field stars never contaminate convolution kernels.</li>
+            <li><strong>Multi-Band Calibration Bridge:</strong> Enabled aperture-matched UVIT, DECaLS, and ALMA photometry for our NGC 4571 publication workflow and Series I technical notes.</li>
           </ul>
 
           <!-- =========================================================================
@@ -122,12 +121,12 @@
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
             <p>
-              Starting an astrophysics thesis over a phone call inside campus quarantine—and later turning a messy post-thesis notebook into a low-friction automated tool—taught me that good research infrastructure outlives any single manuscript. Even today, standardizing optical/UV resolution cleanly before comparing pixels remains the exact same principle I rely on in Earth-observation multi-sensor alignment.
+              Starting an astrophysics thesis over a phone call in campus quarantine—and later turning an ad-hoc post-thesis notebook into a low-friction automated tool—taught me that sound research infrastructure outlives any single manuscript. Even today, equalizing optical resolution before comparing pixels remains the exact principle I rely on in multi-sensor Earth-observation alignment.
             </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Expanded straight into 2D forward PSF convolution inside AUTO-GASP and deep PSF deconvolution inside KINETIC.</p>
+          <p>This work expanded directly into automated 2D forward PSF convolution in <a href="../auto-gasp/"><code>AUTO-GASP</code></a> and deep PSF deconvolution in <a href="../kinetic/"><code>KINETIC</code></a>.</p>
 
           <div class="chapter-nav">
             <a href="../auto-gasp/">← AUTO-GASP</a>

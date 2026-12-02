@@ -71,16 +71,16 @@
       <div class="wrap">
         <figure class="project-lead-figure">
           <img src="../../images/projects/readme/gray-immunity-model/wave_dynamics.webp" alt="Gray-Immunity-model primary diagnostic figure" />
-          <figcaption>Travelling epidemic wave dynamics emerging naturally when continuous immunity distribution replaces binary susceptible/recovered buckets.</figcaption>
+          <figcaption>Traveling epidemic wave dynamics emerging naturally when a continuous immunity distribution replaces binary susceptible/recovered buckets.</figcaption>
         </figure>
 
         <article class="readme-body">
           <div class="plain-summary">
             <p>
-              <strong>The problem:</strong> Standard disease forecasting equations sort people into rigid binary buckets—either 100% vulnerable or 100% immune—causing textbook models to miss why outbreaks die out in one region yet return in recurring waves in another without external lockdowns.
+              <strong>The problem:</strong> Standard disease forecasting equations sort people into rigid binary buckets—either 100% vulnerable or 100% immune—causing textbook models to miss why outbreaks die out in one region yet return in recurring waves elsewhere without external lockdowns.
             </p>
             <p>
-              <strong>What this builds:</strong> A first-principles Python agent simulation (5,000–10,000 individuals) where immunity is modeled on a continuous sliding spectrum that boosts slightly with exposure and decays gradually over time. Balancing just those core biological mechanics naturally reproduces all four observed outbreak trajectories and led to a peer-reviewed publication in <em>Journal of Biosciences</em> (2024).
+              <strong>What this builds:</strong> A first-principles Python agent simulation (5,000–10,000 individuals) in which immunity sits on a continuous sliding spectrum that edges upward with exposure and gradually decays over time. Balancing just those core biological mechanics naturally reproduces all four observed outbreak trajectories and led to a peer-reviewed publication in the <em>Journal of Biosciences</em> (2024).
             </p>
           </div>
 
@@ -93,28 +93,28 @@
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
             <p>
-              It was May 2021. I had secured an MS Thesis position with Prof. Kanak Saha scheduled to begin in August 2021, and one of the courses I had taken—<em>"Mathematical and Computational Biology"</em>—had given me my first real taste of Python coding with an emphasis on biological systems. Around then, my ecology professor forwarded an institute-wide email from our Bio 101 professor <strong>Prof. Milind Watve</strong>, who had recently retired from IISER Pune after being involved since its inception.
+              It was May 2021. I had secured an MS thesis position with Prof. Kanak Saha scheduled to begin that August, and an elective I had taken—<em>"Mathematical and Computational Biology"</em>—had given me my first real taste of writing Python for biological systems. Around then, my ecology professor forwarded an institute-wide email from our Bio 101 professor, <strong>Prof. Milind Watve</strong>, who had recently retired from IISER Pune after serving on its faculty since inception.
             </p>
             <p>
-              He was looking for a student comfortable with Python—and preferably already on campus so intermittent face-to-face discussions were possible—for an unfunded, curiosity-driven project questioning why mainstream epidemic models kept missing real COVID-19 wave behavior. Because 4th-year BS-MS thesis students were among the first called back to campus as lockdown restrictions eased, the timing lined up perfectly. I wrote to him on May 7, spoke with him on May 11, and got his green light on May 15, 2021 to start modeling fractional immunity.
+              He was looking for a student comfortable with Python—and preferably already on campus so occasional face-to-face discussions would be possible—for an unfunded, curiosity-driven study questioning why mainstream epidemic models kept missing real COVID-19 wave patterns. Because fourth-year BS-MS thesis students were among the first recalled to campus as lockdown restrictions eased, the timing lined up perfectly. I wrote to him on May 7, spoke with him on May 11, and got his green light on May 15, 2021, to start modeling fractional immunity.
             </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
           <p>
-            At first, while wrapping up semester exams through June 11, 2021, I dug into an earlier individual-based simulation shared by a senior student (Vibishan). Untangling subtle discrepancies in legacy code proved slower than building cleanly from first principles, so by mid-June I coded Prof. Watve's continuous, <strong>non-compartmental "gray immunity" formulation from scratch</strong> (<code>COVID-Development.ipynb</code>), tuning and verifying the assumptions together once Pune opened enough to meet at his Karvenagar office.
+            At first, while wrapping up semester exams through June 11, 2021, I dug into an earlier individual-based simulation shared by a senior student (Vibishan). Untangling subtle discrepancies in legacy code proved slower than starting cleanly from first principles, so by mid-June I coded Prof. Watve's continuous, <strong>non-compartmental "gray immunity" formulation from scratch</strong> (<code>COVID-Development.ipynb</code>), refining and testing the assumptions together once Pune opened enough for us to meet at his Karvenagar office.
           </p>
           <p>
-            Classic SIR/SEIR differential equations treat population immunity as a rigid binary switch (fully susceptible or completely immune). Real biological immunity behaves as a continuous spectrum—rising slightly upon exposure or cross-immunity and decaying gradually over time. Once we balanced the cross-immunity increment against natural decay and fixed subtle 3D <code>ID50</code> histogram binning artifacts across <em>N</em> = 5,000–10,000 agents, our simulations naturally separated into <strong>four qualitatively distinct epidemic regimes</strong>: rapid extinction, single peak with extinction, single wave settling into endemic persistence, and recurring self-sustained multiple waves—without forced lockdown parameters!
+            Classic SIR/SEIR differential equations treat population immunity as a rigid binary switch (fully susceptible or completely immune). Real biological immunity behaves as a continuous spectrum—rising slightly upon exposure or cross-immunity and decaying gradually over time. Once we balanced the cross-immunity increment against natural decay and resolved subtle 3D <code>ID50</code> histogram binning artifacts across <em>N</em> = 5,000–10,000 agents, our simulations naturally separated into <strong>four qualitatively distinct epidemic regimes</strong>: rapid extinction, a single peak followed by extinction, a single wave settling into endemic persistence, and recurring self-sustained waves—without forced lockdown parameters.
           </p>
-          <figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="Gray-Immunity-model population ID50 immunity spectrum figure" loading="lazy" /><figcaption>Time evolution of population-wide ID50 immunity distributions—showing how subtle shifts in mean immunity threshold drive sustained multi-wave dynamics missed by binary SIR equations.</figcaption></figure>
+          <figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="Gray-Immunity-model population ID50 immunity spectrum figure" loading="lazy" /><figcaption>Time evolution of population-wide ID50 immunity distributions, showing how subtle shifts in the mean immunity threshold drive sustained multi-wave dynamics missed by binary SIR equations.</figcaption></figure>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
           <ul>
-            <li><strong>First Research Paper:</strong> Published Jan 5, 2024 in <em>Journal of Biosciences</em>, Vol. 49, Art. 10 (<code>10.1007/s12038-023-00382-y</code>).</li>
+            <li><strong>First Research Paper:</strong> Published Jan 5, 2024, in the <em>Journal of Biosciences</em>, Vol. 49, Art. 10 (<code>10.1007/s12038-023-00382-y</code>).</li>
             <li><strong>Four Dynamic Regimes:</strong> Captured rapid extinction, single-peak extinction, single-wave endemic persistence, and sustained multi-wave oscillations via continuous ID50 tracking.</li>
-            <li><strong>Cross-Country Evidence:</strong> Empirical epidemic peak trends compared across seven countries alongside collaborators (revised and extended through Aug 2022).</li>
-            <li><strong>First Open-Source Milestone:</strong> First public code repository pushed on Aug 15, 2021 while in my 5th year at IISER Pune.</li>
+            <li><strong>Cross-Country Evidence:</strong> Compared empirical epidemic peak trends across seven countries alongside collaborators, extending the analysis through August 2022.</li>
+            <li><strong>First Open-Source Milestone:</strong> Pushed my first public code repository on Aug 15, 2021, while in my fifth year at IISER Pune.</li>
           </ul>
 
           <!-- =========================================================================
@@ -127,13 +127,13 @@
               When Prof. Watve sent over the first complete manuscript draft on August 31, 2021—with my name listed on it—it brought a wave of emotion: this was the very first scientific paper I had ever been part of. Early external feedback came with cautious realism: the mathematics was sound, yet challenging decades of SIR orthodoxy in print was going to take patience.
             </p>
             <p>
-              Submitted to the <em>Journal of Biosciences</em> on October 11, 2021 (chosen specifically because it carried zero author fees), the paper went through demanding May 2022 peer-review revisions—right while I was finishing my MS Thesis and transitioning into IIA—before collaborators expanded the peak tracking through August 2022 and Prof. Watve uploaded the final rebuttal in September. Nearly two years and eight months after that May 2021 email thread began, the acceptance and upload alert finally arrived on January 5, 2024—a quiet triumph in persistence and an early lesson that encoding clean mechanistic truth beats black-box curve fitting.
+              Submitted to the <em>Journal of Biosciences</em> on October 11, 2021 (chosen specifically because it carried zero author fees), the paper went through demanding peer-review revisions in May 2022—right while I was finishing my MS thesis and transitioning toward IIA—before collaborators extended the multi-country peak tracking through August 2022 and Prof. Watve uploaded the final rebuttal that September. Nearly two years and eight months after that May 2021 email thread began, the acceptance notice finally arrived on January 5, 2024—a quiet triumph of persistence and an early lesson that clean mechanistic modeling outlasts black-box curve fitting.
             </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
           <p>
-            Building this individual-based Python simulator in Summer 2021 cemented my confidence in numerical modeling right as I walked into IUCAA for my MS Thesis in August 2021—setting off the multi-year arc through automated telescope PSF modeling (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), galaxy decomposition (<a href="../auto-gasp/"><code>AUTO-GASP</code></a>), and physics-constrained neural networks (<a href="../cell-pinn/"><code>CELL-PINN</code></a>, <a href="../pravaah/"><code>PRAVAAH</code></a>).
+            Building this individual-based Python simulator in the summer of 2021 cemented my confidence in numerical modeling right as I stepped into IUCAA for my MS thesis in August 2021—setting off an arc through automated telescope PSF modeling (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), galaxy decomposition (<a href="../auto-gasp/"><code>AUTO-GASP</code></a>), and physics-constrained neural networks (<a href="../cell-pinn/"><code>CELL-PINN</code></a>, <a href="../pravaah/"><code>PRAVAAH</code></a>).
           </p>
 
           <div class="chapter-nav">
