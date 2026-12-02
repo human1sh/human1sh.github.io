@@ -19,9 +19,9 @@
   <header class="site-header" id="site-header">
     <div class="wrap header-bar">
       <a class="identity" href="../../#about">
-        <span class="identity-mark">HB</span>
+        <span class="identity-mark" aria-hidden="true">hb.</span>
         <span>Himanshu Bhisikar</span>
-        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
       </a>
 
       <div class="nav-right">
@@ -50,7 +50,7 @@
     <header class="project-page-head">
       <div class="wrap">
         <a class="project-crumb" href="../../#projects">← Back to Projects</a>
-        <div class="theme-kicker">Space &amp; Aerospace · Earth Observation Geometry</div>
+        <div class="theme-kicker">Earth Observation &amp; CV · SAR–Optical Geometry</div>
         <h1 class="project-page-title">GEOSAR</h1>
         <p class="project-page-subtitle">RPC-Guided Optical–SAR Geometric Co-Registration via Mutual Information &amp; Affine Refinement</p>
         <div class="project-cta-row">
@@ -58,7 +58,7 @@
           <a class="button-outline" href="../../#projects">All Projects</a>
         </div>
         <div class="tag-row">
-          <span class="tag">Earth Observation &amp; CV</span><span class="tag">Space &amp; Aerospace</span>
+          <span class="tag">Earth Observation &amp; CV</span>
         </div>
       </div>
     </header>
@@ -69,9 +69,11 @@
         <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
         <article class="readme-body">
           <h1>ISRO GeoSAR + Topic-15: Multi-Sensor Co-Registration &amp; Seamless Radiometric Mosaicking</h1>
-<p>An end-to-end Earth Observation (EO) engineering project consolidating:<br>
-1. <strong>ISRO 2023 Hackathon (Topic-15):</strong> Deep-learning radiometric normalization of multi-temporal, multi-resolution Indian satellite imagery (<strong>Resourcesat-2/2A AWiFS 56 m, LISS-III 23.5 m, LISS-IV 5.8 m</strong>) for seamless Bhuvan-style mosaic creation.<br>
-2. <strong>GEOSAR Co-Registration &amp; Edge Deployment:</strong> Pre-mosaic map-coordinate resampling, oriented-gradient masked NCC geometric alignment (optical-optical and <strong>EOS-04 C-band SAR ↔ optical</strong>), GeoPackage shift export, and <strong>trained FP32 vs. static INT8 ONNX Runtime</strong> edge benchmarking.</p>
+<p>An end-to-end Earth Observation (EO) engineering project consolidating:</p>
+<ol>
+<li><strong>ISRO 2023 Hackathon (Topic-15):</strong> Deep-learning radiometric normalization of multi-temporal, multi-resolution Indian satellite imagery (<strong>Resourcesat-2/2A AWiFS 56 m, LISS-III 23.5 m, LISS-IV 5.8 m</strong>) for seamless Bhuvan-style mosaic creation.</li>
+<li><strong>GEOSAR Co-Registration &amp; Edge Deployment:</strong> Pre-mosaic map-coordinate resampling, oriented-gradient masked NCC geometric alignment (optical-optical and <strong>EOS-04 C-band SAR ↔ optical</strong>), GeoPackage shift export, and <strong>trained FP32 vs. static INT8 ONNX Runtime</strong> edge benchmarking.</li>
+</ol>
 <hr>
 <h2>Architecture</h2>
 <ol>

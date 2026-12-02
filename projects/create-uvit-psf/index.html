@@ -19,9 +19,9 @@
   <header class="site-header" id="site-header">
     <div class="wrap header-bar">
       <a class="identity" href="../../#about">
-        <span class="identity-mark">HB</span>
+        <span class="identity-mark" aria-hidden="true">hb.</span>
         <span>Himanshu Bhisikar</span>
-        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
       </a>
 
       <div class="nav-right">
@@ -77,9 +77,13 @@
 <li><strong>Dynamic UVIT Filter Detection</strong>: Automatically identifies whether an image is <strong>FUV</strong> (e.g., <code>F148W</code>, <code>F154W</code>, <code>F169M</code>) or <strong>NUV</strong> (e.g., <code>N242W</code>, <code>N263M</code>) from FITS headers, filenames, or parent folder structures.</li>
 <li><strong>Gaia DR3 Cross-Matching</strong>: Automatically retrieves stellar coordinates within the UVIT Field of View using <code>astroquery.gaia</code>.</li>
 <li><strong>Background &amp; Star Detection</strong>: Uses <code>IRAFStarFinder</code> combined with local background estimation to locate non-saturated candidate stars.</li>
-<li><strong>1D Isophotal Profile Analysis</strong>: Fits candidate profiles using a two-stage model:<br>
-  $$\text{Model}(r) = I_{m0} \left(1 + \left(\frac{r}{\alpha}\right)^2\right)^{-\beta} + I_{e0} \exp\left(-\frac{r}{h_0}\right)$$</li>
-<li><strong>Interactive Candidate Selection UI</strong>: Displays 2-panel diagnostic plots for each candidate star (Flux fit with embedded image thumbnail + residual plot) allowing direct user approval before saving outputs.</li>
+<li>
+<p><strong>1D Isophotal Profile Analysis</strong>: Fits candidate profiles using a two-stage model:<br>
+  $$\text{Model}(r) = I_{m0} \left(1 + \left(\frac{r}{\alpha}\right)^2\right)^{-\beta} + I_{e0} \exp\left(-\frac{r}{h_0}\right)$$</p>
+</li>
+<li>
+<p><strong>Interactive Candidate Selection UI</strong>: Displays 2-panel diagnostic plots for each candidate star (Flux fit with embedded image thumbnail + residual plot) allowing direct user approval before saving outputs.</p>
+</li>
 <li><strong>Native WCSAxes Overlay</strong>: Renders field coverage maps without external legacy dependencies like <code>aplpy</code>.</li>
 </ul>
 <hr>
@@ -201,9 +205,11 @@ python main.py --filename data/F148W_RD=217.532,63.855/F148W_RD=217.532,63.855.f
 </ol>
 <hr>
 <h2>Output Plot Format</h2>
-<p>For every accepted candidate, the code saves a high-resolution 2-panel figure formatted as follows:<br>
-- <strong>Top Panel</strong>: Radial flux profile (log scale) showing the raw PSF data, total best-fit model, Moffat component, Exponential tail component, sky background RMS, and an inset thumbnail of the star image.<br>
-- <strong>Bottom Panel</strong>: Fractional residual profile: $\frac{\text{Flux}_{\text{data}} - \text{Flux}_{\text{model}}}{\text{Flux}_{\text{data}}}$</p>
+<p>For every accepted candidate, the code saves a high-resolution 2-panel figure formatted as follows:</p>
+<ul>
+<li><strong>Top Panel</strong>: Radial flux profile (log scale) showing the raw PSF data, total best-fit model, Moffat component, Exponential tail component, sky background RMS, and an inset thumbnail of the star image.</li>
+<li><strong>Bottom Panel</strong>: Fractional residual profile: $\frac{\text{Flux}_{\text{data}} - \text{Flux}_{\text{model}}}{\text{Flux}_{\text{data}}}$</li>
+</ul>
 <hr>
 <h2>License</h2>
 <p>This project is open-source and available under the <a href="https://github.com/human1sh/create_UVIT_PSF/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</p>

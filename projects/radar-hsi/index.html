@@ -19,9 +19,9 @@
   <header class="site-header" id="site-header">
     <div class="wrap header-bar">
       <a class="identity" href="../../#about">
-        <span class="identity-mark">HB</span>
+        <span class="identity-mark" aria-hidden="true">hb.</span>
         <span>Himanshu Bhisikar</span>
-        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
       </a>
 
       <div class="nav-right">
@@ -386,10 +386,12 @@
 </table></div>
 <hr>
 <h2>5. Zero-Shot Held-Out Transfer: Andaman &amp; Nicobar / Malacca Approach</h2>
-<p>Applying the Mumbai-trained checkpoints directly to <strong><code>andaman_malacca</code></strong> (<code>2,473.84 km²</code> joint valid ocean) with <strong>zero retraining</strong>:<br>
-- <strong>SAR Fleet &amp; Slick Gate:</strong> <code>17</code> <code>OS-CFAR</code> candidates, <code>8</code> <code>DualPolVesselCNN</code>-verified vessels, and <code>31 / 42</code> low-wind SAR dark spots filtered by the Bragg gate (<code>11</code> verified slick alerts).<br>
-- <strong>Zero-Shot Unmixing &amp; Anomaly Detection:</strong> <code>PhysicsUnmixingAE</code> achieved <strong><code>SAD = 0.0526 rad</code></strong> and correlated strongly with official ISRO Andaman <code>L2C-CHL</code> (<strong><code>pearson_r = 0.831</code>, <code>spearman_rho = 0.915</code>, <code>R² = 0.691</code></strong>) and <code>L2C-TSM</code> (<code>pearson_r = -0.801</code>); <code>RX AUC = 0.7394</code>.<br>
-- <strong>Coastal Regime Domain Shift (Honest Limitation):</strong> Zero-shot <code>MaritimeSpectralTransformer</code> regime accuracy drops from <code>91.50%</code> (turbid Case-2 Mumbai shelf) to <strong><code>33.22%</code> (<code>Macro F1 = 0.2884</code>)</strong> in oligotrophic Andaman waters due to per-scene quantile normalization shifting spectral baselines across biomes.</p>
+<p>Applying the Mumbai-trained checkpoints directly to <strong><code>andaman_malacca</code></strong> (<code>2,473.84 km²</code> joint valid ocean) with <strong>zero retraining</strong>:</p>
+<ul>
+<li><strong>SAR Fleet &amp; Slick Gate:</strong> <code>17</code> <code>OS-CFAR</code> candidates, <code>8</code> <code>DualPolVesselCNN</code>-verified vessels, and <code>31 / 42</code> low-wind SAR dark spots filtered by the Bragg gate (<code>11</code> verified slick alerts).</li>
+<li><strong>Zero-Shot Unmixing &amp; Anomaly Detection:</strong> <code>PhysicsUnmixingAE</code> achieved <strong><code>SAD = 0.0526 rad</code></strong> and correlated strongly with official ISRO Andaman <code>L2C-CHL</code> (<strong><code>pearson_r = 0.831</code>, <code>spearman_rho = 0.915</code>, <code>R² = 0.691</code></strong>) and <code>L2C-TSM</code> (<code>pearson_r = -0.801</code>); <code>RX AUC = 0.7394</code>.</li>
+<li><strong>Coastal Regime Domain Shift (Honest Limitation):</strong> Zero-shot <code>MaritimeSpectralTransformer</code> regime accuracy drops from <code>91.50%</code> (turbid Case-2 Mumbai shelf) to <strong><code>33.22%</code> (<code>Macro F1 = 0.2884</code>)</strong> in oligotrophic Andaman waters due to per-scene quantile normalization shifting spectral baselines across biomes.</li>
+</ul>
 <figure class="readme-figure"><img src="../../images/projects/readme/radar-hsi/09_andaman_zeroshot_mda_panel.webp" alt="Andaman Zero-Shot MDA Panel" loading="lazy"><figcaption>Andaman Zero-Shot MDA Panel</figcaption></figure>
 <hr>
 <h2>6. Methodological Scope &amp; Honest Limitations</h2>

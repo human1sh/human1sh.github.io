@@ -19,9 +19,9 @@
   <header class="site-header" id="site-header">
     <div class="wrap header-bar">
       <a class="identity" href="../../#about">
-        <span class="identity-mark">HB</span>
+        <span class="identity-mark" aria-hidden="true">hb.</span>
         <span>Himanshu Bhisikar</span>
-        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
       </a>
 
       <div class="nav-right">
@@ -119,10 +119,12 @@ Developed alongside multi-wavelength <strong>UltraVISTA</strong> and <strong>KiD
 <p>The neural network operates as a small residual multiplier bounded to $\pm 25\%$ via $0.25 \cdot \tanh(\text{NN}(x))$.</p>
 <hr>
 <h2>🛡️ 4. Monotonicity Regularization</h2>
-<p>Pure machine learning models often learn spurious correlations, such as predicting that older solar panels perform <em>better</em> over time due to data artifacts. <br>
-- <strong>Soft Constraint Penalty:</strong> During training, autograd computes the partial derivative of predictions with respect to system age ($\frac{d\text{PR}}{d\text{age}}$). <br>
-- A penalty loss term $\lambda_{\text{mono}} \cdot \text{ReLU}\left(\frac{d\text{PR}}{d\text{age}}\right)$ is added to the MSE loss.<br>
-- Setting $\lambda_{\text{mono}} = 1.0$ suppresses physical monotonicity violations from $\approx 12\% - 18\%$ down to <strong>$&lt; 0.4\%$</strong>.</p>
+<p>Pure machine learning models often learn spurious correlations, such as predicting that older solar panels perform <em>better</em> over time due to data artifacts. </p>
+<ul>
+<li><strong>Soft Constraint Penalty:</strong> During training, autograd computes the partial derivative of predictions with respect to system age ($\frac{d\text{PR}}{d\text{age}}$). </li>
+<li>A penalty loss term $\lambda_{\text{mono}} \cdot \text{ReLU}\left(\frac{d\text{PR}}{d\text{age}}\right)$ is added to the MSE loss.</li>
+<li>Setting $\lambda_{\text{mono}} = 1.0$ suppresses physical monotonicity violations from $\approx 12\% - 18\%$ down to <strong>$&lt; 0.4\%$</strong>.</li>
+</ul>
 <hr>
 <h2>📂 5. Repository Structure</h2>
 <pre><code class="language-text">

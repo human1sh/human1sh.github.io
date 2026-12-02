@@ -19,9 +19,9 @@
   <header class="site-header" id="site-header">
     <div class="wrap header-bar">
       <a class="identity" href="../../#about">
-        <span class="identity-mark">HB</span>
+        <span class="identity-mark" aria-hidden="true">hb.</span>
         <span>Himanshu Bhisikar</span>
-        <span class="identity-sub">AI / ML &amp; Scientific Computing</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
       </a>
 
       <div class="nav-right">
@@ -75,10 +75,12 @@
 <hr>
 <h2>💡 Overview &amp; Physical Motivation</h2>
 <p>Solar wind—streams of charged plasma and magnetic fields ejected by the Sun—constantly interacts with Earth's magnetosphere. Severe geomagnetic storms induced by Coronal Mass Ejections (CMEs) and Coronal Hole High-Speed Streams can trigger ground-induced currents (GICs) that damage electrical grids, disrupt GPS navigation, radio communications, and cause satellite orbital decay.</p>
-<p>This repository implements <strong>GUARD</strong> (<strong>G</strong>eomagnetic <strong>U</strong>pstream <strong>A</strong>lert &amp; <strong>R</strong>isk <strong>D</strong>etector), an end-to-end Physics-Informed Scientific Machine Learning (SciML) pipeline designed to forecast the <strong>$Dst$ (Disturbance Storm Time) index</strong>:<br>
-- <strong>$Dst \ge -20\text{ nT}$</strong>: Quiet-time geomagnetic baseline state.<br>
-- <strong>$Dst &lt; -30\text{ nT}$</strong>: Moderate geomagnetic storm threshold.<br>
-- <strong>$Dst &lt; -50\text{ nT}$</strong>: Severe geomagnetic storm depression.</p>
+<p>This repository implements <strong>GUARD</strong> (<strong>G</strong>eomagnetic <strong>U</strong>pstream <strong>A</strong>lert &amp; <strong>R</strong>isk <strong>D</strong>etector), an end-to-end Physics-Informed Scientific Machine Learning (SciML) pipeline designed to forecast the <strong>$Dst$ (Disturbance Storm Time) index</strong>:</p>
+<ul>
+<li><strong>$Dst \ge -20\text{ nT}$</strong>: Quiet-time geomagnetic baseline state.</li>
+<li><strong>$Dst &lt; -30\text{ nT}$</strong>: Moderate geomagnetic storm threshold.</li>
+<li><strong>$Dst &lt; -50\text{ nT}$</strong>: Severe geomagnetic storm depression.</li>
+</ul>
 <pre><code class="language-text">L1 Solar Wind Telemetry (ACE/DSCOVR) ──► Ballistic Time-Alignment ──► Physical Coupling (Akasofu/Newell/Burton)
                                                                                   │
                                                                                   ▼
@@ -232,11 +234,13 @@ kaggle datasets download -d arashnic/soalr-wind --unzip -p data/
 </code></pre>
 <hr>
 <h2>📊 Outputs &amp; Visualizations</h2>
-<p>All diagnostic outputs are saved to <code>output/</code>:<br>
-- <strong><code>best_dst_model.pt</code></strong>: Serialized PyTorch state dict of the top-performing checkpoint.<br>
-- <strong><code>dst_timeseries_prediction.png</code></strong>: Full test sequence plot and storm main-phase zoom-in cutouts.<br>
-- <strong><code>dst_scatter_correlation.png</code></strong>: Observed vs. Predicted $Dst$ scatter plot with $1:1$ reference line and storm threshold overlays.<br>
-- <strong><code>dst_residual_distribution.png</code></strong>: Residual error density histogram ($y_{\text{true}} - y_{\text{pred}}$) demonstrating symmetric Gaussian error distribution centered at $0\text{ nT}$.</p>
+<p>All diagnostic outputs are saved to <code>output/</code>:</p>
+<ul>
+<li><strong><code>best_dst_model.pt</code></strong>: Serialized PyTorch state dict of the top-performing checkpoint.</li>
+<li><strong><code>dst_timeseries_prediction.png</code></strong>: Full test sequence plot and storm main-phase zoom-in cutouts.</li>
+<li><strong><code>dst_scatter_correlation.png</code></strong>: Observed vs. Predicted $Dst$ scatter plot with $1:1$ reference line and storm threshold overlays.</li>
+<li><strong><code>dst_residual_distribution.png</code></strong>: Residual error density histogram ($y_{\text{true}} - y_{\text{pred}}$) demonstrating symmetric Gaussian error distribution centered at $0\text{ nT}$.</li>
+</ul>
 <hr>
 <h2>📄 License</h2>
 <p>Distributed under the MIT License. See <code>LICENSE</code> for details.</p>
