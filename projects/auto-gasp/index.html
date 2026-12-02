@@ -54,8 +54,8 @@
         <h1 class="project-page-title">AUTO-GASP</h1>
         <p class="project-page-subtitle">Automated 2D Galaxy Surface Photometry &amp; Compact Relic Census</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Sep 2022 – Aug 2023</span>
-          <span><strong>Context:</strong> Visiting Student Programme Fellow, IIA Bengaluru</span>
+          <span><strong>Timeline:</strong> Sep 2022 – Aug 2023 (IIA Fellowship · Arrived Oct 2022)</span>
+          <span><strong>Context:</strong> Visiting Student Programme Fellow with Prof. Smitha Subramanian, IIA Bengaluru</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -75,44 +75,55 @@
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <p>
+              <strong>The problem:</strong> Measuring a galaxy's true size and shape from survey images requires stripping sky background noise, masking neighboring foreground objects, accounting for telescope optical blur, and fitting 2D mathematical light profiles—manual steps that fail silently or become unverified black boxes when lifted straight from a database.
+            </p>
+            <p>
+              <strong>What this builds:</strong> An automated Python image-decomposition pipeline built around <code>SExtractor</code> and <code>GALFIT</code> that constructs target-safe neighbor masks, automates coordinate alignment and PSF convolution, and independently reproduces published benchmark structural parameters (Alan Meert et al. 2015, 2016) directly from survey cutouts.
+            </p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
-          <!-- =========================================================================
-               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: What repetitive pain during the Red Nuggets / massive compact galaxy survey pushed you to automate SExtractor and GALFIT?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>Joining IIA Bengaluru right after my MS Thesis to hunt rare compact massive relic galaxies ('red nuggets') in SDSS/BOSS meant fitting 2D Sérsic models across large survey samples. Running SExtractor masks, converting WCS coordinates, writing GALFIT feedme constraint files, and visually inspecting residual blocks one galaxy at a time was slow and deeply error-prone—tiny neighbor galaxies on frame boundaries silently skewed half-light radii unless properly masked.</p>
+            <p>
+              After defending my MS thesis at IISER Pune in early May 2022, our batch was told our hostel tenure would end on July 31. That deadline kept me focused on wrapping up everything cleanly—until mid-June, when I had the chance to travel to the Indian Institute of Astrophysics (IIA) in Bengaluru for the Gaia DR3 conference.
+            </p>
+            <p>
+              Because my thesis co-supervisor, <strong>Chayan Mondal</strong>, had finished his PhD at IIA, he pointed me toward <strong>Vikrant Jadhav</strong> for next-step leads. Vikrant—who turned out to be a fellow Marathi researcher—literally grabbed a very shy me by the hand and introduced me to <strong>Prof. Smitha Subramanian</strong>. We spoke for about fifteen minutes about my thesis work and possible internship openings. She asked me to send over an official email, forwarded my request to IIA's Visiting Student Fellowship committee, and by mid-October 2022 I was in Bengaluru.
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>AUTO-GASP wrapped the entire structural decomposition loop into a reproducible Python workflow: querying cutouts, generating tight segmentation masks that keep the target unmasked while blocking intruders, feeding empirical PSFs cleanly to GALFIT, and generating standardized residual verification diagnostics—forming the structural backbone of my first-author manuscript now under review in The Astronomical Journal.</p>
-          
+          <p>
+            For our broader census searching the local Universe for rare compact relic galaxies ("red nuggets")—which eventually led to our manuscript led alongside Prof. Smitha Subramanian, Luis C. Ho, and S. Ramya—the survey team drew pre-computed 2D structural fits from the established <strong>Alan Meert (2015, 2016)</strong> SDSS decomposition catalog rather than running new 2D decompositions from scratch across the full sample.
+          </p>
+          <p>
+            Even so, I was encouraged to build my own end-to-end 2D surface-photometry pipeline independently so I would truly understand what happens inside those catalogs. That push led directly to <strong>AUTO-GASP</strong>: learning <code>SExtractor</code> segmentation, coordinate conversions, <code>GALFIT</code> feedme configuration, neighbor-intruder masking, and PSF convolution from the ground up. Seeing most of my pipeline's recovered structural parameters closely match Alan Meert's published benchmark catalog was deeply reassuring—it proved I wasn't just clicking buttons, but reproducing peer-reviewed measurements accurately from raw pixels.
+          </p>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Scientific Impact</div><div class="story-metric-val">Core structural decomposition engine for our first-author manuscript under review in <em>The Astronomical Journal</em>.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">WCS Intruder Masking</div><div class="story-metric-val">Automated segmentation protection preventing nearby stars/galaxies from warping Sérsic radii &amp; indices.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Batch Reproducibility</div><div class="story-metric-val">Standardized 1-component PSF-convolved 2D fitting and residual diagnostic panels across SDSS/DECaLS.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Cross-Domain Echo</div><div class="story-metric-val">Its target-isolation &amp; masking logic directly inspired small-pond annotation hygiene later in VISTAR.</div></div>
-          </div>
+          <ul>
+            <li><strong>Benchmark Catalog Verification:</strong> Independently reproduced galaxy structural radii and Sérsic fits closely matching Alan Meert's (2015, 2016) SDSS reference catalog.</li>
+            <li><strong>Automated Target-Safe Masking:</strong> Wrapped <code>SExtractor</code> segmentation masks with coordinate protection so boundary neighbors never bias central light-profile fits.</li>
+            <li><strong>Deep Software Intuition:</strong> Mastered <code>GALFIT</code> constraints, background-estimation sensitivity, and residual checking instead of trusting external catalog tables blindly.</li>
+            <li><strong>Cross-Domain Transfer:</strong> The small-target masking discipline learned here carried straight into small-pond segmentation hygiene for my Earth-observation work in <a href="../vistar/"><code>VISTAR</code></a>.</li>
+          </ul>
 
-          <!-- =========================================================================
-               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>Writing AUTO-GASP taught me an enduring lesson: good pipelines beat heroics—automation frees your brain to inspect physical outliers and residual physics.</p>
+            <p>
+              Looking back, two things stand out from building AUTO-GASP. First, how fragile and human careers really are: a generous nudge from Chayan and Vikrant physically walking me over for a fifteen-minute hallway conversation turned into my fellowship year in Bengaluru. Second, building a clean verification pipeline even when the main paper already has an external catalog table is never wasted work—watching your own code match Alan Meert's benchmarks pixel-for-pixel builds technical confidence you can't get any other way.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Laid the software and masking foundation for VISTAR water-asset mapping and Series I Part 4 expository notes.</p>
+          <p>Laid the masking and automated batch-processing mindset that fed directly into Sentinel-2 water-body segmentation in <a href="../vistar/"><code>VISTAR</code></a> (also developed during 2022–2023) and my Series I optical decomposition notes.</p>
 
           <div class="chapter-nav">
-            <a href="../kinetic/">← KINETIC</a>
+            <a href="../vistar/">← VISTAR</a>
             <a href="../create-uvit-psf/">Next Story: create_UVIT_PSF →</a>
           </div>
         </article>
