@@ -92,16 +92,19 @@
     );
   }
 
-  // 5. Project domain filter pills
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".theme[data-cats]");
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-      projectCards.forEach((card) => {
-        const cats = card.dataset.cats.split(",");
-        card.classList.toggle("is-hidden", f !== "all" && !cats.includes(f));
+  // 5. Project domain filter pills (flagship + expanded archive)
+  document.querySelectorAll(".filter-bar").forEach((bar) => {
+    const targetSelector = bar.dataset.target || ".theme[data-cats]";
+    const items = document.querySelectorAll(targetSelector);
+    const btns = bar.querySelectorAll(".filter-btn");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        btns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        items.forEach((item) => {
+          const cats = item.dataset.cats.split(",");
+          item.classList.toggle("is-hidden", f !== "all" && !cats.includes(f));
+        });
       });
     });
   });

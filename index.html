@@ -36,7 +36,7 @@
           <a href="#projects" data-section="projects">Projects</a>
           <a href="#appointments" data-section="appointments">Experience</a>
           <a href="#publications" data-section="publications">Publications</a>
-          <a href="#opensource" data-section="opensource">Open Source</a>
+          <a href="#opensource" data-section="opensource">All Projects</a>
           <a href="#contact" data-section="contact">Contact</a>
           <a href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
         </nav>
@@ -377,38 +377,158 @@
       </p>
     </section>
 
-    <!-- Open Source & Stack -->
+    <!-- Expanded GitHub Repository Index & Technical Stack -->
     <section class="home-section wrap" id="opensource" aria-labelledby="oss-heading">
       <div class="home-heading">
-        <h2 id="oss-heading">Additional Open Source &amp; Technical Stack</h2>
-        <p><a class="text-link" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a></p>
+        <h2 id="oss-heading">All Repositories — Non-Astro &amp; Astro View</h2>
+        <p>Complete index of all 13 original project repositories on <a class="text-link" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">github.com/human1sh ↗</a></p>
+      </div>
+
+      <div class="filter-bar" data-target=".archive-card[data-cats]" role="group" aria-label="Filter all repositories by Astro or Non-Astro">
+        <button class="filter-btn is-active" type="button" data-filter="all">All Projects (13)</button>
+        <button class="filter-btn" type="button" data-filter="non-astro">Non-Astro: EO, SpaceTech &amp; SciML (8)</button>
+        <button class="filter-btn" type="button" data-filter="astro">Astro &amp; Fundamental Science (5)</button>
       </div>
 
       <div class="archive-grid">
-        <div class="archive-card">
+
+        <!-- NON-ASTRO (8) -->
+        <article class="archive-card" data-cats="non-astro">
           <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · EO &amp; Defence</span><span class="archive-domain">Flagship</span></div>
+            <h3>RADAR-HSI</h3>
+            <p>Sovereign Indian Ocean Maritime Domain Awareness fusing ISRO EOS-04 Dual-Pol SAR (20 m) and EOS-06 OCM-3 10-band VNIR spectroscopy across Mumbai (3,255 km²) and zero-shot Andaman (2,474 km²): 100% precision, 0.9685 AUC, Doppler-AIS, ONNX INT8.</p>
+            <div class="tag-row"><span class="tag">SAR</span><span class="tag">Hyperspectral</span><span class="tag">PyTorch</span><span class="tag">ONNX</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener noreferrer">github.com/human1sh/RADAR-HSI ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="non-astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · Energy SciML</span><span class="archive-domain">Flagship</span></div>
+            <h3>CELL-PINN</h3>
+            <p>Physics-Constrained Li-ion Battery SOH &amp; EOL Digital Twin on real NASA Ames PCoE 18650 cells (1,789 cycles): ~4× lower EOL error vs HistGBR, 0.00% unseen-cell violations, 4.81× C++17 ONNX speedup, Docker + FastAPI + CI.</p>
+            <div class="tag-row"><span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker</span><span class="tag">FastAPI</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">github.com/human1sh/CELL-PINN ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="non-astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · Space Autonomy</span><span class="archive-domain">Flagship</span></div>
+            <h3>DRISHTI</h3>
+            <p>Chandrayaan-2 OHRC lunar South Pole hazard perception pairing Lommel-Seeliger photometry and Shape-from-Shading with a 64.7K solar-frame U-Net and &gt;15° slope A* routing: +31.2% Crater F1, 3.5% ECE, 31 FPS ONNX CPU.</p>
+            <div class="tag-row"><span class="tag">Chandrayaan-2</span><span class="tag">U-Net</span><span class="tag">Shape-from-Shading</span><span class="tag">A*</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">github.com/human1sh/DRISHTI ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="non-astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · Societal EO</span><span class="archive-domain">Flagship</span></div>
+            <h3>VISTAR</h3>
+            <p>Automated water-asset audit on 1.1 m ISRO Cartosat-3 MX imagery combining 2D FFT co-registration (56 m shift fix), leak-free spatial splits, YOLOv8n (1.62× AP@50, 4.1× fewer false alarms vs NDWI/NDVI), and ONNX audit of 281 ponds.</p>
+            <div class="tag-row"><span class="tag">Cartosat-3</span><span class="tag">YOLOv8n</span><span class="tag">2D FFT</span><span class="tag">ONNX</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">github.com/human1sh/VISTAR ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="non-astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · SAR–Optical</span><span class="archive-domain">Repository</span></div>
+            <h3>GEOSAR</h3>
+            <p>Map-coordinate SAR–optical co-registration on SpaceNet 9 (Umbra SAR + Maxar optical) using oriented-gradient masked NCC (30.1 m → 11.2 m median tie-point error, where SIFT+RANSAC failed) plus INT8 fusion U-Net benchmarking.</p>
+            <div class="tag-row"><span class="tag">SpaceNet 9</span><span class="tag">GDAL/Rasterio</span><span class="tag">Masked NCC</span><span class="tag">ONNX INT8</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/GEOSAR" target="_blank" rel="noopener noreferrer">github.com/human1sh/GEOSAR ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="non-astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · Aerospace SciML</span><span class="archive-domain">Repository</span></div>
+            <h3>SPARTA</h3>
+            <p>Spacecraft Physics &amp; Astrodynamic Risk Trajectory Assessment for LEO conjunction avoidance: combines Residual Neural Networks, autograd monotonicity constraints (∂P_risk/∂r_miss ≤ 0), and L-BFGS calibration (ROC-AUC 0.9818, ECE 0.011).</p>
+            <div class="tag-row"><span class="tag">Astrodynamics</span><span class="tag">PINNs</span><span class="tag">Calibration</span><span class="tag">PyTorch</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/SPARTA" target="_blank" rel="noopener noreferrer">github.com/human1sh/SPARTA ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="non-astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · Space Weather</span><span class="archive-domain">Repository</span></div>
+            <h3>GUARD</h3>
+            <p>Physics-informed 1h-ahead geomagnetic storm (Dst index) forecaster using ballistic L1 solar-wind delay alignment, magnetospheric coupling features (Akasofu, Newell, Burton), dilated TCN–LSTM, and asymmetric storm loss (R² 0.845, r 0.920).</p>
+            <div class="tag-row"><span class="tag">TCN–LSTM</span><span class="tag">NOAA/ACE</span><span class="tag">Time Series</span><span class="tag">PyTorch</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">github.com/human1sh/GUARD ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="non-astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Non-Astro · Solar SciML</span><span class="archive-domain">Repository</span></div>
+            <h3>CHAMP-PV</h3>
+            <p>Constrained Hybrid Approach for Modeling Photovoltaics: embeds algebraic solar performance, cell thermal, and degradation physics inside a bounded residual MLP with autograd monotonicity constraints for ≥10-yr OOD aging extrapolation.</p>
+            <div class="tag-row"><span class="tag">Solar PV</span><span class="tag">Hybrid PINN</span><span class="tag">Autograd</span><span class="tag">Anomaly</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/CHAMP-PV" target="_blank" rel="noopener noreferrer">github.com/human1sh/CHAMP-PV ↗</a>
+        </article>
+
+        <!-- ASTRO & FUNDAMENTAL SCIENCE (5) -->
+        <article class="archive-card" data-cats="astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Astro · UV Super-Res</span><span class="archive-domain">Flagship</span></div>
+            <h3>KINETIC</h3>
+            <p>Physics-unrolled Tri-Band (GALEX FUV/NUV + SDSS r) super-resolution and PSF deconvolution across 193 galaxies with Poisson KL &amp; flux-conservation losses: 36.17 dB Wald PSNR, 0.366% global flux error, D4 UQ maps, 141.8 ms INT8 ONNX.</p>
+            <div class="tag-row"><span class="tag">GALEX</span><span class="tag">SPADE U-Net</span><span class="tag">PSF</span><span class="tag">ONNX INT8</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">github.com/human1sh/KINETIC ↗</a>
+        </article>
+
+        <article class="archive-card" data-cats="astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Astro · Galaxy Morphology</span><span class="archive-domain">Paper Pipeline</span></div>
             <h3>AUTO-GASP</h3>
-            <p>Automated batch pipeline wrapping SExtractor and GALFIT for 2D PSF-convolved Sérsic decomposition, WCS masking, and residual QC.</p>
+            <p>Automated Python pipeline wrapping SExtractor and GALFIT for 1-component 2D PSF-convolved Sérsic profile fitting, WCS target masking, and residual diagnostics on SDSS/DECaLS galaxies—backing the under-review <em>AJ</em> manuscript.</p>
+            <div class="tag-row"><span class="tag">SExtractor</span><span class="tag">GALFIT</span><span class="tag">Astropy</span><span class="tag">SDSS</span></div>
           </div>
           <a class="text-link" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">github.com/human1sh/AUTO-GASP ↗</a>
-        </div>
+        </article>
 
-        <div class="archive-card">
+        <article class="archive-card" data-cats="astro">
           <div>
+            <div class="archive-top"><span class="archive-badge">Astro · UVIT Optics</span><span class="archive-domain">MS Thesis Tool</span></div>
             <h3>create_UVIT_PSF</h3>
-            <p>Queries Gaia DR3 field stars to fit two-stage Moffat + exponential 1D isophotal PSF profiles for multi-band UV–optical homogenization.</p>
+            <p>Automated AstroSat/UVIT Point Spread Function extractor querying Gaia DR3 field stars via <code>astroquery</code> and fitting two-stage Moffat + exponential 1D isophotal profiles with interactive QC for UV–optical PSF homogenization.</p>
+            <div class="tag-row"><span class="tag">AstroSat/UVIT</span><span class="tag">Gaia DR3</span><span class="tag">photutils</span><span class="tag">SciPy</span></div>
           </div>
           <a class="text-link" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">github.com/human1sh/create_UVIT_PSF ↗</a>
-        </div>
+        </article>
 
-        <div class="archive-card">
+        <article class="archive-card" data-cats="astro">
           <div>
+            <div class="archive-top"><span class="archive-badge">Science · Epidemiology</span><span class="archive-domain">Published 2024</span></div>
             <h3>Gray-Immunity-model</h3>
-            <p>Vectorized NumPy/SciPy individual-based epidemiological simulator backing the 2024 <em>Journal of Biosciences</em> publication.</p>
+            <p>Vectorized individual-based stochastic simulator (NumPy/SciPy) replacing binary SIR/SEIR assumptions with continuous immunity decay and cross-immunity, backing the 2024 <em>Journal of Biosciences</em> publication.</p>
+            <div class="tag-row"><span class="tag">Stochastic Sim</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">J. Biosci 2024</span></div>
           </div>
           <a class="text-link" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">github.com/human1sh/Gray-Immunity-model ↗</a>
-        </div>
+        </article>
+
+        <article class="archive-card" data-cats="astro">
+          <div>
+            <div class="archive-top"><span class="archive-badge">Science · Signal Analysis</span><span class="archive-domain">Supporting Tool</span></div>
+            <h3>Peak-extraction</h3>
+            <p>Time-series peak detection and visualization pipeline extracting multi-country COVID-19 epidemic wave peaks ("dwarf peaks") across OWID datasets in support of the gray-immunity modeling study.</p>
+            <div class="tag-row"><span class="tag">Time Series</span><span class="tag">Pandas</span><span class="tag">OWID Data</span></div>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/Peak-extraction" target="_blank" rel="noopener noreferrer">github.com/human1sh/Peak-extraction ↗</a>
+        </article>
+
       </div>
+
+      <p class="intro-meta" style="margin-top: 18px;">
+        Additional open-source contributions &amp; fellowship materials on GitHub: <a class="text-link" href="https://github.com/human1sh/exospectra" target="_blank" rel="noopener noreferrer">exospectra ↗</a> (exoplanet transmission spectra) · <a class="text-link" href="https://github.com/human1sh/LSSTC-DSFP-Sessions" target="_blank" rel="noopener noreferrer">LSSTC-DSFP-Sessions ↗</a>.
+      </p>
 
       <div class="stack-table">
         <div class="stack-row">
