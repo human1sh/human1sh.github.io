@@ -148,7 +148,7 @@
       try {
         await navigator.clipboard.writeText(email);
         const orig = copyBtn.textContent;
-        copyBtn.textContent = "Copied";
+        copyBtn.textContent = "Email copied ✓";
         setTimeout(() => {
           copyBtn.textContent = orig;
         }, 1800);
