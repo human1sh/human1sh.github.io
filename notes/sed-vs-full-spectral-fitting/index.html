@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 5: Broadband SED Fitting vs. Full Spectral Fitting · Himanshu Bhisikar</title>
+  <meta name="description" content="BS/MS guide to stellar population inference: Simple Stellar Populations (SSPs), broadband SED chi-squared fitting (Starburst99/CIGALE), the age-metallicity-dust degeneracy, and high-pass filtered full spectral fitting (FIREFLY)." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series I · Astronomical Imaging &amp; Spectroscopy · Part 5 of 6</div>
+        <h1 class="project-page-title">Broadband SED Fitting vs. Full Spectral Fitting (Starburst99, CIGALE &amp; FIREFLY)</h1>
+        <p class="project-page-subtitle">
+          How stellar population inverse modeling translates light into ages, metallicities, and star-formation histories—why broadband filters alone hit the classic three-way degeneracy, and how high-pass filtered full spectral fitting breaks it.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: BS / MS Physics</span>
+          <span class="tag">SED Fitting</span>
+          <span class="tag">FIREFLY / BIC</span>
+          <span class="tag">Inverse Problems</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig5_sed_vs_firefly.webp" alt="Broadband color degeneracy between old metal-rich vs dusty young SSPs broken by full spectral line fitting and BIC regularization" />
+          <figcaption><strong>Figure 5.</strong> Why spectra beat broad filters: (A) a heavily dust-reddened young population mimics an old metal-rich galaxy's broadband $u,g,r,i$ colors within photometric errors, (B) resolved absorption features ($\mathrm{Ca\,H\&amp;K}$, $G$-band, $\mathrm{Mg}\,b$ vs. deep Balmer $\mathrm{H}\beta/\mathrm{H}\alpha$) immediately separate them, and (C) Bayesian Information Criterion ($\mathrm{BIC} = \chi^2 + k\ln n$) stops multi-SSP overfitting.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. Forward Physics: Galaxies as Linear Combinations of SSPs</h2>
+          <p>
+            We cannot fly out to a distant galaxy and weigh individual stars. All our information about stellar mass $M_*$, age $t$, and chemical metallicity $Z$ arrives blended into integrated light. How do astrophysicists invert that integrated signal?
+          </p>
+          <p>
+            The foundational building block is a <strong>Simple Stellar Population (SSP)</strong>—a synthetic spectrum $S_\lambda(t_i, Z_i)$ computed by combining stellar evolutionary tracks with an Initial Mass Function (IMF, e.g., Salpeter, Kroupa, or Chabrier) for a single instantaneous burst of stars born at age $t_i$ and metallicity $Z_i$ (libraries include <em>Starburst99</em>, <em>Bruzual &amp; Charlot</em>, and <em>Maraston &amp; Strömbäck / MaStar</em>). A complex galaxy with multiple episodes of star formation is modeled as a weighted linear superposition attenuated by dust $A(\lambda)$:
+          </p>
+          <p>
+            $$F_{\text{model}}(\lambda) = e^{-\tau_{\text{dust}}(\lambda)} \sum_{i=1}^{k} w_i \, S_\lambda(t_i, Z_i)$$
+          </p>
+
+          <h2>2. Broadband SED Fitting: Power and Limits of Filter Photometry</h2>
+          <p>
+            When you only have broad filter photometry (say, our 7-band $\mathrm{FUV, NUV}, u, g, r, i, z$ dataset from Part 1), each image integrates flux over a wide wavelength window $T_b(\lambda)$, collapsing thousands of spectral channels down to just 7 scalar measurements! Fitting matches those observed fluxes $O_b$ against synthetic filter-convolved SSP templates $E_b(t, Z)$ via chi-squared minimization:
+          </p>
+          <p>
+            $$\chi^2(t, Z) = \sum_{b \in \{\mathrm{FUV\dots z}\}} \left[ \frac{O_b - E_b(t, Z)}{\sigma_b} \right]^2$$
+          </p>
+          <p>
+            Broadband Spectral Energy Distribution (SED) codes like <code>Starburst99</code> (excellent for young $1\text{–}900\ \mathrm{Myr}$ UV star-forming clumps once Milky Way extinction is corrected) or <code>CIGALE</code> work across huge galaxy samples cheaply—yet hit a notorious mathematical wall called the <strong>Age–Metallicity–Dust Degeneracy</strong>:
+          </p>
+          <ul>
+            <li>Older stars have cooler redder atmospheres.</li>
+            <li>Higher metallicity increases Fe-line blanketing in blue wavelengths and swells giants cooler/redder ("roughly $3\times$ the age at $0.5\times$ the metallicity looks nearly identical above $1\ \mathrm{Gyr}$").</li>
+            <li>Interstellar dust preferentially absorbs blue/UV photons (Part 3), reddening the slope identically!</li>
+          </ul>
+          <p>
+            As illustrated in <strong>Figure 5A</strong>, two completely distinct physical galaxies—an ancient dust-free quiescent population vs. a younger starburst wrapped in heavy dust—can pass cleanly through the exact same $u, g, r, i$ broadband error bars!
+          </p>
+
+          <h2>3. How Full Spectral Fitting Breaks the Degeneracy (<code>FIREFLY</code>)</h2>
+          <p>
+            Inspect <strong>Figure 5B</strong>. Once you record an optical spectrum at hundreds or thousands of narrow wavelength channels ($\lambda \approx 3600\text{–}9000\,\text{\AA}$), narrow atomic/molecular absorption features decouple physics cleanly: deep $\mathrm{Ca\,H\&amp;K}$ and $\mathrm{Mg}\,b$ triplet strengths track age/metallicity differently from Balmer lines ($\mathrm{H}\beta, \mathrm{H}\delta$) and smooth continuum tilt!
+          </p>
+          <p>
+            Yet full spectral fitting faces two major traps of its own: (1) dust tilts the broad continuum so cleanly fitting unrectified spectra confuses the dust curve with template age, and (2) letting an optimizer add arbitrarily many SSP bursts ($k = 20, 50\dots$) trivially lowers raw $\chi^2$ by fitting random noise spikes.
+          </p>
+          <p>
+            As documented in my IIA VSP study of <strong><code>FIREFLY</code></strong> (Wilkinson et al. 2017), the algorithm solves both cleanly in a two-step regularized loop:
+          </p>
+          <ol>
+            <li><strong>Resolution &amp; Kinematics Matching:</strong> Mask bright emission lines, shift spectra to rest frame using redshift $z$, and broaden higher-resolution SSP templates to match both the spectrograph Line Spread Function (LSF) and galaxy stellar velocity dispersion $\sigma_*$.</li>
+            <li><strong>High-Pass Filter (HPF) Dust Isolation:</strong> Pass <em>both</em> data and SSP templates through a High-Pass Fourier Filter to strip out large-scale continuum/dust tilt, fitting weights $w_i$ purely to narrow spectral absorption features! Dividing raw unfiltered residuals back against HPF residuals isolates the empirical attenuation curve:
+              $$F_{\text{atten}}(\lambda) = \frac{F_{\text{data}}(\lambda)}{F_{\text{bestfit}}(\lambda)} - \frac{\mathrm{HPF}(F_{\text{data}}(\lambda))}{\mathrm{HPF}(F_{\text{bestfit}}(\lambda))}$$
+            </li>
+            <li><strong>BIC Model Selection (Ockham's Razor):</strong> Iteratively add SSP components only while the <strong>Bayesian Information Criterion ($\mathrm{BIC}$)</strong> decreases, penalizing each added parameter $k$ against sample count $n$ (Figure 5C):
+              $$\mathrm{BIC} = \chi^2 + k \ln n, \qquad \chi^2 = \sum_{\lambda} \left( \frac{F_{\text{data}}(\lambda) - F_{\text{model}}(\lambda)}{\sigma(\lambda)} \right)^2$$
+            </li>
+            <li><strong>Light- vs. Mass-Weighted Averaging:</strong> Young stars vastly outshine old stars per unit mass! Comparing light-weighted $\langle P \rangle_{\text{LW}} = \sum w_i^L P_i$ (tracing recent star formation) against mass-weighted $\langle P \rangle_{\text{MW}} = \sum w_i^M P_i$ (tracing total stellar assembly) gives both the present gleam and deep history down even to $\mathrm{SNR} \sim 5$.</li>
+          </ol>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Hyperspectral Earth Observation &amp; Physics-Guided ML</div>
+            <p>
+              Mathematical spectral fitting is 100% isomorphic to <strong>hyperspectral remote sensing unmixing</strong>:
+              <br>• Replace <em>SSP basis spectra ($t_i, Z_i$)</em> with pure <em>coastal water / chlorophyll / sediment / vessel deck spectral endmembers</em>, and <code>FIREFLY</code> linear SSP decomposition becomes pixel-level non-negative endmember unmixing (`VCA + FCLS` + `PhysicsUnmixingAE` inside <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>)!
+              <br>• Worse yet, broad RGB/4-band satellite cameras suffer the exact same spectral degeneracy as broadband astronomy—separating subtle algal blooms, turbidity, or dry concrete anomalies cleanly often needs 10-band VNIR (`OCM-3`) or hyperspectral curves paired with continuum/band-depth features.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../galfit-2d-sersic-decomposition/">← Part 4: 2D GALFIT &amp; Sérsic Fitting</a>
+            <a href="../integral-field-spectroscopy-interferometry/">Next: Part 6 — IFU Data Cubes &amp; ALMA →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

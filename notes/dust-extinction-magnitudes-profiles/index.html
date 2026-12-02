@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 3: Dust Extinction, AB Magnitudes &amp; Radial Profiles · Himanshu Bhisikar</title>
+  <meta name="description" content="BS/MS guide to AB magnitude zero points, wavelength-dependent dust attenuation (Fitzpatrick vs. Calzetti), distance modulus cancellation in CMDs, and elliptical annulus surface brightness profiles." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series I · Astronomical Imaging &amp; Spectroscopy · Part 3 of 6</div>
+        <h1 class="project-page-title">Dust Extinction, AB Magnitudes &amp; Radial Surface Brightness Profiles</h1>
+        <p class="project-page-subtitle">
+          Turning PSF-matched detector count rates into physical luminosities, correcting why UV light is attenuated roughly three times harder by dust than optical light, and measuring galaxy-wide gradients via elliptical annuli.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: BS / MS Physics</span>
+          <span class="tag">AB Magnitude System</span>
+          <span class="tag">Dust Extinction</span>
+          <span class="tag">Surface Brightness</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig3_extinction_sbp.webp" alt="Extinction curves across UV-to-optical bands, inclined elliptical apertures, and radial surface brightness profiles" />
+          <figcaption><strong>Figure 3.</strong> Calibration &amp; radial profiling pipeline: (A) wavelength-dependent dust attenuation $A_\lambda / A_V$ showing why FUV suffers ~2.8× stronger dimming than V band, (B) inclined concentric elliptical apertures matched to disk position angle $\theta_{\text{PA}}$ and axis ratio $q = b/a$, and (C) dust-corrected vs. observed surface brightness profile $\mu(R)$.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. From Detector Count Rates to Physical AB Magnitudes</h2>
+          <p>
+            After background subtraction (Part 1) and PSF homogenization (Part 2), an aperture delivers a clean flux count rate $\mathcal{F}_{\text{cps}}$ ($\mathrm{ADU\,s^{-1}}$ or $\mathrm{photons\,s^{-1}}$). Astronomy expresses fluxes on a logarithmic magnitude scale rooted in human visual response—with one crucial twist every student must internalize: <strong>smaller magnitudes mean brighter objects</strong>.
+          </p>
+          <p>
+            In the modern <strong>AB magnitude system</strong> (Oke &amp; Gunn 1983), zero magnitude corresponds strictly to a flat physical spectral flux density of $3631\ \mathrm{Jy}$ ($3.631 \times 10^{-20}\ \mathrm{erg\,s^{-1}\,cm^{-2}\,Hz^{-1}}$) across every bandpass:
+          </p>
+          <p>
+            $$m_{\text{obs}, \lambda} = -2.5\,\log_{10}\!\left(\frac{\text{Counts}}{t_{\text{exp}}}\right) + \mathrm{ZP}_\lambda$$
+          </p>
+          <p>
+            Here $\mathrm{ZP}_\lambda$ is the instrument's <strong>photometric Zero Point</strong>—defined as the AB magnitude that produces exactly $1\ \mathrm{count\,s^{-1}}$ on that telescope+filter combination (e.g., $\mathrm{ZP}_{\text{FUV}} = 17.765$ for UVIT F154W vs. $\mathrm{ZP}_g = 25.11$ for SDSS $g$).
+          </p>
+
+          <h2>2. The Physics of Dust Extinction (And Keeping the Sign Right)</h2>
+          <p>
+            Between a star-forming knot inside a distant galaxy and our CCD lies cold interstellar dust—sub-micron silicate and carbonaceous/PAH grains both inside the Milky Way foreground and within the target galaxy itself. Because grain sizes are comparable to ultraviolet and blue optical wavelengths ($\sim 0.01\text{–}0.2\ \mu\mathrm{m}$), Rayleigh/Mie scattering and resonance absorption attenuate short-wavelength photons far more aggressively than red photons.
+          </p>
+          <p>
+            Quantitatively, dust diminishes true flux $F_{\text{int}}$ by an optical depth $\tau_\lambda$, shifting the apparent brightness by a positive <strong>extinction coefficient $A_\lambda \ge 0$</strong> (in magnitudes):
+          </p>
+          <p>
+            $$F_{\text{obs}}(\lambda) = F_{\text{int}}(\lambda)\, e^{-\tau_\lambda} \quad \Longrightarrow \quad m_{\text{obs},\lambda} = m_{\text{int},\lambda} + A_\lambda \quad \Longrightarrow \quad m_{\text{corr},\lambda} = m_{\text{obs},\lambda} - A_\lambda$$
+          </p>
+          <blockquote>
+            <p><strong>Sanity Check on Signs:</strong> Dust always makes an object look <em>fainter</em> (numerically larger $m_{\text{obs}}$). Therefore, correcting for extinction means <em>subtracting</em> $A_\lambda$ from the observed magnitude—never adding it!</p>
+          </blockquote>
+          <p>
+            Because total visual extinction scales with the reddening color excess $E(B-V) \equiv (B - V)_{\text{obs}} - (B - V)_{\text{int}}$ via the selective-to-total ratio $R_V$:
+          </p>
+          <p>
+            $$A_V = R_V \, E(B - V), \qquad R_V \approx 3.1 \text{ (diffuse Milky Way ISM)}$$
+          </p>
+          <p>
+            we parameterize any filter via $k(\lambda) \equiv A_\lambda / E(B-V)$ (Figure 3A). Notice the dramatic lever arm across wavelengths for foreground Milky Way extinction (e.g., Fitzpatrick 1999) vs. internal starburst attenuation (Calzetti et al. 2000): at $E(B-V) = 0.047$ ($A_V \approx 0.146\ \mathrm{mag}$), red optical light ($i, z$) barely dims by $\sim 0.07\ \mathrm{mag}$, whereas UVIT FUV ($154\ \mathrm{nm}$) dims by roughly $0.38\text{–}0.41\ \mathrm{mag}$—over <strong>30% of the true UV flux absorbed</strong> before it ever reaches the mirror!
+          </p>
+
+          <h2>3. Distance Modulus Cancellation &amp; Why Star-Cluster CMDs Work</h2>
+          <p>
+            From inverse-square geometry (ignoring cosmological K-corrections in nearby galaxies at distance $d$ in parsecs), apparent magnitude $m$ relates to intrinsic absolute magnitude $M$ through the <strong>distance modulus</strong> $\mu$:
+          </p>
+          <p>
+            $$m - M = 5\,\log_{10}\!\left(\frac{d}{10\ \mathrm{pc}}\right) \equiv \mu$$
+          </p>
+          <p>
+            Why did I emphasize in my thesis theory notes the distinction between plotting random field stars vs. a <strong>Color–Magnitude Diagram (CMD)</strong> of star clusters inside a single galaxy? Because every clump inside the same galaxy sits at nearly the same distance $d$, adding the exact same constant $\mu$ to all points! Differences in apparent brightness directly reveal intrinsic luminosity ($L$), while color indices like $(\mathrm{FUV} - \mathrm{NUV})$ cancel $\mu$ cleanly ($m_1 - m_2 = M_1 - M_2$ after reddening correction), separating young $&lt;100\ \mathrm{Myr}$ O/B associations from $&gt;200\ \mathrm{Myr}$ populations cleanly.
+          </p>
+
+          <h2>4. Radial Surface Brightness, Color &amp; SFR Density Profiles</h2>
+          <p>
+            Individual bright clumps only tell part of a galaxy's story; diffuse UV disk light traces distributed star formation across kiloparsecs. To map how star formation builds a galaxy inside-out or outside-in, we slice the disk into <strong>concentric elliptical annuli</strong> (Figure 3B):
+          </p>
+          <ul>
+            <li><strong>Projection Geometry:</strong> A circular galactic disk inclined by angle $i$ to our line of sight projects onto the sky as an ellipse with axis ratio $q = b/a \approx \cos i$ oriented along Position Angle $\theta_{\text{PA}}$. Using circular rings on an inclined disk mixes inner and outer radii together!</li>
+            <li><strong>Area-Normalized Surface Brightness ($\mu_\lambda$):</strong> Inside the $j$-th radial ring bounded by semi-major axes $[r_j, r_{j+1}]$ (say steps of $\Delta r \approx 0.5\ \mathrm{kpc}$), compute sky-subtracted flux $F_j$, divide by clean unmasked solid angle $\Omega_j$ ($\mathrm{arcsec}^2$), and convert to magnitudes per square arcsecond:
+              $$\mu_\lambda(r_j) = -2.5\,\log_{10}\!\left(\frac{F_j}{\Omega_j}\right) + \mathrm{ZP}_\lambda - A_\lambda \quad [\mathrm{AB\ mag\,arcsec^{-2}}]$$
+            </li>
+            <li><strong>Color &amp; Star-Formation Rate Surface Density ($\Sigma_{\text{SFR}}$):</strong> Taking $\mu_{\text{FUV}}(r) - \mu_{\text{NUV}}(r)$ measures radial age/quenching gradients cleanly independent of surface density, while converting FUV flux per physical $\mathrm{kpc}^2$ via luminosity scaling relations yields $\Sigma_{\text{SFR}}(R)$ in $M_\odot\,\mathrm{yr}^{-1}\,\mathrm{kpc}^{-2}$.</li>
+          </ul>
+          <pre><code class="language-python">import numpy as np
+
+def elliptical_radius(x: np.ndarray, y: np.ndarray, xc: float, yc: float,
+                      q: float, pa_deg: float) -> np.ndarray:
+    """Compute de-projected semi-major axis radius R(x,y) on a sky cutout."""
+    dx, dy = x - xc, y - yc
+    th = np.deg2rad(pa_deg)  # PA measured N through E
+    u = dx * np.sin(th) + dy * np.cos(th)
+    v = -dx * np.cos(th) + dy * np.sin(th)
+    return np.sqrt(u**2 + (v / q)**2)</code></pre>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Earth Observation &amp; Atmospheric Physics</div>
+            <p>
+              Astronomical extinction laws follow the exact radiative-transfer physics governing Earth-observing satellites:
+              <br>• <strong>Rayleigh &amp; Aerosol Atmospheric Correction:</strong> Just as Milky Way dust suppresses blue/UV starlight via $\exp(-\tau_\lambda)$ before we measure true stellar colors, atmospheric aerosols and Rayleigh scattering contaminate blue coastal reflectance in ocean-color spectroscopy (<a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a> OCM-3 $412\text{–}710\ \mathrm{nm}$ bands).
+              <br>• <strong>Physical Normalization vs. Raw Pixel Values:</strong> Normalizing counts per $\mathrm{arcsec}^2$ and de-projecting disk inclination mirrors radiometric top-of-atmosphere → surface reflectance calibration before computing quantitative indices (<a href="../../projects/vistar/"><code>VISTAR</code></a> water quality monitoring).
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../psf-modeling-homogenization/">← Part 2: PSFs &amp; Homogenization</a>
+            <a href="../galfit-2d-sersic-decomposition/">Next: Part 4 — 2D GALFIT &amp; Sérsic Fitting →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

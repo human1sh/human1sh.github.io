@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Notes &amp; Subject Guides — Himanshu Bhisikar</title>
-  <meta name="description" content="BS/MS-level lecture notes and subject guides bridging Astronomical Imaging, Spectroscopy, Scientific Machine Learning, and Physics Outreach." />
+  <meta name="description" content="BS/MS-level lecture notes and subject guides bridging Astronomical Imaging, Spectroscopy, Machine Learning for Astrophysics (LSSTC-DSFP), Scientific ML, and Physics Outreach." />
   <meta name="author" content="Himanshu Abhay Bhisikar" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,30 +53,30 @@
         <div class="theme-kicker">Expository Notes · BS / MS Level · Subject Tracks</div>
         <h1 class="project-page-title">Notes, Derivations &amp; Subject Guides</h1>
         <p class="project-page-subtitle">
-          Self-contained BS/MS-level write-ups distilled from my astrophysics research at IUCAA &amp; IIA, scientific machine learning experiments, and teaching outreach. Built with the conviction that mastering an equation means being able to derive it cleanly, simulate it in Python, and connect it across domains.
+          Self-contained BS/MS-level write-ups distilled from my astrophysics research at IUCAA &amp; IIA, LSSTC survey data-science foundations, scientific ML experiments, and teaching outreach. Built with the conviction that mastering an equation means deriving it cleanly, simulating it in Python, and connecting it across domains.
         </p>
       </div>
     </header>
 
     <section class="home-section wrap" aria-labelledby="astro-series-heading">
       <div class="home-heading">
-        <h2 id="astro-series-heading">Series I · Astronomical Imaging &amp; Spectroscopy</h2>
-        <p>From photons hitting a UV/optical detector to 2D profiles, spectral fitting, and 3D data cubes.</p>
+        <h2 id="astro-series-heading">Subject Modules</h2>
+        <p>Filter by track — <strong>Series I (Complete · 6 Parts)</strong> &amp; <strong>Series II (Next Up · ML for Astrophysics)</strong>.</p>
       </div>
 
-      <div class="filter-bar" data-target=".note-card[data-cats]" role="group" aria-label="Filter notes by status or subject">
-        <button class="filter-btn is-active" type="button" data-filter="all">All Modules (6)</button>
-        <button class="filter-btn" type="button" data-filter="published">Published Now (2)</button>
-        <button class="filter-btn" type="button" data-filter="upcoming">Upcoming Syllabus (4)</button>
+      <div class="filter-bar" data-target=".note-card[data-cats]" role="group" aria-label="Filter notes by subject track">
+        <button class="filter-btn is-active" type="button" data-filter="all">All Notes (10)</button>
+        <button class="filter-btn" type="button" data-filter="series1">Series I: Astro Imaging (6)</button>
+        <button class="filter-btn" type="button" data-filter="series2">Series II: ML for Astro (4)</button>
       </div>
 
       <div class="notes-grid">
 
-        <!-- Part 1 (Published) -->
-        <article class="note-card" data-cats="published">
+        <!-- SERIES I: COMPLETE (6/6) -->
+        <article class="note-card" data-cats="series1">
           <div>
             <div class="note-top">
-              <span class="archive-badge">Published · Part 1</span>
+              <span class="archive-badge">Published · Series I · Part 1</span>
               <span class="note-meta">UV / Optical Detectors · ~12 min</span>
             </div>
             <h3><a href="photons-sky-source-extraction/">Photons to Catalogs: Sky Background, Detector Noise &amp; Source Extraction</a></h3>
@@ -92,11 +92,10 @@
           </div>
         </article>
 
-        <!-- Part 2 (Published) -->
-        <article class="note-card" data-cats="published">
+        <article class="note-card" data-cats="series1">
           <div>
             <div class="note-top">
-              <span class="archive-badge">Published · Part 2</span>
+              <span class="archive-badge">Published · Series I · Part 2</span>
               <span class="note-meta">Optics &amp; Fourier Kernels · ~14 min</span>
             </div>
             <h3><a href="psf-modeling-homogenization/">Seeing Through Optics: Point Spread Functions &amp; Cross-Instrument Homogenization</a></h3>
@@ -112,95 +111,165 @@
           </div>
         </article>
 
-        <!-- Part 3 (Upcoming) -->
-        <article class="note-card is-upcoming" data-cats="upcoming">
+        <article class="note-card" data-cats="series1">
           <div>
             <div class="note-top">
-              <span class="archive-badge">Upcoming · Part 3</span>
-              <span class="note-meta">Calibration &amp; Dust · BS/MS</span>
+              <span class="archive-badge">Published · Series I · Part 3</span>
+              <span class="note-meta">Calibration &amp; Dust · ~11 min</span>
             </div>
-            <h3>Dust Extinction, AB Magnitudes &amp; Radial Surface Brightness Profiles</h3>
+            <h3><a href="dust-extinction-magnitudes-profiles/">Dust Extinction, AB Magnitudes &amp; Radial Surface Brightness Profiles</a></h3>
             <p>
-              Connecting photon counts to physical flux densities via Zero Points, Galactic vs. internal dust attenuation curves (<em>R</em><sub>V</sub>, Calzetti, Fitzpatrick), and elliptical annulus radial color and SFR profiles.
+              Connecting photon count rates to AB magnitudes, Fitzpatrick vs. Calzetti attenuation curves (<em>R</em><sub>V</sub>), distance modulus cancellation inside star clusters, and de-projected elliptical annulus surface brightness &amp; SFR profiles.
             </p>
             <div class="tag-row">
-              <span class="tag">AB System</span><span class="tag">Extinction Laws</span><span class="tag">Isophotes</span>
+              <span class="tag">AB System</span><span class="tag">Extinction Laws</span><span class="tag">Isophotes</span><span class="tag">SFR Density</span>
             </div>
           </div>
           <div class="project-foot">
-            <span class="note-meta">Grounded in MS Thesis Ch. 2 &amp; Ch. 3</span>
+            <a class="project-story-link" href="dust-extinction-magnitudes-profiles/">Read Part 3 →</a>
           </div>
         </article>
 
-        <!-- Part 4 (Upcoming) -->
-        <article class="note-card is-upcoming" data-cats="upcoming">
+        <article class="note-card" data-cats="series1">
           <div>
             <div class="note-top">
-              <span class="archive-badge">Upcoming · Part 4</span>
-              <span class="note-meta">2D Forward Models · AUTO-GASP</span>
+              <span class="archive-badge">Published · Series I · Part 4</span>
+              <span class="note-meta">2D Forward Models · ~13 min</span>
             </div>
-            <h3>Modeling Galaxy Shapes in 2D: Sérsic Profiles &amp; PSF-Convolved Fitting with GALFIT</h3>
+            <h3><a href="galfit-2d-sersic-decomposition/">Modeling Galaxy Shapes in 2D: Sérsic Profiles &amp; PSF-Convolved Fitting with GALFIT</a></h3>
             <p>
-              Why 1D circular profiles lose bars, bulges, and asymmetry: forward 2D analytical fitting (<em>n</em> = 1 disk vs. <em>n</em> = 4 bulge), Levenberg–Marquardt χ²<sub>ν</sub> residuals, WCS masking, and local minima traps.
+              Why 1D radial curves wash out bars and companions: forward 2D analytical fitting across the Sérsic family (<em>n</em> = 0.5 Gaussian, <em>n</em> = 1 Disk, <em>n</em> = 4 Bulge), noise-weighted χ²<sub>ν</sub> maps, and reading residual diagnostics cleanly.
             </p>
             <div class="tag-row">
-              <span class="tag">GALFIT</span><span class="tag">Sérsic Profile</span><span class="tag">AUTO-GASP</span>
+              <span class="tag">GALFIT</span><span class="tag">Sérsic Profile</span><span class="tag">AUTO-GASP</span><span class="tag">Residuals</span>
             </div>
           </div>
           <div class="project-foot">
-            <span class="note-meta">Grounded in IIA VSP GALFIT Theory notes</span>
+            <a class="project-story-link" href="galfit-2d-sersic-decomposition/">Read Part 4 →</a>
           </div>
         </article>
 
-        <!-- Part 5 (Upcoming) -->
-        <article class="note-card is-upcoming" data-cats="upcoming">
+        <article class="note-card" data-cats="series1">
           <div>
             <div class="note-top">
-              <span class="archive-badge">Upcoming · Part 5</span>
-              <span class="note-meta">Inverse Problems · Spectra</span>
+              <span class="archive-badge">Published · Series I · Part 5</span>
+              <span class="note-meta">Inverse Problems · ~14 min</span>
             </div>
-            <h3>Broadband SED Fitting vs. Full Spectral Fitting (Starburst99, CIGALE &amp; FIREFLY)</h3>
+            <h3><a href="sed-vs-full-spectral-fitting/">Broadband SED Fitting vs. Full Spectral Fitting (Starburst99, CIGALE &amp; FIREFLY)</a></h3>
             <p>
-              Why 7 photometric filters suffer from the age–metallicity–dust degeneracy, how Simple Stellar Population (SSP) grids break down inverse inference, and how full spectral χ² fitting recovers star-formation histories.
+              Why 7 broadband filters hit the age–metallicity–dust degeneracy, how resolved absorption lines break it, High-Pass Filter dust isolation, and using BIC penalties (χ² + <em>k</em> ln <em>n</em>) to avoid overfitting SSP star-formation histories.
             </p>
             <div class="tag-row">
-              <span class="tag">SED Fitting</span><span class="tag">FIREFLY</span><span class="tag">SSP Templates</span>
+              <span class="tag">SED Fitting</span><span class="tag">FIREFLY</span><span class="tag">SSP Grids</span><span class="tag">Hyperspectral</span>
             </div>
           </div>
           <div class="project-foot">
-            <span class="note-meta">Grounded in IUCAA S99 + IIA FIREFLY decks</span>
+            <a class="project-story-link" href="sed-vs-full-spectral-fitting/">Read Part 5 →</a>
           </div>
         </article>
 
-        <!-- Part 6 (Upcoming) -->
-        <article class="note-card is-upcoming" data-cats="upcoming">
+        <article class="note-card" data-cats="series1">
           <div>
             <div class="note-top">
-              <span class="archive-badge">Upcoming · Part 6</span>
-              <span class="note-meta">Data Cubes · MaNGA &amp; ALMA</span>
+              <span class="archive-badge">Published · Series I · Part 6</span>
+              <span class="note-meta">3D Datacubes · ~14 min</span>
             </div>
-            <h3>The Third Dimension: Integral Field Spectroscopy &amp; Radio Visibility Cubes</h3>
+            <h3><a href="integral-field-spectroscopy-interferometry/">The Third Dimension: Integral Field Spectroscopy (MaNGA) &amp; Radio Visibility Cubes (ALMA)</a></h3>
             <p>
-              Stepping from 2D images into 3D (<em>x</em>, <em>y</em>, λ) spaxel datacubes with SDSS-IV MaNGA, sub-mm interferometric CO line cubes with ALMA/CASA, and how these architectures translate directly to hyperspectral Earth observation.
+              Stepping from 2D frames into 3D (<em>x</em>, <em>y</em>, λ) IFU spaxel cubes, adaptive Voronoi SNR tessellation, Fourier (<em>u</em>, <em>v</em>) visibility interferometry with ALMA CO(2–1), strict vs. broad moment-0 masking, and the direct link to orbital SAR.
             </p>
             <div class="tag-row">
-              <span class="tag">IFU / MaNGA</span><span class="tag">ALMA CO</span><span class="tag">Hyperspectral</span>
+              <span class="tag">IFU / MaNGA</span><span class="tag">ALMA CO</span><span class="tag">Fourier (u,v)</span><span class="tag">SAR / HSI</span>
             </div>
           </div>
           <div class="project-foot">
-            <span class="note-meta">Grounded in IFS + CO Analysis write-ups</span>
+            <a class="project-story-link" href="integral-field-spectroscopy-interferometry/">Read Part 6 →</a>
+          </div>
+        </article>
+
+        <!-- SERIES II: ML FOR ASTROPHYSICS (NEXT UP — LSSTC-DSFP BLUEPRINT) -->
+        <article class="note-card is-upcoming" data-cats="series2">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Series II · Module 1</span>
+              <span class="note-meta">Survey ML · Next Up</span>
+            </div>
+            <h3>Why Ordinary Least Squares Fails Astronomical Data + Star–Galaxy Separation</h3>
+            <p>
+              Heteroscedastic errors, censored non-detections, physical morphological features, and calibrated classification under faint-end Malmquist selection bias across Rubin / SDSS catalogs.
+            </p>
+            <div class="tag-row">
+              <span class="tag">LSSTC-DSFP S07/S14</span><span class="tag">Calibration</span><span class="tag">Tabular ML</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <span class="note-meta">Starting next in Series II</span>
+          </div>
+        </article>
+
+        <article class="note-card is-upcoming" data-cats="series2">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Series II · Module 2</span>
+              <span class="note-meta">Deep Vision · Next Up</span>
+            </div>
+            <h3>Difference Imaging, Real–Bogus CNNs &amp; VAEs for Rare Survey Anomalies</h3>
+            <p>
+              PSF-matched frame subtraction at Vera C. Rubin scale (~10M alerts/night), D4-equivariant CNN filters, and variational autoencoders for unsupervised discovery of lenses &amp; mergers.
+            </p>
+            <div class="tag-row">
+              <span class="tag">LSSTC-DSFP S11/S14/S19</span><span class="tag">Galaxy Zoo 2</span><span class="tag">Change Detection</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <span class="note-meta">Planned · Dual EO &amp; Astro ROI</span>
+          </div>
+        </article>
+
+        <article class="note-card is-upcoming" data-cats="series2">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Series II · Module 3</span>
+              <span class="note-meta">Time Series &amp; Graphs · Next Up</span>
+            </div>
+            <h3>Lomb–Scargle Periodograms, Matched Filtering &amp; Cosmology Merger-Tree GNNs</h3>
+            <p>
+              Why uneven survey cadences break standard FFTs, detecting chirps in colored noise, and message-passing Graph Neural Networks over irregular IllustrisTNG dark-matter halo trees.
+            </p>
+            <div class="tag-row">
+              <span class="tag">LSSTC-DSFP S19/S20</span><span class="tag">IllustrisTNG</span><span class="tag">Time Series</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <span class="note-meta">Planned · Signal &amp; GNN track</span>
+          </div>
+        </article>
+
+        <article class="note-card is-upcoming" data-cats="series2">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Series II · Module 4</span>
+              <span class="note-meta">Probabilistic ML · Next Up</span>
+            </div>
+            <h3>Bayesian MCMC, Hierarchical Survey Bias &amp; Likelihood-Free Inference (LFI)</h3>
+            <p>
+              Moving from χ² point estimates to PyMC posteriors, marginalizing nuisance uncertainties, and neural density estimation when forward physics simulators lack closed-form likelihoods.
+            </p>
+            <div class="tag-row">
+              <span class="tag">LSSTC-DSFP S16</span><span class="tag">Bayesian Stats</span><span class="tag">Simulation-Based Inference</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <span class="note-meta">Extends Cosmology Lecture Notes</span>
           </div>
         </article>
 
       </div>
 
       <div class="callout-bridge" style="margin-top: 40px;">
-        <div class="callout-bridge-title">Planned Companion Subject Tracks (In Preparation)</div>
+        <div class="callout-bridge-title">Additional Planned Tracks</div>
         <p>
-          Alongside the remaining chapters of <strong>Series I (Astronomical Imaging &amp; Spectroscopy)</strong>, upcoming tracks on <code>/notes/</code> will cover:
-          <strong>Series II · Statistical Methods &amp; Bayesian Inference</strong> (expanding my LSSTC-DSFP LaTeX lecture notes),
-          <strong>Series III · Scientific ML &amp; Neural Networks From Scratch</strong> (backprop, LayerNorm, Attention/LoRA, calibration &amp; PINNs), and
-          <strong>Series IV · Physics Problem-Solving for Class 11–12 / JEE &amp; IISER IAT</strong>.
+          Alongside <strong>Series I (Complete)</strong> and <strong>Series II (ML for Astrophysics)</strong>, upcoming sections will publish self-contained modules from <code>3_Interview_prep</code> (<em>ML From Scratch: Backprop, Attention, LoRA &amp; Calibration</em>), <em>Physics-Informed ML</em>, and <em>Class 11–12 Physics &amp; IISER IAT / JEE Strategy</em>.
         </p>
       </div>
     </section>

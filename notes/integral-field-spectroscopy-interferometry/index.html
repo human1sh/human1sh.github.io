@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 6: Integral Field Spectroscopy &amp; Sub-mm Interferometry · Himanshu Bhisikar</title>
+  <meta name="description" content="BS/MS guide to 3D (x, y, lambda) Integral Field Spectroscopy datacubes (SDSS-IV MaNGA, Voronoi binning, pPXF maps) and ALMA sub-mm radio interferometry (uv-visibility intuition, broad vs. strict moment-0 masks, multi-scale cloud correlation)." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series I · Astronomical Imaging &amp; Spectroscopy · Part 6 of 6</div>
+        <h1 class="project-page-title">The Third Dimension: Integral Field Spectroscopy (MaNGA) &amp; Radio Visibility Cubes (ALMA)</h1>
+        <p class="project-page-subtitle">
+          How modern astronomy unifies spatial imaging and spectroscopy inside 3D $(x, y, \lambda)$ datacubes—from optical fiber bundles and Voronoi SNR binning to Fourier $(u,v)$ radio interferometry and cold molecular cloud mapping.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: BS / MS Physics</span>
+          <span class="tag">IFU / MaNGA</span>
+          <span class="tag">ALMA Interferometry</span>
+          <span class="tag">3D Datacubes</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig6_ifu_alma_cube.webp" alt="2D stellar velocity rotation map derived from 3D IFU datacube, Doppler shifts per spaxel, and ALMA Moment-0 strict vs broad channel masks" />
+          <figcaption><strong>Figure 6.</strong> Working inside 3D datacubes: (A) rotating velocity field $v_*(x, y)$ reconstructed by fitting Doppler line shifts inside every spatial pixel ("spaxel"), (B) blueshifted vs. redshifted spaxel absorption profiles, and (C) integrating an interferometric CO line channel spectrum along velocity using strict (high-confidence) vs. broad (high-completeness) masks.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. Unifying Imaging and Spectroscopy Into a 3D Datacube</h2>
+          <p>
+            Classic observations force an uncomfortable trade-off:
+          </p>
+          <ul>
+            <li><strong>Broadband Imaging (Parts 1–4)</strong> preserves full 2D $(x, y)$ spatial morphology, at the cost of collapsing spectra down into coarse filter bands.</li>
+            <li><strong>Single-Fiber or Slit Spectroscopy (Part 5)</strong> gives crisp spectral resolution across thousands of wavelengths $\lambda$, yet reduces an entire extended galaxy to one spectrum (or a single 1D slice).</li>
+          </ul>
+          <p>
+            <strong>Integral Field Spectroscopy (IFS)</strong> eliminates that compromise. An Integral Field Unit (IFU) tiles the 2D focal plane—using hexagonal optical fiber bundles (like <code>SDSS-IV MaNGA</code>), lenslet arrays, or image slicers—and routes every spatial patch simultaneously into a spectrograph! After astrometric dithering and resampling, the science output is a <strong>3D datacube $F(x, y, \lambda)$</strong>: slice at fixed $\lambda$ to view a narrow-band 2D image; drill down at fixed $(x, y)$ ("a spaxel") to read an entire continuous spectrum (Figure 6A–B).
+          </p>
+
+          <h2>2. Anatomy of a Real IFU Pipeline: <code>SDSS-IV MaNGA</code> + Voronoi Binning</h2>
+          <p>
+            Understanding how raw IFU photons turn into physics maps makes the engineering constraints crystal clear:
+          </p>
+          <ol>
+            <li><strong>Fiber Hardware &amp; Dithering:</strong> Each <code>MaNGA</code> hexagonal bundle packs $19\text{ to }127$ optical fibers feeding blue ($\sim 0.36\text{–}0.63\,\mu\mathrm{m}$) and red ($\sim 0.59\text{–}1.03\,\mu\mathrm{m}$) BOSS spectrographs ($R_\lambda = \lambda/\Delta\lambda \approx 2000\text{–}2500$). Because fibers have small physical gaps between circular cores, every target is observed across a 3-point dither pattern before resampling onto $0.5''/\mathrm{px}$ regular cubes ($\mathrm{PSF\ FWHM} \approx 2.5''$).</li>
+            <li><strong>Sky Subtraction &amp; Reduction (DRP):</strong> Alongside science bundles, dedicated sky fibers measure atmospheric OH nightglow lines simultaneously so sky subtraction stays accurate along every wavelength pixel.</li>
+            <li><strong>Voronoi Adaptive Spatial Binning (DAP):</strong> In bright galaxy centers, a single $0.5''$ spaxel already has high Signal-to-Noise ($\mathrm{SNR} \gg 20$). Out in faint disk outskirts, individual spaxels drop to $\mathrm{SNR} \sim 1\text{–}2$—far too noisy for reliable stellar kinematics (<code>pPXF</code>) or full spectral fitting (<code>FIREFLY</code>, Part 5). Instead of smoothing away inner resolution, adaptive <strong>Voronoi tessellation</strong> groups faint adjacent outer spaxels into larger contiguous spatial bins until every single bin guarantees $\mathrm{SNR} \ge 10$!</li>
+          </ol>
+
+          <h2>3. Beyond Optical Mirrors: Radio Interferometry &amp; <code>ALMA CO</code> Cubes</h2>
+          <p>
+            While young stars glow brightly in FUV ($&lt;100\ \mathrm{Myr}$, Part 1), <strong>stars are born inside cold molecular hydrogen ($\mathrm{H}_2$)</strong>. Because symmetric $\mathrm{H}_2$ lacks a permanent dipole moment and emits poorly at cold cloud temperatures ($10\text{–}30\ \mathrm{K}$), astrophysicists trace it via rotational transitions of Carbon Monoxide ($\mathrm{^{12}CO}(2 \to 1)$ around $230.5\ \mathrm{GHz}$ in ALMA Band 6).
+          </p>
+          <p>
+            Here diffraction hits hard: angular resolution scales as $\theta \approx 1.22\,\lambda / D$. At sub-millimeter $\lambda \approx 1.3\ \mathrm{mm}$, achieving $1.3''$ resolution (resolving $\sim 20\text{–}90\ \mathrm{pc}$ giant molecular clouds inside nearby galaxies!) would require a single dish larger than <strong>200 meters across</strong>!
+          </p>
+          <p>
+            <strong>Aperture Synthesis (Interferometry)</strong> solves this by pairing arrays of $12\ \mathrm{m}$ and $7\ \mathrm{m}$ dishes separated by baselines $\mathbf{b}$. By the Van Cittert–Zernike theorem, each baseline correlates electric fields to measure one <strong>complex Fourier spatial frequency ("visibility") $\mathcal{V}(u, v)$</strong> of the sky intensity $I(x, y)$:
+          </p>
+          <p>
+            $$\mathcal{V}(u, v) = \iint I(x, y)\, e^{-2\pi i (ux + vy)}\,dx\,dy$$
+          </p>
+          <p>
+            Inverting incomplete sparse $(u, v)$ Fourier samples back into real-space datacubes ($x, y, v_{\text{rad}}$ via deconvolution algorithms like <code>CLEAN</code> in <code>CASA</code>) yields 3D velocity cubes in brightness temperature $T_B$ ($\mathrm{K}$), which we collapse along Doppler velocity $v$ into a 2D <strong>Moment-0 Integrated Intensity Map</strong>:
+          </p>
+          <p>
+            $$M_0(x, y) = \int_{v_{\min}}^{v_{\max}} T_B(x, y, v)\, dv \qquad [\mathrm{K\,km\,s^{-1}}]$$
+          </p>
+
+          <h3>Strict vs. Broad Masking: Precision vs. Recall in Signal Physics</h3>
+          <p>
+            Collapsing noisy spectral channels blindly integrates zero-mean fluctuations that swamp faint cloud emission! Just like precision vs. recall in machine learning, interferometric pipelines construct two complementary masks (Figure 6C):
+          </p>
+          <ul>
+            <li><strong>Strict Mask (High Precision):</strong> Retains only pixels exceeding strict $\mathrm{SNR}$ across multiple consecutive velocity channels—ideal when you need high-confidence detections.</li>
+            <li><strong>Broad Mask (High Completeness / Recall):</strong> Dilates strict multi-resolution masks outward to enclose faint outer cloud envelopes before integrating Moment-0 flux—paired afterwards with spatial footprint filtering &amp; `DETECT_MINAREA` noise rejection (Part 1) when cross-correlating Giant Molecular Clouds against young UVIT star clusters!</li>
+          </ul>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Hyperspectral EO, Radar &amp; Spatial Data Science</div>
+            <p>
+              Everything in Series I comes full circle inside modern multi-sensor AI systems:
+              <br>• <strong>IFU $(x, y, \lambda)$ Cubes $\equiv$ Satellite Hyperspectral Cubes:</strong> Every pixel of `OCM-3` / PRISMA / EnMAP is literally a coarse IFU spaxel; adaptive spatial aggregation, missing-footprint masking (strict vs. broad ocean/land water masks in <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>), and unmixing share the exact same linear algebra!
+              <br>• <strong>Radio Interferometry $(u,v) \leftrightarrow (x,y)$ $\equiv$ Synthetic Aperture Radar (SAR):</strong> C-band &amp; X-band orbital SAR (<a href="../../projects/geosar/"><code>GEOSAR</code></a>, <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>) synthesizes virtual kilometer-wide apertures coherently via phase history &amp; Fourier focusing—just like ALMA, only orbiting Earth at $7.5\ \mathrm{km\,s^{-1}}$!
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../sed-vs-full-spectral-fitting/">← Part 5: SED vs. Full Spectral Fitting</a>
+            <a href="../">Complete Series I · Return to Notes Index →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 4: 2D Structural Decomposition — Sérsic Profiles &amp; GALFIT · Himanshu Bhisikar</title>
+  <meta name="description" content="BS/MS guide to 2D PSF-convolved galaxy light fitting, the Sérsic profile family (n=0.5, 1, 4), Levenberg-Marquardt chi-squared optimization, sigma images, and residual diagnostics in AUTO-GASP." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series I · Astronomical Imaging &amp; Spectroscopy · Part 4 of 6</div>
+        <h1 class="project-page-title">Modeling Galaxy Shapes in 2D: Sérsic Profiles &amp; PSF-Convolved Fitting with GALFIT</h1>
+        <p class="project-page-subtitle">
+          Why 1D radial curves wash out bars, spiral arms, and blended companions—and how 2D parametric forward modeling (<code>GALFIT</code> &amp; <code>AUTO-GASP</code>) recovers effective radii $R_e$, Sérsic indices $n$, and clean structural residuals.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: BS / MS Physics</span>
+          <span class="tag">Sérsic Profile</span>
+          <span class="tag">GALFIT / AUTO-GASP</span>
+          <span class="tag">Forward Modeling</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig4_sersic_galfit.webp" alt="Sersic profile family curves and 2D GALFIT residual diagnostic showing unmodeled central bar" />
+          <figcaption><strong>Figure 4.</strong> 2D structural modeling mechanics: (A) Sérsic surface brightness curves normalized at half-light radius $R_e$, showing steep cores and extended wings for $n=4$ bulges vs. steep outer cutoffs for $n=0.5\text{–}1$ disks; (B) a synthetic bulge+disk+bar galaxy; and (C) subtracting an axisymmetric 1-component fit cleanly exposes the missing tilted bar in residual space.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. Why 1D Radial Profiles Aren't Enough</h2>
+          <p>
+            Azimuthal averaging into elliptical annuli (Part 3) is wonderfully robust against noise, yet collapsing a 2D image down to a 1D curve throws away critical geometry: a stellar bar oriented along one axis, spiral arms, tidal shells, or an overlapping neighbor galaxy right next to your target. Even worse, when a galaxy is compact (such as high-mass <em>"red nuggets"</em> in our <a href="../../projects/auto-gasp/"><code>AUTO-GASP</code></a> SDSS/DECaLS census), the telescope's PSF smears central steep light outward, artificially inflating a naive 1D radius unless you convolve inside a <strong>2D forward model</strong>.
+          </p>
+
+          <h2>2. The Sérsic Law: One Equation Unifying Ellipticals &amp; Disks</h2>
+          <p>
+            Most smooth galaxy light components obey a remarkably compact radial surface-brightness law formulated by José Luis Sérsic (1963):
+          </p>
+          <p>
+            $$\Sigma(r) = \Sigma_e \exp\!\left[ -\kappa_n \left( \left(\frac{r}{R_e}\right)^{1/n} - 1 \right) \right]$$
+          </p>
+          <p>
+            Here $R_e$ is the <strong>effective (half-light) radius</strong> enclosing 50% of total integrated flux, $\Sigma_e$ is surface brightness at $r = R_e$, and $\kappa_n \approx 2n - \frac{1}{3} + \frac{4}{405n}$ is coupled analytically to the <strong>Sérsic index $n$</strong> so that the 50%-flux definition holds exactly.
+          </p>
+          <p>
+            Look at <strong>Figure 4A</strong> to grasp how $n$ governs morphology cleanly:
+          </p>
+          <ul>
+            <li><strong>$n = 0.5$ (Gaussian core):</strong> Flat center and ultra-steep truncation beyond $R_e$ ($\Sigma(r) = \Sigma_0 e^{-r^2/2\sigma^2}$).</li>
+            <li><strong>$n = 1.0$ (Exponential Disk):</strong> $\Sigma(r) = \Sigma_0 e^{-r/r_s}$ where scale length $r_s \approx R_e / 1.678$. Classically describes rotationally supported star-forming disks.</li>
+            <li><strong>$n = 4.0$ (de Vaucouleurs Profile):</strong> $\Sigma(r) \propto \exp(-7.67\,(r/R_e)^{1/4})$. Simultaneously produces a sharp dense core <em>and</em> a broad outer wing—characteristic of dispersion-supported classical bulges and giant elliptical galaxies.</li>
+          </ul>
+          <p>
+            Extending this 1D law onto a 2D pixel grid requires 7 parameters per component: centroid $(x_c, y_c)$, total integrated magnitude $m_{\text{tot}}$, half-light radius $R_e$ (pixels), index $n$, axis ratio $q = b/a$, and position angle $\theta_{\text{PA}}$.
+          </p>
+
+          <h2>3. How <code>GALFIT</code> Solves the Forward Problem</h2>
+          <p>
+            Rather than trying to sharpen/deconvolve noisy pixels directly (which amplifies noise), <code>GALFIT</code> works in the <strong>forward direction</strong> via non-linear Levenberg–Marquardt least squares:
+          </p>
+          <ol>
+            <li>Generate a noiseless analytical 2D model $f_{\text{comp}}(x, y; \theta)$ (or sum of bulge + disk + bar + sky plane).</li>
+            <li>Convolve the analytical sum with your empirical PSF (Part 2): $f_{\text{model}} = P \otimes \sum_k f_{\text{comp}, k}$.</li>
+            <li>Minimize the noise-weighted <strong>reduced chi-squared ($\chi_\nu^2$)</strong> across all unmasked pixels inside the fitting box ($N_{\text{dof}} = N_{\text{pixels}} - N_{\text{free}}$):</li>
+          </ol>
+          <p>
+            $$\chi_\nu^2 = \frac{1}{N_{\text{dof}}} \sum_{x=1}^{n_x} \sum_{y=1}^{n_y} \left( \frac{f_{\text{data}}(x,y) - f_{\text{model}}(x,y)}{\sigma(x,y)} \right)^2$$
+          </p>
+          <p>
+            Notice the weight image $\sigma(x, y)$ in the denominator! Built either by the user or directly from FITS header keywords (<code>EXPTIME</code>, <code>GAIN</code>, <code>RDNOISE</code>, <code>NCOMBINE</code>), $\sigma(x, y)$ ensures noisy bright centers do not overpower fainter outskirts unfairly.
+          </p>
+
+          <figure class="readme-figure">
+            <img src="../../images/projects/auto_gasp.webp" alt="AUTO-GASP 1-component GALFIT diagnostic showing original galaxy, PSF-convolved model, and residual map" loading="lazy" />
+            <figcaption>Production <code>AUTO-GASP</code> output: side-by-side comparison of SDSS cutout, PSF-convolved 1-component Sérsic model, and masked Data − Model residual map.</figcaption>
+          </figure>
+
+          <h2>4. Four Rules From Experience When Running Parametric Fits</h2>
+          <p>
+            Working through hundreds of galaxies in <a href="../../projects/auto-gasp/"><code>AUTO-GASP</code></a> and IIA's massive compact relic survey taught me four lessons that separate real structural science from blind optimizer convergence:
+          </p>
+          <ul>
+            <li><strong>Low $\chi_\nu^2$ does NOT automatically mean a physical fit:</strong> A multi-component model can hit $\chi_\nu^2 \approx 1.01$ by drifting $R_e$ to 200 pixels to absorb poorly subtracted sky or driving $n \to 15$ to soak up a single unmasked star! Always inspect the residual frame (<code>imgblock[3]</code>) and parameter bounds.</li>
+            <li><strong>Mask every unrelated neighbor first:</strong> If a bright foreground star sits near your galaxy edge without an explicit <code>SExtractor</code> segmentation mask (<code>bad pixel mask F</code>), Levenberg–Marquardt twists axis ratio $q$ and position angle $\theta_{\text{PA}}$ toward the intruder.</li>
+            <li><strong>Size your fitting box and PSF convolution box carefully:</strong> Box <code>H</code> must include enough blank sky around the galaxy wings (especially when sky level is left free), while convolution box <code>I</code> must cover the full extent of your empirical PSF kernel so flux isn't clipped at cutout edges.</li>
+            <li><strong>Use residual patterns as physical detectors:</strong> As shown in <strong>Figure 4C</strong>, systematic dipole/symmetric positive wings in <code>Data − Model</code> aren't "bugs"—they quantitatively diagnose hidden physical sub-structures (bars, nuclear rings, spiral arms, or mergers) calling for a second Sérsic/exponential component!</li>
+          </ul>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Physics-Informed Vision &amp; Model-Based CV</div>
+            <p>
+              2D parametric galaxy decomposition is mathematically identical to <strong>differentiable rendering &amp; physics forward models</strong> in computer vision:
+              <br>• Instead of throwing an unconstrained black-box autoencoder at an image, you define a compact, interpretable physical latent vector ($\{x_c, y_c, R_e, n, q, \theta_{\text{PA}}\}$), pass it through the exact instrument observation operator ($\otimes\,\text{PSF}$), and compare residuals in pixel space.
+              <br>• Look at how closely this echoes my hybrid Scientific ML repos: physics backbone + bounded residual inspection in <a href="../../projects/cell-pinn/"><code>CELL-PINN</code></a> and Photometric Shape-from-Shading forward priors in <a href="../../projects/drishti/"><code>DRISHTI</code></a>!
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../dust-extinction-magnitudes-profiles/">← Part 3: Extinction &amp; Radial Profiles</a>
+            <a href="../sed-vs-full-spectral-fitting/">Next: Part 5 — SED vs. Full Spectral Fitting →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
