@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 2: Point Spread Functions &amp; PSF Homogenization · Himanshu Bhisikar</title>
+  <meta name="description" content="BS/MS guide to telescope Point Spread Functions, Moffat + Exponential UV halo models, aperture color bias, and regularized Fourier convolution matching kernels." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series I · Astronomical Imaging &amp; Spectroscopy · Part 2 of 6</div>
+        <h1 class="project-page-title">Seeing Through Optics: Point Spread Functions &amp; Cross-Instrument Homogenization</h1>
+        <p class="project-page-subtitle">
+          Every telescope acts as a physical blurring operator. Here is how we measure an empirical PSF from isolated Gaia stars, why Gaussian cores fail UV/optical wings, why unmatched resolutions falsify galaxy colors, and how Fourier matching kernels fix it cleanly.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: BS / MS Physics</span>
+          <span class="tag">create_UVIT_PSF</span>
+          <span class="tag">Moffat + Exponential</span>
+          <span class="tag">Fourier Convolution</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig2_psf_homogenization.webp" alt="Comparison of Gaussian vs Moffat+Exponential PSF wings, Encircled Energy color bias, and Fourier matching kernel accuracy" />
+          <figcaption><strong>Figure 2.</strong> Anatomy of telescope blurring and resolution matching: (A) Gaussian profiles drop exponentially too fast beyond 2″ compared to Moffat and UVIT Moffat+Exponential scattered-light halos, (B) unmatched fixed apertures capture 55% vs. 38% of true flux across bands (creating fake color gradients!), and (C) Fourier matching kernel restores alignment to better than ~0.3% residual.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. What a Point Spread Function Really Is</h2>
+          <p>
+            A distant star is so physically small relative to its distance from Earth that its true angular distribution on the sky is an exact 2D Dirac delta function, $\delta(x - x_0, y - y_0)$. Yet when we inspect that star on a detector, its light spreads across dozens of pixels. Why? Diffraction through the primary aperture, mirror surface microroughness, spacecraft pointing jitter (or atmospheric turbulence on the ground), and internal detector scattering all broaden the impulse.
+          </p>
+          <p>
+            To good approximation across a small detector patch, optics behave as a <strong>linear shift-invariant convolution</strong> with noise $\eta$:
+          </p>
+          <p>
+            $$I_{\text{obs}}(x, y) = \big(I_{\text{true}} \otimes P\big)(x, y) + \eta(x, y), \qquad \iint_{-\infty}^{\infty} P(u, v)\,du\,dv = 1$$
+          </p>
+          <p>
+            Notice the normalization condition $\sum_{u,v} P_{u,v} = 1$: an ideal Point Spread Function (PSF) redistributes where photons land in angle, <strong>but must strictly conserve total photon flux</strong>. Whenever a ML super-resolution or deconvolution model violates that unit-integral constraint, downstream photometry breaks!
+          </p>
+
+          <h2>2. Why Gaussians Fail Real Optics: Moffat + Exponential Wings</h2>
+          <p>
+            Textbook introductions often approximate $P(r)$ as a 2D Gaussian, $P_{\text{Gauss}}(r) \propto \exp(-r^2 / 2\sigma^2)$ with $\mathrm{FWHM} = 2\sqrt{2\ln 2}\,\sigma \approx 2.355\,\sigma$. Look at Figure 2A: on a linear intensity scale a Gaussian looks convincing near $r = 0$, but on a log-intensity plot beyond $2''$, real optical and ultraviolet telescopes decay <strong>orders of magnitude more slowly</strong> than $\exp(-r^2)$.
+          </p>
+          <p>
+            Two physical models capture real wings faithfully:
+          </p>
+          <ul>
+            <li>
+              <strong>The Moffat Profile (Atmospheric Seeing &amp; Optical Diffraction Core):</strong> Derived empirically for stellar images, replacing exponential quadratic decay with a gentler power-law wing controlled by index $\beta$:
+              $$I_{\text{Moffat}}(r) = I_{m0} \left[1 + \left(\frac{r}{\alpha}\right)^2\right]^{-\beta}, \qquad \mathrm{FWHM} = 2\alpha\sqrt{2^{1/\beta} - 1}$$
+              As $\beta \to \infty$, the Moffat profile reduces smoothly to a Gaussian; realistic ground seeing typically gives $\beta \approx 2.5\text{–}4.0$.
+            </li>
+            <li>
+              <strong>Moffat Core + Exponential Envelope (Space UV Instruments like AstroSat/UVIT):</strong> At Far-UV wavelengths ($\sim 150\ \mathrm{nm}$), microscopic mirror polish variations produce an extended diffuse UV scatter pedestal well beyond $3''\text{–}5''$. In my automated <a href="../../projects/create-uvit-psf/"><code>create_UVIT_PSF</code></a> pipeline, candidate stars are fitted with a two-stage radial model:
+              $$I(r) = I_{m0}\left[1 + \left(\frac{r}{\alpha}\right)^2\right]^{-\beta} + I_{e0}\exp\left(-\frac{r}{h_0}\right)$$
+              Ignoring that exponential tail leads to systematically missing $\sim 10\text{–}20\%$ of a galaxy cluster's true UV light—falsely making young regions look older or more dust-reddened!
+            </li>
+          </ul>
+
+          <figure class="readme-figure">
+            <img src="../../images/projects/create_uvit_psf.webp" alt="1D radial UVIT Point Spread Function profile extracted by create_UVIT_PSF" loading="lazy" />
+            <figcaption>Real diagnostic output from <code>create_UVIT_PSF</code>: empirical azimuthally-averaged 1D stellar profile across UVIT showing the sharp central core transitioning cleanly into extended exponential wings.</figcaption>
+          </figure>
+
+          <h2>3. Measuring Empirical PSFs Safely with Gaia DR3</h2>
+          <p>
+            How do you ensure your "PSF star" is actually an isolated, unsaturated point source and not a compact background galaxy, blended double star, or saturated detector bleed? My <a href="../../projects/create-uvit-psf/"><code>create_UVIT_PSF</code></a> workflow enforces four strict automated checks:
+          </p>
+          <ol>
+            <li><strong>External Astrometric Truth (Gaia DR3):</strong> Query Gaia DR3 within the FITS WCS footprint using <code>astroquery</code> so only confirmed Galactic point sources are inspected.</li>
+            <li><strong>Neighbor Isolation Cut:</strong> Extract symmetric square cutouts (e.g., $81 \times 81\ \mathrm{px} \approx 34'' \times 34''$ on UVIT) and reject any star with bright neighbors polluting its outer wing annulus.</li>
+            <li><strong>Local Sky &amp; Azimuthal Elliptical Fitting:</strong> Measure and subtract local residual background (Part 1) before fitting 1D radial isophotes, avoiding bias in the outer exponential scale length $h_0$.</li>
+            <li><strong>Human-in-the-Loop Residual Inspection:</strong> Plot data, fitted Moffat+Exp curve, and fractional residuals side-by-side so deformed/tracking-trailed candidates are discarded before kernel construction.</li>
+          </ol>
+
+          <h2>4. Aperture Color Bias: Why Comparing Raw Images Lies</h2>
+          <p>
+            Suppose you measure the UV–optical color $m_{\text{FUV}} - m_u$ inside a fixed $2.5''$ circular aperture centered on a star-forming clump. Your UVIT FUV frame has $\mathrm{FWHM} = 1.40''$, while SDSS $u$-band has $\mathrm{FWHM} = 2.31''$ (or GALEX FUV has $\mathrm{FWHM} = 4.2''$ vs. NUV $5.3''$!).
+          </p>
+          <p>
+            Look closely at <strong>Figure 2B</strong> (Encircled Energy $E(r) = \int_0^r 2\pi r' P(r')\,dr'$):
+            within $r = 2.5''$, the sharp $1.4''$ PSF encloses $\mathbf{55\%}$ of the source's true light, whereas a broad $4.2''$ PSF smears flux outward so only $\mathbf{38\%}$ falls inside the same circle! Comparing raw fluxes produces a **spurious $\sim 0.4\ \mathrm{mag}$ color shift** even for an object with flat intrinsic spectrum!
+          </p>
+          <blockquote>
+            <p><strong>Golden Rule of Multi-Band Imaging:</strong> Never divide pixel values or compare fixed-aperture fluxes across two instruments until every sharp image has been convolved to match the coarsest PSF in your stack.</p>
+          </blockquote>
+
+          <h2>5. PSF Homogenization: From Gaussians to Regularized Fourier Kernels</h2>
+          <p>
+            How do we degrade a sharper image $I_1$ (with PSF $P_1$) so its effective resolution matches a broader target PSF $P_2$? We need a normalized matching kernel $K$ ($\sum K = 1$) such that:
+          </p>
+          <p>
+            $$P_1 \otimes K \approx P_2$$
+          </p>
+
+          <h3>Case A: Idealized Gaussian Approximation</h3>
+          <p>
+            If both PSFs were strictly Gaussian with widths $\sigma_1 &lt; \sigma_2$, the convolution of two Gaussians is another Gaussian whose variances simply add:
+            $$\sigma_{\text{match}} = \sqrt{\sigma_2^2 - \sigma_1^2} = \frac{1}{2.355}\sqrt{\mathrm{FWHM}_2^2 - \mathrm{FWHM}_1^2}$$
+            Quick and analytical—and often a helpful first sanity check (as in Morrissey's GALEX FUV $4.2'' \to 5.3''$ approximation)—but whenever real Moffat wings or asymmetric cores dominate, pure Gaussian smoothing leaves significant wing residuals.
+          </p>
+
+          <h3>Case B: General Fourier Convolution Kernel (With High-Frequency Windowing)</h3>
+          <p>
+            Using the Convolution Theorem ($\mathcal{F}\{P_1 \otimes K\} = \tilde{P}_1 \cdot \tilde{K}$), solving for $K$ looks deceptively simple in frequency space:
+            $$\tilde{K}(\mathbf{k}) = \frac{\tilde{P}_2(\mathbf{k})}{\tilde{P}_1(\mathbf{k})}$$
+            <strong>Where students get burned:</strong> At high spatial frequencies $|\mathbf{k}|$, any real PSF transfer function $\tilde{P}_1(\mathbf{k}) \to 0$. Dividing by near-zero values blows up small numerical imperfections and noise into wild ringing artifacts across the image! Therefore, practical pipelines (like <code>photutils.psf.create_matching_kernel</code>) multiply by a smooth radial low-pass window $W(\mathbf{k})$ (CosineBell, TopHat, or SplitCosineBell) before taking the inverse FFT:
+          </p>
+          <p>
+            $$K(x, y) = \mathcal{F}^{-1}\!\left[\, W(\mathbf{k}) \cdot \frac{\mathcal{F}\{P_2\}(\mathbf{k})}{\mathcal{F}\{P_1\}(\mathbf{k})} \,\right], \qquad \text{then normalize } K \leftarrow \frac{K}{\sum K}$$
+          </p>
+          <pre><code class="language-python">import numpy as np
+
+def fourier_psf_matching_kernel(psf_src: np.ndarray, psf_tgt: np.ndarray, cutoff: float = 0.25):
+    """Compute a low-pass regularized Fourier kernel matching psf_src -> psf_tgt."""
+    p1 = psf_src / psf_src.sum()
+    p2 = psf_tgt / psf_tgt.sum()
+    n = p1.shape[0]
+    ky, kx = np.fft.fftfreq(n), np.fft.fftfreq(n)
+    kr = np.sqrt(kx[None, :]**2 + ky[:, None]**2)
+    window = np.exp(-(kr / cutoff) ** 6)  # smooth radial taper suppressing k -> Nyquist noise
+
+    f1 = np.fft.fft2(np.fft.ifftshift(p1))
+    f2 = np.fft.fft2(np.fft.ifftshift(p2))
+    kernel = np.real(np.fft.fftshift(np.fft.ifft2((f2 / (f1 + 1e-12)) * window)))
+    return kernel / kernel.sum()</code></pre>
+          <p>
+            As shown in <strong>Figure 2B–C</strong>, convolving the sharp $1.4''$ UVIT PSF with $K$ collapses its Encircled Energy curve directly onto the broad $4.2''$ target curve with sub-percent central residuals—meaning aperture photometry across FUV, NUV, and optical bands now probes the exact same physical area in every galaxy.
+          </p>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Computational Imaging &amp; Earth Observation</div>
+            <p>
+              Turning the forward PSF problem around is the heart of modern physics-guided deep learning:
+              <br>• <strong>PSF Deconvolution &amp; Flux Conservation (<a href="../../projects/kinetic/"><code>KINETIC</code></a>):</strong> In Part 2 we blurred a $1.4''$ image up to match $4.2''$. In <code>KINETIC</code>, we invert that arrow: fusing coarse GALEX UV ($4.2''$) with sharp SDSS $r$-band structural conditioning while penalizing a forward PSF-convolution loss ($\|\hat{I}_{\text{HR}} \otimes P_{\text{GALEX}} - I_{\text{LR}}\|$) so super-resolved galaxies hit 36.17 dB PSNR at only 0.366% global flux error!
+              <br>• <strong>Cross-Resolution Satellite Fusion (VIIRS + Resourcesat-2A LISS-3):</strong> Matching $24\ \mathrm{m}$ multispectral optical pixels to $460\ \mathrm{m}$ VIIRS Night-Time Lights relies on the exact same forward PSF + block-aggregation physics operator before radiance calibration.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../photons-sky-source-extraction/">← Part 1: Photons, Sky &amp; Extraction</a>
+            <a href="../">Back to Notes Syllabus →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

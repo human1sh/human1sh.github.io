@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 1: Photons to Catalogs — Sky Background &amp; Source Extraction · Himanshu Bhisikar</title>
+  <meta name="description" content="BS/MS guide to detector noise equations, iterative sigma-clipping sky estimation, PSF-matched SExtractor segmentation, and multi-catalog star rejection across AstroSat UVIT and SDSS." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series I · Astronomical Imaging &amp; Spectroscopy · Part 1 of 6</div>
+        <h1 class="project-page-title">Photons to Catalogs: Sky Background, Detector Noise &amp; Source Extraction</h1>
+        <p class="project-page-subtitle">
+          A BS/MS walkthrough of why raw telescope pixel arrays lie until you characterize detector noise statistics, mask objects via iterative sigma-clipping, anchor detection areas to optical resolution, and cross-match multi-band catalogs cleanly.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: BS / MS Physics</span>
+          <span class="tag">AstroSat UVIT + SDSS</span>
+          <span class="tag">SExtractor / photutils</span>
+          <span class="tag">~12 min read</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <figure class="project-lead-figure">
+          <img src="../../images/notes/fig1_sky_segmentation.webp" alt="Simulated astronomical field demonstrating empty sky boxes, iterative 3-sigma clipping, and minimum-area segmentation" />
+          <figcaption><strong>Figure 1.</strong> End-to-end source extraction anatomy on a simulated galaxy + point-source field: (A) raw frame with candidate empty sky boxes, (B) iterative 3σ-clipped background distribution isolating μ<sub>sky</sub> from faint object wings, and (C) connected-component segmentation retaining real resolved sources (≥ 10 px) while discarding single-pixel spikes.</figcaption>
+        </figure>
+
+        <article class="readme-body">
+          <h2>1. A Telescope Image Is a Photon-Counting Experiment, Not a Photograph</h2>
+          <p>
+            To an ordinary computer vision pipeline, an image is just a grid of integers bounded between <code>0</code> and <code>255</code>. In astrophysics—and in quantitative satellite imaging—every pixel $(x, y)$ in a calibrated science frame stores a physical measurement: either photon counts ($N$), count rate ($\mathrm{counts\,s^{-1}}$), or flux density ($f_\nu$).
+          </p>
+          <p>
+            Before we ever ask <em>"Where are the star-forming clumps or galaxies?"</em>, we must model everything sitting <strong>underneath</strong> the signal. Across UV space observatories like <strong>AstroSat / UVIT</strong> and ground-based optical surveys like <strong>SDSS</strong> or <strong>DECaLS</strong>, three unwanted terms contaminate raw pixel values:
+          </p>
+          <ul>
+            <li><strong>Instrumental Pedestal &amp; Thermal Dark Current:</strong> Electronic bias voltage plus thermally excited electrons accumulated during exposure time $t_{\text{exp}}$ (normally removed by calibration pipelines using dark and flat frames).</li>
+            <li><strong>Sky Background $\mu_{\text{sky}}$:</strong> Zodiacal dust glow, unresolved faint background galaxies, airglow (for ground telescopes), and scattered Earthshine (in low Earth orbit).</li>
+            <li><strong>Noise Variance $\sigma^2$:</strong> Random fluctuations that set the hard floor below which no genuine astronomical signal can be distinguished from noise.</li>
+          </ul>
+
+          <h2>2. The Detector Noise Budget: Photon-Counting UV vs. Optical CCDs</h2>
+          <p>
+            Suppose an exposure integrates for $t_{\text{exp}}$ seconds, collecting an average expected number of source photons $N_{\text{obj}}$ and sky photons $N_{\text{sky}}$ inside a pixel, digitized with gain $g$ ($\mathrm{e^- / ADU}$) and readout electronics noise $\sigma_{\text{read}}$. Because individual photon arrivals are statistically independent Poisson events and electronic readout fluctuations are roughly Gaussian, variances add in quadrature:
+          </p>
+          <p>
+            $$\sigma_{\text{total}} = \sqrt{ N_{\text{obj}} + N_{\text{sky}} + N_{\text{dark}} + \sigma_{\text{read}}^2 } \qquad \text{and SNR} = \frac{N_{\text{obj}}}{\sqrt{ N_{\text{obj}} + N_{\text{sky}} + N_{\text{dark}} + \sigma_{\text{read}}^2 }}$$
+          </p>
+          <p>
+            This single equation explains the dramatic observational difference between <strong>UV space imaging</strong> and <strong>optical ground imaging</strong>:
+          </p>
+          <ul>
+            <li><strong>Photon-Counting UV Detectors (AstroSat / UVIT):</strong> Microchannel-plate intensifiers register discrete photon events with essentially <strong>zero readout noise</strong> ($\sigma_{\text{read}} \approx 0$) and very dark orbital sky in Far-UV (around $154\ \mathrm{nm}$). Faint outskirts remain Poisson-limited, though long exposures ($\sim 10^4\ \mathrm{s}$) are needed to collect enough UV photons.</li>
+            <li><strong>Ground-Based Optical CCDs (SDSS / DECaLS):</strong> Exposures are short ($\sim 54\ \mathrm{s}$ in SDSS), atmospheric sky glow ($N_{\text{sky}}$) is much brighter, and readout noise ($\sigma_{\text{read}} \sim 4\text{–}5\ \mathrm{e^-}$) sets an additive Gaussian floor.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Band</th>
+                  <th>Instrument / Filter</th>
+                  <th>$\lambda_{\text{eff}}$ (nm)</th>
+                  <th>Pixel Scale ($\mathrm{arcsec/px}$)</th>
+                  <th>PSF FWHM ($\mathrm{arcsec}$)</th>
+                  <th>Zero Point ($\mathrm{AB\ mag}$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>FUV</strong></td><td>AstroSat UVIT F154W</td><td>154.1</td><td>0.4171</td><td>~1.40</td><td>17.765</td></tr>
+                <tr><td><strong>NUV</strong></td><td>AstroSat UVIT N263M</td><td>263.2</td><td>0.4173</td><td>~1.40</td><td>18.18</td></tr>
+                <tr><td><strong>u</strong></td><td>SDSS Ultraviolet</td><td>354.3</td><td>0.3961</td><td>~2.31</td><td>24.63</td></tr>
+                <tr><td><strong>g</strong></td><td>SDSS Green</td><td>477.0</td><td>0.3960</td><td>~1.48</td><td>25.11</td></tr>
+                <tr><td><strong>r</strong></td><td>SDSS Red</td><td>623.1</td><td>0.3960</td><td>~1.48</td><td>24.80</td></tr>
+                <tr><td><strong>i</strong></td><td>SDSS Near-IR</td><td>762.5</td><td>0.3960</td><td>~1.73</td><td>24.36</td></tr>
+                <tr><td><strong>z</strong></td><td>SDSS Infrared</td><td>913.4</td><td>0.3961</td><td>~1.70</td><td>22.83</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.92em; color: var(--muted);">
+            <em>Instrument parameters documented in my IUCAA MS Thesis methodology (multi-wavelength AstroSat/UVIT + SDSS dataset). Notice how pixel scale and PSF FWHM change subtly from filter to filter—critical for Part 2.</em>
+          </p>
+
+          <h2>3. Estimating the Sky Background Without Letting Stars Bias You</h2>
+          <p>
+            A classic mistake on day one of image processing is taking <code>np.mean(image)</code> to estimate sky brightness. Even a handful of bright stars or the extended halo of a spiral galaxy adds a heavy <strong>positive tail</strong> to the pixel histogram (Figure 1B), dragging the global mean upward and causing you to over-subtract real faint disk light!
+          </p>
+          <p>
+            Standard reduction pipelines (<code>SExtractor</code>, <code>photutils.background</code>, and the empty-aperture scripts from my thesis pipeline) combine two safeguards:
+          </p>
+          <ol>
+            <li>
+              <strong>Object Masking First:</strong> Run an initial coarse detection pass to build a segmentation mask marking every pixel occupied by galaxies or bright stars, plus edge margins or dead-pixel borders. Only sample sky boxes that stay strictly inside the valid circular/rectangular footprint and outside object masks.
+            </li>
+            <li>
+              <strong>Iterative $k\sigma$-Clipping:</strong> Compute the median (or mode estimate $2.5\,\mathrm{median} - 1.5\,\mathrm{mean}$ for moderately skewed data) and standard deviation $\sigma$, discard pixels outside $[\mu - 3\sigma,\, \mu + 3\sigma]$, and repeat 3–5 times until convergence:
+            </li>
+          </ol>
+          <pre><code class="language-python">import numpy as np
+
+def sigma_clipped_sky(pixels: np.ndarray, sigma: float = 3.0, iters: int = 5):
+    """Iterative symmetric sigma-clipping for unbiased sky level and RMS."""
+    vals = pixels[np.isfinite(pixels)].ravel()
+    mask = np.ones_like(vals, dtype=bool)
+    for _ in range(iters):
+        med = np.median(vals[mask])
+        std = np.std(vals[mask])
+        mask &= np.abs(vals - med) <= sigma * std
+    return float(np.mean(vals[mask])), float(np.std(vals[mask]))</code></pre>
+          <p>
+            Notice in Figure 1B how the unclipped global mean ($14.1$) sits noticeably above the true sky distribution peak ($\mu_{\text{sky}} = 13.5$). Across an entire galaxy aperture covering thousands of pixels, even a $0.6\text{ counts/px}$ background error completely corrupts outer surface-brightness photometry!
+          </p>
+
+          <h2>4. Source Extraction: Connecting Detection Thresholds to Telescope Optics</h2>
+          <p>
+            Once you obtain an accurate background pedestal $\mu_{\text{sky}}$ and noise standard deviation $\sigma_{\text{sky}}$, you can search for real sources via connected-component thresholding (the core algorithm of Bertin &amp; Arnouts' <code>SExtractor</code>):
+          </p>
+          <p>
+            $$I(x, y) - \mu_{\text{sky}} > k_{\text{thresh}} \cdot \sigma_{\text{sky}} \qquad \text{with connected area} \ge A_{\min}\ (\text{pixels}^2)$$
+          </p>
+          <p>
+            How do you choose the two magic knobs—<code>DETECT_THRESH</code> ($k_{\text{thresh}}$) and <code>DETECT_MINAREA</code> ($A_{\min}$)—scientifically instead of guessing?
+          </p>
+          <ul>
+            <li>
+              <strong>Tie <code>DETECT_MINAREA</code> directly to the PSF footprint:</strong> A real photon source coming through a telescope cannot be narrower than the instrument's Point Spread Function! Using the PSF Full Width at Half Maximum ($\mathrm{FWHM}$ in arcseconds) and detector pixel scale $s$ ($\mathrm{arcsec/px}$), the PSF disk area in pixels is:
+              $$N_{\text{PSF}} \approx \frac{\pi \, (\mathrm{FWHM} / 2)^2}{s^2} \quad \text{or roughly} \quad \left(\frac{\mathrm{FWHM}}{s}\right)^2$$
+              For AstroSat UVIT ($\mathrm{FWHM} \approx 1.40''$, $s \approx 0.417''/\mathrm{px}$), $\mathrm{FWHM}/s \approx 3.36\ \mathrm{px}$, giving an effective detection footprint of $\sim 8\text{–}11\ \mathrm{px}^2$. Setting <code>DETECT_MINAREA = 10</code> mathematically guarantees that single-pixel cosmic rays and hot pixels cannot trigger false detections (Figure 1C, red pixels rejected vs. blue kept!).
+            </li>
+            <li>
+              <strong>Set <code>DETECT_THRESH</code> by noise regime:</strong> On smooth, low-background UV frames, $k_{\text{thresh}} \approx 2.0\text{–}2.25$ captures faint outer H II complexes cleanly; on noisier optical bands where faint unresolved clutter is denser, testing against empty sky boxes ($1.5\sigma$–$2.5\sigma$) keeps false-positive background clumps near zero.
+            </li>
+          </ul>
+
+          <h2>5. From Pixels to Multi-Band Sky Catalogs: WCS &amp; Foreground Star Removal</h2>
+          <p>
+            Pixel coordinates $(x, y)$ mean nothing across two different telescopes—UVIT FUV runs at $0.4171''/\mathrm{px}$ while SDSS runs at $0.3960''/\mathrm{px}$, often rotated relative to each other. Every astronomical FITS header encodes a <strong>World Coordinate System (WCS)</strong> mapping pixels linearly/non-linearly into celestial Right Ascension &amp; Declination $(\alpha, \delta)$.
+          </p>
+          <p>
+            Once per-band catalogs are extracted in $(\alpha, \delta)$, two steps prevent silent scientific contamination:
+          </p>
+          <ol>
+            <li>
+              <strong>Cross-Catalog Matching (1″ Angular Tolerance):</strong> Pair-matching catalogs within a small angular radius ($\sim 1''$) links corresponding FUV ($&lt; 100\ \mathrm{Myr}$ young O/B complexes), NUV ($&lt; 200\ \mathrm{Myr}$), and SDSS optical detections of the exact same physical region.
+            </li>
+            <li>
+              <strong>Gaia + 2MASS Foreground Star Exclusion:</strong> A bright Milky Way star sitting in front of a spiral galaxy arm looks identical to a dense UV-bright star-forming knot in a 2D image! Querying astrometric/NIR point-source catalogs (<code>Gaia DR3</code> + <code>2MASS</code>) across the target field and cross-matching removes foreground galactic contaminants before fitting ages or stellar masses.
+            </li>
+          </ol>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Earth Observation &amp; Computer Vision</div>
+            <p>
+              Every concept here translates 1-for-1 into modern remote sensing and geospatial CV:
+              <br>• <strong>Iterative $3\sigma$ sky clipping → SAR CFAR Clutter Estimation:</strong> In my maritime SAR project (<a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>), ocean-surface speckle plays the exact role of sky background—Cell-Averaging / Ordered-Statistics CFAR estimates local sea-clutter statistics around a guard band before thresholding ships.
+              <br>• <strong>WCS Alignment &amp; <code>DETECT_MINAREA</code> → Geolocation Registration &amp; False-Alarm Pruning:</strong> In high-res satellite pond detection (<a href="../../projects/vistar/"><code>VISTAR</code></a>), correcting WCS geolocation shifts via 2D FFT cross-correlation and pruning sub-resolution noise blobs eliminates classical spectral-index false alarms cleanly.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../">← Notes Index</a>
+            <a href="../psf-modeling-homogenization/">Next: Part 2 — PSFs &amp; Homogenization →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
