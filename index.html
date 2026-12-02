@@ -1,229 +1,473 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<!-- 	This is the "Head" of the HTML document.
-		It contains information that isn't displayed on the actual page, but is useful
-		for the web browser when loading the page	
-	-->
-	<head>
-		<!-- This is the title of the page. It is the text that appears inside this pages tab in your web browser -->
-		<title>Himanshu Bhisikar</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<!-- 	This links to this page's CSS, which is contained in the folder assets/css and the file main.css.
-			 If you want to edit the styling of this page, you should edit the file assets/css/main.css
-			 If you have a new CSS file you'd like to add with custom styling, you should link to it here using:
-			 <link rel="stylesheet" href="assets/css/my-new-css-file.css"/> 
-		-->
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<!-- 	In the case that the user's browser does not support JavaScript (unlikely, but possible), the page
-			will load a separate set of CSS stylings from the file assets/css/noscript.css
-			Any HTML contained inside <noscript></noscript> tags will be loaded in the event that JavaScript is not
-			available. 
-		-->
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<!-- The body is the location where your site's content will go -->
-	<body class="is-preload">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Himanshu Abhay Bhisikar · Scientific ML &amp; Computer Vision</title>
+  <meta name="description" content="Physicist-turned-Computer Vision and Scientific ML Researcher. Multi-sensor Earth observation (ISRO SAR &amp; spectroscopy), physics-constrained digital twins, lunar autonomy, and astronomical imaging." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
 
-			<!-- This "div" wraps around all of our content and just changes how things are layed out -->
-			<div id="wrapper">
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Himanshu Abhay Bhisikar · Scientific ML &amp; Computer Vision" />
+  <meta property="og:description" content="Physically trustworthy Computer Vision and Scientific ML pipelines across Earth observation, maritime defence, energy digital twins, and space imaging." />
+  <meta property="og:url" content="https://human1sh.github.io/" />
 
-					<!-- This is where the content that appears on page load exists -->
-					<header id="header">
-						<!-- This is the main content of the front page -->
-						<div class="content">
-							<div class="inner">
-								<!-- Here is a heading where you can put your name -->
-								<h1>
-									Himanshu Abhay Bhisikar
-								</h1>
-								<h3>
-									Astrophysics - Galaxies - Machine Learning
-								</h3>
-								<!-- 	Here is an image where you can put a picture of you. 
-									You can change the width and height attributes below to change how large
-									your image is.
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-									Try adding "border-radius: 50%;" to the style attribute.
-								-->
-								<img src="images/Astronomy.jpg" style="width:280px; height:280px; object-fit: cover;">
-								<!-- 	Here is a paragraph where you can put your position and institution, or
-									a short line about yourself.
-								-->
-								<p>
-									DST-SERB Project Associate <br> Indian Institute of Astrophysics, Bengaluru
-								</p>
-								<!-- Here is a paragraph where you can put a link to your CV -->
-								<!-- <p> -->
-									<!-- Note you will want to change where this points to! -->
-									<!-- <a href="images/Himanshu_CV_3p.pdf" target="_blank">Curriculum Vitae</a> -->
-								<!-- </p> -->
-							</div>
-						</div>
-						<!-- This is the navigation menu -->
-						<nav>
-							<!-- This element makes an "Unordered List" -->
-							<ul>
-								<!-- This is a "List Item" -->
-								<li>
-									<!-- 	Note that this links to #about, which will move the page to wherever
-										the element with the id "about" exists.
-									-->
-									<a href="#about">About Me</a>
-								</li>
-								<li>
-									<a href="#research">Research</a>
-								</li>
-								<li>
-									<a href="#contact">Contact</a>
-								</li>
-								<!-- 	You can add another button to your navigation menu by adding
-									another List Item with a link inside of it.
-								-->
-								<!-- <li>
-									<a href="images/Astronomy.jpg">My CV</a>
-								</li> -->
-							</ul>
-						</nav>
-					</header>
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
 
-					<!-- These are the "cards" that appear when you click the buttons on the main page -->
-					<div id="main">
-						<!-- 	Here is the "About Me" card. Note it has the id "about", which the previous 
-							button links to.
-						-->
-						<article id="about">
-							<h2 class="major">About Me</h2>
-							<!-- Here is an image that you can customize for this page -->
-							<span class="image main">
-								<img src="images/pic01.jpg" alt=""/>
-							</span>
-							<!-- Here are three paragraphs where you can fill out information about yourself -->
-							<p>
-								<!-- Items contained in <b> tags are bolded! -->
-								<b>Education:</b>
-							</p>
-							<p>
-								<b>Research Interests:</b>
-							</p>
-							<p>
-								<b>Publications:</b> <a href="https://ui.adsabs.harvard.edu/">Include ADS link!</a>
-							</p>
-						</article>
+  <!-- Always-present al-folio style top bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar wrap">
+      <a class="identity" href="#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>Himanshu Bhisikar</span>
+        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+      </a>
 
-						<!-- Here is the "Research" card. -->
-						<article id="research">
-							<h2 class="major">Research</h2>
-							<span class="image main">
-								<img src="images/pic02.jpg" alt=""/>
-							</span>
-							<p>
-								<!-- 	A <br> tag puts in a break so that the text that follows it displays on
-									the next line.
-								-->
-								<b>Project I Title</b><br>Project description, including further links to posters, talks, publications.
-							</p>
-							<p>
-								<b>Project II Title</b><br>Project description, including further links to posters, talks, publications.
-							</p>
-						</article>
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="#about" data-section="about" class="is-active">About</a>
+          <a href="#projects" data-section="projects">Projects</a>
+          <a href="#appointments" data-section="appointments">Experience</a>
+          <a href="#publications" data-section="publications">Publications</a>
+          <a href="#opensource" data-section="opensource">Open Source</a>
+          <a href="#contact" data-section="contact">Contact</a>
+          <a href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
 
-						<!-- Here is the "Community" card. -->
-						<article id="community">
-							<h2 class="major">Community</h2>
-							<span class="image main">
-								<img src="images/pic03.jpg" alt=""/>
-							</span>
-							<p>
-								<b>Teaching:</b>
-							</p>
-							<p>
-								<b>Outreach:</b>
-							</p>
-							<p>
-								<b>Equity & Inclusion:</b>
-							</p>
-						</article>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
 
-						<!-- Here is a the "Contact" card. -->
-						<article id="contact">
-							<h2 class="major">Contact</h2>
-							<p> 
-								<b>Email:</b> 
-							</p>
-							<p> 
-								<b>Address:</b> 
-							</p>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-							<!-- 	Here are the fancy icons that link to your social media.
-								These icons are rendered using Font Awesome fonts, and you can find more icons
-								here: https://fontawesome.com/icons
-							-->
-							<ul class="icons">
-								<!-- Instagram -->
-								<li>
-									<a href="https://www.instagram.com/__humanish__/" class="icon fa-instagram">
-										<span class="label">Instagram</span>
-									</a>
-								</li>
-								<!-- GitHub -->
-								<li>
-									<a href="https://github.com/human1sh/" class="icon fa-github">
-										<span class="label">Github</span>
-									</a>
-								</li>
-								<!-- Twitter -->
-								<li>
-									<a href="https://x.com/humanishB14/" class="icon fa-twitter">
-										<span class="label">Instagram</span>
-									</a>
-								</li>
+  <main id="main">
+    <!-- Hero / About -->
+    <section class="intro-hero wrap" id="about" aria-labelledby="home-name">
+      <div class="intro-text">
+        <h1 id="home-name">Himanshu Abhay <span class="name-last">Bhisikar</span></h1>
+        <p class="intro-role">Physicist working in Computer Vision &amp; Scientific Machine Learning</p>
 
-							</ul>
-						</article>
-					</div>
+        <p class="intro-lead">
+          I build multi-sensor computer vision and physics-constrained ML pipelines whose outputs stay physically trustworthy outside the notebook. After four years working with space-telescope data—where sharpening an image while corrupting its flux breaks the measurement—I carry that same discipline into Earth observation, maritime defence, energy digital twins, and autonomous perception.
+        </p>
+        <p>
+          I hold a BS-MS Dual Degree in Physics from <a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a> and spent 4+ years conducting quantitative imaging R&amp;D at the <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics (IIA)</a>, <a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, and <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>. My workflow rests on embedding physical constraints directly into losses, enforcing leak-free spatial validation, and shipping fast C++17/ONNX models benchmarked honestly against classical baselines.
+        </p>
 
-					<!-- This is the footer that appears at the bottom of the page -->
-					<footer id="footer">
-						<!-- 	You can change "Untitled" to your name to show everyone that
-							this is your work.
-						-->
-						<p class="copyright">Website Build: <a href="https://astrosites.github.io/index.html">AstroSites</a>.</p>
-						<p class="copyright">&copy; Background Image Credit: <a href="https://science.nasa.gov/asset/hubble/goods-south/">NASA/Claire Andreoli</a></p>
-						<p class="copyright">&copy; Site Template: <a href="https://html5up.net/">HTML5 UP</a></p>
-					</footer>
+        <p class="intro-meta">
+          Open to Applied Research &amp; Scientific ML roles across Pune, Mumbai, Bengaluru, Delhi NCR, Hyderabad, and globally.
+        </p>
 
-			</div>
+        <ul class="intro-links" aria-label="Profiles and contact">
+          <li><a href="mailto:himanshubhisikar@gmail.com">Email</a></li>
+          <li><a href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a></li>
+          <li><a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+        </ul>
+      </div>
 
-			<!--	This is the background image of the site.
-				All configuration of the background is done with CSS.
-				Look in the file assets/css/main.css and search for "#bg" to
-				see how this element is styled. Look for comments pointing 
-				to where you can set a new background image.
-			-->
-			<div id="bg"></div>
+      <figure class="intro-portrait">
+        <div class="intro-portrait-frame">
+          <img src="images/Astronomy.jpg" width="460" height="460" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
+        </div>
+        <figcaption>
+          Crab Nebula (NASA/ESA). Multi-band space imaging—PSF calibration, photometry, and inverse modeling—anchors my transition into Earth observation and Scientific ML.
+        </figcaption>
+      </figure>
+    </section>
 
-			<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+    <!-- Research & Flagship Projects -->
+    <section class="home-section wrap" id="projects" aria-labelledby="projects-heading">
+      <div class="home-heading">
+        <h2 id="projects-heading">Selected Research &amp; Engineering</h2>
+        <p>Five real-data pipelines across EO, maritime defence, energy systems, lunar autonomy, and astrophysics. Click any figure to zoom.</p>
+      </div>
 
-	</body>
+      <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+        <button class="filter-btn is-active" type="button" data-filter="all">All (5)</button>
+        <button class="filter-btn" type="button" data-filter="eo">EO &amp; Defence</button>
+        <button class="filter-btn" type="button" data-filter="sciml">SciML &amp; Energy</button>
+        <button class="filter-btn" type="button" data-filter="astro">Space &amp; Astrophysics</button>
+      </div>
+
+      <div class="themes">
+
+        <!-- 1. RADAR-HSI -->
+        <article class="theme" data-cats="eo">
+          <figure class="post-figure">
+            <button class="post-figure-plate" type="button" data-title="RADAR-HSI — Multi-Sensor ISRO EOS-04 SAR &amp; EOS-06 OCM-3 Overview (Mumbai / Arabian Sea)">
+              <img src="images/projects/radar_hsi.webp" alt="RADAR-HSI Mumbai Arabian Sea multi-sensor fusion overview" loading="lazy" />
+            </button>
+            <div class="post-figure-cap">
+              <span>Fig 1. Mumbai / Arabian Sea EOS-04 SAR + OCM-3 VNIR fusion</span>
+              <span>Click to enlarge</span>
+            </div>
+          </figure>
+          <div class="theme-text">
+            <div class="theme-kicker">Maritime Defence &amp; Multi-Sensor EO · ISRO Bhoonidhi</div>
+            <h3>RADAR-HSI — Maritime Domain Awareness &amp; Ocean-Color Spectroscopy</h3>
+            <p>
+              A 100% Indian multi-sensor maritime intelligence pipeline modeled after IFC-IOR workflows, fusing ISRO EOS-04 Dual-Pol C-Band SAR (20 m) with EOS-06 Oceansat-3 10-band VNIR spectroscopy (412–710 nm) and ISRO L2C-CHL/TSM products across Mumbai (3,255 km²) and zero-shot Andaman &amp; Malacca (2,474 km²).
+            </p>
+            <ul class="theme-metrics">
+              <li><strong>Vessel Detection:</strong> CA/OS-CFAR + <code>DualPolVesselCNN</code> verified 99 hulls with <strong>100% precision</strong> and <strong>0.9685 ROC-AUC</strong> on 5×5 leak-free spatial blocks.</li>
+              <li><strong>Multi-Sensor Physics:</strong> Doppler-compensated AIS dark-vessel correlation, Bragg wind-calm oil-slick gating, VCA+FCLS unmixing, and <code>MaritimeSpectralTransformer</code> exported to ONNX INT8 (16/16 <code>pytest</code> passing).</li>
+            </ul>
+            <div class="theme-actions">
+              <a class="text-link" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+              <a class="text-link" href="https://github.com/human1sh/RADAR-HSI/blob/main/outputs/reports/REPORT_TECHNICAL.md" target="_blank" rel="noopener noreferrer">Technical Report ↗</a>
+            </div>
+            <div class="tag-row">
+              <span class="tag">EOS-04 SAR</span><span class="tag">EOS-06 OCM-3</span><span class="tag">PyTorch</span><span class="tag">ONNX INT8</span><span class="tag">pytest</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. CELL-PINN -->
+        <article class="theme" data-cats="sciml">
+          <figure class="post-figure">
+            <button class="post-figure-plate" type="button" data-title="CELL-PINN — Out-of-Distribution End-of-Life Extrapolation on Real NASA Ames Li-ion Cells">
+              <img src="images/projects/cell_pinn.webp" alt="CELL-PINN OOD End-of-Life extrapolation on NASA Ames PCoE 18650 cells" loading="lazy" />
+            </button>
+            <div class="post-figure-cap">
+              <span>Fig 2. Late-life &amp; 80% EOL extrapolation on NASA 18650 fleet</span>
+              <span>Click to enlarge</span>
+            </div>
+          </figure>
+          <div class="theme-text">
+            <div class="theme-kicker">Energy &amp; Aerospace Digital Twin · NASA Ames PCoE</div>
+            <h3>CELL-PINN — Physics-Constrained Li-ion Battery SOH &amp; EOL Digital Twin</h3>
+            <p>
+              Extrapolates Lithium-ion battery State-of-Health (SOH) and 80% End-of-Life (EOL) from strictly causal early-life cycling data across 16 QA/QC-clean 18650 cells (1,789 discharge cycles at 4°C, 24°C, and 43°C), pairing an Arrhenius + two-mechanism capacity-fade backbone with an autograd aging-monotonicity penalty.
+            </p>
+            <ul class="theme-metrics">
+              <li><strong>Physical Extrapolation:</strong> Cut 80% EOL error <strong>~4×</strong> vs. HistGBR (8.9 vs. 35.0 cycles; OOD R² 0.792 vs. 0.430 / −0.803 MLP) with <strong>0.00% monotonicity violations</strong> on unseen cells.</li>
+              <li><strong>Production Engineering:</strong> <strong>C++17 ONNX Runtime</strong> inference (0.101 ms p50, <strong>4.81×</strong> faster than PyTorch, 2.52M samples/s), PyTorch-free Docker + FastAPI service, BMS fleet audit CLI, and GitHub Actions CI.</li>
+            </ul>
+            <div class="theme-actions">
+              <a class="text-link" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+              <a class="text-link" href="https://github.com/human1sh/CELL-PINN/blob/main/REPORT_TECHNICAL.md" target="_blank" rel="noopener noreferrer">Technical Note ↗</a>
+            </div>
+            <div class="tag-row">
+              <span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker</span><span class="tag">FastAPI</span><span class="tag">CI</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. DRISHTI -->
+        <article class="theme" data-cats="astro,eo">
+          <figure class="post-figure">
+            <button class="post-figure-plate" type="button" data-title="DRISHTI — Chandrayaan-2 OHRC Traversability &amp; Slope-Constrained A* Rover Routing">
+              <img src="images/projects/drishti.webp" alt="DRISHTI Chandrayaan-2 OHRC hazard segmentation and A* rover routing" loading="lazy" />
+            </button>
+            <div class="post-figure-cap">
+              <span>Fig 3. Chandrayaan-2 OHRC hazard mask &amp; A* traverse routing</span>
+              <span>Click to enlarge</span>
+            </div>
+          </figure>
+          <div class="theme-text">
+            <div class="theme-kicker">Space Autonomy &amp; 3D Perception · Chandrayaan-2 OHRC</div>
+            <h3>DRISHTI — Lunar Photometric Autonomy under Extreme Shadows</h3>
+            <p>
+              Adapts inverse radiative modeling to generate safe lunar South Pole rover traverses across 4 ISRO Chandrayaan-2 OHRC strips (0.24–0.28 m/px, up to 81% deep shadow), coupling Lommel-Seeliger photometry and Shape-from-Shading with a lightweight 64.7K solar-frame U-Net and &gt;15° slope constraints.
+            </p>
+            <ul class="theme-metrics">
+              <li><strong>Shadow Robustness:</strong> Delivered <strong>+31.2% Crater F1</strong> (1.9× recall) at <strong>3.5% ECE</strong> and 0.038% shadow false-alarm rate across multi-orbit validation.</li>
+              <li><strong>Real-Time Planning:</strong> Reduced A* traverse hazard exposure by <strong>46–68%</strong> while running at <strong>31 FPS</strong> on ONNX CPU.</li>
+            </ul>
+            <div class="theme-actions">
+              <a class="text-link" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Chandrayaan-2 OHRC</span><span class="tag">Shape-from-Shading</span><span class="tag">U-Net</span><span class="tag">A*</span><span class="tag">31 FPS ONNX</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. VISTAR -->
+        <article class="theme" data-cats="eo">
+          <figure class="post-figure">
+            <button class="post-figure-plate" type="button" data-title="VISTAR — Automated Water-Asset Audit across 281 Ponds on ISRO Cartosat-3 MX">
+              <img src="images/projects/vistar.webp" alt="VISTAR ISRO Cartosat-3 water-asset audit across 281 ponds" loading="lazy" />
+            </button>
+            <div class="post-figure-cap">
+              <span>Fig 4. Cartosat-3 MX (1.1 m) audit of 281 Indian water assets</span>
+              <span>Click to enlarge</span>
+            </div>
+          </figure>
+          <div class="theme-text">
+            <div class="theme-kicker">Societal Earth Observation · ISRO Cartosat-3 MX</div>
+            <h3>VISTAR — Automated Water-Asset Detection &amp; Restoration Audit</h3>
+            <p>
+              Transfers astronomical source-masking and aperture-measurement discipline to automated pond auditing on 2020 ISRO Cartosat-3 MX (1.1 m, 4-band) imagery. Eliminates a 56 m geolocation shift via 2D FFT co-registration and enforces strict spatial-block splits.
+            </p>
+            <ul class="theme-metrics">
+              <li><strong>Detection vs. Classical Indices:</strong> Leak-free YOLOv8n achieved <strong>1.62× AP@50</strong> and <strong>2.67× F1</strong> while cutting false alarms <strong>4.1×</strong> compared to NDWI/NDVI baselines.</li>
+              <li><strong>Operational Audit:</strong> Deployed via ONNX across <strong>281 ponds</strong>, flagging 15 dry basins for targeted restoration.</li>
+            </ul>
+            <div class="theme-actions">
+              <a class="text-link" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Cartosat-3</span><span class="tag">2D FFT Registration</span><span class="tag">YOLOv8n</span><span class="tag">ONNX</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. KINETIC -->
+        <article class="theme" data-cats="astro,sciml">
+          <figure class="post-figure">
+            <button class="post-figure-plate" type="button" data-title="KINETIC — Physics-Unrolled GALEX UV Super-Resolution &amp; PSF Deconvolution">
+              <img src="images/projects/kinetic.webp" alt="KINETIC GALEX FUV/NUV + SDSS r super-resolution restoration panel" loading="lazy" />
+            </button>
+            <div class="post-figure-cap">
+              <span>Fig 5. Held-out galaxy UV super-resolution &amp; flux conservation</span>
+              <span>Click to enlarge</span>
+            </div>
+          </figure>
+          <div class="theme-text">
+            <div class="theme-kicker">Computational Imaging &amp; Astrophysics · GALEX + SDSS</div>
+            <h3>KINETIC — Physics-Unrolled Tri-Band Super-Resolution &amp; PSF Deconvolution</h3>
+            <p>
+              Resolves the UV angular-resolution bottleneck (4.2″ GALEX PSF) by fusing GALEX FUV/NUV with SDSS r-band structural guidance across 193 galaxies (145/24/24 split) trained under Poisson KL divergence and explicit flux-conservation losses.
+            </p>
+            <ul class="theme-metrics">
+              <li><strong>Flux-Conserving Fidelity:</strong> Achieved <strong>+29.05%</strong> effective-radius sharpening (<strong>36.17 dB</strong> Wald PSNR) and <strong>0.366% global flux error</strong> (1.3×–4.7× lower outskirt error than Richardson-Lucy/bicubic).</li>
+              <li><strong>Uncertainty &amp; Deployment:</strong> Generates D4 ±1σ epistemic uncertainty maps (5.27% mean) and runs in <strong>141.8 ms</strong> via INT8 ONNX on CPU (3.27× smaller, 0.0001% drift).</li>
+            </ul>
+            <div class="theme-actions">
+              <a class="text-link" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            </div>
+            <div class="tag-row">
+              <span class="tag">PSF Deconvolution</span><span class="tag">SPADE U-Net</span><span class="tag">Uncertainty</span><span class="tag">ONNX INT8</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Appointments & Education -->
+    <section class="home-section wrap" id="appointments" aria-labelledby="appointments-heading">
+      <div class="home-heading">
+        <h2 id="appointments-heading">Appointments &amp; Education</h2>
+        <p>Four-plus years of quantitative imaging research transitioning into applied Scientific ML.</p>
+      </div>
+
+      <ul class="timeline">
+        <li>
+          <span class="timeline-date">Jan 2026 – Present</span>
+          <div>
+            <div class="timeline-title">Independent Researcher — Scientific ML &amp; Computer Vision</div>
+            <div class="timeline-org">Self-directed R&amp;D · Nagpur, India</div>
+            <p class="timeline-desc">Finalizing first-author <em>Astronomical Journal</em> manuscript and building productionized multi-sensor EO and physics-constrained ML systems (<code>RADAR-HSI</code>, <code>CELL-PINN</code>) with C++17 ONNX, Docker, FastAPI, and leak-free validation.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-date">Sep 2024 – Dec 2025</span>
+          <div>
+            <div class="timeline-title">DST-SERB Project Associate – I</div>
+            <div class="timeline-org">Indian Institute of Astrophysics (IIA) · Bengaluru</div>
+            <p class="timeline-desc">Quantified outer-disk star formation beyond R<sub>25</sub> in 28 post-merger dwarf galaxies (GALEX + SDSS) using Attention ResUNet bulge segmentation and WCS/PSF-matched photometry; built <code>KINETIC</code> in parallel.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-date">Feb 2024 – Jun 2024</span>
+          <div>
+            <div class="timeline-title">Research Intern</div>
+            <div class="timeline-org">Indian Institute of Technology (IIT) · Indore</div>
+            <p class="timeline-desc">Engineered multi-wavelength photometric catalog and Bayesian SED inverse-modeling workflows (<code>EAZY</code>, <code>FAST++</code>) on UltraVISTA and KiDS+VIKING surveys; analyzed CAMELS/IllustrisTNG simulations; built <code>DRISHTI</code>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-date">Sep 2022 – Aug 2023</span>
+          <div>
+            <div class="timeline-title">Visiting Student Programme (VSP) Fellow</div>
+            <div class="timeline-org">Indian Institute of Astrophysics (IIA) · Bengaluru</div>
+            <p class="timeline-desc">Led a census of compact massive relic galaxies in SDSS/BOSS (first-author <em>AJ</em> manuscript under review); built <a class="text-link" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">AUTO-GASP</a> (SExtractor + GALFIT automation) and applied masking discipline to <code>VISTAR</code>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-date">Mar 2021 – Jul 2022</span>
+          <div>
+            <div class="timeline-title">Master’s Thesis Student</div>
+            <div class="timeline-org">Inter-University Centre for Astronomy and Astrophysics (IUCAA) · Pune</div>
+            <p class="timeline-desc">Mapped star-formation vs. molecular-gas correlations across NGC 4571 using AstroSat/UVIT, DECaLS/SDSS, and ALMA CO imagery; engineered <a class="text-link" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">create_UVIT_PSF</a> for Gaia DR3 PSF homogenization.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-date">May 2021 – Sep 2021</span>
+          <div>
+            <div class="timeline-title">Research Collaborator</div>
+            <div class="timeline-org">IISER Pune · Biology &amp; Complex Systems</div>
+            <p class="timeline-desc">Co-authored peer-reviewed epidemiology study in <em>Journal of Biosciences</em> (2024), building a vectorized NumPy/SciPy stochastic simulator (N = 5,000–10,000) validated across seven countries.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-date">Aug 2016 – May 2022</span>
+          <div>
+            <div class="timeline-title">BS-MS Dual Degree in Physics (First Class, MS CGPA 7.6/10.0)</div>
+            <div class="timeline-org">Indian Institute of Science Education and Research (IISER) · Pune</div>
+            <p class="timeline-desc">Coursework in Computational Physics, Fluid Dynamics, Plasma Physics, Linear Algebra, Probability &amp; Statistics, Statistical Mechanics, Nonlinear Dynamics, Data Science, and Algorithms.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Publications & Observing Proposals -->
+    <section class="home-section wrap" id="publications" aria-labelledby="papers-heading">
+      <div class="home-heading">
+        <h2 id="papers-heading">Publications &amp; Observing Proposals</h2>
+        <p><a class="text-link" href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar profile ↗</a></p>
+      </div>
+
+      <ol class="citations">
+        <li>
+          <p class="citation-title">A search for compact massive and passive galaxies in the local universe</p>
+          <p class="citation-authors"><strong>H. A. Bhisikar</strong>, Smitha Subramanian, Luis C. Ho, S. Ramya</p>
+          <p class="citation-venue"><cite>The Astronomical Journal</cite> · First-author manuscript under review</p>
+        </li>
+        <li>
+          <p class="citation-title">Epidemiology: Gray immunity model gives qualitatively different predictions</p>
+          <p class="citation-authors">Milind Watve, <strong>Himanshu Bhisikar</strong>, et al.</p>
+          <p class="citation-venue">
+            <cite>Journal of Biosciences</cite>, Vol. 49, Article 10 (2024) ·
+            <a href="https://doi.org/10.1007/s12038-023-00382-y" target="_blank" rel="noopener noreferrer">DOI ↗</a> ·
+            <a href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Code ↗</a>
+          </p>
+        </li>
+        <li>
+          <p class="citation-title">Deciphering the young star-forming regions in NGC 4571: A UVIT-DECaLS-ALMA study</p>
+          <p class="citation-authors"><strong>H. A. Bhisikar</strong>, Kanak Saha, Chayan Mondal</p>
+          <p class="citation-venue">Manuscript in preparation · MS Thesis extension (<a href="http://dr.iiserpune.ac.in:8080/xmlui/bitstream/handle/123456789/6923/Himanshu_A_Bhisikar_Thesis.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener noreferrer">Thesis PDF ↗</a>)</p>
+        </li>
+      </ol>
+
+      <p class="intro-meta" style="margin-top: 20px;">
+        <strong>Awarded Observing Time (Co-Investigator):</strong> 3.6 m Devasthal Optical Telescope (86.4 ks, 2024) · 2 m Himalayan Chandra Telescope (64.8 ks, 2024) · AstroSat/UVIT (160 ks, 2023). Supported by DST-SERB Research Grant Fellowship (SPG/2021/002672) and IIA Visiting Student Programme Studentship.
+      </p>
+    </section>
+
+    <!-- Open Source & Stack -->
+    <section class="home-section wrap" id="opensource" aria-labelledby="oss-heading">
+      <div class="home-heading">
+        <h2 id="oss-heading">Additional Open Source &amp; Technical Stack</h2>
+        <p><a class="text-link" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a></p>
+      </div>
+
+      <div class="archive-grid">
+        <div class="archive-card">
+          <div>
+            <h3>AUTO-GASP</h3>
+            <p>Automated batch pipeline wrapping SExtractor and GALFIT for 2D PSF-convolved Sérsic decomposition, WCS masking, and residual QC.</p>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">github.com/human1sh/AUTO-GASP ↗</a>
+        </div>
+
+        <div class="archive-card">
+          <div>
+            <h3>create_UVIT_PSF</h3>
+            <p>Queries Gaia DR3 field stars to fit two-stage Moffat + exponential 1D isophotal PSF profiles for multi-band UV–optical homogenization.</p>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">github.com/human1sh/create_UVIT_PSF ↗</a>
+        </div>
+
+        <div class="archive-card">
+          <div>
+            <h3>Gray-Immunity-model</h3>
+            <p>Vectorized NumPy/SciPy individual-based epidemiological simulator backing the 2024 <em>Journal of Biosciences</em> publication.</p>
+          </div>
+          <a class="text-link" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">github.com/human1sh/Gray-Immunity-model ↗</a>
+        </div>
+      </div>
+
+      <div class="stack-table">
+        <div class="stack-row">
+          <div class="stack-label">Languages &amp; Core</div>
+          <div class="stack-items">Python (Advanced), C/C++17, Bash, SQL / TAP-ADQL, Fortran, R</div>
+        </div>
+        <div class="stack-row">
+          <div class="stack-label">CV &amp; Scientific ML</div>
+          <div class="stack-items">PyTorch, JAX, TensorFlow, scikit-learn, OpenCV, scikit-image, YOLOv8, U-Net / Attention ResUNet, Transformers, Physics-Informed ML, Uncertainty Quantification</div>
+        </div>
+        <div class="stack-row">
+          <div class="stack-label">EO &amp; Astronomy</div>
+          <div class="stack-items">GDAL, Rasterio, GeoPandas, Astropy, photutils, SExtractor, GALFIT, FAST++, EAZY, CIGALE, SAR (EOS-04), Hyperspectral / Ocean-Color (OCM-3)</div>
+        </div>
+        <div class="stack-row">
+          <div class="stack-label">Production &amp; Tooling</div>
+          <div class="stack-items">ONNX Runtime (C++17 / FP32 / INT8), Docker, FastAPI, GitHub Actions CI, pytest, Git, Linux, Conda, LaTeX</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="home-section wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="home-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p>Reach out regarding Applied Research, Remote Sensing CV, Aerospace/Defence Imaging, or Scientific ML roles.</p>
+      </div>
+
+      <div class="contact-email">
+        <a href="mailto:himanshubhisikar@gmail.com">himanshubhisikar@gmail.com</a>
+        <button class="copy-email" id="copy-email" type="button" data-copy="himanshubhisikar@gmail.com">Copy email</button>
+      </div>
+
+      <div class="contact-actions">
+        <a class="button" href="mailto:himanshubhisikar@gmail.com">Email me →</a>
+        <a class="text-link" href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) ↗</a>
+        <a class="text-link" href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="text-link" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="text-link" href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+        <a class="text-link" href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar</span>
+      <span>Nagpur, India · Open to Pune, Mumbai, Bengaluru, Delhi NCR, Hyderabad &amp; Global R&amp;D</span>
+    </div>
+  </footer>
+
+  <!-- Native accessible figure lightbox -->
+  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title">Figure</strong>
+      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
+
+</body>
 </html>
-
-
-
-
-
-
-
-
-
-

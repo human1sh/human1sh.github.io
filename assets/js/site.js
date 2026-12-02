@@ -1,0 +1,151 @@
+(() => {
+  const root = document.documentElement;
+  const header = document.getElementById("site-header");
+  const themeBtn = document.getElementById("theme-toggle");
+  const sunIcon = document.getElementById("icon-sun");
+  const moonIcon = document.getElementById("icon-moon");
+  const menuBtn = document.getElementById("menu-toggle");
+  const nav = document.getElementById("site-nav");
+
+  // 1. Theme persistence (Light default like Antonio's; Dark toggle like al-folio)
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    localStorage.setItem("hb-theme", theme);
+    if (sunIcon && moonIcon) {
+      sunIcon.style.display = theme === "dark" ? "block" : "none";
+      moonIcon.style.display = theme === "dark" ? "none" : "block";
+    }
+  }
+
+  const saved = localStorage.getItem("hb-theme");
+  if (saved === "dark" || saved === "light") {
+    setTheme(saved);
+  } else {
+    setTheme("light");
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+  }
+
+  // 2. Sticky header shadow on scroll
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle("is-stuck", window.scrollY > 8);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // 3. Mobile menu drawer
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 4. Scroll-spy active link in al-folio top bar
+  const navLinks = Array.from(document.querySelectorAll(".site-nav a[data-section]"));
+  const sections = navLinks
+    .map((a) => document.getElementById(a.dataset.section))
+    .filter(Boolean);
+
+  function setActiveNav(id) {
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", a.dataset.section === id);
+    });
+  }
+
+  if (sections.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveNav("contact");
+          return;
+        }
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveNav("contact");
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // 5. Project domain filter pills
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".theme[data-cats]");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      projectCards.forEach((card) => {
+        const cats = card.dataset.cats.split(",");
+        card.classList.toggle("is-hidden", f !== "all" && !cats.includes(f));
+      });
+    });
+  });
+
+  // 6. Clickable plot zoom lightbox
+  const dialog = document.getElementById("figure-lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbTitle = document.getElementById("lightbox-title");
+  const lbClose = document.getElementById("lightbox-close");
+
+  document.querySelectorAll(".post-figure-plate").forEach((plate) => {
+    plate.addEventListener("click", () => {
+      if (!dialog || !lbImg || !lbTitle) return;
+      const img = plate.querySelector("img");
+      if (!img) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbTitle.textContent = plate.dataset.title || img.alt;
+      dialog.showModal();
+    });
+  });
+
+  if (lbClose && dialog) {
+    lbClose.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  // 7. One-click Copy Email
+  const copyBtn = document.getElementById("copy-email");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(email);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      } catch {
+        window.location.href = "mailto:" + email;
+      }
+    });
+  }
+})();
