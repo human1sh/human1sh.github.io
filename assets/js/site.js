@@ -107,6 +107,12 @@
         });
       });
     });
+
+    const urlFilter = new URLSearchParams(window.location.search).get("track") || window.location.hash.replace(/^#/, "");
+    if (urlFilter) {
+      const matchBtn = Array.from(btns).find((b) => b.dataset.filter === urlFilter);
+      if (matchBtn) matchBtn.click();
+    }
   });
 
   // 6. Clickable plot zoom lightbox
