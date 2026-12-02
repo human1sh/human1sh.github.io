@@ -54,8 +54,8 @@
         <h1 class="project-page-title">CELL-PINN</h1>
         <p class="project-page-subtitle">Physics-Constrained Li-ion Battery SOH &amp; End-of-Life Digital Twin</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> 2025 – Dec 2026</span>
-          <span><strong>Context:</strong> Independent Research &amp; C++ Systems Build</span>
+          <span><strong>Timeline:</strong> Built 2026 (Dec 2026 Release)</span>
+          <span><strong>Context:</strong> Independent SciML &amp; C++17 Systems Build</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -75,41 +75,52 @@
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <p>
+              <strong>The problem:</strong> Predicting when a Lithium-ion battery pack will cross its 80% State-of-Health End-of-Life threshold from only early-life cycling data breaks ordinary ML—decision trees flatline past seen cycle counts, while plain neural nets extrapolate unpredictably or even predict that aging batteries are magically healing themselves.
+            </p>
+            <p>
+              <strong>What this builds:</strong> A physics-constrained battery digital twin validated on 16 real NASA Ames 18650 cells (1,789 discharge cycles across 4°C, 24°C, and 43°C) that cuts End-of-Life extrapolation error ~4× with zero unphysical healing reversals—deployed inside a PyTorch-free Docker/FastAPI service and a native C++17 ONNX Runtime engine running 4.81× faster than PyTorch.
+            </p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
-          <!-- =========================================================================
-               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: What motivated moving into real NASA lithium-ion battery cycling and C++17 ONNX deployment?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>Real energy teams do not trust degradation models validated only on clean synthetic curves. NASA Ames PCoE 18650 cycling records across 4°C, 24°C, and 43°C offered brutal real-world electrochemical degradation—including capacity regeneration bumps that trick naive data-driven models into predicting a battery magically heals itself late in life.</p>
+            <p>
+              Look closely at India's electric vehicle shift and the difference between two-wheelers and four-wheelers stands out immediately. Two-wheeler EV behavior is relatively easy to anticipate: mostly predictable city commutes bounded tightly by hardware limits. Four-wheeler EVs change everything—suddenly drivers take long highway trips, venture across inconsistent or adventurous road conditions, and cycle packs across wide thermal swings. A buyer checks home charging as their "home base" and relies on expanding highway chargers as "away bases," yet one critical variable remains invisible on any trip planner: true long-term battery health.
+            </p>
+            <p>
+              And the exact same challenge reaches well beyond highways. As future lunar-base plans move closer to reality, daily-activity rovers will depend on high-capacity battery packs enduring repeated charge–discharge cycles across unforgiving thermal environments. Across both highway EVs and autonomous space systems—using NASA Ames PCoE 18650 cells cycled across 4°C, 24°C, and 43°C—I wanted to see whether physics-constrained machine learning could forecast battery End-of-Life reliably from just the first 15 early cycles, while proving I could ship the full inference stack in C++17, FastAPI, and Docker.
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Instead of letting an unconstrained MLP predict wildly outside its early-life training cycles (which crashed to −0.803 OOD R²), I structured CELL-PINN around an Arrhenius thermal rate term plus two-mechanism SEI/active-material fade laws, wrapped with a bounded residual network and PyTorch autograd monotonicity constraint (∂SOH/∂cycle ≤ 0). Crucially, every train/test split enforced strict cell-level causal holding so early-life data never leaked late-life cycling trends.</p>
-          
+          <p>
+            When tested strictly on unseen future cycles (trained on ≤50% battery life, predicting >60% life and the 80% End-of-Life crossing), standard baselines failed in instructive ways. Gradient-boosted trees (<code>HistGBR</code>) flattened once cycle counts exceeded the training window, missing End-of-Life by <strong>35.0 cycles</strong>. Meanwhile, unconstrained neural networks blew up out-of-distribution (averaging <code>R² = −0.803</code>) and got fooled by subtle electrochemical rest-recovery bumps into predicting backward aging slopes <strong>25.4%</strong> of the time.
+          </p>
+          <p>
+            Just as in <a href="../pravaah/"><code>PRAVAAH</code></a> (its atmospheric dispersion counterpart across Indian air-quality sensors), the solution came from putting textbook forward physics in the driver's seat. <strong>CELL-PINN</strong> anchors every prediction on an Arrhenius thermal rate term plus two physical capacity-fade mechanisms—diffuse SEI growth (<code>√N</code>) and cyclic active-material loss (<code>N<sup>z</sup></code>)—trained with dual learning rates so the neural residual can only adjust the physics backbone within a bounded <code>±12%</code> envelope (<code>0.12 · tanh(MLP)</code>). Enforcing an autograd monotonicity penalty (<code>∂SOH/∂cycle ≤ 0</code>) across both observed points and unlabeled future collocation cycles kept every late-life trajectory physically valid.
+          </p>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Real-Cell Dataset Scope</div><div class="story-metric-val"><strong>16 QA/QC-clean NASA 18650 cells</strong> spanning 1,789 discharge cycles across 4°C, 24°C &amp; 43°C.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">OOD End-of-Life Accuracy</div><div class="story-metric-val">Cut 80% EOL prediction error <strong>~4×</strong> vs. HistGBR (8.9 vs. 35.0 cycles; OOD R² <strong>0.792</strong> vs. 0.430 / −0.803).</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Physical Consistency</div><div class="story-metric-val">Maintained <strong>0.00% monotonicity violations</strong> on unseen cells during late-life extrapolation.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">C++17 Edge Engineering</div><div class="story-metric-val">Compiled C++17 ONNX Runtime engine hit <strong>0.101 ms p50</strong> (<strong>4.81×</strong> faster than PyTorch; 2.52M samples/s) inside Docker + FastAPI.</div></div>
-          </div>
+          <ul>
+            <li><strong>Audited Real Lab Fleet:</strong> Parsed all 29 NASA Ames PCoE <code>.mat</code> archives (171.7 MB), yielding 16 QA/QC-clean 18650 cells spanning 1,789 discharge cycles across 4°C, 24°C, and 43°C using strictly causal early-life features (cycles 1–15).</li>
+            <li><strong>Cut EOL Error ~4×:</strong> On future-cycle out-of-distribution testing, reduced 80% End-of-Life error from 35.0 cycles (<code>HistGBR</code>) down to <strong>8.9 cycles</strong> (<code>R² = 0.792</code> vs. <code>0.430</code> / <code>−0.803</code> unconstrained MLP).</li>
+            <li><strong>Zero Physics Violations:</strong> Beat both trees and plain MLPs on completely unseen held-out batteries (6.80% vs. 7.82% / 11.96% SOH MAE) with <strong>0.00%</strong> unphysical self-healing reversals (vs. 25.6% for trees).</li>
+            <li><strong>Shipped C++17 &amp; Docker Microservice:</strong> Compiled native C++17 ONNX Runtime inference hitting <strong>0.101 ms</strong> p50 latency per 256-sample batch (4.81× faster than PyTorch, 2.52M samples/s), quantized INT8 (29.5 KB, 0.008% SOH drift), and containerized a PyTorch-free FastAPI + fleet-audit CLI service.</li>
+          </ul>
 
-          <!-- =========================================================================
-               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>CELL-PINN closed the full loop from physics equations in Python to zero-PyTorch C++17 runtime containers—proving I could bridge scientific modeling and real production software.</p>
+            <p>
+              Seeing an unconstrained MLP collapse to <code>−0.803 R²</code> on late-life battery cycles while the bounded physics twin stayed locked within ~9 cycles of End-of-Life confirmed why domain structure matters far more than parameter count under distribution shift. Writing the C++17 ONNX wrapper, FastAPI routes, and Docker container cleanly completed the journey from mathematical astrophysics into deployable production systems.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Inspired PRAVAAH—testing whether the same algebraic-backbone + autograd monotonicity principle holds on noisy open Indian atmospheric sensors.</p>
+          <p>Together with <a href="../pravaah/"><code>PRAVAAH</code></a>, CELL-PINN forms a unified physics-constrained hybrid ML architecture—pairing inverse domain equations with autograd monotonicity constraints and ONNX deployment—complementing my multimodal Earth-observation suite in <a href="../radar-hsi/"><code>RADAR-HSI</code></a>.</p>
 
           <div class="chapter-nav">
             <a href="../../#projects">← All Projects</a>
