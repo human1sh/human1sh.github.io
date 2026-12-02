@@ -1345,6 +1345,74 @@ html[data-theme="dark"] .project-card:hover {
   margin-bottom: 6px;
 }
 
+.personal-note {
+  margin: 1.5em 0 1.8em;
+  padding: 18px 22px;
+  background: var(--plate);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+}
+
+.personal-note-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.story-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.story-meta-strip strong {
+  color: var(--ink);
+}
+
+.story-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1.4em 0;
+}
+
+.story-metric-card {
+  background: var(--plate);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.story-metric-label {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.story-metric-val {
+  font-size: 15.2px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .story-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .callout-bridge p:last-child {
   margin-bottom: 0;
 }

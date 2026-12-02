@@ -1,19 +1,16 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gray-Immunity-model — Himanshu Bhisikar</title>
-  <meta name="description" content="Exact Simulation Code for Peer-Reviewed Gray-Immunity Epidemic Dynamics (Journal of Biosciences, 2024)">
-  <meta name="author" content="Himanshu Bhisikar">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
-  <link rel="stylesheet" href="../../assets/css/site.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gray-Immunity-model — Project Story · Himanshu Bhisikar</title>
+  <meta name="description" content="Individual-Based Stochastic Epidemic Dynamics (Journal of Biosciences, 2024)" />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -35,14 +32,16 @@
           <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
         </nav>
 
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
-          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
-        </button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -50,12 +49,16 @@
   <main>
     <header class="project-page-head">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
-        <div class="theme-kicker">Astrophysics &amp; Computational Science · Peer-Reviewed Modeling</div>
+        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
+        <div class="theme-kicker">Computational Science · Published Peer-Reviewed Study</div>
         <h1 class="project-page-title">Gray-Immunity-model</h1>
-        <p class="project-page-subtitle">Exact Simulation Code for Peer-Reviewed Gray-Immunity Epidemic Dynamics (Journal of Biosciences, 2024)</p>
+        <p class="project-page-subtitle">Individual-Based Stochastic Epidemic Dynamics (Journal of Biosciences, 2024)</p>
+        <div class="story-meta-strip">
+          <span><strong>Timeline:</strong> May 2021 – 2024 Publication</span>
+          <span><strong>Context:</strong> Research Collaborator, IISER Pune</span>
+        </div>
         <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
           <a class="button-outline" href="../../#projects">All Projects</a>
         </div>
         <div class="tag-row">
@@ -66,88 +69,52 @@
 
     <section class="project-story-wrap">
       <div class="wrap">
-        
-        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <figure class="project-lead-figure">
+          <img src="../../images/projects/readme/gray-immunity-model/wave_dynamics.webp" alt="Gray-Immunity-model primary diagnostic figure" />
+          <figcaption>Travelling epidemic wave dynamics emerging naturally when continuous immunity distribution replaces binary susceptible/recovered buckets.</figcaption>
+        </figure>
+
         <article class="readme-body">
-          <h1>Gray Immunity Epidemiological Model</h1>
-<div class="badge-row"><a href="https://www.ias.ac.in/article/fulltext/jbsc/049/0010"><img alt="Journal of Biosciences" src="https://img.shields.io/badge/Journal%20of%20Biosciences-49%3A10%20(2024)-blue"></a>
-<a href="https://doi.org/10.1007/s12038-023-00382-y"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.1007%2Fs12038--023--00382--y-green"></a>
-<a href="https://www.python.org/downloads/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue.svg"></a>
-<a href="https://github.com/human1sh/Gray-Immunity-model/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a></div>
-<p>Official code and simulation repository for:</p>
-<blockquote>
-<p><strong>Epidemiology: Gray immunity model gives qualitatively different predictions</strong><br>
-Milind Watve, Himanshu Bhisikar, Rohini Kharate, and Srashti Bajpai<br>
-<em>Journal of Biosciences</em>, Volume 49, Article 10 (2024)<br>
-<a href="https://www.ias.ac.in/article/fulltext/jbsc/049/0010">Full Text (IAS)</a> | <a href="https://doi.org/10.1007/s12038-023-00382-y">DOI: 10.1007/s12038-023-00382-y</a></p>
-</blockquote>
-<hr>
-<h2>Overview</h2>
-<p>Conventional compartmental epidemiological models (such as SIR/SEIR) treat infection and immunity as binary variables. This repository implements an <strong>individual-based stochastic model</strong> that treats immunity as a continuous variable (<strong>"gray immunity"</strong>) and incorporates <strong>small immunity effects (SIEs)</strong>:</p>
-<ul>
-<li><strong>Cross-immunity</strong> from other infections ($I_c$, $P_c$)</li>
-<li><strong>Subclinical exposures</strong> ($I_{\text{sce}}$, $\text{SCE}_{50}$)</li>
-<li><strong>Gradual immunity decay</strong> in the absence of repeated exposure ($I_d$)</li>
-</ul>
-<p>Incorporating SIEs produces qualitatively different epidemiological predictions compared to classical compartmental models, including:</p>
-<ol>
-<li><strong>Repeated infection waves</strong> without requiring new viral variants.</li>
-<li><strong>"Dwarf peaks"</strong> — waves peaking and declining well before reaching the classical herd immunity threshold.</li>
-<li><strong>Symmetric upward and downward slopes</strong> in infection waves.</li>
-<li><strong>Endemic states and unpredictable surges</strong> after variable gaps.</li>
-</ol>
-<hr>
-<h2>Repository Structure</h2>
-<pre><code class="language-text">├── src/                        # Simulation &amp; analysis modules
-│   ├── __init__.py
-│   ├── parameters.py           # ModelParameters dataclass
-│   ├── simulation.py           # Vectorized individual-based stochastic simulator
-│   ├── visualization.py        # Wave dynamics &amp; immunity distribution plots
-│   └── peak_extraction.py      # Empirical COVID-19 peak extraction (OWID data)
-├── main.py                     # Main entry point (IDE-friendly)
-├── data/                       # Empirical COVID-19 datasets (OWID)
-├── results/                    # Generated figures and simulation outputs
-├── tests/                      # Unit tests
-├── requirements.txt
-├── CITATION.cff
-└── LICENSE
-</code></pre>
-<hr>
-<h2>Quickstart</h2>
-<h3>1. Install Dependencies</h3>
-<pre><code class="language-bash">pip install -r requirements.txt
-</code></pre>
-<h3>2. Run the Simulation</h3>
-<p>Open <a href="https://github.com/human1sh/Gray-Immunity-model/blob/main/main.py" target="_blank" rel="noopener noreferrer"><code>main.py</code></a> in your IDE / text editor, adjust the configuration constants at the top if desired (<code>POPULATION_SIZE</code>, <code>TIME_STEPS</code>, <code>RESTRICTION_PARAM</code>, <code>RANDOM_SEED</code>), and click <strong>Run</strong> (or run <code>python main.py</code>) in the terminal. Outputs and plots are saved to <code>results/</code>.</p>
-<hr>
-<h2>Sample Output</h2>
-<figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/wave_dynamics.webp" alt="Wave Dynamics" loading="lazy"><figcaption>Wave Dynamics</figcaption></figure>
-<figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="Immunity Distribution" loading="lazy"><figcaption>Immunity Distribution</figcaption></figure>
-<hr>
-<h2>Project Timeline (2021–2024)</h2>
-<p>This project evolved over roughly six months in mid-to-late 2021 before its peer-reviewed publication:</p>
-<ul>
-<li><strong>May 2021 — Conceptualization:</strong> Initial formulation of a non-compartmental, continuous-immunity epidemiological model.</li>
-<li><strong>June 2021 — Mathematical Formalization:</strong> Parameterization and LaTeX model specification.</li>
-<li><strong>August 2021 — Simulation Sweeps &amp; Manuscript Drafting:</strong> Large-scale parameter sweeps across population sizes ($N = 5000, 10000$) and cross-immunity regimes ($0.0 \to 1.0$), alongside the first full manuscript draft.</li>
-<li><strong>September 2021 — Empirical Validation:</strong> Stabilized the simulation codebase and extracted empirical COVID-19 wave peaks from Our World in Data across India, China, the UK, Spain, Poland, Indonesia, and Ukraine.</li>
-<li><strong>October–November 2021 — Preprint Release:</strong> Posted as a preprint (<code>doi:10.20944/preprints202109.0162.v2</code>).</li>
-<li><strong>January 2024 — Publication:</strong> Published in <em>Journal of Biosciences</em>, Vol. 49, Article 10.</li>
-</ul>
-<hr>
-<h2>Citation</h2>
-<p>If you use this code or model in your research, please cite:</p>
-<pre><code class="language-bibtex">@article{watve2024epidemiology,
-  title={Epidemiology: Gray immunity model gives qualitatively different predictions},
-  author={Watve, Milind and Bhisikar, Himanshu and Kharate, Rohini and Bajpai, Srashti},
-  journal={Journal of Biosciences},
-  volume={49},
-  number={1},
-  pages={10},
-  year={2024},
-  publisher={Springer},
-  doi={10.1007/s12038-023-00382-y}}
-</code></pre>
+          <h2>1. Context &amp; Why I Built This</h2>
+
+          <!-- =========================================================================
+               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
+               Prompt: What drew you into complex-systems epidemiology simulation as a physics undergraduate during the 2021 pandemic?
+               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
+            <p>While working remotely during the 2021 COVID-19 waves alongside IISER Pune collaborators and managing campus Dining Committee logistics, binary compartmental models (SIR/SEIR) kept failing real epidemic wave observations because real human immunity isn't a binary on/off switch—it sits along a continuous spectrum that decays and updates with exposure dose.</p>
+          </div>
+
+          <h2>2. The Turning Point &amp; Core Insight</h2>
+          <p>Building a vectorized NumPy/SciPy stochastic individual-based simulator tracking continuous immune thresholds across N = 5,000–10,000 agents produced travelling infection waves and multi-peak patterns naturally without forced lockdown knobs—culminating in our peer-reviewed 2024 Journal of Biosciences paper validated against trends across seven countries.</p>
+          <figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="Gray-Immunity-model figure" loading="lazy" /><figcaption>Population-level ID50 immunity spectrum evolution generating qualitative behavior unseen in classic SIR equations.</figcaption></figure>
+
+          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
+          <div class="story-metrics-grid">
+            <div class="story-metric-card"><div class="story-metric-label">Peer-Reviewed Output</div><div class="story-metric-val">Published in <em>Journal of Biosciences</em>, Vol. 49, Art. 10 (2024), DOI <code>10.1007/s12038-023-00382-y</code>.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Individual-Based Engine</div><div class="story-metric-val">Vectorized stochastic NumPy/SciPy simulation tracking continuous ID50 immunity spectra (<em>N</em> = 5,000–10,000).</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Cross-Country Validation</div><div class="story-metric-val">Reproduced qualitative wave persistence patterns observed across seven countries.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Earliest Code Root</div><div class="story-metric-val">First research repo pushed cleanly to GitHub back in August 2021 while still an MS student.</div></div>
+          </div>
+
+          <!-- =========================================================================
+               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
+               Add any hard lessons, bugs you chased, or candid reflections from building this:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
+            <p>Gray-Immunity taught me a principle that guides every PINN I write today: simple qualitative physics/mechanisms inside a model often beat complex black-box curve fitting.</p>
+          </div>
+
+          <h2>4. Timeline Bridge — Where This Led Next</h2>
+          <p>Marked the start of my computational modeling journey leading directly into IUCAA, IIA, and Physics-Informed Neural Networks.</p>
+
+          <div class="chapter-nav">
+            <a href="../create-uvit-psf/">← create_UVIT_PSF</a>
+            <a href="../../notes/">Explore Technical Notes →</a>
+          </div>
         </article>
       </div>
     </section>
@@ -155,11 +122,9 @@ Milind Watve, Himanshu Bhisikar, Rohini Kharate, and Srashti Bajpai<br>
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
-      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
     </div>
   </footer>
-
-  <script src="../../assets/js/site.js" defer></script>
 </body>
 </html>

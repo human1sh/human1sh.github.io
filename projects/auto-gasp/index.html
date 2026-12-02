@@ -1,19 +1,16 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AUTO-GASP — Himanshu Bhisikar</title>
-  <meta name="description" content="Automated Multi-Component GALFIT &amp; SExtractor Galaxy Structural Decomposition Pipeline">
-  <meta name="author" content="Himanshu Bhisikar">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
-  <link rel="stylesheet" href="../../assets/css/site.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUTO-GASP — Project Story · Himanshu Bhisikar</title>
+  <meta name="description" content="Automated 2D Galaxy Surface Photometry &amp; Compact Relic Census" />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -35,14 +32,16 @@
           <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
         </nav>
 
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
-          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
-        </button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -50,12 +49,16 @@
   <main>
     <header class="project-page-head">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
-        <div class="theme-kicker">Astrophysics &amp; Computational Science · Survey Pipeline</div>
+        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
+        <div class="theme-kicker">Astrophysics · IIA Visiting Student Fellowship (2022–2023)</div>
         <h1 class="project-page-title">AUTO-GASP</h1>
-        <p class="project-page-subtitle">Automated Multi-Component GALFIT &amp; SExtractor Galaxy Structural Decomposition Pipeline</p>
+        <p class="project-page-subtitle">Automated 2D Galaxy Surface Photometry &amp; Compact Relic Census</p>
+        <div class="story-meta-strip">
+          <span><strong>Timeline:</strong> Sep 2022 – Aug 2023</span>
+          <span><strong>Context:</strong> Visiting Student Programme Fellow, IIA Bengaluru</span>
+        </div>
         <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button" href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
           <a class="button-outline" href="../../#projects">All Projects</a>
         </div>
         <div class="tag-row">
@@ -66,292 +69,52 @@
 
     <section class="project-story-wrap">
       <div class="wrap">
-        <figure class="project-lead-figure"><img src="../../images/projects/auto_gasp.webp" alt="AUTO-GASP primary diagnostic figure"><figcaption>Automated SExtractor + multi-component GALFIT disk/bulge decomposition residual diagnostic.</figcaption></figure>
-        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <figure class="project-lead-figure">
+          <img src="../../images/projects/auto_gasp.webp" alt="AUTO-GASP primary diagnostic figure" />
+          <figcaption>Automated SExtractor + PSF-convolved GALFIT 2D Sérsic structural decomposition diagnostic isolating faint residual asymmetries.</figcaption>
+        </figure>
+
         <article class="readme-body">
-          <h1>AUTO-GASP</h1>
-<p><strong>Automated 1-Component Sérsic GALFIT &amp; SExtractor Processing Pipeline</strong></p>
-<p>AUTO-GASP is an automated Python pipeline designed for multi-wavelength astronomical galaxy decomposition and Sérsic profile fitting. It integrates <strong>SExtractor</strong> for automated source detection and segmentation masking with <strong>GALFIT</strong> for single-component (1C) Sérsic profile parameter extraction, diagnostic plotting, and parameter logging.  </p>
-<h3>Motivation &amp; Background</h3>
-<p>I originally built this pipeline in mid-2023 to automate the tedious and repetitive process of manually configuring masking parameters and initial guesses when analyzing large samples of galaxies. Having worked extensively with multi-component photometric decomposition of elliptical galaxies across optical Sloan Digital Sky Survey (SDSS) and Dark Energy Camera Legacy Survey (DECaLS) datasets, I wanted a hands-off, robust tool that could handle everything from target masking to post-fit residual diagnostics without sacrificing scientific accuracy.</p>
-<hr>
-<h2>Table of Contents</h2>
-<ul>
-<li><a href="#auto-gasp">AUTO-GASP</a><ul>
-<li><a href="#motivation--background">Motivation \&amp; Background</a></li>
-</ul>
-</li>
-<li><a href="#table-of-contents">Table of Contents</a></li>
-<li><a href="#features">Features</a></li>
-<li><a href="#repository-structure-and-input-file-requirements">Repository Structure and input file requirements</a></li>
-<li><a href="#system--software-prerequisites">System \&amp; Software Prerequisites</a><ul>
-<li><a href="#1-astronomical-binary-dependencies">1. Astronomical Binary Dependencies</a></li>
-<li><a href="#2-python-environment">2. Python Environment</a></li>
-</ul>
-</li>
-<li><a href="#pipeline-architecture">Pipeline Architecture</a><ul>
-<li><a href="#1-environment--config-preparation-srcconfigpy">1. Environment \&amp; Config Preparation (<code>src/config.py</code>)</a></li>
-<li><a href="#2-sextractor-segmentation--masking-srcmask_generatorpy">2. SExtractor Segmentation \&amp; Masking (<code>src/mask_generator.py</code>)</a></li>
-<li><a href="#3-galfit-1-component-execution-srcgalfit_runnerpy">3. GALFIT 1-Component Execution (<code>src/galfit_runner.py</code>)</a></li>
-<li><a href="#4-post-galfit-parameter-extraction--visuals-srcpost_galfitpy">4. Post-GALFIT Parameter Extraction \&amp; Visuals (<code>src/post_galfit.py</code>)</a></li>
-</ul>
-</li>
-<li><a href="#installation--setup">Installation \&amp; Setup</a></li>
-<li><a href="#usage-guide">Usage Guide</a><ul>
-<li><a href="#single-target-execution">Single Target Execution</a></li>
-<li><a href="#batch-execution">Batch Execution</a></li>
-<li><a href="#command-line-options">Command-Line Options</a></li>
-</ul>
-</li>
-<li><a href="#output-files--outputs-explanation">Output Files \&amp; Outputs Explanation</a></li>
-</ul>
-<hr>
-<h2>Features</h2>
-<ul>
-<li><strong>Automated Masking</strong>: Runs SExtractor on target images (<code>I_image.fits</code>), identifies the target via WCS coordinates (<code>SkyCoord</code>), and produces primary galaxy segmentation masks (<code>S1.SEG.fits</code>, <code>S2.SEGM.fits</code>).</li>
-<li><strong>Dynamic Parameter Injection</strong>: Automatically updates the <code>galfit.feedme</code> configuration file with sky centroids ($X, Y$), axis ratio ($b/a$), and position angle ($PA$).</li>
-<li><strong>Double-Pass GALFIT Execution</strong>: Invokes GALFIT both for standard parameter estimation and for output block extraction (<code>-o3</code>).</li>
-<li><strong>Diagnostic Visualizations</strong>:</li>
-<li>3-panel SExtractor diagnostic maps (<code>SEG Image</code>, <code>APER Image</code>, <code>SEGM Image</code>).</li>
-<li>3-panel GALFIT decomposition maps (<code>MAIN Image</code>, <code>MODEL Image</code>, <code>RESIDUAL Image</code>).</li>
-<li><strong>Data Extraction</strong>: Log parameters ($n$, $R_e$, $\mu_e$, $\chi_\nu^2$, total flux/luminosity) directly to standard ASCII outputs (<code>galfit_params.txt</code>).</li>
-</ul>
-<hr>
-<h2>Repository Structure and input file requirements</h2>
-<p>For the pipeline to process target data correctly, all input subdirectories inside <code>data/</code> must follow the <code>RD={RA},{DEC}</code> naming convention (where coordinates match the cutout center). Each folder must contain three required input FITS files (<code>I_image.fits</code>, <code>I_weight.fits</code>, <code>I_psf.fits</code>), while <code>gal-prop.fits</code> is generated automatically during SExtractor masking:</p>
-<h2><pre><code class="language-text">AUTO-GASP/
-├── main.py                     # Pipeline CLI entry point &amp; driver
-├── README.md                   # Repository documentation
-├── config/                     # Template configuration directory
-│   ├── default.sex             # SExtractor main configuration settings
-│   ├── default.conv            # SExtractor convolution filter matrix
-│   ├── default.nnw             # SExtractor neural network star/galaxy weights
-│   ├── Custom.param            # SExtractor output catalog column specs
-│   ├── galfit.feedme           # GALFIT template feedme file
-│   └── gal.constraints         # GALFIT parameter constraint limits
-├── src/                        # Core Python source modules
-│   ├── __init__.py
-│   ├── config.py               # Plotting styles &amp; target directory initialization
-│   ├── mask_generator.py       # SExtractor execution &amp; WCS masking logic
-│   ├── galfit_runner.py        # GALFIT execution wrapper &amp; parameter updater
-│   └── post_galfit.py          # Output image block parser &amp; parameter log generator
-└── data/                       # Working target directories (Format: RD=&lt;RA&gt;,&lt;DEC&gt;)
-    └── RD={RA},{DEC}/
-        ├── I_image.fits        # Science frame containing the primary galaxy target 
-        ├── I_weight.fits       # Inverse-variance weight (or variance/error) map
-        ├── I_psf.fits          # Point Spread Function (PSF) model image
-        └── gal-prop.fits       # Pre-extracted target catalog property FITS table
-</code></pre></h2>
-<h2>System &amp; Software Prerequisites</h2>
-<h3>1. Astronomical Binary Dependencies</h3>
-<p>Ensure the following tools are installed and available in your shell environment:</p>
-<ul>
-<li><strong>GALFIT</strong> (v3.0.7d or later) — Binaries and updates can be found on the GALFIT User Group in Facebook</li>
-<li><strong>SExtractor</strong> / <strong>Source-Extractor</strong> (<code>source-extractor</code> or <code>sex</code>) — Available via APT package manager (<code>sudo apt install source-extractor</code>)</li>
-<li><strong>CFITSIO</strong> shared libraries</li>
-</ul>
-<h3>2. Python Environment</h3>
-<p>Python <strong>3.8+</strong> is recommended. The pipeline relies on the following core scientific packages:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align: left;">Library</th>
-<th style="text-align: left;">Minimal Recommended Version</th>
-<th style="text-align: left;">Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>numpy</code></td>
-<td style="text-align: left;"><code>1.21.0</code></td>
-<td style="text-align: left;">Numerical calculations &amp; array operations</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>matplotlib</code></td>
-<td style="text-align: left;"><code>3.4.0</code></td>
-<td style="text-align: left;">2D image block &amp; diagnostic plot generation</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>astropy</code></td>
-<td style="text-align: left;"><code>5.0.0</code></td>
-<td style="text-align: left;">FITS I/O, WCS transformation, SkyCoord, Table parsing</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>photutils</code></td>
-<td style="text-align: left;"><code>1.3.0</code></td>
-<td style="text-align: left;">Elliptical aperture creation &amp; plotting</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>scipy</code></td>
-<td style="text-align: left;"><code>1.7.0</code></td>
-<td style="text-align: left;">Gamma function calculations (<code>scipy.special.gamma</code>)</td>
-</tr>
-</tbody>
-</table></div>
-<p>Install dependencies using <code>pip</code>:</p>
-<pre><code class="language-bash">pip install numpy matplotlib astropy photutils scipy
-</code></pre>
-<hr>
-<h2>Pipeline Architecture</h2>
-<h3>1. Environment &amp; Config Preparation (<code>src/config.py</code>)</h3>
-<ul>
-<li>Sets global publication-quality Matplotlib rendering properties (ticks, fonts, figure dimensions).</li>
-<li>Copies mandatory setup template files (<code>default.sex</code>, <code>default.conv</code>, <code>default.nnw</code>, <code>Custom.param</code>, <code>galfit.feedme</code>, <code>gal.constraints</code>) from <code>config/</code> directly into the active target directory inside <code>data/</code>.</li>
-</ul>
-<h3>2. SExtractor Segmentation &amp; Masking (<code>src/mask_generator.py</code>)</h3>
-<ul>
-<li>Executes SExtractor on <code>I_image.fits</code>.</li>
-<li>Parses output catalog <code>sources.cat</code>.</li>
-<li>Projects RA and Dec onto pixel coordinates using the image WCS (<code>skycoord_to_pixel</code>).</li>
-<li>Identifies the target galaxy, generates an elliptical aperture overlay, isolates the target source from the segmentation map, and writes <code>S2.SEGM.fits</code>.</li>
-<li>Saves a 3-panel plot: <code>1.SExtractor-segmentation.png</code>.</li>
-</ul>
-<h3>3. GALFIT 1-Component Execution (<code>src/galfit_runner.py</code>)</h3>
-<ul>
-<li>Reads target physical parameters ($X, Y$ centroids, $b/a$ axis ratio, position angle $PA$) from <code>gal-prop.fits</code>.</li>
-<li>Modifies <code>galfit.feedme</code> in place with target values.</li>
-<li>Configures required <code>PATH</code> and <code>LD_LIBRARY_PATH</code> environment variables for GALFIT binaries.</li>
-<li>Executes <code>galfit galfit.feedme</code> followed by <code>galfit -o3 galfit.01</code> to generate image block fits.</li>
-</ul>
-<h3>4. Post-GALFIT Parameter Extraction &amp; Visuals (<code>src/post_galfit.py</code>)</h3>
-<ul>
-<li>Parses fitted Sérsic output parameters ($R_e$, $n$, $\mu_e$, $\chi_\nu^2$) from output headers.</li>
-<li>Converts pixel units into physical sky scale using pixel scale constant ($\text{SDSS} = 0.396^{\prime\prime}/\text{pix}$).</li>
-<li>Generates 3-panel image decomposition plot (<code>MAIN</code>, <code>MODEL</code>, <code>RESIDUAL</code>) saved as <code>2.Galfit-decomposition-1C.png</code>.</li>
-<li>Logs numeric parameter tuples into <code>galfit_params.txt</code>.</li>
-</ul>
-<hr>
-<h2>Installation &amp; Setup</h2>
-<ol>
-<li>
-<p><strong>Clone the repository:</strong><br>
-   <p><code>bash
-   git clone https://github.com/human1sh/AUTO-GASP.git
-   cd AUTO-GASP</code></p></p>
-</li>
-<li>
-<p><strong>Verify executable paths:</strong><br>
-   Ensure <code>galfit</code> and <code>source-extractor</code> (or <code>sex</code>) are on your <code>PATH</code>, or export <code>GALFIT_DIR</code>, <code>CFITSIO_DIR</code>, and <code>SEXTRACTOR_BIN</code>:<br>
-   <p><code>bash
-   export GALFIT_DIR="/path/to/galfit3.0.7d"
-   export CFITSIO_DIR="/path/to/cfitsio"</code></p></p>
-</li>
-</ol>
-<hr>
-<h2>Usage Guide</h2>
-<h3>Single Target Execution</h3>
-<p>To run the pipeline on a single galaxy target folder (e.g., <code>data/RD=189.231,12.315</code>):</p>
-<pre><code class="language-bash">python main.py --ra 189.231 --dec 12.315
-</code></pre>
-<h3>Batch Execution</h3>
-<p>To process all target directories following the <code>RD=&lt;RA&gt;,&lt;DEC&gt;</code> naming convention inside <code>data/</code>:</p>
-<pre><code class="language-bash">python main.py --batch
-</code></pre>
-<h3>Command-Line Options</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>--ra</code></td>
-<td style="text-align: left;"><code>float</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Target Right Ascension in decimal degrees (e.g., <code>189.231</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--dec</code></td>
-<td style="text-align: left;"><code>float</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Target Declination in decimal degrees (e.g., <code>12.315</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--id</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Target index row ID</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--home_dir</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;"><code>os.getcwd()</code></td>
-<td style="text-align: left;">Root directory path containing <code>config/</code> and <code>data/</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--pixel_scale</code></td>
-<td style="text-align: left;"><code>float</code></td>
-<td style="text-align: left;"><code>0.396</code></td>
-<td style="text-align: left;">Detector plate scale in arcsec/pixel</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--batch</code></td>
-<td style="text-align: left;"><code>flag</code></td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">Batch process all <code>RD=*</code> folders inside <code>data/</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>Run unit tests (no GALFIT/SExtractor binaries required) with:</p>
-<pre><code class="language-bash">pytest -v
-</code></pre>
-<hr>
-<h2>Output Files &amp; Outputs Explanation</h2>
-<p>Upon successful completion, each target folder (<code>data/RD=&lt;RA&gt;,&lt;DEC&gt;/</code>) will contain:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align: left;">File Name</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>sources.cat</code></td>
-<td style="text-align: left;">ASCII catalog produced by SExtractor</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>S1.SEG.fits</code></td>
-<td style="text-align: left;">Original raw SExtractor segmentation map</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>S2.SEGM.fits</code></td>
-<td style="text-align: left;">Cleaned target-removed background segmentation mask</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>S3.APER.fits</code></td>
-<td style="text-align: left;">SExtractor aperture overlay FITS map</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>gal-prop.fits</code></td>
-<td style="text-align: left;">Target galaxy spatial property FITS table</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>1.SExtractor-segmentation.png</code></td>
-<td style="text-align: left;">3-panel plot: <code>SEG</code>, <code>APER</code>, and <code>SEGM</code> images</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>galfit.01</code></td>
-<td style="text-align: left;">GALFIT fitted parameter log file</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>imgblock.fits</code></td>
-<td style="text-align: left;">3D FITS block containing Original, Model, and Residual images</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>2.Galfit-decomposition-1C.png</code></td>
-<td style="text-align: left;">3-panel plot: <code>MAIN</code>, <code>MODEL</code>, and <code>RESIDUAL</code> fit maps</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>galfit_params.txt</code></td>
-<td style="text-align: left;">Extracted numerical Sérsic parameters tuple</td>
-</tr>
-</tbody>
-</table></div>
+          <h2>1. Context &amp; Why I Built This</h2>
+
+          <!-- =========================================================================
+               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
+               Prompt: What repetitive pain during the Red Nuggets / massive compact galaxy survey pushed you to automate SExtractor and GALFIT?
+               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
+            <p>Joining IIA Bengaluru right after my MS Thesis to hunt rare compact massive relic galaxies ('red nuggets') in SDSS/BOSS meant fitting 2D Sérsic models across large survey samples. Running SExtractor masks, converting WCS coordinates, writing GALFIT feedme constraint files, and visually inspecting residual blocks one galaxy at a time was slow and deeply error-prone—tiny neighbor galaxies on frame boundaries silently skewed half-light radii unless properly masked.</p>
+          </div>
+
+          <h2>2. The Turning Point &amp; Core Insight</h2>
+          <p>AUTO-GASP wrapped the entire structural decomposition loop into a reproducible Python workflow: querying cutouts, generating tight segmentation masks that keep the target unmasked while blocking intruders, feeding empirical PSFs cleanly to GALFIT, and generating standardized residual verification diagnostics—forming the structural backbone of my first-author manuscript now under review in The Astronomical Journal.</p>
+          
+
+          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
+          <div class="story-metrics-grid">
+            <div class="story-metric-card"><div class="story-metric-label">Scientific Impact</div><div class="story-metric-val">Core structural decomposition engine for our first-author manuscript under review in <em>The Astronomical Journal</em>.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">WCS Intruder Masking</div><div class="story-metric-val">Automated segmentation protection preventing nearby stars/galaxies from warping Sérsic radii &amp; indices.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Batch Reproducibility</div><div class="story-metric-val">Standardized 1-component PSF-convolved 2D fitting and residual diagnostic panels across SDSS/DECaLS.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Cross-Domain Echo</div><div class="story-metric-val">Its target-isolation &amp; masking logic directly inspired small-pond annotation hygiene later in VISTAR.</div></div>
+          </div>
+
+          <!-- =========================================================================
+               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
+               Add any hard lessons, bugs you chased, or candid reflections from building this:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
+            <p>Writing AUTO-GASP taught me an enduring lesson: good pipelines beat heroics—automation frees your brain to inspect physical outliers and residual physics.</p>
+          </div>
+
+          <h2>4. Timeline Bridge — Where This Led Next</h2>
+          <p>Laid the software and masking foundation for VISTAR water-asset mapping and Series I Part 4 expository notes.</p>
+
+          <div class="chapter-nav">
+            <a href="../kinetic/">← KINETIC</a>
+            <a href="../create-uvit-psf/">Next Story: create_UVIT_PSF →</a>
+          </div>
         </article>
       </div>
     </section>
@@ -359,11 +122,9 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
-      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/AUTO-GASP" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
     </div>
   </footer>
-
-  <script src="../../assets/js/site.js" defer></script>
 </body>
 </html>

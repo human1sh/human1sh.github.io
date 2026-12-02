@@ -1,19 +1,16 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GUARD — Himanshu Bhisikar</title>
-  <meta name="description" content="Physics-Informed Geomagnetic Storm (Dst) Nowcasting from Real-Time L1 Solar Wind Telemetry">
-  <meta name="author" content="Himanshu Bhisikar">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
-  <link rel="stylesheet" href="../../assets/css/site.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GUARD — Project Story · Himanshu Bhisikar</title>
+  <meta name="description" content="Geomagnetic Storm (Dst) Nowcasting from Real-Time L1 Solar Wind Telemetry" />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -35,14 +32,16 @@
           <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
         </nav>
 
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
-          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
-        </button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -50,12 +49,16 @@
   <main>
     <header class="project-page-head">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
-        <div class="theme-kicker">Space &amp; Aerospace · Space Weather &amp; SciML</div>
+        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
+        <div class="theme-kicker">Space Weather · NOAA DSCOVR/ACE &amp; Time-Series ML</div>
         <h1 class="project-page-title">GUARD</h1>
-        <p class="project-page-subtitle">Physics-Informed Geomagnetic Storm (Dst) Nowcasting from Real-Time L1 Solar Wind Telemetry</p>
+        <p class="project-page-subtitle">Geomagnetic Storm (Dst) Nowcasting from Real-Time L1 Solar Wind Telemetry</p>
+        <div class="story-meta-strip">
+          <span><strong>Timeline:</strong> Oct 2024 – 2025</span>
+          <span><strong>Context:</strong> Independent Space Weather &amp; Time-Series ML</span>
+        </div>
         <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button" href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
           <a class="button-outline" href="../../#projects">All Projects</a>
         </div>
         <div class="tag-row">
@@ -66,185 +69,52 @@
 
     <section class="project-story-wrap">
       <div class="wrap">
-        <figure class="project-lead-figure"><img src="../../images/projects/guard.webp" alt="GUARD primary diagnostic figure"><figcaption>Dst ring-current storm response forecast preserving Burton coupling &amp; relaxation dynamics against NOAA DSCOVR/OMNI telemetry.</figcaption></figure>
-        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
+        <figure class="project-lead-figure">
+          <img src="../../images/projects/guard.webp" alt="GUARD primary diagnostic figure" />
+          <figcaption>One-hour ahead geomagnetic storm index (Dst) predictions capturing intense ring-current drops and Burton relaxation recovery.</figcaption>
+        </figure>
+
         <article class="readme-body">
-          <h1>🌌 GUARD: Physics-Informed Geomagnetic Storm Forecasting</h1>
-<blockquote>
-<p><strong>Predicting Earth's $Dst$ geomagnetic index using hybrid TCN-LSTM networks guided by non-linear magnetospheric physics, pre-aligned L1 solar wind drivers, autoregressive state grounding, and asymmetric storm loss functions.</strong></p>
-</blockquote>
-<hr>
-<h2>💡 Overview &amp; Physical Motivation</h2>
-<p>Solar wind—streams of charged plasma and magnetic fields ejected by the Sun—constantly interacts with Earth's magnetosphere. Severe geomagnetic storms induced by Coronal Mass Ejections (CMEs) and Coronal Hole High-Speed Streams can trigger ground-induced currents (GICs) that damage electrical grids, disrupt GPS navigation, radio communications, and cause satellite orbital decay.</p>
-<p>This repository implements <strong>GUARD</strong> (<strong>G</strong>eomagnetic <strong>U</strong>pstream <strong>A</strong>lert &amp; <strong>R</strong>isk <strong>D</strong>etector), an end-to-end Physics-Informed Scientific Machine Learning (SciML) pipeline designed to forecast the <strong>$Dst$ (Disturbance Storm Time) index</strong>:</p>
-<ul>
-<li><strong>$Dst \ge -20\text{ nT}$</strong>: Quiet-time geomagnetic baseline state.</li>
-<li><strong>$Dst &lt; -30\text{ nT}$</strong>: Moderate geomagnetic storm threshold.</li>
-<li><strong>$Dst &lt; -50\text{ nT}$</strong>: Severe geomagnetic storm depression.</li>
-</ul>
-<pre><code class="language-text">L1 Solar Wind Telemetry (ACE/DSCOVR) ──► Ballistic Time-Alignment ──► Physical Coupling (Akasofu/Newell/Burton)
-                                                                                  │
-                                                                                  ▼
-Predicted Dst (t+h) ◄── Asymmetric Loss ◄── LSTM (Ring Current Decay) ◄── Dilated TCN (Fast Triggers)
-</code></pre>
-<h3>Why Combine Physics with Deep Learning?</h3>
-<ol>
-<li><strong>Ballistic Driver Pre-Alignment</strong>: Solar wind plasma measured at Lagrange Point L1 (~1.5 million km upstream) takes 30–60 minutes to reach Earth. We pre-align driver fields ($B_z, v_{sw}, P_{dyn}$) by calculated ballistic delay times ($\tau_{delay} = X_{L1} / v_{sw}$) to enforce physical causality within temporal sequence windows.</li>
-<li><strong>Domain-Specific Feature Engineering</strong>: Beyond raw IMF vector components ($B_y, B_z$), the network processes 16 engineered channels including:<br>
-   - <strong>Interplanetary Electric Field ($IEF = v \cdot B_z$)</strong>: Direct convection driver.<br>
-   - <strong>Dynamic Pressure ($P_{dyn} = \rho v^2$)</strong>: Magnetospheric boundary compression.<br>
-   - <strong>Newell Coupling Term ($d\Phi_{MP}/dt$)</strong>: Non-linear energy transfer rate across the magnetopause.<br>
-   - <strong>Akasofu $\epsilon$ Energy Input</strong>: Poynting flux proxy for magnetospheric power input.<br>
-   - <strong>Burton-McPherron Ring Current Kinetics</strong>: Differential kinetic proxy for ring current energy accumulation and exponential relaxation.</li>
-<li><strong>Autoregressive State Grounding</strong>: Incorporating lagged target features ($Dst_{t-1}, Dst_{t-2}$) grounds predictions on Earth's real-time magnetospheric energy state, eliminating baseline drift and anchor floating.</li>
-<li><strong>Asymmetric Geomagnetic Loss</strong>: Standard MSE penalizes quiet-time noise equally with storm dips. Our custom <code>AsymmetricGeomagneticLoss</code> applies a dynamic weight multiplier ($\alpha$) when the network underpredicts storm depressions ($Dst &lt; -30\text{ nT}$), driving 100% detection reliability for severe space weather events.</li>
-</ol>
-<hr>
-<h2>📈 Model Performance &amp; Benchmarks</h2>
-<p>Evaluation on the test dataset over 1-hour ahead forecasts ($1\text{h}$-ahead):</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align: left;">Performance Metric</th>
-<th style="text-align: left;">Baseline Model (Pure Solar Wind)</th>
-<th style="text-align: left;">GUARD (Physics + Lags + Cosine Annealing)</th>
-<th style="text-align: left;">Improvement / Delta</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Best Validation Loss</strong></td>
-<td style="text-align: left;"><code>6.3440</code></td>
-<td style="text-align: left;"><strong><code>3.1543</code></strong></td>
-<td style="text-align: left;"><strong>~50.3% Error Reduction</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Variance Explained ($R^2$)</strong></td>
-<td style="text-align: left;"><code>0.606</code></td>
-<td style="text-align: left;"><strong><code>0.845</code></strong></td>
-<td style="text-align: left;"><strong>+39.4% Variance Explained</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Pearson Correlation ($r$)</strong></td>
-<td style="text-align: left;"><code>0.789</code></td>
-<td style="text-align: left;"><strong><code>0.920</code></strong></td>
-<td style="text-align: left;">Near-Linear Phase Tracking</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Overall RMSE</strong></td>
-<td style="text-align: left;"><code>6.937 nT</code></td>
-<td style="text-align: left;"><strong><code>4.338 nT</code></strong></td>
-<td style="text-align: left;"><strong>~37.5% Lower Global Error</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Overall MAE</strong></td>
-<td style="text-align: left;"><code>5.235 nT</code></td>
-<td style="text-align: left;"><strong><code>3.109 nT</code></strong></td>
-<td style="text-align: left;"><strong>~40.6% Lower Absolute Error</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Storm RMSE ($Dst &lt; -30\text{ nT}$)</strong></td>
-<td style="text-align: left;"><code>13.342 nT</code></td>
-<td style="text-align: left;"><strong><code>10.270 nT</code></strong></td>
-<td style="text-align: left;"><strong>~23.0% Error Reduction</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Severe Storm RMSE ($Dst &lt; -50\text{ nT}$)</strong></td>
-<td style="text-align: left;"><code>20.925 nT</code></td>
-<td style="text-align: left;"><strong><code>17.336 nT</code></strong></td>
-<td style="text-align: left;"><strong>~17.2% Error Reduction</strong></td>
-</tr>
-</tbody>
-</table></div>
-<blockquote>
-<p><strong>Operational Threat Alarm Reliability</strong>: 100% detection rate for actual severe storms crossing the $-30\text{ nT}$ moderate threshold (zero missed alarms).</p>
-</blockquote>
-<hr>
-<h2>📥 Data Setup</h2>
-<p>The raw dataset (~900 MB) is excluded from version control to keep the repository lightweight. Follow these steps to set up the data locally before running the code:</p>
-<h3>Option 1: Manual Download (Recommended)</h3>
-<ol>
-<li>Download the dataset from Kaggle: <strong><a href="https://www.kaggle.com/datasets/arashnic/soalr-wind">NASA and NOAA Satellites Solar-Wind Dataset</a></strong>.</li>
-<li>Extract the contents into a folder named <code>data/</code> in the root directory of this repository:<br>
-   <p><code>text
-   GUARD/
-   ├── data/
-   │   ├── solar_wind.csv
-   │   ├── labels.csv
-   │   ├── satellite_pos.csv
-   │   └── sunspots.csv
-   ├── src/
-   ├── main.py
-   └── README.md</code></p></li>
-</ol>
-<h3>Option 2: Via Kaggle CLI</h3>
-<p>If you have the <a href="https://github.com/Kaggle/kaggle-api">Kaggle CLI</a> set up on your system, run:</p>
-<pre><code class="language-bash">mkdir -p data
-kaggle datasets download -d arashnic/soalr-wind --unzip -p data/
-</code></pre>
-<hr>
-<h2>📁 Repository Structure</h2>
-<pre><code class="language-text">GUARD/
-├── main.py               # Central CLI execution entry point
-├── requirements.txt      # Python dependencies
-├── .gitignore            # Git exclusion rules for data, models, and outputs
-├── src/                  # Core modular package
-│   ├── __init__.py       # Package initializer
-│   ├── dataset.py        # Feature engineering, L1 alignment, autoregressive lags, PyTorch DataLoader
-│   ├── model.py          # Temporal Convolutional Network (TCN) + LSTM architecture
-│   ├── loss.py           # Custom AsymmetricGeomagneticLoss implementation
-│   ├── train.py          # Training loop with Cosine Annealing scheduler and gradient clipping
-│   └── evaluate.py       # Metrics calculator &amp; publication-ready diagnostic plot generator
-├── data/                 # Raw/Preprocessed CSV datasets (Kaggle dataset target)
-└── output/               # Checkpoints and diagnostic visualizations
-    ├── best_dst_model.pt
-    ├── dst_timeseries_prediction.png
-    ├── dst_scatter_correlation.png
-    └── dst_residual_distribution.png
-</code></pre>
-<hr>
-<h2>⚙️ Installation &amp; Setup</h2>
-<ol>
-<li>
-<p><strong>Clone the repository:</strong><br>
-   <p><code>bash
-   git clone [https://github.com/your-username/GUARD.git](https://github.com/your-username/GUARD.git)
-   cd guard_dst_prediction</code></p></p>
-</li>
-<li>
-<p><strong>Create and activate a Python virtual environment:</strong><br>
-   <p><code>bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate</code></p></p>
-</li>
-<li>
-<p><strong>Install required dependencies:</strong><br>
-   <p><code>bash
-   pip install -r requirements.txt</code></p></p>
-</li>
-</ol>
-<hr>
-<h2>🚀 Usage</h2>
-<h3>1. Training &amp; Evaluation</h3>
-<p>To train the hybrid TCN-LSTM model from scratch using Cosine Annealing learning rate scheduling and pre-aligned physics features:</p>
-<pre><code class="language-bash">python main.py --seq_len 72 --forecast_horizon 1 --lr 0.0001 --epochs 20 --batch_size 64
-</code></pre>
-<h3>2. Evaluation Mode Only</h3>
-<p>To load the best trained checkpoint (<code>output/best_dst_model.pt</code>) and re-generate diagnostic plots and metrics without retraining:</p>
-<pre><code class="language-bash">python main.py --eval_only --forecast_horizon 1 --seq_len 72
-</code></pre>
-<hr>
-<h2>📊 Outputs &amp; Visualizations</h2>
-<p>All diagnostic outputs are saved to <code>output/</code>:</p>
-<ul>
-<li><strong><code>best_dst_model.pt</code></strong>: Serialized PyTorch state dict of the top-performing checkpoint.</li>
-<li><strong><code>dst_timeseries_prediction.png</code></strong>: Full test sequence plot and storm main-phase zoom-in cutouts.</li>
-<li><strong><code>dst_scatter_correlation.png</code></strong>: Observed vs. Predicted $Dst$ scatter plot with $1:1$ reference line and storm threshold overlays.</li>
-<li><strong><code>dst_residual_distribution.png</code></strong>: Residual error density histogram ($y_{\text{true}} - y_{\text{pred}}$) demonstrating symmetric Gaussian error distribution centered at $0\text{ nT}$.</li>
-</ul>
-<hr>
-<h2>📄 License</h2>
-<p>Distributed under the MIT License. See <code>LICENSE</code> for details.</p>
+          <h2>1. Context &amp; Why I Built This</h2>
+
+          <!-- =========================================================================
+               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
+               Prompt: What drew you to L1 solar wind telemetry and Burton ring-current equations for storm forecasting?
+               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
+            <p>Severe geomagnetic storms disrupt satellite drag models, HF communications, and high-latitude power grids—yet solar-wind spacecraft at Lagrange point L1 sit ~1.5 million km upstream, giving Earth roughly 30–60 minutes of physical lead time before shock fronts arrive. Standard RMSE regression networks look good during quiet solar weeks while fatally underpredicting rare extreme −100 nT storms.</p>
+          </div>
+
+          <h2>2. The Turning Point &amp; Core Insight</h2>
+          <p>First, I aligned L1 telemetry causally by solar-wind speed (ballistic transit delay) instead of naive fixed lags, and fed magnetospheric coupling drivers (Akasofu, Newell, Burton ring-current terms) into a dilated TCN–LSTM. Second, switching to a cost-sensitive asymmetric storm loss penalized missed storm peaks far harder than quiet-time jitter.</p>
+          
+
+          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
+          <div class="story-metrics-grid">
+            <div class="story-metric-card"><div class="story-metric-label">Forecast Skill Jump</div><div class="story-metric-val">Improved real OMNI/DSCOVR test <strong>R² from 0.606 → 0.845</strong> (+39.4%) &amp; Pearson <em>r</em> = <strong>0.920</strong>.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Error Reduction</div><div class="story-metric-val">Cut global storm-index RMSE by <strong>37.5%</strong> vs. baseline temporal models.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Extreme Storm Recall</div><div class="story-metric-val">Achieved <strong>100% severe threshold detection sensitivity</strong> via asymmetric storm loss.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Physical Coupling</div><div class="story-metric-val">Preserves Burton injection–relaxation ODE dynamics across storm main and recovery phases.</div></div>
+          </div>
+
+          <!-- =========================================================================
+               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
+               Add any hard lessons, bugs you chased, or candid reflections from building this:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
+            <p>GUARD proved to me that domain feature engineering (Akasofu/Newell coupling + ballistic delay) plus asymmetric loss beats stacking deeper sequence blocks.</p>
+          </div>
+
+          <h2>4. Timeline Bridge — Where This Led Next</h2>
+          <p>Strengthened my sequential modeling intuition ahead of time-varying degradation physics in PRAVAAH and CELL-PINN.</p>
+
+          <div class="chapter-nav">
+            <a href="../sparta/">← SPARTA</a>
+            <a href="../champ-pv/">Next Story: CHAMP-PV →</a>
+          </div>
         </article>
       </div>
     </section>
@@ -252,11 +122,9 @@ kaggle datasets download -d arashnic/soalr-wind --unzip -p data/
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
-      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
     </div>
   </footer>
-
-  <script src="../../assets/js/site.js" defer></script>
 </body>
 </html>

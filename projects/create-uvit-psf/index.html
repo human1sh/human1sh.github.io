@@ -1,19 +1,16 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>create_UVIT_PSF — Himanshu Bhisikar</title>
-  <meta name="description" content="Automated AstroSat UVIT Point-Spread Function Extraction for Deep Ultraviolet Galaxy Photometry">
-  <meta name="author" content="Himanshu Bhisikar">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
-  <link rel="stylesheet" href="../../assets/css/site.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>create_UVIT_PSF — Project Story · Himanshu Bhisikar</title>
+  <meta name="description" content="Automated AstroSat/UVIT Point-Spread Function Extraction via Gaia DR3" />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -35,14 +32,16 @@
           <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
         </nav>
 
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle Light / Dark mode">
-          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
-        </button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -50,12 +49,16 @@
   <main>
     <header class="project-page-head">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to Projects</a>
-        <div class="theme-kicker">Astrophysics &amp; Computational Science · Space Observatory</div>
+        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
+        <div class="theme-kicker">Astrophysics · IUCAA MS Thesis Utility (2021–2022)</div>
         <h1 class="project-page-title">create_UVIT_PSF</h1>
-        <p class="project-page-subtitle">Automated AstroSat UVIT Point-Spread Function Extraction for Deep Ultraviolet Galaxy Photometry</p>
+        <p class="project-page-subtitle">Automated AstroSat/UVIT Point-Spread Function Extraction via Gaia DR3</p>
+        <div class="story-meta-strip">
+          <span><strong>Timeline:</strong> Mar 2021 – Late 2022</span>
+          <span><strong>Context:</strong> MS Thesis Researcher, IUCAA Pune</span>
+        </div>
         <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
+          <a class="button" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
           <a class="button-outline" href="../../#projects">All Projects</a>
         </div>
         <div class="tag-row">
@@ -66,154 +69,52 @@
 
     <section class="project-story-wrap">
       <div class="wrap">
-        <figure class="project-lead-figure"><img src="../../images/projects/create_uvit_psf.webp" alt="create_UVIT_PSF primary diagnostic figure"><figcaption>Extracted 1D radial UVIT Point Spread Function curve across FUV/NUV bands from uncontaminated field stars.</figcaption></figure>
-        <!-- PERSONAL STORY NOTE: Feel free to edit this article directly to add your personal story, design choices, or lessons learned. -->
-        <article class="readme-body">
-          <h1>UVIT PSF Extractor (<code>create_UVIT_PSF</code>)</h1>
-<p>An automated Python pipeline built to extract, analyze, and select Point Spread Functions (PSFs) from <strong>UVIT (Ultra Violet Imaging Telescope)</strong> FUV and NUV FITS images. The tool queries the <strong>Gaia DR3</strong> catalog for field star coordinates, extracts 2D cutouts, performs 1D isophotal fitting using a combined <strong>Moffat + Exponential profile</strong>, and provides an interactive visual environment for reviewing and selecting high-quality PSF candidates.</p>
-<p>I developed this pipeline in late-2022 as an automated utility to select and construct Point Spread Function (PSF) models for Near-Ultraviolet (NUV) and Far-Ultraviolet (FUV) band observations. Its primary goal was to facilitate accurate PSF homogenization and resolution matching across UV data and optical DECaLS ($g$ and $r$-band) images. </p>
-<hr>
-<h2>Key Features</h2>
-<ul>
-<li><strong>Dynamic UVIT Filter Detection</strong>: Automatically identifies whether an image is <strong>FUV</strong> (e.g., <code>F148W</code>, <code>F154W</code>, <code>F169M</code>) or <strong>NUV</strong> (e.g., <code>N242W</code>, <code>N263M</code>) from FITS headers, filenames, or parent folder structures.</li>
-<li><strong>Gaia DR3 Cross-Matching</strong>: Automatically retrieves stellar coordinates within the UVIT Field of View using <code>astroquery.gaia</code>.</li>
-<li><strong>Background &amp; Star Detection</strong>: Uses <code>IRAFStarFinder</code> combined with local background estimation to locate non-saturated candidate stars.</li>
-<li>
-<p><strong>1D Isophotal Profile Analysis</strong>: Fits candidate profiles using a two-stage model:<br>
-  $$\text{Model}(r) = I_{m0} \left(1 + \left(\frac{r}{\alpha}\right)^2\right)^{-\beta} + I_{e0} \exp\left(-\frac{r}{h_0}\right)$$</p>
-</li>
-<li>
-<p><strong>Interactive Candidate Selection UI</strong>: Displays 2-panel diagnostic plots for each candidate star (Flux fit with embedded image thumbnail + residual plot) allowing direct user approval before saving outputs.</p>
-</li>
-<li><strong>Native WCSAxes Overlay</strong>: Renders field coverage maps without external legacy dependencies like <code>aplpy</code>.</li>
-</ul>
-<hr>
-<h2>Repository Structure</h2>
-<pre><code class="language-text">create_UVIT_PSF/
-├── data/                       # Input UVIT FITS images (ignored by git)
-│   └── F148W_RD=.../           # Subdirectory containing target FITS image
-├── output/                     # Saved output FITS cutouts &amp; PNG plots (ignored by git)
-├── src/
-│   ├── __init__.py
-│   ├── config.py               # Environment setups &amp; Matplotlib styling
-│   └── psf_pipeline.py         # Main PSF extraction &amp; fitting pipeline
-├── tests/
-│   └── test_psf_pipeline.py    # Offline unit tests (band detection &amp; Moffat+Exp fit)
-├── main.py                     # Command-line entry point
-├── .gitignore                  # Git ignore definitions
-├── requirements.txt            # Python dependencies
-└── README.md                   # Project documentation
-</code></pre>
-<hr>
-<h2>Installation &amp; Requirements</h2>
-<h3>1. Clone Repository</h3>
-<pre><code class="language-bash">git clone https://github.com/human1sh/create_UVIT_PSF.git
-cd create_UVIT_PSF
-</code></pre>
-<h3>2. Install Dependencies</h3>
-<p>It is recommended to use a virtual environment or Conda environment with Python $\ge$ 3.9.</p>
-<pre><code class="language-bash">pip install -r requirements.txt
-</code></pre>
-<h4><code>requirements.txt</code></h4>
-<pre><code class="language-text">numpy
-pandas
-matplotlib
-astropy
-astroquery
-lmfit
-photutils
-</code></pre>
-<hr>
-<h2>Quick Start / Usage</h2>
-<p>Place your input UVIT FITS files into the <code>data/</code> directory in the format : <code>{Filter}_RD={RA},{DEC}/{Filter}_RD={RA},{DEC}.fits</code>, where RA and DEC is the coordinates of the center of the image</p>
-<h3>Running the Pipeline</h3>
-<p>You can pass relative nested paths, direct file paths, or file names inside <code>data/</code>:</p>
-<pre><code class="language-bash"># Example 1: Passing nested subdirectory file path
-python main.py --filename data/F148W_RD=217.532,63.855/F148W_RD=217.532,63.855.fits
+        <figure class="project-lead-figure">
+          <img src="../../images/projects/create_uvit_psf.webp" alt="create_UVIT_PSF primary diagnostic figure" />
+          <figcaption>Azimuthally averaged UVIT radial Point Spread Function separating the sharp Moffat optical core from extended exponential UV scattering tails.</figcaption>
+        </figure>
 
-# Example 2: Customizing cutout size (default: 81 pixels)
-python main.py --filename data/F148W_RD=217.532,63.855/F148W_RD=217.532,63.855.fits --size 101
-</code></pre>
-<h3>Options</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--filename</code></td>
-<td><code>str</code></td>
-<td><em>(Required)</em></td>
-<td>Path or filename of the target UVIT FITS file.</td>
-</tr>
-<tr>
-<td><code>--data_dir</code></td>
-<td><code>str</code></td>
-<td><code>data/</code></td>
-<td>Directory containing input data folders.</td>
-</tr>
-<tr>
-<td><code>--output_dir</code></td>
-<td><code>str</code></td>
-<td><code>output/</code></td>
-<td>Directory where accepted PSFs and plots are saved.</td>
-</tr>
-<tr>
-<td><code>--size</code></td>
-<td><code>int</code></td>
-<td><code>81</code></td>
-<td>Cutout side length in pixels for candidate stars.</td>
-</tr>
-<tr>
-<td><code>--non-interactive</code></td>
-<td><code>flag</code></td>
-<td><code>False</code></td>
-<td>Disable interactive Matplotlib windows and prompts.</td>
-</tr>
-<tr>
-<td><code>--auto-accept</code></td>
-<td><code>flag</code></td>
-<td><code>False</code></td>
-<td>Auto-save all fitted PSF candidates when <code>--non-interactive</code> is set.</td>
-</tr>
-</tbody>
-</table></div>
-<p>Run offline unit tests with:</p>
-<pre><code class="language-bash">pytest -v
-</code></pre>
-<hr>
-<h2>Pipeline Workflow</h2>
-<ol>
-<li><strong>Gaia Cone Search</strong>: Queries Gaia DR3 catalog over a 14 arcmin radius centered on the image WCS.</li>
-<li><strong>Detection</strong>: Runs <code>IRAFStarFinder</code> to isolate candidate stars within 2000 pixels from the center.</li>
-<li><strong>Overview Map</strong>: Plots the field with detected candidates on a native <code>WCSAxes</code> grid.</li>
-<li><strong>Isophotal Profile Fitting</strong>:<br>
-   - Calculates radial surface brightness profiles via <code>photutils.isophote.Ellipse</code>.<br>
-   - Fits outer tail ($r &gt; 6&#x27;&#x27;$) with an Exponential background profile.<br>
-   - Fits full profile with a Moffat + Exponential model to extract FWHM and shape parameters ($\alpha, \beta$).</li>
-<li><strong>Interactive Review</strong>:<br>
-   - Displays candidate cutout and 2-panel diagnostic plot.<br>
-   - Prompts in terminal: <code>Keep Candidate #i? [y/N]:</code>.</li>
-<li><strong>Output Generation</strong>:<br>
-   - <code>Star_i-PSF-FIT.fits</code>: FITS image cutout of the accepted star.<br>
-   - <code>Star_i-PSF-PAR.fits</code>: FITS table containing fitted parameters ($I_{m0}, \alpha, \beta, I_{e0}, h_0, \text{FWHM}$).<br>
-   - <code>Star_i-PSF-1DP.png</code>: Publication-ready 2-panel 1D profile figure.</li>
-</ol>
-<hr>
-<h2>Output Plot Format</h2>
-<p>For every accepted candidate, the code saves a high-resolution 2-panel figure formatted as follows:</p>
-<ul>
-<li><strong>Top Panel</strong>: Radial flux profile (log scale) showing the raw PSF data, total best-fit model, Moffat component, Exponential tail component, sky background RMS, and an inset thumbnail of the star image.</li>
-<li><strong>Bottom Panel</strong>: Fractional residual profile: $\frac{\text{Flux}_{\text{data}} - \text{Flux}_{\text{model}}}{\text{Flux}_{\text{data}}}$</li>
-</ul>
-<hr>
-<h2>License</h2>
-<p>This project is open-source and available under the <a href="https://github.com/human1sh/create_UVIT_PSF/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</p>
+        <article class="readme-body">
+          <h2>1. Context &amp; Why I Built This</h2>
+
+          <!-- =========================================================================
+               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
+               Prompt: How did struggling with UVIT–SDSS aperture mismatches on NGC 4571 lead you to automate Gaia DR3 PSF modeling?
+               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
+            <p>During my IISER Pune Master's thesis at IUCAA studying star formation across NGC 4571 with AstroSat/UVIT, SDSS, DECaLS, and ALMA CO data, we couldn't measure trustworthy UV-optical colors without homogenizing every filter to a common resolution. Hand-picking isolated stars in every FUV and NUV field and fitting single Gaussians missed extended UV scattered-light wings, subtly biasing outer fluxes.</p>
+          </div>
+
+          <h2>2. The Turning Point &amp; Core Insight</h2>
+          <p>In late 2022, I turned that painful manual step into create_UVIT_PSF: automatically detecting the UVIT filter, querying clean isolated stars from Gaia DR3 via astroquery, extracting symmetric local-sky cutouts, fitting two-stage Moffat + Exponential profiles, and rendering side-by-side residual checks for rapid human vetting.</p>
+          
+
+          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
+          <div class="story-metrics-grid">
+            <div class="story-metric-card"><div class="story-metric-label">Physics Model</div><div class="story-metric-val">Two-stage <strong>Moffat core + Exponential halo</strong> profile capturing UV mirror-scatter tails cleanly.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Gaia DR3 Automation</div><div class="story-metric-val">Cross-matches astrometric point sources automatically via <code>astroquery.gaia</code> without legacy dependencies.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Quality Verification</div><div class="story-metric-val">Interactive residual panel workflow ensuring trailed or blended field stars never contaminate convolution kernels.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Multi-Band Bridge</div><div class="story-metric-val">Enabled aperture-matched UVIT + DECaLS + ALMA photometry across my MS thesis &amp; Series I Notes.</div></div>
+          </div>
+
+          <!-- =========================================================================
+               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
+               Add any hard lessons, bugs you chased, or candid reflections from building this:
+               ========================================================================= -->
+          <div class="personal-note">
+            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
+            <p>My very first standalone astrophysics tool—still one of my clearest proofs that noticing a measurement flaw early creates lasting reusable engineering.</p>
+          </div>
+
+          <h2>4. Timeline Bridge — Where This Led Next</h2>
+          <p>Expanded straight into 2D forward PSF convolution inside AUTO-GASP and deep PSF deconvolution inside KINETIC.</p>
+
+          <div class="chapter-nav">
+            <a href="../auto-gasp/">← AUTO-GASP</a>
+            <a href="../gray-immunity-model/">Next Story: Gray-Immunity-model →</a>
+          </div>
         </article>
       </div>
     </section>
@@ -221,11 +122,9 @@ python main.py --filename data/F148W_RD=217.532,63.855/F148W_RD=217.532,63.855.f
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>© 2026 Himanshu Bhisikar · Nagpur, India</span>
-      <span><a href="../../#projects">← Back to All Projects</a> · <a href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
     </div>
   </footer>
-
-  <script src="../../assets/js/site.js" defer></script>
 </body>
 </html>
