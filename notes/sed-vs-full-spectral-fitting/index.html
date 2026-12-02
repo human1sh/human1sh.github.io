@@ -130,9 +130,10 @@
           <div class="callout-bridge">
             <div class="callout-bridge-title">Bridge to Hyperspectral Earth Observation &amp; Physics-Guided ML</div>
             <p>
-              Mathematical spectral fitting is 100% isomorphic to <strong>hyperspectral remote sensing unmixing</strong>:
-              <br>• Replace <em>SSP basis spectra ($t_i, Z_i$)</em> with pure <em>coastal water / chlorophyll / sediment / vessel deck spectral endmembers</em>, and <code>FIREFLY</code> linear SSP decomposition becomes pixel-level non-negative endmember unmixing (<code>VCA + FCLS</code> + <code>PhysicsUnmixingAE</code> inside <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>)!
-              <br>• Worse yet, broad RGB/4-band satellite cameras suffer the exact same spectral degeneracy as broadband astronomy—separating subtle algal blooms, turbidity, or dry concrete anomalies cleanly often needs 10-band VNIR (<code>OCM-3</code>) or hyperspectral curves paired with continuum/band-depth features.
+              Mathematical spectral fitting is directly isomorphic to both <strong>remote sensing unmixing</strong> and <strong>physics-constrained SciML</strong>:
+              <br>• Replace <em>SSP basis spectra ($t_i, Z_i$)</em> with pure <em>coastal water / chlorophyll / sediment / vessel deck spectral endmembers</em>, and linear spectral decomposition maps directly to maritime multi-sensor fusion inside <a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>.
+              <br>• Broad RGB/4-band satellite cameras suffer the exact same spectral degeneracy as broadband astronomy—separating subtle terrain hazards or water anomalies cleanly requires physics-aware priors rather than unconstrained black-box fitting.
+              <br>• That same forward-prior inverse-modeling mindset from my IIT Indore SED workflows directly anchors <a href="../../projects/drishti/"><code>DRISHTI</code></a> (lunar terrain/uncertainty), <a href="../../projects/cell-pinn/"><code>CELL-PINN</code></a> (Arrhenius battery physics), and <a href="../../projects/pravaah/"><code>PRAVAAH</code></a> (atmospheric wind-dilution priors).
             </p>
           </div>
 
