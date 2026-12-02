@@ -1363,12 +1363,15 @@ html[data-theme="dark"] .project-card:hover {
   border-radius: 6px;
 }
 
+.plain-summary p:first-child {
+  margin-top: 0;
+}
+
 .plain-summary p:last-child {
   margin-bottom: 0;
 }
 
-.personal-note-kicker,
-.plain-summary-kicker {
+.personal-note-kicker {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
