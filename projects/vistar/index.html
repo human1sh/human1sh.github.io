@@ -54,8 +54,8 @@
         <h1 class="project-page-title">VISTAR</h1>
         <p class="project-page-subtitle">Sub-Meter Urban Pond Extraction &amp; Ecological Audit on ISRO Cartosat-3 Imagery</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> 2025</span>
-          <span><strong>Context:</strong> Independent GeoAI R&amp;D</span>
+          <span><strong>Timeline:</strong> 2022–2023 (Concept Origin) · Reproducible GeoAI Pipeline</span>
+          <span><strong>Context:</strong> IIA Bengaluru &amp; ISRO IISF 2023 Topic 14 · Cartosat-3 MX</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -71,50 +71,62 @@
       <div class="wrap">
         <figure class="project-lead-figure">
           <img src="../../images/projects/vistar.webp" alt="VISTAR primary diagnostic figure" />
-          <figcaption>Auditing 281 Indian water assets at ~1.1 m resolution using 2D FFT co-registration and spatially blocked YOLOv8n detection.</figcaption>
+          <figcaption>Auditing 281 Indian water assets at 1.1 m resolution using 2D FFT co-registration and spatially blocked YOLOv8n detection.</figcaption>
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <p>
+              <strong>The problem:</strong> Tracking whether small rural farm ponds and urban water tanks actually hold water after the monsoon fails when satellite bands are even slightly shifted relative to map labels—causing shadows, dark asphalt, and vegetation edges to trigger flood-prone false alarms.
+            </p>
+            <p>
+              <strong>What this builds:</strong> An end-to-end Earth-observation computer vision pipeline on 1.1 m ISRO Cartosat-3 multispectral imagery that automatically fixes a hidden 56-meter geolocation shift via 2D FFT cross-correlation, trains a leakage-free object detector, and exports an ONNX CPU-ready ecological audit across 281 water basins.
+            </p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
-          <!-- =========================================================================
-               [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: Why apply galaxy masking discipline to Indian ponds and lakes on Cartosat-3 MX?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>During my VSP work at IIA, I wrote AUTO-GASP specifically to mask neighboring intruders cleanly and inspect faint galaxy boundaries without bias. Years later, looking at urban water encroachment and vanishing ponds across Indian cities, I realized small seasonal water bodies suffer the exact same confusion in 1.1 m Cartosat-3 MX imagery: concrete shadows, dark asphalt, and misregistered bands trigger endless false alarms in classical NDWI/NDVI indices.</p>
+            <p>
+              While working in Bengaluru across 2022–2023—right after building <a href="../auto-gasp/"><code>AUTO-GASP</code></a> to segment faint astronomical sources and mask boundary intruders—Karnataka was hit by a severe 2023 southwest monsoon deficit that triggered widespread drought declarations and pushed Bengaluru into an acute water crisis. Living through dry borewells and tanker rationing made local water-storage monitoring impossible to ignore, especially once ISRO/NRSC's <strong>IISF 2023 Space Hackathon (Topic 14)</strong> spotlighted automated detection of farm ponds, check dams, and small water basins from high-resolution imagery.
+            </p>
+            <p>
+              What clicked for me technically was how directly sub-meter 1.1 m <strong>Cartosat-3 MX</strong> imagery mirrored astrophysics. Separating high-fill ponds from dry, vegetated, or silted basins using spectral indices like <code>NDWI</code> and <code>NDVI</code> felt mathematically identical to measuring broadband optical (<code>g − r</code>) or ultraviolet (<code>FUV − NUV</code>) galaxy colors to distinguish high star-formation regions from quiescent systems. Even though I later engineered and packaged the codebase cleanly into a standalone GeoAI pipeline (<strong>VISTAR</strong>), its underlying motivation grew straight out of those 2023 Bengaluru observations and my astronomy segmentation roots.
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Inspection revealed a hidden 56-meter geolocation shift across the multi-band stack that silently broke pixel-aligned labels; fixing it first with 2D FFT phase correlation restored geometric truth before any training began. Enforcing strict spatial-block splits then let YOLOv8n cleanly separate true pond basins from urban clutter.</p>
-          <figure class="readme-figure"><img src="../../images/projects/readme/vistar/09_prediction_overlays.webp" alt="VISTAR figure" loading="lazy" /><figcaption>Sub-meter YOLOv8n pond delineations compared directly against classical NDWI/NDVI thresholding false alarms.</figcaption></figure>
-          <figure class="readme-figure"><img src="../../images/projects/readme/vistar/14_pond_spatial_health_map.webp" alt="VISTAR figure" loading="lazy" /><figcaption>Spatial ecological audit mapping surface-water persistence and flagging vulnerable dry basins for restoration.</figcaption></figure>
+          <p>
+            Early diagnostic checks revealed a systematic <strong>56-meter geolocation offset</strong> between raw un-orthorectified Cartosat-3 MX imagery and OpenStreetMap pond polygons—enough to shift small village tanks completely off their ground-truth labels. Rather than tuning neural network hyperparameters on misaligned pixels, I fixed geometric truth first using 2D FFT phase correlation between water indices and vector basins, boosting mask overlap by <strong>1.32×</strong> before training began.
+          </p>
+          <p>
+            Pairing calibrated false-color (<code>NIR–Red–Green</code>) tiling with Earth-observation-safe augmentations and strict 5 × 5 spatial macro-block train/test splits allowed a lightweight YOLOv8n detector to separate genuine water basins from dark urban shadows cleanly—and flagged 15 vulnerable dry basins across 281 audited ponds for restoration.
+          </p>
+          <figure class="readme-figure"><img src="../../images/projects/readme/vistar/09_prediction_overlays.webp" alt="VISTAR detection overlays compared against classical NDWI baselines" loading="lazy" /><figcaption>Sub-meter YOLOv8n pond delineations compared directly against classical NDWI/NDVI thresholding false alarms.</figcaption></figure>
+          <figure class="readme-figure"><img src="../../images/projects/readme/vistar/14_pond_spatial_health_map.webp" alt="VISTAR spatial water-asset health audit map" loading="lazy" /><figcaption>Spatial ecological audit mapping surface-water persistence and flagging vulnerable dry basins for restoration.</figcaption></figure>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Geolocation Fix</div><div class="story-metric-val">Corrected a <strong>56 m inter-band geolocation offset</strong> automatically via 2D FFT cross-correlation.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Beat Classical Indices</div><div class="story-metric-val">Achieved <strong>1.62× AP@50</strong> &amp; <strong>2.67× F1</strong> while slashing false alarms <strong>4.1×</strong> vs. NDWI/NDVI baselines.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Real Societal Audit</div><div class="story-metric-val">Processed <strong>281 ponds</strong> via ONNX CPU inference, isolating <strong>15 dry basins</strong> for municipal restoration.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Validation Discipline</div><div class="story-metric-val">Zero overlapping training/test pond leakage through geographic macro-block partitioning.</div></div>
-          </div>
+          <ul>
+            <li><strong>Geolocation Calibration Fix:</strong> Automatically measured and corrected a uniform 56 m geolocation offset between Cartosat-3 MX imagery and vector map labels via 2D FFT cross-correlation prior to training.</li>
+            <li><strong>Outperformed Classical Indices:</strong> Achieved 1.62× higher AP@50 and 2.67× higher F1 while slashing false alarms by 4.1× compared with NDWI/NDVI baselines.</li>
+            <li><strong>Practical Resource Audit:</strong> Deployed ONNX CPU inference across 281 local water assets in Vizianagaram, isolating 15 dry or vulnerable basins for municipal attention.</li>
+            <li><strong>Zero Spatial Data Leakage:</strong> Enforced disjoint 5 × 5 geographic macro-block splits and automated pytest validation so neighboring tiles never leaked across splits.</li>
+          </ul>
 
-          <!-- =========================================================================
-               [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
-               ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>Catching that 56 m geolocation misalignment early saved weeks of wasted hyperparameter tuning—reminding me that 80% of EO accuracy lives in registration &amp; data hygiene.</p>
+            <p>
+              Catching that 56-meter geolocation misalignment early saved weeks of fruitless model tuning—reminding me that most Earth-observation accuracy lives in coordinate registration and data hygiene rather than heavier backbones. Just as importantly, translating spectral-color intuition from ultraviolet and optical galaxies straight onto ISRO Cartosat-3 water indices proved that cross-domain fundamentals travel surprisingly well.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Directly pushed me to tackle the far harder cross-modal geometry problem in GEOSAR (Umbra SAR + Maxar Optical).</p>
+          <p>Carried this remote-sensing registration and spatial-validation mindset into multi-domain environmental pipelines in <a href="../drishti/"><code>DRISHTI</code></a> (2024) and later multi-sensor SAR-to-optical alignment in <a href="../geosar/"><code>GEOSAR</code></a>.</p>
 
           <div class="chapter-nav">
             <a href="../drishti/">← DRISHTI</a>
-            <a href="../geosar/">Next Story: GEOSAR →</a>
+            <a href="../auto-gasp/">Next Story: AUTO-GASP →</a>
           </div>
         </article>
       </div>
