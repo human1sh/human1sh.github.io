@@ -54,8 +54,8 @@
         <h1 class="project-page-title">DRISHTI</h1>
         <p class="project-page-subtitle">Lunar South Pole Photometric Autonomy under Extreme Shadows (Chandrayaan-2 OHRC)</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Feb – Jun 2024 (Alongside IIT Indore · Initiated Late 2023)</span>
-          <span><strong>Context:</strong> Independent Space Autonomy R&amp;D · IIT Indore Visiting Tenure</span>
+          <span><strong>Timeline:</strong> Built 2026 · Rooted in 2023–2024 Post-CY3, LSST DSFP &amp; IIT Indore</span>
+          <span><strong>Context:</strong> Space Autonomy Engineering Sprint · Chandrayaan-2 OHRC Archive</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -92,13 +92,13 @@
               While I had watched Chandrayaan-3 launch in person before leaving Bengaluru, my Visiting Student Fellowship at IIA wrapped up soon after—so I watched the historic soft landing and Pragyan's lunar traverse from back home in Nagpur in August 2023. Seeing Pragyan roll across the regolith sparked a natural next question as momentum grew around heavier next-generation polar missions like ISRO and JAXA's LUPEX (Chandrayaan-5): if an explorer ten times larger needs to survive extreme South Pole shadows, how would it map safe routes autonomously using existing 0.25 m/px <strong>Chandrayaan-2 OHRC</strong> data?
             </p>
             <p>
-              At the same time, I was broadening my quantitative toolkit—forking the <strong>LSST Data Science Fellowship Program (DSFP)</strong> notebooks to master core statistical and machine learning practices for astronomy, before starting my February–June 2024 tenure at <strong>IIT Indore</strong> modeling post-starburst galaxy SEDs with <code>EAZY</code>, <code>FAST++</code>, and cosmological simulations. Over those months, DRISHTI grew into my longer-running parallel project bridging orbital planetary imaging with disciplined machine learning.
+              At the same time, I was broadening my quantitative toolkit—forking the <strong>LSST Data Science Fellowship Program (DSFP)</strong> notebooks to master statistical and machine learning practices for astronomy, before starting my February–June 2024 tenure at <strong>IIT Indore</strong> modeling post-starburst galaxy SEDs with <code>EAZY</code>, <code>FAST++</code>, and cosmological simulations. While that conceptual motivation and inverse-modeling toolkit grew across 2023–2024, I engineered <strong>DRISHTI</strong> in 2026 as a standalone, reproducible lunar autonomy codebase strictly tested on pre-April 2024 ISRO OHRC data.
             </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
           <p>
-            Working on IIT Indore SED modeling alongside DRISHTI revealed an unexpected methodological symmetry: both are inverse physical inference problems where raw observed brightness misleads unless inverted through a physical forward model. In post-starburst SED fitting (<code>EAZY</code> / <code>FAST++</code>), raw broadband colors tangle intrinsic star-formation histories with dust attenuation and age–metallicity degeneracies. On the lunar South Pole, raw OHRC intensity similarly entangles true surface topography with extreme <code>88°–90°</code> grazing sunlight—meaning naive pixel brightness cannot tell benign flat shadow apart from dangerous crater walls.
+            Comparing my IIT Indore SED modeling with lunar OHRC photometry revealed a clear methodological symmetry: both are inverse physical inference problems where raw observed brightness misleads unless inverted through a physical forward model. In post-starburst SED fitting (<code>EAZY</code> / <code>FAST++</code>), raw broadband colors tangle intrinsic star-formation histories with dust attenuation and age–metallicity degeneracies. On the lunar South Pole, raw OHRC intensity similarly entangles true surface topography with extreme <code>88°–90°</code> grazing sunlight—meaning naive pixel brightness cannot tell benign flat shadow apart from dangerous crater walls.
           </p>
           <p>
             Applying that exact multi-cue discipline to DRISHTI solved the blind spot: inverting <strong>Lommel–Seeliger lunar reflectance</strong> and sunlit-normalized <strong>Frankot–Chellappa Shape-from-Shading</strong> alongside co-registered ISRO <strong>TMC-2 DEMs</strong> recovered physical slopes across shadowed regions. Training a compact <strong>64,707-parameter solar-frame U-Net</strong> on those physically grounded cues—paired with LSST DSFP-style probability calibration (<code>3.5%</code> Macro ECE), fragmentation power-law checks (<code>α = 2.93</code> boulders, <code>α = 1.044</code> craters), and slope-constrained (<code>≤ 15°</code>) connected-basin A* routing—produced fast, reliable edge navigation with zero synthetic terrain fallbacks.
@@ -115,7 +115,7 @@
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
             <p>
-              Alternating between post-starburst galaxy SED fitting at IIT Indore, LSST DSFP notebooks, and Chandrayaan-2 South Pole terrain taught me a principle I still build every model around: raw sensor brightness never tells the full truth until you model the geometry and physics shaping the observation. When physical priors carry the heavy lifting, even a 65K-parameter neural model can outperform brute-force architectures while running effortlessly on lightweight CPU hardware.
+              Bringing together lessons from post-starburst galaxy SED fitting at IIT Indore, LSST DSFP notebooks, and Chandrayaan-2 South Pole geometry—and engineering them cleanly into DRISHTI in 2026—taught me a principle I build every model around: raw sensor brightness never tells the full truth until you model the geometry and physics shaping the observation. When physical priors carry the heavy lifting, even a 65K-parameter neural model can outperform brute-force architectures while running effortlessly on lightweight CPU hardware.
             </p>
           </div>
 
