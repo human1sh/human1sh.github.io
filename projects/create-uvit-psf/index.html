@@ -54,8 +54,8 @@
         <h1 class="project-page-title">create_UVIT_PSF</h1>
         <p class="project-page-subtitle">Automated AstroSat/UVIT Point-Spread Function Extraction via Gaia DR3</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Mar 2021 – Late 2022</span>
-          <span><strong>Context:</strong> MS Thesis Researcher, IUCAA Pune</span>
+          <span><strong>Timeline:</strong> Mar 2021 – Jul 2022 (MS Thesis) · Late 2022 (Publication Extension)</span>
+          <span><strong>Context:</strong> MS Thesis Researcher with Prof. Kanak Saha, IUCAA Pune</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/create_UVIT_PSF" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -84,11 +84,18 @@
                ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>During my IISER Pune Master's thesis at IUCAA studying star formation across NGC 4571 with AstroSat/UVIT, SDSS, DECaLS, and ALMA CO data, we couldn't measure trustworthy UV-optical colors without homogenizing every filter to a common resolution. Hand-picking isolated stars in every FUV and NUV field and fitting single Gaussians missed extended UV scattered-light wings, subtly biasing outer fluxes.</p>
+            <p>
+              It began in early 2021, right when the first batch of us 4th-year IISER Pune BS-MS students returned to campus and were undergoing mandatory quarantine in the middle of the thesis mailing season. With COVID-19 raging globally, any realistic route to an overseas thesis quickly closed off—even a late attempt with Prof. Jean-Michel Alimi (CNRS) fell through at the last moment. Still sitting in quarantine, I wrote broadly to faculty across IUCAA right in Pune and checked in with my earlier project mentor Dr. Ramana Athreya, who kindly offered to explore an option at NCRA. Out of all the IUCAA emails I sent out, <strong>Prof. Kanak Saha</strong> wrote back. We had a telephonic interview while I was still in quarantine, and my thesis offer was confirmed in March 2021 ahead of its official August 2021 start.
+            </p>
+            <p>
+              Although my submitted MS Thesis on NGC 4571 did not originally include formal Point Spread Function (PSF) matching across bands, once we moved toward preparing the work for journal publication—with most of the core photometry already built—standardizing resolutions across wavelengths became essential. Hand-picking isolated stars in every FUV and NUV field and fitting single Gaussians missed extended UV scattered-light wings and subtly biased outer aperture colors.
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>In late 2022, I turned that painful manual step into create_UVIT_PSF: automatically detecting the UVIT filter, querying clean isolated stars from Gaia DR3 via astroquery, extracting symmetric local-sky cutouts, fitting two-stage Moffat + Exponential profiles, and rendering side-by-side residual checks for rapid human vetting.</p>
+          <p>
+            To fix resolution mismatches rigorously without turning every frame into hours of manual ds9 tweaking, I first prototyped a combined Jupyter notebook modeling both UVIT and SDSS PSFs. Soon after, I distilled the workflow into a focused, automated Python pipeline dedicated cleanly to AstroSat/UVIT FUV and NUV point-spread functions—requiring minimal human intervention: automatically identifying the filter, querying isolated Gaia DR3 field stars via <code>astroquery</code>, subtracting local sky backgrounds, fitting two-stage Moffat + Exponential profiles, and surfacing quick residual checks before saving final standardized kernels.
+          </p>
           
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
@@ -105,7 +112,9 @@
                ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>My very first standalone astrophysics tool—still one of my clearest proofs that noticing a measurement flaw early creates lasting reusable engineering.</p>
+            <p>
+              Starting an astrophysics thesis over a phone call inside campus quarantine—and later turning a messy post-thesis notebook into a low-friction automated tool—taught me that good research infrastructure outlives any single manuscript. Even today, standardizing optical/UV resolution cleanly before comparing pixels remains the exact same principle I rely on in Earth-observation multi-sensor alignment.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
