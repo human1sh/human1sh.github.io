@@ -92,7 +92,7 @@
               Look closely at India's electric vehicle shift and the difference between two-wheelers and four-wheelers stands out immediately. Two-wheeler EV behavior is relatively easy to anticipate: mostly predictable city commutes bounded tightly by hardware limits. Four-wheeler EVs change everything—suddenly drivers take long highway trips, venture across inconsistent or adventurous road conditions, and cycle packs across wide thermal swings. A buyer checks home charging as their "home base" and relies on expanding highway chargers as "away bases," yet one critical variable remains invisible on any trip planner: true long-term battery health.
             </p>
             <p>
-              And the exact same challenge reaches well beyond highways. As future lunar-base plans move closer to reality, daily-activity rovers will depend on high-capacity battery packs enduring repeated charge–discharge cycles across unforgiving thermal environments. Across both highway EVs and autonomous space systems—using NASA Ames PCoE 18650 cells cycled across 4°C, 24°C, and 43°C—I wanted to see whether physics-constrained machine learning could forecast battery End-of-Life reliably from just the first 15 early cycles, while proving I could ship the full inference stack in C++17, FastAPI, and Docker.
+              Because labeled 4-wheeler road telemetry running all the way down to 80% End-of-Life across Indian climate extremes is rarely open-source, I turned to the <strong>NASA Ames PCoE 18650</strong> dataset as a controlled laboratory thermal-and-load proxy: 16 cells cycled across <strong>4°C, 24°C, and 43°C</strong> (winter cold to summer highway heat) under varied constant-current discharge stresses (<strong>1A–4A</strong>). Using just the first 15 early cycles, I wanted to test whether physics-constrained ML could forecast 80% End-of-Life accurately while proving I could ship the full inference stack in C++17, FastAPI, and Docker.
             </p>
           </div>
 
@@ -115,7 +115,7 @@
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
             <p>
-              Seeing an unconstrained MLP collapse to <code>−0.803 R²</code> on late-life battery cycles while the bounded physics twin stayed locked within ~9 cycles of End-of-Life confirmed why domain structure matters far more than parameter count under distribution shift. Writing the C++17 ONNX wrapper, FastAPI routes, and Docker container cleanly completed the journey from mathematical astrophysics into deployable production systems.
+              Seeing an unconstrained MLP collapse to <code>−0.803 R²</code> on late-life battery cycles while the bounded physics twin stayed locked within ~9 cycles of End-of-Life confirmed why domain structure matters far more than parameter count under distribution shift. Keeping dataset limits explicit—constant-current laboratory cycles across 4°C–43°C are a clean Step 1 benchmark before validating against dynamic road drive-cycle BMS logs—paired with compiling the C++17 ONNX wrapper, FastAPI routes, and Docker container completed my transition into deployable production systems.
             </p>
           </div>
 
