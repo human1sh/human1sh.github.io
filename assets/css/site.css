@@ -1354,7 +1354,21 @@ html[data-theme="dark"] .project-card:hover {
   border-radius: 6px;
 }
 
-.personal-note-kicker {
+.plain-summary {
+  margin: 0 0 2em;
+  padding: 18px 22px;
+  background: var(--primary-soft);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+}
+
+.plain-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.personal-note-kicker,
+.plain-summary-kicker {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;

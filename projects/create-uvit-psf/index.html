@@ -75,6 +75,16 @@
         </figure>
 
         <article class="readme-body">
+          <div class="plain-summary">
+            <div class="plain-summary-kicker">In Plain English · 15-Second Overview</div>
+            <p>
+              <strong>The problem:</strong> Images taken by different cameras or telescopes never share the exact same sharpness—each lens and mirror blurs light into a different footprint. Comparing them pixel-for-pixel without matching that blur first produces false signals and distorted measurements.
+            </p>
+            <p>
+              <strong>What this builds:</strong> An automated Python calibration pipeline that queries clean reference stars from the <code>Gaia DR3</code> sky catalog, strips local background noise, models both the sharp optical core and extended halo of the blur, and outputs standardized convolution kernels with minimal manual input—the exact principle behind aligning multi-sensor satellite and medical imagery.
+            </p>
+          </div>
+
           <h2>1. Context &amp; Why I Built This</h2>
 
           <!-- =========================================================================
