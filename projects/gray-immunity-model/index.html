@@ -54,8 +54,8 @@
         <h1 class="project-page-title">Gray-Immunity-model</h1>
         <p class="project-page-subtitle">Individual-Based Stochastic Epidemic Dynamics (Journal of Biosciences, 2024)</p>
         <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> May 2021 – 2024 Publication</span>
-          <span><strong>Context:</strong> Research Collaborator, IISER Pune</span>
+          <span><strong>Timeline:</strong> May – Oct 2021 (Code &amp; Draft) · Jan 2024 (Published)</span>
+          <span><strong>Context:</strong> Research Collaborator with Prof. Milind Watve · IISER Pune</span>
         </div>
         <div class="project-cta-row">
           <a class="button" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
@@ -79,37 +79,53 @@
 
           <!-- =========================================================================
                [EDIT HERE #1 — YOUR PERSONAL EXPERIENCE & MOTIVATION]
-               Prompt: What drew you into complex-systems epidemiology simulation as a physics undergraduate during the 2021 pandemic?
-               Type your personal story, specific moments, or lived experience inside <p>...</p> below:
+               Combined your opening draft cleanly with milestones from your 2021–2024 collaboration:
                ========================================================================= -->
           <div class="personal-note">
             <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>While working remotely during the 2021 COVID-19 waves alongside IISER Pune collaborators and managing campus Dining Committee logistics, binary compartmental models (SIR/SEIR) kept failing real epidemic wave observations because real human immunity isn't a binary on/off switch—it sits along a continuous spectrum that decays and updates with exposure dose.</p>
+            <p>
+              It was May 2021. I had secured an MS Thesis position with Prof. Kanak Saha scheduled to begin in August 2021, and one of the courses I had taken—<em>"Mathematical and Computational Biology"</em>—had given me my first real taste of Python coding with an emphasis on biological systems. Around then, my ecology professor forwarded an institute-wide email from our Bio 101 professor <strong>Prof. Milind Watve</strong>, who had recently retired from IISER Pune after being involved since its inception.
+            </p>
+            <p>
+              He was looking for a student comfortable with Python—and preferably already on campus so intermittent face-to-face discussions were possible—for an unfunded, curiosity-driven project questioning why mainstream epidemic models kept missing real COVID-19 wave behavior. Because 4th-year BS-MS thesis students were among the first called back to campus as lockdown restrictions eased, the timing lined up perfectly. I wrote to him on May 7, spoke with him on May 11, and got his green light on May 15, 2021 to start modeling fractional immunity.
+            </p>
           </div>
 
           <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Building a vectorized NumPy/SciPy stochastic individual-based simulator tracking continuous immune thresholds across N = 5,000–10,000 agents produced travelling infection waves and multi-peak patterns naturally without forced lockdown knobs—culminating in our peer-reviewed 2024 Journal of Biosciences paper validated against trends across seven countries.</p>
-          <figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="Gray-Immunity-model figure" loading="lazy" /><figcaption>Population-level ID50 immunity spectrum evolution generating qualitative behavior unseen in classic SIR equations.</figcaption></figure>
+          <p>
+            At first, while wrapping up semester exams through June 11, 2021, I dug into an earlier individual-based simulation shared by a senior student (Vibishan). Untangling subtle discrepancies in legacy code proved slower than building cleanly from first principles, so by mid-June I coded Prof. Watve's continuous, <strong>non-compartmental "gray immunity" formulation from scratch</strong> (<code>COVID-Development.ipynb</code>), tuning and verifying the assumptions together once Pune opened enough to meet at his Karvenagar office.
+          </p>
+          <p>
+            Classic SIR/SEIR differential equations treat population immunity as a rigid binary switch (fully susceptible or completely immune). Real biological immunity behaves as a continuous spectrum—rising slightly upon exposure or cross-immunity and decaying gradually over time. Once we balanced the cross-immunity increment against natural decay and fixed subtle 3D <code>ID50</code> histogram binning artifacts across <em>N</em> = 5,000–10,000 agents, our simulations naturally separated into <strong>four qualitatively distinct epidemic regimes</strong>: rapid extinction, single peak with extinction, single wave settling into endemic persistence, and recurring self-sustained multiple waves—without forced lockdown parameters!
+          </p>
+          <figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="Gray-Immunity-model population ID50 immunity spectrum figure" loading="lazy" /><figcaption>Time evolution of population-wide ID50 immunity distributions—showing how subtle shifts in mean immunity threshold drive sustained multi-wave dynamics missed by binary SIR equations.</figcaption></figure>
 
           <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
           <div class="story-metrics-grid">
-            <div class="story-metric-card"><div class="story-metric-label">Peer-Reviewed Output</div><div class="story-metric-val">Published in <em>Journal of Biosciences</em>, Vol. 49, Art. 10 (2024), DOI <code>10.1007/s12038-023-00382-y</code>.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Individual-Based Engine</div><div class="story-metric-val">Vectorized stochastic NumPy/SciPy simulation tracking continuous ID50 immunity spectra (<em>N</em> = 5,000–10,000).</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Cross-Country Validation</div><div class="story-metric-val">Reproduced qualitative wave persistence patterns observed across seven countries.</div></div>
-            <div class="story-metric-card"><div class="story-metric-label">Earliest Code Root</div><div class="story-metric-val">First research repo pushed cleanly to GitHub back in August 2021 while still an MS student.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">First Research Paper</div><div class="story-metric-val">Published Jan 5, 2024 in <em>Journal of Biosciences</em>, Vol. 49, Art. 10 (<code>10.1007/s12038-023-00382-y</code>).</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Four Dynamic Regimes</div><div class="story-metric-val">Captured extinction, single wave, endemic state, and recurrent multi-wave oscillations via continuous ID50 tracking.</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">Cross-Country Evidence</div><div class="story-metric-val">Empirical peak trends compared across seven countries alongside collaborators (revised &amp; extended through Aug 2022).</div></div>
+            <div class="story-metric-card"><div class="story-metric-label">First Open-Source Milestone</div><div class="story-metric-val">First public code repository pushed on Aug 15, 2021 as a 5th-year IISER Pune BS-MS student.</div></div>
           </div>
 
           <!-- =========================================================================
                [EDIT HERE #2 — PERSONAL REFLECTION & WHAT THIS TAUGHT YOU]
-               Add any hard lessons, bugs you chased, or candid reflections from building this:
+               Add or refine any personal feelings about seeing your name on the draft / the 2.5-year wait:
                ========================================================================= -->
           <div class="personal-note">
-            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>Gray-Immunity taught me a principle that guides every PINN I write today: simple qualitative physics/mechanisms inside a model often beat complex black-box curve fitting.</p>
+            <div class="personal-note-kicker">Personal Reflection &amp; The 2.5-Year Wait</div>
+            <p>
+              When Prof. Watve sent over the first complete manuscript draft on August 31, 2021—with my name listed on it—it brought a wave of emotion: this was the very first scientific paper I had ever been part of. Early external feedback came with cautious realism: the mathematics was sound, yet challenging decades of SIR orthodoxy in print was going to take patience.
+            </p>
+            <p>
+              Submitted to the <em>Journal of Biosciences</em> on October 11, 2021 (chosen specifically because it carried zero author fees), the paper went through demanding May 2022 peer-review revisions—right while I was finishing my MS Thesis and transitioning into IIA—before collaborators expanded the peak tracking through August 2022 and Prof. Watve uploaded the final rebuttal in September. Nearly two years and eight months after that May 2021 email thread began, the acceptance and upload alert finally arrived on January 5, 2024—a quiet triumph in persistence and an early lesson that encoding clean mechanistic truth beats black-box curve fitting.
+            </p>
           </div>
 
           <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Marked the start of my computational modeling journey leading directly into IUCAA, IIA, and Physics-Informed Neural Networks.</p>
+          <p>
+            Building this individual-based Python simulator in Summer 2021 cemented my confidence in numerical modeling right as I walked into IUCAA for my MS Thesis in August 2021—setting off the multi-year arc through automated telescope PSF modeling (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), galaxy decomposition (<a href="../auto-gasp/"><code>AUTO-GASP</code></a>), and physics-constrained neural networks (<a href="../cell-pinn/"><code>CELL-PINN</code></a>, <a href="../pravaah/"><code>PRAVAAH</code></a>).
+          </p>
 
           <div class="chapter-nav">
             <a href="../create-uvit-psf/">← create_UVIT_PSF</a>
