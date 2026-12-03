@@ -662,6 +662,10 @@ html[data-theme="dark"] .filter-btn.is-active {
   border-bottom: 1px solid var(--line);
 }
 
+.citations li:last-child {
+  border-bottom: none;
+}
+
 .citations li::before {
   content: "[" counter(pub) "]";
   position: absolute;
@@ -780,6 +784,10 @@ html[data-theme="dark"] .filter-btn.is-active {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-size: 15.5px;
+}
+
+.stack-row:last-child {
+  border-bottom: none;
 }
 
 .stack-label {
@@ -1574,6 +1582,7 @@ html[data-theme="dark"] .project-card:hover {
 }
 
 .updates-section {
+  border-top: none;
   padding-top: 12px;
   padding-bottom: 24px;
 }
@@ -1594,6 +1603,10 @@ html[data-theme="dark"] .project-card:hover {
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--ink);
+}
+
+.updates-list li:last-child {
+  border-bottom: none;
 }
 
 .update-date {
