@@ -1603,13 +1603,13 @@ html[data-theme="dark"] .project-card:hover {
   }
 }
 
-@media (min-width: 980px) {
+@media (min-width: 821px) {
   body.has-left-rail .site-header {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
-    width: 268px;
+    width: 244px;
     border-bottom: none;
     border-right: 1px solid var(--line);
     backdrop-filter: none;
@@ -1635,7 +1635,7 @@ html[data-theme="dark"] .project-card:hover {
   body.has-left-rail .header-bar.wrap {
     max-width: none;
     height: 100%;
-    padding: 28px 22px 24px;
+    padding: 28px 20px 24px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1709,6 +1709,13 @@ html[data-theme="dark"] .project-card:hover {
 
   body.has-left-rail .site-nav {
     display: flex;
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    background: transparent;
+    border-bottom: none;
+    padding: 0;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
@@ -1741,10 +1748,23 @@ html[data-theme="dark"] .project-card:hover {
 
   body.has-left-rail main,
   body.has-left-rail .site-footer {
-    margin-left: 268px;
+    margin-left: 244px;
   }
 
   body.has-left-rail .intro-hero {
     padding-top: 44px;
+  }
+}
+
+@media (min-width: 1120px) {
+  body.has-left-rail .site-header {
+    width: 268px;
+  }
+  body.has-left-rail .header-bar.wrap {
+    padding: 28px 22px 24px;
+  }
+  body.has-left-rail main,
+  body.has-left-rail .site-footer {
+    margin-left: 268px;
   }
 }
