@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Series III, Module 2: Stochastic Processes — Statistical Mechanics to Black–Scholes &amp; Kalman · Himanshu Bhisikar</title>
+  <meta name="description" content="MS-level derivation unifying Langevin/Fokker-Planck statistical mechanics, Itô calculus, the Black-Scholes heat-equation isomorphism, and Bayesian Kalman state estimation." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css" />
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="identity" href="../../#about">
+        <span class="identity-mark" aria-hidden="true">hb.</span>
+        <span>human1sh</span>
+        <span class="identity-sub">Quantitative Systems &amp; Scientific ML</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+          <a href="../../assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series III · Quantitative &amp; Stochastic Foundations · Module 2</div>
+        <h1 class="project-page-title">Stochastic Processes: From Statistical Mechanics to Black–Scholes &amp; Kalman Filtering</h1>
+        <p class="project-page-subtitle">
+          One mathematical thread connects Brownian particles in statistical mechanics, derivatives pricing in quantitative finance, and real-time multi-sensor tracking in autonomous perception: stochastic differential equations, Fokker–Planck diffusion, and recursive Bayesian state estimation.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: MS Physics + Quant/Control</span>
+          <span class="tag">Itô Calculus</span>
+          <span class="tag">Fokker–Planck / PDE</span>
+          <span class="tag">Kalman Recursion</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <article class="readme-body">
+          <h2>1. From Langevin Diffusion to Itô's Lemma</h2>
+          <p>
+            In statistical mechanics, a particle buffeted by thermal fluctuations obeys a stochastic differential equation (SDE) driven by a Wiener process $W_t$ with $\mathbb{E}[dW_t]=0$ and $(dW_t)^2 = dt$:
+          </p>
+          $$dX_t = \mu(X_t, t)\,dt + \sigma(X_t, t)\,dW_t$$
+          <p>
+            Because $dW_t = \mathcal{O}(\sqrt{dt})$, Taylor expanding any smooth observable $f(X_t, t)$ to order $dt$ retains the second derivative—producing <strong>Itô's Lemma</strong>:
+          </p>
+          $$df(X_t, t) = \left(\frac{\partial f}{\partial t} + \mu \frac{\partial f}{\partial x} + \frac{1}{2}\sigma^2 \frac{\partial^2 f}{\partial x^2}\right)dt + \sigma \frac{\partial f}{\partial x}\,dW_t$$
+          <p>
+            The probability density $p(x,t)$ of an ensemble of trajectories evolves forward in time under the <strong>Fokker–Planck equation</strong>:
+          </p>
+          $$\frac{\partial p}{\partial t} = -\frac{\partial}{\partial x}\big(\mu\, p\big) + \frac{1}{2}\frac{\partial^2}{\partial x^2}\big(\sigma^2\, p\big)$$
+
+          <h2>2. The Black–Scholes PDE as the 1D Diffusion (Heat) Equation</h2>
+          <p>
+            In quantitative finance, modeling an asset under geometric Brownian motion $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$ and constructing a locally risk-free delta-hedged portfolio $\Pi = V(S,t) - \frac{\partial V}{\partial S}S$ eliminates the stochastic $dW_t$ term and forces $\Pi$ to earn the risk-free rate $r$:
+          </p>
+          $$\frac{\partial V}{\partial t} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + r S \frac{\partial V}{\partial S} - r V = 0$$
+          <p>
+            Notice that the subjective drift $\mu$ vanishes completely (risk-neutral pricing via Girsanov's theorem). Under the log-price substitution $x = \ln(S/K)$ and backward time $\tau = \frac{1}{2}\sigma^2 (T-t)$, this pricing PDE maps <strong>identically</strong> to the 1D heat diffusion equation $\partial u / \partial \tau = \partial^2 u / \partial x^2$—whose Green's function is the Gaussian heat kernel!
+          </p>
+
+          <h2>3. Recursive Bayesian State Estimation &amp; The Kalman Filter</h2>
+          <p>
+            Now flip the problem: instead of evolving a known state forward, we observe noisy, partial measurements $z_k = H x_k + v_k$ ($v_k \sim \mathcal{N}(0, R)$) of a hidden dynamical state $x_k = F x_{k-1} + w_k$ ($w_k \sim \mathcal{N}(0, Q)$). Propagating the Gaussian posterior $p(x_k \mid z_{1:k}) = \mathcal{N}(\hat{x}_{k\mid k}, P_{k\mid k})$ yields the exact <strong>Kalman recursion</strong>:
+          </p>
+          $$\hat{x}_{k\mid k-1} = F \hat{x}_{k-1\mid k-1}, \qquad P_{k\mid k-1} = F P_{k-1\mid k-1} F^\top + Q$$
+          $$K_k = P_{k\mid k-1} H^\top \big(H P_{k\mid k-1} H^\top + R\big)^{-1}, \qquad \hat{x}_{k\mid k} = \hat{x}_{k\mid k-1} + K_k\big(z_k - H\hat{x}_{k\mid k-1}\big)$$
+          <p>
+            In production C++17 perception and low-latency estimation, we update covariance using the numerically stable <strong>Joseph form</strong> $P_{k\mid k} = (I - K_k H)P_{k\mid k-1}(I - K_k H)^\top + K_k R K_k^\top$ so floating-point roundoff never breaks positive semi-definiteness.
+          </p>
+
+<pre><code>import numpy as np
+
+def kalman_step_joseph(x, P, z, F, H, Q, R):
+    """Single predict + Joseph-form update step (guaranteed PSD covariance)."""
+    x_pred = F @ x
+    P_pred = F @ P @ F.T + Q
+    S = H @ P_pred @ H.T + R
+    K = P_pred @ H.T @ np.linalg.inv(S)
+    x_upd = x_pred + K @ (z - H @ x_pred)
+    I_KH = np.eye(len(x)) - K @ H
+    P_upd = I_KH @ P_pred @ I_KH.T + K @ R @ K.T
+    return x_upd, P_upd</code></pre>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Where This Math Connects to My Work &amp; Target Domains</div>
+            <p>
+              • <strong>Stochastic Population &amp; Dynamical Simulation (<a href="../../projects/gray-immunity-model/">Gray-Immunity-model</a>):</strong> Vectorized stochastic agent-based modeling of continuous immunity decay published in <em>Journal of Biosciences</em> (2024).<br>
+              • <strong>Quantitative Finance &amp; Risk:</strong> Volatility modeling, stochastic PDEs, Kalman state-space filtering of latent alpha regimes, and calibrated Kelly sizing.<br>
+              • <strong>Autonomous Perception &amp; Digital Twins (<a href="../../projects/drishti/">DRISHTI</a>, <a href="../../projects/cell-pinn/">CELL-PINN</a>):</strong> Multi-object LiDAR/Radar/IMU fusion (EKF/UKF/IMM) and real-time Ensemble Kalman Filter assimilation for physical digital twins.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../non-stationary-time-series-leakage-free-validation/">← Module 1: Non-Stationary Time Series &amp; OOD</a>
+            <a href="../">Back to Notes Syllabus →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
