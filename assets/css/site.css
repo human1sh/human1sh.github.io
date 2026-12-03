@@ -11,7 +11,7 @@
   --surface: #eaecee;
   --plate: #ffffff;
   --ink: #16181d;
-  --muted: #4b5059;
+  --muted: #272c35;
   --primary: #1a43b0;
   --primary-soft: rgba(26, 67, 176, 0.08);
   --line: #d3d7dc;
@@ -29,7 +29,7 @@ html[data-theme="dark"] {
   --surface: #161b22;
   --plate: #131820;
   --ink: #e6edf3;
-  --muted: #9da7b3;
+  --muted: #c6cfd9;
   --primary: #6ea8fe;
   --primary-soft: rgba(110, 168, 254, 0.12);
   --line: #28303d;
@@ -1656,13 +1656,13 @@ body.has-left-rail::before {
 }
 
 body.has-left-rail .site-header {
-  background: rgba(245, 246, 247, 0.74);
+  background: rgba(245, 246, 247, 0.82);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 html[data-theme="dark"] body.has-left-rail .site-header {
-  background: rgba(11, 15, 23, 0.36);
+  background: rgba(13, 17, 23, 0.48);
 }
 
 body.has-left-rail main,
@@ -1674,7 +1674,7 @@ body.has-left-rail .site-footer {
 
 html[data-theme="dark"] body.has-left-rail main,
 html[data-theme="dark"] body.has-left-rail .site-footer {
-  background: rgba(13, 17, 23, 0.50);
+  background: rgba(13, 17, 23, 0.48);
 }
 
 html[data-theme="dark"] body.has-left-rail .project-card,
@@ -1692,7 +1692,7 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     width: 366px;
     border-bottom: none;
     border-right: none;
-    background: rgba(245, 246, 247, 0.74);
+    background: rgba(245, 246, 247, 0.82);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     overflow-y: auto;
@@ -1700,7 +1700,7 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
   }
 
   html[data-theme="dark"] body.has-left-rail .site-header {
-    background: rgba(11, 15, 23, 0.36);
+    background: rgba(13, 17, 23, 0.48);
   }
 
   body.has-left-rail .header-bar.wrap {
