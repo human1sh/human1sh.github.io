@@ -349,6 +349,15 @@ html[data-theme="dark"] .site-header.is-stuck {
   border-top: 1px solid var(--line);
 }
 
+#appointments {
+  padding-bottom: 18px;
+}
+
+#toolkit {
+  border-top: none;
+  padding-top: 8px;
+}
+
 .home-heading {
   display: flex;
   flex-wrap: wrap;
