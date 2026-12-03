@@ -115,6 +115,15 @@
     }
   });
 
+  // 5b. Sync in-page links that jump to a specific Notes series
+  document.querySelectorAll("a[data-select-track]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetFilter = link.dataset.selectTrack;
+      const btn = document.querySelector(`#notes .filter-btn[data-filter="${targetFilter}"]`);
+      if (btn) btn.click();
+    });
+  });
+
   // 6. Clickable plot zoom lightbox
   const dialog = document.getElementById("figure-lightbox");
   const lbImg = document.getElementById("lightbox-img");
