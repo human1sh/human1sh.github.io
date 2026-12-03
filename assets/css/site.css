@@ -350,7 +350,7 @@ html[data-theme="dark"] .site-header.is-stuck {
    ============================================================ */
 .home-section {
   padding-block: clamp(34px, 4vw, 48px);
-  border-top: 1px solid var(--line);
+  border-top: none;
 }
 
 .home-section > :last-child {
@@ -624,6 +624,10 @@ html[data-theme="dark"] .filter-btn.is-active {
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
   align-items: baseline;
+}
+
+.timeline li:last-child {
+  border-bottom: none;
 }
 
 .timeline-date {
