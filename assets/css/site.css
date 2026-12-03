@@ -1651,7 +1651,7 @@ body.has-left-rail::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url("../bkg.webp?v=20261204b") center / cover no-repeat;
+  background: url("../bkg.webp?v=20261204c") center / cover no-repeat;
   pointer-events: none;
 }
 
