@@ -1691,7 +1691,7 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     bottom: 0;
     width: 366px;
     border-bottom: none;
-    border-right: 1px solid var(--line);
+    border-right: none;
     background: rgba(245, 246, 247, 0.74);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
