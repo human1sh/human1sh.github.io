@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Series III, Module 1: Non-Stationary Time Series &amp; Leakage-Free Validation · Himanshu Bhisikar</title>
-  <meta name="description" content="MS-level guide to non-stationary time series, walk-forward out-of-distribution validation, multiple-testing traps (Deflated Sharpe Ratio), and separating signal from regime noise across atmospheric physics and quantitative finance." />
+  <title>Series III, Module 1: Non-Stationary Astro Time Series &amp; Leakage-Free Signal Extraction · Himanshu Bhisikar</title>
+  <meta name="description" content="MS-level guide to non-stationary astronomical light curves (LSST/ZTF), red-noise autocorrelation, purged walk-forward splits, multiple-testing false-alarm control (Lomb-Scargle to Deflated Sharpe Ratio), and exogenous systematics removal." />
   <meta name="author" content="Himanshu Abhay Bhisikar" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,15 +54,15 @@
     <header class="project-page-head">
       <div class="wrap">
         <a class="project-crumb" href="../">← Back to All Notes</a>
-        <div class="theme-kicker">Series III · Quantitative &amp; Stochastic Foundations · Module 1</div>
-        <h1 class="project-page-title">Non-Stationary Time Series, Leakage-Free Validation &amp; Signal Extraction</h1>
+        <div class="theme-kicker">Series III · Time-Domain Astro &amp; Stochastic Foundations · Module 1</div>
+        <h1 class="project-page-title">Non-Stationary Astro Time Series, Leakage-Free Validation &amp; Signal Extraction</h1>
         <p class="project-page-subtitle">
-          Why random k-fold cross-validation produces wildly inflated scores on real telemetry and financial markets—and how strict purged walk-forward splits, regime decomposition, and multiple-testing corrections (Deflated Sharpe Ratio) separate durable signal from memorized noise.
+          Synthesized from LSST-style survey light-curve analysis: why random k-fold splits lie on red-noise astrophysical time series, how purged walk-forward splits and multiple-testing corrections separate real periodicities/transients from noise, and how the exact same math governs environmental telemetry and quantitative finance.
         </p>
         <div class="tag-row">
-          <span class="tag">Level: MS Math + Quant/SciML</span>
+          <span class="tag">Level: MS Astro + Quant/SciML</span>
+          <span class="tag">LSST / ZTF Light Curves</span>
           <span class="tag">Walk-Forward OOD</span>
-          <span class="tag">Autocorrelation</span>
           <span class="tag">Multiple Testing</span>
         </div>
       </div>
@@ -71,69 +71,69 @@
     <section class="project-story-wrap">
       <div class="wrap">
         <article class="readme-body">
-          <h2>1. Why Random Splits Lie on Autocorrelated &amp; Non-Stationary Series</h2>
+          <h2>1. Why Random Splits Lie on Astronomical Light Curves &amp; Red-Noise Telemetry</h2>
           <p>
-            Standard machine learning assumes samples $(x_t, y_t)$ are independent and identically distributed (i.i.d.). Real physical telemetry—whether hourly $\text{PM}_{2.5}$ across Indian cities, lithium-ion battery degradation curves, or equity returns—violates <strong>both</strong> assumptions simultaneously:
+            In time-domain astronomy (LSST, ZTF, Kepler, and AGN monitoring), an observed light curve is an irregularly sampled, heteroscedastic flux sequence $(t_i, f_i \pm \sigma_i)$ that violates both i.i.d. assumptions of textbook ML:
           </p>
           <ol>
-            <li><strong>Serial Autocorrelation ($\rho_k = \mathrm{Corr}(y_t, y_{t-k}) \gg 0$):</strong> If you randomly hold out 20% of hourly rows, the model sees $t-1$ and $t+1$ in training and trivially interpolates $t$. A random split measures <em>interpolation memory</em>, not forecasting skill.</li>
-            <li><strong>Non-Stationarity ($\mathcal{P}_{t_{\text{test}}} \neq \mathcal{P}_{t_{\text{train}}}$):</strong> Covariate distributions and noise variance drift across seasons, hardware aging, policy shocks, and market volatility regimes.</li>
+            <li><strong>Red-Noise Autocorrelation ($P(\nu) \propto \nu^{-\beta}$, $\beta \approx 1\text{–}2$):</strong> Accretion-disk variability, stellar spots, and atmospheric/market series exhibit strong temporal correlation ($\rho_k = \mathrm{Corr}(y_t, y_{t-k}) \gg 0$). Randomly holding out 20% of epochs lets a neural network or tree see $t_{i-1}$ and $t_{i+1}$ in training and trivially interpolate $t_i$—measuring <em>interpolation memory</em>, not forecasting skill.</li>
+            <li><strong>Cadence &amp; Regime Non-Stationarity ($\mathcal{P}_{t_{\text{test}}} \neq \mathcal{P}_{t_{\text{train}}}$):</strong> Seasonal observing gaps, lunar-phase sky background shifts, telescope seeing changes, and outburst states shift both feature distributions and noise variance across observing seasons.</li>
           </ol>
           <p>
-            The remedy is <strong>purged, embargoed walk-forward validation</strong>: train strictly on $t \le T_{\text{cut}}$, purge any overlapping label horizons $[T_{\text{cut}} - h, T_{\text{cut}}]$, and evaluate strictly on future blocks $t &gt; T_{\text{cut}} + \Delta_{\text{embargo}}$—alongside held-out spatial/entity blocks (unseen monitoring stations, unseen battery cells, unseen instruments).
+            The remedy is <strong>purged, embargoed walk-forward validation</strong>: train strictly on observing seasons $t \le T_{\text{cut}}$, purge boundary windows overlapping label horizons $[T_{\text{cut}} - h, T_{\text{cut}}]$, and evaluate strictly on future seasons $t &gt; T_{\text{cut}} + \Delta_{\text{embargo}}$—alongside held-out sky/object splits (unseen galaxies, unseen stations, unseen instruments).
           </p>
 
-          <h2>2. Signal-to-Noise Ratio, Information Coefficient &amp; The Overfitting Trap</h2>
+          <h2>2. Multiple-Testing Traps: From Lomb–Scargle False-Alarm Probability to Deflated Sharpe</h2>
           <p>
-            In both low-SNR physical sensing and quantitative alpha research, raw prediction accuracy is weak because irreducible stochastic noise dominates variance. In systematic finance, signal strength is measured by the cross-sectional <strong>Information Coefficient (IC)</strong> between predicted signal $\hat{s}_{i,t}$ and realized forward return $r_{i,t+1}$:
+            When scanning $N_{\text{eff}}$ trial frequencies on an uneven light curve via the Lomb–Scargle periodogram, pure white or red noise routinely produces spurious peaks. The probability that at least one of $N_{\text{eff}}$ independent frequency trials exceeds power $z$ by chance is the <strong>False Alarm Probability (FAP)</strong>:
           </p>
-          $$\mathrm{IC}_t = \mathrm{Corr}\!\left(\hat{s}_{\cdot,t},\, r_{\cdot,t+1}\right), \qquad \mathrm{IR} = \frac{\mathbb{E}[\mathrm{IC}_t]}{\sqrt{\mathrm{Var}(\mathrm{IC}_t)}}$$
+          $$\mathrm{FAP}(z) \approx 1 - \big(1 - e^{-z}\big)^{N_{\text{eff}}}$$
           <p>
-            By Grinold's Fundamental Law of Active Management, annualized risk-adjusted performance scales with both per-bet skill and the square root of independent breadth $B$:
-          </p>
-          $$\mathrm{SR} \approx \mathrm{IC}\sqrt{B_{\text{eff}}}$$
-          <p>
-            The catastrophic failure mode is <strong>selection bias under multiple testing</strong>: if you test $N$ candidate feature pipelines or neural architectures on the same historical window and report the maximum Sharpe ratio $\widehat{\mathrm{SR}}_{\max}$, the expected false discovery grows as $\sqrt{2\ln N}$. Bailey &amp; López de Prado's <strong>Deflated Sharpe Ratio (DSR)</strong> corrects the observed Sharpe for both non-normal skewness/kurtosis $(\gamma_3, \gamma_4)$ and the number of independent trials $N$:
+            The exact same multiple-testing pathology destroys naive backtests in quantitative finance and tabular ML. Measuring predictive signal via the cross-sectional <strong>Information Coefficient</strong> $\mathrm{IC}_t = \mathrm{Corr}(\hat{s}_{\cdot,t}, r_{\cdot,t+1})$ and Grinold's law $\mathrm{SR} \approx \mathrm{IC}\sqrt{B_{\text{eff}}}$, searching over $N$ candidate feature pipelines inflates the maximum observed Sharpe ratio by $\mathcal{O}(\sqrt{2\ln N})$. Bailey &amp; López de Prado's <strong>Deflated Sharpe Ratio (DSR)</strong> applies the financial analogue of FAP, correcting for skewness/kurtosis and $N$ trials:
           </p>
           $$\widehat{\mathrm{SR}}_0 = \sqrt{\mathbb{V}[\{\widehat{\mathrm{SR}}_n\}]}\!\left[(1-\gamma)\,\Phi^{-1}\!\left(1-\frac{1}{N}\right) + \gamma\,\Phi^{-1}\!\left(1-\frac{1}{Ne}\right)\right]$$
           <p>
-            where $\gamma \approx 0.5772$ is the Euler–Mascheroni constant. Unless $\widehat{\mathrm{SR}} \gg \widehat{\mathrm{SR}}_0$ out of sample, an apparent "edge" is indistinguishable from backtest noise.
+            where $\gamma \approx 0.5772$ is the Euler–Mascheroni constant. Whether claiming a 4-hour exoplanet transit or a systematic trading signal, an unadjusted peak across $N$ trials is indistinguishable from noise.
           </p>
 
-          <h2>3. Regime Decomposition: Separating Exogenous Factors from Structural Trend</h2>
+          <h2>3. Detrending Exogenous Systematics from Intrinsic Physical Signal</h2>
           <p>
-            Suppose an observed time series $y_t$ is driven by fast, noisy exogenous covariates $w_t$ (wind speed and boundary-layer height in air quality; market beta and sector volatility in equities) plus a slow structural component $E_t$:
+            Raw telescope flux is modulated by fast exogenous systematics $w_t$ (airmass, seeing FWHM, zero-point drift, detector temperature) multiplied by the slow intrinsic astrophysical signal $E_t$:
           </p>
-          $$y_t = f_{\text{exog}}(w_t)\,\cdot\, g_{\text{struct}}(E_t) + \varepsilon_t$$
+          $$y_t = f_{\text{exog}}(w_t)\,\cdot\, g_{\text{intrinsic}}(E_t) + \varepsilon_t$$
           <p>
-            Fitting an unconstrained tree or MLP mixes the two together. By enforcing structural priors—such as an algebraic physical backbone with autograd monotonicity constraints, or orthogonalizing alpha signals against Barra/PCA risk factors ($\tilde{s} = s - X(X^\top X)^{-1}X^\top s$)—we isolate the invariant residual signal and quantify counterfactual trends cleanly.
+            Fitting an unconstrained regressor mixes instrumental weather with physical signal. Embedding explicit physical priors—or projecting signals orthogonal to systematic/factor subspaces ($\tilde{s} = s - X(X^\top X)^{-1}X^\top s$, analogous to SysRem / PCA detrending in exoplanet photometry and Barra factor neutralization in quant)—isolates durable intrinsic trends cleanly.
           </p>
 
 <pre><code>import numpy as np
 
-def purged_walk_forward_splits(timestamps, n_splits=4, embargo_steps=24):
-    """Strict causal splits with an embargo gap preventing boundary leakage."""
-    order = np.argsort(timestamps)
+def purged_walk_forward_splits(mjd_epochs, n_splits=4, embargo_days=14.0):
+    """Causal season splits with a temporal embargo preventing red-noise leakage."""
+    order = np.argsort(mjd_epochs)
+    t_sorted = mjd_epochs[order]
     n = len(order)
     block = n // (n_splits + 1)
     for k in range(1, n_splits + 1):
-        train_end = k * block
-        test_start = min(train_end + embargo_steps, n)
+        train_idx = order[:k * block]
+        t_cut = t_sorted[k * block - 1]
+        test_mask = (t_sorted > t_cut + embargo_days)
         test_end = min((k + 1) * block, n)
-        yield order[:train_end], order[test_start:test_end]</code></pre>
+        test_idx = order[test_mask & (np.arange(n) < test_end)]
+        if len(test_idx) > 0:
+            yield train_idx, test_idx</code></pre>
 
           <div class="callout-bridge">
-            <div class="callout-bridge-title">Where This Math Runs in My Code</div>
+            <div class="callout-bridge-title">Bridge to Environmental SciML, Earth Observation &amp; Quantitative Finance</div>
             <p>
-              • <strong><a href="../../projects/pravaah/">PRAVAAH</a> (4.18M Hourly Records):</strong> Trained strictly on 2019–2024 and audited on unseen 2025 hours across 71 stations (South, Central, North India)—beating HistGBR ($R^2 = 0.611$ vs. $0.594$) while cutting physical slope violations $6.3\times$ and isolating meteorology-normalized emission trends.<br>
-              • <strong><a href="../../projects/cell-pinn/">CELL-PINN</a> (Unseen-Cell Horizon Extrapolation):</strong> Held out entire physical battery cells and temperature regimes to verify $4\times$ lower End-of-Life error with $0.00\%$ monotonicity violations.<br>
-              • <strong><a href="../../projects/radar-hsi/">RADAR-HSI</a> &amp; <a href="../../projects/vistar/">VISTAR</a>:</strong> Enforced $5\times 5$ spatial block splits and cross-region zero-shot tests (Mumbai $\to$ Andaman) instead of hiding domain shift behind random tiling.
+              • <strong><a href="../../projects/pravaah/">PRAVAAH</a> (4.18M Hourly Records):</strong> Applies the exact same causal temporal holdout (train 2019–2024, audit unseen 2025) and exogenous meteorology detrending across 71 stations—beating HistGBR ($R^2 = 0.611$ vs. $0.594$) while cutting physical slope violations $6.3\times$.<br>
+              • <strong><a href="../../projects/cell-pinn/">CELL-PINN</a> &amp; <a href="../../projects/radar-hsi/">RADAR-HSI</a>:</strong> Enforces unseen-cell horizon extrapolation and $5\times 5$ spatial block splits (Mumbai $\to$ Andaman) to expose true regime shift.<br>
+              • <strong>Quantitative Alpha Research:</strong> Purged walk-forward splits, factor orthogonalization, and Deflated Sharpe multiple-testing hygiene transfer directly from time-domain survey astronomy to systematic equity/futures modeling.
             </p>
           </div>
 
           <div class="chapter-nav">
             <a href="../bayesian-priors-physics-constrained-surrogates/">← Series II Module 3: Bayesian &amp; PINNs</a>
-            <a href="../stochastic-processes-statistical-mechanics-to-quant-kalman/">Next: Module 2 — Stochastic Processes, Black–Scholes &amp; Kalman →</a>
+            <a href="../stochastic-processes-statistical-mechanics-to-quant-kalman/">Next: Module 2 — AGN Damped Random Walk, Black–Scholes &amp; Kalman →</a>
           </div>
         </article>
       </div>
