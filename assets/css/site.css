@@ -1635,6 +1635,49 @@ html[data-theme="dark"] .project-card:hover {
   }
 }
 
+/* Single seamless deep-field backdrop spanning both sidebar and main column */
+body.has-left-rail {
+  position: relative;
+  background: #0d1117;
+}
+
+body.has-left-rail::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../bkg.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+
+body.has-left-rail .site-header {
+  background: rgba(245, 246, 247, 0.80);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+html[data-theme="dark"] body.has-left-rail .site-header {
+  background: rgba(11, 15, 23, 0.56);
+}
+
+body.has-left-rail main,
+body.has-left-rail .site-footer {
+  background: rgba(245, 246, 247, 0.88);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+html[data-theme="dark"] body.has-left-rail main,
+html[data-theme="dark"] body.has-left-rail .site-footer {
+  background: rgba(13, 17, 23, 0.72);
+}
+
+html[data-theme="dark"] body.has-left-rail .project-card,
+html[data-theme="dark"] body.has-left-rail .note-card,
+html[data-theme="dark"] body.has-left-rail .journey-stage {
+  background: rgba(19, 24, 32, 0.86);
+}
+
 @media (min-width: 821px) {
   body.has-left-rail .site-header {
     position: fixed;
@@ -1644,24 +1687,15 @@ html[data-theme="dark"] .project-card:hover {
     width: 366px;
     border-bottom: none;
     border-right: 1px solid var(--line);
-    backdrop-filter: none;
-    background:
-      radial-gradient(ellipse at 32% 62%, transparent 0 58px, rgba(26, 67, 176, 0.11) 59px 60px, transparent 61px 92px, rgba(26, 67, 176, 0.065) 93px 94px, transparent 95px),
-      linear-gradient(rgba(26, 67, 176, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(26, 67, 176, 0.045) 1px, transparent 1px),
-      linear-gradient(155deg, var(--surface) 0%, var(--bg) 100%);
-    background-size: auto, 24px 24px, 24px 24px, auto;
+    background: rgba(245, 246, 247, 0.80);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     overflow-y: auto;
     z-index: 40;
   }
 
   html[data-theme="dark"] body.has-left-rail .site-header {
-    background:
-      radial-gradient(ellipse at 32% 62%, transparent 0 58px, rgba(110, 168, 254, 0.14) 59px 60px, transparent 61px 92px, rgba(110, 168, 254, 0.08) 93px 94px, transparent 95px),
-      linear-gradient(rgba(110, 168, 254, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(110, 168, 254, 0.06) 1px, transparent 1px),
-      linear-gradient(155deg, #111722 0%, #0d1117 100%);
-    background-size: auto, 24px 24px, 24px 24px, auto;
+    background: rgba(11, 15, 23, 0.56);
   }
 
   body.has-left-rail .header-bar.wrap {
