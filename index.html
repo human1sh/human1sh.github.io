@@ -11,6 +11,9 @@
   <meta property="og:title" content="Himanshu Abhay Bhisikar · Quantitative Systems, Scientific ML &amp; Computer Vision" />
   <meta property="og:description" content="First-principles mathematical modeling, inverse problems, stochastic inference, and calibrated C++17/PyTorch systems across Quant, Semicon/MedTech, Aerospace, Space/Defence, and Perception." />
   <meta property="og:url" content="https://human1sh.github.io/" />
+  <meta property="og:image" content="https://human1sh.github.io/images/Astronomy.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://human1sh.github.io/images/Astronomy.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,20 +22,30 @@
   <link rel="stylesheet" href="assets/css/site.css" />
   <script defer src="assets/js/site.js"></script>
 </head>
-<body>
+<body class="has-left-rail">
 
-  <!-- Always-present al-folio style top bar -->
+  <!-- Left navigation & identity rail on desktop (collapses to top bar on mobile) -->
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
+      <div class="rail-kicker" aria-hidden="true">SCIML &middot; EO/SAR &middot; 3D CV &middot; QUANT</div>
+
       <a class="identity" href="#about">
         <span class="identity-mark" aria-hidden="true">hb.</span>
         <span>human1sh</span>
-        <span class="identity-sub">Scientific ML &amp; Computer Vision</span>
+        <span class="identity-sub">Physicist &amp; Scientific ML</span>
       </a>
+
+      <div class="rail-pills" aria-label="Quick links">
+        <a class="rail-pill" href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV PDF</a>
+        <a class="rail-pill" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="rail-pill" href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="rail-pill" href="mailto:himanshubhisikar@gmail.com">Email</a>
+      </div>
 
       <div class="nav-right">
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="#about" data-section="about" class="is-active">About</a>
+          <a href="#updates" data-section="updates">Updates</a>
           <a href="#projects" data-section="projects">Projects</a>
           <a href="#appointments" data-section="appointments">Experience</a>
           <a href="#publications" data-section="publications">Publications</a>
@@ -75,10 +88,10 @@
         <p class="intro-role">First-Principles Quantitative Systems, Scientific ML &amp; Computer Vision</p>
 
         <p class="intro-lead">
-          I build quantitative modeling systems, inverse-problem solvers, and physics-constrained ML whose outputs stay mathematically and physically trustworthy outside the notebook. After four years working with low-SNR space-telescope data—where sharpening a signal while corrupting its flux or leaking across regimes breaks the measurement—I carry that same statistical, dynamical, and systems discipline into Quantitative Research, Semiconductor &amp; Medical Imaging, Aerospace/Energy Digital Twins, Space/Defence ISR, and Autonomous Perception.
+          Trained as a physicist, now building Scientific ML and Computer Vision systems. Astrophysics taught me how to extract truth from noisy measurements; engineering is teaching me how to make it fast and reliable.
         </p>
         <p>
-          I hold a BS-MS Dual Degree in Physics from the <a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Science Education and Research (IISER) Pune</a> and spent 4+ years conducting quantitative imaging and inverse-modeling R&amp;D at the <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics (IIA)</a>, the <a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">Inter-University Centre for Astronomy and Astrophysics (IUCAA)</a>, and the <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology (IIT) Indore</a>. Because inverse operators, stochastic inference, calibrated uncertainty, and leak-free out-of-distribution validation are domain-agnostic mathematical primitives, my work bridges PyTorch/JAX research and sub-millisecond C++17/ONNX deployment.
+          I hold a BS-MS Dual Degree in Physics from the <a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Science Education and Research (IISER) Pune</a> and spent over four years conducting quantitative imaging and inverse-modeling research at the <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics (IIA)</a>, the <a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">Inter-University Centre for Astronomy and Astrophysics (IUCAA)</a>, and the <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology (IIT) Indore</a> (published in <em>Journal of Biosciences</em>, 2024; first-author manuscript under review at <em>The Astronomical Journal</em>). In 2026, I carried those same mathematical primitives (inverse operators, physical conservation priors, calibrated uncertainty, and leak-free out-of-distribution validation) into production PyTorch, JAX, and C++17/ONNX systems across Scientific ML, Earth Observation, 3D Perception, and Quantitative Research.
         </p>
 
         <p class="intro-meta">
@@ -91,9 +104,22 @@
           <img src="images/Astronomy.jpg" width="460" height="460" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
         </div>
         <figcaption>
-          Crab Nebula (NASA/ESA). Multi-band space imaging—PSF calibration, photometry, and inverse modeling—anchors my transition into Earth observation and Scientific ML.
+          Crab Nebula (NASA/ESA). Multi-band space imaging (PSF calibration, photometry, and inverse modeling) anchors my transition into Earth observation and Scientific ML.
         </figcaption>
       </figure>
+    </section>
+
+    <!-- Compact Updates / Milestones Strip -->
+    <section class="home-section wrap updates-section" id="updates" aria-labelledby="updates-heading">
+      <div class="home-heading">
+        <h2 id="updates-heading">Updates</h2>
+      </div>
+      <ul class="updates-list">
+        <li><span class="update-date">Dec 2026</span><span>Shipped <a class="text-link" href="projects/pravaah/">PRAVAAH</a> (4.18M-row CPCB advection-dilution PINN, 6.3&times; fewer physical violations, 0.118&nbsp;ms ONNX FP32) and published its 63-page Feynman Guide alongside <a class="text-link" href="notes/?track=series3">Series III</a> stochastic/Kalman notes.</span></li>
+        <li><span class="update-date">2026</span><span>Completed end-to-end engineering builds spanning <a class="text-link" href="projects/cell-pinn/">CELL-PINN</a> (4.81&times; C++17 ONNX + FastAPI), <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a> (optical-SAR fusion), <a class="text-link" href="projects/drishti/">DRISHTI</a> (31&nbsp;FPS 3D photometry &amp; UQ), and <a class="text-link" href="projects/vistar/">VISTAR</a> (2D FFT registration &amp; detection).</span></li>
+        <li><span class="update-date">Dec 2025</span><span>Concluded DST-SERB Project Associate&ndash;I appointment at IIA Bengaluru (<a class="text-link" href="projects/kinetic/">KINETIC</a>, 0.366% flux conservation error) with first-author SDSS/BOSS relic-galaxy manuscript under review at <em>The Astronomical Journal</em>.</span></li>
+        <li><span class="update-date">2024</span><span>Published vectorized stochastic epidemic dynamics (<a class="text-link" href="projects/gray-immunity-model/">Gray-Immunity-model</a>) in <em>Journal of Biosciences</em> 49:10 and completed Bayesian SED inverse-modeling internship at IIT Indore.</span></li>
+      </ul>
     </section>
 
     <!-- Unified Categorized Research & Engineering Projects (13) -->

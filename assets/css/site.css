@@ -1552,3 +1552,199 @@ html[data-theme="dark"] .project-card:hover {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   W3 & W4: Left Navigation Rail (Desktop >= 980px) & Compact Updates Strip
+   Inspired by scientific/academic sidebar layouts with subtle grid + orbital rings
+   ========================================================================== */
+
+.rail-kicker,
+.rail-pills {
+  display: none;
+}
+
+.updates-section {
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+
+.updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.updates-list li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.update-date {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .updates-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (min-width: 980px) {
+  body.has-left-rail .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 268px;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+    backdrop-filter: none;
+    background:
+      radial-gradient(ellipse at 32% 62%, transparent 0 58px, rgba(26, 67, 176, 0.11) 59px 60px, transparent 61px 92px, rgba(26, 67, 176, 0.065) 93px 94px, transparent 95px),
+      linear-gradient(rgba(26, 67, 176, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26, 67, 176, 0.045) 1px, transparent 1px),
+      linear-gradient(155deg, var(--surface) 0%, var(--bg) 100%);
+    background-size: auto, 24px 24px, 24px 24px, auto;
+    overflow-y: auto;
+    z-index: 40;
+  }
+
+  html[data-theme="dark"] body.has-left-rail .site-header {
+    background:
+      radial-gradient(ellipse at 32% 62%, transparent 0 58px, rgba(110, 168, 254, 0.14) 59px 60px, transparent 61px 92px, rgba(110, 168, 254, 0.08) 93px 94px, transparent 95px),
+      linear-gradient(rgba(110, 168, 254, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110, 168, 254, 0.06) 1px, transparent 1px),
+      linear-gradient(155deg, #111722 0%, #0d1117 100%);
+    background-size: auto, 24px 24px, 24px 24px, auto;
+  }
+
+  body.has-left-rail .header-bar.wrap {
+    max-width: none;
+    height: 100%;
+    padding: 28px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  body.has-left-rail .rail-kicker {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    opacity: 0.82;
+  }
+
+  body.has-left-rail .identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  body.has-left-rail .identity-sub {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  body.has-left-rail .rail-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.has-left-rail .rail-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--plate);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    text-decoration: none;
+    transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+
+  body.has-left-rail .rail-pill:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    text-decoration: none;
+  }
+
+  body.has-left-rail .nav-right {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    flex: 1;
+    gap: 20px;
+  }
+
+  body.has-left-rail .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+  }
+
+  body.has-left-rail .site-nav a {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.94rem;
+  }
+
+  body.has-left-rail .site-nav a.is-active,
+  body.has-left-rail .site-nav a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  body.has-left-rail .nav-actions {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    width: 100%;
+  }
+
+  body.has-left-rail .menu-toggle {
+    display: none;
+  }
+
+  body.has-left-rail main,
+  body.has-left-rail .site-footer {
+    margin-left: 268px;
+  }
+
+  body.has-left-rail .intro-hero {
+    padding-top: 44px;
+  }
+}
