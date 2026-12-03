@@ -227,9 +227,13 @@ html[data-theme="dark"] .site-header.is-stuck {
   width: 34px;
   height: 34px;
   padding: 0;
+  border: none;
 }
 
-.theme-toggle:hover,
+.theme-toggle:hover {
+  background: var(--primary-soft);
+}
+
 .menu-toggle:hover {
   background: var(--surface);
   border-color: var(--muted);
@@ -1647,36 +1651,36 @@ body.has-left-rail::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url("../bkg.webp") center / cover no-repeat;
+  background: url("../bkg.webp?v=20261204b") center / cover no-repeat;
   pointer-events: none;
 }
 
 body.has-left-rail .site-header {
-  background: rgba(245, 246, 247, 0.80);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: rgba(245, 246, 247, 0.74);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 html[data-theme="dark"] body.has-left-rail .site-header {
-  background: rgba(11, 15, 23, 0.56);
+  background: rgba(11, 15, 23, 0.36);
 }
 
 body.has-left-rail main,
 body.has-left-rail .site-footer {
-  background: rgba(245, 246, 247, 0.88);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: rgba(245, 246, 247, 0.82);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 html[data-theme="dark"] body.has-left-rail main,
 html[data-theme="dark"] body.has-left-rail .site-footer {
-  background: rgba(13, 17, 23, 0.72);
+  background: rgba(13, 17, 23, 0.50);
 }
 
 html[data-theme="dark"] body.has-left-rail .project-card,
 html[data-theme="dark"] body.has-left-rail .note-card,
 html[data-theme="dark"] body.has-left-rail .journey-stage {
-  background: rgba(19, 24, 32, 0.86);
+  background: rgba(19, 24, 32, 0.80);
 }
 
 @media (min-width: 821px) {
@@ -1688,15 +1692,15 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     width: 366px;
     border-bottom: none;
     border-right: 1px solid var(--line);
-    background: rgba(245, 246, 247, 0.80);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    background: rgba(245, 246, 247, 0.74);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     overflow-y: auto;
     z-index: 40;
   }
 
   html[data-theme="dark"] body.has-left-rail .site-header {
-    background: rgba(11, 15, 23, 0.56);
+    background: rgba(11, 15, 23, 0.36);
   }
 
   body.has-left-rail .header-bar.wrap {
@@ -1705,7 +1709,8 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     padding: 22px 22px 18px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     justify-content: flex-start;
     gap: 12px;
   }
@@ -1741,7 +1746,7 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
 
   body.has-left-rail .identity {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 4px;
   }
 
@@ -1757,10 +1762,11 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
   body.has-left-rail .rail-pills {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
     width: 100%;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    border-top: none;
   }
 
   body.has-left-rail .rail-pill {
@@ -1786,11 +1792,11 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
 
   body.has-left-rail .nav-right {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: flex-start;
     width: 100%;
     flex: 1;
-    gap: 16px;
+    gap: 12px;
   }
 
   body.has-left-rail .site-nav {
@@ -1801,10 +1807,10 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     right: auto;
     background: transparent;
     border-bottom: none;
-    padding: 12px 0 0;
-    border-top: 1px solid var(--line);
+    padding: 6px 0 0;
+    border-top: none;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 4px;
     width: 100%;
   }
@@ -1814,6 +1820,7 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     padding: 6px 10px;
     border-radius: 6px;
     font-size: 0.94rem;
+    text-align: center;
   }
 
   body.has-left-rail .site-nav a.is-active,
@@ -1824,8 +1831,11 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
 
   body.has-left-rail .nav-actions {
     margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    padding-left: 0;
+    border-top: none;
+    border-left: none;
+    justify-content: center;
     width: 100%;
   }
 
