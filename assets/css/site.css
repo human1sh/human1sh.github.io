@@ -281,11 +281,10 @@ html[data-theme="dark"] .site-header.is-stuck {
 
 .intro-lead {
   margin-top: 26px;
-  max-width: 38em;
 }
 
 .intro-text p:not(.intro-role) {
-  max-width: 38em;
+  max-width: none;
   font-size: 18px;
   line-height: 1.62;
 }
@@ -1594,6 +1593,7 @@ html[data-theme="dark"] .project-card:hover {
 
 .rail-kicker,
 .rail-pills,
+.rail-credit,
 .rail-nebula {
   display: none;
 }
@@ -1640,7 +1640,7 @@ html[data-theme="dark"] .project-card:hover {
   }
 }
 
-/* Single seamless sparse Hubble GOODS-N deep-field backdrop across both panels */
+/* Single seamless sparse Hubble GOODS-S deep-field backdrop across both panels */
 body.has-left-rail {
   position: relative;
   background: var(--bg);
@@ -1802,6 +1802,21 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     border-color: var(--primary);
     background: var(--primary-soft);
     text-decoration: none;
+  }
+
+  body.has-left-rail .rail-credit {
+    display: block;
+    margin: 2px 0 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--muted);
+    opacity: 0.88;
+    text-align: center;
+  }
+
+  body.has-left-rail .rail-credit a {
+    color: var(--primary);
+    text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
   }
 
   body.has-left-rail .nav-right {
