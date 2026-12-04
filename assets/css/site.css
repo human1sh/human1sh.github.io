@@ -1640,10 +1640,10 @@ html[data-theme="dark"] .project-card:hover {
   }
 }
 
-/* Single seamless deep-field backdrop spanning both sidebar and main column */
+/* Single seamless sparse Hubble GOODS-N deep-field backdrop across both panels */
 body.has-left-rail {
   position: relative;
-  background: #0d1117;
+  background: var(--bg);
 }
 
 body.has-left-rail::before {
@@ -1651,30 +1651,44 @@ body.has-left-rail::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url("../bkg.webp?v=20261204c") center / cover no-repeat;
+  background: url("../bkg.webp?v=20261204g") center / cover no-repeat;
+  /* Light mode renders galaxies in cobalt sky-survey ink over clean paper */
+  filter: invert(1) sepia(1) saturate(2.4) hue-rotate(192deg) contrast(1.08);
+  opacity: 0.30;
   pointer-events: none;
 }
 
+html[data-theme="dark"] body.has-left-rail::before {
+  filter: none;
+  opacity: 0.92;
+}
+
 body.has-left-rail .site-header {
-  background: rgba(245, 246, 247, 0.82);
+  background: rgba(245, 246, 247, 0.24);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 html[data-theme="dark"] body.has-left-rail .site-header {
-  background: rgba(13, 17, 23, 0.48);
+  background: rgba(13, 17, 23, 0.34);
 }
 
 body.has-left-rail main,
 body.has-left-rail .site-footer {
-  background: rgba(245, 246, 247, 0.82);
+  background: rgba(245, 246, 247, 0.24);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 html[data-theme="dark"] body.has-left-rail main,
 html[data-theme="dark"] body.has-left-rail .site-footer {
-  background: rgba(13, 17, 23, 0.48);
+  background: rgba(13, 17, 23, 0.34);
+}
+
+body.has-left-rail .project-card,
+body.has-left-rail .note-card,
+body.has-left-rail .journey-stage {
+  background: rgba(255, 255, 255, 0.86);
 }
 
 html[data-theme="dark"] body.has-left-rail .project-card,
@@ -1692,7 +1706,7 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
     width: 366px;
     border-bottom: none;
     border-right: none;
-    background: rgba(245, 246, 247, 0.82);
+    background: rgba(245, 246, 247, 0.24);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     overflow-y: auto;
@@ -1700,7 +1714,7 @@ html[data-theme="dark"] body.has-left-rail .journey-stage {
   }
 
   html[data-theme="dark"] body.has-left-rail .site-header {
-    background: rgba(13, 17, 23, 0.48);
+    background: rgba(13, 17, 23, 0.34);
   }
 
   body.has-left-rail .header-bar.wrap {
