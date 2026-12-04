@@ -1806,9 +1806,9 @@ body.has-left-rail .project-page-head {
 
   body.has-left-rail .rail-pills {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 8px;
+    gap: 5px;
     width: 100%;
     padding-top: 6px;
     border-top: none;
@@ -1817,10 +1817,11 @@ body.has-left-rail .project-page-head {
   body.has-left-rail .rail-pill {
     display: inline-flex;
     align-items: center;
-    padding: 4px 10px;
+    padding: 3px 7px;
     font-family: var(--mono);
-    font-size: 0.74rem;
+    font-size: 0.70rem;
     font-weight: 600;
+    white-space: nowrap;
     color: var(--primary);
     background: var(--plate);
     border: 1px solid var(--line);
@@ -1838,8 +1839,9 @@ body.has-left-rail .project-page-head {
   body.has-left-rail .rail-credit {
     display: block;
     margin: 2px 0 0;
-    font-size: 0.70rem;
-    line-height: 1.45;
+    font-size: 0.62rem;
+    line-height: 1.4;
+    white-space: nowrap;
     color: var(--muted);
     opacity: 0.88;
     text-align: center;
@@ -1921,17 +1923,27 @@ body.has-left-rail .project-page-head {
 
 @media (min-width: 1120px) {
   body.has-left-rail .site-header {
-    width: 336px;
+    width: 348px;
   }
   body.has-left-rail .header-bar.wrap {
-    padding: 28px 22px 22px;
+    padding: 28px 20px 22px;
   }
   body.has-left-rail .rail-nebula {
     width: 164px;
     height: 164px;
   }
+  body.has-left-rail .rail-pills {
+    gap: 7px;
+  }
+  body.has-left-rail .rail-pill {
+    padding: 4px 9px;
+    font-size: 0.73rem;
+  }
+  body.has-left-rail .rail-credit {
+    font-size: 0.69rem;
+  }
   body.has-left-rail main,
   body.has-left-rail .site-footer {
-    margin-left: 336px;
+    margin-left: 348px;
   }
 }
