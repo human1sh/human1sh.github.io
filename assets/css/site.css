@@ -1791,8 +1791,8 @@ html[data-theme="dark"] .project-card:hover {
 
 .updates-list li {
   display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 16px;
+  grid-template-columns: 176px 1fr;
+  gap: 20px;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.95rem;
