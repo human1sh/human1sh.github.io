@@ -152,7 +152,7 @@
       <div class="axiom-panel" aria-labelledby="axiom-heading">
         <div class="axiom-head">
           <div>
-            <div class="theme-kicker" id="axiom-heading">Physical First Principles</div>
+            <div class="theme-kicker" id="axiom-heading">Physical First Principles · How I Absorb a New Domain</div>
             <blockquote class="axiom-epigraph">&ldquo;Approximation is abundant; physical invariance is what makes intelligence trustworthy.&rdquo;</blockquote>
           </div>
           <div class="axiom-controls">
@@ -163,46 +163,20 @@
         </div>
         <div class="axiom-body" id="axiom-body">
           <div class="axiom-slide is-active" data-axiom="0">
-            <div class="axiom-title">01 · Invert the Instrument Before Training the Network</div>
-            <p>Raw pixel intensities and sensor telemetry are confounded by optics, PSF diffraction, and geometry. Modeling the forward observation operator first (<a class="text-link" href="projects/create-uvit-psf/">create_UVIT_PSF</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>, <a class="text-link" href="projects/drishti/">DRISHTI</a>) eliminates systematic bias before a single weight is updated.</p>
+            <div class="axiom-title">01 · Forward Model — Invert the Instrument Before Training the Network</div>
+            <p>Strip domain jargon down to governing optics, PDEs, or stochastic processes. Because raw pixel intensities and sensor telemetry are confounded by PSF diffraction and geometry, modeling the forward observation operator first (<a class="text-link" href="projects/create-uvit-psf/">create_UVIT_PSF</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>, <a class="text-link" href="projects/drishti/">DRISHTI</a>) eliminates systematic bias before a single weight is updated.</p>
           </div>
           <div class="axiom-slide" data-axiom="1" hidden>
-            <div class="axiom-title">02 · Physical Conservation &amp; Monotonicity Supersede Raw MSE</div>
-            <p>A surrogate that predicts spontaneous battery healing or rising PM2.5 under stronger advection is scientifically invalid regardless of test R². Bounding neural residuals around analytical priors and enforcing autograd monotonicity (<a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>, <a class="text-link" href="projects/pravaah/">PRAVAAH</a>) preserves physical law.</p>
+            <div class="axiom-title">02 · Failure Audit — Out-of-Distribution Honesty Over Leaky Benchmarks</div>
+            <p>Expose where black-box models cheat on random splits, ignore noise floors, or fail under regime shift. Strict geographic macro-blocks and purged causal walk-forward holdouts (<a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="notes/non-stationary-time-series-leakage-free-validation/">Series III</a>) separate interpolation memory from physical generalization.</p>
           </div>
           <div class="axiom-slide" data-axiom="2" hidden>
-            <div class="axiom-title">03 · Out-of-Distribution Honesty Over Leaky Benchmarks</div>
-            <p>Random splits on correlated fields measure spatial or temporal interpolation memory rather than physical generalization. Strict geographic macro-blocks and purged causal walk-forward holdouts (<a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="notes/non-stationary-time-series-leakage-free-validation/">Series III</a>) expose true regime shift.</p>
+            <div class="axiom-title">03 · Constrained Baseline — Conservation &amp; Monotonicity Supersede Raw MSE</div>
+            <p>A surrogate that predicts spontaneous battery healing or rising PM2.5 under stronger advection is scientifically invalid regardless of test R². Bounding neural residuals around analytical priors and enforcing autograd monotonicity (<a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>, <a class="text-link" href="projects/pravaah/">PRAVAAH</a>) preserves physical law.</p>
           </div>
           <div class="axiom-slide" data-axiom="3" hidden>
-            <div class="axiom-title">04 · Mathematical Rigor Must Compile to Edge Silicon</div>
-            <p>First-principles derivations realize their full engineering value when deterministic, calibrated, and deployable—bridging KaTeX theory and physical priors down to quantized C++17 ONNX runtimes (<a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>, <a class="text-link" href="projects/kinetic/">KINETIC</a>).</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="stack-block" style="margin-top: 0; margin-bottom: 24px;" aria-labelledby="domain-loop-heading">
-        <h3 class="stack-heading" id="domain-loop-heading">How I Absorb a New Domain</h3>
-        <div class="journey-strip" style="margin: 0; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-          <div class="journey-stage">
-            <div class="journey-stage-step">01 · Forward Model</div>
-            <div class="journey-stage-title">Derive the Generating Process</div>
-            <p>Strip domain jargon down to governing optics, PDEs, stochastic processes, or market mechanics.</p>
-          </div>
-          <div class="journey-stage">
-            <div class="journey-stage-step">02 · Failure Audit</div>
-            <div class="journey-stage-title">Expose Leakage &amp; OOD Traps</div>
-            <p>Find where black-box models cheat on random splits, ignore noise floors, or fail under regime shift.</p>
-          </div>
-          <div class="journey-stage">
-            <div class="journey-stage-step">03 · Constrained Baseline</div>
-            <div class="journey-stage-title">Embed Invariants &amp; UQ</div>
-            <p>Benchmark analytical priors and calibrated uncertainty against ML under strict temporal/spatial splits.</p>
-          </div>
-          <div class="journey-stage">
-            <div class="journey-stage-step">04 · Production Ship</div>
-            <div class="journey-stage-title">Profile, Quantize &amp; Test</div>
-            <p>Deliver PyTorch-free C++17/ONNX runtimes, INT8 drift checks, Docker containers, and pytest CI.</p>
+            <div class="axiom-title">04 · Production Ship — Mathematical Rigor Must Compile to Edge Silicon</div>
+            <p>First-principles derivations realize their full engineering value when deterministic, calibrated, and deployable—delivering PyTorch-free C++17 ONNX runtimes, INT8 drift audits, Docker containers, and pytest CI (<a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>, <a class="text-link" href="projects/kinetic/">KINETIC</a>).</p>
           </div>
         </div>
       </div>
