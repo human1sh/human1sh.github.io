@@ -942,17 +942,48 @@ html[data-theme="dark"] .button:hover {
 
 .axiom-title {
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: 0.94rem;
   color: var(--ink);
   margin-bottom: 6px;
+  line-height: 1.3;
 }
 
-.axiom-slide p,
+.axiom-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.axiom-node {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg, transparent);
+}
+
+.axiom-node .layer-step {
+  margin-bottom: 4px;
+}
+
+.axiom-node p,
 .layer-view p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.96rem;
-  line-height: 1.62;
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .axiom-flow {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .axiom-flow .layer-arrow {
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
 }
 
 .layer-view .tag-row {

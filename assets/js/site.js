@@ -213,25 +213,7 @@
       fetchCount();
     }
   }
-  // 9. Physical First Principles carousel & 4-Layer Architecture tabs
-  const axiomSlides = Array.from(document.querySelectorAll(".axiom-slide[data-axiom]"));
-  const axiomCounter = document.getElementById("axiom-counter");
-  const axiomPrev = document.getElementById("axiom-prev");
-  const axiomNext = document.getElementById("axiom-next");
-  if (axiomSlides.length && axiomCounter && axiomPrev && axiomNext) {
-    let idx = 0;
-    const showAxiom = (nextIdx) => {
-      idx = (nextIdx + axiomSlides.length) % axiomSlides.length;
-      axiomSlides.forEach((s, i) => {
-        s.hidden = i !== idx;
-        s.classList.toggle("is-active", i === idx);
-      });
-      axiomCounter.textContent = `Principle ${idx + 1} of ${axiomSlides.length}`;
-    };
-    axiomPrev.addEventListener("click", () => showAxiom(idx - 1));
-    axiomNext.addEventListener("click", () => showAxiom(idx + 1));
-  }
-
+  // 9. 4-Layer Architecture tabs
   const layerTabs = Array.from(document.querySelectorAll(".layer-tabs [data-layer]"));
   const layerViews = Array.from(document.querySelectorAll(".layer-views .layer-view[data-layer]"));
   if (layerTabs.length && layerViews.length) {
