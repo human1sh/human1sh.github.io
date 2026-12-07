@@ -188,7 +188,7 @@
     };
 
     const cachedNum = localStorage.getItem("hb-visitor-num");
-    if (cachedNum) {
+    if (cachedNum && cachedNum !== "0") {
       renderVisitorNum(cachedNum);
     } else {
       const fetchCount = () => {
@@ -198,7 +198,9 @@
             if (!res.ok) return;
             const data = await res.json();
             const raw = data && (data.count_unique ?? data.count);
-            const count = raw !== undefined && raw !== null ? String(raw).trim() : "";
+            const rawStr = raw !== undefined && raw !== null ? String(raw).trim() : "";
+            const parsed = Number(rawStr.replace(/,/g, ""));
+            const count = rawStr && Number.isFinite(parsed) && parsed < 1 ? "1" : rawStr;
             if (count) {
               localStorage.setItem("hb-visitor-num", count);
               renderVisitorNum(count);
