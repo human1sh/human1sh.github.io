@@ -149,6 +149,38 @@
         <h2 id="projects-heading">Research &amp; Engineering Projects</h2>
       </div>
 
+      <div class="axiom-panel" aria-labelledby="axiom-heading">
+        <div class="axiom-head">
+          <div>
+            <div class="theme-kicker" id="axiom-heading">Physical First Principles</div>
+            <blockquote class="axiom-epigraph">&ldquo;Approximation is abundant; physical invariance is what makes intelligence trustworthy.&rdquo;</blockquote>
+          </div>
+          <div class="axiom-controls">
+            <span class="axiom-counter" id="axiom-counter">Principle 1 of 4</span>
+            <button class="filter-btn" id="axiom-prev" type="button" aria-label="Previous principle">← Prev</button>
+            <button class="filter-btn" id="axiom-next" type="button" aria-label="Next principle">Next →</button>
+          </div>
+        </div>
+        <div class="axiom-body" id="axiom-body">
+          <div class="axiom-slide is-active" data-axiom="0">
+            <div class="axiom-title">01 · Invert the Instrument Before Training the Network</div>
+            <p>Raw pixel intensities and sensor telemetry are confounded by optics, PSF diffraction, and geometry. Modeling the forward observation operator first (<a class="text-link" href="projects/create-uvit-psf/">create_UVIT_PSF</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>, <a class="text-link" href="projects/drishti/">DRISHTI</a>) eliminates systematic bias before a single weight is updated.</p>
+          </div>
+          <div class="axiom-slide" data-axiom="1" hidden>
+            <div class="axiom-title">02 · Physical Conservation &amp; Monotonicity Supersede Raw MSE</div>
+            <p>A surrogate that predicts spontaneous battery healing or rising PM2.5 under stronger advection is scientifically invalid regardless of test R². Bounding neural residuals around analytical priors and enforcing autograd monotonicity (<a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>, <a class="text-link" href="projects/pravaah/">PRAVAAH</a>) preserves physical law.</p>
+          </div>
+          <div class="axiom-slide" data-axiom="2" hidden>
+            <div class="axiom-title">03 · Out-of-Distribution Honesty Over Leaky Benchmarks</div>
+            <p>Random splits on correlated fields measure spatial or temporal interpolation memory rather than physical generalization. Strict geographic macro-blocks and purged causal walk-forward holdouts (<a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="notes/non-stationary-time-series-leakage-free-validation/">Series III</a>) expose true regime shift.</p>
+          </div>
+          <div class="axiom-slide" data-axiom="3" hidden>
+            <div class="axiom-title">04 · Mathematical Rigor Must Compile to Edge Silicon</div>
+            <p>First-principles derivations realize their full engineering value when deterministic, calibrated, and deployable—bridging KaTeX theory and physical priors down to quantized C++17 ONNX runtimes (<a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>, <a class="text-link" href="projects/kinetic/">KINETIC</a>).</p>
+          </div>
+        </div>
+      </div>
+
       <div class="stack-block" style="margin-top: 0; margin-bottom: 24px;" aria-labelledby="domain-loop-heading">
         <h3 class="stack-heading" id="domain-loop-heading">How I Absorb a New Domain</h3>
         <div class="journey-strip" style="margin: 0; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
@@ -175,7 +207,7 @@
         </div>
       </div>
 
-      <p style="margin: 0 0 14px; font-size: 0.96rem; color: var(--muted);">Ordered reverse-chronologically (2026 → 2021) — click any card for its full story and outcomes.</p>
+      <p style="margin: 0 0 14px; font-size: 0.96rem; color: var(--muted);">Ordered chronologically by origin and motivation (2021 → 2026) — click any card for its full story and outcomes.</p>
 
       <div class="filter-bar" data-target=".project-card[data-cats]" role="group" aria-label="Filter projects by domain">
         <button class="filter-btn is-active" type="button" data-filter="all">All (9)</button>
@@ -487,8 +519,37 @@
     <section class="home-section wrap" id="toolkit" aria-labelledby="transfer-heading">
       <div class="home-heading">
         <h2 id="transfer-heading">Universal Mathematical Toolkit → Allied Industries</h2>
+        <p>Four layers connecting governing physical equations to deterministic C++17 edge execution.</p>
       </div>
-      <div class="stack-block" style="margin-top: 0;">
+
+      <div class="layers-panel" aria-label="Four-Layer Physics-to-Production Architecture">
+        <div class="filter-bar layer-tabs" role="tablist" aria-label="System Architecture Layers" style="margin-bottom: 14px;">
+          <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-layer="0">01 · Forward Physics &amp; Geometry</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-layer="1">02 · Constrained Learning &amp; UQ</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-layer="2">03 · Leak-Free OOD Audits</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-layer="3">04 · C++17 &amp; ONNX Edge Systems</button>
+        </div>
+        <div class="layer-views">
+          <div class="layer-view is-active" data-layer="0">
+            <p><strong>Governing Operators &amp; Spatial Truth:</strong> Diffraction PSF modeling, radiative transfer, Lommel–Seeliger photometry, Doppler-azimuth SAR kinematics, 2D FFT co-registration, and computational geometry primitives (AABBs, plane sweep, Voronoi–Delaunay meshes, <em>C</em><sup>2</sup> splines).</p>
+            <div class="tag-row"><span class="tag">Fourier Optics</span><span class="tag">Radiative Transfer</span><span class="tag">Series I &amp; IV</span><span class="tag">create_UVIT_PSF · VISTAR</span></div>
+          </div>
+          <div class="layer-view" data-layer="1" hidden>
+            <p><strong>Hybrid Surrogates &amp; Calibrated Uncertainty:</strong> Embedding Arrhenius degradation, advection–dilution priors, and unrolled Richardson–Lucy steps inside bounded neural residuals, with autograd derivative bounds (∂y/∂x ≤ 0), D4 equivariance, and ECE calibration.</p>
+            <div class="tag-row"><span class="tag">PINNs</span><span class="tag">Autograd Bounds</span><span class="tag">D4 Equivariance</span><span class="tag">CELL-PINN · PRAVAAH · KINETIC</span></div>
+          </div>
+          <div class="layer-view" data-layer="2" hidden>
+            <p><strong>Non-Stationary &amp; Spatial Generalization:</strong> Replacing deceptive random splits with 5 × 5 spatial macro-blocks, purged walk-forward temporal holdouts, unseen-instrument transfer tests, and statistical multiple-testing discipline.</p>
+            <div class="tag-row"><span class="tag">5×5 Geo-Blocks</span><span class="tag">Walk-Forward OOD</span><span class="tag">Zero-Shot Transfer</span><span class="tag">RADAR-HSI · PRAVAAH · Series III</span></div>
+          </div>
+          <div class="layer-view" data-layer="3" hidden>
+            <p><strong>Deterministic Production Execution:</strong> Stripping training-framework overhead via PyTorch-free C++17 ONNX Runtime engines, INT8 quantization with drift audits, FastAPI/Docker microservices, and automated pytest physics suites.</p>
+            <div class="tag-row"><span class="tag">C++17 ONNX Runtime</span><span class="tag">INT8 Quantization</span><span class="tag">FastAPI · Docker</span><span class="tag">CELL-PINN · DRISHTI · KINETIC</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-block" style="margin-top: 22px;">
         <div class="stack-table" style="margin-top: 0;">
           <div class="stack-row">
             <div class="stack-label">Earth Observation, Space &amp; Defence ISR</div>
