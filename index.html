@@ -506,11 +506,26 @@
       </div>
 
       <div class="layers-panel" aria-label="Four-Layer Physics-to-Production Architecture">
-        <div class="filter-bar layer-tabs" role="tablist" aria-label="System Architecture Layers" style="margin-bottom: 14px;">
-          <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-layer="0">01 · Forward Physics &amp; Geometry</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-layer="1">02 · Constrained Learning &amp; UQ</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-layer="2">03 · Leak-Free OOD Audits</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-layer="3">04 · C++17 &amp; ONNX Edge Systems</button>
+        <div class="layer-tabs layer-flow" role="tablist" aria-label="System Architecture Flowchart">
+          <button class="layer-node is-active" type="button" role="tab" aria-selected="true" data-layer="0">
+            <span class="layer-step">01</span>
+            <span class="layer-name">Forward Physics &amp; Geometry</span>
+          </button>
+          <span class="layer-arrow" aria-hidden="true">→</span>
+          <button class="layer-node" type="button" role="tab" aria-selected="false" data-layer="1">
+            <span class="layer-step">02</span>
+            <span class="layer-name">Constrained Learning &amp; UQ</span>
+          </button>
+          <span class="layer-arrow" aria-hidden="true">→</span>
+          <button class="layer-node" type="button" role="tab" aria-selected="false" data-layer="2">
+            <span class="layer-step">03</span>
+            <span class="layer-name">Leak-Free OOD Audits</span>
+          </button>
+          <span class="layer-arrow" aria-hidden="true">→</span>
+          <button class="layer-node" type="button" role="tab" aria-selected="false" data-layer="3">
+            <span class="layer-step">04</span>
+            <span class="layer-name">C++17 &amp; ONNX Edge Systems</span>
+          </button>
         </div>
         <div class="layer-views">
           <div class="layer-view is-active" data-layer="0">
