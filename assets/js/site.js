@@ -213,24 +213,4 @@
       fetchCount();
     }
   }
-  // 9. 4-Layer Architecture tabs
-  const layerTabs = Array.from(document.querySelectorAll(".layer-tabs [data-layer]"));
-  const layerViews = Array.from(document.querySelectorAll(".layer-views .layer-view[data-layer]"));
-  if (layerTabs.length && layerViews.length) {
-    layerTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.dataset.layer;
-        layerTabs.forEach((t) => {
-          const active = t.dataset.layer === target;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        layerViews.forEach((v) => {
-          const active = v.dataset.layer === target;
-          v.hidden = !active;
-          v.classList.toggle("is-active", active);
-        });
-      });
-    });
-  }
 })();
