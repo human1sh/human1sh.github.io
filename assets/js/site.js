@@ -166,4 +166,49 @@
       }
     });
   }
+
+  // 8. Independent viewer tracking + "You are user number XX" footer badge (GoatCounter)
+  const GOATCOUNTER_SITE = "human1sh";
+  const footerRow = document.querySelector(".site-footer .footer-row");
+
+  const gcScript = document.createElement("script");
+  gcScript.async = true;
+  gcScript.src = "https://gc.zgo.at/count.js";
+  gcScript.dataset.goatcounter = `https://${GOATCOUNTER_SITE}.goatcounter.com/count`;
+  document.head.appendChild(gcScript);
+
+  if (footerRow) {
+    const badge = document.createElement("span");
+    badge.className = "viewer-counter";
+    badge.id = "viewer-counter";
+    footerRow.appendChild(badge);
+
+    const renderVisitorNum = (num) => {
+      if (num) badge.textContent = `You are user number ${num}`;
+    };
+
+    const cachedNum = localStorage.getItem("hb-visitor-num");
+    if (cachedNum) {
+      renderVisitorNum(cachedNum);
+    } else {
+      const fetchCount = () => {
+        setTimeout(async () => {
+          try {
+            const res = await fetch(`https://${GOATCOUNTER_SITE}.goatcounter.com/counter/TOTAL.json`);
+            if (!res.ok) return;
+            const data = await res.json();
+            const raw = data && (data.count_unique ?? data.count);
+            const count = raw !== undefined && raw !== null ? String(raw).trim() : "";
+            if (count) {
+              localStorage.setItem("hb-visitor-num", count);
+              renderVisitorNum(count);
+            }
+          } catch {
+            // Silently ignore if offline, adblocked, or counter endpoint not enabled yet
+          }
+        }, 700);
+      };
+      gcScript.addEventListener("load", fetchCount, { once: true });
+    }
+  }
 })();
