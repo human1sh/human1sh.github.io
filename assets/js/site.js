@@ -208,9 +208,9 @@
           } catch {
             // Silently ignore if offline, adblocked, or counter endpoint not enabled yet
           }
-        }, 700);
+        }, 800);
       };
-      gcScript.addEventListener("load", fetchCount, { once: true });
+      fetchCount();
     }
   }
 })();
