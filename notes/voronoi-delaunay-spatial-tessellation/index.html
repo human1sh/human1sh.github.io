@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <title>Series IV, Part 2: Voronoi Diagrams, Delaunay Triangulations &amp; Catalog Binning · Himanshu Bhisikar</title>
+  <meta name="description" content="Distilled from the ACM Winter School on Geometric Algorithms: empty-circle duality between Voronoi diagrams and Delaunay triangulations, O(n log n) construction, maximum-clearance rover corridors, and adaptive spatial binning." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20261204k" />
+  <script defer src="../../assets/js/site.js?v=20261204i"></script>
+</head>
+<body class="has-left-rail">
+  <header class="site-header" id="site-header">
+    <div class="header-bar wrap">
+      <a class="identity" href="../../#about">
+        <span class="identity-brand">
+          <span class="identity-mark" aria-hidden="true">hb.</span>
+          <span>human1sh</span>
+        </span>
+        <span class="identity-sub">Physicist &amp; ML Scientist</span>
+      </a>
+
+      <div class="rail-nebula">
+        <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
+      </div>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#updates" data-section="updates">Updates</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#toolkit" data-section="toolkit">Toolkit &amp; Stack</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#notes" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="rail-pills" aria-label="Quick links">
+          <a class="rail-pill" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="rail-pill" href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="rail-pill" href="mailto:himanshubhisikar@gmail.com">Email</a>
+        </div>
+
+        <p class="rail-credit">
+          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
+        </p>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series IV · Computational Geometry &amp; Spatial Algorithms · Part 2</div>
+        <h1 class="project-page-title">Voronoi Diagrams, Delaunay Triangulations &amp; Catalog Binning</h1>
+        <p class="project-page-subtitle">
+          How nearest-neighbor partitioning and its empty-circle Delaunay dual unify terrain meshing, maximum-clearance autonomous routing, and adaptive astronomical SNR binning in $\mathcal{O}(n \log n)$ time.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: CS / Applied Math</span>
+          <span class="tag">Voronoi &amp; Delaunay</span>
+          <span class="tag">Empty-Circle Dual</span>
+          <span class="tag">Clearance &amp; Binning</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <article class="readme-body">
+          <h2>1. Voronoi Cells &amp; The Nearest-Neighbor Partition</h2>
+          <p>
+            Given $n$ generator sites $P = \{p_1, \dots, p_n\} \subset \mathbb{R}^2$, the <strong>Voronoi cell</strong> $\mathcal{V}(p_i)$ consists of every point closer to $p_i$ than to any other site:
+          </p>
+          $$\mathcal{V}(p_i) = \left\{ x \in \mathbb{R}^2 : \|x - p_i\|_2 \le \|x - p_j\|_2 \;\;\forall j \neq i \right\}$$
+          <p>
+            Each cell is an intersection of $n - 1$ closed half-planes, hence convex. Every Voronoi edge lies on the perpendicular bisector of two adjacent sites, and every Voronoi vertex is the circumcenter of three sites—equidistant from all three with no other site strictly inside the circumcircle. By Euler's formula on planar graphs, the entire diagram has $\le 2n - 5$ vertices and $\le 3n - 6$ edges, and Fortune's sweep-line builds it in optimal $\mathcal{O}(n \log n)$ time.
+          </p>
+
+          <h2>2. Delaunay Triangulation &amp; The Empty-Circle Theorem</h2>
+          <p>
+            Connecting every pair of sites whose Voronoi cells share an edge produces the <strong>Delaunay triangulation</strong> $\mathcal{DT}(P)$. Its defining invariant is the <strong>empty-circle property</strong>: a triangle $\triangle(p_i, p_j, p_k)$ belongs to $\mathcal{DT}(P)$ if and only if its circumcircle contains no other site in its interior—equivalently tested by the $4 \times 4$ determinant:
+          </p>
+          $$\mathrm{inCircle}(a, b, c, d) = \det \begin{pmatrix} a_x & a_y & a_x^2 + a_y^2 & 1 \\ b_x & b_y & b_x^2 + b_y^2 & 1 \\ c_x & c_y & c_x^2 + c_y^2 & 1 \\ d_x & d_y & d_x^2 + d_y^2 & 1 \end{pmatrix} > 0$$
+          <p>
+            Among all triangulations of $P$, $\mathcal{DT}(P)$ <strong>maximizes the minimum interior angle</strong>, preventing skinny sliver triangles that blow up finite-element stiffness matrices and DEM terrain gradients. Moreover, the Euclidean Minimum Spanning Tree (EMST) and nearest-neighbor graph of $P$ are always subgraphs of $\mathcal{DT}(P)$.
+          </p>
+
+          <h2>3. Maximum-Clearance Paths &amp; Adaptive Spatial Binning</h2>
+          <p>
+            Two direct applications fall out of Voronoi–Delaunay duality:
+          </p>
+          <ul>
+            <li><strong>Maximum-Clearance Robotics Corridors:</strong> Because every point on a Voronoi edge is equidistant from its two nearest obstacles, routing along the Voronoi skeleton of detected hazards maximizes minimum obstacle clearance before local smoothing.</li>
+            <li><strong>Adaptive Voronoi Binning (Cappellari &amp; Copin):</strong> In low-SNR IFU spectroscopy and outer-disk galaxy photometry, aggregating pixels into Voronoi cells until each bin reaches target $\mathrm{S/N} \approx \text{const}$ preserves maximal spatial resolution in bright cores while pooling noise cleanly in faint outskirts.</li>
+          </ul>
+
+<pre><code>import numpy as np
+from scipy.spatial import Delaunay, Voronoi
+
+pts = np.array([[0.1, 0.2], [0.8, 0.3], [0.4, 0.9], [0.6, 0.6], [0.2, 0.7]])
+tri = Delaunay(pts)   # Empty-circle mesh for terrain / FEM interpolation
+vor = Voronoi(pts)    # Bisector skeleton for max-clearance corridors &amp; binning</code></pre>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Lunar Navigation, Geospatial Audits &amp; Astrophysics</div>
+            <p>
+              • <strong><a href="../../projects/drishti/">DRISHTI</a> (Polar Rover Routing):</strong> Voronoi bisectors between hazard basins define natural high-clearance corridors, while Delaunay triangulation over sparse TMC-2 elevation samples avoids sliver-induced slope spikes.<br>
+              • <strong><a href="../../projects/vistar/">VISTAR</a> &amp; <a href="../../projects/pravaah/">PRAVAAH</a>:</strong> Voronoi (Thiessen) polygons partition sparse station/pond networks for area-weighted auditing without arbitrary grid bias.<br>
+              • <strong>IFU &amp; UV Outer-Disk Astronomy:</strong> Connects directly to <a href="../integral-field-spectroscopy-interferometry/">Series I Part 6 (IFU Cubes)</a> for SNR-balanced spatial binning.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../convex-hulls-plane-sweep-spatial-indexing/">← Part 1: Convex Hulls &amp; Plane Sweep</a>
+            <a href="../nurbs-splines-trajectory-smoothing/">Next: Part 3 — Bézier, B-Splines &amp; NURBS →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

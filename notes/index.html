@@ -91,10 +91,11 @@
 
     <section class="home-section wrap" aria-label="Published Subject Modules">
       <div class="filter-bar" data-target=".note-card[data-cats]" role="group" aria-label="Filter notes by subject track">
-        <button class="filter-btn is-active" type="button" data-filter="all">All Notes (11)</button>
+        <button class="filter-btn is-active" type="button" data-filter="all">All Notes (14)</button>
         <button class="filter-btn" type="button" data-filter="series1">Imaging &amp; Inverse Physics (6)</button>
         <button class="filter-btn" type="button" data-filter="series2">Scientific ML &amp; Bayes (3)</button>
         <button class="filter-btn" type="button" data-filter="series3">Time-Series &amp; SDEs (2)</button>
+        <button class="filter-btn" type="button" data-filter="series4">Computational Geometry &amp; Splines (3)</button>
       </div>
 
       <div class="notes-grid">
@@ -311,12 +312,76 @@
           </div>
         </article>
 
+        <!-- SERIES IV: COMPUTATIONAL GEOMETRY & SPATIAL ALGORITHMS (3/3) -->
+        <article class="note-card" data-cats="series4">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Published · Computational Geometry · Part 1</span>
+              <span class="note-meta">Hulls &amp; Sweep · ~12 min</span>
+            </div>
+            <h3><a href="convex-hulls-plane-sweep-spatial-indexing/">Convex Hulls, Plane Sweep &amp; Spatial Indexing</a></h3>
+            <p>
+              Orientation predicates, $\mathcal{O}(n \log n)$ monotone-chain convex hulls, output-sensitive Bentley–Ottmann plane sweep, and AABB / interval-tree culling for geospatial tiles and obstacle avoidance.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Convex Hull</span>
+              <span class="tag">Plane Sweep</span>
+              <span class="tag">AABBs</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <a class="project-story-link" href="convex-hulls-plane-sweep-spatial-indexing/">Read Part 1 →</a>
+          </div>
+        </article>
+
+        <article class="note-card" data-cats="series4">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Published · Computational Geometry · Part 2</span>
+              <span class="note-meta">Voronoi &amp; Delaunay · ~13 min</span>
+            </div>
+            <h3><a href="voronoi-delaunay-spatial-tessellation/">Voronoi Diagrams, Delaunay Triangulations &amp; Catalog Binning</a></h3>
+            <p>
+              Empty-circle Voronoi–Delaunay duality, max-min angle meshes for DEM slope stability, maximum-clearance robotics corridors, and adaptive Voronoi SNR binning.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Voronoi</span>
+              <span class="tag">Delaunay</span>
+              <span class="tag">Clearance</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <a class="project-story-link" href="voronoi-delaunay-spatial-tessellation/">Read Part 2 →</a>
+          </div>
+        </article>
+
+        <article class="note-card" data-cats="series4">
+          <div>
+            <div class="note-top">
+              <span class="archive-badge">Published · Computational Geometry · Part 3</span>
+              <span class="note-meta">Splines &amp; NURBS · ~12 min</span>
+            </div>
+            <h3><a href="nurbs-splines-trajectory-smoothing/">Bézier Curves, B-Splines &amp; NURBS Trajectory Smoothing</a></h3>
+            <p>
+              Bernstein convex-hull guarantees, Cox–de Boor B-spline recursion, rational NURBS weights, and $C^2$ curvature-bounded smoothing for rover paths and Manim vector graphics.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Bézier</span>
+              <span class="tag">B-Splines</span>
+              <span class="tag">NURBS</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <a class="project-story-link" href="nurbs-splines-trajectory-smoothing/">Read Part 3 →</a>
+          </div>
+        </article>
+
       </div>
 
       <div class="callout-bridge" style="margin-top: 40px;">
-        <div class="callout-bridge-title">From Astrophysics Notes to Applied EO &amp; Scientific ML</div>
+        <div class="callout-bridge-title">From Astrophysics &amp; Geometry Notes to Applied EO &amp; Scientific ML</div>
         <p>
-          These eleven guides document the exact mathematical bridge behind my 2026 engineering systems: PSF calibration and multi-band photometry carry into <a href="../projects/vistar/"><code>VISTAR</code></a> and <a href="../projects/radar-hsi/"><code>RADAR-HSI</code></a>, while Bayesian SED inverse modeling, D4 uncertainty, and autograd physical priors carry directly into <a href="../projects/drishti/"><code>DRISHTI</code></a>, <a href="../projects/cell-pinn/"><code>CELL-PINN</code></a>, and <a href="../projects/pravaah/"><code>PRAVAAH</code></a>.
+          These fourteen guides document the exact mathematical bridge behind my 2026 engineering systems: PSF calibration, plane-sweep spatial indexing, and multi-band photometry carry into <a href="../projects/vistar/"><code>VISTAR</code></a> and <a href="../projects/radar-hsi/"><code>RADAR-HSI</code></a>, while Bayesian inverse modeling, Voronoi/Delaunay geometry, B-spline smoothing, and autograd physical priors carry directly into <a href="../projects/drishti/"><code>DRISHTI</code></a>, <a href="../projects/cell-pinn/"><code>CELL-PINN</code></a>, and <a href="../projects/pravaah/"><code>PRAVAAH</code></a>.
         </p>
       </div>
     </section>

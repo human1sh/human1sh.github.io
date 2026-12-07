@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <title>Series IV, Part 1: Convex Hulls, Plane Sweep &amp; Spatial Indexing · Himanshu Bhisikar</title>
+  <meta name="description" content="Distilled from the ACM Winter School on Geometric Algorithms (IISER Pune × Dassault Systèmes): Andrew's monotone chain convex hull, Bentley-Ottmann plane sweep, AABBs, and interval trees for geospatial polygons and obstacle culling." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20261204k" />
+  <script defer src="../../assets/js/site.js?v=20261204i"></script>
+</head>
+<body class="has-left-rail">
+  <header class="site-header" id="site-header">
+    <div class="header-bar wrap">
+      <a class="identity" href="../../#about">
+        <span class="identity-brand">
+          <span class="identity-mark" aria-hidden="true">hb.</span>
+          <span>human1sh</span>
+        </span>
+        <span class="identity-sub">Physicist &amp; ML Scientist</span>
+      </a>
+
+      <div class="rail-nebula">
+        <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
+      </div>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#updates" data-section="updates">Updates</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#toolkit" data-section="toolkit">Toolkit &amp; Stack</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#notes" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="rail-pills" aria-label="Quick links">
+          <a class="rail-pill" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="rail-pill" href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="rail-pill" href="mailto:himanshubhisikar@gmail.com">Email</a>
+        </div>
+
+        <p class="rail-credit">
+          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
+        </p>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series IV · Computational Geometry &amp; Spatial Algorithms · Part 1</div>
+        <h1 class="project-page-title">Convex Hulls, Plane Sweep &amp; Spatial Indexing</h1>
+        <p class="project-page-subtitle">
+          Distilled from the ACM Winter School on Geometric Algorithms (IISER Pune × Dassault Systèmes): orientation predicates, $\mathcal{O}(n \log n)$ convex hulls, output-sensitive plane-sweep intersections, and AABB / interval-tree spatial queries for Earth Observation and robotics.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: CS / Applied Math</span>
+          <span class="tag">Convex Hulls</span>
+          <span class="tag">Plane Sweep</span>
+          <span class="tag">AABBs &amp; Interval Trees</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <article class="readme-body">
+          <h2>1. Orientation Predicates &amp; Andrew's Monotone Chain Convex Hull</h2>
+          <p>
+            Almost every planar geometric algorithm rests on a single robust primitive—the signed area (2D cross product) of an ordered triple $(p, q, r)$:
+          </p>
+          $$\mathrm{orient}(p, q, r) = (q_x - p_x)(r_y - p_y) - (q_y - p_y)(r_x - p_x)$$
+          <p>
+            When $\mathrm{orient}(p, q, r) &gt; 0$, the turn $p \to q \to r$ is strictly counter-clockwise; when $&lt; 0$, clockwise; when $= 0$, collinear. Sorting $n$ points lexicographically by $(x, y)$ in $\mathcal{O}(n \log n)$ and maintaining a stack for the lower and upper hulls (popping whenever the last two edges fail to make a strict left turn) constructs the <strong>convex hull</strong> $\mathrm{conv}(P)$ in $\mathcal{O}(n \log n)$ time and $\mathcal{O}(n)$ space without floating-point polar-angle sorting instabilities.
+          </p>
+
+          <h2>2. Plane Sweep &amp; Output-Sensitive Segment Intersections</h2>
+          <p>
+            Testing $n$ map polygons or satellite footprint edges pairwise takes $\mathcal{O}(n^2)$ time—prohibitive on dense vector layers. <strong>Bentley–Ottmann plane sweep</strong> sweeps a vertical line $x = x_s$ from left to right across sorted segment endpoints (an event queue $\mathcal{Q}$) while maintaining active segments ordered by $y$-coordinate at $x_s$ in a balanced search tree (sweep-line status $\mathcal{T}$).
+          </p>
+          <p>
+            Because two segments can only intersect if they become adjacent in $\mathcal{T}$ at some event, we only test neighboring pairs whenever a segment is inserted, deleted, or swapped—reducing intersection finding from $\mathcal{O}(n^2)$ to output-sensitive $\mathcal{O}\big((n + k)\log n\big)$ where $k$ is the actual number of intersections.
+          </p>
+
+          <h2>3. Broad-Phase AABBs &amp; Interval Trees</h2>
+          <p>
+            Before running exact polygon intersections or terrain collision checks, every geometry $G_i$ is wrapped in its tightest <strong>Axis-Aligned Bounding Box (AABB)</strong> $[x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}]$. Two geometries cannot intersect unless their $x$- and $y$-intervals overlap simultaneously—an $\mathcal{O}(1)$ separating-axis check that rejects &gt;95% of non-colliding pairs.
+          </p>
+          <p>
+            Querying all intervals overlapping a point $q_x$ or window $[a, b]$ across $n$ objects uses a centered <strong>Interval Tree</strong>: storing intervals straddling the median $x_{\text{mid}}$ sorted by left and right endpoints yields $\mathcal{O}(n \log n)$ build time, $\mathcal{O}(n)$ space, and $\mathcal{O}(\log n + k)$ query time.
+          </p>
+
+<pre><code>def orient(p, q, r):
+    return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+
+def monotone_chain_hull(points):
+    """O(n log n) Andrew's monotone chain convex hull."""
+    pts = sorted(set(points))
+    if len(pts) <= 2:
+        return pts
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and orient(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and orient(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]</code></pre>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Earth Observation &amp; Autonomous Perception</div>
+            <p>
+              • <strong><a href="../../projects/vistar/">VISTAR</a> (Cartosat-3 Water Basins):</strong> Wrapping OpenStreetMap pond polygons in AABBs and testing spatial tile intersections before raster masking prevents train/val leakage across $5 \times 5$ geographic macro-blocks.<br>
+              • <strong><a href="../../projects/drishti/">DRISHTI</a> (Lunar Rover Autonomy):</strong> Broad-phase AABB hazard culling around detected craters and boulders prunes candidate A* transitions in $\mathcal{O}(1)$ per cell before computing exact slope clearance.<br>
+              • <strong><a href="../../projects/radar-hsi/">RADAR-HSI</a>:</strong> Convex-hull footprint intersections isolate overlapping SAR (EOS-04) and optical (OCM-3) swaths prior to spectral unmixing.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../">← All Notes</a>
+            <a href="../voronoi-delaunay-spatial-tessellation/">Next: Part 2 — Voronoi, Delaunay &amp; Catalog Binning →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

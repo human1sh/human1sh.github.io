@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <title>Series IV, Part 3: Bézier Curves, B-Splines &amp; NURBS Trajectory Smoothing · Himanshu Bhisikar</title>
+  <meta name="description" content="Distilled from the ACM Winter School on Geometric Algorithms (Dassault Systèmes NURBS sessions): De Casteljau's algorithm, Cox-de Boor B-spline recursion, rational NURBS weights, curvature bounds, and Manim / rover path smoothing." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20261204k" />
+  <script defer src="../../assets/js/site.js?v=20261204i"></script>
+</head>
+<body class="has-left-rail">
+  <header class="site-header" id="site-header">
+    <div class="header-bar wrap">
+      <a class="identity" href="../../#about">
+        <span class="identity-brand">
+          <span class="identity-mark" aria-hidden="true">hb.</span>
+          <span>human1sh</span>
+        </span>
+        <span class="identity-sub">Physicist &amp; ML Scientist</span>
+      </a>
+
+      <div class="rail-nebula">
+        <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
+      </div>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="../../#about" data-section="about">About</a>
+          <a href="../../#updates" data-section="updates">Updates</a>
+          <a href="../../#projects" data-section="projects">Projects</a>
+          <a href="../../#appointments" data-section="appointments">Experience</a>
+          <a href="../../#toolkit" data-section="toolkit">Toolkit &amp; Stack</a>
+          <a href="../../#publications" data-section="publications">Publications</a>
+          <a href="../../#notes" data-section="notes" class="is-active">Notes</a>
+          <a href="../../#contact" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="rail-pills" aria-label="Quick links">
+          <a class="rail-pill" href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="rail-pill" href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="rail-pill" href="mailto:himanshubhisikar@gmail.com">Email</a>
+        </div>
+
+        <p class="rail-credit">
+          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
+        </p>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-page-head">
+      <div class="wrap">
+        <a class="project-crumb" href="../">← Back to All Notes</a>
+        <div class="theme-kicker">Series IV · Computational Geometry &amp; Spatial Algorithms · Part 3</div>
+        <h1 class="project-page-title">Bézier Curves, B-Splines &amp; NURBS Trajectory Smoothing</h1>
+        <p class="project-page-subtitle">
+          From De Casteljau's convex-hull property to Cox–de Boor B-splines and rational NURBS weights: turning jagged grid-search waypoints into $C^2$-continuous, curvature-bounded paths and exact vector graphics.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Level: CS / Robotics / CAD</span>
+          <span class="tag">Bézier &amp; B-Splines</span>
+          <span class="tag">NURBS</span>
+          <span class="tag">C² Path Smoothing</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-story-wrap">
+      <div class="wrap">
+        <article class="readme-body">
+          <h2>1. Bézier Curves &amp; The Convex-Hull Safety Guarantee</h2>
+          <p>
+            A degree-$n$ Bézier curve with control points $\{P_0, \dots, P_n\}$ is a weighted combination using Bernstein basis polynomials $B_{i,n}(u) = \binom{n}{i} u^i (1 - u)^{n-i}$ for $u \in [0, 1]$:
+          </p>
+          $$\mathbf{C}(u) = \sum_{i=0}^{n} B_{i,n}(u)\,\mathbf{P}_i, \qquad \sum_{i=0}^{n} B_{i,n}(u) = 1,\;\; B_{i,n}(u) \ge 0$$
+          <p>
+            Because the weights are non-negative and sum to $1$, every point $\mathbf{C}(u)$ lies strictly inside the <strong>convex hull</strong> $\mathrm{conv}(\{\mathbf{P}_i\})$ (linking directly back to Part 1). In path planning, if the control polygon's convex hull clears an obstacle AABB, the entire smooth trajectory is guaranteed collision-free.
+          </p>
+
+          <h2>2. B-Splines &amp; Cox–de Boor Local Support</h2>
+          <p>
+            High-degree Bézier curves suffer from global coupling—moving one control point shifts the entire curve. <strong>B-splines</strong> fix this by defining piecewise degree-$p$ polynomials over a non-decreasing knot vector $U = \{u_0, \dots, u_m\}$ via the <strong>Cox–de Boor recursion</strong>:
+          </p>
+          $$N_{i,0}(u) = \begin{cases} 1 & u_i \le u &lt; u_{i+1} \\ 0 & \text{otherwise} \end{cases}, \qquad N_{i,p}(u) = \frac{u - u_i}{u_{i+p} - u_i} N_{i,p-1}(u) + \frac{u_{i+p+1} - u}{u_{i+p+1} - u_{i+1}} N_{i+1,p-1}(u)$$
+          <p>
+            Each control point $\mathbf{P}_i$ influences only $p + 1$ knot spans (<strong>local support</strong>), and cubic B-splines ($p = 3$) automatically maintain $C^2$ continuity—eliminating steering-curvature discontinuities on wheeled rovers.
+          </p>
+
+          <h2>3. Rational NURBS Weights &amp; Exact Conics</h2>
+          <p>
+            Standard polynomial splines cannot represent exact circles or ellipses. <strong>Non-Uniform Rational B-Splines (NURBS)</strong> attach positive scalar weights $w_i &gt; 0$ to each control point via homogeneous projection:
+          </p>
+          $$\mathbf{C}(u) = \frac{\sum_{i=0}^{n} N_{i,p}(u)\, w_i \mathbf{P}_i}{\sum_{i=0}^{n} N_{i,p}(u)\, w_i}$$
+          <p>
+            Raising $w_i$ pulls the trajectory closer to waypoint $\mathbf{P}_i$ without moving it—useful both for CAD/vector primitives (and Manim's cubic Bézier VMobjects) and for tightening rover turning radii near narrow crater rims.
+          </p>
+
+<pre><code>import numpy as np
+from scipy.interpolate import BSpline
+
+# Smooth discrete A* waypoints into a C^2 cubic B-spline trajectory
+waypoints = np.array([[0.0, 0.0], [1.0, 0.2], [2.2, 1.4], [3.5, 1.8], [4.5, 2.5]])
+k = 3
+n = len(waypoints)
+knots = np.concatenate(([0]*k, np.linspace(0, 1, n - k + 1), [1]*k))
+spline = BSpline(knots, waypoints, k)
+smooth_path = spline(np.linspace(0, 1, 100))</code></pre>
+
+          <div class="callout-bridge">
+            <div class="callout-bridge-title">Bridge to Rover Path Planning, Vector Graphics &amp; SciML</div>
+            <p>
+              • <strong><a href="../../projects/drishti/">DRISHTI</a> (Smooth Rover Trajectories):</strong> Grid A* outputs jagged $45^\circ / 90^\circ$ steps; cubic B-spline smoothing turns discrete safe waypoints into $C^2$ curvature-bounded paths while using the convex-hull property to guarantee hazard clearance.<br>
+              • <strong><a href="../../projects/vistar/">VISTAR</a> (Boundary Regularization):</strong> Smooth spline contours compress noisy pixel-level water-basin masks into clean vector polygons.<br>
+              • <strong>Manim &amp; CAD Visualization:</strong> Programmatic mathematical animations in Manim rely directly on cubic Bézier segments and affine-invariant spline interpolation.
+            </p>
+          </div>
+
+          <div class="chapter-nav">
+            <a href="../voronoi-delaunay-spatial-tessellation/">← Part 2: Voronoi &amp; Delaunay</a>
+            <a href="../">Back to All Notes →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
+      <span><a href="../">← All Notes</a> · <a href="../../#projects">Projects</a> · <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
