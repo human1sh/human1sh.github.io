@@ -1306,6 +1306,13 @@ html[data-theme="dark"] .project-card:hover {
   min-height: calc(1.5em * 5);
 }
 
+#appointments .timeline-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .project-metric strong {
   color: var(--ink);
 }
