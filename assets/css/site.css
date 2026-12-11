@@ -2174,10 +2174,6 @@ body.has-left-rail .project-page-head {
     padding-top: 28px;
     padding-bottom: 64px;
   }
-
-  body.has-left-rail #contact {
-    min-height: calc(100vh - 76px);
-  }
 }
 
 @media (min-width: 1120px) {
