@@ -1212,6 +1212,14 @@ html[data-theme="dark"] .project-card:hover {
   margin-bottom: 10px;
 }
 
+#projects .project-body h3 {
+  margin-bottom: 6px;
+}
+
+#projects .project-kicker-row {
+  margin-bottom: 10px;
+}
+
 .project-body h3 a {
   text-decoration: none;
 }
@@ -1223,6 +1231,14 @@ html[data-theme="dark"] .project-card:hover {
   margin-bottom: 12px;
 }
 
+#projects .project-body p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.55em * 3);
+}
+
 .project-metric {
   margin-top: auto;
   padding: 10px 0;
@@ -1231,6 +1247,14 @@ html[data-theme="dark"] .project-card:hover {
   font-size: 14.2px;
   line-height: 1.5;
   color: var(--muted);
+}
+
+#projects .project-metric-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.5em * 2);
 }
 
 .project-metric strong {
