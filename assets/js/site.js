@@ -7,22 +7,34 @@
   const menuBtn = document.getElementById("menu-toggle");
   const nav = document.getElementById("site-nav");
 
-  // 1. Theme persistence (Light default like Antonio's; Dark toggle like al-folio)
+  // Safe storage helpers (prevents SecurityError crashes in strict privacy browsers)
+  const safeGet = (store, key) => {
+    try {
+      return store.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+  const safeSet = (store, key, val) => {
+    try {
+      store.setItem(key, val);
+    } catch {
+      // Ignore if storage is blocked
+    }
+  };
+
+  // 1. Theme persistence (Light default; Dark toggle)
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    localStorage.setItem("hb-theme", theme);
+    safeSet(localStorage, "hb-theme", theme);
     if (sunIcon && moonIcon) {
       sunIcon.style.display = theme === "dark" ? "block" : "none";
       moonIcon.style.display = theme === "dark" ? "none" : "block";
     }
   }
 
-  const saved = localStorage.getItem("hb-theme");
-  if (saved === "dark" || saved === "light") {
-    setTheme(saved);
-  } else {
-    setTheme("light");
-  }
+  const saved = safeGet(localStorage, "hb-theme");
+  setTheme(saved === "dark" || saved === "light" ? saved : "light");
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
@@ -53,7 +65,7 @@
     });
   }
 
-  // 4. Scroll-spy active link in al-folio top bar
+  // 4. Scroll-spy active link in top bar
   const navLinks = Array.from(document.querySelectorAll(".site-nav a[data-section]"));
   const sections = navLinks
     .map((a) => document.getElementById(a.dataset.section))
@@ -169,36 +181,72 @@
     });
   }
 
-  // 8. Full visitor journey + return-visit tracking (GoatCounter)
+  // 8. Full visitor journey + source attribution (DM / CV / LinkedIn / GitHub / ATS) via GoatCounter
   const GOATCOUNTER_SITE = "human1sh";
 
-  // 8a. Persist ?ref=... in localStorage so return visits days later stay tagged
+  function detectExternalSource() {
+    if (!document.referrer) return null;
+    try {
+      const refHost = new URL(document.referrer).hostname.toLowerCase();
+      if (!refHost || refHost === window.location.hostname) return null;
+      if (/(^|\.)(linkedin\.com|lnkd\.in|licdn\.com)$/.test(refHost)) return "linkedin";
+      if (/(^|\.)(github\.com|github\.io)$/.test(refHost)) return "github";
+      if (/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(refHost)) return "x-twitter";
+      if (/scholar\.google\./.test(refHost)) return "google-scholar";
+      if (/(mail\.google\.com|outlook\.live\.com|outlook\.office\.com)/.test(refHost)) return "email";
+      return refHost.replace(/^www\./, "").replace(/[^a-z0-9-_]/g, "-");
+    } catch {
+      return null;
+    }
+  }
+
+  // 8a. Resolve visitor source:
+  //     ?ref= / ?utm_source= / ?src= > saved localStorage tag > browser referrer > CV deep-link heuristic > direct
   const params = new URLSearchParams(window.location.search);
-  const incomingRef = params.get("ref") || params.get("utm_source");
+  const incomingRef = params.get("ref") || params.get("utm_source") || params.get("src");
+  const savedRef = safeGet(localStorage, "hb-ref");
+  const isGenericRef = (r) => !r || r === "direct" || r === "cv-or-deeplink";
+
+  let visitorRef = savedRef || "direct";
+
   if (incomingRef) {
     const cleanRef = incomingRef.toLowerCase().replace(/[^a-z0-9-_]/g, "");
     if (cleanRef) {
-      localStorage.setItem("hb-ref", cleanRef);
+      visitorRef = cleanRef;
+      safeSet(localStorage, "hb-ref", cleanRef);
       params.delete("ref");
       params.delete("utm_source");
+      params.delete("src");
       const remaining = params.toString();
       const cleanUrl =
         window.location.pathname + (remaining ? `?${remaining}` : "") + window.location.hash;
-      history.replaceState({}, "", cleanUrl);
+      try {
+        history.replaceState({}, "", cleanUrl);
+      } catch {
+        // Ignore if history API is restricted
+      }
+    }
+  } else if (isGenericRef(savedRef)) {
+    const detected = detectExternalSource();
+    if (detected) {
+      visitorRef = detected;
+      safeSet(localStorage, "hb-ref", detected);
+    } else if (!savedRef && /^\/(projects|notes)\b/i.test(window.location.pathname)) {
+      visitorRef = "cv-or-deeplink";
+      safeSet(localStorage, "hb-ref", visitorRef);
     }
   }
-  const visitorRef = localStorage.getItem("hb-ref") || "direct";
 
-  // 8b. Count repeat sessions (increments once per new browser tab/session)
-  let visitCount = Number(localStorage.getItem("hb-visits") || "0");
-  const isNewSession = !sessionStorage.getItem("hb-session-counted");
+  // 8b. Count repeat sessions
+  let visitCount = Number(safeGet(localStorage, "hb-visits") || "0");
+  const isNewSession = !safeGet(sessionStorage, "hb-session-counted");
   if (isNewSession) {
     visitCount += 1;
-    localStorage.setItem("hb-visits", String(visitCount));
-    sessionStorage.setItem("hb-session-counted", "1");
+    safeSet(localStorage, "hb-visits", String(visitCount));
+    safeSet(sessionStorage, "hb-session-counted", "1");
   }
 
-  // Send company tag as GoatCounter referrer so it appears under "Top referrers"
+  // Send resolved source as GoatCounter referrer so it shows under "Top referrers"
   window.goatcounter = {
     referrer: () => (visitorRef !== "direct" ? visitorRef : document.referrer),
   };
@@ -209,22 +257,40 @@
   gcScript.dataset.goatcounter = `https://${GOATCOUNTER_SITE}.goatcounter.com/count`;
   document.head.appendChild(gcScript);
 
+  // Queue events fired before count.js finishes loading (fixes fast-click race condition)
   const firedEvents = new Set();
+  const pendingEvents = [];
+
+  const sendToGoatCounter = (action) => {
+    window.goatcounter.count({
+      path: `event/${visitorRef}/${action}`,
+      title: `${visitorRef}: ${action}`,
+      event: true,
+    });
+  };
+
   const trackEvent = (action, once = false) => {
     if (once && firedEvents.has(action)) return;
     if (once) firedEvents.add(action);
     if (window.goatcounter && typeof window.goatcounter.count === "function") {
-      window.goatcounter.count({
-        path: `event/${visitorRef}/${action}`,
-        title: `${visitorRef}: ${action}`,
-        event: true,
-      });
+      sendToGoatCounter(action);
+    } else {
+      pendingEvents.push(action);
     }
   };
 
-  // 8c. Flag return visits (visit 2+) once count.js finishes loading
+  gcScript.addEventListener("load", () => {
+    while (pendingEvents.length) {
+      const action = pendingEvents.shift();
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        sendToGoatCounter(action);
+      }
+    }
+  });
+
+  // 8c. Flag return visits (visit 2+)
   if (isNewSession && visitCount > 1) {
-    gcScript.addEventListener("load", () => trackEvent(`return-visit-${visitCount}`, true));
+    trackEvent(`return-visit-${visitCount}`, true);
   }
 
   // 8d. Track which homepage sections they actually paused to read (3s dwell)
@@ -267,29 +333,85 @@
     { passive: true }
   );
 
-  // 8f. Track 30s active reading + timezone
-  setTimeout(() => {
-    if (document.visibilityState === "visible") {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
-      trackEvent(`engaged-30s-${tz.replace(/\//g, "-")}`, true);
-    }
-  }, 30000);
+  // 8f. Background-tab safe 30s active reading timer + timezone
+  let activeMs = 0;
+  let visibleSince = document.visibilityState === "visible" ? Date.now() : null;
+  let engagedTimer = null;
 
-  // 8g. Track high-intent clicks (Email, GitHub, Projects, Filters, Plot Zooms)
+  const scheduleEngaged = () => {
+    if (firedEvents.has("engaged-30s-done") || visibleSince === null) return;
+    const remaining = Math.max(0, 30000 - activeMs);
+    engagedTimer = setTimeout(() => {
+      if (document.visibilityState === "visible") {
+        firedEvents.add("engaged-30s-done");
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
+        trackEvent(`engaged-30s-${tz.replace(/\//g, "-")}`, true);
+      }
+    }, remaining);
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      visibleSince = Date.now();
+      scheduleEngaged();
+    } else {
+      if (visibleSince !== null) {
+        activeMs += Date.now() - visibleSince;
+        visibleSince = null;
+      }
+      if (engagedTimer) {
+        clearTimeout(engagedTimer);
+        engagedTimer = null;
+      }
+    }
+  });
+  scheduleEngaged();
+
+  // 8g. Track all high-intent clicks (left-click + middle-click) & open external links in new tab
   if (copyBtn) {
     copyBtn.addEventListener("click", () => trackEvent("copy-email"));
   }
 
+  const logLinkClick = (href) => {
+    if (/^mailto:/i.test(href)) {
+      trackEvent("click-mailto");
+    } else if (/\.pdf(\?|$)/i.test(href)) {
+      const pdfName = href.split("/").pop().split("?")[0].replace(/[^a-z0-9-_]/gi, "-");
+      trackEvent(`pdf-${pdfName.toLowerCase()}`);
+    } else if (/github\.com/i.test(href)) {
+      const repo = href.split("github.com/")[1]?.replace(/\/$/, "") || "profile";
+      trackEvent(`github-${repo}`);
+    } else if (/linkedin\.com/i.test(href)) {
+      trackEvent("outbound-linkedin");
+    } else if (/scholar\.google\.|orcid\.org/i.test(href)) {
+      trackEvent("outbound-scholar");
+    } else if (/doi\.org|springer\.com|arxiv\.org|adsabs\.harvard\.edu|iopscience/i.test(href)) {
+      trackEvent("outbound-paper");
+    } else if (/^\/?projects\//i.test(href)) {
+      const proj = href.split("projects/")[1]?.replace(/\/$/, "") || "project";
+      trackEvent(`project-${proj}`);
+    } else if (/^\/?notes\b/i.test(href)) {
+      trackEvent("open-notes");
+    }
+  };
+
   document.querySelectorAll("a[href]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const href = link.getAttribute("href") || "";
-      if (/github\.com/i.test(href)) {
-        const repo = href.split("github.com/")[1]?.replace(/\/$/, "") || "profile";
-        trackEvent(`github-${repo}`);
-      } else if (/^\/?projects\//i.test(href)) {
-        const proj = href.split("projects/")[1]?.replace(/\/$/, "") || "project";
-        trackEvent(`project-${proj}`);
+    const href = link.getAttribute("href") || "";
+
+    if (/^https?:\/\//i.test(href)) {
+      try {
+        if (new URL(href).hostname !== window.location.hostname && !link.getAttribute("target")) {
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener noreferrer");
+        }
+      } catch {
+        // Ignore malformed URLs
       }
+    }
+
+    link.addEventListener("click", () => logLinkClick(href));
+    link.addEventListener("auxclick", (e) => {
+      if (e.button === 1) logLinkClick(href);
     });
   });
 
