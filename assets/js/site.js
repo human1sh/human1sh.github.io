@@ -108,7 +108,9 @@
       });
     });
 
-    const urlFilter = new URLSearchParams(window.location.search).get("track") || window.location.hash.replace(/^#/, "");
+    const urlFilter =
+      new URLSearchParams(window.location.search).get("track") ||
+      window.location.hash.replace(/^#/, "");
     if (urlFilter) {
       const matchBtn = Array.from(btns).find((b) => b.dataset.filter === urlFilter);
       if (matchBtn) matchBtn.click();
@@ -167,9 +169,26 @@
     });
   }
 
-  // 8. Independent viewer tracking + "You are user number XX" footer badge (GoatCounter)
+  // 8. Silent viewer + DM-campaign event tracking (GoatCounter)
   const GOATCOUNTER_SITE = "human1sh";
-  const footerRow = document.querySelector(".site-footer .footer-row");
+
+  // Persist ?ref=... (or ?utm_source=...) across page navigation in this tab
+  const params = new URLSearchParams(window.location.search);
+  const incomingRef = params.get("ref") || params.get("utm_source");
+  if (incomingRef) {
+    const cleanRef = incomingRef.toLowerCase().replace(/[^a-z0-9-_]/g, "");
+    if (cleanRef) {
+      sessionStorage.setItem("hb-ref", cleanRef);
+      // Clean ?ref= from address bar while preserving any ?track= filter or #hash
+      params.delete("ref");
+      params.delete("utm_source");
+      const remaining = params.toString();
+      const cleanUrl =
+        window.location.pathname + (remaining ? `?${remaining}` : "") + window.location.hash;
+      history.replaceState({}, "", cleanUrl);
+    }
+  }
+  const visitorRef = sessionStorage.getItem("hb-ref") || "direct";
 
   const gcScript = document.createElement("script");
   gcScript.async = true;
@@ -177,40 +196,31 @@
   gcScript.dataset.goatcounter = `https://${GOATCOUNTER_SITE}.goatcounter.com/count`;
   document.head.appendChild(gcScript);
 
-  if (footerRow) {
-    const badge = document.createElement("span");
-    badge.className = "viewer-counter";
-    badge.id = "viewer-counter";
-    footerRow.appendChild(badge);
-
-    const renderVisitorNum = (num) => {
-      if (num) badge.textContent = `You are user number ${num}`;
-    };
-
-    const cachedNum = localStorage.getItem("hb-visitor-num");
-    if (cachedNum && cachedNum !== "0") {
-      renderVisitorNum(cachedNum);
-    } else {
-      const fetchCount = () => {
-        setTimeout(async () => {
-          try {
-            const res = await fetch(`https://${GOATCOUNTER_SITE}.goatcounter.com/counter/TOTAL.json`);
-            if (!res.ok) return;
-            const data = await res.json();
-            const raw = data && (data.count_unique ?? data.count);
-            const rawStr = raw !== undefined && raw !== null ? String(raw).trim() : "";
-            const parsed = Number(rawStr.replace(/,/g, ""));
-            const count = rawStr && Number.isFinite(parsed) && parsed < 1 ? "1" : rawStr;
-            if (count) {
-              localStorage.setItem("hb-visitor-num", count);
-              renderVisitorNum(count);
-            }
-          } catch {
-            // Silently ignore if offline, adblocked, or counter endpoint not enabled yet
-          }
-        }, 800);
-      };
-      fetchCount();
+  const trackEvent = (action) => {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path: `event/${visitorRef}/${action}`,
+        title: `${visitorRef}: ${action}`,
+        event: true,
+      });
     }
+  };
+
+  // Track high-intent clicks: Copy Email, GitHub, and Project links
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => trackEvent("copy-email"));
   }
+
+  document.querySelectorAll("a[href]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const href = link.getAttribute("href") || "";
+      if (/github\.com/i.test(href)) {
+        const repo = href.split("github.com/")[1]?.replace(/\/$/, "") || "profile";
+        trackEvent(`github-${repo}`);
+      } else if (/^\/?projects\//i.test(href)) {
+        const proj = href.split("projects/")[1]?.replace(/\/$/, "") || "project";
+        trackEvent(`project-${proj}`);
+      }
+    });
+  });
 })();
