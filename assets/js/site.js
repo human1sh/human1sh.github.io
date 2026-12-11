@@ -169,17 +169,16 @@
     });
   }
 
-  // 8. Silent viewer + DM-campaign event tracking (GoatCounter)
+  // 8. Full visitor journey + return-visit tracking (GoatCounter)
   const GOATCOUNTER_SITE = "human1sh";
 
-  // Persist ?ref=... (or ?utm_source=...) across page navigation in this tab
+  // 8a. Persist ?ref=... in localStorage so return visits days later stay tagged
   const params = new URLSearchParams(window.location.search);
   const incomingRef = params.get("ref") || params.get("utm_source");
   if (incomingRef) {
     const cleanRef = incomingRef.toLowerCase().replace(/[^a-z0-9-_]/g, "");
     if (cleanRef) {
-      sessionStorage.setItem("hb-ref", cleanRef);
-      // Clean ?ref= from address bar while preserving any ?track= filter or #hash
+      localStorage.setItem("hb-ref", cleanRef);
       params.delete("ref");
       params.delete("utm_source");
       const remaining = params.toString();
@@ -188,7 +187,21 @@
       history.replaceState({}, "", cleanUrl);
     }
   }
-  const visitorRef = sessionStorage.getItem("hb-ref") || "direct";
+  const visitorRef = localStorage.getItem("hb-ref") || "direct";
+
+  // 8b. Count repeat sessions (increments once per new browser tab/session)
+  let visitCount = Number(localStorage.getItem("hb-visits") || "0");
+  const isNewSession = !sessionStorage.getItem("hb-session-counted");
+  if (isNewSession) {
+    visitCount += 1;
+    localStorage.setItem("hb-visits", String(visitCount));
+    sessionStorage.setItem("hb-session-counted", "1");
+  }
+
+  // Send company tag as GoatCounter referrer so it appears under "Top referrers"
+  window.goatcounter = {
+    referrer: () => (visitorRef !== "direct" ? visitorRef : document.referrer),
+  };
 
   const gcScript = document.createElement("script");
   gcScript.async = true;
@@ -196,7 +209,10 @@
   gcScript.dataset.goatcounter = `https://${GOATCOUNTER_SITE}.goatcounter.com/count`;
   document.head.appendChild(gcScript);
 
-  const trackEvent = (action) => {
+  const firedEvents = new Set();
+  const trackEvent = (action, once = false) => {
+    if (once && firedEvents.has(action)) return;
+    if (once) firedEvents.add(action);
     if (window.goatcounter && typeof window.goatcounter.count === "function") {
       window.goatcounter.count({
         path: `event/${visitorRef}/${action}`,
@@ -206,7 +222,60 @@
     }
   };
 
-  // Track high-intent clicks: Copy Email, GitHub, and Project links
+  // 8c. Flag return visits (visit 2+) once count.js finishes loading
+  if (isNewSession && visitCount > 1) {
+    gcScript.addEventListener("load", () => trackEvent(`return-visit-${visitCount}`, true));
+  }
+
+  // 8d. Track which homepage sections they actually paused to read (3s dwell)
+  if (sections.length && "IntersectionObserver" in window) {
+    const dwellTimers = new Map();
+    const readObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id;
+          if (entry.isIntersecting) {
+            if (!dwellTimers.has(id)) {
+              dwellTimers.set(
+                id,
+                setTimeout(() => trackEvent(`read-section-${id}`, true), 3000)
+              );
+            }
+          } else if (dwellTimers.has(id)) {
+            clearTimeout(dwellTimers.get(id));
+            dwellTimers.delete(id);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    sections.forEach((sec) => readObserver.observe(sec));
+  }
+
+  // 8e. Track scroll depth (50% & 90%) on project pages and notes
+  const pageSlug =
+    window.location.pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
+  window.addEventListener(
+    "scroll",
+    () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+      const pct = (window.scrollY / maxScroll) * 100;
+      if (pct >= 50) trackEvent(`scroll50-${pageSlug}`, true);
+      if (pct >= 90) trackEvent(`scroll90-${pageSlug}`, true);
+    },
+    { passive: true }
+  );
+
+  // 8f. Track 30s active reading + timezone
+  setTimeout(() => {
+    if (document.visibilityState === "visible") {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
+      trackEvent(`engaged-30s-${tz.replace(/\//g, "-")}`, true);
+    }
+  }, 30000);
+
+  // 8g. Track high-intent clicks (Email, GitHub, Projects, Filters, Plot Zooms)
   if (copyBtn) {
     copyBtn.addEventListener("click", () => trackEvent("copy-email"));
   }
@@ -221,6 +290,20 @@
         const proj = href.split("projects/")[1]?.replace(/\/$/, "") || "project";
         trackEvent(`project-${proj}`);
       }
+    });
+  });
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => trackEvent(`filter-${btn.dataset.filter}`));
+  });
+
+  document.querySelectorAll(".post-figure-plate").forEach((plate) => {
+    plate.addEventListener("click", () => {
+      const label = (plate.dataset.title || "plot")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .slice(0, 30);
+      trackEvent(`zoom-${label}`);
     });
   });
 })();
