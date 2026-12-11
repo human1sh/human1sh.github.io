@@ -1971,7 +1971,7 @@ body.has-left-rail .project-page-head {
     top: 0;
     left: 0;
     bottom: 0;
-    width: 280px;
+    width: 260px;
     border-bottom: none;
     border-right: none;
     background: transparent;
@@ -2140,7 +2140,13 @@ body.has-left-rail .project-page-head {
 
   body.has-left-rail main,
   body.has-left-rail .site-footer {
-    margin-left: 280px;
+    margin-left: 260px;
+  }
+
+  body.has-left-rail main .wrap,
+  body.has-left-rail .site-footer .wrap {
+    width: min(1180px, 100% - 40px);
+    margin-inline: 16px auto;
   }
 
   body.has-left-rail .intro-hero,
@@ -2156,14 +2162,14 @@ body.has-left-rail .project-page-head {
 
 @media (min-width: 1120px) {
   body.has-left-rail .site-header {
-    width: 348px;
+    width: 288px;
   }
   body.has-left-rail .header-bar.wrap {
-    padding: 28px 20px 22px;
+    padding: 28px 16px 22px;
   }
   body.has-left-rail .rail-nebula {
-    width: 164px;
-    height: 164px;
+    width: 156px;
+    height: 156px;
   }
   body.has-left-rail .rail-pills {
     gap: 7px;
@@ -2173,10 +2179,10 @@ body.has-left-rail .project-page-head {
     font-size: 0.73rem;
   }
   body.has-left-rail .rail-credit {
-    font-size: 0.69rem;
+    font-size: 0.67rem;
   }
   body.has-left-rail main,
   body.has-left-rail .site-footer {
-    margin-left: 348px;
+    margin-left: 288px;
   }
 }
