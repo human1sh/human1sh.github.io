@@ -2153,8 +2153,8 @@ body.has-left-rail .project-page-head {
 
   body.has-left-rail main .wrap,
   body.has-left-rail .site-footer .wrap {
-    width: min(1180px, 100% - 40px);
-    margin-inline: 16px auto;
+    width: min(1240px, 100% - 64px);
+    margin-inline: auto;
   }
 
   body.has-left-rail .intro-hero,
