@@ -121,26 +121,27 @@
         <div class="axiom-flow" role="list" aria-label="Four-stage working principles">
           <div class="axiom-node" role="listitem">
             <div class="layer-step">01 · First Principles</div>
-            <div class="axiom-title">Understand the System First</div>
-            <p>Strip away domain jargon to the underlying physics, geometry, and failure modes. I model how the data is actually generated before touching a neural network.</p>
+            <div class="axiom-title">Understanding the Physics First</div>
+            <p>Strip away domain jargon to the underlying governing equations, geometry, and failure modes. I characterize the forward data-generating process before touching a neural network.</p>
           </div>
           <span class="layer-arrow" aria-hidden="true">→</span>
           <div class="axiom-node" role="listitem">
-            <div class="layer-step">02 · Intellectual Honesty</div>
-            <div class="axiom-title">Break Your Own Baselines</div>
-            <p>Good numbers on leaky splits mean nothing. I design strict out-of-distribution tests early to expose where a model cheats&mdash;and trust only what survives them.</p>
-          </div>
-          <span class="layer-arrow" aria-hidden="true">→</span>
-          <div class="axiom-node" role="listitem">
-            <div class="layer-step">03 · Constrained Design</div>
+            <div class="layer-step">02 · Constrained Design</div>
             <div class="axiom-title">Build Guardrails Into the Math</div>
             <p>Rather than hoping a black box learns the rules, I encode known invariants, conservation laws, and calibrated uncertainty directly into the architecture.</p>
           </div>
           <span class="layer-arrow" aria-hidden="true">→</span>
           <div class="axiom-node" role="listitem">
+            <div class="layer-step">03 · Epistemic Rigor</div>
+            <div class="axiom-title">Break Your Own Baselines</div>
+            <p>High metrics on leaky splits mean nothing. I design strict spatial, temporal, and cross-sensor out-of-distribution tests early to expose where a model cheats&mdash;and trust only what survives them.</p>
+          </div>
+          <span class="layer-arrow" aria-hidden="true">→</span>
+          <div class="axiom-node" role="listitem">
             <div class="layer-step">04 · Full Ownership</div>
             <div class="axiom-title">Not Done Until It Ships</div>
-            <p>A notebook isn&rsquo;t a deliverable. I take research all the way to fast, deterministic, tested inference code&mdash;reproducible, documented, and ready to deploy.</p>
+            <p>A notebook isn&rsquo;t a deliverable. I take research all the way to deterministic, tested, low-latency inference code&mdash;reproducible, documented, and ready for production.
+              </p>
           </div>
         </div>
       </div>
