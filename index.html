@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261211a" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211b" />
   <script defer src="assets/js/site.js?v=20261204i"></script>
 </head>
 <body class="has-left-rail">
@@ -423,37 +423,32 @@
       <div class="layers-panel" aria-label="Four-Layer Physics-to-Production Architecture">
         <div class="axiom-head">
           <div>
-            <div class="theme-kicker">Physics-to-Production Architecture · Mathematical Transfer</div>
-            <blockquote class="axiom-epigraph">&ldquo;The domain changes; the inverse operator does not.&rdquo;</blockquote>
+            <blockquote class="axiom-epigraph">The domain changes; the inverse operator does not.</blockquote>
           </div>
         </div>
         <div class="axiom-flow" role="list" aria-label="System Architecture Flowchart">
           <div class="axiom-node" role="listitem">
             <div class="layer-step">01 · Forward Physics &amp; Geometry</div>
             <div class="axiom-title">Governing Operators &amp; Spatial Truth</div>
-            <p>Diffraction PSF modeling, radiative transfer, Lommel–Seeliger photometry, Doppler-azimuth SAR kinematics, 2D FFT co-registration, and computational geometry (AABBs, plane sweep, Voronoi–Delaunay meshes, <em>C</em><sup>2</sup> splines).</p>
-            <div class="tag-row" style="margin-top: 10px;"><span class="tag">Series I &amp; IV</span><span class="tag">create_UVIT_PSF · VISTAR</span></div>
+            <p>Diffraction PSF modeling, radiative transfer, photometry, SAR kinematics, 2D FFT registration, and computational geometry (spatial indexing, Voronoi&ndash;Delaunay meshes, <em>C</em><sup>2</sup> splines).</p>
           </div>
           <span class="layer-arrow" aria-hidden="true">→</span>
           <div class="axiom-node" role="listitem">
             <div class="layer-step">02 · Constrained Learning &amp; UQ</div>
             <div class="axiom-title">Hybrid Surrogates &amp; Calibration</div>
-            <p>Embedding Arrhenius degradation, advection–dilution priors, and unrolled Richardson–Lucy steps inside bounded neural residuals, with autograd derivative bounds (∂y/∂x ≤ 0), D4 equivariance, and ECE calibration.</p>
-            <div class="tag-row" style="margin-top: 10px;"><span class="tag">PINNs</span><span class="tag">CELL-PINN · PRAVAAH · KINETIC</span></div>
+            <p>Embedding analytical priors, conservation laws, and unrolled physical solvers inside bounded neural residuals&mdash;with autograd derivative bounds (&part;y/&part;x &le; 0), D4 equivariance, and ECE calibration.</p>
           </div>
           <span class="layer-arrow" aria-hidden="true">→</span>
           <div class="axiom-node" role="listitem">
             <div class="layer-step">03 · Leak-Free OOD Audits</div>
             <div class="axiom-title">Non-Stationary &amp; Spatial Splits</div>
-            <p>Replacing deceptive random splits with 5 × 5 spatial macro-blocks, purged walk-forward temporal holdouts, unseen-instrument transfer tests, and statistical multiple-testing discipline.</p>
-            <div class="tag-row" style="margin-top: 10px;"><span class="tag">5×5 Geo-Blocks</span><span class="tag">RADAR-HSI · Series III</span></div>
+            <p>Replacing deceptive random splits with spatial macro-blocks, purged walk-forward temporal holdouts, unseen-sensor transfer tests, and rigorous multiple-testing discipline.</p>
           </div>
           <span class="layer-arrow" aria-hidden="true">→</span>
           <div class="axiom-node" role="listitem">
             <div class="layer-step">04 · C++17 &amp; ONNX Edge Systems</div>
             <div class="axiom-title">Deterministic Production Execution</div>
-            <p>Stripping training-framework overhead via PyTorch-free C++17 ONNX Runtime engines, INT8 quantization with drift audits, FastAPI/Docker microservices, and automated pytest physics suites.</p>
-            <div class="tag-row" style="margin-top: 10px;"><span class="tag">C++17 ONNX</span><span class="tag">DRISHTI · CELL-PINN</span></div>
+            <p>Stripping training-framework overhead via PyTorch-free C++17 ONNX Runtime engines, INT8 quantization with drift audits, Docker/FastAPI microservices, and automated physics test suites.</p>
           </div>
         </div>
       </div>
