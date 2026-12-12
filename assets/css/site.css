@@ -2215,3 +2215,8 @@ body.has-left-rail .project-page-head {
   .project-kicker-row { flex-wrap: wrap; }
   .project-domain-pill { white-space: normal; }
 }
+
+/* Outline buttons stay readable in dark mode */
+html[data-theme="dark"] .button.button-outline,
+html[data-theme="dark"] .button.button-outline:hover { color: var(--ink); }
+html[data-theme="dark"] .button.button-outline:hover { color: var(--primary); }
