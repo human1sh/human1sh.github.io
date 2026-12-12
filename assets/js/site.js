@@ -113,6 +113,12 @@
       btn.addEventListener("click", () => {
         const f = btn.dataset.filter;
         btns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        const grid = document.getElementById("projects-grid");
+        if (f !== "all" && grid && bar.dataset.target.indexOf("project-card") > -1) {
+          grid.classList.remove("is-collapsed");
+          const t = document.getElementById("projects-toggle");
+          if (t) t.parentElement.hidden = true;
+        }
         items.forEach((item) => {
           const cats = item.dataset.cats.split(",");
           item.classList.toggle("is-hidden", f !== "all" && !cats.includes(f));
@@ -128,6 +134,15 @@
       if (matchBtn) matchBtn.click();
     }
   });
+
+  // 5a. Projects: show flagship first, expand on demand
+  const pToggle = document.getElementById("projects-toggle");
+  if (pToggle) {
+    pToggle.addEventListener("click", () => {
+      document.getElementById("projects-grid").classList.remove("is-collapsed");
+      pToggle.parentElement.hidden = true;
+    });
+  }
 
   // 5b. Sync in-page links that jump to a specific Notes series
   document.querySelectorAll("a[data-select-track]").forEach((link) => {

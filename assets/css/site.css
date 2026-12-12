@@ -1284,33 +1284,12 @@ html[data-theme="dark"] .project-card:hover {
 }
 
 #projects .project-metric-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: calc(1.5em * 2);
+  display: block;
 }
 
 #toolkit .layers-panel .layer-step,
 #toolkit .layers-panel .axiom-title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#toolkit .layers-panel .axiom-node p {
-  display: -webkit-box;
-  -webkit-line-clamp: 5;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: calc(1.5em * 5);
-}
-
-#appointments .timeline-desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  white-space: normal;
 }
 
 .project-metric strong {
@@ -2208,4 +2187,31 @@ body.has-left-rail .project-page-head {
   body.has-left-rail .site-footer {
     margin-left: 288px;
   }
+}
+
+
+/* ---- Domain-agnostic repositioning (2026-12) ---- */
+.hero-tags { margin: 10px 0 18px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; }
+.common-thread { margin: 0 0 18px; color: var(--muted); }
+.project-analogue { font-size: 14px !important; color: var(--muted) !important; margin: 10px 0 12px !important; min-height: 0 !important; display: block !important; }
+.project-analogue strong { color: var(--ink); }
+.projects-grid.is-collapsed .project-card.is-extra { display: none; }
+.projects-more { text-align: center; margin: 20px 0 0; }
+.projects-more[hidden] { display: none; }
+.timeline-delivered { margin: 6px 0 0; font-size: 15px; }
+.stack-items strong { color: var(--ink); }
+.pilot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 22px 0; }
+.pilot-card { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.pilot-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.pilot-card .pilot-time { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.pilot-card p:last-child { margin: 0; font-size: 15px; }
+.site-nav .nav-quick { display: none; }
+.home-section, .intro-hero { scroll-margin-top: 80px; }
+
+@media (max-width: 840px) {
+  .site-nav .nav-quick { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
+  .site-nav .nav-quick a { font-size: 14px; }
+  .project-kicker-row { flex-wrap: wrap; }
+  .project-domain-pill { white-space: normal; }
 }
