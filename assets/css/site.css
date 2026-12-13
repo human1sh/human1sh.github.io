@@ -1296,6 +1296,22 @@ html[data-theme="dark"] .project-card:hover {
   margin-bottom: 20px;
 }
 
+#projects .layers-panel .axiom-head {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+#projects .layers-panel .axiom-epigraph {
+  margin: 0;
+}
+
+.axiom-sub {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .project-metric strong {
   color: var(--ink);
 }
