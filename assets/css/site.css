@@ -2201,6 +2201,7 @@ body.has-left-rail .project-page-head {
 .projects-more[hidden] { display: none; }
 .timeline-delivered { margin: 6px 0 0; font-size: 15px; }
 .stack-items strong { color: var(--ink); }
+.stack-line + .stack-line { margin-top: 5px; }
 .pilot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 22px 0; }
 .pilot-card { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
 .pilot-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
