@@ -1264,7 +1264,6 @@ html[data-theme="dark"] .project-card:hover {
   margin-bottom: 12px;
 }
 
-#projects .project-body p,
 #notes .project-body p {
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -1287,9 +1286,14 @@ html[data-theme="dark"] .project-card:hover {
   display: block;
 }
 
-#toolkit .layers-panel .layer-step,
-#toolkit .layers-panel .axiom-title {
+.layers-panel .layer-step,
+.layers-panel .axiom-title {
   white-space: normal;
+}
+
+#projects .layers-panel {
+  padding: 14px 16px;
+  margin-bottom: 20px;
 }
 
 .project-metric strong {

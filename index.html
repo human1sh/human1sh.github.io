@@ -21,8 +21,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261213b" />
-  <script defer src="assets/js/site.js?v=20261212a"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261213d" />
+  <script defer src="assets/js/site.js?v=20261213a"></script>
 </head>
 <body class="has-left-rail">
 
@@ -44,12 +44,12 @@
       <div class="nav-right">
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="#about" data-section="about" class="is-active">About</a>
-          <a href="#toolkit" data-section="toolkit">What I Can Do</a>
           <a href="#projects" data-section="projects">Projects</a>
           <a href="#appointments" data-section="appointments">Experience</a>
+          <a href="#toolkit" data-section="toolkit">What I Can Do</a>
+          <a href="#contact" data-section="contact">Work With Me</a>
           <a href="#publications" data-section="publications">Publications</a>
           <a href="#notes" data-section="notes">Notes</a>
-          <a href="#contact" data-section="contact">Work With Me</a>
           <div class="nav-quick" aria-label="Quick links">
             <a href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
             <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -109,122 +109,18 @@
           <strong>What do I do?</strong> I solve problems where data is scarce, sensors are noisy, conditions shift, and a wrong prediction is expensive.
         </p>
         <p class="intro-lead">
-          <strong>What have I shipped?</strong> 9 end-to-end systems built across unfamiliar domains&mdash;entering battery electrochemistry, urban air-quality dispersion, maritime SAR, and epidemiology from scratch&mdash;each benchmarked against strong domain baselines and shipped as tested inference code.
+          <strong>What have I shipped?</strong> 9 end-to-end systems built from scratch across unfamiliar domains&mdash;batteries, urban air quality, maritime SAR, lunar perception, and epidemiology&mdash;each benchmarked against strong baselines and shipped as tested inference code.
         </p>
         <p class="intro-lead">
-          <strong>How was I trained?</strong> In the natural sciences (BS-MS, <a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>), then 4+ years of astronomy and astrophysics research (<a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>, <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">IIA Bengaluru</a>), where I learnt to extract physical truth from instruments I can't touch, data I can't repeat, and noise I can't remove. That is the same problem as monitoring a jet engine, a battery fleet or an offshore sensor array: sparse telemetry, governing physics, no second chances. The move from telescopes to turbines is a change of equations, not of method.
+          <strong>How was I trained?</strong> Natural sciences (BS-MS, <a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>) and 4+ years of astrophysics research (<a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>, <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">IIA Bengaluru</a>)&mdash;extracting signal from instruments I can&rsquo;t touch and data I can&rsquo;t repeat. The move from telescopes to turbines is a change of equations, not of method.
         </p>
-
-        <p class="intro-meta" id="availability">
-          Open to full-time roles, and to founders who want to scope one together. India &amp; international.
+        <p class="intro-lead" id="availability">
+          <strong>Now &amp; target roles:</strong> Currently consulting on Earth-observation ML for an Indian municipal corporation (turning sovereign ISRO satellite data into planning-ready maps) after shipping 5 cross-domain systems in 4 months. Open to <strong>Applied Scientist</strong>, <strong>Scientific ML Engineer</strong>, or <strong>Founding ML / Perception Engineer</strong> roles (India &amp; international), plus scoped 1&ndash;4 week founder pilots.
         </p>
         <p class="hero-cta">
-          <a class="button" href="#toolkit">See how I'd help</a>
+          <a class="button" href="#projects">See problems I&rsquo;ve solved</a>
           <a class="button button-outline" href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
         </p>
-      </div>
-    </section>
-
-    <!-- Universal Mathematical Toolkit & Technical Stack -->
-    <section class="home-section wrap" id="toolkit" aria-labelledby="transfer-heading">
-      <div class="home-heading">
-        <h2 id="transfer-heading">What I Can Do</h2>
-        <p>One method, many industries: for each, the pain point, the method I use, and the project that proves it.</p>
-      </div>
-
-      <div class="layers-panel" aria-label="Four-Layer Physics-to-Production Architecture">
-        <div class="axiom-head">
-          <div>
-            <blockquote class="axiom-epigraph">The domain changes; the inverse operator does not.</blockquote>
-          </div>
-        </div>
-        <div class="axiom-flow" role="list" aria-label="System Architecture Flowchart">
-          <div class="axiom-node" role="listitem">
-            <div class="layer-step">01 · First Principles</div>
-            <div class="axiom-title">Forward Physics &amp; Geometry</div>
-            <p>Model the forward process first: governing PDEs/ODEs, optical and transport inverse operators, sensor noise physics, and state-space kinematics.</p>
-          </div>
-          <span class="layer-arrow" aria-hidden="true">→</span>
-          <div class="axiom-node" role="listitem">
-            <div class="layer-step">02 · Constrained Design</div>
-            <div class="axiom-title">Guardrails, Surrogates &amp; UQ</div>
-            <p>Embed conservation laws, monotonicity bounds, symmetry equivariance, and unrolled solvers into bounded neural residuals with calibrated uncertainty.</p>
-          </div>
-          <span class="layer-arrow" aria-hidden="true">→</span>
-          <div class="axiom-node" role="listitem">
-            <div class="layer-step">03 · Epistemic Rigor</div>
-            <div class="axiom-title">Leak-Free OOD Audits</div>
-            <p>Break baselines early with spatial macro-blocking, purged walk-forward splits, cross-sensor transfer, and strict multiple-testing discipline.</p>
-          </div>
-          <span class="layer-arrow" aria-hidden="true">→</span>
-          <div class="axiom-node" role="listitem">
-            <div class="layer-step">04 · Full Ownership</div>
-            <div class="axiom-title">Deterministic Runtime</div>
-            <p>Ship tested C++17 ONNX Runtime engines, INT8/FP32 quantized inference with numerical parity checks, Docker microservices, and CI physics audits.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="stack-block" style="margin-top: 22px;">
-        <div class="stack-table" style="margin-top: 0;">
-          <div class="stack-row">
-            <div class="stack-label">Earth Observation, Space &amp; Defence ISR</div>
-            <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Cloud cover, SAR speckle, sub-pixel misregistration, and coarse mixed pixels obscure real targets.</div>
-              <div class="stack-line"><strong>Method:</strong> Coherent speckle filtering, simplex spectral unmixing, Doppler-AIS vessel kinematics, Lommel&ndash;Seeliger photometry, and 2D FFT registration for air-gapped edge deployment &mdash; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="projects/drishti/">DRISHTI</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>.</div>
-            </div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Environmental, Weather &amp; Energy Digital Twins</div>
-            <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Models fitted on historical averages break under regime shifts or predict physically impossible trends.</div>
-              <div class="stack-line"><strong>Method:</strong> Advection&ndash;dilution dispersion, Arrhenius degradation kinetics, walk-forward temporal OOD splits across 4.18M records, and autograd monotonicity bounds (&part;y/&part;x &le; 0) &mdash; <a class="text-link" href="projects/pravaah/">PRAVAAH</a>, <a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>.</div>
-            </div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Semiconductor Optics &amp; Medical Imaging</div>
-            <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Instrument blur, Poisson&ndash;Gaussian noise, and scarce paired scans degrade fine structure or hallucinate signal.</div>
-              <div class="stack-line"><strong>Method:</strong> Diffraction PSF deconvolution, strict photometric flux conservation, empirical multi-band PSF homogenization, and 8-fold D4 equivariance &mdash; <a class="text-link" href="projects/kinetic/">KINETIC</a>, <a class="text-link" href="projects/create-uvit-psf/">create_UVIT_PSF</a>.</div>
-            </div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Autonomous Perception &amp; Edge AI</div>
-            <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Black-box detectors stay overconfident in dark or unseen terrain and run too slowly for onboard CPUs.</div>
-              <div class="stack-line"><strong>Method:</strong> Calibrated epistemic uncertainty (3.5% macro ECE), A* risk-aware corridor routing, Bayesian state estimation, INT8 quantization audits, and C++17/ONNX inference &mdash; <a class="text-link" href="projects/drishti/">DRISHTI</a>, <a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>.</div>
-            </div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Industrial Telemetry, Quant &amp; Predictive Maintenance</div>
-            <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Autocorrelated time-series splits leak future state, causing false discoveries and brittle drift forecasts.</div>
-              <div class="stack-line"><strong>Method:</strong> Purged walk-forward causal validation, multiple-testing discipline, Ornstein&ndash;Uhlenbeck stochastic drift models, and <em>O</em>(<em>N</em>) Joseph-form Kalman filtering &mdash; <a class="text-link" href="projects/pravaah/">PRAVAAH</a>, <a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>, <a class="text-link" href="notes/?track=series3">Time-Series &amp; SDE Notes</a>.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="stack-block" aria-labelledby="stack-heading">
-        <h3 class="stack-heading" id="stack-heading">Technical Stack</h3>
-        <div class="stack-table" style="margin-top: 0;">
-          <div class="stack-row">
-            <div class="stack-label">Languages &amp; Core</div>
-            <div class="stack-items">Python, C/C++17, Bash, SQL, Fortran, R</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Scientific ML &amp; Vision</div>
-            <div class="stack-items">PyTorch, JAX, TensorFlow, scikit-learn, OpenCV, scikit-image, YOLOv8, U-Net / Attention ResUNet, Transformers, Physics-Informed ML (PINNs), Uncertainty Quantification</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Scientific Computing &amp; Geospatial</div>
-            <div class="stack-items">Numpy, Scipy, Pandas, GDAL, Rasterio, GeoPandas, Astropy, photutils, SAR, Hyperspectral Imaging</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Production &amp; Runtime</div>
-            <div class="stack-items">ONNX Runtime (C++17 / FP32 / INT8), Docker, FastAPI, GitHub Actions CI, pytest, Git, Linux, Conda, LaTeX</div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -237,6 +133,39 @@
 
       <p class="common-thread"><strong>Built like a physicist, tested like a skeptic, shipped like an engineer:</strong> across space, atmosphere, batteries, oceans, cities and epidemics, the same four moves from <a class="text-link" href="#toolkit">What I Can Do</a> recur&mdash;model the physics, constrain the learner, break the baseline, ship the inference. Change the domain and the toolkit stays.</p>
 
+      <div class="layers-panel" aria-label="Four-Layer Physics-to-Production Architecture">
+        <div class="axiom-head">
+          <div>
+            <blockquote class="axiom-epigraph">The domain changes; the inverse operator does not.</blockquote>
+          </div>
+        </div>
+        <div class="axiom-flow" role="list" aria-label="System Architecture Flowchart">
+          <div class="axiom-node" role="listitem">
+            <div class="layer-step">01 · First Principles</div>
+            <div class="axiom-title">Forward Physics &amp; Geometry</div>
+            <p>Model governing PDEs, inverse operators, sensor noise, and kinematics first.</p>
+          </div>
+          <span class="layer-arrow" aria-hidden="true">→</span>
+          <div class="axiom-node" role="listitem">
+            <div class="layer-step">02 · Constrained Design</div>
+            <div class="axiom-title">Guardrails, Surrogates &amp; UQ</div>
+            <p>Embed conservation laws, monotonicity, equivariance, and calibrated uncertainty into residuals.</p>
+          </div>
+          <span class="layer-arrow" aria-hidden="true">→</span>
+          <div class="axiom-node" role="listitem">
+            <div class="layer-step">03 · Epistemic Rigor</div>
+            <div class="axiom-title">Leak-Free OOD Audits</div>
+            <p>Break baselines via spatial blocks, walk-forward splits, and cross-sensor OOD.</p>
+          </div>
+          <span class="layer-arrow" aria-hidden="true">→</span>
+          <div class="axiom-node" role="listitem">
+            <div class="layer-step">04 · Full Ownership</div>
+            <div class="axiom-title">Deterministic Runtime</div>
+            <p>Ship tested C++17 ONNX engines, INT8 parity checks, and Docker.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="filter-bar" data-target=".project-card[data-cats]" role="group" aria-label="Filter projects by problem type">
         <button class="filter-btn is-active" type="button" data-filter="all">All (9)</button>
         <button class="filter-btn" type="button" data-filter="sparse">Sparse &amp; noisy data (5)</button>
@@ -247,11 +176,6 @@
       </div>
 
       <div class="projects-grid is-collapsed" id="projects-grid">
-
-
-
-        
-        
         <!-- 1. PRAVAAH -->
         <article class="project-card" data-cats="shift,forecast,edge">
           <a class="project-thumb" href="projects/pravaah/" aria-label="Open PRAVAAH project page">
@@ -263,14 +187,15 @@
               <span class="theme-kicker">Scientific ML · Environmental Physics</span>
               <span class="project-domain-pill">Dec 2026 · SciML</span>
             </div>
-            <p>Physics-Regularized Atmospheric &amp; Aerosol Hybrid modeling 4.18M CPCB station-hours (2019–2025, 71 stations) across Chennai, Nagpur, and Delhi-NCR with an algebraic dispersion prior and wind-dilution autograd penalty.</p>
+            <p>Entered atmospheric dispersion cold to build a Physics-Regularized Hybrid across 4.18M CPCB station-hours (2019–2025, 71 stations) in Chennai, Nagpur, and Delhi-NCR with an algebraic dispersion prior and wind-dilution autograd penalty.</p>
             <div class="project-metric">
               <span class="project-metric-text"><strong>Benchmarks:</strong> Temporal 2025 <strong>R² = 0.611</strong> (beats HistGBR 0.594), <strong>6.3×</strong> fewer violations, <strong>3.07× ONNX FP32</strong> speedup (0.118 ms).</span>
             </div>
-            <p class="project-analogue"><strong>Cold-start transfer:</strong> Entered atmospheric dispersion cold &rarr; paired an algebraic ventilation prior with CPCB station data to beat HistGBR on 2025 temporal OOD.</p>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Algorithmic pricing &amp; demand elasticity, energy-grid load forecasting, credit/macro risk under regime shifts, and causal policy or emissions attribution.</p>
             <div class="tag-row">
               <span class="tag">CPCB 4.18M</span><span class="tag">OOD Time Series</span><span class="tag">Autograd Constraints</span><span class="tag">ONNX FP32/INT8</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/pravaah/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -285,14 +210,15 @@
               <span class="theme-kicker">Scientific ML · Energy Digital Twin</span>
               <span class="project-domain-pill">2026 · SciML</span>
             </div>
-            <p>Causal physics-constrained SOH and 80% End-of-Life digital twin across 16 NASA Ames 18650 cells (1,789 cycles at 4–43 °C), coupling Arrhenius fade laws with autograd monotonicity constraints.</p>
+            <p>With zero prior battery background, built a causal physics-constrained SOH and 80% End-of-Life digital twin across 16 NASA Ames 18650 cells (1,789 cycles at 4–43 °C), coupling Arrhenius fade laws with autograd monotonicity constraints.</p>
             <div class="project-metric">
               <span class="project-metric-text"><strong>Benchmarks:</strong> <strong>~4× lower EOL error</strong> vs. HistGBR (8.9 vs. 35.0 cycles), <strong>0.00% violations</strong>, <strong>4.81× C++17 ONNX</strong> speedup.</span>
             </div>
-            <p class="project-analogue"><strong>Cold-start transfer:</strong> Zero prior battery background &rarr; coupled Arrhenius kinetics with autograd monotonicity to cut EOL error ~4&times; vs. HistGBR.</p>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Predictive maintenance for turbines, jet engines and fab equipment; drug-stability &amp; shelf-life kinetics, clinical disease-progression curves, and structural fatigue monitoring.</p>
             <div class="tag-row">
               <span class="tag">Dynamical Systems</span><span class="tag">PINNs</span><span class="tag">C++17 ONNX</span><span class="tag">Docker / FastAPI</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/cell-pinn/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -307,14 +233,15 @@
               <span class="theme-kicker">Earth Observation · Maritime CV</span>
               <span class="project-domain-pill">2026 · EO &amp; CV</span>
             </div>
-            <p>All-weather sovereign maritime monitoring fusing ISRO EOS-04 Dual-Pol SAR (20 m) with EOS-06 OCM-3 10-band VNIR across Mumbai (3,255 km²) and zero-shot Andaman (2,474 km²) scenes.</p>
+            <p>First dual-pol SAR + hyperspectral build: all-weather maritime monitoring fusing ISRO EOS-04 SAR (20 m) with EOS-06 OCM-3 10-band VNIR across Mumbai (3,255 km²) and zero-shot Andaman (2,474 km²) scenes.</p>
             <div class="project-metric">
               <span class="project-metric-text"><strong>Benchmarks:</strong> 99 hulls at <strong>100% precision</strong> &amp; <strong>0.9685 AUC</strong> on spatial OOD splits; Doppler-AIS &amp; ONNX INT8 (16/16 pytest).</span>
             </div>
-            <p class="project-analogue"><strong>Cold-start transfer:</strong> First dual-pol SAR + hyperspectral build &rarr; detected 99 hulls at 100% precision and 0.9685 spatial-OOD AUC, transferring zero-shot to Andaman.</p>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Precision agriculture &amp; crop-stress mapping, mineral exploration, industrial chemical sorting, catastrophe-insurance underwriting, and global freight logistics.</p>
             <div class="tag-row">
               <span class="tag">EOS-04 SAR</span><span class="tag">Speckle &amp; Simplex</span><span class="tag">Sensor Fusion</span><span class="tag">ONNX INT8</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/radar-hsi/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -333,9 +260,11 @@
             <div class="project-metric">
               <span class="project-metric-text"><strong>Benchmarks:</strong> <strong>+31.2% Crater F1</strong> (3.5% ECE, 0.038% shadow FA), <strong>46–68% hazard reduction</strong> in A*, <strong>31 FPS</strong> ONNX CPU.</span>
             </div>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Underground mining &amp; subsea ROV navigation, endoscopic/fluoroscopic surgical guidance, warehouse &amp; drone routing under sensor blackout, and night-time ADAS.</p>
             <div class="tag-row">
               <span class="tag">Inverse Photometry</span><span class="tag">Calibrated UQ (ECE)</span><span class="tag">U-Net</span><span class="tag">A* Search</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/drishti/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -354,9 +283,11 @@
             <div class="project-metric">
               <span class="project-metric-text"><strong>Benchmarks:</strong> <strong>1.62× AP@50</strong> &amp; <strong>2.67× F1</strong> with <strong>4.1× fewer false alarms</strong> vs. NDWI/NDVI; deployed via ONNX across <strong>281 ponds</strong>.</span>
             </div>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Property &amp; flood-claim insurance underwriting, utility/telecom corridor encroachment audits, precision forestry, solar-farm defect inspection, and retail footprint mapping.</p>
             <div class="tag-row">
               <span class="tag">2D FFT Reg</span><span class="tag">Spatial OOD</span><span class="tag">YOLOv8n</span><span class="tag">ONNX</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/vistar/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -375,9 +306,11 @@
             <div class="project-metric">
               <span class="project-metric-text"><strong>Benchmarks:</strong> <strong>+29.05%</strong> r<sub>e</sub> sharpening, <strong>36.17 dB</strong> PSNR, <strong>0.366% flux error</strong>, D4 UQ maps, <strong>141.8 ms INT8 ONNX</strong>.</span>
             </div>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Low-dose MRI/CT &amp; fluorescence microscopy reconstruction, semiconductor wafer &amp; PCB defect inspection, seismic subsurface imaging, and industrial X-ray NDT.</p>
             <div class="tag-row">
               <span class="tag">Ill-Posed Deconv</span><span class="tag">D4 Equivariance</span><span class="tag">Flux Conservation</span><span class="tag">ONNX INT8</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/kinetic/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -396,9 +329,11 @@
             <div class="project-metric">
               <span class="project-metric-text"><strong>Output:</strong> Built during IIA Bengaluru VSP; recovered Sérsic radii &amp; indices closely matching Meert et al. (2015, 2016) SDSS benchmarks.</span>
             </div>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> High-throughput semiconductor metrology, biomedical cell-morphology screening, acoustic/sonar target fitting, and automated QA across large manufacturing image archives.</p>
             <div class="tag-row">
               <span class="tag">SExtractor</span><span class="tag">GALFIT</span><span class="tag">Astropy</span><span class="tag">SDSS</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/auto-gasp/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -417,9 +352,11 @@
             <div class="project-metric">
               <span class="project-metric-text"><strong>Output:</strong> Enables aperture-matched UVIT FUV/NUV + DECaLS + ALMA multi-band star-formation photometry of NGC 4571.</span>
             </div>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Optical lithography &amp; wafer-scanner calibration, cinema/smartphone lens profiling, ultrasound &amp; MRI coil response matching, and precision optical metrology.</p>
             <div class="tag-row">
               <span class="tag">AstroSat/UVIT</span><span class="tag">Gaia DR3</span><span class="tag">photutils</span><span class="tag">SciPy</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/create-uvit-psf/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -434,14 +371,15 @@
               <span class="theme-kicker">Computational Science · Peer-Reviewed 2024</span>
               <span class="project-domain-pill">May 2021 – 2024 Pub · CompSci</span>
             </div>
-            <p>Vectorized individual-based simulator (NumPy/SciPy, N = 5,000–10,000) replacing binary SIR immunity assumptions with continuous immunity decay and cross-immunity across 7 countries.</p>
+            <p>Built as a physics undergrad entering epidemiology: vectorized individual-based simulator (NumPy/SciPy, N = 5,000–10,000) replacing binary SIR immunity with continuous immunity decay and cross-immunity across 7 countries.</p>
             <div class="project-metric">
               <span class="project-metric-text"><strong>Publication:</strong> Exact simulation codebase backing Watve, <strong>H. Bhisikar</strong> et al., <em>Journal of Biosciences</em> Vol. 49, Art. 10 (2024).</span>
             </div>
-            <p class="project-analogue"><strong>Cold-start transfer:</strong> Physics undergrad entering epidemiology &rarr; vectorized simulator published in <em>Journal of Biosciences</em> (2024).</p>
-            <p class="project-analogue"><strong>Same math, other industries:</strong> Customer churn &amp; loyalty-decay modeling, credit-contagion &amp; systemic-risk stress testing, viral/ad-saturation dynamics, and supply-chain shock propagation.</p>
             <div class="tag-row">
               <span class="tag">Stochastic Sim</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">J. Biosci 2024</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-story-link" href="projects/gray-immunity-model/">Read case study &amp; benchmarks →</a>
             </div>
           </div>
         </article>
@@ -530,6 +468,103 @@
           </div>
         </li>
       </ul>
+    </section>
+
+    <!-- Universal Mathematical Toolkit & Technical Stack -->
+    <section class="home-section wrap" id="toolkit" aria-labelledby="transfer-heading">
+      <div class="home-heading">
+        <h2 id="transfer-heading">What I Can Do</h2>
+        <p>One method, many industries: for each, the pain point, the method, the proof, and where the same math applies.</p>
+      </div>
+
+      <div class="stack-block" style="margin-top: 0;">
+        <div class="stack-table" style="margin-top: 0;">
+          <div class="stack-row">
+            <div class="stack-label">Earth Observation, Space &amp; Defence ISR</div>
+            <div class="stack-items">
+              <div class="stack-line"><strong>Pain point:</strong> Cloud cover, SAR speckle, sub-pixel misregistration, and coarse mixed pixels obscure real targets.</div>
+              <div class="stack-line"><strong>Method:</strong> Coherent speckle filtering, simplex unmixing, Doppler-AIS kinematics, Lommel&ndash;Seeliger photometry, and 2D FFT registration for edge deployment &mdash; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="projects/drishti/">DRISHTI</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>.</div>
+              <div class="stack-line"><strong>Other industries:</strong> Precision agriculture &amp; forestry, flood/catastrophe insurance underwriting, utility encroachment audits, and global logistics.</div>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Environmental, Weather &amp; Energy Digital Twins</div>
+            <div class="stack-items">
+              <div class="stack-line"><strong>Pain point:</strong> Models fitted on historical averages break under regime shifts or predict physically impossible trends.</div>
+              <div class="stack-line"><strong>Method:</strong> Advection&ndash;dilution dispersion, Arrhenius kinetics, walk-forward OOD splits across 4.18M records, and autograd bounds (&part;y/&part;x &le; 0) &mdash; <a class="text-link" href="projects/pravaah/">PRAVAAH</a>, <a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>.</div>
+              <div class="stack-line"><strong>Other industries:</strong> Algorithmic pricing &amp; demand elasticity, grid load forecasting, drug-stability &amp; shelf-life kinetics, and causal policy attribution.</div>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Semiconductor Optics &amp; Medical Imaging</div>
+            <div class="stack-items">
+              <div class="stack-line"><strong>Pain point:</strong> Instrument blur, Poisson&ndash;Gaussian noise, and scarce paired scans degrade fine structure or hallucinate signal.</div>
+              <div class="stack-line"><strong>Method:</strong> Diffraction PSF deconvolution, strict flux conservation, empirical multi-band PSF homogenization, and 8-fold D4 equivariance &mdash; <a class="text-link" href="projects/kinetic/">KINETIC</a>, <a class="text-link" href="projects/create-uvit-psf/">create_UVIT_PSF</a>, <a class="text-link" href="projects/auto-gasp/">AUTO-GASP</a>.</div>
+              <div class="stack-line"><strong>Other industries:</strong> Low-dose MRI/CT &amp; microscopy reconstruction, wafer/PCB defect inspection, optical lithography calibration, and industrial X-ray NDT.</div>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Autonomous Perception &amp; Edge AI</div>
+            <div class="stack-items">
+              <div class="stack-line"><strong>Pain point:</strong> Black-box detectors stay overconfident in dark or unseen terrain and run too slowly for onboard CPUs.</div>
+              <div class="stack-line"><strong>Method:</strong> Calibrated epistemic uncertainty (3.5% macro ECE), A* risk-aware corridor routing, INT8 quantization audits, and C++17/ONNX inference &mdash; <a class="text-link" href="projects/drishti/">DRISHTI</a>, <a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>.</div>
+              <div class="stack-line"><strong>Other industries:</strong> Underground mining &amp; subsea ROV navigation, surgical guidance, warehouse/drone blackout routing, and night-time ADAS.</div>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Industrial Telemetry, Quant &amp; Simulation</div>
+            <div class="stack-items">
+              <div class="stack-line"><strong>Pain point:</strong> Autocorrelated time-series splits leak future state, causing false discoveries and brittle drift forecasts.</div>
+              <div class="stack-line"><strong>Method:</strong> Purged walk-forward causal validation, multiple-testing discipline, Ornstein&ndash;Uhlenbeck drift, <em>O</em>(<em>N</em>) Joseph-form Kalman filtering, and vectorized stochastic ABMs &mdash; <a class="text-link" href="projects/pravaah/">PRAVAAH</a>, <a class="text-link" href="projects/gray-immunity-model/">Gray-Immunity-model</a>, <a class="text-link" href="notes/?track=series3">Time-Series &amp; SDE Notes</a>.</div>
+              <div class="stack-line"><strong>Other industries:</strong> Turbine &amp; fab-equipment RUL, customer churn &amp; loyalty decay, credit-contagion stress testing, and supply-chain shock simulation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-block" aria-labelledby="stack-heading">
+        <h3 class="stack-heading" id="stack-heading">Technical Stack</h3>
+        <div class="stack-table" style="margin-top: 0;">
+          <div class="stack-row">
+            <div class="stack-label">Languages &amp; Core</div>
+            <div class="stack-items">Python, C/C++17, Bash, SQL, Fortran, R</div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Scientific ML &amp; Vision</div>
+            <div class="stack-items">PyTorch, JAX, TensorFlow, scikit-learn, OpenCV, scikit-image, YOLOv8, U-Net / Attention ResUNet, Transformers, Physics-Informed ML (PINNs), Uncertainty Quantification</div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Scientific Computing &amp; Geospatial</div>
+            <div class="stack-items">Numpy, Scipy, Pandas, GDAL, Rasterio, GeoPandas, Astropy, photutils, SAR, Hyperspectral Imaging</div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">Production &amp; Runtime</div>
+            <div class="stack-items">ONNX Runtime (C++17 / FP32 / INT8), Docker, FastAPI, GitHub Actions CI, pytest, Git, Linux, Conda, LaTeX</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="home-section wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="home-heading">
+        <h2 id="contact-heading">Work With Me</h2>
+        <p>Hiring for a role, or have a hard data problem without a role yet? Both work.</p>
+      </div>
+      <p class="hero-cta">
+        <button class="button" id="copy-email" type="button" data-copy="himanshubhisikar@gmail.com">Copy email · himanshubhisikar@gmail.com</button>
+        <a class="button button-outline" href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+      </p>
+      <div class="pilot-grid" aria-label="Short pilot engagements">
+        <div class="pilot-card"><h3>Data &amp; Model Audit</h3><p class="pilot-time">1&ndash;2 weeks</p><p>Leakage, OOD and calibration review of an existing ML pipeline. You get a written report and reproducible tests.</p></div>
+        <div class="pilot-card"><h3>Physics-Informed Prototype</h3><p class="pilot-time">2&ndash;4 weeks</p><p>Baseline vs. physics-constrained model on your sensor or time-series data, with benchmarks and code.</p></div>
+        <div class="pilot-card"><h3>Edge Inference Hardening</h3><p class="pilot-time">2&ndash;3 weeks</p><p>Port a model to ONNX/C++17 with numerical-parity checks, a container, and a latency report.</p></div>
+      </div>
+      <p>
+        Scope and terms are agreed per engagement. Find my published work on
+        <a class="text-link" href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and
+        <a class="text-link" href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>.
+      </p>
     </section>
 
     <!-- Publications -->
@@ -665,28 +700,6 @@
         </article>
 
       </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="home-section wrap" id="contact" aria-labelledby="contact-heading">
-      <div class="home-heading">
-        <h2 id="contact-heading">Work With Me</h2>
-        <p>Hiring for a role, or have a problem without a role yet? Both work.</p>
-      </div>
-      <p class="hero-cta">
-        <a class="button" href="mailto:himanshubhisikar@gmail.com?subject=A%20problem%20for%20you">Send me a problem</a>
-        <a class="button button-outline" href="assets/Himanshu_Bhisikar_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-      </p>
-      <div class="pilot-grid" aria-label="Short pilot engagements">
-        <div class="pilot-card"><h3>Data &amp; Model Audit</h3><p class="pilot-time">1&ndash;2 weeks</p><p>Leakage, OOD and calibration review of an existing ML pipeline. You get a written report and reproducible tests.</p></div>
-        <div class="pilot-card"><h3>Physics-Informed Prototype</h3><p class="pilot-time">2&ndash;4 weeks</p><p>Baseline vs. physics-constrained model on your sensor or time-series data, with benchmarks and code.</p></div>
-        <div class="pilot-card"><h3>Edge Inference Hardening</h3><p class="pilot-time">2&ndash;3 weeks</p><p>Port a model to ONNX/C++17 with numerical-parity checks, a container, and a latency report.</p></div>
-      </div>
-      <p>
-        Scope and terms are agreed per engagement. Find my published work on
-        <a class="text-link" href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and
-        <a class="text-link" href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>.
-      </p>
     </section>
   </main>
 

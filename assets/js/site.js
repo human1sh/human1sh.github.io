@@ -78,10 +78,11 @@
   }
 
   if (sections.length && "IntersectionObserver" in window) {
+    const lastSectionId = sections[sections.length - 1].id;
     const observer = new IntersectionObserver(
       (entries) => {
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-          setActiveNav("contact");
+          setActiveNav(lastSectionId);
           return;
         }
         entries.forEach((entry) => {
@@ -97,7 +98,7 @@
       "scroll",
       () => {
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-          setActiveNav("contact");
+          setActiveNav(lastSectionId);
         }
       },
       { passive: true }
