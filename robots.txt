@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /for/
+
+Sitemap: https://human1sh.github.io/sitemap.xml

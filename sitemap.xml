@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://human1sh.github.io/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
+  <url><loc>https://human1sh.github.io/notes/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/auto-gasp/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/cell-pinn/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/create-uvit-psf/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/drishti/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/gray-immunity-model/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/kinetic/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/pravaah/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/radar-hsi/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/projects/vistar/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://human1sh.github.io/notes/bayesian-priors-physics-constrained-surrogates/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/convex-hulls-plane-sweep-spatial-indexing/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/deep-vision-equivariance-low-snr-imaging/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/dust-extinction-magnitudes-profiles/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/galfit-2d-sersic-decomposition/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/integral-field-spectroscopy-interferometry/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/non-stationary-time-series-leakage-free-validation/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/nurbs-splines-trajectory-smoothing/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/photons-sky-source-extraction/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/psf-modeling-homogenization/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/sed-vs-full-spectral-fitting/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/statistical-traps-star-galaxy-ml/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/stochastic-processes-statistical-mechanics-to-quant-kalman/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://human1sh.github.io/notes/voronoi-delaunay-spatial-tessellation/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+</urlset>
