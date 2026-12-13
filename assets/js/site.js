@@ -444,4 +444,75 @@
       trackEvent(`zoom-${label}`);
     });
   });
+
+  // 9. Sticky right-hand "On this page" TOC on long project & note subpages
+  const storyWrap = document.querySelector(".project-story-wrap > .wrap");
+  const articleBody = storyWrap ? storyWrap.querySelector(".readme-body") : null;
+  if (storyWrap && articleBody) {
+    const headings = Array.from(articleBody.querySelectorAll("h2")).filter(
+      (h) => h.textContent.trim().length > 0
+    );
+    if (headings.length >= 2) {
+      const toc = document.createElement("aside");
+      toc.className = "page-toc";
+      toc.setAttribute("aria-label", "On this page");
+
+      const title = document.createElement("div");
+      title.className = "page-toc-title";
+      title.textContent = "On this page";
+      toc.appendChild(title);
+
+      const list = document.createElement("ul");
+      const links = [];
+      const seenIds = new Set();
+
+      headings.forEach((h, idx) => {
+        if (!h.id) {
+          let base = h.textContent
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+          if (!base) base = `section-${idx + 1}`;
+          let slug = base;
+          let n = 2;
+          while (seenIds.has(slug) || document.getElementById(slug)) {
+            slug = `${base}-${n++}`;
+          }
+          h.id = slug;
+        }
+        seenIds.add(h.id);
+
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent.trim();
+        li.appendChild(a);
+        list.appendChild(li);
+        links.push({ id: h.id, link: a });
+      });
+
+      toc.appendChild(list);
+      storyWrap.classList.add("has-page-toc");
+      storyWrap.appendChild(toc);
+
+      if ("IntersectionObserver" in window && links.length) {
+        const setCurrent = (id) => {
+          links.forEach(({ id: itemId, link }) => {
+            link.classList.toggle("is-active", itemId === id);
+          });
+        };
+        setCurrent(links[0].id);
+        const tocObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setCurrent(entry.target.id);
+            });
+          },
+          { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
+        );
+        headings.forEach((h) => tocObs.observe(h));
+      }
+    }
+  }
 })();
