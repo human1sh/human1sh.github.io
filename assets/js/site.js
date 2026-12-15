@@ -114,12 +114,6 @@
       btn.addEventListener("click", () => {
         const f = btn.dataset.filter;
         btns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        const grid = document.getElementById("projects-grid");
-        if (f !== "all" && grid && bar.dataset.target.indexOf("project-card") > -1) {
-          grid.classList.remove("is-collapsed");
-          const t = document.getElementById("projects-toggle");
-          if (t) t.parentElement.hidden = true;
-        }
         items.forEach((item) => {
           const cats = item.dataset.cats.split(",");
           item.classList.toggle("is-hidden", f !== "all" && !cats.includes(f));
@@ -136,12 +130,18 @@
     }
   });
 
-  // 5a. Projects: show flagship first, expand on demand
-  const pToggle = document.getElementById("projects-toggle");
-  if (pToggle) {
-    pToggle.addEventListener("click", () => {
-      document.getElementById("projects-grid").classList.remove("is-collapsed");
-      pToggle.parentElement.hidden = true;
+  // 5a. Academia projects drawer: auto-open on #academia-projects link & track opens
+  const academiaDrawer = document.getElementById("academia-projects");
+  if (academiaDrawer) {
+    const syncAcademiaHash = () => {
+      if (window.location.hash === "#academia-projects") {
+        academiaDrawer.open = true;
+      }
+    };
+    syncAcademiaHash();
+    window.addEventListener("hashchange", syncAcademiaHash);
+    academiaDrawer.addEventListener("toggle", () => {
+      if (academiaDrawer.open) trackEvent("academia-projects-open");
     });
   }
 

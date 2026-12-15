@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Himanshu Bhisikar · Physics-grounded ML for hard, noisy-data problems" />
-  <meta property="og:description" content="Models that stay correct on data they have never seen: physics-constrained ML, calibrated uncertainty and deployable inference, proven across 9 projects in 6+ domains." />
+  <meta property="og:description" content="Models that stay correct on data they have never seen: physics-constrained ML, calibrated uncertainty and deployable inference across 5 applied systems and 4 academic research pipelines." />
   <meta property="og:url" content="https://human1sh.github.io/" />
   <meta property="og:image" content="https://human1sh.github.io/images/Astronomy.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -23,8 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261213g" />
-  <script defer src="assets/js/site.js?v=20261213b"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261215a" />
+  <script defer src="assets/js/site.js?v=20261215a"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -161,7 +161,7 @@
           <strong>What do I do?</strong> I turn scarce, noisy, regime-shifting telemetry into calibrated, physics-grounded production models&mdash;built to hold up under out-of-distribution shifts where wrong predictions are expensive.
         </p>
         <p class="intro-lead">
-          <strong>What have I shipped?</strong> 9 end-to-end systems built from scratch in unfamiliar domains&mdash;batteries, air quality, maritime SAR, lunar perception, and epidemiology&mdash;each benchmarked against strong baselines as tested inference code.
+          <strong>What have I shipped?</strong> 5 applied production ML systems and 4 <a class="text-link" href="#academia-projects">academic research pipelines</a> across unfamiliar domains&mdash;batteries, air quality, maritime SAR, lunar autonomy, urban water, astrophysics optics, and epidemiology&mdash;each benchmarked against strong baselines as tested code.
         </p>
         <p class="intro-lead">
           <strong>How was I trained?</strong> BS-MS in natural sciences (<a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>) and 4+ years of astrophysics research (<a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>, <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">IIA Bengaluru</a>). Moving from telescopes to terrain to telemetry is a change of equations, not a change in method.
@@ -177,11 +177,11 @@
       </div>
     </section>
 
-    <!-- Categorized Research & Engineering Projects (9) -->
+    <!-- Categorized Applied Systems (5) + Separate Academia Projects (4) -->
     <section class="home-section wrap" id="projects" aria-labelledby="projects-heading">
       <div class="home-heading">
         <h2 id="projects-heading">Problems I've Solved</h2>
-        <p>Grouped by the kind of problem solved, not the field it came from. Click any card for full benchmarks and code.</p>
+        <p>Five applied systems grouped by problem solved, not field. Click any card for full benchmarks and code.</p>
       </div>
 
       <p class="common-thread"><strong>Built like a physicist, tested like a skeptic, shipped like an engineer.</strong> The domain changes, the inverse operator does not&mdash;across space, atmosphere, batteries, oceans, cities, and epidemics, every build follows the same four moves (<a class="text-link" href="#toolkit">toolkit</a>):</p>
@@ -214,16 +214,16 @@
         </div>
       </div>
 
-      <div class="filter-bar" data-target=".project-card[data-cats]" role="group" aria-label="Filter projects by problem type">
-        <button class="filter-btn is-active" type="button" data-filter="all">All (9)</button>
-        <button class="filter-btn" type="button" data-filter="sparse">Sparse &amp; noisy data (5)</button>
-        <button class="filter-btn" type="button" data-filter="shift">Distribution shift (5)</button>
-        <button class="filter-btn" type="button" data-filter="edge">Edge &amp; production inference (6)</button>
-        <button class="filter-btn" type="button" data-filter="inverse">Inverse problems &amp; imaging (5)</button>
-        <button class="filter-btn" type="button" data-filter="forecast">Forecasting &amp; digital twins (3)</button>
+      <div class="filter-bar" data-target="#projects-grid .project-card[data-cats]" role="group" aria-label="Filter projects by problem type">
+        <button class="filter-btn is-active" type="button" data-filter="all">All (5)</button>
+        <button class="filter-btn" type="button" data-filter="sparse">Sparse &amp; noisy data (3)</button>
+        <button class="filter-btn" type="button" data-filter="shift">Distribution shift (4)</button>
+        <button class="filter-btn" type="button" data-filter="edge">Edge &amp; production inference (5)</button>
+        <button class="filter-btn" type="button" data-filter="inverse">Inverse problems &amp; imaging (2)</button>
+        <button class="filter-btn" type="button" data-filter="forecast">Forecasting &amp; digital twins (2)</button>
       </div>
 
-      <div class="projects-grid is-collapsed" id="projects-grid">
+      <div class="projects-grid" id="projects-grid">
         <!-- 1. PRAVAAH -->
         <article class="project-card" data-cats="shift,forecast,edge">
           <a class="project-thumb" href="projects/pravaah/" aria-label="Open PRAVAAH project page">
@@ -340,99 +340,112 @@
           </div>
         </article>
 
-        <article class="project-card" data-cats="inverse,sparse,edge">
-          <a class="project-thumb" href="projects/kinetic/" aria-label="Open KINETIC project page">
-            <img src="images/projects/kinetic.webp?v=20261204l" alt="KINETIC GALEX FUV/NUV + SDSS r super-resolution restoration panel" loading="lazy" />
-          </a>
-          <div class="project-body">
-            <h3><a href="projects/kinetic/">KINETIC — Tri-Band UV Super-Resolution &amp; Deconvolution</a></h3>
-            <div class="project-kicker-row">
-              <span class="theme-kicker">Computational Imaging · GALEX + SDSS</span>
-              <span class="project-domain-pill">Sep 2024 – Oct 2025 · Astro</span>
-            </div>
-            <p>Resolves the 4.2″ GALEX PSF bottleneck by fusing FUV/NUV with SDSS r-band guidance across 193 galaxies using SPADE U-Net, Poisson KL, and strict photometric flux-conservation losses.</p>
-            <div class="project-metric">
-              <span class="project-metric-text"><strong>Benchmarks:</strong> <strong>+29.05%</strong> r<sub>e</sub> sharpening, <strong>36.17 dB</strong> PSNR, <strong>0.366% flux error</strong>, D4 UQ maps, <strong>141.8 ms INT8 ONNX</strong>.</span>
-            </div>
-            <div class="tag-row">
-              <span class="tag">Ill-Posed Deconv</span><span class="tag">D4 Equivariance</span><span class="tag">Flux Conservation</span><span class="tag">ONNX INT8</span>
-            </div>
-            <div class="project-foot">
-              <a class="project-story-link" href="projects/kinetic/">Read case study &amp; benchmarks →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card is-extra" data-cats="inverse,sparse">
-          <a class="project-thumb" href="projects/auto-gasp/" aria-label="Open AUTO-GASP project page">
-            <img src="images/projects/auto_gasp.webp" alt="AUTO-GASP SExtractor and GALFIT 2D Sérsic decomposition diagnostic" loading="lazy" />
-          </a>
-          <div class="project-body">
-            <h3><a href="projects/auto-gasp/">AUTO-GASP — Automated 2D Galaxy Surface Photometry</a></h3>
-            <div class="project-kicker-row">
-              <span class="theme-kicker">Survey Pipeline · IIA Visiting Fellowship</span>
-              <span class="project-domain-pill">Oct 2022 – Jul 2023 · Astro</span>
-            </div>
-            <p>Production Python wrapper around SExtractor and GALFIT automating WCS target masking, 1-component 2D PSF-convolved Sérsic decomposition, and residual QC for SDSS/DECaLS relics.</p>
-            <div class="project-metric">
-              <span class="project-metric-text"><strong>Output:</strong> Built during IIA Bengaluru VSP; recovered Sérsic radii &amp; indices closely matching Meert et al. (2015, 2016) SDSS benchmarks.</span>
-            </div>
-            <div class="tag-row">
-              <span class="tag">SExtractor</span><span class="tag">GALFIT</span><span class="tag">Astropy</span><span class="tag">SDSS</span>
-            </div>
-            <div class="project-foot">
-              <a class="project-story-link" href="projects/auto-gasp/">Read case study &amp; benchmarks →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card is-extra" data-cats="inverse">
-          <a class="project-thumb" href="projects/create-uvit-psf/" aria-label="Open create_UVIT_PSF project page">
-            <img src="images/projects/create_uvit_psf.webp?v=20261204m" alt="create_UVIT_PSF 1D radial UVIT Point Spread Function profile" loading="lazy" />
-          </a>
-          <div class="project-body">
-            <h3><a href="projects/create-uvit-psf/">create_UVIT_PSF — AstroSat/UVIT PSF Homogenization</a></h3>
-            <div class="project-kicker-row">
-              <span class="theme-kicker">Space Observatory · IUCAA MS Thesis</span>
-              <span class="project-domain-pill">2021 – 2022 · Astro</span>
-            </div>
-            <p>Queries Gaia DR3 clean field stars via astroquery and fits two-stage Moffat + exponential 1D/2D Point Spread Functions with interactive QC for deep UV–optical photometry.</p>
-            <div class="project-metric">
-              <span class="project-metric-text"><strong>Output:</strong> Enables aperture-matched UVIT FUV/NUV + DECaLS + ALMA multi-band star-formation photometry of NGC 4571.</span>
-            </div>
-            <div class="tag-row">
-              <span class="tag">AstroSat/UVIT</span><span class="tag">Gaia DR3</span><span class="tag">photutils</span><span class="tag">SciPy</span>
-            </div>
-            <div class="project-foot">
-              <a class="project-story-link" href="projects/create-uvit-psf/">Read case study &amp; benchmarks →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card is-extra" data-cats="forecast,shift">
-          <a class="project-thumb" href="projects/gray-immunity-model/" aria-label="Open Gray-Immunity-model project page">
-            <img src="images/projects/gray_immunity.webp" alt="Gray-Immunity-model epidemic wave dynamics published in Journal of Biosciences 2024" loading="lazy" />
-          </a>
-          <div class="project-body">
-            <h3><a href="projects/gray-immunity-model/">Gray-Immunity-model — Stochastic Epidemic Simulator</a></h3>
-            <div class="project-kicker-row">
-              <span class="theme-kicker">Computational Science · Peer-Reviewed 2024</span>
-              <span class="project-domain-pill">May 2021 – 2024 Pub · CompSci</span>
-            </div>
-            <p>Built as a physics undergrad entering epidemiology: vectorized individual-based simulator (NumPy/SciPy, N = 5,000–10,000) replacing binary SIR immunity with continuous immunity decay and cross-immunity across 7 countries.</p>
-            <div class="project-metric">
-              <span class="project-metric-text"><strong>Publication:</strong> Exact simulation codebase backing Watve, <strong>H. Bhisikar</strong> et al., <em>Journal of Biosciences</em> Vol. 49, Art. 10 (2024).</span>
-            </div>
-            <div class="tag-row">
-              <span class="tag">Stochastic Sim</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">J. Biosci 2024</span>
-            </div>
-            <div class="project-foot">
-              <a class="project-story-link" href="projects/gray-immunity-model/">Read case study &amp; benchmarks →</a>
-            </div>
-          </div>
-        </article>
       </div>
-      <p class="projects-more"><button class="button button-outline" id="projects-toggle" type="button" aria-controls="projects-grid" aria-expanded="false">Show all 9 projects</button></p>
+
+      <!-- Separate Collapsible Academia Projects -->
+      <details class="academia-drawer" id="academia-projects">
+        <summary class="academia-summary">
+          <div class="academia-summary-text">
+            <span class="academia-kicker">Academia Projects (4)</span>
+            <span class="academia-sub">Astrophysics imaging &amp; survey pipelines plus peer-reviewed epidemiology (<em>KINETIC</em>, <em>AUTO-GASP</em>, <em>create_UVIT_PSF</em>, <em>Gray-Immunity-model</em>)</span>
+          </div>
+          <span class="academia-toggle-pill" aria-hidden="true"></span>
+        </summary>
+        <div class="academia-drawer-body">
+          <div class="projects-grid">
+            <article class="project-card">
+              <a class="project-thumb" href="projects/kinetic/" aria-label="Open KINETIC project page">
+                <img src="images/projects/kinetic.webp?v=20261204l" alt="KINETIC GALEX FUV/NUV + SDSS r super-resolution restoration panel" loading="lazy" />
+              </a>
+              <div class="project-body">
+                <h3><a href="projects/kinetic/">KINETIC — Tri-Band UV Super-Resolution &amp; Deconvolution</a></h3>
+                <div class="project-kicker-row">
+                  <span class="theme-kicker">Computational Imaging · GALEX + SDSS</span>
+                  <span class="project-domain-pill">Sep 2024 – Oct 2025 · Astro</span>
+                </div>
+                <p>Resolves the 4.2″ GALEX PSF bottleneck by fusing FUV/NUV with SDSS r-band guidance across 193 galaxies using SPADE U-Net, Poisson KL, and strict photometric flux-conservation losses.</p>
+                <div class="project-metric">
+                  <span class="project-metric-text"><strong>Benchmarks:</strong> <strong>+29.05%</strong> r<sub>e</sub> sharpening, <strong>36.17 dB</strong> PSNR, <strong>0.366% flux error</strong>, D4 UQ maps, <strong>141.8 ms INT8 ONNX</strong>.</span>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">Ill-Posed Deconv</span><span class="tag">D4 Equivariance</span><span class="tag">Flux Conservation</span><span class="tag">ONNX INT8</span>
+                </div>
+                <div class="project-foot">
+                  <a class="project-story-link" href="projects/kinetic/">Read case study &amp; benchmarks →</a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card">
+              <a class="project-thumb" href="projects/auto-gasp/" aria-label="Open AUTO-GASP project page">
+                <img src="images/projects/auto_gasp.webp" alt="AUTO-GASP SExtractor and GALFIT 2D Sérsic decomposition diagnostic" loading="lazy" />
+              </a>
+              <div class="project-body">
+                <h3><a href="projects/auto-gasp/">AUTO-GASP — Automated 2D Galaxy Surface Photometry</a></h3>
+                <div class="project-kicker-row">
+                  <span class="theme-kicker">Survey Pipeline · IIA Visiting Fellowship</span>
+                  <span class="project-domain-pill">Oct 2022 – Jul 2023 · Astro</span>
+                </div>
+                <p>Production Python wrapper around SExtractor and GALFIT automating WCS target masking, 1-component 2D PSF-convolved Sérsic decomposition, and residual QC for SDSS/DECaLS relics.</p>
+                <div class="project-metric">
+                  <span class="project-metric-text"><strong>Output:</strong> Built during IIA Bengaluru VSP; recovered Sérsic radii &amp; indices closely matching Meert et al. (2015, 2016) SDSS benchmarks.</span>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">SExtractor</span><span class="tag">GALFIT</span><span class="tag">Astropy</span><span class="tag">SDSS</span>
+                </div>
+                <div class="project-foot">
+                  <a class="project-story-link" href="projects/auto-gasp/">Read case study &amp; benchmarks →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <a class="project-thumb" href="projects/create-uvit-psf/" aria-label="Open create_UVIT_PSF project page">
+                <img src="images/projects/create_uvit_psf.webp?v=20261204m" alt="create_UVIT_PSF 1D radial UVIT Point Spread Function profile" loading="lazy" />
+              </a>
+              <div class="project-body">
+                <h3><a href="projects/create-uvit-psf/">create_UVIT_PSF — AstroSat/UVIT PSF Homogenization</a></h3>
+                <div class="project-kicker-row">
+                  <span class="theme-kicker">Space Observatory · IUCAA MS Thesis</span>
+                  <span class="project-domain-pill">2021 – 2022 · Astro</span>
+                </div>
+                <p>Queries Gaia DR3 clean field stars via astroquery and fits two-stage Moffat + exponential 1D/2D Point Spread Functions with interactive QC for deep UV–optical photometry.</p>
+                <div class="project-metric">
+                  <span class="project-metric-text"><strong>Output:</strong> Enables aperture-matched UVIT FUV/NUV + DECaLS + ALMA multi-band star-formation photometry of NGC 4571.</span>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">AstroSat/UVIT</span><span class="tag">Gaia DR3</span><span class="tag">photutils</span><span class="tag">SciPy</span>
+                </div>
+                <div class="project-foot">
+                  <a class="project-story-link" href="projects/create-uvit-psf/">Read case study &amp; benchmarks →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <a class="project-thumb" href="projects/gray-immunity-model/" aria-label="Open Gray-Immunity-model project page">
+                <img src="images/projects/gray_immunity.webp" alt="Gray-Immunity-model epidemic wave dynamics published in Journal of Biosciences 2024" loading="lazy" />
+              </a>
+              <div class="project-body">
+                <h3><a href="projects/gray-immunity-model/">Gray-Immunity-model — Stochastic Epidemic Simulator</a></h3>
+                <div class="project-kicker-row">
+                  <span class="theme-kicker">Computational Science · Peer-Reviewed 2024</span>
+                  <span class="project-domain-pill">May 2021 – 2024 Pub · CompSci</span>
+                </div>
+                <p>Built as a physics undergrad entering epidemiology: vectorized individual-based simulator (NumPy/SciPy, N = 5,000–10,000) replacing binary SIR immunity with continuous immunity decay and cross-immunity across 7 countries.</p>
+                <div class="project-metric">
+                  <span class="project-metric-text"><strong>Publication:</strong> Exact simulation codebase backing Watve, <strong>H. Bhisikar</strong> et al., <em>Journal of Biosciences</em> Vol. 49, Art. 10 (2024).</span>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">Stochastic Sim</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">J. Biosci 2024</span>
+                </div>
+                <div class="project-foot">
+                  <a class="project-story-link" href="projects/gray-immunity-model/">Read case study &amp; benchmarks →</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </details>
     </section>
 
 
