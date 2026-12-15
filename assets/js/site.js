@@ -408,12 +408,53 @@
 
   const getActiveMs = () => activeMs + (visibleSince !== null ? Date.now() - visibleSince : 0);
 
+  const fetchWithTimeout = async (url, ms = 2500) => {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+    try {
+      const resp = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
+      if (!resp.ok) throw new Error("http");
+      return await resp.json();
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
+  };
+
+  const detectCityAndOrg = async () => {
+    if (safeGet(sessionStorage, "hb-geo-sent")) return;
+    safeSet(sessionStorage, "hb-geo-sent", "1");
+    const slug = (v, fb = "unk") =>
+      String(v || fb)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 32) || fb;
+    try {
+      const g = await fetchWithTimeout("https://get.geojs.io/v1/ip/geo.json");
+      if (g && (g.city || g.country_code)) {
+        trackEvent(`geo-${slug(g.country_code)}-${slug(g.city)}-${slug(g.organization_name || g.organization)}`, true);
+        return;
+      }
+    } catch {
+      // Fallback below
+    }
+    try {
+      const w = await fetchWithTimeout("https://ipwho.is/");
+      if (w && w.success !== false && (w.city || w.country_code)) {
+        trackEvent(`geo-${slug(w.country_code)}-${slug(w.city)}-${slug(w.connection?.org || w.connection?.isp)}`, true);
+      }
+    } catch {
+      // Silent fail if adblocker/proxy blocks geo lookups
+    }
+  };
+
   const fireMilestone = (sec) => {
     if (sec === 5) {
       if (!safeGet(sessionStorage, "hb-ctx-sent")) {
         safeSet(sessionStorage, "hb-ctx-sent", "1");
         trackEvent(`ctx-${tzSlug}-${langSlug}-${platSlug}-${vpSlug}`, true);
       }
+      detectCityAndOrg();
       return;
     }
     if (sec === 30) {
