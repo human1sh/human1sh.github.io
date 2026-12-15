@@ -200,16 +200,32 @@
   // 8. Full visitor journey + source attribution (DM / CV / LinkedIn / GitHub / ATS) via GoatCounter
   const GOATCOUNTER_SITE = "human1sh";
 
+  const SOURCE_PATTERNS = [
+    [/(^|\.)(linkedin\.com|lnkd\.in|licdn\.com)$/, "linkedin"],
+    [/(^|\.)(github\.com|github\.io)$/, "github"],
+    [/(^|\.)(t\.co|x\.com|twitter\.com)$/, "x-twitter"],
+    [/scholar\.google\./, "google-scholar"],
+    [/(mail\.google\.com|outlook\.live\.com|outlook\.office\.com)/, "email"],
+    [/(^|\.)greenhouse\.io$/, "ats-greenhouse"],
+    [/(^|\.)ashbyhq\.com$/, "ats-ashby"],
+    [/(^|\.)lever\.co$/, "ats-lever"],
+    [/myworkdayjobs\.com$/, "ats-workday"],
+    [/darwinbox\.in$/, "ats-darwinbox"],
+    [/(wellfound\.com|angel\.co)$/, "ats-wellfound"],
+    [/instahyre\.com$/, "ats-instahyre"],
+    [/(^|\.)google\./, "google-com"],
+    [/(^|\.)bing\.com$/, "bing-com"],
+    [/duckduckgo\.com$/, "duckduckgo"],
+  ];
+
   function detectExternalSource() {
     if (!document.referrer) return null;
     try {
       const refHost = new URL(document.referrer).hostname.toLowerCase();
       if (!refHost || refHost === window.location.hostname) return null;
-      if (/(^|\.)(linkedin\.com|lnkd\.in|licdn\.com)$/.test(refHost)) return "linkedin";
-      if (/(^|\.)(github\.com|github\.io)$/.test(refHost)) return "github";
-      if (/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(refHost)) return "x-twitter";
-      if (/scholar\.google\./.test(refHost)) return "google-scholar";
-      if (/(mail\.google\.com|outlook\.live\.com|outlook\.office\.com)/.test(refHost)) return "email";
+      for (const [pattern, label] of SOURCE_PATTERNS) {
+        if (pattern.test(refHost)) return label;
+      }
       return refHost.replace(/^www\./, "").replace(/[^a-z0-9-_]/g, "-");
     } catch {
       return null;
@@ -309,32 +325,52 @@
     trackEvent(`return-visit-${visitCount}`, true);
   }
 
-  // 8d. Track which homepage sections they actually paused to read (3s dwell)
-  if (sections.length && "IntersectionObserver" in window) {
-    const dwellTimers = new Map();
-    const readObserver = new IntersectionObserver(
+  // Shared IntersectionObserver dwell helper (fires once element stays visible >= delayMs)
+  const observeDwell = (elements, getEventName, delayMs = 3000, threshold = 0.35) => {
+    if (!elements.length || !("IntersectionObserver" in window)) return;
+    const timers = new Map();
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const id = entry.target.id;
+          const el = entry.target;
+          const ev = getEventName(el);
+          if (!ev) return;
           if (entry.isIntersecting) {
-            if (!dwellTimers.has(id)) {
-              dwellTimers.set(
-                id,
-                setTimeout(() => trackEvent(`read-section-${id}`, true), 3000)
+            if (!timers.has(el)) {
+              timers.set(
+                el,
+                setTimeout(() => {
+                  trackEvent(ev, true);
+                  observer.unobserve(el);
+                }, delayMs)
               );
             }
-          } else if (dwellTimers.has(id)) {
-            clearTimeout(dwellTimers.get(id));
-            dwellTimers.delete(id);
+          } else if (timers.has(el)) {
+            clearTimeout(timers.get(el));
+            timers.delete(el);
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold }
     );
-    sections.forEach((sec) => readObserver.observe(sec));
-  }
+    elements.forEach((el) => observer.observe(el));
+  };
 
-  // 8e. Track scroll depth (50% & 90%) on project pages and notes
+  // 8d. Track homepage sections & individual project-card peeks (3s dwell)
+  observeDwell(sections, (sec) => (sec.id ? `read-section-${sec.id}` : null));
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+  observeDwell(
+    projectCards,
+    (card) => {
+      const link = card.querySelector('a[href*="projects/"]');
+      const slug = link?.getAttribute("href")?.split("projects/")[1]?.replace(/[^a-z0-9-_]/gi, "");
+      return slug ? `peek-card-${slug.toLowerCase()}` : null;
+    },
+    3000,
+    0.45
+  );
+
+  // 8e. Track scroll depth (50% & 90%) on home, project pages, and notes
   const pageSlug =
     window.location.pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
   window.addEventListener(
@@ -349,39 +385,99 @@
     { passive: true }
   );
 
-  // 8f. Background-tab safe 30s active reading timer + timezone
+  // 8f. Context signature (5s) + active reading milestones (30s..300s) + bucketed exit dwell
+  const tzSlug = (Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown").replace(/\//g, "-");
+  const langSlug = (navigator.language || "unk").toLowerCase().replace(/[^a-z0-9]/g, "_");
+  const rawPlat = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
+  const platSlug = /mac|iphone|ipad/.test(rawPlat)
+    ? "mac"
+    : /win/.test(rawPlat)
+    ? "win"
+    : /linux|x11/.test(rawPlat)
+    ? "linux"
+    : /android/.test(rawPlat)
+    ? "android"
+    : "other";
+  const vpSlug = `${window.innerWidth}x${window.innerHeight}`;
+
+  const MILESTONES_SEC = [5, 30, 60, 120, 300];
   let activeMs = 0;
   let visibleSince = document.visibilityState === "visible" ? Date.now() : null;
-  let engagedTimer = null;
+  let milestoneTimers = [];
+  let exitLogged = false;
 
-  const scheduleEngaged = () => {
-    if (firedEvents.has("engaged-30s-done") || visibleSince === null) return;
-    const remaining = Math.max(0, 30000 - activeMs);
-    engagedTimer = setTimeout(() => {
-      if (document.visibilityState === "visible") {
-        firedEvents.add("engaged-30s-done");
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
-        trackEvent(`engaged-30s-${tz.replace(/\//g, "-")}`, true);
+  const getActiveMs = () => activeMs + (visibleSince !== null ? Date.now() - visibleSince : 0);
+
+  const fireMilestone = (sec) => {
+    if (sec === 5) {
+      if (!safeGet(sessionStorage, "hb-ctx-sent")) {
+        safeSet(sessionStorage, "hb-ctx-sent", "1");
+        trackEvent(`ctx-${tzSlug}-${langSlug}-${platSlug}-${vpSlug}`, true);
       }
-    }, remaining);
+      return;
+    }
+    if (sec === 30) {
+      trackEvent(`engaged-30s-${tzSlug}`, true);
+      return;
+    }
+    trackEvent(`engaged-${sec}s-${pageSlug}`, true);
+  };
+
+  const clearMilestoneTimers = () => {
+    milestoneTimers.forEach(clearTimeout);
+    milestoneTimers = [];
+  };
+
+  const scheduleMilestones = () => {
+    clearMilestoneTimers();
+    if (visibleSince === null) return;
+    const elapsed = activeMs;
+    MILESTONES_SEC.forEach((sec) => {
+      const tag = `ms-${sec}`;
+      if (firedEvents.has(tag)) return;
+      const delay = Math.max(0, sec * 1000 - elapsed);
+      const t = setTimeout(() => {
+        if (document.visibilityState === "visible") {
+          firedEvents.add(tag);
+          fireMilestone(sec);
+        }
+      }, delay);
+      milestoneTimers.push(t);
+    });
+  };
+
+  const logExitDwell = () => {
+    if (exitLogged) return;
+    const sec = Math.round(getActiveMs() / 1000);
+    if (sec < 5) return;
+    exitLogged = true;
+    const bucket =
+      sec < 15 ? "5-15s" : sec < 45 ? "15-45s" : sec < 90 ? "45-90s" : sec < 180 ? "90-180s" : sec < 300 ? "180-300s" : "300s-plus";
+    trackEvent(`exit-${bucket}-${pageSlug}`, true);
   };
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       visibleSince = Date.now();
-      scheduleEngaged();
+      scheduleMilestones();
     } else {
       if (visibleSince !== null) {
         activeMs += Date.now() - visibleSince;
         visibleSince = null;
       }
-      if (engagedTimer) {
-        clearTimeout(engagedTimer);
-        engagedTimer = null;
-      }
+      clearMilestoneTimers();
     }
   });
-  scheduleEngaged();
+  window.addEventListener("pagehide", logExitDwell);
+  scheduleMilestones();
+
+  // Track privacy-safe copy intent (which section a visitor copied text from, never the text)
+  document.addEventListener("copy", () => {
+    const selNode = window.getSelection()?.anchorNode;
+    const el = selNode?.nodeType === 1 ? selNode : selNode?.parentElement;
+    const secId = el?.closest?.("section[id]")?.id || pageSlug;
+    trackEvent(`copy-text-${secId}`, false);
+  });
 
   // 8g. Track all high-intent clicks (left-click + middle-click) & open external links in new tab
   if (copyBtn) {
@@ -513,6 +609,8 @@
         );
         headings.forEach((h) => tocObs.observe(h));
       }
+      // Track 3s reading dwell per project/note H2 section
+      observeDwell(headings, (h) => (h.id ? `read-h2-${pageSlug}-${h.id}` : null), 3000, 0.25);
     }
   }
 })();
