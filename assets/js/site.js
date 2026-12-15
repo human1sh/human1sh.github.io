@@ -23,7 +23,9 @@
     }
   };
 
-  // 1. Theme persistence (Light default; Dark toggle)
+  const themeLabel = document.getElementById("theme-label");
+
+  // 1. Theme persistence (Dark default for warm copper-gold contrast; Light toggle)
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
     safeSet(localStorage, "hb-theme", theme);
@@ -31,10 +33,13 @@
       sunIcon.style.display = theme === "dark" ? "block" : "none";
       moonIcon.style.display = theme === "dark" ? "none" : "block";
     }
+    if (themeLabel) {
+      themeLabel.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    }
   }
 
   const saved = safeGet(localStorage, "hb-theme");
-  setTheme(saved === "dark" || saved === "light" ? saved : "light");
+  setTheme(saved === "dark" || saved === "light" ? saved : "dark");
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
@@ -43,12 +48,18 @@
     });
   }
 
-  // 2. Sticky header shadow on scroll
+  // 2. Sticky header shadow & isolated main scroll container awareness
+  const scrollHost = document.querySelector(".page-shell main");
+  const isScrollBox = () =>
+    Boolean(scrollHost && getComputedStyle(scrollHost).overflowY === "auto");
+
   const onScroll = () => {
     if (!header) return;
-    header.classList.toggle("is-stuck", window.scrollY > 8);
+    const y = isScrollBox() ? scrollHost.scrollTop : window.scrollY;
+    header.classList.toggle("is-stuck", y > 8);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
+  if (scrollHost) scrollHost.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
   // 3. Mobile menu drawer
@@ -79,9 +90,13 @@
 
   if (sections.length && "IntersectionObserver" in window) {
     const lastSectionId = sections[sections.length - 1].id;
+    const obsRoot = isScrollBox() ? scrollHost : null;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        const atBottom = isScrollBox()
+          ? scrollHost.clientHeight + scrollHost.scrollTop >= scrollHost.scrollHeight - 40
+          : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        if (atBottom) {
           setActiveNav(lastSectionId);
           return;
         }
@@ -91,13 +106,17 @@
           }
         });
       },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+      { root: obsRoot, rootMargin: "-25% 0px -60% 0px", threshold: 0 }
     );
     sections.forEach((sec) => observer.observe(sec));
-    window.addEventListener(
+    const scrollTarget = isScrollBox() ? scrollHost : window;
+    scrollTarget.addEventListener(
       "scroll",
       () => {
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        const atBottom = isScrollBox()
+          ? scrollHost.clientHeight + scrollHost.scrollTop >= scrollHost.scrollHeight - 40
+          : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        if (atBottom) {
           setActiveNav(lastSectionId);
         }
       },
@@ -646,7 +665,7 @@
               if (entry.isIntersecting) setCurrent(entry.target.id);
             });
           },
-          { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
+          { root: isScrollBox() ? scrollHost : null, rootMargin: "-15% 0px -70% 0px", threshold: 0 }
         );
         headings.forEach((h) => tocObs.observe(h));
       }
