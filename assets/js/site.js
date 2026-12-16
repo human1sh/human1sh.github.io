@@ -744,3 +744,90 @@
     }
   });
 })();
+
+/* Subtle 3D radial starfield fly-through background (inspired by Leiden/Schouws) */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.createElement("canvas");
+  canvas.id = "hb-starfield";
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.style.cssText =
+    "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.42;";
+  document.body.insertBefore(canvas, document.body.firstChild);
+
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var w = 0;
+  var h = 0;
+  var cx = 0;
+  var cy = 0;
+  var NUM = 260;
+  var stars = [];
+
+  function initStar(s, randomZ) {
+    s.x = (Math.random() - 0.5) * 2 * w;
+    s.y = (Math.random() - 0.5) * 2 * h;
+    s.z = randomZ ? Math.random() * w : w;
+    var tint = Math.random();
+    s.color = tint < 0.14 ? "#f6c478" : tint < 0.28 ? "#bae6fd" : "#f8fafc";
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    cx = w * 0.5;
+    cy = h * 0.5;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!stars.length) {
+      for (var i = 0; i < NUM; i++) {
+        var s = {};
+        initStar(s, true);
+        stars.push(s);
+      }
+    }
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, w, h);
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    if (isLight) return;
+
+    var speed = reduced ? 0 : 0.65;
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.z -= speed;
+      if (s.z <= 1) initStar(s, false);
+
+      var k = 280 / s.z;
+      var px = s.x * k + cx;
+      var py = s.y * k + cy;
+      if (px < -10 || px > w + 10 || py < -10 || py > h + 10) {
+        initStar(s, false);
+        continue;
+      }
+
+      var depth = 1 - s.z / w;
+      var r = Math.max(0.45, depth * 2.1);
+      ctx.globalAlpha = Math.min(0.95, 0.18 + depth * 0.82);
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop() {
+    if (!document.hidden) drawFrame();
+    if (!reduced) requestAnimationFrame(loop);
+  }
+
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+  drawFrame();
+  if (!reduced) requestAnimationFrame(loop);
+})();
