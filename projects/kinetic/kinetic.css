@@ -52,6 +52,11 @@
   max-width: 78ch;
 }
 
+.kn-sim-head p.kn-sim-sub-oneline {
+  max-width: 100%;
+  font-size: 14.5px;
+}
+
 .kn-sim-head code {
   font-family: var(--mono);
   font-size: 0.88em;
@@ -203,6 +208,20 @@
 .kn-slider-val {
   color: var(--primary);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.kn-controls-bar--transport {
+  width: min(880px, 100%);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.kn-transport-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .kn-range {
@@ -399,7 +418,7 @@
 @media (max-width: 1020px) {
   .kn-compare-grid,
   .kn-triptych-grid,
-  .kn-controls-bar,
+  .kn-controls-bar:not(.kn-controls-bar--transport),
   .kn-outcomes-bench-grid {
     grid-template-columns: 1fr;
   }
@@ -410,6 +429,9 @@
 }
 
 @media (max-width: 760px) {
+  .kn-controls-bar--transport {
+    grid-template-columns: 1fr;
+  }
   .kn-outcomes-strip,
   .kn-telemetry-strip {
     grid-template-columns: 1fr;

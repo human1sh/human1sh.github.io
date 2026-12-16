@@ -597,7 +597,9 @@
     const kinCanvas = realRoot.querySelector("[data-real-kin]");
 
     const galBtns = Array.from(realRoot.querySelectorAll("[data-real-gal]"));
+    const prevBtn = realRoot.querySelector("[data-real-prev]");
     const playBtn = realRoot.querySelector("[data-real-play]");
+    const nextBtn = realRoot.querySelector("[data-real-next]");
     const stepSlider = realRoot.querySelector("[data-real-step]");
     const stepValEl = realRoot.querySelector("[data-real-step-val]");
 
@@ -781,19 +783,39 @@
         });
       });
 
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          playing = false;
+          if (playBtn) { playBtn.classList.remove("is-active"); playBtn.textContent = "Play"; }
+          const curDiscrete = Math.round(stepPos);
+          stepPos = Math.max(0, curDiscrete - 1);
+          renderReal();
+        });
+      }
+
       if (playBtn) {
         playBtn.addEventListener("click", () => {
           playing = !playing;
           if (playing && stepPos >= 3.98) { stepPos = 0; holdTimer = 0; }
           playBtn.classList.toggle("is-active", playing);
-          playBtn.textContent = playing ? "Pause" : "Play Sharpening";
+          playBtn.textContent = playing ? "Pause" : "Play";
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          playing = false;
+          if (playBtn) { playBtn.classList.remove("is-active"); playBtn.textContent = "Play"; }
+          const curDiscrete = Math.round(stepPos);
+          stepPos = Math.min(4, curDiscrete + 1);
+          renderReal();
         });
       }
 
       if (stepSlider) {
         stepSlider.addEventListener("input", () => {
           playing = false;
-          if (playBtn) { playBtn.classList.remove("is-active"); playBtn.textContent = "Play Sharpening"; }
+          if (playBtn) { playBtn.classList.remove("is-active"); playBtn.textContent = "Play"; }
           stepPos = Number(stepSlider.value) / 3;
           renderReal();
         });
