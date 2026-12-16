@@ -1,0 +1,371 @@
+/* ============================================================
+   VISTAR: Bespoke Styles for Co-Registration & Water Audit Simulators
+   (Inherits tokens from assets/css/project-showcase.css)
+   ============================================================ */
+
+.vs-sim-card {
+  background: rgba(17, 17, 20, 0.9);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--line));
+  border-radius: 14px;
+  padding: clamp(18px, 2.8vw, 28px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.vs-sim-card--primer {
+  margin-top: 26px;
+}
+
+.vs-sim-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.vs-sim-kicker {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.vs-sim-head h3 {
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.vs-sim-head p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+.vs-sim-head code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.vs-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.vs-pill-btn {
+  appearance: none;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms, color 150ms, background 150ms;
+}
+
+.vs-pill-btn:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+  color: var(--ink);
+}
+
+.vs-pill-btn.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.vs-pill-btn--action {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
+  color: var(--primary-hi);
+}
+
+.vs-pill-btn--action:hover {
+  background: color-mix(in srgb, var(--primary) 22%, var(--surface));
+  color: var(--ink);
+}
+
+.vs-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vs-col {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vs-col--ours {
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--line));
+}
+
+.vs-canvas-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vs-canvas-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.vs-canvas-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.vs-canvas-stat {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.vs-canvas {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  background: #0a0a0d;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.vs-controls-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.vs-controls-bar--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.vs-slider-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 13px;
+  display: grid;
+  gap: 6px;
+}
+
+.vs-slider-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.vs-slider-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.vs-slider-val {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.vs-range {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  height: 5px;
+}
+
+.vs-status-banner {
+  margin: 16px 0 0;
+  padding: 12px 18px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: center;
+}
+
+.vs-status-banner strong {
+  color: var(--primary-hi);
+}
+
+.vs-status-line {
+  display: block;
+}
+
+.vs-status-line + .vs-status-line {
+  margin-top: 6px;
+}
+
+/* Outcomes Left Radar + Right Tabbed Real Cartosat-3 Figure */
+.vs-outcomes-bench-grid {
+  grid-template-columns: minmax(0, 0.90fr) minmax(0, 1.10fr);
+  align-items: stretch;
+}
+
+.vs-outcomes-bench-grid .bench-card h3 {
+  text-align: center;
+}
+
+.vs-outcomes-bench-grid .bench-svg-wrap {
+  flex: 1;
+  justify-content: center;
+}
+
+.vs-figure-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vs-figure-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.vs-figure-tab {
+  appearance: none;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms, color 150ms, background 150ms;
+}
+
+.vs-figure-tab:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+  color: var(--ink);
+}
+
+.vs-figure-tab.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.vs-figure-plate {
+  all: unset;
+  cursor: zoom-in;
+  width: 100%;
+  flex: 1;
+  min-height: 290px;
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.vs-figure-plate img {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+}
+
+.vs-figure-cap {
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+
+.vs-figure-cap strong {
+  color: var(--ink);
+}
+
+.vs-outcomes-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vs-outcomes-strip .outcome-card {
+  padding: 15px 16px;
+}
+
+.vs-outcomes-strip .outcome-card p {
+  font-size: 14.5px;
+  line-height: 1.52;
+}
+
+.vs-reflection-card {
+  margin-top: 22px;
+  margin-bottom: 0;
+}
+
+.vs-sim-card .katex,
+.showcase-hero .katex,
+.showcase-band .katex {
+  font-size: 0.96em;
+  line-height: 1;
+}
+
+@media (max-width: 1020px) {
+  .vs-compare-grid,
+  .vs-controls-bar,
+  .vs-controls-bar--two,
+  .vs-outcomes-bench-grid {
+    grid-template-columns: 1fr;
+  }
+  .vs-outcomes-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .vs-outcomes-strip {
+    grid-template-columns: 1fr;
+  }
+}

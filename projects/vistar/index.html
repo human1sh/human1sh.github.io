@@ -1,43 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
   <title>VISTAR — Project Story · Himanshu Bhisikar</title>
-  <meta name="description" content="Sub-Meter Urban Pond Extraction &amp; Ecological Audit on ISRO Cartosat-3 Imagery" />
+  <meta name="description" content="Sub-Meter Urban Pond Extraction &amp; Post-Monsoon Water-Asset Audit on ISRO Cartosat-3 Imagery" />
   <meta name="author" content="Himanshu Abhay Bhisikar" />
   <link rel="canonical" href="https://human1sh.github.io/projects/vistar/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
+  <link rel="stylesheet" href="./vistar.css?v=20261216a" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
+  <script defer src="./vistar.js?v=20261216a"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/vistar.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/vistar.webp" />
 </head>
-<body class="has-left-rail">
-  <!-- Persistent Top Navigation Bar -->
+<body class="project-showcase">
+  <!-- Sticky Top Navigation Bar -->
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
-      <a class="identity" href="../../#about">
-        <span class="identity-brand">
-          <span class="identity-mark" aria-hidden="true">hb.</span>
-          <span>human1sh</span>
-        </span>
+      <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
+        <span class="identity-mark">hb.</span>
       </a>
 
       <div class="nav-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="../../#about" data-section="about">About</a>
-          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
-          <a href="../../#appointments" data-section="appointments">Experience</a>
-          <a href="../../#toolkit" data-section="toolkit">What I Can Do</a>
-          <a href="../../#publications" data-section="publications">Publications</a>
-          <a href="../../#notes" data-section="notes">Notes</a>
-          <a href="../../#contact" data-section="contact">Work With Me</a>
+        <nav class="site-nav" id="site-nav" aria-label="Project sections">
+          <a href="#overview" data-section="overview" class="is-active">Overview</a>
+          <a href="#context" data-section="context">Context</a>
+          <a href="#architecture" data-section="architecture">Pipeline</a>
+          <a href="#outcomes" data-section="outcomes">Outcomes</a>
+          <a href="#counterfactuals" data-section="counterfactuals">Simulation</a>
+          <a href="#bridge" data-section="bridge">Where Next</a>
+          <a href="../../#projects">← All Projects</a>
         </nav>
 
         <div class="nav-actions">
@@ -49,177 +53,600 @@
     </div>
   </header>
 
-  <div class="page-shell wrap">
-    <!-- Sticky Left Academic / Engineering Profile Panel -->
-    <aside class="profile-rail" aria-label="Profile">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar">
-            <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
-          </div>
-        </div>
-
-        <ul class="profile-list">
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Nagpur, India</span>
-          </li>
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>EO &amp; SciML Consultant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:himanshubhisikar@gmail.com">Email</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
-            <a href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="8" y2="16"/><circle cx="8" cy="7" r="0.5" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
-            <a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-            <a href="https://x.com/human11sh" target="_blank" rel="noopener noreferrer">X</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <a href="https://www.instagram.com/human1sh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li class="profile-theme-item">
-            <button class="theme-toggle profile-theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
-              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <span id="theme-label">Light mode</span>
-            </button>
-          </li>
-        </ul>
-
-        <p class="profile-credit">
-          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
-        </p>
-      </div>
-    </aside>
-
   <main>
-    <header class="project-page-head">
+    <!-- 1. Centered Hero Section (Question-Led Hook — No Spoiled Solution) -->
+    <section class="showcase-hero" id="overview">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
-        <div class="theme-kicker">Earth Observation &amp; Societal Impact · ISRO Cartosat-3 MX</div>
-        <h1 class="project-page-title">VISTAR</h1>
-        <p class="project-page-subtitle">Sub-Meter Urban Pond Extraction &amp; Ecological Audit on ISRO Cartosat-3 Imagery</p>
-        <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Built 2026 · Rooted in 2023 CY3 Sriharikota &amp; Bhoonidhi Explorations</span>
-          <span><strong>Context:</strong> GeoAI Engineering Sprint · Inspired by IIA Bengaluru &amp; ISRO Cartosat-3 MX</span>
-        </div>
-        <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
-          <a class="button-outline" href="../../#projects">All Projects</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">Earth Observation &amp; CV</span>
-        </div>
-      </div>
-    </header>
-
-    <section class="project-story-wrap">
-      <div class="wrap">
-        <figure class="project-lead-figure">
-          <img src="../../images/projects/vistar.webp" alt="VISTAR primary diagnostic figure" />
-          <figcaption>Auditing 281 Indian water assets at 1.1 m resolution using 2D FFT co-registration and spatially blocked YOLOv8n detection.</figcaption>
-        </figure>
-
-        <article class="readme-body">
-          <div class="plain-summary">
-            <p>
-              <strong>The problem:</strong> Tracking whether small rural farm ponds and urban water tanks actually hold water after the monsoon fails when satellite bands are even slightly shifted relative to map labels—causing shadows, dark asphalt, and vegetation edges to trigger flood-prone false alarms.
-            </p>
-            <p>
-              <strong>What this builds:</strong> An end-to-end Earth-observation computer vision pipeline on 1.1 m ISRO Cartosat-3 multispectral imagery that automatically fixes a hidden 56-meter geolocation shift via 2D FFT cross-correlation, trains a leakage-free object detector, and exports an ONNX CPU-ready ecological audit across 281 water basins.
-            </p>
+        <div class="showcase-hero-center">
+          <div class="showcase-pill">
+            <span class="showcase-pill-dot" aria-hidden="true"></span>
+            <span>Earth Observation · Tracking Village Water After the Monsoon</span>
           </div>
 
-          <h2>1. Context &amp; Why I Built This</h2>
+          <h1 class="showcase-hero-title">
+            VISTAR
+            <span class="showcase-hero-accent">How Can Satellites Audit Ponds When Maps Shift?</span>
+          </h1>
 
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>
-              Back in 2019, as a 21-year-old student in Pune, I was devastated when Chandrayaan-2's soft landing failed—yet stunned and overjoyed once I saw images from its Orbiter High Resolution Camera (OHRC), still the sharpest optical imager orbiting the Moon. Four years later, when Chandrayaan-3 returned for redemption in 2023 while I was based at IIA in Bengaluru, I traveled to Sriharikota with people I had met through a Reddit group. Watching that rocket lift off in person was surreal.
-            </p>
-            <p>
-              Riding that curiosity—alongside <strong>ISRO&ndash;IIRS&rsquo;s <code>START</code></strong> space-science training in August 2023—I explored ISRO's Bhoonidhi portal, downloaded public sample scenes, and discovered the 1.1 m 4-band <strong>Cartosat-3 MX</strong> archive over Vizianagaram, Andhra Pradesh. Coming straight off building <a href="../auto-gasp/"><code>AUTO-GASP</code></a> to mask galaxy neighbors cleanly, and later seeing Linn Abraham&rsquo;s <strong><code>AMAA</code> (Jan 2025)</strong> ISRO RESPOND work on automated object detection in astronomical and space imagery, applying sub-meter satellite data to map small village ponds during Bengaluru&rsquo;s 2023 drought alerts came together naturally. Measuring how full a pond was using spectral indices like <code>NDWI</code> and <code>NDVI</code> felt mathematically identical to measuring optical (<code>g − r</code>) or ultraviolet (<code>FUV − NUV</code>) galaxy colors to distinguish high star-formation regions from quiescent sources.
-            </p>
-          </div>
-
-          <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>
-            When I first overlaid the green and blue OpenStreetMap pond boxes onto the raw Cartosat-3 scene, I didn't even need to inspect training metrics—I could see a consistent shift across the frame with my own eyes. Because the downloaded Bhoonidhi level product had no DEM orthorectification applied (<code>DEMCorrection=False</code>), a uniform <strong>56-meter geolocation offset</strong> was sliding small village tanks right off their labels and stalling early unaligned detector runs (<code>AP@50 = 0.1058</code>).
+          <p class="showcase-hero-sub">
+            An automated Earth-observation and computer-vision pipeline on 1.1 m ISRO Cartosat-3 satellite imagery over Vizianagaram, Andhra Pradesh—asking how automated detectors can measure hundreds of rural ponds reliably when raw satellite maps sit tens of meters off GPS boundaries.
           </p>
-          <p>
-            Rather than tuning network weights on shifted coordinates, I fixed geometric truth first using automated 2D FFT cross-correlation between water indices and vector basins, lifting overlap by <strong>1.32×</strong> before training began. Pairing false-color (<code>NIR–Red–Green</code>) tiles with Earth-observation-safe augmentations and strict 5 × 5 spatial macro-block splits—using AABB polygon bounds and plane-sweep tile intersection checks (<a href="../../notes/?track=series4">Series IV Notes</a>) to guarantee zero cross-split vector leakage—lifted YOLOv8n from <code>0.1058</code> to <code>0.3834 AP@50</code> and cleanly mapped 281 water basins across Vizianagaram, isolating 15 dry or overgrown basins needing attention.
-          </p>
-          <figure class="readme-figure"><img src="../../images/projects/readme/vistar/09_prediction_overlays.webp" alt="VISTAR detection overlays compared against classical NDWI baselines" loading="lazy" /><figcaption>Sub-meter YOLOv8n pond delineations compared directly against classical NDWI/NDVI thresholding false alarms.</figcaption></figure>
-          <figure class="readme-figure"><img src="../../images/projects/readme/vistar/14_pond_spatial_health_map.webp" alt="VISTAR spatial water-asset health audit map" loading="lazy" /><figcaption>Spatial ecological audit mapping surface-water persistence and flagging vulnerable dry basins for restoration.</figcaption></figure>
 
-          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <ul>
-            <li><strong>Geolocation Calibration Fix:</strong> Automatically measured and corrected a uniform 56 m geolocation offset between Cartosat-3 MX imagery and vector map labels via 2D FFT cross-correlation prior to training.</li>
-            <li><strong>Outperformed Classical Indices:</strong> Achieved 1.62× higher AP@50 and 2.67× higher F1 while slashing false alarms by 4.1× compared with NDWI/NDVI baselines.</li>
-            <li><strong>Practical Resource Audit:</strong> Deployed ONNX CPU inference across 281 local water assets in Vizianagaram, isolating 15 dry or vulnerable basins for municipal attention.</li>
-            <li><strong>Zero Spatial Data Leakage:</strong> Enforced disjoint 5 × 5 geographic macro-block splits and automated pytest validation so neighboring tiles never leaked across splits.</li>
-          </ul>
-
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>
-              Spotting those shifted green and blue bounding boxes with my own eyes before ever checking a validation table reminded me why visual sanity checks come before every hyperparameter sweep: most Earth-observation accuracy lives in registration and data hygiene. Even though the underlying spark dates back to my 2023 Sriharikota trip and Bhoonidhi exploration, engineering VISTAR later into reproducible, ONNX-benchmarked software proved how directly optical astrophysics instincts transfer to sovereign geospatial data.
-            </p>
+          <div class="showcase-cta-row">
+            <a class="button" href="#context">Start with Context &amp; Motivation ↓</a>
+            <a class="button-outline" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
           </div>
+        </div>
 
-          <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>This work carried my visual-sanity-check and coordinate-registration discipline into planetary hazard perception in <a href="../drishti/"><code>DRISHTI</code></a> (2026) and multi-sensor SAR and hyperspectral alignment in <a href="../radar-hsi/"><code>RADAR-HSI</code></a>.</p>
-          <p><strong>Cross-Domain Equivalence:</strong> Sub-pixel 2D FFT phase-correlation co-registration paired with small-target detection under geometric offsets transfers directly to semiconductor optical-to-CAD alignment, multi-camera ADAS calibration, and automated defect inspection.</p>
-
-          <div class="chapter-nav">
-            <a href="../drishti/">← DRISHTI</a>
-            <a href="../kinetic/">Next Story: KINETIC →</a>
+        <div class="showcase-kpi-strip" aria-label="VISTAR Cartosat-3 benchmark metrics">
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">Cartosat-3 MX</span>
+            <span class="showcase-kpi-label">ISRO Bhoonidhi · 4-Band</span>
+            <span class="showcase-kpi-sub">Blue, Green, Red &amp; Near-IR</span>
           </div>
-        </article>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">1.1 m/px</span>
+            <span class="showcase-kpi-label">Ground Resolution</span>
+            <span class="showcase-kpi-sub">~20 km × 20 km swath</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">281 Basins</span>
+            <span class="showcase-kpi-label">Post-Monsoon Audit</span>
+            <span class="showcase-kpi-sub">494.7 / 673.9 ha active (73.4%)</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">ONNX CPU</span>
+            <span class="showcase-kpi-label">Verified Runtime</span>
+            <span class="showcase-kpi-sub">53.51 ms · Zero AP@50 drift</span>
+          </div>
+        </div>
       </div>
     </section>
-      <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
-      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
-    </div>
-  </footer>
+
+    <!-- 2. Context, Origin Story & Side-by-Side Animation #1 -->
+    <section class="showcase-band" id="context" aria-labelledby="context-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">01 · Context &amp; Motivation</span>
+          <h2 class="showcase-h2" id="context-heading">
+            Unaligned Maps <span class="showcase-h2--muted">Hide Real Village Ponds.</span>
+          </h2>
+          <p class="showcase-lead">
+            In semi-arid regions, public water registries track where village tanks are supposed to sit—not whether they actually hold water after the monsoon or lie dry and silted.
+          </p>
+        </div>
+
+        <div class="motivation-prose">
+          <div class="story-callout-kicker">Research Context &amp; Origin</div>
+          <p>
+            Rooted in India's Chandrayaan-3 mission and ISRO–IIRS's <code>START</code> space-science training in 2023, <code>VISTAR</code> began while exploring public 1.1 m four-band <strong>Cartosat-3 MX</strong> scenes over Vizianagaram on ISRO's Bhoonidhi portal. Following our astronomy work in <a href="../auto-gasp/"><code>AUTO-GASP</code></a>—masking nearby clutter cleanly before measuring faint galaxies—and inspired by Linn Abraham's <code>AMAA</code> work on automated source detection, measuring water fill using green and near-infrared light ratios (<code>NDWI</code>, <code>NDVI</code>) shared the exact same optical foundation.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <div class="problem-points">
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3>The Hidden Offset: 56 m Map Shift</h3>
+                <p>Without elevation correction (<code>DEMCorrection=False</code>), raw Cartosat-3 imagery sat shifted <code>+20 px</code> East and <code>-48 px</code> North relative to GPS map labels—causing unaligned pond detectors to stall at <code>0.1058 AP@50</code>.</p>
+              </div>
+            </div>
+
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </div>
+              <div>
+                <h3>The Trap: Shadow False Alarms &amp; Split Leaks</h3>
+                <p>Simple color cutoffs flag dark shadows and wet soil as water (207 false alarms across 37 test tiles), while random tile splits let neighboring tiles leak across train and test sets.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="problem-diagram-card" aria-label="Unaligned maps vs 2D FFT Co-Registered EO pipeline">
+            <div class="problem-diagram-grid">
+              <div class="problem-inputs-stack">
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Raw Scene Error</span>
+                  <span class="problem-signal-title">56 m RPC Drift</span>
+                  <span class="problem-signal-meta">Slides OSM boxes off shorelines</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Auto-Alignment</span>
+                  <span class="problem-signal-title">2D FFT Co-Registration</span>
+                  <span class="problem-signal-meta">Snaps maps · 1.32× water overlap</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Zero Leakage</span>
+                  <span class="problem-signal-title">5 × 5 Macro-Blocks</span>
+                  <span class="problem-signal-meta">175 train / 39 val / 37 test tiles</span>
+                </div>
+              </div>
+
+              <div class="problem-core-box">
+                <span class="problem-core-badge">The Open Question</span>
+                <div class="problem-core-title">Can Fixing Map Alignment Unlock Accurate Audits?</div>
+                <p class="problem-core-note">Aligning geometry first, keeping near-IR physics intact, and verifying every ONNX export.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animation 1: Side-by-Side Unaligned RPC Drift vs. 2D FFT Co-Registration -->
+        <div class="vs-sim-card vs-sim-card--primer" data-coreg-sim>
+          <div class="vs-sim-head">
+            <span class="vs-sim-kicker">Interactive Primer (1 of 2) · Map Alignment Before AI Training</span>
+            <h3>Unaligned Satellite Drift vs. 2D FFT Auto-Aligned Boundaries</h3>
+            <p>Both panels inspect the same village water bodies—see how a shifted raw image slides GPS pond boxes over dry embankments until 2D FFT cross-correlation snaps them back onto water.</p>
+
+            <div class="vs-btn-group" role="group" aria-label="Satellite drift presets">
+              <button class="vs-pill-btn is-active" type="button" data-coreg-preset="cartosat" aria-pressed="true">Cartosat-3 (+20, −48 px)</button>
+              <button class="vs-pill-btn" type="button" data-coreg-preset="severe" aria-pressed="false">Large Drift (+30, −58 px)</button>
+              <button class="vs-pill-btn" type="button" data-coreg-preset="fine" aria-pressed="false">Small Drift (+10, −18 px)</button>
+            </div>
+
+            <div class="vs-btn-group">
+              <button class="vs-pill-btn vs-pill-btn--action is-active" type="button" data-coreg-fft>Re-Run 2D FFT Snap</button>
+            </div>
+          </div>
+
+          <div class="vs-compare-grid">
+            <!-- Left: Unaligned Coordinates -->
+            <div class="vs-col">
+              <div class="vs-canvas-header">
+                <span class="vs-canvas-title">Unaligned Raw Scene (No Elevation Fix)</span>
+                <span class="vs-canvas-stat" data-coreg-stat-raw>Shift 57 m · Overlap 36%</span>
+              </div>
+              <canvas class="vs-canvas" data-coreg-map-raw width="460" height="196" aria-label="Cartosat-3 pond basins with shifted red GPS boundaries"></canvas>
+              <canvas class="vs-canvas" data-coreg-bar-raw width="460" height="148" aria-label="Mask overlap and expected AP@50 bar readout for unaligned imagery"></canvas>
+            </div>
+
+            <!-- Right: 2D FFT Aligned -->
+            <div class="vs-col vs-col--ours">
+              <div class="vs-canvas-header">
+                <span class="vs-canvas-title">2D FFT Co-Registered (VISTAR Pipeline)</span>
+                <span class="vs-canvas-stat" data-coreg-stat-fixed>Aligned (0 m) · 1.32× Overlap</span>
+              </div>
+              <canvas class="vs-canvas" data-coreg-map-fixed width="460" height="196" aria-label="Cartosat-3 pond basins with GPS boundaries snapped onto water shorelines"></canvas>
+              <canvas class="vs-canvas" data-coreg-bar-fixed width="460" height="148" aria-label="Mask overlap and expected AP@50 bar readout after 2D FFT alignment"></canvas>
+            </div>
+          </div>
+
+          <div class="vs-controls-bar vs-controls-bar--two">
+            <label class="vs-slider-row">
+              <span class="vs-slider-meta">
+                <span class="vs-slider-label">East–West Shift ($\Delta x$)</span>
+                <span class="vs-slider-val" data-coreg-dx-val>+20 px (22.0 m E)</span>
+              </span>
+              <input class="vs-range" type="range" min="-35" max="35" step="1" value="20" data-coreg-dx />
+            </label>
+
+            <label class="vs-slider-row">
+              <span class="vs-slider-meta">
+                <span class="vs-slider-label">North–South Shift ($\Delta y$)</span>
+                <span class="vs-slider-val" data-coreg-dy-val>-48 px (-52.8 m N)</span>
+              </span>
+              <input class="vs-range" type="range" min="-64" max="64" step="1" value="-48" data-coreg-dy />
+            </label>
+          </div>
+
+          <p class="vs-status-banner" data-coreg-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Merged Simulation Pipeline (Working of the Current Pipeline) -->
+    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">02 · End-to-End Remote Sensing Pipeline</span>
+          <h2 class="showcase-h2" id="arch-heading">How the End-to-End VISTAR Pipeline Works</h2>
+          <p class="showcase-lead">
+            From raw 4-band Cartosat-3 satellite strips to coordinate alignment, leak-free tile splits, ONNX verification, and district water audits.
+          </p>
+        </div>
+
+        <div class="arch-container" data-arch-flow>
+          <div class="arch-header-row">
+            <div class="arch-header-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>VISTAR Processing Flow</span>
+            </div>
+            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
+          </div>
+
+          <div class="arch-diagram-grid" role="tablist" aria-label="VISTAR pipeline stages">
+            <div class="arch-col-input">
+              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Cartosat-3 4-Band Imagery &amp; OSM Polygons" data-detail-badge="src/data/audit.py · 1.1 m">
+                <span class="arch-node-kicker">Input</span>
+                <span class="arch-node-title">Cartosat-3 + OSM</span>
+                <span class="arch-node-sub">B1–B4 · 298 map basins</span>
+              </button>
+              <span class="arch-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <div class="arch-encoder-box">
+              <span class="arch-encoder-tag">Alignment, Leak-Free Splits &amp; EO-Safe Training</span>
+              <div class="arch-encoder-stages">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="2D FFT Map Co-Registration &amp; False-Color Tiling" data-detail-badge="src/data/tiling.py">
+                  <span class="arch-node-kicker">Stage 1</span>
+                  <span class="arch-node-title">2D FFT Alignment</span>
+                  <span class="arch-node-sub">Fixes 56 m offset</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Disjoint 5×5 Macro-Block Spatial Splits" data-detail-badge="src/data/splits.py">
+                  <span class="arch-node-kicker">Stage 2</span>
+                  <span class="arch-node-title">5×5 Leak-Free Split</span>
+                  <span class="arch-node-sub">Plane-sweep tile check</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="EO-Safe YOLOv8n vs. Classical NDWI Baseline" data-detail-badge="src/models/detector.py">
+                  <span class="arch-node-kicker">Stage 3</span>
+                  <span class="arch-node-title">EO-Safe YOLOv8n</span>
+                  <span class="arch-node-sub">NIR–Red–Green · 3.13M</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-col-output">
+              <span class="arch-arrow" aria-hidden="true">→</span>
+              <div class="arch-output-stack">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="ONNX Runtime CPU Benchmark &amp; Accuracy Guardrail" data-detail-badge="src/deploy/onnx_bench.py">
+                  <span class="arch-node-kicker">QA Gate</span>
+                  <span class="arch-node-title">ONNX + Drift Gate</span>
+                  <span class="arch-node-sub">53.51 ms · Blocks INT8</span>
+                </button>
+                <div class="arch-v-connector" aria-hidden="true"></div>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Polygon-Exact Post-Monsoon Water-Asset Audit" data-detail-badge="src/eval/water_audit.py">
+                  <span class="arch-node-kicker">Output</span>
+                  <span class="arch-node-title">281-Basin Audit</span>
+                  <span class="arch-node-sub">73.4% fill · 15 dry</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
+            <div class="arch-detail-top">
+              <div class="arch-detail-title-group">
+                <h3 class="arch-detail-title">Cartosat-3 4-Band Imagery &amp; OSM Polygons</h3>
+                <span class="arch-detail-badge">src/data/audit.py · 1.1 m</span>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="0">
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Ingests a <code>18,767 × 18,340 px</code> 11-bit Cartosat-3 MX scene over Vizianagaram (<code>30-Oct-2020</code>, <code>EPSG:32644</code>) across Blue, Green, Red, and Near-IR bands alongside <code>298</code> OpenStreetMap water polygons.</p>
+                  <div class="arch-io-row">
+                    <span>Resolution: <code>1.1 m GSD (~20×20 km)</code></span>
+                    <span>Valid swath: <code>74.3% 4-band overlap</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Normalizes 11-bit sensor brightness cleanly using 2nd–98th percentile scene stretch</li>
+                    <li>Audits band misalignment and missing edge pixels before any crop is exported</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="1" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Computes water masks directly from Green vs. Near-IR light (<code>NDWI</code>) and runs 2D FFT cross-correlation against GPS pond outlines—pinpointing a uniform <code>+20 px East, −48 px North</code> (<code>~56 m</code>) shift.</p>
+                  <div class="arch-io-row">
+                    <span>Alignment gain: <code>1.32× water overlap</code></span>
+                    <span>Uniformity: <code>±2 px across all 4 quadrants</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Builds False-Color Composite (<code>NIR–Red–Green</code>) <code>640 × 640</code> tiles where water stands out crisply</li>
+                    <li>Fixes coordinate error mathematically before training instead of inflating model capacity</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="2" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Groups all <code>251</code> tiles (<code>209</code> pond tiles + <code>42</code> hard-negative farmland/road tiles) into an indivisible <code>5 × 5</code> geographic grid (<code>175 train / 39 val / 37 test</code>) verified via automated pytest checks.</p>
+                  <div class="arch-io-row">
+                    <span>Held-out test set: <code>37 tiles · 44 ponds</code></span>
+                    <span>Test guard: <code>tests/test_splits.py</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Uses bounding-box &amp; plane-sweep checks so adjacent ponds never cross train/test lines</li>
+                    <li>Prevents inflated test accuracy caused by overlapping satellite patches</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="3" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Trains a compact <code>YOLOv8n</code> detector (<code>3.13M</code> params, <code>5.5 GFLOPs</code> at <code>512 px</code>) with physics-safe augmentations (<code>hsv_h=0, hsv_s=0</code> so near-IR water signatures are never altered).</p>
+                  <div class="arch-io-row">
+                    <span>Detector: <code>AP@50 = 0.3834 · F1 = 0.4839</code></span>
+                    <span>Scene F1: <code>0.9394</code> (val-calibrated)</span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Outperforms classical spectral thresholding by <code>1.62×</code> AP@50 and <code>2.67×</code> F1</li>
+                    <li>Cuts false alarms by <code>4.1×</code> (from <code>207</code> down to <code>50</code> across 37 test tiles)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="4" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Benchmarks exported ONNX Runtime models end-to-end on a CPU laptop (<code>Intel Core i5-1035G1</code>) across all 37 held-out test tiles and enforces an automatic accuracy-drop guardrail (<code>&le; 0.02 AP@50</code>).</p>
+                  <div class="arch-io-row">
+                    <span>ONNX FP32: <code>53.51 ms · 18.7 FPS (0 drift)</code></span>
+                    <span>INT8 status: <code>Auto-rejected (−0.0227 AP@50)</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Catches subtle accuracy loss from aggressive quantization automatically</li>
+                    <li>Delivers GPU-free CPU inference fast enough for district field laptops</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="5" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Intersects calibrated open-water masks ($\mathrm{NDWI} \ge 0.26$, $\mathrm{NDVI} \le 0.18$) inside co-registered pond polygons across <code>281</code> unique water assets to classify healthy vs. dry basins.</p>
+                  <div class="arch-io-row">
+                    <span>Active water: <code>494.7 / 673.9 ha (73.4%)</code></span>
+                    <span>Sensitivity: <code>73.4% ± 3.0%</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Separates <code>244</code> healthy active tanks from <code>22</code> partial and <code>15</code> dry/silted ponds</li>
+                    <li>Generates plain-language municipal reports ready for MGNREGA / Amrit Sarovar teams</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Measured Outcomes & Evidence -->
+    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">03 · Measured Outcomes &amp; Evidence</span>
+          <h2 class="showcase-h2" id="outcomes-heading">Detection Accuracy &amp; District Water Audit</h2>
+          <p class="showcase-lead">
+            Evaluated strictly on <code>37</code> geographically held-out test tiles (<code>44</code> ponds) and a district-wide hydrological audit of <code>281</code> mapped Vizianagaram basins.
+          </p>
+        </div>
+
+        <div class="bench-grid vs-outcomes-bench-grid">
+          <!-- Left Card: 5-Axis EO Benchmark Radar -->
+          <div class="bench-card" data-radar-chart data-ours-label="VISTAR (Co-Reg YOLOv8n)" data-base-label="Classical NDWI Baseline">
+            <h3>Benchmark: VISTAR vs. Classical Spectral Baseline</h3>
+            <div class="bench-svg-wrap">
+              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis comparison of VISTAR vs Classical NDWI Baseline across AP@50 Accuracy, False-Alarm Control, Alignment Precision, Leak-Free Splits, and CPU Guardrail">
+                <!-- Concentric Pentagons -->
+                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+
+                <!-- Spokes -->
+                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
+
+                <!-- Classical NDWI Polygon -->
+                <polygon points="180.0,104.0 198.1,139.1 196.0,167.0 166.0,164.2 152.0,136.0" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
+                <!-- VISTAR Polygon -->
+                <polygon points="180.0,54.8 265.9,117.1 233.0,218.0 127.0,218.0 94.1,117.1" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
+
+                <!-- Axis Labels -->
+                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">AP@50 &amp; F1</text>
+                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Low False Alarms</text>
+                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Map Alignment</text>
+                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ONNX CPU Gate</text>
+                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Leak-Free Audit</text>
+
+                <!-- Interactive Metric Vertices -->
+                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="54.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Pond Detection Accuracy" data-ours="0.3834 AP@50 · 0.4839 F1 · 0.9394 Scene F1" data-base="0.2360 AP@50 · 0.1812 F1 (1.62× / 2.67× lower)"/>
+                <circle class="radar-vertex" tabindex="0" cx="265.9" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="False-Alarm Control" data-ours="50 FPs across 37 held-out tiles (many unmapped ponds)" data-base="207 FPs from shadows &amp; wet farmland (4.1× worse)"/>
+                <circle class="radar-vertex" tabindex="0" cx="233.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Geolocation Alignment" data-ours="2D FFT removes +20, −48 px shift (1.32× mask overlap)" data-base="Unaligned raw Cartosat-3 stalls detector at 0.1058 AP@50"/>
+                <circle class="radar-vertex" tabindex="0" cx="127.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Deployment Speed &amp; Gate" data-ours="ONNX FP32 runs 53.51 ms/tile on CPU with 0.0000 drift" data-base="Auto-rejected INT8 quantization (−0.0227 AP@50 drop)"/>
+                <circle class="radar-vertex" tabindex="0" cx="94.1" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Spatial Split Integrity" data-ours="5×5 macro-blocks + 11 unit tests guarantee zero overlap" data-base="Random tile splits leak nearby water bodies"/>
+              </svg>
+
+              <div class="bench-legend">
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>VISTAR (Co-Reg YOLOv8n)</span>
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>Classical NDWI / Unaligned</span>
+              </div>
+              <div class="radar-readout" aria-live="polite">
+                <strong>Hover or click any vertex:</strong> Inspect measured gains from 2D FFT alignment and EO-safe training.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Switchable Real Cartosat-3 Diagnostic Figures (Zoomable) -->
+          <div class="bench-card vs-figure-panel">
+            <h3>Real Cartosat-3 Diagnostics (Click Image to Zoom)</h3>
+            <div class="vs-figure-tabs" role="group" aria-label="Select Cartosat-3 diagnostic figure">
+              <button class="vs-figure-tab is-active" type="button" data-vs-fig-tab="overlays" aria-pressed="true">Held-Out Test Tiles</button>
+              <button class="vs-figure-tab" type="button" data-vs-fig-tab="audit" aria-pressed="false">281-Basin Fill Audit</button>
+              <button class="vs-figure-tab" type="button" data-vs-fig-tab="map" aria-pressed="false">Vizianagaram Map</button>
+            </div>
+            <button type="button" class="post-figure-plate vs-figure-plate" data-vs-fig-plate data-title="VISTAR Prediction Overlays: Held-Out 5x5 Spatial Test Tiles (AP@50 = 0.3834)">
+              <img data-vs-fig-img src="../../images/projects/readme/vistar/09_prediction_overlays.webp?v=20261205a" alt="VISTAR held-out Cartosat-3 spatial test tiles comparing ground truth green boxes against cyan YOLOv8n detections" loading="lazy" />
+            </button>
+            <p class="vs-figure-cap" data-vs-fig-cap>
+              <strong>Held-Out Spatial Test Tiles (<code>AP@50 = 0.3834</code>):</strong> Green dashed ground-truth labels vs. cyan <code>YOLOv8n</code> detections after 2D FFT alignment—including newly spotted unmapped village ponds.
+            </p>
+          </div>
+        </div>
+
+        <div class="outcomes-grid vs-outcomes-strip">
+          <div class="outcome-card">
+            <div class="outcome-kicker">56 m Shift Fixed</div>
+            <p>2D FFT co-registration aligned Cartosat-3 MX imagery to GPS pond labels, lifting overlap <code>1.32×</code>.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">3.6× Higher AP@50</div>
+            <p>Alignment plus near-IR preservation lifted <code>AP@50</code> from <code>0.1058</code> to <code>0.3834</code> and cut false alarms <code>4.1×</code>.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">281 Basins Audited</div>
+            <p>Measured <code>73.4%</code> open-water fill (<code>494.7 ha</code>) and flagged <code>15</code> dry or overgrown tanks.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">ONNX CPU Guardrail</div>
+            <p>FP32 CPU model runs in <code>53.51 ms/tile</code> with <code>0.0000</code> drift; INT8 drop auto-rejected.</p>
+          </div>
+        </div>
+
+        <div class="motivation-prose vs-reflection-card">
+          <div class="story-callout-kicker">Key Takeaway · Geometry Before Architecture</div>
+          <p>
+            Checking shifted bounding boxes visually before running a single hyperparameter sweep proved that most Earth-observation accuracy lives in coordinate alignment and data discipline. Transferring optical astrophysics cross-correlation directly into sovereign ISRO satellite data turned a noisy detector into a dependable municipal water-auditing tool.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Post-Monsoon Water-Asset & Sensitivity Lab (Animation #2) -->
+    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">04 · Interactive Water-Asset &amp; Sensitivity Lab</span>
+          <h2 class="showcase-h2" id="cf-heading">Audit Post-Monsoon Water Fill Live</h2>
+          <p class="showcase-lead">
+            Inspect how green vs. near-infrared light ratios ($\mathrm{NDWI}$ and $\mathrm{NDVI}$) classify open water inside a pond and shift district totals across all <code>281</code> basins.
+          </p>
+        </div>
+
+        <div class="vs-sim-card" data-audit-sim>
+          <div class="vs-sim-head">
+            <span class="vs-sim-kicker">Interactive Simulation (2 of 2) · Spectral Open-Water Audit</span>
+            <h3>Single-Basin Water Mask &amp; 281-Basin Fill Sensitivity</h3>
+            <p>Open water reflects more green than near-infrared light ($\mathrm{NDWI} \ge 0.26$), while weeds and vegetation push $\mathrm{NDVI}$ above $0.18$. Slide the cutoffs to test how stable the <code>281</code>-basin audit stays.</p>
+
+            <div class="vs-btn-group" role="group" aria-label="Pond archetype presets">
+              <button class="vs-pill-btn is-active" type="button" data-audit-preset="healthy" aria-pressed="true">Healthy Tank (&ge;40% Full)</button>
+              <button class="vs-pill-btn" type="button" data-audit-preset="partial" aria-pressed="false">Partial Stressed (15–40%)</button>
+              <button class="vs-pill-btn" type="button" data-audit-preset="dry" aria-pressed="false">Dry / Silted (&lt;15%)</button>
+            </div>
+
+            <div class="vs-btn-group" role="group" aria-label="Basin size tier filter">
+              <button class="vs-pill-btn vs-pill-btn--action is-active" type="button" data-audit-tier="all" aria-pressed="true">All 281 Basins</button>
+              <button class="vs-pill-btn vs-pill-btn--action" type="button" data-audit-tier="large" aria-pressed="false">Large Tanks (&ge;1 ha · 183)</button>
+              <button class="vs-pill-btn vs-pill-btn--action" type="button" data-audit-tier="small" aria-pressed="false">Small Ponds (&lt;1 ha · 98)</button>
+            </div>
+          </div>
+
+          <div class="vs-controls-bar vs-controls-bar--two">
+            <label class="vs-slider-row">
+              <span class="vs-slider-meta">
+                <span class="vs-slider-label">Open-Water Cutoff ($\mathrm{NDWI} \ge$)</span>
+                <span class="vs-slider-val" data-audit-ndwi-val>0.26</span>
+              </span>
+              <input class="vs-range" type="range" min="0.22" max="0.32" step="0.01" value="0.26" data-audit-ndwi />
+            </label>
+
+            <label class="vs-slider-row">
+              <span class="vs-slider-meta">
+                <span class="vs-slider-label">Vegetation Ceiling ($\mathrm{NDVI} \le$)</span>
+                <span class="vs-slider-val" data-audit-ndvi-val>0.18</span>
+              </span>
+              <input class="vs-range" type="range" min="0.12" max="0.26" step="0.01" value="0.18" data-audit-ndvi />
+            </label>
+          </div>
+
+          <div class="vs-compare-grid">
+            <div class="vs-canvas-box">
+              <div class="vs-canvas-header">
+                <span class="vs-canvas-title">Single-Basin View (Scene vs. Water Mask)</span>
+                <span class="vs-canvas-stat" data-audit-basin-stat>Fill 80.5%</span>
+              </div>
+              <canvas class="vs-canvas" data-audit-basin width="460" height="276" aria-label="Side-by-side Cartosat-3 pond stamp and classified open-water, weed, and dry silt pixels"></canvas>
+            </div>
+
+            <div class="vs-canvas-box">
+              <div class="vs-canvas-header">
+                <span class="vs-canvas-title">Vizianagaram Fill Distribution (Histogram)</span>
+                <span class="vs-canvas-stat" data-audit-hist-stat>Utilization 73.4% (281 basins)</span>
+              </div>
+              <canvas class="vs-canvas" data-audit-hist width="460" height="276" aria-label="Histogram of post-monsoon fill percentages showing dry, partial, and active basin counts"></canvas>
+            </div>
+          </div>
+
+          <p class="vs-status-banner" data-audit-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Timeline Bridge -->
+    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
+      <div class="wrap">
+        <div class="bridge-card">
+          <div class="bridge-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="showcase-eyebrow">05 · Where This Led Next</span>
+          <h2 id="bridge-heading">From Single-Sensor Pond Audits to Radar &amp; Planetary AI</h2>
+          <p>
+            This visual-sanity-check and coordinate-alignment discipline carried directly into lunar &amp; Martian terrain hazard perception in <a href="../drishti/"><code>DRISHTI</code></a>, multi-sensor radar and hyperspectral fusion in <a href="../radar-hsi/"><code>RADAR-HSI</code></a>, and our leak-free geospatial validation write-up in <a href="../../notes/?track=series4">Series IV Notes</a>.
+          </p>
+
+          <div class="bridge-actions">
+            <a class="button" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+            <a class="button-outline" href="../../#projects">← All Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
+      </div>
+    </footer>
   </main>
-  </div><!-- /.page-shell -->
+
+  <!-- Native accessible figure lightbox -->
+  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title">Figure</strong>
+      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
 </body>
 </html>
