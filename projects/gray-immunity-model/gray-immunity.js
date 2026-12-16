@@ -93,19 +93,19 @@
       const buildShieldNarrative = (enc) => {
         if (!enc) {
           return [
-            `<span class="gi-status-line"><strong>Model Choices:</strong> Waning set to <strong>${decayPerSec} EU/s</strong> and sub-clinical boost at <strong>+${mildBoost} EU</strong>; both hosts receive identical viral packets.</span>`,
-            `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> First infection locks immunity permanently at <code>100%</code>, flatlining the trajectory forever.</span>`,
-            `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> Mild hits reinforce protection while quiet intervals slowly erode <code>ID50</code>, producing the sawtooth curve above.</span>`
+            `<span class="gi-status-line"><strong>Setup:</strong> Waning <strong>${decayPerSec} EU/s</strong> · mild boost <strong>+${mildBoost} EU</strong> · identical encounters sent to both hosts.</span>`,
+            `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> First infection locks immunity at <code>100%</code> permanently, flatlining the trajectory.</span>`,
+            `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> Mild hits boost protection while quiet gaps erode <code>ID50</code>, creating the sawtooth curve.</span>`
           ].join("");
         }
-        const doseLabel = enc.dose >= 100 ? `high <strong>${enc.dose} EU</strong>` : `mild <strong>${enc.dose} EU</strong>`;
-        const choiceLine = `<span class="gi-status-line"><strong>Encounter Analysis:</strong> Incoming ${doseLabel} encounter under <strong>${decayPerSec} EU/s</strong> waning and <strong>+${mildBoost} EU</strong> sub-clinical boost.</span>`;
+        const doseTag = enc.dose >= 100 ? `High <strong>${enc.dose} EU</strong>` : `Mild <strong>${enc.dose} EU</strong>`;
+        const choiceLine = `<span class="gi-status-line"><strong>Encounter:</strong> ${doseTag} dose · waning <strong>${decayPerSec} EU/s</strong> · sub-clinical boost <strong>+${mildBoost} EU</strong>.</span>`;
         const binLine = enc.binInfected
-          ? `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> Contracted its sole allowed infection and snapped permanently to a flat <code>100%</code> ceiling.</span>`
-          : `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> Stayed locked at its permanent <code>100%</code> wall, ignoring dose size and elapsed time.</span>`;
+          ? `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> Infected once and locked permanently at <code>100%</code> (no waning).</span>`
+          : `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> Blocked by its permanent <code>100%</code> wall regardless of dose or time.</span>`;
         const grayLine = enc.grayBreakthrough
-          ? `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) fell below the dose, triggering a breakthrough infection that resets protection to <strong>${enc.grayNext} EU</strong> before waning resumes.</span>`
-          : `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) neutralized the dose with a sub-clinical boost to <strong>${enc.grayNext} EU</strong>, sustaining protection until quiet intervals erode it.</span>`;
+          ? `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> Dose exceeded <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) → breakthrough infection lifts shield to <strong>${enc.grayNext} EU</strong>.</span>`
+          : `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> Blocked by <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) with a sub-clinical boost to <strong>${enc.grayNext} EU</strong>.</span>`;
         return `${choiceLine}${binLine}${grayLine}`;
       };
 
@@ -595,39 +595,25 @@
         const dose50 = Math.round(35 + txRate * 95);
         const lowTailCount = grayAgents.filter((a) => a.id50 < 10).length;
 
-        let choiceRationale = "";
-        if (txRate <= 0.30) {
-          choiceRationale = `With transmission pressure kept low at <strong>${Math.round(txRate * 100)}%</strong> (effective breakthrough threshold <code>ID50 ≈ ${dose50} EU</code>), incoming exposures rarely overwhelm existing protection`;
-        } else if (decay <= 0.20) {
-          choiceRationale = `Pairing <strong>${Math.round(txRate * 100)}%</strong> transmission with minimal waning decay (<strong>${decay.toFixed(2)} EU/step</strong>) lets recovered agents retain protection far longer than the outbreak takes to sweep the pool`;
-        } else if (decay >= 1.25) {
-          choiceRationale = `Combining <strong>${Math.round(txRate * 100)}%</strong> transmission with rapid waning decay (<strong>${decay.toFixed(2)} EU/step</strong>) and <strong>+${crossBoost.toFixed(1)} EU</strong> sub-clinical boosts replenishes susceptible hosts continuously rather than in synchronized bursts`;
-        } else {
-          choiceRationale = `Balancing <strong>${Math.round(txRate * 100)}%</strong> transmission (<code>ID50 ≈ ${dose50} EU</code>) against moderate waning (<strong>${decay.toFixed(2)} EU/step</strong>) and <strong>+${crossBoost.toFixed(1)} EU</strong> cross-immunity nudges synchronizes population immunity into alternating surges and lulls`;
-        }
+        let regimeHint = "synchronizing alternating surges & lulls";
+        if (txRate <= 0.30) regimeHint = "choking transmission below existing immunity";
+        else if (decay <= 0.20) regimeHint = "letting immunity outlast the first wave";
+        else if (decay >= 1.25) regimeHint = "replenishing susceptibles for endemic balance";
 
         const heading =
           currentPreset === "custom"
-            ? "Custom Regime Analysis:"
-            : `${PRESETS[currentPreset].label} Regime:`;
+            ? "Custom Regime:"
+            : `${PRESETS[currentPreset].label}:`;
 
-        const choiceLine = `<span class="gi-status-line"><strong>${heading}</strong> ${choiceRationale}.</span>`;
+        const choiceLine = `<span class="gi-status-line"><strong>${heading}</strong> Tx <strong>${Math.round(txRate * 100)}%</strong> (<code>ID50≈${dose50}</code>) · decay <strong>${decay.toFixed(2)}</strong> · boost <strong>+${crossBoost.toFixed(1)} EU</strong> (${regimeHint}).</span>`;
 
-        let sirLine = "";
-        let grayLine = "";
-        if (stepCount < 12) {
-          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Starts with <strong>I = ${curSirI}</strong> infectious seeds—watch the dashed slate line spike once and burn out permanently behind recovered hosts.</span>`;
-          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Starts at <strong>I = ${curGrayI}</strong> and Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong>, responding smoothly as immunity shifts.</span>`;
-        } else if (curSirI === 0 && curGrayI > 0) {
-          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Already extinguished (<strong>I = 0</strong>) behind a permanent recovered wall.</span>`;
-          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Sustains <strong>I = ${curGrayI}</strong> active cases at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> with <strong>${lowTailCount}</strong> agents pooled in the vulnerable <code>0–10 EU</code> tail.</span>`;
-        } else if (curGrayI === 0 && curSirI === 0) {
-          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Reached permanent extinction (<strong>I = 0</strong>) once recovered hosts blocked transmission chains.</span>`;
-          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Also extinguished (<strong>I = 0</strong>) at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> (<strong>${lowTailCount}</strong> agents in <code>0–10 EU</code>) because transmission could not outpace existing protection.</span>`;
-        } else {
-          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Holds <strong>I = ${curSirI}</strong> active cases as remaining susceptibles steadily lock into permanent recovery.</span>`;
-          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Holds <strong>I = ${curGrayI}</strong> active cases while Mean <code>ID50</code> (<strong>${curMeanId.toFixed(1)} EU</strong>) lags behind the wave peak with <strong>${lowTailCount}</strong> agents in the <code>0–10 EU</code> bin.</span>`;
-        }
+        const sirLine = curSirI === 0
+          ? `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Extinguished permanently (<strong>I = 0</strong>) behind recovered hosts.</span>`
+          : `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> <strong>I = ${curSirI}</strong> active cases; recovered hosts lock permanently out of play.</span>`;
+
+        const grayLine = curGrayI === 0
+          ? `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Extinguished (<strong>I = 0</strong>) at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> (<strong>${lowTailCount}</strong> in <code>0–10 EU</code>).</span>`
+          : `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Sustains <strong>I = ${curGrayI}</strong> cases · Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> · <strong>${lowTailCount}</strong> in <code>0–10 EU</code> tail.</span>`;
 
         return `${choiceLine}${sirLine}${grayLine}`;
       }

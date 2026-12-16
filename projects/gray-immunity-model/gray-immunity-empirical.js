@@ -293,16 +293,16 @@
     const curSir = Math.round(sirPred[Math.max(0, len - 1)] || 0).toLocaleString();
     const curMeanId = (meanIdHist[Math.max(0, len - 1)] || paramInitId).toFixed(1);
 
-    const modeTitle =
+    const modeTag =
       currentMode === "stationary"
-        ? "Stationary Gray (Zero Variant Shifts)"
+        ? "Stationary"
         : currentMode === "custom"
-          ? "Custom Parameter Exploration"
-          : "Variant-Extended Gray Immunity";
+          ? "Custom"
+          : "Variant-Ext";
 
-    const line1 = `<span class="gi-status-line"><strong>${c.name} (${modeTitle} · ${curDate}, wk ${len}/240):</strong> Waning <strong>${paramId.toFixed(1)} EU/wk</strong>, baseline pressure <strong>${paramE.toFixed(1)} EU</strong>, variant escape <strong>${Math.round(paramEscStrength * 100)}%</strong> (observed: <strong>${curObs}/day</strong>).</span>`;
-    const line2 = `<span class="gi-status-line"><strong>Binary SIR (Dashed Slate):</strong> Live correlation <em>r</em> = <strong>${rSir.toFixed(3)}</strong> (currently <strong>${curSir}/day</strong>)—burns out behind permanent recovered hosts after Wave 1 and misses all subsequent surges.</span>`;
-    const line3 = `<span class="gi-status-line"><strong>Gray Immunity (Live Simulation):</strong> Live correlation <em>r</em> = <strong>${rGray.toFixed(3)}</strong> (currently <strong>${curSim}/day</strong>, Mean <code>ID50</code> = <strong>${curMeanId} EU</strong>)${paramEscStrength === 0 ? "—reproduces dwarf waves and endemic persistence, while missing variant-driven surge amplification." : "—continuous waning plus partial variant escape tracks multi-wave peaks and post-2022 settling."}</span>`;
+    const line1 = `<span class="gi-status-line"><strong>${c.name} (${modeTag} · ${curDate}, wk ${len}/240):</strong> Waning <strong>${paramId.toFixed(1)} EU/wk</strong> · pressure <strong>${paramE.toFixed(1)} EU</strong> · escape <strong>${Math.round(paramEscStrength * 100)}%</strong> (Obs: <strong>${curObs}/d</strong>).</span>`;
+    const line2 = `<span class="gi-status-line"><strong>Binary SIR (Dashed Slate):</strong> <em>r</em> = <strong>${rSir.toFixed(3)}</strong> (<strong>${curSir}/d</strong>) — burns out after Wave 1 and misses later surges.</span>`;
+    const line3 = `<span class="gi-status-line"><strong>Gray Immunity (Live Fit):</strong> <em>r</em> = <strong>${rGray.toFixed(3)}</strong> (<strong>${curSim}/d</strong>, Mean <code>ID50</code> <strong>${curMeanId} EU</strong>) — ${paramEscStrength === 0 ? "dwarf waves & endemic tail without variant shifts." : "waning + partial escape tracks multi-wave peaks."}</span>`;
     statusEl.innerHTML = `${line1}${line2}${line3}`;
   }
 
@@ -576,6 +576,29 @@
     { threshold: 0.05 }
   );
   observer.observe(root);
+
+  // Unified Simulation Lab Tabs (Theory vs. Actual Country Data)
+  const labTabs = Array.from(document.querySelectorAll("[data-lab-tab]"));
+  const labPanels = Array.from(document.querySelectorAll("[data-lab-panel]"));
+  if (labTabs.length && labPanels.length) {
+    labTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.labTab;
+        labTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        labPanels.forEach((panel) => {
+          panel.hidden = panel.dataset.labPanel !== target;
+        });
+        if (target === "empirical") {
+          lastTs = performance.now();
+          if (dataset) drawAll();
+        }
+      });
+    });
+  }
 
   function loop(now) {
     const dt = Math.min(0.25, Math.max(0.001, (now - lastTs) / 1000));

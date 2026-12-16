@@ -245,12 +245,12 @@
 
 .gi-status-banner {
   margin: 16px 0 0;
-  padding: 14px 20px;
+  padding: 12px 18px;
   border-radius: 9px;
   background: var(--primary-soft);
   border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
-  font-size: 15.5px;
-  line-height: 1.64;
+  font-size: 14.5px;
+  line-height: 1.55;
   color: var(--ink);
   text-align: center;
 }
@@ -318,11 +318,103 @@
 }
 
 .outcomes-grid--four {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.outcomes-grid--four .outcome-card {
+  padding: 15px 16px;
+}
+
+.outcomes-grid--four .outcome-card p {
+  font-size: 14.5px;
+  line-height: 1.52;
 }
 
 .gi-reflection-card {
-  margin-top: 26px;
+  margin-top: 22px;
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   Unified Tabbed Simulation Lab (#counterfactuals)
+   ============================================================ */
+.gi-lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.gi-lab-tab {
+  appearance: none;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms, color 150ms, background 150ms, box-shadow 150ms;
+}
+
+.gi-lab-tab:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+  color: var(--ink);
+}
+
+.gi-lab-tab.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.gi-drawer {
+  margin: 20px 0;
+  background: rgba(17, 17, 20, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.gi-drawer-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 20px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gi-drawer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.gi-drawer-summary::after {
+  content: "+";
+  font-size: 15px;
+  line-height: 1;
+}
+
+.gi-drawer[open] .gi-drawer-summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.gi-drawer[open] .gi-drawer-summary::after {
+  content: "−";
+}
+
+.gi-drawer .gi-peaks-wrap {
+  border: none;
+  background: transparent;
   margin-bottom: 0;
 }
 
@@ -535,6 +627,15 @@
 
 /* Responsive adjustments */
 @media (max-width: 1020px) {
+  .gi-shield-compare-grid,
+  .gi-arenas-grid,
+  .gi-charts-grid,
+  .gi-emp-grid,
+  .gi-outcomes-bench-grid,
+  .gi-pop-controls-bar,
+  .outcomes-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .gi-shield-compare-grid,
   .gi-arenas-grid,
   .gi-charts-grid,
