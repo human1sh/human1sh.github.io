@@ -509,6 +509,40 @@
             </div>
           </div>
         </div>
+
+        <!-- 3rd Interactive Visual: 5 PM India EV Ride Thermal & Power-Draw Lab -->
+        <div class="cp-lab-card" style="margin-top:1.25rem;">
+          <div class="cp-head-row">
+            <h3>Interactive EV Ride Lab · 5 PM India Commute (34°C Ambient)</h3>
+            <div class="cp-chip-row" role="group" aria-label="Driving power presets">
+              <button type="button" class="cp-chip" data-ride-preset="0.8">City Eco (0.8C)</button>
+              <button type="button" class="cp-chip is-active" data-ride-preset="1.8">5 PM Commute (1.8C)</button>
+              <button type="button" class="cp-chip" data-ride-preset="3.2">Highway Sprint (3.2C)</button>
+            </div>
+          </div>
+
+          <div class="cp-canvas-wrap">
+            <canvas id="cp-ride-canvas" width="960" height="250" aria-label="Animated EV battery power extraction showing internal temperature rise and predicted vs actual thermal-coupled capacity decrease"></canvas>
+          </div>
+
+          <div class="cp-transport-row">
+            <div class="cp-transport-slider">
+              <label class="cp-slider-label" for="cp-power-knob">Power Draw Knob: <strong id="cp-power-val">1.8C (54 kW)</strong></label>
+              <input id="cp-power-knob" type="range" min="0.5" max="3.5" step="0.1" value="1.8" />
+            </div>
+            <div class="cp-transport-btns">
+              <button type="button" class="cp-btn is-primary" id="cp-ride-play">❚❚ Pause</button>
+              <button type="button" class="cp-btn" id="cp-ride-reset">Reset Ride</button>
+            </div>
+          </div>
+
+          <div class="cp-telemetry-grid">
+            <div class="cp-tel-box" id="cp-ride-amb"></div>
+            <div class="cp-tel-box" id="cp-ride-tint"></div>
+            <div class="cp-tel-box" id="cp-ride-soc"></div>
+            <div class="cp-tel-box" id="cp-ride-gap"></div>
+          </div>
+        </div>
       </div>
     </section>
 
