@@ -69,7 +69,7 @@ body.project-showcase .site-header {
 }
 
 body.project-showcase .site-header .header-bar.wrap {
-  min-height: 64px;
+  min-height: 70px;
   padding-inline: 0;
   gap: 20px;
 }
@@ -77,15 +77,17 @@ body.project-showcase .site-header .header-bar.wrap {
 body.project-showcase .site-header .identity {
   width: auto;
   padding: 0;
-  font-size: 18px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 600;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   color: var(--ink);
+  text-decoration: none;
 }
 
 body.project-showcase .site-header .identity-mark {
-  font-size: 14px;
+  font-size: 13px;
   padding: 4px 10px;
 }
 
@@ -100,12 +102,12 @@ body.project-showcase .site-header .site-nav {
   flex: 0 1 auto;
   max-width: none;
   min-width: 0;
-  gap: clamp(8px, 1.15vw, 18px);
+  gap: clamp(10px, 1.35vw, 22px);
 }
 
 body.project-showcase .site-header .site-nav a {
-  font-size: 14.5px;
-  padding: 6px 10px;
+  font-size: clamp(13.5px, 1.56vw, 22.5px);
+  padding: 6px 8px;
   border-bottom: none;
   border: 1px solid transparent;
   border-radius: 6px;

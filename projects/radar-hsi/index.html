@@ -16,7 +16,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
-  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216s" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216u" />
   <link rel="stylesheet" href="./radar-hsi.css?v=20261216b" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
   <script defer src="../../assets/js/project-showcase.js?v=20261216t"></script>
@@ -29,7 +29,7 @@
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
       <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
-        <span class="identity-mark">hb.</span>
+        <span class=\"identity-brand\"><span class=\"identity-mark\" aria-hidden=\"true\">hb.</span><span>human1sh</span></span>
       </a>
 
       <div class="nav-right">
@@ -499,6 +499,29 @@
             <div class="rh-canvas-wrap">
               <canvas id="rh-band-canvas" width="420" height="240" aria-label="Bar chart comparing OCM-3 band pruning subsets"></canvas>
             </div>
+          </div>
+        </div>
+
+        <!-- 3rd Interactive Visual: 10-Band OCM-3 Ocean-Color Spectral Signature Explorer -->
+        <div class="rh-lab-card" style="margin-top:1.25rem;">
+          <div class="rh-head-row">
+            <h3>Interactive 10-Band OCM-3 Ocean-Color Spectroscopy (412–710 nm)</h3>
+            <div class="rh-chip-row" role="tablist" aria-label="Ocean water regime">
+              <button type="button" class="rh-chip is-active" data-spec-regime="mumbai">Turbid Coastal (Mumbai)</button>
+              <button type="button" class="rh-chip" data-spec-regime="andaman">Clear Ocean (Andaman)</button>
+              <button type="button" class="rh-chip" data-spec-regime="bloom">Chlorophyll Bloom (FLH)</button>
+              <button type="button" class="rh-chip" data-spec-regime="slick">Oil-Slick Damped</button>
+            </div>
+          </div>
+
+          <div class="rh-canvas-wrap">
+            <canvas id="rh-spec-canvas" width="960" height="230" aria-label="Interactive 10-band EOS-06 OCM-3 reflectance spectrum across 412 to 710 nm"></canvas>
+          </div>
+
+          <div class="rh-status-strip">
+            <span id="rh-spec-st1">Regime: Turbid Case-2 Shelf (Mumbai)</span>
+            <span id="rh-spec-st2">Peak: 555 nm (Sediment Scatter)</span>
+            <span id="rh-spec-st3">Unmixing: 62% TSM · 28% CHL · 10% Clear</span>
           </div>
         </div>
       </div>

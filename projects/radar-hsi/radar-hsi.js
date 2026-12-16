@@ -366,10 +366,144 @@
     });
   }
 
+  /* ========================================================================
+     4. Interactive 10-Band OCM-3 Ocean-Color Spectroscopy Explorer
+     ======================================================================== */
+  function initSpecExplorer() {
+    const canvas = document.getElementById("rh-spec-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const btns = document.querySelectorAll("[data-spec-regime]");
+    const st1 = document.getElementById("rh-spec-st1");
+    const st2 = document.getElementById("rh-spec-st2");
+    const st3 = document.getElementById("rh-spec-st3");
+
+    const BANDS = [412, 443, 490, 510, 555, 566, 620, 670, 681, 710];
+    const TOP6 = new Set([412, 443, 490, 510, 555, 620]);
+
+    const REGIMES = {
+      mumbai: {
+        vals: [0.0042, 0.0058, 0.0086, 0.0102, 0.0148, 0.0141, 0.0094, 0.0061, 0.0058, 0.0032],
+        color: "#f59e0b",
+        s1: "Regime: Turbid Case-2 Shelf (Mumbai)",
+        s2: "Peak: 555 nm (Suspended Sediment Scatter)",
+        s3: "Unmixing: 62% TSM · 28% CHL · 10% Clear"
+      },
+      andaman: {
+        vals: [0.0118, 0.0109, 0.0074, 0.0051, 0.0028, 0.0024, 0.0011, 0.0007, 0.0006, 0.0004],
+        color: "#38bdf8",
+        s1: "Regime: Oligotrophic Open Ocean (Andaman)",
+        s2: "Peak: 412–443 nm (Deep Blue Rayleigh Water)",
+        s3: "Unmixing: 88% Clear · 9% CHL · 3% TSM (r = 0.831)"
+      },
+      bloom: {
+        vals: [0.0031, 0.0026, 0.0048, 0.0069, 0.0112, 0.0105, 0.0042, 0.0025, 0.0064, 0.0029],
+        color: "#34d399",
+        s1: "Regime: Phytoplankton Chlorophyll Bloom",
+        s2: "FLH Spike: 681 nm Fluorescence Peak (443 nm dip)",
+        s3: "Unmixing: 74% CHL · 18% TSM · 8% Clear (Rejected by Slick Gate)"
+      },
+      slick: {
+        vals: [0.0022, 0.0024, 0.0027, 0.0028, 0.0030, 0.0029, 0.0024, 0.0020, 0.0019, 0.0016],
+        color: "#f43f5e",
+        s1: "Regime: Marine Hydrocarbon / Oil-Slick Damped",
+        s2: "Flat Broadband Attenuation + Low SAR σ⁰_HH",
+        s3: "ACE Anomaly Score: 0.873 · Verified Pollution Alert"
+      }
+    };
+
+    let active = "mumbai";
+
+    function draw() {
+      const r = REGIMES[active];
+      const w = canvas.width;
+      const h = canvas.height;
+      const pad = { l: 54, r: 24, t: 26, b: 36 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#080c17";
+      ctx.fillRect(0, 0, w, h);
+
+      const sx = (i) => pad.l + (i / (BANDS.length - 1)) * pw;
+      const sy = (v) => pad.t + (1 - v / 0.0165) * ph;
+
+      // Highlight Top-6 Learned bands
+      BANDS.forEach((wl, i) => {
+        const x = sx(i);
+        if (TOP6.has(wl)) {
+          ctx.fillStyle = "rgba(52, 211, 153, 0.07)";
+          ctx.fillRect(x - 16, pad.t, 32, ph);
+        }
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, pad.t);
+        ctx.lineTo(x, h - pad.b);
+        ctx.stroke();
+
+        ctx.fillStyle = TOP6.has(wl) ? "#6ee7b7" : "#94a3b8";
+        ctx.font = "500 10.5px 'JetBrains Mono', monospace";
+        ctx.fillText(wl + "", x - 11, h - 14);
+      });
+
+      // Area under curve
+      ctx.fillStyle = r.color + "26";
+      ctx.beginPath();
+      ctx.moveTo(sx(0), h - pad.b);
+      r.vals.forEach((v, i) => ctx.lineTo(sx(i), sy(v)));
+      ctx.lineTo(sx(BANDS.length - 1), h - pad.b);
+      ctx.closePath();
+      ctx.fill();
+
+      // Spectral curve
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      r.vals.forEach((v, i) => {
+        if (i === 0) ctx.moveTo(sx(i), sy(v));
+        else ctx.lineTo(sx(i), sy(v));
+      });
+      ctx.stroke();
+
+      // Nodes
+      r.vals.forEach((v, i) => {
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.arc(sx(i), sy(v), 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Legend
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = "500 10.5px 'JetBrains Mono', monospace";
+      ctx.fillText("Shaded = Top-6 Learned Bands (91.56% acc)", pad.l + 6, 16);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("Rrs (sr⁻¹)", 6, pad.t + 8);
+
+      if (st1) st1.textContent = r.s1;
+      if (st2) st2.textContent = r.s2;
+      if (st3) st3.textContent = r.s3;
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        active = btn.getAttribute("data-spec-regime") || "mumbai";
+        draw();
+      });
+    });
+
+    draw();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initDopplerPrimer();
     initFigureTabs();
     initSlickGateLab();
     initBandPruningChart();
+    initSpecExplorer();
   });
 })();
