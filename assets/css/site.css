@@ -2635,3 +2635,12 @@ body.has-left-rail .projects-grid.projects-grid--3x3,
     grid-template-columns: 1fr;
   }
 }
+
+/* Double outer left & right screen edge gaps on desktop main page */
+@media (min-width: 1024px) {
+  body.has-left-rail .site-header .header-bar.wrap,
+  body.has-left-rail .page-shell.wrap {
+    padding-inline: clamp(48px, 6vw, 96px);
+    box-sizing: border-box;
+  }
+}

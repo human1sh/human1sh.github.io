@@ -697,11 +697,12 @@
   }
 
   document.addEventListener("click", function (e) {
-    var link = e.target.closest('a[href^="#"]');
+    var link = e.target.closest('a[data-section], a[href^="#"]');
     if (!link) return;
-    var href = link.getAttribute("href");
-    if (!href || href === "#") return;
-    var id = href.slice(1);
+    var secAttr = link.getAttribute("data-section");
+    var href = link.getAttribute("href") || "";
+    var id = secAttr || (href.charAt(0) === "#" ? href.slice(1) : "");
+    if (!id) return;
     if (scrollToId(id, false)) {
       e.preventDefault();
       if (window.history && window.history.pushState) {
