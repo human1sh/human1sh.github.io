@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
+  <title>India COVID-19 Case Study — Gray Immunity Extension · Himanshu Bhisikar</title>
+  <meta name="description" content="Separate empirical evaluation of the Gray Immunity model across 1,674 days (2020–2024) of India COVID-19 data from Our World in Data." />
+  <meta name="author" content="Himanshu Abhay Bhisikar" />
+  <link rel="canonical" href="https://human1sh.github.io/projects/gray-immunity-india/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
+  <link rel="stylesheet" href="./india-study.css?v=20261216a" />
+  <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script defer src="./india-study.js?v=20261216b"></script>
+</head>
+<body class="project-showcase">
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar wrap">
+      <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
+        <span class="identity-mark">hb.</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="site-nav" id="site-nav" aria-label="India case study sections">
+          <a href="#overview" data-section="overview" class="is-active">Overview</a>
+          <a href="#data" data-section="data">Empirical Waves</a>
+          <a href="#models" data-section="models">Model Fit</a>
+          <a href="#conclusions" data-section="conclusions">Conclusions</a>
+          <a href="../gray-immunity-model/">← Main Paper</a>
+          <a href="../../#projects">All Projects</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="showcase-hero" id="overview">
+      <div class="wrap">
+        <div class="showcase-hero-center">
+          <div class="showcase-pill">
+            <span class="showcase-pill-dot" aria-hidden="true"></span>
+            <span>Separate Empirical Case Study · Extended OWID Dataset (2020–2024)</span>
+          </div>
+
+          <h1 class="showcase-hero-title">
+            India COVID-19 Waves
+            <span class="showcase-hero-accent">How Far Does Gray Immunity Explain India’s 2020–2024 Curve?</span>
+          </h1>
+
+          <p class="showcase-hero-sub">
+            Kept separate from the published <em>Journal of Biosciences</em> (2024) manuscript, this follow-up audit tests the continuous <code>ID50</code> simulator against <strong>1,674 days</strong> of national India case data from Our World in Data (<code>2020-01-05</code> to <code>2024-08-04</code>, 45.04M cumulative reported cases).
+          </p>
+
+          <div class="showcase-cta-row">
+            <a class="button" href="#models">Inspect 240-Week Model Comparison ↓</a>
+            <a class="button-outline" href="../gray-immunity-model/">← Published Paper Showcase</a>
+          </div>
+        </div>
+
+        <div class="showcase-kpi-strip" aria-label="India dataset scope">
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">1,674 Days</span>
+            <span class="showcase-kpi-label">Extended OWID Record</span>
+            <span class="showcase-kpi-sub">Jan 2020 → Aug 2024</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">5 Waves</span>
+            <span class="showcase-kpi-label">Extracted Peaks</span>
+            <span class="showcase-kpi-sub">92.3k down to 10.6k/day</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">0.87 – 1.40</span>
+            <span class="showcase-kpi-label">Flank Symmetry |down/up|</span>
+            <span class="showcase-kpi-sub">Near 1:1 rise &amp; fall slopes</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">r = 0.838</span>
+            <span class="showcase-kpi-label">Variant-Extended Fit</span>
+            <span class="showcase-kpi-sub">vs. 0.445 Stat · 0.108 SIR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Empirical India Wave Table -->
+    <section class="showcase-band" id="data" aria-labelledby="data-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">01 · Empirical Signal Extraction</span>
+          <h2 class="showcase-h2" id="data-heading">Five Waves &amp; Symmetric Flanks in India</h2>
+          <p class="showcase-lead">
+            Applying the repository’s half-max flank linear regression (<code>peak_extraction.py</code>) to India’s 7-day smoothed OWID series isolates five distinct waves across 4.5 years.
+          </p>
+        </div>
+
+        <div class="gi-peaks-table-wrap">
+          <table class="gi-peaks-table">
+            <thead>
+              <tr>
+                <th>Wave</th>
+                <th>Peak Date</th>
+                <th>7-Day Avg Peak</th>
+                <th>Upward Slope</th>
+                <th>Downward Slope</th>
+                <th>Symmetry |down/up|</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Wave 1 · Original Strain</td>
+                <td>2020-09-23 (wk 37)</td>
+                <td>92,323.3 / day</td>
+                <td>+883.3 / day</td>
+                <td>−1,121.5 / day</td>
+                <td>1.27</td>
+              </tr>
+              <tr>
+                <td>Wave 2 · Delta Surge</td>
+                <td>2021-05-12 (wk 70)</td>
+                <td>391,279.6 / day</td>
+                <td>+9,938.3 / day</td>
+                <td>−9,699.8 / day</td>
+                <td>0.98</td>
+              </tr>
+              <tr>
+                <td>Wave 3 · Omicron Surge</td>
+                <td>2022-01-26 (wk 107)</td>
+                <td>302,157.1 / day</td>
+                <td>+13,575.5 / day</td>
+                <td>−11,802.1 / day</td>
+                <td>0.87</td>
+              </tr>
+              <tr>
+                <td>Wave 4 · Post-Omicron Echo</td>
+                <td>2022-07-27 (wk 133)</td>
+                <td>19,736.6 / day</td>
+                <td>+269.5 / day</td>
+                <td>−283.7 / day</td>
+                <td>1.05</td>
+              </tr>
+              <tr>
+                <td>Wave 5 · Endemic Ripple</td>
+                <td>2023-04-26 (wk 172)</td>
+                <td>10,553.4 / day</td>
+                <td>+348.8 / day</td>
+                <td>−487.5 / day</td>
+                <td>1.40</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive 240-Week Comparison Explorer -->
+    <section class="showcase-band showcase-band--tinted" id="models" aria-labelledby="models-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">02 · Interactive Curve Comparison</span>
+          <h2 class="showcase-h2" id="models-heading">Testing Three Models on 240 Weeks</h2>
+          <p class="showcase-lead">
+            Toggle between <strong>Binary SIR</strong>, <strong>Stationary Gray Immunity</strong> (constant parameters), and <strong>Variant-Extended Gray Immunity</strong> (partial <code>ID50</code> escape at Delta &amp; Omicron).
+          </p>
+        </div>
+
+        <div class="gi-india-card" data-india-explorer>
+          <div class="gi-india-head">
+            <div>
+              <span class="gi-sim-kicker">Interactive Empirical Audit · 2020-01-05 to 2024-08-04</span>
+              <h3>Observed India Cases vs. Gray Immunity &amp; Binary SIR</h3>
+              <p>Each simulated model is scaled by its least-squares reporting factor against India’s weekly 7-day smoothed case curve.</p>
+            </div>
+
+            <div class="gi-toggle-bar" role="group" aria-label="Toggle plotted series">
+              <button class="gi-pill-btn is-active" type="button" data-series-toggle="observed" aria-pressed="true">Observed India</button>
+              <button class="gi-pill-btn is-active" type="button" data-series-toggle="variant" aria-pressed="true">Variant-Extended Gray</button>
+              <button class="gi-pill-btn is-active" type="button" data-series-toggle="stationary" aria-pressed="true">Stationary Gray</button>
+              <button class="gi-pill-btn is-active" type="button" data-series-toggle="sir" aria-pressed="true">Binary SIR</button>
+              <button class="gi-pill-btn is-active" type="button" data-series-toggle="id50" aria-pressed="true">Mean ID50 (EU)</button>
+            </div>
+          </div>
+
+          <div class="gi-chart-wrap">
+            <div class="gi-chart-meta">
+              <div class="gi-chart-legend">
+                <span class="gi-leg-item"><span class="gi-leg-line" style="background:#f4f4f5;"></span>Observed India</span>
+                <span class="gi-leg-item"><span class="gi-leg-line" style="background:#34d399;"></span>Variant-Ext Gray (r=0.838)</span>
+                <span class="gi-leg-item"><span class="gi-leg-line" style="background:#e5a855;"></span>Stationary Gray (r=0.445)</span>
+                <span class="gi-leg-item"><span class="gi-leg-line" style="background:#64748b;"></span>Binary SIR (r=0.108)</span>
+              </div>
+              <span data-india-hover>Hover chart to inspect weekly values (2020–2024)</span>
+            </div>
+
+            <canvas class="gi-canvas" data-india-canvas width="960" height="360" aria-label="240-week chart comparing Observed India COVID-19 cases against Stationary Gray Immunity, Variant-Extended Gray Immunity, and Classic Binary SIR"></canvas>
+          </div>
+
+          <p class="gi-status-banner" data-india-status aria-live="polite"></p>
+        </div>
+
+        <div class="gi-metric-grid">
+          <div class="gi-metric-card">
+            <div class="gi-metric-kicker">Classic Binary SIR</div>
+            <div class="gi-metric-val">r = 0.108</div>
+            <div class="gi-metric-sub">MAE 24,414/day · Single peak only (fails Wave 2–5)</div>
+          </div>
+
+          <div class="gi-metric-card">
+            <div class="gi-metric-kicker">Stationary Gray Immunity</div>
+            <div class="gi-metric-val">r = 0.445</div>
+            <div class="gi-metric-sub">MAE 31,324/day · Unforced dwarf waves &amp; endemic tail</div>
+          </div>
+
+          <div class="gi-metric-card">
+            <div class="gi-metric-kicker">Variant-Extended Gray</div>
+            <div class="gi-metric-val">r = 0.838</div>
+            <div class="gi-metric-sub">MAE 25,235/day · Delta (wk 64) + Omicron (wk 102) escape</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Honest Scientific Conclusions -->
+    <section class="showcase-band" id="conclusions" aria-labelledby="conc-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">03 · Conclusions &amp; Scope Boundaries</span>
+          <h2 class="showcase-h2" id="conc-heading">What Gray Immunity Explains vs. Variants</h2>
+          <p class="showcase-lead">
+            Separating stationary immunological dynamics from real-world viral evolution across India’s four-year pandemic trajectory.
+          </p>
+        </div>
+
+        <div class="outcomes-grid outcomes-grid--four">
+          <div class="outcome-card">
+            <div class="outcome-kicker">1 · Dwarf Peaks Confirmed</div>
+            <p>Wave 1 turned downward at <strong>92.3k cases/day</strong>—far below classical herd immunity—supporting the core prediction that subclinical exposures and cross-immunity push <code>ID50</code> upward early.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">2 · Symmetric Flanks (0.87 – 1.40)</div>
+            <p>All five Indian waves rose and fell at nearly matching slopes (including <strong>0.98</strong> in Wave 2 and <strong>0.87</strong> in Wave 3), contrasting sharply with the skewed tails of binary SIR equations.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">3 · Why Wave 2 &amp; Wave 3 Needed Escape</div>
+            <p>Stationary Gray Immunity (<strong>r = 0.445</strong>) produces dampening oscillations and endemic ripples, whereas capturing India’s <strong>4.24×</strong> Delta surge required adding partial <code>ID50</code> escape (<strong>r = 0.838</strong>).</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">4 · Caveat: The MAE Trap</div>
+            <p>Binary SIR posts a deceptively low MAE (<strong>24,414/day</strong>) despite <strong>r = 0.108</strong> solely because India’s quiet 2022–2024 baseline rewards predicting zero—making correlation and peak structure essential.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bridge -->
+    <section class="showcase-band showcase-band--tinted" id="bridge">
+      <div class="wrap">
+        <div class="bridge-card">
+          <span class="showcase-eyebrow">04 · Back to Main Research</span>
+          <h2>Published Continuous-Immunity Study</h2>
+          <p>
+            Return to the standalone <em>Journal of Biosciences</em> (2024) showcase to explore the original stochastic agent simulator and interactive single-person <code>ID50</code> primer.
+          </p>
+
+          <div class="bridge-actions">
+            <a class="button" href="../gray-immunity-model/">← Main Gray Immunity Showcase</a>
+            <a class="button-outline" href="../../#projects">All Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
