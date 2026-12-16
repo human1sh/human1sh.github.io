@@ -158,11 +158,14 @@
     const vertices = Array.from(wrap.querySelectorAll(".radar-vertex[data-metric]"));
     if (!readout || !vertices.length) return;
 
+    const oursLabel = wrap.dataset.oursLabel || "PRAVAAH";
+    const baseLabel = wrap.dataset.baseLabel || "Baseline";
+
     const showMetric = (el) => {
       const label = el.dataset.metric || "";
       const ours = el.dataset.ours || "";
       const base = el.dataset.base || "";
-      readout.innerHTML = `<strong>${label}:</strong> PRAVAAH ${ours} vs. Baseline ${base}`;
+      readout.innerHTML = `<strong>${label}:</strong> ${oursLabel}: ${ours} vs. ${baseLabel}: ${base}`;
     };
 
     vertices.forEach((v) => {

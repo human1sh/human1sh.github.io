@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,33 +11,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
+  <link rel="stylesheet" href="./gray-immunity.css?v=20261216a" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
+  <script defer src="./gray-immunity.js?v=20261216a"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/gray_immunity.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/gray_immunity.webp" />
 </head>
-<body class="has-left-rail">
-  <!-- Persistent Top Navigation Bar -->
+<body class="project-showcase">
+  <!-- Sticky Top Navigation Bar -->
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
-      <a class="identity" href="../../#about">
-        <span class="identity-brand">
-          <span class="identity-mark" aria-hidden="true">hb.</span>
-          <span>human1sh</span>
-        </span>
+      <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
+        <span class="identity-mark">hb.</span>
       </a>
 
       <div class="nav-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="../../#about" data-section="about">About</a>
-          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
-          <a href="../../#appointments" data-section="appointments">Experience</a>
-          <a href="../../#toolkit" data-section="toolkit">What I Can Do</a>
-          <a href="../../#publications" data-section="publications">Publications</a>
-          <a href="../../#notes" data-section="notes">Notes</a>
-          <a href="../../#contact" data-section="contact">Work With Me</a>
+        <nav class="site-nav" id="site-nav" aria-label="Project sections">
+          <a href="#overview" data-section="overview" class="is-active">Overview</a>
+          <a href="#context" data-section="context">Context</a>
+          <a href="#architecture" data-section="architecture">Derivation</a>
+          <a href="#outcomes" data-section="outcomes">Outcomes</a>
+          <a href="#counterfactuals" data-section="counterfactuals">Simulation</a>
+          <a href="#bridge" data-section="bridge">Where Next</a>
+          <a href="../../#projects">← All Projects</a>
         </nav>
 
         <div class="nav-actions">
@@ -49,186 +49,787 @@
     </div>
   </header>
 
-  <div class="page-shell wrap">
-    <!-- Sticky Left Academic / Engineering Profile Panel -->
-    <aside class="profile-rail" aria-label="Profile">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar">
-            <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
-          </div>
-        </div>
-
-        <ul class="profile-list">
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Nagpur, India</span>
-          </li>
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>EO &amp; SciML Consultant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:himanshubhisikar@gmail.com">Email</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
-            <a href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="8" y2="16"/><circle cx="8" cy="7" r="0.5" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
-            <a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-            <a href="https://x.com/human11sh" target="_blank" rel="noopener noreferrer">X</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <a href="https://www.instagram.com/human1sh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li class="profile-theme-item">
-            <button class="theme-toggle profile-theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
-              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <span id="theme-label">Light mode</span>
-            </button>
-          </li>
-        </ul>
-
-        <p class="profile-credit">
-          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
-        </p>
-      </div>
-    </aside>
-
   <main>
-    <header class="project-page-head">
+    <!-- 1. Centered Hero Section (Question-Led Hook — No Spoiled Solution) -->
+    <section class="showcase-hero" id="overview">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
-        <div class="theme-kicker">Computational Science · Published Peer-Reviewed Study</div>
-        <h1 class="project-page-title">Gray-Immunity-model</h1>
-        <p class="project-page-subtitle">Individual-Based Stochastic Epidemic Dynamics (Journal of Biosciences, 2024)</p>
-        <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> May – Oct 2021 (Code &amp; Draft) · Jan 2024 (Published)</span>
-          <span><strong>Context:</strong> Research Collaborator with Prof. Milind Watve · IISER Pune</span>
+        <div class="showcase-hero-center">
+          <div class="showcase-pill">
+            <span class="showcase-pill-dot" aria-hidden="true"></span>
+            <span>Computational Science · Published Peer-Reviewed Study</span>
+          </div>
+
+          <h1 class="showcase-hero-title">
+            Gray-Immunity-model
+            <span class="showcase-hero-accent">Why Do Epidemic Waves Return Without Lockdowns?</span>
+          </h1>
+
+          <p class="showcase-hero-sub">
+            An individual-based stochastic simulation across <strong>5,000–10,000</strong> agents built with Prof. Milind Watve at IISER Pune asking a puzzling question: why do outbreaks die out in one region yet surge back in recurring waves elsewhere?
+          </p>
+
+          <div class="showcase-cta-row">
+            <a class="button" href="#context">Start with Context &amp; Motivation ↓</a>
+            <a class="button-outline" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+          </div>
         </div>
-        <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
-          <a class="button-outline" href="../../#projects">All Projects</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">Astrophysics &amp; Computational Science</span>
+
+        <div class="showcase-kpi-strip" aria-label="Study and simulation scope">
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">5,000–10,000</span>
+            <span class="showcase-kpi-label">Simulated Agents</span>
+            <span class="showcase-kpi-sub">First-principles Python ABM</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">4 Regimes</span>
+            <span class="showcase-kpi-label">Outbreak Trajectories</span>
+            <span class="showcase-kpi-sub">Zero forced lockdowns</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">7 Countries</span>
+            <span class="showcase-kpi-label">Empirical Peak Trends</span>
+            <span class="showcase-kpi-sub">Tracked through Aug 2022</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">J. Biosci. 2024</span>
+            <span class="showcase-kpi-label">Peer-Reviewed Study</span>
+            <span class="showcase-kpi-sub">Vol. 49, Art. 10 · Jan 5, 2024</span>
+          </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <section class="project-story-wrap">
+    <!-- 2. Context, Full Origin Story & Animation #1 (Single-Person Shield Primer) -->
+    <section class="showcase-band" id="context" aria-labelledby="context-heading">
       <div class="wrap">
-        <figure class="project-lead-figure">
-          <img src="../../images/projects/readme/gray-immunity-model/wave_dynamics.webp" alt="Gray-Immunity-model primary diagnostic figure" />
-          <figcaption>Traveling epidemic wave dynamics emerging naturally when a continuous immunity distribution replaces binary susceptible/recovered buckets.</figcaption>
-        </figure>
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">01 · Context &amp; Why I Built This</span>
+          <h2 class="showcase-h2" id="context-heading">
+            Binary Compartments Miss <span class="showcase-h2--muted">Real Waves.</span>
+          </h2>
+          <p class="showcase-lead">
+            Standard disease forecasting sorts people into rigid 0% or 100% immunity switches—missing how graded protection creates self-sustained waves.
+          </p>
+        </div>
 
-        <article class="readme-body">
-          <div class="plain-summary">
-            <p>
-              <strong>The problem:</strong> Standard disease forecasting equations sort people into rigid binary buckets—either 100% vulnerable or 100% immune—causing textbook models to miss why outbreaks die out in one region yet return in recurring waves elsewhere without external lockdowns.
-            </p>
-            <p>
-              <strong>What this builds:</strong> A first-principles Python agent simulation (5,000–10,000 individuals) in which immunity sits on a continuous sliding spectrum that edges upward with exposure and gradually decays over time. Balancing just those core biological mechanics naturally reproduces all four observed outbreak trajectories and led to a peer-reviewed publication in the <em>Journal of Biosciences</em> (2024).
-            </p>
-          </div>
-
-          <h2>1. Context &amp; Why I Built This</h2>
-
-          <!-- =========================================================================
-               Combined your opening draft cleanly with milestones from your 2021–2024 collaboration:
-               ========================================================================= -->
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>
-              It was May 2021. I had secured an MS thesis position with Prof. Kanak Saha scheduled to begin that August, and an elective I had taken—<em>"Mathematical and Computational Biology"</em>—had given me my first real taste of writing Python for biological systems. Around then, my ecology professor forwarded an institute-wide email from our Bio 101 professor, <strong>Prof. Milind Watve</strong>, who had recently retired from IISER Pune after serving on its faculty since inception.
-            </p>
-            <p>
-              He was looking for a student comfortable with Python—and preferably already on campus so occasional face-to-face discussions would be possible—for an unfunded, curiosity-driven study questioning why mainstream epidemic models kept missing real COVID-19 wave patterns. Because fourth-year BS-MS thesis students were among the first recalled to campus as lockdown restrictions eased, the timing lined up perfectly. I wrote to him on May 7, spoke with him on May 11, and got his green light on May 15, 2021, to start modeling fractional immunity.
-            </p>
-          </div>
-
-          <h2>2. The Turning Point &amp; Core Insight</h2>
+        <div class="motivation-prose">
+          <div class="story-callout-kicker">Personal Motivation &amp; Origin Story</div>
           <p>
-            At first, while wrapping up semester exams through June 11, 2021, I dug into an earlier individual-based simulation shared by a senior student (Vibishan). Untangling subtle discrepancies in legacy code proved slower than starting cleanly from first principles, so by mid-June I coded Prof. Watve's continuous, <strong>non-compartmental "gray immunity" formulation from scratch</strong> (<code>COVID-Development.ipynb</code>), refining and testing the assumptions together once Pune opened enough for us to meet at his Karvenagar office.
+            It was May 2021. I had secured an MS thesis position with Prof. Kanak Saha scheduled to begin that August, and an elective I had taken—<em>"Mathematical and Computational Biology"</em>—had given me my first real taste of writing Python for biological systems. Around then, my ecology professor forwarded an institute-wide email from our Bio 101 professor, <strong>Prof. Milind Watve</strong>, who had recently retired from IISER Pune after serving on its faculty since inception.
           </p>
           <p>
-            Classic SIR/SEIR differential equations treat population immunity as a rigid binary switch (fully susceptible or completely immune). Real biological immunity behaves as a continuous spectrum—rising slightly upon exposure or cross-immunity and decaying gradually over time. Once we balanced the cross-immunity increment against natural decay and resolved subtle 3D <code>ID50</code> histogram binning artifacts across <em>N</em> = 5,000–10,000 agents, our simulations naturally separated into <strong>four qualitatively distinct epidemic regimes</strong>: rapid extinction, a single peak followed by extinction, a single wave settling into endemic persistence, and recurring self-sustained waves—without forced lockdown parameters.
+            He was looking for a student comfortable with Python—and preferably already on campus so occasional face-to-face discussions would be possible—for an unfunded, curiosity-driven study questioning why mainstream epidemic models kept missing real COVID-19 wave patterns. Because fourth-year BS-MS thesis students were among the first recalled to campus as lockdown restrictions eased, the timing lined up perfectly. I wrote to him on May 7, spoke with him on May 11, and got his green light on May 15, 2021, to start modeling fractional immunity.
           </p>
-          <figure class="readme-figure"><img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="Gray-Immunity-model population ID50 immunity spectrum figure" loading="lazy" /><figcaption>Time evolution of population-wide ID50 immunity distributions, showing how subtle shifts in the mean immunity threshold drive sustained multi-wave dynamics missed by binary SIR equations.</figcaption></figure>
+        </div>
 
-          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <ul>
-            <li><strong>First Research Paper:</strong> Published Jan 5, 2024, in the <em>Journal of Biosciences</em>, Vol. 49, Art. 10 (<code>10.1007/s12038-023-00382-y</code>).</li>
-            <li><strong>Four Dynamic Regimes:</strong> Captured rapid extinction, single-peak extinction, single-wave endemic persistence, and sustained multi-wave oscillations via continuous ID50 tracking.</li>
-            <li><strong>Cross-Country Evidence:</strong> Compared empirical epidemic peak trends across seven countries alongside collaborators, extending the analysis through August 2022.</li>
-            <li><strong>First Open-Source Milestone:</strong> Pushed my first public code repository on Aug 15, 2021, while in my fifth year at IISER Pune.</li>
-          </ul>
+        <div class="problem-grid">
+          <div class="problem-points">
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg>
+              </div>
+              <div>
+                <h3>The Problem: Rigid Binary Buckets</h3>
+                <p>Textbook SIR/SEIR equations sort people into binary compartments—either 100% susceptible or 100% immune—predicting single-peak extinction unless external lockdowns or artificial resets are forced.</p>
+              </div>
+            </div>
 
-          <!-- =========================================================================
-               Add or refine any personal feelings about seeing your name on the draft / the 2.5-year wait:
-               ========================================================================= -->
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Reflection &amp; The 2.5-Year Wait</div>
-            <p>
-              When Prof. Watve sent over the first complete manuscript draft on August 31, 2021—with my name listed on it—it brought a wave of emotion: this was the very first scientific paper I had ever been part of. Early external feedback came with cautious realism: the mathematics was sound, yet challenging decades of SIR orthodoxy in print was going to take patience.
-            </p>
-            <p>
-              Submitted to the <em>Journal of Biosciences</em> on October 11, 2021 (chosen specifically because it carried zero author fees), the paper went through demanding peer-review revisions in May 2022—right while I was finishing my MS thesis and transitioning toward IIA—before collaborators extended the multi-country peak tracking through August 2022 and Prof. Watve uploaded the final rebuttal that September. Nearly two years and eight months after that May 2021 email thread began, the acceptance notice finally arrived on January 5, 2024—a quiet triumph of persistence and an early lesson that clean mechanistic modeling outlasts black-box curve fitting.
-            </p>
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div>
+                <h3>The Biology: Continuous Sliding Immunity</h3>
+                <p>Real immunity sits on a continuous <code>ID50</code> spectrum—edging upward with mild exposure or cross-immunity and decaying gradually over time.</p>
+              </div>
+            </div>
           </div>
 
-          <h2>4. Timeline Bridge — Where This Led Next</h2>
+          <div class="problem-diagram-card" aria-label="Binary SIR vs Continuous Gray Immunity mechanism">
+            <div class="problem-diagram-grid">
+              <div class="problem-inputs-stack">
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Textbook SIR Switch</span>
+                  <span class="problem-signal-title">0% or 100% Locked</span>
+                  <span class="problem-signal-meta">Single wave → permanent wall</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Sub-Clinical Contact</span>
+                  <span class="problem-signal-title">Exposure Boost (+Δ)</span>
+                  <span class="problem-signal-meta">Raises ID50 without illness</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Quiet Months</span>
+                  <span class="problem-signal-title">Gradual Decay (−λ)</span>
+                  <span class="problem-signal-meta">Protection drifts downward</span>
+                </div>
+              </div>
+
+              <div class="problem-core-box">
+                <span class="problem-core-badge">The Open Question</span>
+                <div class="problem-core-title">Can Continuous Immunity Alone Drive Waves?</div>
+                <p class="problem-core-note">Balancing exposure increments against natural decay across <em>N</em> = 5,000–10,000 agents without lockdown switches.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Interactive Animation 1 of 2: Single-Person ID50 Shield -->
+        <div class="gi-sim-card gi-sim-card--primer" data-shield-sim>
+          <div class="gi-sim-head">
+            <div class="gi-sim-title-wrap">
+              <span class="gi-sim-kicker">Interactive Primer (1 of 2) · Individual Mechanism</span>
+              <h3>One Person’s Immunity Shield Over Time</h3>
+              <p>Compare how a single person reacts to mild and high viral encounters under <strong>Gray Immunity</strong> vs. a rigid <strong>Binary SIR</strong> switch.</p>
+            </div>
+            <div class="gi-btn-group" role="group" aria-label="Immunity mode selector">
+              <button class="gi-pill-btn is-active" type="button" data-shield-mode="gray" aria-pressed="true">Gray Spectrum (ID50)</button>
+              <button class="gi-pill-btn" type="button" data-shield-mode="binary" aria-pressed="false">Binary SIR Switch</button>
+            </div>
+          </div>
+
+          <div class="gi-shield-grid">
+            <div class="gi-canvas-box">
+              <div class="gi-canvas-header">
+                <span class="gi-canvas-title">Live Host Shield &amp; Viral Dose Lane</span>
+                <span class="gi-canvas-stat" data-shield-id50>72 / 200 EU</span>
+              </div>
+              <canvas class="gi-canvas" data-shield-stage width="520" height="236" aria-label="Interactive animation of incoming viral doses hitting a host immunity shield"></canvas>
+            </div>
+
+            <div class="gi-shield-controls-panel">
+              <div class="gi-canvas-box">
+                <div class="gi-canvas-header">
+                  <span class="gi-canvas-title">Personal ID50 Trajectory</span>
+                  <span class="gi-canvas-sub">0 → 200 EU</span>
+                </div>
+                <canvas class="gi-canvas" data-shield-spark width="460" height="156" aria-label="Real-time sparkline of single-person ID50 immunity over time"></canvas>
+              </div>
+
+              <div class="gi-shield-actions">
+                <button class="gi-pill-btn gi-pill-btn--action" type="button" data-send-dose="mild">+ Send Mild Dose (48 EU)</button>
+                <button class="gi-pill-btn gi-pill-btn--danger" type="button" data-send-dose="high">+ Send High Dose (128 EU)</button>
+                <button class="gi-pill-btn is-active" type="button" data-shield-auto aria-pressed="true">Auto Encounters: ON</button>
+                <button class="gi-pill-btn" type="button" data-shield-reset>Reset</button>
+              </div>
+
+              <div class="gi-slider-stack">
+                <label class="gi-slider-row">
+                  <span class="gi-slider-meta">
+                    <span class="gi-slider-label">Immunity Waning Speed</span>
+                    <span class="gi-slider-val" data-shield-decay-val>7 EU/s</span>
+                  </span>
+                  <input class="gi-range" type="range" min="1" max="16" step="1" value="7" data-shield-decay />
+                </label>
+
+                <label class="gi-slider-row">
+                  <span class="gi-slider-meta">
+                    <span class="gi-slider-label">Sub-Clinical Boost (Mild Hit)</span>
+                    <span class="gi-slider-val" data-shield-boost-val>+18 EU</span>
+                  </span>
+                  <input class="gi-range" type="range" min="5" max="35" step="1" value="18" data-shield-boost />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <p class="gi-status-banner" data-shield-status aria-live="polite">
+            <strong>Gray Spectrum Mode:</strong> Send mild or high viral doses (or leave Auto Encounters on) to watch immunity boost on sub-clinical hits and slowly fade between encounters.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Derivation & Architecture (Evolution Stepper + 6-Node Flow) -->
+    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">02 · The Turning Point &amp; Core Insight</span>
+          <h2 class="showcase-h2" id="arch-heading">Deriving the Continuous ID50 Model</h2>
+          <p class="showcase-lead">
+            From untangling legacy scripts through June 11, 2021, to coding Prof. Watve’s non-compartmental <code>ID50</code> formulation from scratch in <code>COVID-Development.ipynb</code>.
+          </p>
+        </div>
+
+        <!-- Widget 1: Initial-to-Complete Model Derivation Stepper -->
+        <div class="evolution-widget" data-evo-scope data-evolution-widget>
+          <div class="evolution-top">
+            <h3 class="evolution-title">Interactive Derivation: From Binary SIR to Four Emergent Regimes</h3>
+            <span class="arch-hint">Step left-to-right to trace how the first-principles rewrite unlocked multi-wave dynamics</span>
+          </div>
+
+          <div class="evolution-steps" role="tablist" aria-label="Model derivation steps">
+            <button class="evolution-step-btn is-active" type="button" role="tab" aria-selected="true" data-evo="1">
+              <span class="evolution-step-kicker">Step 1 · Orthodoxy</span>
+              <span class="evolution-step-name">Classic Binary SIR</span>
+            </button>
+            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="2">
+              <span class="evolution-step-kicker">Step 2 · May–Jun 2021</span>
+              <span class="evolution-step-name">Legacy Code Audit</span>
+            </button>
+            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="3">
+              <span class="evolution-step-kicker">Step 3 · Mid-June 2021</span>
+              <span class="evolution-step-name">First-Principles ID50</span>
+            </button>
+            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="4">
+              <span class="evolution-step-kicker">Step 4 · Complete ABM</span>
+              <span class="evolution-step-name">Artifact-Free 4 Regimes</span>
+            </button>
+          </div>
+
+          <div class="evolution-panel" data-evo="1">
+            <div class="evolution-panel-copy">
+              <h4>Textbook Compartments Force Artificial Lockdowns for Waves</h4>
+              <p>Classic SIR/SEIR differential equations treat population immunity as a rigid binary switch—fully susceptible or completely immune—causing one peak before burning out unless external policy interventions are injected.</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Immunity Representation</div>
+                <div class="evolution-metric-val">Binary (0% / 100%)</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Unforced Wave Output</div>
+                <div class="evolution-metric-val">Single Peak Only</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="evolution-panel" data-evo="2" hidden>
+            <div class="evolution-panel-copy">
+              <h4>Auditing Legacy Simulation Discrepancies (Through June 11, 2021)</h4>
+              <p>While wrapping up semester exams, I dug into an earlier individual-based simulation shared by a senior student (Vibishan). Untangling subtle discrepancies in legacy code proved slower than starting cleanly from first principles.</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Decision Point</div>
+                <div class="evolution-metric-val">June 11, 2021</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Engineering Choice</div>
+                <div class="evolution-metric-val">Clean Rewrite</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="evolution-panel" data-evo="3" hidden>
+            <div class="evolution-panel-copy">
+              <h4>Coding Prof. Watve’s Non-Compartmental Formulation From Scratch</h4>
+              <p>By mid-June 2021, I implemented <code>COVID-Development.ipynb</code> from scratch—assigning every agent a continuous <code>ID50</code> value that edges upward with cross-immunity/exposure and decays gradually over time.</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Core Notebook</div>
+                <div class="evolution-metric-val">COVID-Development.ipynb</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Population Scale</div>
+                <div class="evolution-metric-val">N = 5,000–10,000</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="evolution-panel" data-evo="4" hidden>
+            <div class="evolution-panel-copy">
+              <h4>Resolving 3D Histogram Artifacts Unlocks All Four Epidemic Regimes</h4>
+              <p>After balancing cross-immunity boost against natural decay and fixing subtle 3D <code>ID50</code> histogram binning artifacts in Karvenagar meetings, simulations naturally separated into all <strong>four</strong> observed epidemic regimes.</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Emergent Dynamics</div>
+                <div class="evolution-metric-val">4 Distinct Regimes</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">External Lockdowns</div>
+                <div class="evolution-metric-val">0 Forced Parameters</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget 2: Interactive 6-Node Architecture Flow -->
+        <div class="arch-container" data-arch-flow>
+          <div class="arch-header-row">
+            <div class="arch-header-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Gray Immunity Simulation Pipeline</span>
+            </div>
+            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
+          </div>
+
+          <div class="arch-diagram-grid" role="tablist" aria-label="Gray Immunity pipeline stages">
+            <div class="arch-col-input">
+              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Individual Agent Population" data-detail-badge="N = 5,000–10,000 Agents">
+                <span class="arch-node-kicker">Input</span>
+                <span class="arch-node-title">Agent State Pool</span>
+                <span class="arch-node-sub">Continuous ID50 (EU)</span>
+              </button>
+              <span class="arch-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <div class="arch-encoder-box">
+              <span class="arch-encoder-tag">Stochastic Mechanistic Core</span>
+              <div class="arch-encoder-stages">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Stochastic Exposure &amp; Dose Encounter" data-detail-badge="Pairwise Contact">
+                  <span class="arch-node-kicker">Stage 1</span>
+                  <span class="arch-node-title">Viral Encounter</span>
+                  <span class="arch-node-sub">Dose vs. ID50 check</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Cross-Immunity Boost vs. Natural Decay" data-detail-badge="Core Biological Balance">
+                  <span class="arch-node-kicker">Stage 2</span>
+                  <span class="arch-node-title">Boost &amp; Decay</span>
+                  <span class="arch-node-sub">Continuous spectrum</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="3D ID50 Distribution Tracker" data-detail-badge="Binning Artifacts Fixed">
+                  <span class="arch-node-kicker">Stage 3</span>
+                  <span class="arch-node-title">3D ID50 Tracker</span>
+                  <span class="arch-node-sub">t = 0 to 1,000 steps</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-col-output">
+              <span class="arch-arrow" aria-hidden="true">→</span>
+              <div class="arch-output-stack">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Four Qualitative Epidemic Regimes" data-detail-badge="Zero Lockdown Switches">
+                  <span class="arch-node-kicker">Emergence</span>
+                  <span class="arch-node-title">4 Dynamic Regimes</span>
+                  <span class="arch-node-sub">Extinction to waves</span>
+                </button>
+                <div class="arch-v-connector" aria-hidden="true"></div>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Empirical Cross-Country Comparison" data-detail-badge="Journal of Biosciences 2024">
+                  <span class="arch-node-kicker">Validation</span>
+                  <span class="arch-node-title">7-Country Trends</span>
+                  <span class="arch-node-sub">Through Aug 2022</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
+            <div class="arch-detail-top">
+              <div class="arch-detail-title-group">
+                <h3 class="arch-detail-title">Individual Agent Population</h3>
+                <span class="arch-detail-badge">N = 5,000–10,000 Agents</span>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="0">
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Replaces rigid susceptible/infected/recovered compartments with 5,000–10,000 individual agents carrying continuous <code>ID50</code> immunity levels.</p>
+                  <div class="arch-io-row">
+                    <span>State: <code>Continuous ID50 (EU)</code></span>
+                    <span>Scale: <code>5,000–10,000 agents</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>No binary compartment walls</li>
+                    <li>Initialized from a smooth population immunity spectrum</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="1" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Simulates stochastic encounters where transmission outcome depends probabilistically on viral dose relative to an individual’s current <code>ID50</code>.</p>
+                  <div class="arch-io-row">
+                    <span>Input: <code>Stochastic contact</code></span>
+                    <span>Outcome: <code>Illness or sub-clinical hit</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>Sub-threshold exposure avoids severe infection</li>
+                    <li>Captures individual heterogeneity naturally</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="2" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Balances upward cross-immunity / exposure increments against gradual natural decay over time—driving the core feedback loop.</p>
+                  <div class="arch-io-row">
+                    <span>Upward: <code>Exposure / cross-immunity</code></span>
+                    <span>Downward: <code>Gradual decay</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>Refined with Prof. Watve at Karvenagar office</li>
+                    <li>Produces phase-lagged waves between cases and mean ID50</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="3" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Tracks full population <code>ID50</code> histograms across time steps (<code>t = 0–1,000</code>), resolving subtle 3D binning artifacts.</p>
+                  <div class="arch-io-row">
+                    <span>Axis: <code>0–200 EU spectrum</code></span>
+                    <span>Span: <code>t = 0, 200, ..., 1,000</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>Reveals low-immunity tail buildup before each wave</li>
+                    <li>Direct diagnostic link between histogram shift and resurgence</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="4" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Sweeping the balance between immunity increment and decay naturally separates trajectories into four qualitatively distinct regimes.</p>
+                  <div class="arch-io-row">
+                    <span>Extinction: <code>Rapid &amp; 1-Peak</code></span>
+                    <span>Persistence: <code>Endemic &amp; Multi-Wave</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>Rapid extinction &amp; single-peak extinction</li>
+                    <li>Endemic persistence &amp; recurring self-sustained waves</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="5" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Compared empirical epidemic peak trends across seven countries through August 2022 before final acceptance in <em>Journal of Biosciences</em>.</p>
+                  <div class="arch-io-row">
+                    <span>Empirical: <code>7 countries (to Aug 2022)</code></span>
+                    <span>DOI: <code>10.1007/s12038-023-00382-y</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>Submitted Oct 11, 2021 (zero author fees)</li>
+                    <li>Published Jan 5, 2024, Vol. 49, Art. 10</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Measured Outcomes, Mechanistic Comparison & 2.5-Year Reflection -->
+    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">03 · Measured Outcomes &amp; Evidence</span>
+          <h2 class="showcase-h2" id="outcomes-heading">Four Regimes &amp; Peer-Reviewed Validation</h2>
+          <p class="showcase-lead">
+            Nearly two years and eight months from the May 2021 email thread to peer-reviewed publication in the <em>Journal of Biosciences</em> (Vol. 49, Art. 10).
+          </p>
+        </div>
+
+        <div class="bench-grid">
+          <!-- Left Card: 5-Axis Structural Capability Radar SVG -->
+          <div class="bench-card" data-radar-chart data-ours-label="Gray Immunity" data-base-label="Binary SIR">
+            <h3>Mechanistic Comparison: Gray Immunity vs. Binary SIR</h3>
+            <div class="bench-svg-wrap">
+              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis comparison of Gray Immunity vs Classic Binary SIR across Multi-Wave Emergence, Continuous ID50, Sub-Clinical Boost, Waning Dynamics, and Agent Heterogeneity">
+                <!-- Concentric Pentagons -->
+                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+
+                <!-- Spokes -->
+                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
+
+                <!-- Classic Binary SIR Polygon -->
+                <polygon points="180.0,126.0 198.1,139.1 191.2,160.4 168.8,160.4 161.9,139.1" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
+                <!-- Gray Immunity Polygon -->
+                <polygon points="180.0,54.8 265.9,117.1 233.0,218.0 127.0,218.0 94.1,117.1" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
+
+                <!-- Axis Labels -->
+                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Unforced Waves</text>
+                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Continuous ID50</text>
+                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Cross-Immunity</text>
+                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Waning Decay</text>
+                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Agent Detail</text>
+
+                <!-- Interactive Metric Vertices -->
+                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="54.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Unforced Wave Emergence" data-ours="Reproduces all 4 regimes (incl. sustained multi-wave oscillations)" data-base="Single peak → extinction without forced lockdowns"/>
+                <circle class="radar-vertex" tabindex="0" cx="265.9" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Immunity Scale" data-ours="Continuous ID50 spectrum (0–200 EU)" data-base="Rigid binary compartments (0% or 100%)"/>
+                <circle class="radar-vertex" tabindex="0" cx="233.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Sub-Clinical Exposure" data-ours="Mild contacts nudge ID50 upward" data-base="Ignored; only full infection flips state"/>
+                <circle class="radar-vertex" tabindex="0" cx="127.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Temporal Waning" data-ours="Gradual ID50 decay shifts population tail left" data-base="Permanent recovered wall in textbook SIR"/>
+                <circle class="radar-vertex" tabindex="0" cx="94.1" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Population Modeling" data-ours="N = 5,000–10,000 stochastic individual agents" data-base="Homogeneous mean-field ODEs"/>
+              </svg>
+
+              <div class="bench-legend">
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>Gray Immunity (Ours)</span>
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>Classic Binary SIR</span>
+              </div>
+              <div class="radar-readout" aria-live="polite">
+                <strong>Hover or click any vertex:</strong> Inspect how continuous ID50 dynamics diverge from rigid binary SIR equations.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Study Timeline & Milestone SVG -->
+          <div class="bench-card">
+            <h3>Research &amp; Peer-Review Timeline (2021–2024)</h3>
+            <div class="bench-svg-wrap">
+              <svg class="bench-svg" viewBox="0 0 420 220" role="img" aria-label="Timeline of Gray Immunity study from May 2021 start through Oct 2021 submission, Sep 2022 rebuttal, and Jan 2024 publication">
+                <!-- Vertical Gridlines (May 2021 -> Jan 2024 = 32 months, x=90..390) -->
+                <line x1="90" y1="22" x2="90" y2="178" stroke="#26262c" stroke-width="1"/>
+                <line x1="165" y1="22" x2="165" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="240" y1="22" x2="240" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="315" y1="22" x2="315" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="390" y1="22" x2="390" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="90" y1="178" x2="390" y2="178" stroke="#3f3f46" stroke-width="1.2"/>
+
+                <!-- X Axis Ticks -->
+                <text x="90" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="10.5">May 21</text>
+                <text x="165" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="10.5">Jan 22</text>
+                <text x="240" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="10.5">Sep 22</text>
+                <text x="315" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="10.5">May 23</text>
+                <text x="390" y="196" text-anchor="middle" fill="#e5a855" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Jan 24</text>
+
+                <!-- Phase 1: Code & Draft (May - Oct 2021 -> m0..m5) -->
+                <text x="82" y="54" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600">Code &amp; Draft</text>
+                <rect x="90" y="36" width="52" height="24" rx="5" fill="#d08f39"/>
+                <text x="150" y="52" fill="#e5a855" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">May–Oct 2021 · Open-sourced Aug 15</text>
+
+                <!-- Phase 2: Peer Review & 7-Country Extension (Oct 2021 - Sep 2022 -> m5..m16) -->
+                <text x="82" y="102" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600">Review &amp; Data</text>
+                <rect x="142" y="84" width="98" height="24" rx="5" fill="#64748b"/>
+                <text x="248" y="100" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">7-country peaks to Aug 2022</text>
+
+                <!-- Phase 3: Acceptance & Publication (Sep 2022 - Jan 5, 2024 -> m16..m32) -->
+                <text x="82" y="150" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600">J. Biosci. Pub</text>
+                <rect x="240" y="132" width="150" height="24" rx="5" fill="#d08f39"/>
+                <circle cx="390" cy="144" r="5" fill="#34d399" stroke="#09090b" stroke-width="1.5"/>
+                <text x="234" y="170" text-anchor="end" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Published Jan 5, 2024 · Vol. 49, Art. 10</text>
+              </svg>
+            </div>
+            <div class="bench-callout">
+              <strong>DOI 10.1007/s12038-023-00382-y:</strong> Submitted Oct 11, 2021 (zero author fees) · Accepted &amp; published Jan 5, 2024 in <em>Journal of Biosciences</em>.
+            </div>
+          </div>
+        </div>
+
+        <div class="outcomes-grid outcomes-grid--four">
+          <div class="outcome-card">
+            <div class="outcome-kicker">First Research Paper</div>
+            <p>Published <strong>Jan 5, 2024</strong>, in the <em>Journal of Biosciences</em>, Vol. 49, Art. 10 (<code>10.1007/s12038-023-00382-y</code>).</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">Four Dynamic Regimes</div>
+            <p>Captured <strong>rapid extinction</strong>, <strong>single-peak extinction</strong>, <strong>single-wave endemic persistence</strong>, and <strong>sustained multi-wave oscillations</strong> via continuous ID50 tracking.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">Cross-Country Evidence</div>
+            <p>Compared empirical epidemic peak trends across <strong>seven countries</strong> alongside collaborators, extending the analysis through <strong>August 2022</strong>.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">First Open-Source Milestone</div>
+            <p>Pushed my first public code repository on <strong>August 15, 2021</strong>, while entering my fifth year at IISER Pune.</p>
+          </div>
+        </div>
+
+        <div class="motivation-prose gi-reflection-card">
+          <div class="story-callout-kicker">Personal Reflection &amp; The 2.5-Year Wait</div>
+          <p>
+            When Prof. Watve sent over the first complete manuscript draft on August 31, 2021—with my name listed on it—it brought a wave of emotion: this was the very first scientific paper I had ever been part of. Early external feedback came with cautious realism: the mathematics was sound, yet challenging decades of SIR orthodoxy in print was going to take patience.
+          </p>
+          <p>
+            Submitted to the <em>Journal of Biosciences</em> on October 11, 2021 (chosen specifically because it carried zero author fees), the paper went through demanding peer-review revisions in May 2022—right while I was finishing my MS thesis and transitioning toward IIA—before collaborators extended the multi-country peak tracking through August 2022 and Prof. Watve uploaded the final rebuttal that September. Nearly two years and eight months after that May 2021 email thread began, the acceptance notice finally arrived on January 5, 2024—a quiet triumph of persistence and an early lesson that clean mechanistic modeling outlasts black-box curve fitting.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Animation #2 (Population Arena) + Zoomable Paper Figures -->
+    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">04 · Live Population Simulation</span>
+          <h2 class="showcase-h2" id="cf-heading">Watch Epidemic Waves Emerge Live</h2>
+          <p class="showcase-lead">
+            Run the real-time agent arena side-by-side against Classic Binary SIR, switch across all four regimes, and watch the live <code>ID50</code> spectrum oscillate.
+          </p>
+        </div>
+
+        <!-- Real-Time Interactive Animation 2 of 2: Dual Population Arena & Wave Monitor -->
+        <div class="gi-sim-card gi-pop-card" data-pop-sim>
+          <div class="gi-sim-head">
+            <div class="gi-sim-title-wrap">
+              <span class="gi-sim-kicker">Interactive Simulation (2 of 2) · Population Emergence</span>
+              <h3>Binary SIR vs. Gray Immunity Live Agent Simulator (N = 300)</h3>
+              <p>Both arenas share identical movement and contact physics—the only difference is binary compartments vs. continuous <code>ID50</code> immunity.</p>
+            </div>
+            <div class="gi-btn-group" role="group" aria-label="Four emergent epidemic regimes">
+              <button class="gi-pill-btn is-active" type="button" data-pop-preset="waves" aria-pressed="true">Recurring Waves</button>
+              <button class="gi-pill-btn" type="button" data-pop-preset="endemic" aria-pressed="false">Endemic Persistence</button>
+              <button class="gi-pill-btn" type="button" data-pop-preset="single" aria-pressed="false">Single Peak</button>
+              <button class="gi-pill-btn" type="button" data-pop-preset="rapid" aria-pressed="false">Rapid Extinction</button>
+            </div>
+          </div>
+
+          <div class="gi-playback-row">
+            <div class="gi-legend-strip">
+              <span class="gi-legend-dot"><span class="gi-swatch" style="background:#60a5fa;"></span>Low ID50 / Susceptible</span>
+              <span class="gi-legend-dot"><span class="gi-swatch" style="background:#f87171;"></span>Infected</span>
+              <span class="gi-legend-dot"><span class="gi-swatch" style="background:#d08f39;"></span>Mid ID50 (~100 EU)</span>
+              <span class="gi-legend-dot"><span class="gi-swatch" style="background:#34d399;"></span>High ID50 / Recovered</span>
+            </div>
+            <div class="gi-btn-group">
+              <button class="gi-pill-btn is-active" type="button" data-pop-play>Pause</button>
+              <button class="gi-pill-btn" type="button" data-pop-speed>Speed: 1×</button>
+              <button class="gi-pill-btn" type="button" data-pop-reset>Reset</button>
+            </div>
+          </div>
+
+          <div class="gi-pop-controls-bar">
+            <label class="gi-slider-row">
+              <span class="gi-slider-meta">
+                <span class="gi-slider-label">Transmission Pressure</span>
+                <span class="gi-slider-val" data-pop-tx-val>64%</span>
+              </span>
+              <input class="gi-range" type="range" min="0.15" max="0.90" step="0.02" value="0.64" data-pop-tx />
+            </label>
+
+            <label class="gi-slider-row">
+              <span class="gi-slider-meta">
+                <span class="gi-slider-label">Immunity Decay Rate</span>
+                <span class="gi-slider-val" data-pop-decay-val>0.72 EU/step</span>
+              </span>
+              <input class="gi-range" type="range" min="0.04" max="2.00" step="0.02" value="0.72" data-pop-decay />
+            </label>
+
+            <label class="gi-slider-row">
+              <span class="gi-slider-meta">
+                <span class="gi-slider-label">Cross-Immunity Boost</span>
+                <span class="gi-slider-val" data-pop-boost-val>+2.0 EU</span>
+              </span>
+              <input class="gi-range" type="range" min="0.0" max="8.0" step="0.5" value="2.0" data-pop-boost />
+            </label>
+          </div>
+
+          <div class="gi-arenas-grid">
+            <div class="gi-canvas-box">
+              <div class="gi-canvas-header">
+                <span class="gi-canvas-title">Classic Binary SIR (0% or 100% Locked)</span>
+                <span class="gi-canvas-stat" data-sir-stat>S:292 · I:8 · R:0</span>
+              </div>
+              <canvas class="gi-canvas" data-pop-sir width="420" height="250" aria-label="Binary SIR population particle simulation"></canvas>
+            </div>
+
+            <div class="gi-canvas-box">
+              <div class="gi-canvas-header">
+                <span class="gi-canvas-title">Gray Immunity (Continuous 0–200 EU)</span>
+                <span class="gi-canvas-stat" data-gray-stat>I:8 · Mean ID50: 88.0 EU</span>
+              </div>
+              <canvas class="gi-canvas" data-pop-gray width="420" height="250" aria-label="Gray Immunity continuous ID50 population particle simulation"></canvas>
+            </div>
+          </div>
+
+          <div class="gi-charts-grid">
+            <div class="gi-canvas-box">
+              <div class="gi-canvas-header">
+                <span class="gi-canvas-title">Live Outbreak Curve I(t) &amp; Phase-Lagged Mean ID50</span>
+                <span class="gi-canvas-stat" data-wave-stat>Gray I=8 vs SIR I=8</span>
+              </div>
+              <canvas class="gi-canvas" data-pop-waves width="560" height="210" aria-label="Live time series comparing Gray Immunity and Binary SIR infection curves"></canvas>
+            </div>
+
+            <div class="gi-canvas-box">
+              <div class="gi-canvas-header">
+                <span class="gi-canvas-title">Live Population ID50 Spectrum</span>
+                <span class="gi-canvas-stat" data-hist-stat>0–10 EU pool: 0 agents</span>
+              </div>
+              <canvas class="gi-canvas" data-pop-hist width="400" height="210" aria-label="Live histogram of population ID50 immunity levels from 0 to 200 EU"></canvas>
+            </div>
+          </div>
+
+          <p class="gi-status-banner" data-pop-status aria-live="polite">
+            <strong>Recurring Waves Regime:</strong> Exposure boosts push Mean ID50 upward right after each surge, then gradual decay pulls agents back below threshold—reigniting Wave 2, Wave 3, and beyond without lockdowns.
+          </p>
+        </div>
+
+        <!-- Original Paper Diagnostic Figures (Zoomable via Lightbox) -->
+        <div class="audit-grid">
+          <figure class="audit-figure-card">
+            <button type="button" class="post-figure-plate" data-title="Gray Immunity Model: Infection Waves and Mean ID50" style="all:unset;cursor:zoom-in;display:block;">
+              <img src="../../images/projects/readme/gray-immunity-model/wave_dynamics.webp" alt="Gray-Immunity-model infection waves I(t) and mean ID50 immunity over 1,000 time steps" loading="lazy" />
+            </button>
+            <figcaption><strong>Full Study Run (<em>t</em> = 0–1,000):</strong> Phase-lagged infection waves <em>I(t)</em> and mean <code>ID50</code> (EU) emerging naturally when continuous immunity replaces binary buckets. Click to zoom.</figcaption>
+          </figure>
+
+          <figure class="audit-figure-card">
+            <button type="button" class="post-figure-plate" data-title="Population ID50 Immunity Histogram Across Time Steps" style="all:unset;cursor:zoom-in;display:block;">
+              <img src="../../images/projects/readme/gray-immunity-model/immunity_distribution.webp" alt="3D histogram of population ID50 immunity spectrum across time steps t=0 to 1,000" loading="lazy" />
+            </button>
+            <figcaption><strong>Population <code>ID50</code> Evolution:</strong> Time-stepped 3D histogram showing how shifts in the immunity spectrum and low-<code>ID50</code> tail sustain multi-wave dynamics missed by binary SIR equations. Click to zoom.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Timeline Bridge -->
+    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
+      <div class="wrap">
+        <div class="bridge-card">
+          <div class="bridge-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="showcase-eyebrow">05 · Where This Led Next</span>
+          <h2 id="bridge-heading">From First-Principles Biology to Astrophysics &amp; SciML</h2>
           <p>
             Building this individual-based Python simulator in the summer of 2021 cemented my confidence in numerical modeling right as I stepped into IUCAA for my MS thesis in August 2021—setting off an arc through automated telescope PSF modeling (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), galaxy decomposition (<a href="../auto-gasp/"><code>AUTO-GASP</code></a>), and physics-constrained neural networks (<a href="../cell-pinn/"><code>CELL-PINN</code></a>, <a href="../pravaah/"><code>PRAVAAH</code></a>).
           </p>
 
-          <div class="chapter-nav">
-            <a href="../create-uvit-psf/">← create_UVIT_PSF</a>
-            <a href="../../notes/">Explore Technical Notes →</a>
+          <div class="bridge-actions">
+            <a class="button" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+            <a class="button-outline" href="../../#projects">← All Projects</a>
           </div>
-        </article>
+        </div>
       </div>
     </section>
-      <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
-      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
-    </div>
-  </footer>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
+      </div>
+    </footer>
   </main>
-  </div><!-- /.page-shell -->
+
+  <!-- Native accessible figure lightbox -->
+  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title">Figure</strong>
+      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
 </body>
 </html>
