@@ -2607,18 +2607,31 @@ body.has-left-rail .projects-grid.projects-grid--3x3,
   }
 }
 
-/* Double outer left & right screen edge gaps on desktop main page */
+/* Double outer left & right screen edge gaps on desktop main page (keep scrollbar at far right edge) */
 @media (min-width: 1024px) {
-  body.has-left-rail .site-header .header-bar.wrap,
-  body.has-left-rail .page-shell.wrap {
+  body.has-left-rail .site-header .header-bar.wrap {
     padding-inline: clamp(48px, 6vw, 96px);
     box-sizing: border-box;
   }
+  body.has-left-rail .page-shell.wrap {
+    padding-left: clamp(48px, 6vw, 96px);
+    padding-right: 0;
+    box-sizing: border-box;
+  }
+  body.has-left-rail .page-shell main {
+    padding-right: clamp(48px, 6vw, 96px);
+  }
 }
 
-/* Generous section breathing room & calmer 3x3 card spacing */
+/* Generous section breathing room & calmer 3x3 card spacing (no top separator lines) */
 body.has-left-rail .home-section {
   padding-block: clamp(56px, 6.5vw, 84px);
+  border-top: none !important;
+}
+
+body.has-left-rail .home-section::before,
+body.has-left-rail .home-heading::before {
+  display: none !important;
 }
 
 body.has-left-rail .projects-grid.projects-grid--3x3,
