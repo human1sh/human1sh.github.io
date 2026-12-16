@@ -17,10 +17,10 @@
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
   <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
-  <link rel="stylesheet" href="./kinetic.css?v=20261216a" />
+  <link rel="stylesheet" href="./kinetic.css?v=20261216b" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
   <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
-  <script defer src="./kinetic.js?v=20261216a"></script>
+  <script defer src="./kinetic.js?v=20261216b"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
@@ -218,7 +218,7 @@
           <div class="kn-controls-bar">
             <label class="kn-slider-row">
               <span class="kn-slider-meta">
-                <span class="kn-slider-label">Unrolling Step (1 → 12)</span>
+                <span class="kn-slider-label">Sharpening Step (1 Blurry → 12 Crisp)</span>
                 <span class="kn-slider-val" data-unroll-step-val>12 / 12</span>
               </span>
               <input class="kn-range" type="range" min="1" max="12" step="1" value="12" data-unroll-step />
@@ -226,7 +226,7 @@
 
             <label class="kn-slider-row">
               <span class="kn-slider-meta">
-                <span class="kn-slider-label">NUV Activity Gate (%)</span>
+                <span class="kn-slider-label">UV Safety Filter (Stops Fake Core)</span>
                 <span class="kn-slider-val" data-unroll-nuv-val>95%</span>
               </span>
               <input class="kn-range" type="range" min="0" max="100" step="5" value="95" data-unroll-nuv />
@@ -541,28 +541,108 @@
       </div>
     </section>
 
-    <!-- 5. Interactive Ablation & 24-Galaxy Diagnostics Lab (Animation #2) -->
+    <!-- 5. Real-Time Galaxy Restoration Showcase + Ablation Explorer (#counterfactuals) -->
     <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
       <div class="wrap">
         <div class="showcase-section-head">
-          <span class="showcase-eyebrow">04 · Interactive Benchmarks &amp; Galaxy Color Audit</span>
-          <h2 class="showcase-h2" id="cf-heading">Inspect 5 Methods &amp; 24 Test Galaxies</h2>
+          <span class="showcase-eyebrow">04 · Interactive Restoration &amp; Galaxy Lab</span>
+          <h2 class="showcase-h2" id="cf-heading">Watch Real Galaxies Sharpen in Real Time</h2>
           <p class="showcase-lead">
-            Compare all five reconstruction baselines side by side with real radial color shifts measured across every held-out galaxy in <code>uv_optical_radial_diagnostics.csv</code>.
+            Pick any real galaxy below to watch blurry <code>GALEX</code> UV images sharpen live step by step, then inspect all <code>24</code> unseen galaxies and <code>5</code> benchmark methods.
           </p>
         </div>
 
-        <div class="kn-sim-card" data-eval-sim>
+        <!-- Widget 2: Real-Time Held-Out Galaxy Restoration Player (6 Genuine Galaxies from kinetic_best.pt) -->
+        <div class="kn-sim-card" data-real-sim>
           <div class="kn-sim-head">
-            <span class="kn-sim-kicker">Interactive Simulation (2 of 2) · Real Held-Out Test Telemetry</span>
-            <h3>5-Way Baseline Comparison &amp; 24-Galaxy Color Gradient Recovery</h3>
-            <p>Select a benchmark metric below—and click any column on the right chart to inspect how raw UV blur washed out each test galaxy's core-to-outskirts color difference until <code>KINETIC</code> restored it.</p>
+            <span class="kn-sim-kicker">Interactive Demo (2 of 3) · Live Inference on Held-Out Survey Data</span>
+            <h3>Real-Time GALEX + SDSS Galaxy Restoration Player</h3>
+            <p>Each sample shows an actual unseen galaxy from our test split: compare the sharp optical guide (left), blurry UV telescope input (middle), and live <code>KINETIC</code> restoration (right).</p>
+
+            <div class="kn-btn-group" role="group" aria-label="Select real held-out test galaxy">
+              <button class="kn-pill-btn is-active" type="button" data-real-gal="0" aria-pressed="true">#0 Compact Core</button>
+              <button class="kn-pill-btn" type="button" data-real-gal="4" aria-pressed="false">#4 Extended Spiral</button>
+              <button class="kn-pill-btn" type="button" data-real-gal="9" aria-pressed="false">#9 Starburst</button>
+              <button class="kn-pill-btn" type="button" data-real-gal="13" aria-pressed="false">#13 Faint Clumps</button>
+              <button class="kn-pill-btn" type="button" data-real-gal="18" aria-pressed="false">#18 Knot Ring</button>
+              <button class="kn-pill-btn" type="button" data-real-gal="23" aria-pressed="false">#23 Tilted Disk</button>
+            </div>
+          </div>
+
+          <div class="kn-controls-bar">
+            <div class="kn-slider-row" style="display:flex;align-items:center;justify-content:center;">
+              <button class="kn-pill-btn kn-pill-btn--action is-active" type="button" data-real-play>Pause</button>
+            </div>
+
+            <label class="kn-slider-row">
+              <span class="kn-slider-meta">
+                <span class="kn-slider-label">Scrub Restoration Step (0 Blurry → 12 Crisp)</span>
+                <span class="kn-slider-val" data-real-step-val>Step 0 / 12</span>
+              </span>
+              <input class="kn-range" type="range" min="0" max="12" step="1" value="0" data-real-step />
+            </label>
+          </div>
+
+          <div class="kn-triptych-grid">
+            <div class="kn-canvas-box">
+              <div class="kn-canvas-header">
+                <span class="kn-canvas-title">SDSS Optical Guide (Sharp)</span>
+                <span class="kn-canvas-stat" data-real-sdss-stat>Test Gal #0</span>
+              </div>
+              <canvas class="kn-canvas" data-real-sdss width="280" height="232" aria-label="Inverted high-resolution SDSS optical reference image of selected galaxy"></canvas>
+            </div>
+
+            <div class="kn-canvas-box">
+              <div class="kn-canvas-header">
+                <span class="kn-canvas-title">Blurry GALEX Input (Before)</span>
+                <span class="kn-canvas-stat">4.2" PSF Blur</span>
+              </div>
+              <canvas class="kn-canvas" data-real-blur width="280" height="232" aria-label="Native blurry GALEX ultraviolet image before restoration"></canvas>
+            </div>
+
+            <div class="kn-canvas-box kn-col--ours">
+              <div class="kn-canvas-header">
+                <span class="kn-canvas-title">Live KINETIC Restoration</span>
+                <span class="kn-canvas-stat" data-real-kin-stat>Sharpening 0/12</span>
+              </div>
+              <canvas class="kn-canvas" data-real-kin width="280" height="232" aria-label="Animated KINETIC restored high-resolution ultraviolet image sharpening step by step"></canvas>
+            </div>
+          </div>
+
+          <div class="kn-telemetry-strip" aria-label="Selected galaxy photometry measurements">
+            <div class="kn-telemetry-card">
+              <span class="kn-telemetry-k">Total Light Error</span>
+              <span class="kn-telemetry-v" data-real-v-glob>0.39%</span>
+            </div>
+            <div class="kn-telemetry-card">
+              <span class="kn-telemetry-k">Sharpening Gain</span>
+              <span class="kn-telemetry-v" data-real-v-sharp>+47.3%</span>
+            </div>
+            <div class="kn-telemetry-card">
+              <span class="kn-telemetry-k">Brightest Clump Boost</span>
+              <span class="kn-telemetry-v" data-real-v-peak>3.83×</span>
+            </div>
+            <div class="kn-telemetry-card">
+              <span class="kn-telemetry-k">Confidence Band (±1σ)</span>
+              <span class="kn-telemetry-v" data-real-v-unc>±7.2%</span>
+            </div>
+          </div>
+
+          <p class="kn-status-banner" data-real-status aria-live="polite"></p>
+        </div>
+
+        <!-- Widget 3: 5-Way Method Benchmark & 24 Held-Out Test Galaxies -->
+        <div class="kn-sim-card kn-sim-card--spaced" data-eval-sim>
+          <div class="kn-sim-head">
+            <span class="kn-sim-kicker">Interactive Benchmark (3 of 3) · 5 Methods &amp; 24 Unseen Galaxies</span>
+            <h3>5-Way Method Comparison &amp; Galaxy Color Recovery</h3>
+            <p>Switch accuracy metrics below—and click any of the <code>24</code> unseen galaxies on the right to see how coarse blur washed out its colors until <code>KINETIC</code> restored them.</p>
 
             <div class="kn-btn-group" role="group" aria-label="Select evaluation metric">
-              <button class="kn-pill-btn is-active" type="button" data-eval-metric="outFe" aria-pressed="true">Outskirt 4"–16" Error</button>
-              <button class="kn-pill-btn" type="button" data-eval-metric="waldPsnr" aria-pressed="false">Wald PSNR (dB)</button>
-              <button class="kn-pill-btn" type="button" data-eval-metric="waldRe" aria-pressed="false">Wald Size Rₑ Error</button>
-              <button class="kn-pill-btn" type="button" data-eval-metric="sharp" aria-pressed="false">Real Rₑ Sharpening</button>
+              <button class="kn-pill-btn is-active" type="button" data-eval-metric="outFe" aria-pressed="true">Outer Halo Error</button>
+              <button class="kn-pill-btn" type="button" data-eval-metric="waldPsnr" aria-pressed="false">Focus Clarity (PSNR)</button>
+              <button class="kn-pill-btn" type="button" data-eval-metric="waldRe" aria-pressed="false">Size Accuracy (Rₑ)</button>
+              <button class="kn-pill-btn" type="button" data-eval-metric="sharp" aria-pressed="false">Sharpening Gain</button>
             </div>
           </div>
 

@@ -351,19 +351,67 @@
   line-height: 1;
 }
 
+/* Widget 3 / Real-Galaxy Triptych Restoration Player */
+.kn-sim-card--spaced {
+  margin-top: 26px;
+}
+
+.kn-triptych-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.kn-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kn-telemetry-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 12px;
+  text-align: center;
+}
+
+.kn-telemetry-k {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.kn-telemetry-v {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
 @media (max-width: 1020px) {
   .kn-compare-grid,
+  .kn-triptych-grid,
   .kn-controls-bar,
   .kn-outcomes-bench-grid {
     grid-template-columns: 1fr;
   }
-  .kn-outcomes-strip {
+  .kn-outcomes-strip,
+  .kn-telemetry-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
-  .kn-outcomes-strip {
+  .kn-outcomes-strip,
+  .kn-telemetry-strip {
     grid-template-columns: 1fr;
   }
 }

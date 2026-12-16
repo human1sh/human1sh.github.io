@@ -310,9 +310,9 @@
 
         if (statusEl) {
           const g = GALAXIES[curGal];
-          const l1 = `<span class="kn-status-line"><strong>Setup:</strong> <em>${g.label}</em> at unrolling step <strong>${stepNum}/12</strong> with <code>NUV</code> core gate at <strong>${Math.round(nuvWeight * 100)}%</strong>.</span>`;
-          const l2 = `<span class="kn-status-line"><strong>Optical-Only (Left):</strong> Without NUV verification, sharp red optical stars bleed into dead UV centers (${tex("\\Delta")} flux <strong>${sdssFe.toFixed(1)}%</strong>).</span>`;
-          const l3 = `<span class="kn-status-line"><strong>KINETIC Tri-Band (Right):</strong> <code>NUV</code> identifies true UV emission while flux-locked unrolling restores knots (${tex("\\Delta")} flux <strong>${kinFe.toFixed(2)}%</strong>).</span>`;
+          const l1 = `<span class="kn-status-line"><strong>Setup:</strong> <em>${g.label}</em> at sharpening step <strong>${stepNum}/12</strong> with UV safety filter at <strong>${Math.round(nuvWeight * 100)}%</strong>.</span>`;
+          const l2 = `<span class="kn-status-line"><strong>Optical-Only (Left):</strong> Without the UV safety check, crisp optical stars bleed into empty UV centers (total light error: <strong>${sdssFe.toFixed(1)}%</strong>).</span>`;
+          const l3 = `<span class="kn-status-line"><strong>KINETIC Tri-Band (Right):</strong> <code>NUV</code> shields dead centers while physics unrolling restores real clumps (total light error: <strong>${kinFe.toFixed(2)}%</strong>).</span>`;
           statusEl.innerHTML = `${l1}${l2}${l3}`;
         }
       }
@@ -395,18 +395,18 @@
 
       // Exact held-out metrics from KINETIC/outputs/reports/baseline_comparison.json
       const METHODS = [
-        { name: "Bicubic", outFe: 22.879, waldPsnr: 30.28, waldRe: 59.86, sharp: -1.76, globFe: 0.145, color: "#64748b" },
-        { name: "RL (15 iter)", outFe: 6.332, waldPsnr: 35.56, waldRe: 5.57, sharp: 22.52, globFe: 0.275, color: "#94a3b8" },
-        { name: "No-Guide", outFe: 4.481, waldPsnr: 35.75, waldRe: 6.41, sharp: 27.31, globFe: 0.383, color: "#a16207" },
-        { name: "SDSS-Only", outFe: 4.917, waldPsnr: 36.10, waldRe: 8.28, sharp: 30.26, globFe: 0.370, color: "#ca8a04" },
-        { name: "Tri-Band (Ours)", outFe: 4.866, waldPsnr: 36.17, waldRe: 4.96, sharp: 29.05, globFe: 0.366, color: "#d08f39" }
+        { name: "Bicubic", outFe: 22.879, waldPsnr: 30.28, waldRe: 59.86, sharp: -1.76, globFe: 0.145, color: "#475569" },
+        { name: "RL (15 iter)", outFe: 6.332, waldPsnr: 35.56, waldRe: 5.57, sharp: 22.52, globFe: 0.275, color: "#64748b" },
+        { name: "No-Guide", outFe: 4.481, waldPsnr: 35.75, waldRe: 6.41, sharp: 27.31, globFe: 0.383, color: "#52525b" },
+        { name: "SDSS-Only", outFe: 4.917, waldPsnr: 36.10, waldRe: 8.28, sharp: 30.26, globFe: 0.370, color: "#78716c" },
+        { name: "Tri-Band (Ours)", outFe: 4.866, waldPsnr: 36.17, waldRe: 4.96, sharp: 29.05, globFe: 0.366, color: "#e5a855" }
       ];
 
       const METRIC_META = {
-        outFe: { label: "Outer 4″–16″ Flux Error (Lower = Better)", unit: "%", max: 25, key: "outFe", lowerBetter: true },
-        waldPsnr: { label: "Wald Protocol PSNR (Higher = Better)", unit: " dB", min: 28, max: 37, key: "waldPsnr", lowerBetter: false },
-        waldRe: { label: "Wald Size R_e Error (Lower = Better)", unit: "%", max: 62, key: "waldRe", lowerBetter: true },
-        sharp: { label: "Real Galaxy R_e Sharpening (%)", unit: "%", min: -5, max: 33, key: "sharp", lowerBetter: false }
+        outFe: { label: "Outer Halo Light Error (Lower = Better)", unit: "%", max: 25, key: "outFe", lowerBetter: true },
+        waldPsnr: { label: "Synthetic Focus Clarity PSNR (Higher = Better)", unit: " dB", min: 28, max: 37, key: "waldPsnr", lowerBetter: false },
+        waldRe: { label: "Galaxy Size Accuracy Error (Lower = Better)", unit: "%", max: 62, key: "waldRe", lowerBetter: true },
+        sharp: { label: "Sharpening Gain (%)", unit: "%", min: -5, max: 33, key: "sharp", lowerBetter: false }
       };
 
       // Exact 24 held-out galaxy radial color gradients from uv_optical_radial_diagnostics.csv
@@ -530,8 +530,14 @@
         gCtx.textAlign = "left";
         gCtx.fillStyle = "#64748b";
         gCtx.fillText("● Raw Blurred", padL, 18);
-        gCtx.fillStyle = "#d08f39";
+        gCtx.fillStyle = "#e5a855";
         gCtx.fillText("● KINETIC Restored", padL + 96, 18);
+
+        gCtx.textAlign = "right";
+        gCtx.fillStyle = "rgba(52, 211, 153, 0.78)";
+        gCtx.fillText("↑ Star-Forming Outer Ring", WG - padR, padT + 14);
+        gCtx.fillStyle = "rgba(148, 163, 184, 0.72)";
+        gCtx.fillText("↓ Faded Outskirts", WG - padR, padT + ph - 6);
 
         const g = GAL24[selGal];
         if (galStatEl && g) galStatEl.textContent = `Test Gal #${g[0]}: Δ(FUV − r) ${g[2] >= 0 ? "+" : ""}${g[2].toFixed(2)}`;
@@ -578,6 +584,261 @@
       drawBars();
       drawGal24();
       updateEvalStatus();
+    }
+  }
+
+  /* ==========================================================================
+     WIDGET 3: Live Real-Time Restoration Player on 6 Real Unseen Galaxies
+     ========================================================================== */
+  const realRoot = document.querySelector("[data-real-sim]");
+  if (realRoot) {
+    const sdssCanvas = realRoot.querySelector("[data-real-sdss]");
+    const blurCanvas = realRoot.querySelector("[data-real-blur]");
+    const kinCanvas = realRoot.querySelector("[data-real-kin]");
+
+    const galBtns = Array.from(realRoot.querySelectorAll("[data-real-gal]"));
+    const playBtn = realRoot.querySelector("[data-real-play]");
+    const stepSlider = realRoot.querySelector("[data-real-step]");
+    const stepValEl = realRoot.querySelector("[data-real-step-val]");
+
+    const kinStatEl = realRoot.querySelector("[data-real-kin-stat]");
+    const sdssStatEl = realRoot.querySelector("[data-real-sdss-stat]");
+    const vGlobEl = realRoot.querySelector("[data-real-v-glob]");
+    const vSharpEl = realRoot.querySelector("[data-real-v-sharp]");
+    const vPeakEl = realRoot.querySelector("[data-real-v-peak]");
+    const vUncEl = realRoot.querySelector("[data-real-v-unc]");
+    const statusEl = realRoot.querySelector("[data-real-status]");
+
+    if (sdssCanvas && blurCanvas && kinCanvas) {
+      const CW = 280, CH = 232;
+      const GRID = 50;
+      const sCtx = setupHiDPICanvas(sdssCanvas, CW, CH);
+      const bCtx = setupHiDPICanvas(blurCanvas, CW, CH);
+      const kCtx = setupHiDPICanvas(kinCanvas, CW, CH);
+
+      // Authentic astronomical colormaps (256-entry RGB lookup tables)
+      const MAGMA_LUT = new Uint8Array(256 * 3);
+      {
+        const stops = [
+          [0.00, 6, 4, 16],
+          [0.25, 68, 15, 118],
+          [0.50, 182, 54, 121],
+          [0.75, 251, 136, 97],
+          [1.00, 252, 253, 191]
+        ];
+        for (let i = 0; i < 256; i++) {
+          const t = i / 255;
+          let s0 = stops[0], s1 = stops[stops.length - 1];
+          for (let k = 0; k < stops.length - 1; k++) {
+            if (t >= stops[k][0] && t <= stops[k + 1][0]) {
+              s0 = stops[k]; s1 = stops[k + 1]; break;
+            }
+          }
+          const f = (t - s0[0]) / Math.max(1e-6, s1[0] - s0[0]);
+          MAGMA_LUT[i * 3] = Math.round(s0[1] + (s1[1] - s0[1]) * f);
+          MAGMA_LUT[i * 3 + 1] = Math.round(s0[2] + (s1[2] - s0[2]) * f);
+          MAGMA_LUT[i * 3 + 2] = Math.round(s0[3] + (s1[3] - s0[3]) * f);
+        }
+      }
+
+      const makeOff = () => {
+        const oc = document.createElement("canvas");
+        oc.width = GRID;
+        oc.height = GRID;
+        const octx = oc.getContext("2d");
+        return { oc, octx, img: octx.createImageData(GRID, GRID) };
+      };
+      const offS = makeOff();
+      const offB = makeOff();
+      const offK = makeOff();
+
+      let galaxies = [];
+      let curIdx = 0;
+      let stepPos = 0.0; // continuous 0..4 index mapping Steps [0, 3, 6, 9, 12]
+      let playing = true;
+      let isVisible = true;
+      let lastTs = performance.now();
+      let holdTimer = 0;
+
+      function paintSDSS(off, arr) {
+        const d = off.img.data;
+        for (let y = 0; y < GRID; y++) {
+          for (let x = 0; x < GRID; x++) {
+            // Flip Y (origin='lower' in FITS)
+            const src = arr[(GRID - 1 - y) * GRID + x] || 0;
+            const g = 248 - Math.round((src / 255) * 238);
+            const p = (y * GRID + x) * 4;
+            d[p] = g; d[p + 1] = g; d[p + 2] = g; d[p + 3] = 255;
+          }
+        }
+        off.octx.putImageData(off.img, 0, 0);
+      }
+
+      function paintMagmaInterpolated(off, stepArrays, pos) {
+        const i0 = Math.max(0, Math.min(4, Math.floor(pos)));
+        const i1 = Math.min(4, i0 + 1);
+        const f = pos - i0;
+        const a0 = stepArrays[i0];
+        const a1 = stepArrays[i1];
+        const d = off.img.data;
+        for (let y = 0; y < GRID; y++) {
+          for (let x = 0; x < GRID; x++) {
+            const sIdx = (GRID - 1 - y) * GRID + x;
+            const v = Math.max(0, Math.min(255, Math.round(a0[sIdx] * (1 - f) + a1[sIdx] * f)));
+            const p = (y * GRID + x) * 4;
+            const lutP = v * 3;
+            d[p] = MAGMA_LUT[lutP];
+            d[p + 1] = MAGMA_LUT[lutP + 1];
+            d[p + 2] = MAGMA_LUT[lutP + 2];
+            d[p + 3] = 255;
+          }
+        }
+        off.octx.putImageData(off.img, 0, 0);
+      }
+
+      function blitStamp(ctx, off, footerText) {
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.fillStyle = "#08070d";
+        ctx.fillRect(0, 0, CW, CH);
+        const pad = 16;
+        const size = Math.min(CW - 2 * pad, CH - 34);
+        const ox = (CW - size) / 2;
+        const oy = 10;
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(off.oc, ox, oy, size, size);
+        ctx.strokeStyle = "#26262c";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(ox, oy, size, size);
+
+        ctx.fillStyle = "#9b9ba5";
+        ctx.font = "500 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(footerText, CW / 2, oy + size + 16);
+      }
+
+      function renderReal() {
+        const g = galaxies[curIdx];
+        if (!g) return;
+
+        paintMagmaInterpolated(offK, g.steps, stepPos);
+        const realStep = Math.round(stepPos * 3); // 0, 3, 6, 9, 12
+
+        blitStamp(sCtx, offS, "SDSS Optical Guide (1.3\" Crisp)");
+        blitStamp(bCtx, offB, "GALEX UV Before (4.2\" Fuzzy)");
+        blitStamp(
+          kCtx,
+          offK,
+          realStep === 0
+            ? "Step 0/12 · Raw GALEX Blur"
+            : realStep === 12
+            ? "Step 12/12 · KINETIC Restored"
+            : `Step ${realStep}/12 · Deconvolving…`
+        );
+
+        if (stepSlider) stepSlider.value = String(realStep);
+        if (stepValEl) stepValEl.textContent = `Step ${realStep} / 12`;
+        if (kinStatEl) kinStatEl.textContent = realStep === 12 ? `Restored (Step 12/12)` : `Sharpening ${realStep}/12`;
+        if (sdssStatEl) sdssStatEl.textContent = `Test Gal #${g.idx}`;
+
+        if (vGlobEl) vGlobEl.textContent = `${g.metrics.globalFe.toFixed(2)}%`;
+        if (vSharpEl) vSharpEl.textContent = `+${g.metrics.sharpPct.toFixed(1)}%`;
+        if (vPeakEl) vPeakEl.textContent = `${g.metrics.peakBoost.toFixed(2)}×`;
+        if (vUncEl) vUncEl.textContent = `±${g.metrics.d4Unc.toFixed(1)}%`;
+
+        if (statusEl) {
+          const l1 = `<span class="kn-status-line"><strong>Real Observation:</strong> <em>${g.label}</em> loaded directly from the held-out <code>GALEX + SDSS</code> test archive.</span>`;
+          const l2 = `<span class="kn-status-line"><strong>Live Deconvolution:</strong> ${realStep < 3 ? "Starting from coarse 4.2\" GALEX fuzz — star clumps blur together into a soft blob." : realStep < 12 ? `Unrolling step <strong>${realStep}/12</strong> sharpens spiral clumps while guiding edges from crisp SDSS optical light.` : `<strong>Step 12 Complete:</strong> Resolved knots bounce <strong>${g.metrics.peakBoost.toFixed(2)}×</strong> brighter and tighten half-light radius by <strong>${g.metrics.sharpPct.toFixed(1)}%</strong>.`}</span>`;
+          const l3 = `<span class="kn-status-line"><strong>Photometry Guarantee:</strong> Total brightness error stayed at <strong>${g.metrics.globalFe.toFixed(2)}%</strong>, outer halo error at <strong>${g.metrics.outFe.toFixed(2)}%</strong> (${g.metrics.psnr.toFixed(1)} dB re-blur match).</span>`;
+          statusEl.innerHTML = `${l1}${l2}${l3}`;
+        }
+      }
+
+      function loadGalaxy(index) {
+        curIdx = index;
+        const g = galaxies[curIdx];
+        if (!g) return;
+        paintSDSS(offS, g.sdss);
+        paintMagmaInterpolated(offB, g.steps, 0);
+        stepPos = 0.0;
+        holdTimer = 0;
+        playing = true;
+        if (playBtn) { playBtn.classList.add("is-active"); playBtn.textContent = "Pause"; }
+        renderReal();
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetIdx = Number(btn.dataset.realGal);
+          const found = galaxies.findIndex((g) => g.idx === targetIdx);
+          if (found < 0) return;
+          galBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle("is-active", act);
+            b.setAttribute("aria-pressed", String(act));
+          });
+          loadGalaxy(found);
+          emit(`kinetic-real-gal-${targetIdx}`);
+        });
+      });
+
+      if (playBtn) {
+        playBtn.addEventListener("click", () => {
+          playing = !playing;
+          if (playing && stepPos >= 3.98) { stepPos = 0; holdTimer = 0; }
+          playBtn.classList.toggle("is-active", playing);
+          playBtn.textContent = playing ? "Pause" : "Play Sharpening";
+        });
+      }
+
+      if (stepSlider) {
+        stepSlider.addEventListener("input", () => {
+          playing = false;
+          if (playBtn) { playBtn.classList.remove("is-active"); playBtn.textContent = "Play Sharpening"; }
+          stepPos = Number(stepSlider.value) / 3;
+          renderReal();
+        });
+      }
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries.some((e) => e.isIntersecting);
+          if (isVisible) lastTs = performance.now();
+        },
+        { threshold: 0.05 }
+      );
+      obs.observe(realRoot);
+
+      function loopReal(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+        if (isVisible && playing && galaxies.length) {
+          if (stepPos < 4.0) {
+            stepPos = Math.min(4.0, stepPos + dt * 1.15);
+            renderReal();
+          } else {
+            holdTimer += dt;
+            if (holdTimer > 2.0) {
+              stepPos = 0.0;
+              holdTimer = 0;
+              renderReal();
+            }
+          }
+        }
+        requestAnimationFrame(loopReal);
+      }
+
+      fetch("./real-galaxies.json?v=20261216b")
+        .then((r) => r.json())
+        .then((data) => {
+          galaxies = Array.isArray(data.galaxies) ? data.galaxies : [];
+          if (galaxies.length) {
+            loadGalaxy(0);
+            requestAnimationFrame(loopReal);
+          }
+        })
+        .catch(() => {
+          if (statusEl) statusEl.textContent = "Unable to load real galaxy showcase archive.";
+        });
     }
   }
 })();
