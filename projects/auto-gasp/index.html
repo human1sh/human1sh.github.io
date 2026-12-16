@@ -11,12 +11,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
   <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
-  <link rel="stylesheet" href="./auto-gasp.css?v=20261216a" />
+  <link rel="stylesheet" href="./auto-gasp.css?v=20261216b" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
   <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
-  <script defer src="./auto-gasp.js?v=20261216a"></script>
+  <script defer src="./auto-gasp.js?v=20261216b"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/auto_gasp.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/auto_gasp.webp" />
@@ -65,7 +69,7 @@
           </h1>
 
           <p class="showcase-hero-sub">
-            An automated Python + <code>SExtractor</code> + <code>GALFIT</code> pipeline built during my Visiting Student Programme Fellowship at IIA Bengaluru (2022–2023) with Dr. Smitha Subramanian—asking how thousands of distant galaxies can be structurally decomposed cleanly when neighboring stars and companions sit inside the same cutout.
+            An automated Python + <code>SExtractor</code> + <code>GALFIT</code> pipeline developed with Dr. Smitha Subramanian at IIA Bengaluru (2022–2023) to decompose thousands of galaxies cleanly without neighboring stars or companions biasing structural sizes.
           </p>
 
           <div class="showcase-cta-row">
@@ -86,7 +90,7 @@
             <span class="showcase-kpi-sub">81 × 81 px FITS stamp</span>
           </div>
           <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">χ²_ν = 0.498</span>
+            <span class="showcase-kpi-val">$\chi^2_\nu = 0.498$</span>
             <span class="showcase-kpi-label">2-Pass Convergence</span>
             <span class="showcase-kpi-sub">RD=133.256,32.189 1C run</span>
           </div>
@@ -108,14 +112,14 @@
             Unmasked Neighbors <span class="showcase-h2--muted">Bias Galaxy Fits.</span>
           </h2>
           <p class="showcase-lead">
-            Fitting 2D Sérsic models by hand breaks down at survey scale—and unmasked companion stars or galaxies quietly inflate measured half-light radii.
+            Manual 2D Sérsic fitting breaks down at survey scale—and unmasked companion stars or galaxies quietly inflate measured half-light radii ($R_e$).
           </p>
         </div>
 
         <div class="motivation-prose">
-          <div class="story-callout-kicker">Personal Motivation &amp; Origin Story</div>
+          <div class="story-callout-kicker">Research Context &amp; Motivation</div>
           <p>
-            Following my May 2022 MS thesis defense and the June 2022 <code>Gaia DR3</code> conference at the Indian Institute of Astrophysics (IIA) Bengaluru—where Chayan Mondal and Vikrant Jadhav introduced me to <strong>Dr. Smitha Subramanian</strong>—I joined IIA as a Visiting Student Programme Fellow (October 2022 – July 2023). Our study of compact relic "red nuggets" alongside Dr. Smitha Subramanian, Luis C. Ho, and S. Ramya required reliable, reproducible 2D Sérsic parameters validated against the <strong>Alan Meert et al. (2015, 2016)</strong> SDSS catalogs, motivating an end-to-end automated pipeline for masking, two-pass fitting, and batch diagnostics.
+            Developed during a Visiting Student Programme Fellowship at the Indian Institute of Astrophysics (IIA), Bengaluru (October 2022 – July 2023) with <strong>Dr. Smitha Subramanian</strong>, <code>AUTO-GASP</code> supported structural morphology studies of compact massive relic galaxies ("red nuggets") alongside Luis C. Ho and S. Ramya. Quantifying intrinsic galaxy sizes across large SDSS samples required repeatable, target-safe 2D Sérsic decomposition benchmarked against the <strong>Alan Meert et al. (2015, 2016)</strong> reference catalogs—motivating a unified pipeline for automated companion masking, two-pass fitting, and residual verification.
           </p>
         </div>
 
@@ -148,7 +152,7 @@
                 <div class="problem-signal-box">
                   <span class="problem-signal-kicker">Raw Cutout Hazard</span>
                   <span class="problem-signal-title">Companion Skew</span>
-                  <span class="problem-signal-meta">Inflates R_e &amp; lowers index n</span>
+                  <span class="problem-signal-meta">Inflates $R_e$ &amp; lowers index $n$</span>
                 </div>
                 <div class="problem-signal-box">
                   <span class="problem-signal-kicker">Target-Safe Shield</span>
@@ -176,7 +180,7 @@
           <div class="ag-sim-head">
             <span class="ag-sim-kicker">Interactive Primer (1 of 2) · Neighbor Masking</span>
             <h3>Unmasked Neighbor Contamination vs. S2.SEGM Target-Safe Masking</h3>
-            <p>Both panels analyze the same <code>81 × 81 px</code> galaxy stamp—watch how an unmasked intruder pulls the sweeping aperture profile up until <code>S2.SEGM</code> shields it out.</p>
+            <p>Both panels analyze the same <code>81 × 81 px</code> target galaxy cutout—watch how an unmasked intruder pulls the sweeping aperture profile up until <code>S2.SEGM</code> shields it out.</p>
 
             <div class="ag-btn-group" role="group" aria-label="Neighbor contamination scenarios">
               <button class="ag-pill-btn is-active" type="button" data-mask-preset="companion" aria-pressed="true">Faint Companion</button>
@@ -190,9 +194,9 @@
             <div class="ag-col">
               <div class="ag-canvas-header">
                 <span class="ag-canvas-title">Unmasked Cutout (Contaminated Fit)</span>
-                <span class="ag-canvas-stat" data-mask-stat-raw>Biased R_e 3.43" (+21%)</span>
+                <span class="ag-canvas-stat" data-mask-stat-raw>Biased $R_e = 3.27"$ (+16%)</span>
               </div>
-              <canvas class="ag-canvas" data-mask-2d-raw width="460" height="178" aria-label="2D galaxy cutout showing an unmasked companion contaminating the outer ellipse"></canvas>
+              <canvas class="ag-canvas" data-mask-2d-raw width="460" height="178" aria-label="2D galaxy cutout showing target galaxy and an unmasked companion contaminating the outer ellipse"></canvas>
               <canvas class="ag-canvas" data-mask-1d-raw width="460" height="166" aria-label="1D radial surface brightness profile showing neighbor light inflating outer tail"></canvas>
             </div>
 
@@ -200,9 +204,9 @@
             <div class="ag-col ag-col--ours">
               <div class="ag-canvas-header">
                 <span class="ag-canvas-title">S2.SEGM Mask (AUTO-GASP Safe Zone)</span>
-                <span class="ag-canvas-stat" data-mask-stat-clean>True R_e 2.83" · n 2.67</span>
+                <span class="ag-canvas-stat" data-mask-stat-clean>True $R_e = 2.83"$ · $n = 2.67$</span>
               </div>
-              <canvas class="ag-canvas" data-mask-2d-clean width="460" height="178" aria-label="2D galaxy cutout with S2.SEGM mask covering companion while sparing central galaxy"></canvas>
+              <canvas class="ag-canvas" data-mask-2d-clean width="460" height="178" aria-label="2D galaxy cutout with S2.SEGM mask covering companion while sparing central target galaxy"></canvas>
               <canvas class="ag-canvas" data-mask-1d-clean width="460" height="166" aria-label="1D radial surface brightness profile recovering true uncontaminated Sérsic wing"></canvas>
             </div>
           </div>
@@ -218,7 +222,7 @@
 
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Intruder Separation (px)</span>
+                <span class="ag-slider-label">Intruder Separation ($\mathrm{px}$)</span>
                 <span class="ag-slider-val" data-mask-sep-val>22 px (8.7")</span>
               </span>
               <input class="ag-range" type="range" min="12" max="28" step="1" value="22" data-mask-sep />
@@ -276,7 +280,7 @@
                 <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Secondary Refinement Pass" data-detail-badge="galfit -o3 galfit.01">
                   <span class="arch-node-kicker">Stage 3</span>
                   <span class="arch-node-title">Pass 2: Refinement</span>
-                  <span class="arch-node-sub">Converge R_e, n &amp; χ²_ν</span>
+                  <span class="arch-node-sub">Converge $R_e$, $n$ &amp; $\chi^2_\nu$</span>
                 </button>
               </div>
             </div>
@@ -357,7 +361,7 @@
                 <div class="arch-specs-card">
                   <div class="arch-specs-label">How It Works</div>
                   <ul class="arch-specs-list">
-                    <li>Seeds initial center, integrated magnitude, axis ratio <code>b/a</code>, and PA from <code>gal-prop.fits</code></li>
+                    <li>Seeds initial center, integrated magnitude, axis ratio $b/a$, and PA from <code>gal-prop.fits</code></li>
                     <li>Enforces box constraints via <code>galfit.constraints</code> to prevent unphysical solutions</li>
                   </ul>
                 </div>
@@ -370,14 +374,14 @@
                   <p class="arch-stage-summary">Executes a mandatory secondary refinement pass (<code>galfit -o3 galfit.01</code>) from the initial optimum, escaping shallow local minima and emitting full <code>imgblock.fits</code> datacubes.</p>
                   <div class="arch-io-row">
                     <span>Refinement: <code>galfit -o3 galfit.01</code></span>
-                    <span>Verifier: <code>χ²_ν &amp; gradient norm</code></span>
+                    <span>Verifier: $\chi^2_\nu$ &amp; gradient norm</span>
                   </div>
                 </div>
                 <div class="arch-specs-card">
                   <div class="arch-specs-label">How It Works</div>
                   <ul class="arch-specs-list">
-                    <li>Stabilizes effective radius <code>R_e</code> and Sérsic index <code>n</code> simultaneously</li>
-                    <li>Achieves <code>χ²_ν = 0.4979</code> on reference SDSS galaxy <code>RD=133.256,32.189</code></li>
+                    <li>Stabilizes effective radius $R_e$ and Sérsic index $n$ simultaneously</li>
+                    <li>Achieves $\chi^2_\nu = 0.4979$ on reference SDSS galaxy <code>RD=133.256,32.189</code></li>
                   </ul>
                 </div>
               </div>
@@ -395,7 +399,7 @@
                 <div class="arch-specs-card">
                   <div class="arch-specs-label">How It Works</div>
                   <ul class="arch-specs-list">
-                    <li>Stamps exact fitted <code>R_e (pix)</code>, <code>R_e (arcsec)</code>, <code>n</code>, and <code>χ²_ν</code> into headers</li>
+                    <li>Stamps exact fitted $R_e$ (px), $R_e$ (arcsec), $n$, and $\chi^2_\nu$ into headers</li>
                     <li>Exposes hidden companion residuals or central core mismatches at a glance</li>
                   </ul>
                 </div>
@@ -468,10 +472,10 @@
                 <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Clean Stack</text>
 
                 <!-- Interactive Metric Vertices -->
-                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="54.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Target-Safe Masking" data-ours="S2.SEGM clears central galaxy ID while masking all neighbors" data-base="Unmasked intruders inflate R_e and skew Sérsic index n"/>
+                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="54.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Target-Safe Masking" data-ours="S2.SEGM clears central galaxy ID while masking all neighbors" data-base="Unmasked intruders inflate <i>R</i><sub>e</sub> and skew Sérsic index <i>n</i>"/>
                 <circle class="radar-vertex" tabindex="0" cx="265.9" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Batch Throughput" data-ours="Single --batch command processes multi-galaxy directories" data-base="Per-galaxy manual galfit.feedme edits and scripts"/>
-                <circle class="radar-vertex" tabindex="0" cx="233.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Residual Diagnostics" data-ours="Automated MAIN, MODEL, RESIDUAL triptych + χ²_ν headers" data-base="Ad-hoc DS9 slicing without saved diagnostic stamps"/>
-                <circle class="radar-vertex" tabindex="0" cx="127.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Two-Pass Convergence" data-ours="Secondary galfit -o3 galfit.01 pass yields χ²_ν = 0.498" data-base="Single-pass fits stall in local structural minima"/>
+                <circle class="radar-vertex" tabindex="0" cx="233.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Residual Diagnostics" data-ours="Automated MAIN, MODEL, RESIDUAL triptych + <i>&chi;</i><sup>2</sup><sub>&nu;</sub> headers" data-base="Ad-hoc DS9 slicing without saved diagnostic stamps"/>
+                <circle class="radar-vertex" tabindex="0" cx="127.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Two-Pass Convergence" data-ours="Secondary galfit -o3 galfit.01 pass yields <i>&chi;</i><sup>2</sup><sub>&nu;</sub> = 0.498" data-base="Single-pass fits stall in local structural minima"/>
                 <circle class="radar-vertex" tabindex="0" cx="94.1" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Catalog Verification" data-ours="Cross-matched to Alan Meert (2015, 2016) + pytest suite" data-base="Unvalidated one-off notebooks without regression tests"/>
               </svg>
 
@@ -492,7 +496,7 @@
               <img src="../../images/projects/auto_gasp.webp?v=20261204m" alt="GALFIT 1C three-panel output showing MAIN Image, MODEL Image, and flat RESIDUAL Image for SDSS galaxy RD=133.256,32.189 with Reff = 2.834 arcsec, n = 2.666, and CHI2NU = 0.4979" loading="lazy" />
             </button>
             <p class="ag-figure-cap">
-              <strong>Real Pipeline Output (<code>RD=133.256,32.189</code>):</strong> Two-pass PSF-convolved fit yields <code>Reff = 2.834"</code> (<code>7.157 px</code>), <code>n = 2.666</code>, and reduced <code>χ²_ν = 0.4979</code> with clean background-limited residuals.
+              <strong>Real Pipeline Output (<code>RD=133.256,32.189</code>):</strong> Two-pass PSF-convolved fit yields $R_e = 2.834"$ ($7.157\text{ px}$), $n = 2.666$, and reduced $\chi^2_\nu = 0.4979$ with clean background-limited residuals.
             </p>
           </div>
         </div>
@@ -505,12 +509,12 @@
 
           <div class="outcome-card">
             <div class="outcome-kicker">Two-Pass Convergence</div>
-            <p>Mandatory <code>galfit -o3</code> refinement pass recovers <code>χ²_ν = 0.4979</code> without manual tuning.</p>
+            <p>Mandatory <code>galfit -o3</code> refinement pass recovers $\chi^2_\nu = 0.4979$ without manual tuning.</p>
           </div>
 
           <div class="outcome-card">
             <div class="outcome-kicker">Meert Benchmark</div>
-            <p>Measured <code>R_e</code> and <code>n</code> align cleanly with Alan Meert et al. (2015, 2016) SDSS catalogs.</p>
+            <p>Measured $R_e$ and $n$ align cleanly with Alan Meert et al. (2015, 2016) SDSS catalogs.</p>
           </div>
 
           <div class="outcome-card">
@@ -522,7 +526,7 @@
         <div class="motivation-prose ag-reflection-card">
           <div class="story-callout-kicker">Key Takeaway · Reliability Over Manual Tuning</div>
           <p>
-            Scaling GALFIT from a single showcase galaxy to an entire catalog of compact relics showed me why inverse problems fail silently when pre-processing is manual. Building deterministic target-safe segmentation and automated residual inspection directly into the workflow remains my blueprint for physical validation today.
+            Scaling <code>GALFIT</code> from a single showcase galaxy to an entire sample of compact relics highlighted why inverse problems fail silently when pre-processing is manual. Encoding deterministic target-safe segmentation and automated residual inspection directly into the pipeline remains a core engineering principle across all my physical modeling work.
           </p>
         </div>
       </div>
@@ -532,18 +536,18 @@
     <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
       <div class="wrap">
         <div class="showcase-section-head">
-          <span class="showcase-eyebrow">04 · Interactive 2D Sérsic Decomposition Lab</span>
+          <span class="showcase-eyebrow">04 · Interactive 2D &amp; 1D Decomposition Lab</span>
           <h2 class="showcase-h2" id="cf-heading">Explore 2D Sérsic Fitting &amp; Residuals</h2>
           <p class="showcase-lead">
-            Inspect the live <code>81 × 81 px</code> <code>MAIN</code>, <code>MODEL</code>, and <code>RESIDUAL</code> decomposition—drag structure sliders or let the solver converge to sky noise.
+            Inspect the live <code>81 × 81 px</code> 2D stamps alongside the 1D azimuthally averaged isophotal profile—drag sliders or let the solver converge to sky noise.
           </p>
         </div>
 
         <div class="ag-sim-card" data-sersic-sim>
           <div class="ag-sim-head">
-            <span class="ag-sim-kicker">Interactive Simulation (2 of 2) · 2D Surface Brightness Decomposition</span>
-            <h3>Live MAIN, MODEL &amp; RESIDUAL Galaxy Stamp Solver</h3>
-            <p>Mismatching effective radius <code>R_e</code>, Sérsic concentration <code>n</code>, or axis ratio <code>b/a</code> creates bright/dark rings in <code>RESIDUAL</code> until the parameters converge.</p>
+            <span class="ag-sim-kicker">Interactive Simulation (2 of 2) · 2D &amp; 1D Surface Brightness Decomposition</span>
+            <h3>Live MAIN, MODEL, RESIDUAL &amp; 1D Isophotal Fit Solver</h3>
+            <p>Mismatching effective radius $R_e$, Sérsic index $n$, or axis ratio $b/a$ leaves bright or dark rings in <code>RESIDUAL</code> and tilts the 1D radial profile until converged.</p>
 
             <div class="ag-btn-group" role="group" aria-label="Target galaxy presets">
               <button class="ag-pill-btn is-active" type="button" data-sersic-preset="sample" aria-pressed="true">RD=133.256 (Elliptical)</button>
@@ -555,8 +559,8 @@
           <div class="ag-playback-row">
             <div class="ag-legend-strip">
               <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#ededef;"></span>MAIN (Observation + Sky Noise)</span>
-              <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#d08f39;"></span>MODEL (2D Trial Sérsic)</span>
-              <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#34d399;"></span>RESIDUAL (Flat Grey = Converged)</span>
+              <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#d08f39;"></span>MODEL (2D &amp; 1D Trial Sérsic)</span>
+              <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#34d399;"></span>RESIDUAL (Flat = Converged)</span>
             </div>
             <div class="ag-btn-group">
               <button class="ag-pill-btn is-active" type="button" data-sersic-autofit>Auto-Fit Solver: ON</button>
@@ -567,7 +571,7 @@
           <div class="ag-controls-bar">
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Effective Radius (R_e)</span>
+                <span class="ag-slider-label">Effective Radius ($R_e$)</span>
                 <span class="ag-slider-val" data-sersic-re-val>4.40" (11.1 px)</span>
               </span>
               <input class="ag-range" type="range" min="0.80" max="5.50" step="0.02" value="4.40" data-sersic-re />
@@ -575,7 +579,7 @@
 
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Sérsic Index (n)</span>
+                <span class="ag-slider-label">Sérsic Index ($n$)</span>
                 <span class="ag-slider-val" data-sersic-n-val>1.40</span>
               </span>
               <input class="ag-range" type="range" min="0.50" max="5.50" step="0.02" value="1.40" data-sersic-n />
@@ -583,7 +587,7 @@
 
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Axis Ratio (b/a)</span>
+                <span class="ag-slider-label">Axis Ratio ($b/a$)</span>
                 <span class="ag-slider-val" data-sersic-q-val>0.56</span>
               </span>
               <input class="ag-range" type="range" min="0.35" max="1.00" step="0.01" value="0.56" data-sersic-q />
@@ -602,18 +606,26 @@
             <div class="ag-canvas-box">
               <div class="ag-canvas-header">
                 <span class="ag-canvas-title">MODEL Image (Trial)</span>
-                <span class="ag-canvas-stat" data-sersic-model-stat>R_e 4.40" · n 1.40</span>
+                <span class="ag-canvas-stat" data-sersic-model-stat>$R_e = 4.40"$ · $n = 1.40$</span>
               </div>
               <canvas class="ag-canvas" data-sersic-model width="280" height="246" aria-label="2D MODEL Sérsic surface brightness profile"></canvas>
             </div>
 
             <div class="ag-canvas-box">
               <div class="ag-canvas-header">
-                <span class="ag-canvas-title">RESIDUAL (MAIN − MODEL)</span>
-                <span class="ag-canvas-stat" data-sersic-res-stat>χ²_ν = 1.000</span>
+                <span class="ag-canvas-title">RESIDUAL ($\mathrm{MAIN} - \mathrm{MODEL}$)</span>
+                <span class="ag-canvas-stat" data-sersic-res-stat>$\chi^2_\nu = 1.000$</span>
               </div>
               <canvas class="ag-canvas" data-sersic-res width="280" height="246" aria-label="2D RESIDUAL difference stamp exposing over or under-subtracted galaxy wings"></canvas>
             </div>
+          </div>
+
+          <div class="ag-canvas-box ag-profile-box">
+            <div class="ag-canvas-header">
+              <span class="ag-canvas-title">1D Azimuthally Averaged Isophotal Model · $I(r) = I_e \exp\!\left(-b_n\left[(r/R_e)^{1/n} - 1\right]\right)$</span>
+              <span class="ag-canvas-stat" data-sersic-1d-stat>RMS $\Delta\log_{10} I$ = 0.000 dex</span>
+            </div>
+            <canvas class="ag-canvas" data-sersic-1d width="940" height="224" aria-label="1D azimuthally averaged surface brightness profile and residual curve"></canvas>
           </div>
 
           <p class="ag-status-banner" data-sersic-status aria-live="polite"></p>

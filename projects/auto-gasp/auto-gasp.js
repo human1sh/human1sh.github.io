@@ -5,6 +5,19 @@
     }
   };
 
+  const texCache = new Map();
+  function tex(expr) {
+    if (texCache.has(expr)) return texCache.get(expr);
+    let html;
+    if (window.katex && typeof window.katex.renderToString === "function") {
+      html = window.katex.renderToString(expr, { throwOnError: false });
+    } else {
+      html = `<em>${expr.replace(/\\chi\^2_\\nu/g, "χ²ᵥ").replace(/_/g, "")}</em>`;
+    }
+    texCache.set(expr, html);
+    return html;
+  }
+
   function setupHiDPICanvas(canvas, logicalW, logicalH) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(logicalW * dpr);
@@ -61,6 +74,26 @@
       let sweepDir = 1;
       let lastTs = performance.now();
       let isVisible = true;
+      let lastStatusKey = "";
+
+      // Pre-render subtle astronomical background sky grain once onto an offscreen canvas
+      const skyBg = document.createElement("canvas");
+      skyBg.width = W2;
+      skyBg.height = H2;
+      {
+        const sctx = skyBg.getContext("2d");
+        sctx.fillStyle = "#08080c";
+        sctx.fillRect(0, 0, W2, H2);
+        let s = 4219;
+        const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+        for (let i = 0; i < 650; i++) {
+          const x = rnd() * W2;
+          const y = rnd() * H2;
+          const a = 0.04 + rnd() * 0.08;
+          sctx.fillStyle = `rgba(220, 224, 232, ${a.toFixed(3)})`;
+          sctx.fillRect(x, y, 1.5, 1.5);
+        }
+      }
 
       const sersic1D = (r, re, n) => {
         const bn = bnApprox(n);
@@ -90,63 +123,83 @@
       const updateBanner = () => {
         const { reBias, nBias } = biasedParams();
         const rePct = Math.round(((reBias - TRUE_RE) / TRUE_RE) * 100);
-        if (rawStatEl) rawStatEl.textContent = `Biased R_e ${reBias.toFixed(2)}" (+${rePct}%)`;
-        if (cleanStatEl) cleanStatEl.textContent = `True R_e ${TRUE_RE.toFixed(2)}" · n ${TRUE_N.toFixed(2)}`;
+        const key = `${neighborFlux.toFixed(2)}|${sepPx}|${sweepR.toFixed(1)}`;
+        if (key === lastStatusKey) return;
+        lastStatusKey = key;
+
+        if (rawStatEl) {
+          rawStatEl.innerHTML = `Biased ${tex("R_e")} = ${reBias.toFixed(2)}" (+${rePct}%)`;
+        }
+        if (cleanStatEl) {
+          cleanStatEl.innerHTML = `True ${tex("R_e")} = ${TRUE_RE.toFixed(2)}" · ${tex("n")} = ${TRUE_N.toFixed(2)}`;
+        }
 
         if (statusEl) {
-          const line1 = `<span class="ag-status-line"><strong>Setup:</strong> Neighbor flux <strong>${Math.round(neighborFlux * 100)}%</strong> at <strong>${sepPx} px</strong> (${(sepPx * PXS).toFixed(1)}") · active ring <strong>r = ${sweepR.toFixed(1)}"</strong>.</span>`;
-          const line2 = `<span class="ag-status-line"><strong>Unmasked (Left):</strong> Neighbor light pulls outer isophotes up, inflating <code>R_e</code> to <strong>${reBias.toFixed(2)}" (+${rePct}%)</strong> and distorting <code>n</code> to <strong>${nBias.toFixed(2)}</strong>.</span>`;
-          const line3 = `<span class="ag-status-line"><strong>S2.SEGM Masked (Right):</strong> Target-safe segmentation excludes the intruder while recovering <code>R_e = ${TRUE_RE.toFixed(2)}"</code> and <code>n = ${TRUE_N.toFixed(2)}</code>.</span>`;
+          const line1 = `<span class="ag-status-line"><strong>Setup:</strong> Neighbor flux <strong>${Math.round(neighborFlux * 100)}%</strong> at <strong>${sepPx} px</strong> (${(sepPx * PXS).toFixed(1)}") · active ring ${tex("r")} = <strong>${sweepR.toFixed(1)}"</strong>.</span>`;
+          const line2 = `<span class="ag-status-line"><strong>Unmasked (Left):</strong> Neighbor light pulls outer isophotes up, inflating ${tex("R_e")} to <strong>${reBias.toFixed(2)}" (+${rePct}%)</strong> and distorting ${tex("n")} to <strong>${nBias.toFixed(2)}</strong>.</span>`;
+          const line3 = `<span class="ag-status-line"><strong>S2.SEGM Masked (Right):</strong> Target-safe segmentation excludes the intruder while recovering ${tex("R_e")} = <strong>${TRUE_RE.toFixed(2)}"</strong> and ${tex("n")} = <strong>${TRUE_N.toFixed(2)}</strong>.</span>`;
           statusEl.innerHTML = `${line1}${line2}${line3}`;
         }
       };
 
       function draw2DCutout(ctx, isMasked) {
         ctx.clearRect(0, 0, W2, H2);
-        ctx.fillStyle = "#09090d";
-        ctx.fillRect(0, 0, W2, H2);
+        ctx.drawImage(skyBg, 0, 0);
 
         const cx = W2 * 0.43;
-        const cy = H2 * 0.52;
-        const pxScale = 2.05; // 81x81 stamp scaled cleanly
+        const cy = H2 * 0.54;
+        const pxScale = 2.05;
 
-        // Target galaxy (RD=133.256 style elliptical)
-        const gGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 46);
-        gGrad.addColorStop(0, "#ffffff");
-        gGrad.addColorStop(0.32, "rgba(253, 230, 138, 0.85)");
-        gGrad.addColorStop(0.7, "rgba(208, 143, 57, 0.25)");
-        gGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        // Target galaxy (centered cleanly at (0, 0) in translated coordinates)
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.scale(1.22, 0.88);
+        ctx.scale(1.26, 0.88);
+        const gGrad = ctx.createRadialGradient(0, 0, 1.5, 0, 0, 56);
+        gGrad.addColorStop(0.0, "#ffffff");
+        gGrad.addColorStop(0.22, "rgba(254, 240, 199, 0.94)");
+        gGrad.addColorStop(0.50, "rgba(229, 168, 85, 0.56)");
+        gGrad.addColorStop(0.78, "rgba(208, 143, 57, 0.20)");
+        gGrad.addColorStop(1.0, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = gGrad;
         ctx.beginPath();
-        ctx.arc(0, 0, 46, 0, Math.PI * 2);
+        ctx.arc(0, 0, 56, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
+
+        // Subtle center label for target galaxy
+        ctx.fillStyle = "rgba(237, 237, 239, 0.78)";
+        ctx.font = "600 9.5px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("TARGET GALAXY", cx, cy + 56);
 
         // Neighbor object at sepPx
         const nx = cx + sepPx * pxScale;
         const ny = cy - 12;
-        const nRad = 14 + neighborFlux * 16;
+        const nRad = 15 + neighborFlux * 16;
 
         if (!isMasked) {
           const nGrad = ctx.createRadialGradient(nx, ny, 1, nx, ny, nRad);
-          nGrad.addColorStop(0, "rgba(248, 250, 252, 0.95)");
-          nGrad.addColorStop(0.4, `rgba(248, 113, 113, ${Math.min(0.65, neighborFlux * 0.48)})`);
+          nGrad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+          nGrad.addColorStop(0.36, `rgba(248, 113, 113, ${Math.min(0.78, 0.25 + neighborFlux * 0.45)})`);
+          nGrad.addColorStop(0.75, "rgba(248, 113, 113, 0.14)");
           nGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
           ctx.fillStyle = nGrad;
           ctx.beginPath();
           ctx.arc(nx, ny, nRad, 0, Math.PI * 2);
           ctx.fill();
+
+          ctx.fillStyle = "#fca5a5";
+          ctx.font = "600 9px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("INTRUDER", nx, ny + nRad + 10);
         } else {
           // Masked out by S2.SEGM.fits
-          ctx.fillStyle = "rgba(38, 38, 44, 0.92)";
+          ctx.fillStyle = "rgba(32, 32, 38, 0.95)";
           ctx.strokeStyle = "#d08f39";
           ctx.lineWidth = 1.6;
           ctx.setLineDash([3, 3]);
           ctx.beginPath();
-          ctx.arc(nx, ny, Math.max(12, nRad * 0.72), 0, Math.PI * 2);
+          ctx.arc(nx, ny, Math.max(13, nRad * 0.72), 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           ctx.setLineDash([]);
@@ -158,10 +211,10 @@
         }
 
         // Sweeping isophote ellipse
-        const rx = sweepR / PXS * pxScale * 1.15;
-        const ry = rx * 0.76;
+        const rx = (sweepR / PXS) * pxScale * 1.15;
+        const ry = rx * 0.74;
         ctx.strokeStyle = isMasked ? "#34d399" : "#f87171";
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.6;
         ctx.setLineDash([4, 3]);
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
@@ -315,13 +368,14 @@
   }
 
   /* ==========================================================================
-     ANIMATION 2: Live 2D Sérsic GALFIT Decomposition Lab (#counterfactuals)
+     ANIMATION 2: Live 2D Sérsic GALFIT + 1D Isophotal Fit Lab (#counterfactuals)
      ========================================================================== */
   const sersicRoot = document.querySelector("[data-sersic-sim]");
   if (sersicRoot) {
     const mainCanvas = sersicRoot.querySelector("[data-sersic-main]");
     const modelCanvas = sersicRoot.querySelector("[data-sersic-model]");
     const resCanvas = sersicRoot.querySelector("[data-sersic-res]");
+    const isoCanvas = sersicRoot.querySelector("[data-sersic-1d]");
 
     const presetBtns = Array.from(sersicRoot.querySelectorAll("[data-sersic-preset]"));
     const fitBtn = sersicRoot.querySelector("[data-sersic-autofit]");
@@ -337,15 +391,18 @@
     const mainStatEl = sersicRoot.querySelector("[data-sersic-main-stat]");
     const modelStatEl = sersicRoot.querySelector("[data-sersic-model-stat]");
     const resStatEl = sersicRoot.querySelector("[data-sersic-res-stat]");
+    const isoStatEl = sersicRoot.querySelector("[data-sersic-1d-stat]");
     const statusEl = sersicRoot.querySelector("[data-sersic-status]");
 
     if (mainCanvas && modelCanvas && resCanvas) {
       const GRID = 81;
       const PXS = 0.396;
       const CW = 280, CH = 246;
+      const IW = 940, IH = 224;
       const mCtx = setupHiDPICanvas(mainCanvas, CW, CH);
       const dCtx = setupHiDPICanvas(modelCanvas, CW, CH);
       const rCtx = setupHiDPICanvas(resCanvas, CW, CH);
+      const iCtx = isoCanvas ? setupHiDPICanvas(isoCanvas, IW, IH) : null;
 
       // Offscreen 81x81 pixel buffers rendered crisply
       const makeOffscreen = () => {
@@ -371,6 +428,7 @@
       let autoFitting = true;
       let isVisible = true;
       let lastTs = performance.now();
+      let lastUiKey = "";
 
       // Fixed sky noise field (mean 0, sigma ~0.045)
       const skyNoise = new Float32Array(GRID * GRID);
@@ -383,6 +441,12 @@
 
       const mainField = new Float32Array(GRID * GRID);
       const modelField = new Float32Array(GRID * GRID);
+      let radialDataBins = [];
+
+      const sersicVal = (rArc, reArc, n) => {
+        const bn = bnApprox(n);
+        return Math.exp(-bn * (Math.pow(Math.max(0.08, rArc) / reArc, 1.0 / n) - 1.0));
+      };
 
       function renderSersicGrid(arr, reArc, n, q, addNoise) {
         const rePx = reArc / PXS;
@@ -400,11 +464,41 @@
         }
       }
 
+      function computeRadialBins() {
+        const bins = [];
+        const half = (GRID - 1) / 2;
+        const nBins = 22;
+        for (let b = 0; b < nBins; b++) {
+          const rCenter = 0.45 + b * 0.62;
+          const rLo = rCenter - 0.31;
+          const rHi = rCenter + 0.31;
+          let sum = 0, sum2 = 0, cnt = 0;
+          for (let y = 0; y < GRID; y++) {
+            const dy = (y - half) / target.q;
+            for (let x = 0; x < GRID; x++) {
+              const dx = x - half;
+              const rArc = Math.sqrt(dx * dx + dy * dy) * PXS;
+              if (rArc >= rLo && rArc < rHi) {
+                const v = Math.max(0.004, mainField[y * GRID + x]);
+                sum += v;
+                sum2 += v * v;
+                cnt++;
+              }
+            }
+          }
+          if (cnt > 0) {
+            const mean = sum / cnt;
+            const std = Math.sqrt(Math.max(1e-5, sum2 / cnt - mean * mean)) / Math.sqrt(cnt);
+            bins.push({ r: rCenter, mean, err: Math.max(0.008, std) });
+          }
+        }
+        radialDataBins = bins;
+      }
+
       function paintGrayscale(off, arr, minV, maxV) {
         const d = off.img.data;
         const span = Math.max(1e-4, maxV - minV);
         for (let i = 0; i < arr.length; i++) {
-          // Asinh-like stretch for astronomical dynamic range
           const norm = (arr[i] - minV) / span;
           const g = Math.max(0, Math.min(255, Math.round(Math.pow(Math.max(0, norm), 0.52) * 255)));
           const p = i * 4;
@@ -454,6 +548,152 @@
         ctx.fillText(labelText, CW / 2, oy + size + 16);
       }
 
+      function draw1DIsophotalFit(converged) {
+        if (!iCtx) return 0;
+        const ctx = iCtx;
+        ctx.clearRect(0, 0, IW, IH);
+        ctx.fillStyle = "#08080b";
+        ctx.fillRect(0, 0, IW, IH);
+
+        const padL = 56, padR = 20, padT = 16;
+        const splitY = 142;
+        const resTop = 156, resBot = IH - 26;
+        const pw = IW - padL - padR;
+        const topH = splitY - padT;
+        const resH = resBot - resTop;
+        const rMax = 14.0;
+        const logMin = -2.4, logMax = 1.4;
+
+        const xForR = (r) => padL + (r / rMax) * pw;
+        const yForLog = (val) => {
+          const lv = Math.max(logMin, Math.min(logMax, Math.log10(Math.max(1e-3, val))));
+          return padT + topH - ((lv - logMin) / (logMax - logMin)) * topH;
+        };
+
+        // Top grid (log intensity)
+        ctx.strokeStyle = "#1c1c22";
+        ctx.lineWidth = 1;
+        [-2, -1, 0, 1].forEach((exp) => {
+          const y = padT + topH - ((exp - logMin) / (logMax - logMin)) * topH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + pw, y);
+          ctx.stroke();
+          ctx.fillStyle = "#9b9ba5";
+          ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(`10^${exp}`, padL - 8, y + 3);
+        });
+
+        // Subtle vertical tick for Target R_e vs Trial R_e
+        const xTrueRe = xForR(target.re);
+        ctx.strokeStyle = "rgba(237, 237, 239, 0.25)";
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(xTrueRe, padT);
+        ctx.lineTo(xTrueRe, splitY);
+        ctx.stroke();
+
+        const xTrialRe = xForR(trialRe);
+        ctx.strokeStyle = "rgba(208, 143, 57, 0.45)";
+        ctx.beginPath();
+        ctx.moveTo(xTrialRe, padT);
+        ctx.lineTo(xTrialRe, splitY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Ellipticity coupling factor along fixed target aperture
+        const qFactor = Math.pow(trialQ / target.q, 0.28);
+
+        // Trial 1D Sérsic curve
+        ctx.strokeStyle = "#d08f39";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const r = 0.25 + (i / 140) * (rMax - 0.35);
+          const x = xForR(r);
+          const val = sersicVal(r, trialRe, trialN) * qFactor;
+          const y = yForLog(val);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Sampled azimuthal points + error bars from live MAIN stamp
+        let sqSum = 0;
+        const deltas = [];
+        radialDataBins.forEach((pt) => {
+          const x = xForR(pt.r);
+          const y = yForLog(pt.mean);
+          const yHi = yForLog(pt.mean + pt.err);
+          const yLo = yForLog(Math.max(0.002, pt.mean - pt.err));
+
+          ctx.strokeStyle = "rgba(237, 237, 239, 0.42)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x, yHi);
+          ctx.lineTo(x, yLo);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ededef";
+          ctx.beginPath();
+          ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          const modVal = sersicVal(pt.r, trialRe, trialN) * qFactor;
+          const dLog = Math.log10(Math.max(1e-3, pt.mean)) - Math.log10(Math.max(1e-3, modVal));
+          sqSum += dLog * dLog;
+          deltas.push({ r: pt.r, dLog });
+        });
+
+        const rmsLog = deltas.length ? Math.sqrt(sqSum / deltas.length) : 0;
+
+        // Bottom residual strip
+        ctx.fillStyle = "rgba(18, 18, 22, 0.85)";
+        ctx.fillRect(padL, resTop, pw, resH);
+        const zeroY = resTop + resH / 2;
+        ctx.strokeStyle = converged ? "rgba(52, 211, 153, 0.45)" : "#2d2d36";
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, zeroY);
+        ctx.lineTo(padL + pw, zeroY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const yForRes = (d) => Math.max(resTop + 3, Math.min(resBot - 3, zeroY - (d / 0.85) * (resH * 0.45)));
+        ctx.strokeStyle = converged ? "#34d399" : "#f87171";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        deltas.forEach((pt, idx) => {
+          const x = xForR(pt.r);
+          const y = yForRes(pt.dLog);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Axis labels & compact legend
+        ctx.fillStyle = "#9b9ba5";
+        ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+        ctx.textAlign = "right";
+        ctx.fillText("Δlog I", padL - 8, zeroY + 3);
+
+        ctx.textAlign = "center";
+        [0, 2, 4, 6, 8, 10, 12, 14].forEach((rv) => {
+          ctx.fillText(`${rv}"`, xForR(rv), IH - 8);
+        });
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ededef";
+        ctx.fillText("● Azimuthal Data (MAIN)", IW - padR, 26);
+        ctx.fillStyle = "#d08f39";
+        ctx.fillText("— Trial 1D Sérsic Model", IW - padR, 42);
+        ctx.fillStyle = converged ? "#34d399" : "#f87171";
+        ctx.fillText(`— 1D Residual RMS: ${rmsLog.toFixed(3)} dex`, IW - padR, 58);
+
+        return rmsLog;
+      }
+
       function syncSliders() {
         if (reSlider) reSlider.value = String(trialRe);
         if (nSlider) nSlider.value = String(trialN);
@@ -466,6 +706,7 @@
       function rebuildTarget() {
         renderSersicGrid(mainField, target.re, target.n, target.q, true);
         paintGrayscale(offMain, mainField, 0, 2.2);
+        computeRadialBins();
       }
 
       function drawAll() {
@@ -473,23 +714,30 @@
         paintGrayscale(offModel, modelField, 0, 2.2);
         const chi2nu = paintResidual(offRes, mainField, modelField);
 
-        drawStampToCanvas(mCtx, offMain, `81×81 px · Target R_e=${target.re.toFixed(2)}", n=${target.n.toFixed(2)}`);
-        drawStampToCanvas(dCtx, offModel, `Trial R_e=${trialRe.toFixed(2)}", n=${trialN.toFixed(2)}, b/a=${trialQ.toFixed(2)}`);
-        drawStampToCanvas(rCtx, offRes, `RESIDUAL (MAIN − MODEL) · χ²_ν = ${chi2nu.toFixed(3)}`);
+        const dRe = trialRe - target.re;
+        const dN = trialN - target.n;
+        const converged = Math.abs(dRe) < 0.08 && Math.abs(dN) < 0.08 && Math.abs(trialQ - target.q) < 0.04;
+
+        drawStampToCanvas(mCtx, offMain, `81×81 px · Target Re=${target.re.toFixed(2)}", n=${target.n.toFixed(2)}`);
+        drawStampToCanvas(dCtx, offModel, `Trial Re=${trialRe.toFixed(2)}", n=${trialN.toFixed(2)}, b/a=${trialQ.toFixed(2)}`);
+        drawStampToCanvas(rCtx, offRes, `RESIDUAL (MAIN − MODEL) · χ²=${chi2nu.toFixed(3)}`);
+        const rmsLog = draw1DIsophotalFit(converged);
+
+        const uiKey = `${target.label}|${trialRe.toFixed(2)}|${trialN.toFixed(2)}|${trialQ.toFixed(2)}|${chi2nu.toFixed(3)}`;
+        if (uiKey === lastUiKey) return;
+        lastUiKey = uiKey;
 
         if (mainStatEl) mainStatEl.textContent = `${target.label}`;
-        if (modelStatEl) modelStatEl.textContent = `R_e ${trialRe.toFixed(2)}" · n ${trialN.toFixed(2)}`;
-        if (resStatEl) resStatEl.textContent = `χ²_ν = ${chi2nu.toFixed(3)}`;
+        if (modelStatEl) modelStatEl.innerHTML = `${tex("R_e")} = ${trialRe.toFixed(2)}" · ${tex("n")} = ${trialN.toFixed(2)}`;
+        if (resStatEl) resStatEl.innerHTML = `${tex("\\chi^2_\\nu")} = ${chi2nu.toFixed(3)}`;
+        if (isoStatEl) isoStatEl.innerHTML = `RMS ${tex("\\Delta\\log_{10} I")} = ${rmsLog.toFixed(3)} dex`;
 
         if (statusEl) {
-          const dRe = trialRe - target.re;
-          const dN = trialN - target.n;
-          const converged = Math.abs(dRe) < 0.08 && Math.abs(dN) < 0.08 && Math.abs(trialQ - target.q) < 0.04;
-          const line1 = `<span class="ag-status-line"><strong>Target vs. Trial:</strong> True <code>R_e=${target.re.toFixed(2)}"</code>, <code>n=${target.n.toFixed(2)}</code>, <code>b/a=${target.q.toFixed(2)}</code> · Trial <code>R_e=${trialRe.toFixed(2)}"</code>, <code>n=${trialN.toFixed(2)}</code>.</span>`;
+          const line1 = `<span class="ag-status-line"><strong>Target vs. Trial:</strong> True ${tex("R_e")} = <strong>${target.re.toFixed(2)}"</strong>, ${tex("n")} = <strong>${target.n.toFixed(2)}</strong>, ${tex("b/a")} = <strong>${target.q.toFixed(2)}</strong> · Trial ${tex("R_e")} = <strong>${trialRe.toFixed(2)}"</strong>, ${tex("n")} = <strong>${trialN.toFixed(2)}</strong>.</span>`;
           const line2 = converged
-            ? `<span class="ag-status-line"><strong>Model Match:</strong> Trial Sérsic core &amp; wing slopes align cleanly with <code>MAIN</code>, eliminating systematic error rings.</span>`
-            : `<span class="ag-status-line"><strong>Mismatched Structure:</strong> ${dN < -0.2 ? "Lower trial n under-predicts the steep central core and over-subtracts outer wings." : "Offset R_e / n leaves concentric bright/dark bias rings in RESIDUAL."}</span>`;
-          const line3 = `<span class="ag-status-line"><strong>Residual Verdict:</strong> <code>χ²_ν = ${chi2nu.toFixed(3)}</code> — ${converged ? "converged to pure background sky noise (~0.50)." : "adjust sliders or click Auto-Fit Solver to minimize residuals."}</span>`;
+            ? `<span class="ag-status-line"><strong>Model Match:</strong> Trial Sérsic core &amp; wing slopes align cleanly across both 2D stamps and the 1D isophotal curve, eliminating error rings.</span>`
+            : `<span class="ag-status-line"><strong>Mismatched Structure:</strong> ${dN < -0.2 ? `Lower trial ${tex("n")} under-predicts the steep central core and lifts the outer wing.` : `Offset ${tex("R_e")} or ${tex("n")} leaves concentric bias rings in <code>RESIDUAL</code> and tilts the 1D curve.`}</span>`;
+          const line3 = `<span class="ag-status-line"><strong>Residual Verdict:</strong> ${tex("\\chi^2_\\nu")} = <strong>${chi2nu.toFixed(3)}</strong> (1D RMS <strong>${rmsLog.toFixed(3)} dex</strong>) — ${converged ? "converged to background sky noise." : "adjust sliders or run Auto-Fit Solver."}</span>`;
           statusEl.innerHTML = `${line1}${line2}${line3}`;
         }
       }

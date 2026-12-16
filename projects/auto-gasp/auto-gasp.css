@@ -116,7 +116,18 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+}
+
+.ag-profile-box {
+  margin-bottom: 2px;
+}
+
+.ag-sim-card .katex,
+.showcase-hero .katex,
+.showcase-band .katex {
+  font-size: 0.96em;
+  line-height: 1;
 }
 
 .ag-col {
