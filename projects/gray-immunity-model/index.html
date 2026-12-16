@@ -13,11 +13,11 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
   <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
-  <link rel="stylesheet" href="./gray-immunity.css?v=20261216e" />
+  <link rel="stylesheet" href="./gray-immunity.css?v=20261216f" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
   <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
   <script defer src="./gray-immunity.js?v=20261216e"></script>
-  <script defer src="./gray-immunity-empirical.js?v=20261216a"></script>
+  <script defer src="./gray-immunity-empirical.js?v=20261216c"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/gray_immunity.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/gray_immunity.webp" />
@@ -769,20 +769,16 @@
               <p>Compare <strong>Stationary Gray Immunity</strong> (zero variant shifts) against <strong>Variant-Extended Gray Immunity</strong> (partial <code>ID50</code> escape) and <strong>Classic Binary SIR</strong> week-by-week.</p>
             </div>
 
-            <div class="gi-emp-selectors">
-              <div class="gi-btn-group" role="group" aria-label="Select country">
-                <button class="gi-pill-btn is-active" type="button" data-emp-country="India" aria-pressed="true">India</button>
-                <button class="gi-pill-btn" type="button" data-emp-country="United States" aria-pressed="false">United States</button>
-                <button class="gi-pill-btn" type="button" data-emp-country="United Kingdom" aria-pressed="false">United Kingdom</button>
-                <button class="gi-pill-btn" type="button" data-emp-country="Spain" aria-pressed="false">Spain</button>
-                <button class="gi-pill-btn" type="button" data-emp-country="Brazil" aria-pressed="false">Brazil</button>
-                <button class="gi-pill-btn" type="button" data-emp-country="Indonesia" aria-pressed="false">Indonesia</button>
-              </div>
-
-              <div class="gi-btn-group" role="group" aria-label="Select empirical model mode">
-                <button class="gi-pill-btn is-active" type="button" data-emp-mode="variant" aria-pressed="true">Variant-Extended Gray</button>
-                <button class="gi-pill-btn" type="button" data-emp-mode="stationary" aria-pressed="false">Stationary Gray (No Variants)</button>
-              </div>
+            <div class="gi-emp-selectors" role="group" aria-label="Select country and model mode">
+              <button class="gi-pill-btn is-active" type="button" data-emp-country="India" aria-pressed="true">India</button>
+              <button class="gi-pill-btn" type="button" data-emp-country="United States" aria-pressed="false">United States</button>
+              <button class="gi-pill-btn" type="button" data-emp-country="United Kingdom" aria-pressed="false">United Kingdom</button>
+              <button class="gi-pill-btn" type="button" data-emp-country="Spain" aria-pressed="false">Spain</button>
+              <button class="gi-pill-btn" type="button" data-emp-country="Brazil" aria-pressed="false">Brazil</button>
+              <button class="gi-pill-btn" type="button" data-emp-country="Indonesia" aria-pressed="false">Indonesia</button>
+              <span class="gi-btn-divider" aria-hidden="true"></span>
+              <button class="gi-pill-btn is-active" type="button" data-emp-mode="variant" aria-pressed="true">Variant-Extended Gray</button>
+              <button class="gi-pill-btn" type="button" data-emp-mode="stationary" aria-pressed="false">Stationary Gray (No Variants)</button>
             </div>
           </div>
 
@@ -791,7 +787,8 @@
               <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#f4f4f5;"></span>Observed OWID</span>
               <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#34d399;"></span>Variant-Ext Gray</span>
               <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#e5a855;"></span>Stationary Gray</span>
-              <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#64748b;"></span>Binary SIR</span>
+              <span class="gi-legend-dot"><span class="gi-legend-line gi-legend-line--dashed" style="border-color:#64748b;"></span>Binary SIR</span>
+              <span class="gi-legend-dot"><span class="gi-legend-line gi-legend-line--dashed" style="border-color:#d08f39;"></span>Mean ID50 (EU)</span>
             </div>
             <div class="gi-btn-group">
               <button class="gi-pill-btn is-active" type="button" data-emp-play>Pause</button>
@@ -841,6 +838,11 @@
                 <span class="gi-canvas-stat" data-emp-hist-stat>Mean 100 EU</span>
               </div>
               <canvas class="gi-canvas" data-emp-hist width="380" height="290" aria-label="Live histogram of population ID50 levels across 240 weeks"></canvas>
+              <div class="gi-hist-legend">
+                <span class="gi-legend-dot"><span class="gi-swatch" style="background:#60a5fa;"></span>Low (&lt;60 EU)</span>
+                <span class="gi-legend-dot"><span class="gi-swatch" style="background:#d08f39;"></span>Mid (~120 EU)</span>
+                <span class="gi-legend-dot"><span class="gi-swatch" style="background:#34d399;"></span>High (&gt;180 EU)</span>
+              </div>
             </div>
           </div>
 

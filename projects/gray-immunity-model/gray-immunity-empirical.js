@@ -578,11 +578,12 @@
   observer.observe(root);
 
   function loop(now) {
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    const dt = Math.min(0.25, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
     if (dataset && isVisible && running) {
       if (curWeek < dataset.dates.length) {
-        frameAcc += dt * 16 * simSpeed;
+        // 240 weeks / 30 seconds = 8 weeks/sec at 1x speed (16 weeks/sec at 2x)
+        frameAcc += dt * 8 * simSpeed;
         const steps = Math.min(4, Math.floor(frameAcc));
         if (steps > 0) {
           frameAcc -= steps;
