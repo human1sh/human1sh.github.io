@@ -674,3 +674,39 @@
     }
   }
 })();
+
+/* Clean URL bar: smooth-scroll in-page #section links without showing #hash */
+(function () {
+  function scrollToId(id) {
+    if (!id) return false;
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    return true;
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var href = link.getAttribute("href");
+    if (!href || href === "#") return;
+    var id = href.slice(1);
+    if (scrollToId(id)) {
+      e.preventDefault();
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+  });
+
+  if (window.location.hash && window.location.hash.length > 1) {
+    var initId = window.location.hash.slice(1);
+    window.addEventListener("load", function () {
+      scrollToId(initId);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+  }
+})();
