@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,33 +11,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216u" />
+  <link rel="stylesheet" href="./cell-pinn.css?v=20261216a" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script defer src="../../assets/js/project-showcase.js?v=20261216t"></script>
+  <script defer src="./cell-pinn.js?v=20261216a"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/cell_pinn.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/cell_pinn.webp" />
 </head>
-<body class="has-left-rail">
-  <!-- Persistent Top Navigation Bar -->
+<body class="project-showcase">
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
-      <a class="identity" href="../../#about">
-        <span class="identity-brand">
-          <span class="identity-mark" aria-hidden="true">hb.</span>
-          <span>human1sh</span>
-        </span>
+      <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
+        <span class=\"identity-brand\"><span class=\"identity-mark\" aria-hidden=\"true\">hb.</span><span>human1sh</span></span>
       </a>
 
       <div class="nav-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="../../#about" data-section="about">About</a>
-          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
-          <a href="../../#appointments" data-section="appointments">Experience</a>
-          <a href="../../#toolkit" data-section="toolkit">What I Can Do</a>
-          <a href="../../#publications" data-section="publications">Publications</a>
-          <a href="../../#notes" data-section="notes">Notes</a>
-          <a href="../../#contact" data-section="contact">Work With Me</a>
+        <nav class="site-nav" id="site-nav" aria-label="Project sections">
+          <a href="#overview" data-section="overview" class="is-active">Overview</a>
+          <a href="#context" data-section="context">Context</a>
+          <a href="#architecture" data-section="architecture">Pipeline</a>
+          <a href="#outcomes" data-section="outcomes">Outcomes</a>
+          <a href="#counterfactuals" data-section="counterfactuals">Simulation</a>
+          <a href="#bridge" data-section="bridge">Where Next</a>
+          <a href="../../#projects">← All Projects</a>
         </nav>
 
         <div class="nav-actions">
@@ -49,175 +52,500 @@
     </div>
   </header>
 
-  <div class="page-shell wrap">
-    <!-- Sticky Left Academic / Engineering Profile Panel -->
-    <aside class="profile-rail" aria-label="Profile">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar">
-            <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
-          </div>
-        </div>
-
-        <ul class="profile-list">
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Nagpur, India</span>
-          </li>
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>EO &amp; SciML Consultant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:himanshubhisikar@gmail.com">Email</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
-            <a href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="8" y2="16"/><circle cx="8" cy="7" r="0.5" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
-            <a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-            <a href="https://x.com/human11sh" target="_blank" rel="noopener noreferrer">X</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <a href="https://www.instagram.com/human1sh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li class="profile-theme-item">
-            <button class="theme-toggle profile-theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
-              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <span id="theme-label">Light mode</span>
-            </button>
-          </li>
-        </ul>
-
-        <p class="profile-credit">
-          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
-        </p>
-      </div>
-    </aside>
-
   <main>
-    <header class="project-page-head">
+    <!-- 1. Hero Section -->
+    <section class="showcase-hero" id="overview">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
-        <div class="theme-kicker">Scientific Machine Learning · Energy &amp; Aerospace Digital Twin</div>
-        <h1 class="project-page-title">CELL-PINN</h1>
-        <p class="project-page-subtitle">Physics-Constrained Li-ion Battery SOH &amp; End-of-Life Digital Twin</p>
-        <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Built 2026 (Dec 2026 Release)</span>
-          <span><strong>Context:</strong> Independent SciML &amp; C++17 Systems Build</span>
-        </div>
-        <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
-          <a class="button-outline" href="../../#projects">All Projects</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">Scientific ML</span>
-        </div>
-      </div>
-    </header>
-
-    <section class="project-story-wrap">
-      <div class="wrap">
-        <figure class="project-lead-figure">
-          <img src="../../images/projects/readme/cell-pinn/02_ood_eol_extrapolation.webp" alt="CELL-PINN primary diagnostic figure" />
-          <figcaption>Real NASA Ames PCoE 18650 cells: unconstrained MLPs break physical aging laws past the training window, while CELL-PINN tracks monotonic decay down to 80% End-of-Life.</figcaption>
-        </figure>
-
-        <article class="readme-body">
-          <div class="plain-summary">
-            <p>
-              <strong>The problem:</strong> Predicting when a Lithium-ion battery pack will cross its 80% State-of-Health End-of-Life threshold from only early-life cycling data breaks ordinary ML—decision trees flatline past seen cycle counts, while plain neural nets extrapolate unpredictably or even predict that aging batteries are magically healing themselves.
-            </p>
-            <p>
-              <strong>What this builds:</strong> A physics-constrained battery digital twin validated on 16 real NASA Ames 18650 cells (1,789 discharge cycles across 4°C, 24°C, and 43°C) that cuts End-of-Life extrapolation error ~4× with zero unphysical healing reversals—deployed inside a PyTorch-free Docker/FastAPI service and a native C++17 ONNX Runtime engine running 4.81× faster than PyTorch.
-            </p>
+        <div class="showcase-hero-center">
+          <div class="showcase-pill">
+            <span class="showcase-pill-dot" aria-hidden="true"></span>
+            <span>Scientific Machine Learning · Energy &amp; Aerospace Digital Twin</span>
           </div>
 
-          <h2>1. Context &amp; Why I Built This</h2>
+          <h1 class="showcase-hero-title">
+            CELL-PINN
+            <span class="showcase-hero-accent">Can We Forecast Battery End-of-Life Without Breaking Physics?</span>
+          </h1>
 
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>
-              Look closely at India's electric vehicle shift and the difference between two-wheelers and four-wheelers stands out immediately. Two-wheeler EV behavior is relatively easy to anticipate: mostly predictable city commutes bounded tightly by hardware limits. Four-wheeler EVs change everything—suddenly drivers take long highway trips, venture across inconsistent or adventurous road conditions, and cycle packs across wide thermal swings. A buyer checks home charging as their "home base" and relies on expanding highway chargers as "away bases," yet one critical variable remains invisible on any trip planner: true long-term battery health.
-            </p>
-            <p>
-              Because labeled 4-wheeler road telemetry running all the way down to 80% End-of-Life across Indian climate extremes is rarely open-source, I turned to the <strong>NASA Ames PCoE 18650</strong> dataset as a controlled laboratory thermal-and-load proxy: 16 cells cycled across <strong>4°C, 24°C, and 43°C</strong> (winter cold to summer highway heat) under varied constant-current discharge stresses (<strong>1A–4A</strong>). Using just the first 15 early cycles, I wanted to test whether physics-constrained ML could forecast 80% End-of-Life accurately while proving I could ship the full inference stack in C++17, FastAPI, and Docker.
-            </p>
-          </div>
-
-          <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>
-            When tested strictly on unseen future cycles (trained on ≤50% battery life, predicting >60% life and the 80% End-of-Life crossing), standard baselines failed in instructive ways. Gradient-boosted trees (<code>HistGBR</code>) flattened once cycle counts exceeded the training window, missing End-of-Life by <strong>35.0 cycles</strong>. Meanwhile, unconstrained neural networks blew up out-of-distribution (averaging <code>R² = −0.803</code>) and got fooled by subtle electrochemical rest-recovery bumps into predicting backward aging slopes <strong>25.4%</strong> of the time.
-          </p>
-          <p>
-            Just as in <a href="../pravaah/"><code>PRAVAAH</code></a> (its atmospheric dispersion counterpart across Indian air-quality sensors)&mdash;and echoing the uncertainty-aware Bayesian physical parameter estimation explored in Nikita Balodhi&rsquo;s <strong><code>AMAA</code> (Jan 2025)</strong> session&mdash;the solution came from putting textbook forward physics in the driver's seat. <strong>CELL-PINN</strong> anchors every prediction on an Arrhenius thermal rate term plus two physical capacity-fade mechanisms—diffuse SEI growth (<code>√N</code>) and cyclic active-material loss (<code>N<sup>z</sup></code>)—trained with dual learning rates so the neural residual can only adjust the physics backbone within a bounded <code>±12%</code> envelope (<code>0.12 · tanh(MLP)</code>). Enforcing an autograd monotonicity penalty (<code>∂SOH/∂cycle ≤ 0</code>) across both observed points and unlabeled future collocation cycles kept every late-life trajectory physically valid.
+          <p class="showcase-hero-sub">
+            A physics-constrained Li-ion battery digital twin validated on 16 real NASA Ames 18650 cells (1,789 discharge cycles across 4°C, 24°C, and 43°C)—cutting 80% End-of-Life extrapolation error ~4× with zero unphysical healing reversals and a native C++17 ONNX Runtime engine running 4.81× faster than PyTorch.
           </p>
 
-          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <ul>
-            <li><strong>Audited Real Lab Fleet:</strong> Parsed all 29 NASA Ames PCoE <code>.mat</code> archives (171.7 MB), yielding 16 QA/QC-clean 18650 cells spanning 1,789 discharge cycles across 4°C, 24°C, and 43°C using strictly causal early-life features (cycles 1–15).</li>
-            <li><strong>Cut EOL Error ~4×:</strong> On future-cycle out-of-distribution testing, reduced 80% End-of-Life error from 35.0 cycles (<code>HistGBR</code>) down to <strong>8.9 cycles</strong> (<code>R² = 0.792</code> vs. <code>0.430</code> / <code>−0.803</code> unconstrained MLP).</li>
-            <li><strong>Zero Physics Violations:</strong> Beat both trees and plain MLPs on completely unseen held-out batteries (6.80% vs. 7.82% / 11.96% SOH MAE) with <strong>0.00%</strong> unphysical self-healing reversals (vs. 25.6% for trees).</li>
-            <li><strong>Shipped C++17 &amp; Docker Microservice:</strong> Compiled native C++17 ONNX Runtime inference hitting <strong>0.101 ms</strong> p50 latency per 256-sample batch (4.81× faster than PyTorch, 2.52M samples/s), quantized INT8 (29.5 KB, 0.008% SOH drift), and containerized a PyTorch-free FastAPI + fleet-audit CLI service.</li>
-          </ul>
-
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>
-              Seeing an unconstrained MLP collapse to <code>−0.803 R²</code> on late-life battery cycles while the bounded physics twin stayed locked within ~9 cycles of End-of-Life confirmed why domain structure matters far more than parameter count under distribution shift. Keeping dataset limits explicit—constant-current laboratory cycles across 4°C–43°C are a clean Step 1 benchmark before validating against dynamic road drive-cycle BMS logs—paired with compiling the C++17 ONNX wrapper, FastAPI routes, and Docker container completed my transition into deployable production systems.
-            </p>
+          <div class="showcase-cta-row">
+            <a class="button" href="#context">Start with Context &amp; Motivation ↓</a>
+            <a class="button-outline" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
           </div>
+        </div>
 
-          <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>Together with <a href="../pravaah/"><code>PRAVAAH</code></a>, CELL-PINN forms a unified physics-constrained hybrid ML architecture—pairing inverse domain equations with autograd monotonicity constraints and ONNX deployment—complementing my multimodal Earth-observation suite in <a href="../radar-hsi/"><code>RADAR-HSI</code></a>.</p>
-          <p><strong>Cross-Domain Equivalence:</strong> Beyond automotive and grid Battery Management Systems, this exact thermal-diffusion surrogate plus deterministic C++17 ONNX runtime architecture applies directly to equipment prognostics and aerospace/energy digital twins.</p>
-
-          <div class="chapter-nav">
-            <a href="../radar-hsi/">← RADAR-HSI</a>
-            <a href="../drishti/">Next Story: DRISHTI →</a>
+        <div class="showcase-kpi-strip" aria-label="CELL-PINN benchmark summary">
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">16 NASA Cells</span>
+            <span class="showcase-kpi-label">1,789 Discharge Cycles</span>
+            <span class="showcase-kpi-sub">4°C, 24°C, 43°C · cycles 1–15 causal</span>
           </div>
-        </article>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">8.9 Cycles EOL</span>
+            <span class="showcase-kpi-label">~4× vs HistGBR (35.0)</span>
+            <span class="showcase-kpi-sub">OOD R² = 0.792 vs -0.803 MLP</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">0.00% Healing</span>
+            <span class="showcase-kpi-label">Monotonicity Violations</span>
+            <span class="showcase-kpi-sub">Unseen cells MAE 6.80% vs 11.96%</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">0.101 ms C++17</span>
+            <span class="showcase-kpi-label">4.81× vs PyTorch CPU</span>
+            <span class="showcase-kpi-sub">2.52M samples/s · 29.5 KB INT8</span>
+          </div>
+        </div>
       </div>
     </section>
-      <footer class="site-footer">
+
+    <!-- 2. Context & Interactive OOD Primer -->
+    <section class="showcase-band" id="context" aria-labelledby="context-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">01 · Context &amp; Physical Motivation</span>
+          <h2 class="showcase-h2" id="context-heading">Why Black-Box ML Fails Past Seen Cycles</h2>
+          <p class="showcase-lead">
+            As India's four-wheeler EVs venture across wide thermal swings and highway charging, predicting when a battery pack crosses 80% State-of-Health End-of-Life from early cycling data is critical. Using 16 real NASA Ames PCoE 18650 cells across 4°C–43°C as a controlled thermal-and-load proxy, CELL-PINN applies inverse-modeling physics to extrapolate late-life decay where trees flatline and plain neural nets diverge.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <div class="problem-points">
+            <div class="problem-point">
+              <h3>Trees Flatline Out-of-Distribution</h3>
+              <p>Gradient-boosted trees (<code>HistGBR</code>) cannot extrapolate past the maximum cycle count seen in training—missing 80% End-of-Life by <strong>35.0 cycles</strong>.</p>
+            </div>
+            <div class="problem-point">
+              <h3>Plain MLPs Predict "Self-Healing"</h3>
+              <p>Unconstrained neural nets get fooled by rest-recovery bumps, collapsing to <code>R² = -0.803</code> out-of-distribution and predicting backward aging slopes <strong>25.4%</strong> of the time.</p>
+            </div>
+            <div class="problem-point">
+              <h3>Physics-Anchored Monotonicity</h3>
+              <p>Anchoring on Arrhenius SEI diffusion ($\sqrt{N}$) plus cyclic active-material loss ($N^z$) with an autograd $\partial\text{SOH}/\partial N \le 0$ penalty keeps every trajectory physically valid.</p>
+            </div>
+          </div>
+
+          <div class="problem-diagram-card cp-primer-card">
+            <div class="cp-head-row">
+              <h3>Interactive Primer · Future-Cycle OOD Extrapolation</h3>
+              <div class="cp-chip-row" role="group" aria-label="Model overlay">
+                <button type="button" class="cp-chip is-active" data-cp-mode="all">All Models</button>
+                <button type="button" class="cp-chip" data-cp-mode="pinn">CELL-PINN</button>
+                <button type="button" class="cp-chip" data-cp-mode="base">Baselines Fail</button>
+              </div>
+            </div>
+
+            <div class="cp-canvas-wrap">
+              <canvas id="cp-primer-canvas" width="560" height="236" aria-label="Interactive comparison of HistGBR, unconstrained MLP, and CELL-PINN battery aging extrapolation"></canvas>
+            </div>
+
+            <div class="cp-slider-row">
+              <label class="cp-slider-label" for="cp-temp-slider">Ambient Temperature ($T$): <strong id="cp-temp-val">24°C</strong></label>
+              <input id="cp-temp-slider" type="range" min="4" max="43" step="1" value="24" />
+            </div>
+
+            <div class="cp-status-strip">
+              <span id="cp-st-temp">Temp $T = 24^\circ\text{C}$</span>
+              <span id="cp-st-eol">Est. 80% EOL: ~118 cycles</span>
+              <span id="cp-st-mono">$\partial\text{SOH}/\partial N \le 0$ (0.00% viol)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Unified 6-Node Pipeline -->
+    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">02 · End-to-End Architecture</span>
+          <h2 class="showcase-h2" id="arch-heading">Hybrid Arrhenius Backbone to C++17 ONNX</h2>
+          <p class="showcase-lead">
+            CELL-PINN pairs a two-mechanism electrochemical fade backbone with a bounded $\pm 12\%$ residual MLP, autograd monotonicity collocation, and production C++17 / FastAPI deployment.
+          </p>
+        </div>
+
+        <div class="arch-flow" data-arch-flow>
+          <div class="arch-header-row">
+            <div class="arch-header-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>CELL-PINN Electrochemical Digital Twin Flow</span>
+            </div>
+            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
+          </div>
+
+          <div class="arch-diagram-grid" role="tablist" aria-label="CELL-PINN pipeline stages">
+            <div class="arch-col-input">
+              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="NASA Ames PCoE .mat Ingestion &amp; Causal Features" data-detail-badge="16 Cells · 1,789 Cycles">
+                <span class="arch-node-kicker">Input</span>
+                <span class="arch-node-title">NASA .mat Fleet</span>
+                <span class="arch-node-sub">Cycles 1–15 causal</span>
+              </button>
+              <span class="arch-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <div class="arch-encoder-box">
+              <span class="arch-encoder-tag">Physics-Constrained Degradation &amp; Autograd Collocation</span>
+              <div class="arch-encoder-stages">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Stage 1: Arrhenius + Two-Mechanism Fade Backbone" data-detail-badge="SEI √N + Cyclic N^z">
+                  <span class="arch-node-kicker">Stage 1</span>
+                  <span class="arch-node-title">Arrhenius Backbone</span>
+                  <span class="arch-node-sub">SEI $\sqrt{N}$ + LAM $N^z$</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Stage 2: Bounded ±12% Residual MLP &amp; Dual LR" data-detail-badge="0.12 · tanh(MLP)">
+                  <span class="arch-node-kicker">Stage 2</span>
+                  <span class="arch-node-title">Bounded Residual</span>
+                  <span class="arch-node-sub">±12% envelope cap</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Stage 3: Autograd Monotonicity Collocation Penalty" data-detail-badge="∂SOH/∂N ≤ 0">
+                  <span class="arch-node-kicker">Stage 3</span>
+                  <span class="arch-node-title">Monotonicity Gate</span>
+                  <span class="arch-node-sub">0.00% healing viol</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-col-output">
+              <span class="arch-arrow" aria-hidden="true">→</span>
+              <div class="arch-output-stack">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Stage 4: 5-Seed OOD &amp; Unseen-Cell Fleet Audit" data-detail-badge="8.9 cyc EOL · 95% CI">
+                  <span class="arch-node-kicker">Validation</span>
+                  <span class="arch-node-title">5-Seed OOD Audit</span>
+                  <span class="arch-node-sub">R² = 0.792 · 6.8% MAE</span>
+                </button>
+                <div class="arch-v-connector" aria-hidden="true"></div>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Stage 5: Native C++17 ONNX Runtime &amp; Docker FastAPI" data-detail-badge="cpp/cell_pinn_bench.cpp">
+                  <span class="arch-node-kicker">Output</span>
+                  <span class="arch-node-title">C++17 ONNX + API</span>
+                  <span class="arch-node-sub">0.101 ms · 4.81× CPU</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
+            <div class="arch-detail-top">
+              <div class="arch-detail-title-group">
+                <h3 class="arch-detail-title">NASA Ames PCoE .mat Ingestion &amp; Causal Features</h3>
+                <span class="arch-detail-badge">16 Cells · 1,789 Cycles</span>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="0">
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Parses all <code>29</code> NASA Ames PCoE <code>.mat</code> archives (<code>171.7 MB</code>), yielding <code>16</code> QA/QC-clean 18650 cells spanning <code>1,789</code> discharge cycles across <code>4°C</code>, <code>24°C</code>, and <code>43°C</code> using strictly causal early-life features (cycles <code>1–15</code> only).</p>
+                  <div class="arch-io-row">
+                    <span>EOL Crossings: <code>12 cells cross 80% SOH</code></span>
+                    <span>Leakage Guard: <code>Zero future voltage/duration</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Evaluates both future-cycle OOD (train ≤50% life → test &gt;60%) and unseen cells</li>
+                    <li>Preserves rest-recovery capacity spikes in ground truth without smoothing</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="1" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Anchors every prediction on an Arrhenius thermal rate term plus two physical capacity-fade mechanisms: diffuse SEI layer growth ($\sqrt{N/100}$) and cyclic active-material loss ($(N/100)^z$) with strictly negative cycle derivatives.</p>
+                  <div class="arch-io-row">
+                    <span>Backbone: <code>SOH₀ - k_SEI√N - k_LAM N^z</code></span>
+                    <span>Physics LR: <code>1e-2 (dual optimizer)</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Guarantees physically grounded extrapolation far beyond the training horizon</li>
+                    <li>Captures thermal acceleration across <code>4°C</code>, <code>24°C</code>, and <code>43°C</code></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="2" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Adds a compact residual MLP bounded inside a $\pm 12\%$ envelope ($0.12 \cdot \tanh(\text{MLP}_{\text{res}})$) trained at a slower learning rate (<code>2e-3</code>) so neural weights refine cell-specific variance without overriding electrochemical physics.</p>
+                  <div class="arch-io-row">
+                    <span>Residual Cap: <code>±12% SOH (tanh)</code></span>
+                    <span>Neural LR: <code>2e-3 (5× slower than phys)</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Prevents the catastrophic seed collapse seen in unconstrained MLPs (<code>R² = -6.38</code>)</li>
+                    <li>Keeps parameter footprint tiny enough for <code>29.5 KB</code> INT8 BMS deployment</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="3" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Applies an autograd aging-monotonicity penalty $\lambda_{\text{mono}} \cdot \mathbb{E}[\text{ReLU}(\partial \widehat{\text{SOH}} / \partial N)^2]$ evaluated on both observed training cycles and unlabeled future collocation cycles.</p>
+                  <div class="arch-io-row">
+                    <span>Unseen Cells: <code>0.00% violations (vs 25.6% GBR)</code></span>
+                    <span>OOD Future: <code>0.47% at λ=15 (vs 25.4% MLP)</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Eliminates unphysical "self-healing" predictions during late-life extrapolation</li>
+                    <li>Stabilizes Remaining Useful Life (RUL) alerts for fleet maintenance</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="4" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Benchmarked across <code>5</code> random seeds on both future-cycle OOD (<code>8.9</code> vs <code>35.0</code> cycle EOL error, <code>R² = 0.792</code>) and zero-overlap unseen cells (<code>6.80%</code> vs <code>7.82%</code> / <code>11.96%</code> MAE), exporting a fleet health audit with 95% CI.</p>
+                  <div class="arch-io-row">
+                    <span>EOL Gain: <code>~4× lower cycle error</code></span>
+                    <span>Deliverable: <code>fleet_health_audit.csv/.md</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Flags cells approaching <code>80% SOH</code> within a configurable 30-cycle alert window</li>
+                    <li>Reports mean and 95% confidence intervals across all 5 seeds</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="5" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Compiled native C++17 ONNX Runtime inference (<code>cpp/cell_pinn_bench.cpp</code>) hits <code>0.101 ms</code> p50 latency per 256-sample batch (<code>4.81×</code> faster than PyTorch, <code>2.52M samples/s</code>), paired with a PyTorch-free Docker/FastAPI microservice.</p>
+                  <div class="arch-io-row">
+                    <span>INT8 Size: <code>29.5 KB (0.115 ms C++17)</code></span>
+                    <span>INT8 Drift: <code>ΔR² = 0.0006 · +0.008% MAE</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Serves <code>/health</code>, <code>/predict-soh</code>, and <code>/predict-eol</code> via FastAPI + ONNX Runtime</li>
+                    <li>Zero PyTorch dependency inside the production Docker container</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Outcomes & Evidence -->
+    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">03 · Measured Outcomes &amp; Honest Limits</span>
+          <h2 class="showcase-h2" id="outcomes-heading">5-Seed NASA Fleet &amp; C++17 Edge Results</h2>
+          <p class="showcase-lead">
+            Evaluated across <code>16</code> real NASA Ames 18650 cells (<code>1,789</code> cycles) on future-cycle OOD extrapolation, unseen-cell generalization, and native C++17 ONNX Runtime CPU benchmarks.
+          </p>
+        </div>
+
+        <div class="bench-grid">
+          <!-- Left Card: 5-Axis Capability Radar -->
+          <div class="bench-card" data-radar-chart data-ours-label="CELL-PINN (Ours)" data-base-label="HistGBR / Unconstrained MLP">
+            <h3>Capability Comparison: CELL-PINN vs. Baselines</h3>
+            <div class="bench-svg-wrap">
+              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis comparison of CELL-PINN vs Baselines across OOD R2, EOL Accuracy, Monotonicity, Unseen-Cell MAE, and C++17 Speed">
+                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+
+                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
+
+                <!-- Baseline Polygon -->
+                <polygon points="180.0,104.2 211.6,134.7 221.3,201.9 144.3,194.2 152.0,136.0" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
+                <!-- CELL-PINN Polygon -->
+                <polygon points="180.0,69.8 263.1,118.0 235.8,221.9 133.1,209.6 91.4,116.2" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
+
+                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">OOD R²</text>
+                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">EOL Accuracy</text>
+                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Monotonicity</text>
+                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Unseen Cells</text>
+                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">C++17 Speed</text>
+
+                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="69.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Future-Cycle OOD R²" data-ours="R² = 0.792 ± 0.012 (MAE 2.84% SOH)" data-base="HistGBR R² = 0.430; Unconstrained MLP collapses to -0.803 ± 2.800"/>
+                <circle class="radar-vertex" tabindex="0" cx="263.1" cy="118.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="80% EOL Error" data-ours="8.9 cycles error (~4× better than HistGBR)" data-base="HistGBR flatlines past training window, missing EOL by 35.0 cycles"/>
+                <circle class="radar-vertex" tabindex="0" cx="235.8" cy="221.9" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Physics Monotonicity" data-ours="0.00% violations on unseen cells (0.47% OOD at λ=15)" data-base="HistGBR 25.6% and Unconstrained MLP 25.4% self-healing reversals"/>
+                <circle class="radar-vertex" tabindex="0" cx="133.1" cy="209.6" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Unseen-Cell Generalization" data-ours="6.80% SOH MAE with zero cell overlap" data-base="HistGBR 7.82% MAE; Unconstrained MLP 11.96% MAE"/>
+                <circle class="radar-vertex" tabindex="0" cx="91.4" cy="116.2" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="C++17 ONNX Runtime" data-ours="0.101 ms p50 (4.81× PyTorch, 2.52M samples/s)" data-base="PyTorch Python runs 0.488 ms p50 (525K samples/s)"/>
+              </svg>
+
+              <div class="bench-legend">
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>CELL-PINN (Ours)</span>
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>HistGBR / Unconstrained MLP</span>
+              </div>
+              <div class="radar-readout" aria-live="polite">
+                <strong>Hover or click any vertex:</strong> Inspect 5-seed NASA fleet and C++17 ONNX benchmarks.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Zoomable OOD Extrapolation Figure -->
+          <div class="bench-card">
+            <h3>OOD End-of-Life Extrapolation (Click to Zoom)</h3>
+            <button type="button" class="post-figure-plate" data-title="Late-Life &amp; End-of-Life OOD Extrapolation on Real NASA Ames 18650 Cells">
+              <img src="../../images/projects/readme/cell-pinn/02_ood_eol_extrapolation.webp"
+                   alt="Real NASA Ames PCoE 18650 cells comparing HistGBR, Unconstrained MLP, and CELL-PINN late-life extrapolation to 80% End-of-Life" />
+            </button>
+            <p class="benchmark-note" style="margin-top:0.65rem;">
+              Trained on ≤50% battery life and tested past 60% life: <code>HistGBR</code> flatlines, unconstrained MLPs diverge, while <code>CELL-PINN</code> tracks monotonic decay down to 80% EOL.
+            </p>
+          </div>
+        </div>
+
+        <div class="outcomes-grid">
+          <div class="outcome-card">
+            <div class="outcome-kicker">8.9 Cycles EOL</div>
+            <p>Cuts 80% End-of-Life extrapolation error <code>~4×</code> vs <code>HistGBR</code> (<code>35.0</code> cycles) with <code>R² = 0.792</code>.</p>
+          </div>
+          <div class="outcome-card">
+            <div class="outcome-kicker">0.00% Healing</div>
+            <p>Zero unphysical capacity-recovery reversals on unseen batteries (<code>6.80%</code> MAE vs <code>11.96%</code> MLP).</p>
+          </div>
+          <div class="outcome-card">
+            <div class="outcome-kicker">0.101 ms C++17</div>
+            <p>Native C++17 ONNX Runtime hits <code>2.52M samples/s</code> (<code>4.81×</code> faster than PyTorch Python).</p>
+          </div>
+          <div class="outcome-card">
+            <div class="outcome-kicker">29.5 KB INT8</div>
+            <p>Quantized INT8 passes drift guardrail (<code>ΔR² = 0.0006</code>, <code>+0.008%</code> SOH) inside Docker/FastAPI.</p>
+          </div>
+        </div>
+
+        <div class="motivation-prose" style="margin-top:1.25rem;">
+          <div class="story-callout-kicker">Honest Limits &amp; Scope Boundaries</div>
+          <p>
+            Constant-current laboratory cycles across <code>4°C–43°C</code> (NASA Ames PCoE 18650) are a clean Step 1 benchmark, not a substitute for dynamic road drive-cycle BMS logs with regenerative braking, variable C-rates, and pack-level thermal gradients. Additionally, stronger monotonicity regularization (<code>λ = 15</code>) trades a modest amount of OOD fit (<code>R² = 0.701</code> vs <code>0.792</code> at <code>λ = 0</code>) in exchange for near-zero slope violations (<code>0.47%</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Simulation Lab -->
+    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">04 · Interactive Digital Twin Lab</span>
+          <h2 class="showcase-h2" id="cf-heading">NASA 18650 Aging Twin &amp; C++17 Runtime</h2>
+          <p class="showcase-lead">
+            Select any NASA 18650 cell below to scrub its monotonic SOH trajectory toward 80% End-of-Life, and compare CPU inference latency across PyTorch, Python ONNX, and native C++17 ONNX Runtime.
+          </p>
+        </div>
+
+        <div class="cp-lab-grid">
+          <div class="cp-lab-card">
+            <div class="cp-head-row">
+              <h3>Interactive Battery Aging Digital Twin</h3>
+              <div class="cp-chip-row" role="tablist" aria-label="NASA 18650 cells">
+                <button type="button" class="cp-chip is-active" data-cell-idx="0">B0005</button>
+                <button type="button" class="cp-chip" data-cell-idx="1">B0006</button>
+                <button type="button" class="cp-chip" data-cell-idx="2">B0007</button>
+                <button type="button" class="cp-chip" data-cell-idx="3">B0018</button>
+              </div>
+            </div>
+
+            <div class="cp-canvas-wrap">
+              <canvas id="cp-twin-canvas" width="600" height="240" aria-label="Interactive NASA 18650 battery SOH digital twin"></canvas>
+            </div>
+
+            <div class="cp-transport-row">
+              <div class="cp-transport-slider">
+                <label class="cp-slider-label" for="cp-cycle-slider"><strong id="cp-cycle-val">Cycle 124</strong></label>
+                <input id="cp-cycle-slider" type="range" min="0" max="168" step="1" value="124" />
+              </div>
+              <div class="cp-transport-btns">
+                <button type="button" class="cp-btn" id="cp-btn-prev">← Prev</button>
+                <button type="button" class="cp-btn is-primary" id="cp-btn-play">▶ Play</button>
+                <button type="button" class="cp-btn" id="cp-btn-next">Next →</button>
+              </div>
+            </div>
+
+            <div class="cp-telemetry-grid">
+              <div class="cp-tel-box" id="cp-tel-soh"></div>
+              <div class="cp-tel-box" id="cp-tel-rul"></div>
+              <div class="cp-tel-box" id="cp-tel-eol"></div>
+              <div class="cp-tel-box" id="cp-tel-slope"></div>
+            </div>
+          </div>
+
+          <div class="cp-lab-card">
+            <div class="cp-head-row">
+              <h3>CPU Inference Latency (Batch = 256)</h3>
+            </div>
+            <p class="benchmark-note" style="margin:0;">
+              Eliminating Python overhead via <code>cpp/cell_pinn_bench.cpp</code> cuts p50 latency to <code>0.101 ms</code> (<code>4.81×</code> faster than PyTorch, <code>2.52M samples/s</code>).
+            </p>
+            <div class="cp-canvas-wrap">
+              <canvas id="cp-bench-canvas" width="420" height="240" aria-label="Bar chart comparing PyTorch, Python ONNX, and C++17 ONNX Runtime CPU latency"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Closing Bridge -->
+    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
+      <div class="wrap">
+        <div class="bridge-card">
+          <div class="bridge-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="showcase-eyebrow">05 · Where This Led Next</span>
+          <h2 id="bridge-heading">Physics-Constrained Twins in Production</h2>
+          <p>
+            Together with <a href="../pravaah/"><code>PRAVAAH</code></a>, CELL-PINN forms a unified physics-constrained hybrid ML architecture—pairing inverse domain equations with autograd monotonicity constraints and C++17 ONNX deployment—complementing my multimodal Earth-observation suite in <a href="../radar-hsi/"><code>RADAR-HSI</code></a> and <a href="../drishti/"><code>DRISHTI</code></a>.
+          </p>
+          <div class="bridge-actions">
+            <a class="button" href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+            <a class="button-outline" href="../../#projects">← All Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="wrap footer-row">
       <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
-      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/CELL-PINN" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
     </div>
   </footer>
-  </main>
-  </div><!-- /.page-shell -->
+
+  <!-- Native accessible figure lightbox -->
+  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title">Figure</strong>
+      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
 </body>
 </html>
