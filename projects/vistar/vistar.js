@@ -896,10 +896,27 @@
           mCtx.fill();
           mCtx.stroke();
 
-          mCtx.fillStyle = "#ffffff";
+          const label = `OSM ${selectedLake.id}`;
           mCtx.font = "600 10px 'JetBrains Mono', monospace";
-          mCtx.textAlign = sx > WM * 0.68 ? "right" : "left";
-          mCtx.fillText(`OSM ${selectedLake.id}`, sx + (sx > WM * 0.68 ? -sr - 6 : sr + 6), sy - 4);
+          const tw = mCtx.measureText(label).width;
+          const placeLeft = sx > WM * 0.64;
+          const padX = 6;
+          const pillW = tw + padX * 2;
+          const pillH = 18;
+          const lx = placeLeft ? sx - sr - 8 - pillW : sx + sr + 8;
+          const ly = Math.max(padT + 4, Math.min(padT + ph - pillH - 4, sy - pillH / 2));
+
+          mCtx.fillStyle = "rgba(8, 9, 12, 0.90)";
+          mCtx.strokeStyle = COLOR[selectedLake.status] || "#e5a855";
+          mCtx.lineWidth = 1.2;
+          mCtx.beginPath();
+          mCtx.roundRect(lx, ly, pillW, pillH, 4);
+          mCtx.fill();
+          mCtx.stroke();
+
+          mCtx.fillStyle = "#ffffff";
+          mCtx.textAlign = "left";
+          mCtx.fillText(label, lx + padX, ly + 12.5);
         }
 
         // Map coordinate labels
@@ -913,9 +930,26 @@
         [18.00, 18.06, 18.12, 18.16].forEach((lt) => {
           mCtx.fillText(`${lt.toFixed(2)}°`, padL - 5, yForLat(lt) + 3);
         });
+
+        // Compact legend in top-left above swath frame
+        const items = [
+          { col: "#22d3ee", txt: "Active" },
+          { col: "#e5a855", txt: "Partial" },
+          { col: "#f87171", txt: "Dry" }
+        ];
+        let cxLeg = padL;
+        mCtx.font = "600 9.5px 'JetBrains Mono', monospace";
         mCtx.textAlign = "left";
-        mCtx.fillStyle = "#d08f39";
-        mCtx.fillText("Click any lake on swath map", padL + 6, 16);
+        items.forEach((it) => {
+          mCtx.fillStyle = it.col;
+          mCtx.beginPath();
+          mCtx.arc(cxLeg + 4, 13, 3.5, 0, Math.PI * 2);
+          mCtx.fill();
+          mCtx.fillStyle = "#9b9ba5";
+          mCtx.fillText(it.txt, cxLeg + 11, 16);
+          cxLeg += mCtx.measureText(it.txt).width + 22;
+        });
+
         mCtx.textAlign = "right";
         mCtx.fillStyle = "#9b9ba5";
         mCtx.fillText(`Showing ${filtered.length} / ${allLakes.length} lakes`, WM - padR, 16);
