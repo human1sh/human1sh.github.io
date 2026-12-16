@@ -3,7 +3,6 @@
    (Inherits tokens from assets/css/project-showcase.css)
    ============================================================ */
 
-/* Shared interactive badge/pill & button tweaks */
 .gi-sim-card {
   background: rgba(17, 17, 20, 0.9);
   border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--line));
@@ -18,17 +17,19 @@
 
 .gi-sim-head {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
-  padding-bottom: 16px;
+  text-align: center;
+  gap: 14px;
+  padding-bottom: 18px;
   margin-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
 
 .gi-sim-title-wrap {
-  text-align: left;
+  text-align: center;
+  max-width: 78ch;
+  margin-inline: auto;
 }
 
 .gi-sim-kicker {
@@ -44,22 +45,32 @@
 
 .gi-sim-title-wrap h3 {
   font-family: var(--serif);
-  font-size: 1.28rem;
-  margin: 0 0 4px;
+  font-size: 1.32rem;
+  margin: 0 0 6px;
   color: var(--ink);
 }
 
 .gi-sim-title-wrap p {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--muted);
+}
+
+.gi-sim-title-wrap code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 
 .gi-btn-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -69,7 +80,7 @@
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 13px;
+  padding: 6px 14px;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
@@ -112,13 +123,27 @@
 }
 
 /* ============================================================
-   Animation 1: Single-Person ID50 Shield Primer (#context)
+   Animation 1: Side-by-Side Single-Person Shield Primer (#context)
    ============================================================ */
-.gi-shield-grid {
+.gi-shield-compare-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.gi-shield-col {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gi-shield-col--gray {
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--line));
 }
 
 .gi-canvas-box {
@@ -160,22 +185,27 @@
   border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
 }
 
-.gi-shield-controls-panel {
+.gi-shield-controls-centered {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
   gap: 14px;
+  padding-top: 4px;
 }
 
 .gi-shield-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
-.gi-slider-stack {
+.gi-shield-sliders {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(760px, 100%);
+  margin-inline: auto;
 }
 
 .gi-slider-row {
@@ -215,18 +245,39 @@
 
 .gi-status-banner {
   margin: 16px 0 0;
-  padding: 12px 15px;
-  border-radius: 8px;
+  padding: 14px 20px;
+  border-radius: 9px;
   background: var(--primary-soft);
   border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 15.5px;
+  line-height: 1.64;
   color: var(--ink);
   text-align: center;
 }
 
 .gi-status-banner strong {
   color: var(--primary-hi);
+}
+
+/* ============================================================
+   Outcomes Solo Centered Radar Card (#outcomes)
+   ============================================================ */
+.gi-bench-solo {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.gi-bench-solo h3 {
+  text-align: center;
+}
+
+.outcomes-grid--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gi-reflection-card {
+  margin-top: 26px;
+  margin-bottom: 0;
 }
 
 /* ============================================================
@@ -298,29 +349,46 @@
   color: var(--muted);
 }
 
-/* Override outcome-grid inside Gray Immunity if 4 cards are shown in 2x2 */
-.outcomes-grid--four {
+/* Matched Aspect Ratio Figure Cards */
+.gi-audit-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.gi-reflection-card {
-  margin-top: 26px;
-  margin-bottom: 0;
+.gi-figure-plate {
+  all: unset;
+  cursor: zoom-in;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.gi-figure-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* Responsive adjustments */
 @media (max-width: 1020px) {
-  .gi-shield-grid,
+  .gi-shield-compare-grid,
   .gi-arenas-grid,
-  .gi-charts-grid {
-    grid-template-columns: 1fr;
-  }
+  .gi-charts-grid,
+  .gi-audit-grid,
   .gi-pop-controls-bar {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 760px) {
+  .gi-shield-sliders,
   .outcomes-grid--four {
     grid-template-columns: 1fr;
   }

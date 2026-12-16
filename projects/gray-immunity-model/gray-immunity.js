@@ -15,7 +15,6 @@
   }
 
   function id50ToColor(id50) {
-    // 0 EU (vulnerable sky/crimson-slate) -> 100 EU (copper-gold) -> 200 EU (emerald shield)
     const t = Math.max(0, Math.min(1, id50 / 200));
     if (t < 0.5) {
       const k = t * 2;
@@ -32,13 +31,17 @@
   }
 
   /* ==========================================================================
-     ANIMATION 1: Single-Person ID50 Shield & Viral Dose Explorer (#context)
+     ANIMATION 1: Side-by-Side Single-Person Binary vs. Gray Shield (#context)
      ========================================================================== */
   const shieldRoot = document.querySelector("[data-shield-sim]");
   if (shieldRoot) {
-    const stageCanvas = shieldRoot.querySelector("[data-shield-stage]");
-    const sparkCanvas = shieldRoot.querySelector("[data-shield-spark]");
-    const modeBtns = Array.from(shieldRoot.querySelectorAll("[data-shield-mode]"));
+    const binStageCanvas = shieldRoot.querySelector("[data-shield-stage-binary]");
+    const binSparkCanvas = shieldRoot.querySelector("[data-shield-spark-binary]");
+    const grayStageCanvas = shieldRoot.querySelector("[data-shield-stage-gray]");
+    const graySparkCanvas = shieldRoot.querySelector("[data-shield-spark-gray]");
+
+    const binReadout = shieldRoot.querySelector("[data-shield-readout-binary]");
+    const grayReadout = shieldRoot.querySelector("[data-shield-readout-gray]");
     const mildBtn = shieldRoot.querySelector("[data-send-dose='mild']");
     const highBtn = shieldRoot.querySelector("[data-send-dose='high']");
     const autoBtn = shieldRoot.querySelector("[data-shield-auto]");
@@ -47,81 +50,71 @@
     const decayValEl = shieldRoot.querySelector("[data-shield-decay-val]");
     const boostSlider = shieldRoot.querySelector("[data-shield-boost]");
     const boostValEl = shieldRoot.querySelector("[data-shield-boost-val]");
-    const id50Readout = shieldRoot.querySelector("[data-shield-id50]");
     const statusBanner = shieldRoot.querySelector("[data-shield-status]");
 
-    if (stageCanvas && sparkCanvas) {
-      const SW = 520, SH = 236;
-      const GW = 460, GH = 156;
-      const sCtx = setupHiDPICanvas(stageCanvas, SW, SH);
-      const gCtx = setupHiDPICanvas(sparkCanvas, GW, GH);
+    if (binStageCanvas && binSparkCanvas && grayStageCanvas && graySparkCanvas) {
+      const SW = 480, SH = 210;
+      const GW = 480, GH = 145;
+      const binSCtx = setupHiDPICanvas(binStageCanvas, SW, SH);
+      const binGCtx = setupHiDPICanvas(binSparkCanvas, GW, GH);
+      const graySCtx = setupHiDPICanvas(grayStageCanvas, SW, SH);
+      const grayGCtx = setupHiDPICanvas(graySparkCanvas, GW, GH);
 
-      let mode = "gray"; // "gray" | "binary"
       let autoStream = true;
-      let id50 = 72; // EU (0..200)
-      let binaryImmune = false;
-      let infectedFlash = 0;
-      let shieldFlash = 0;
-      let decayPerSec = Number(decaySlider ? decaySlider.value : 7);
+      let decayPerSec = Number(decaySlider ? decaySlider.value : 5);
       let mildBoost = Number(boostSlider ? boostSlider.value : 18);
-      let packets = [];
-      let floaters = [];
-      let history = [];
-      let autoTimer = 0.6;
+      let autoTimer = 0.7;
       let lastTs = performance.now();
       let isVisible = true;
       let tickCounter = 0;
 
-      const hostX = 368;
-      const hostY = 118;
+      const hostX = 334;
+      const hostY = 105;
+
+      const makeHost = (initId, isBinary) => ({
+        isBinary,
+        id50: initId,
+        binaryImmune: false,
+        infectedFlash: 0,
+        shieldFlash: 0,
+        packets: [],
+        floaters: [],
+        history: []
+      });
+
+      let binHost = makeHost(0, true);
+      let grayHost = makeHost(72, false);
 
       const setBanner = (html) => {
         if (statusBanner) statusBanner.innerHTML = html;
       };
 
       const spawnPacket = (dose, label) => {
-        packets.push({
-          x: 34,
-          y: hostY + (Math.random() - 0.5) * 26,
-          vx: 155,
+        const yOffset = (Math.random() - 0.5) * 20;
+        const pkt = {
+          x: 32,
+          y: hostY + yOffset,
+          vx: 108,
           dose,
           label,
           high: dose >= 100
-        });
+        };
+        binHost.packets.push({ ...pkt });
+        grayHost.packets.push({ ...pkt });
       };
 
-      const addFloater = (text, color) => {
-        floaters.push({ x: hostX, y: hostY - 46, text, color, life: 1.35 });
+      const addFloater = (host, text, color) => {
+        host.floaters.push({ x: hostX, y: hostY - 42, text, color, life: 1.5 });
       };
 
-      const resetShield = () => {
-        id50 = mode === "binary" ? 0 : 72;
-        binaryImmune = false;
-        infectedFlash = 0;
-        shieldFlash = 0;
-        packets = [];
-        floaters = [];
-        history = [];
-        autoTimer = 0.4;
+      const resetBoth = () => {
+        binHost = makeHost(0, true);
+        grayHost = makeHost(72, false);
+        autoTimer = 0.5;
         setBanner(
-          mode === "gray"
-            ? "<strong>Gray Spectrum Mode:</strong> Send mild or high viral doses (or leave Auto Stream on) to watch immunity boost on sub-clinical hits and slowly fade between encounters."
-            : "<strong>Binary SIR Mode:</strong> Immunity starts at 0%. One infection flips the switch permanently to 100% locked—with zero decay and zero sub-clinical boosting."
+          "<strong>Side-by-Side Comparison:</strong> Both individuals receive the exact same viral encounters. Left (<strong>Binary SIR</strong>) locks permanently at 100% after one hit; right (<strong>Gray Immunity</strong>) gains sub-clinical boosts on mild hits and fades slowly over quiet intervals."
         );
       };
-
-      modeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          mode = btn.dataset.shieldMode;
-          modeBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-pressed", String(active));
-          });
-          resetShield();
-          emit(`gi-shield-mode-${mode}`);
-        });
-      });
 
       if (mildBtn) {
         mildBtn.addEventListener("click", () => {
@@ -145,7 +138,7 @@
       }
       if (resetBtn) {
         resetBtn.addEventListener("click", () => {
-          resetShield();
+          resetBoth();
           emit("gi-shield-reset");
         });
       }
@@ -171,287 +164,298 @@
       );
       observer.observe(shieldRoot);
 
-      function stepShield(dt) {
-        if (infectedFlash > 0) infectedFlash = Math.max(0, infectedFlash - dt * 1.4);
-        if (shieldFlash > 0) shieldFlash = Math.max(0, shieldFlash - dt * 1.8);
+      function stepHost(host, dt, onHit) {
+        if (host.infectedFlash > 0) host.infectedFlash = Math.max(0, host.infectedFlash - dt * 1.25);
+        if (host.shieldFlash > 0) host.shieldFlash = Math.max(0, host.shieldFlash - dt * 1.6);
 
-        if (mode === "gray") {
-          id50 = Math.max(0, id50 - decayPerSec * dt);
+        if (host.isBinary) {
+          host.id50 = host.binaryImmune ? 200 : 0;
         } else {
-          id50 = binaryImmune ? 200 : 0;
-        }
-
-        if (autoStream) {
-          autoTimer -= dt;
-          if (autoTimer <= 0) {
-            const isHigh = Math.random() < 0.36;
-            const dose = isHigh ? 120 + Math.round(Math.random() * 20) : 42 + Math.round(Math.random() * 18);
-            spawnPacket(dose, `${dose} EU`);
-            autoTimer = 1.65 + Math.random() * 0.9;
-          }
+          host.id50 = Math.max(0, host.id50 - decayPerSec * dt);
         }
 
         const remaining = [];
-        for (const p of packets) {
+        for (const p of host.packets) {
           p.x += p.vx * dt;
           if (p.x >= hostX - 30) {
-            if (mode === "binary") {
-              if (!binaryImmune) {
-                binaryImmune = true;
-                id50 = 200;
-                infectedFlash = 1.0;
-                addFloater("Infected → Locked 100%", "#f87171");
-                setBanner(
-                  `<strong>Binary Switch Flipped:</strong> Incoming ${p.dose} EU infected the host once, snapping immunity permanently to <strong>100% (200 EU)</strong>.`
-                );
-              } else {
-                shieldFlash = 1.0;
-                addFloater("Blocked (Locked 100%)", "#34d399");
-                setBanner(
-                  `<strong>Permanent Binary Wall:</strong> Incoming ${p.dose} EU bounced off—under SIR equations, recovered individuals never lose immunity.`
-                );
-              }
-            } else {
-              if (p.dose > id50) {
-                infectedFlash = 1.0;
-                const nextId = Math.min(200, id50 + 82);
-                addFloater(`Breakthrough! (${Math.round(id50)} → ${Math.round(nextId)} EU)`, "#f87171");
-                setBanner(
-                  `<strong>Breakthrough Infection:</strong> Viral dose (<strong>${p.dose} EU</strong>) exceeded current immunity (<strong>${Math.round(id50)} EU</strong>), boosting recovery protection to <strong>${Math.round(nextId)} EU</strong> before waning resumes.`
-                );
-                id50 = nextId;
-              } else {
-                shieldFlash = 1.0;
-                const nextId = Math.min(200, id50 + mildBoost);
-                addFloater(`Blocked +${Math.round(nextId - id50)} EU Boost`, "#e5a855");
-                setBanner(
-                  `<strong>Sub-Clinical Boost:</strong> Immunity (<strong>${Math.round(id50)} EU</strong>) blocked the ${p.dose} EU dose and nudged protection upward to <strong>${Math.round(nextId)} EU</strong>.`
-                );
-                id50 = nextId;
-              }
-            }
+            onHit(host, p);
           } else {
             remaining.push(p);
           }
         }
-        packets = remaining;
-
-        floaters = floaters
-          .map((f) => ({ ...f, y: f.y - 24 * dt, life: f.life - dt }))
+        host.packets = remaining;
+        host.floaters = host.floaters
+          .map((f) => ({ ...f, y: f.y - 20 * dt, life: f.life - dt }))
           .filter((f) => f.life > 0);
+      }
+
+      function stepAllHosts(dt) {
+        if (autoStream) {
+          autoTimer -= dt;
+          if (autoTimer <= 0) {
+            const isHigh = Math.random() < 0.35;
+            const dose = isHigh ? 120 + Math.round(Math.random() * 20) : 42 + Math.round(Math.random() * 18);
+            spawnPacket(dose, `${dose} EU`);
+            autoTimer = 2.3 + Math.random() * 1.0;
+          }
+        }
+
+        let binEvent = null;
+        let grayEvent = null;
+
+        stepHost(binHost, dt, (h, p) => {
+          if (!h.binaryImmune) {
+            h.binaryImmune = true;
+            h.id50 = 200;
+            h.infectedFlash = 1.0;
+            addFloater(h, "Infected → Locked 100%", "#f87171");
+            binEvent = `Binary host was infected by ${p.dose} EU and snapped permanently to 100%`;
+          } else {
+            h.shieldFlash = 1.0;
+            addFloater(h, "Blocked (Locked 100%)", "#34d399");
+            binEvent = `Binary host permanently blocked ${p.dose} EU (no waning)`;
+          }
+        });
+
+        stepHost(grayHost, dt, (h, p) => {
+          if (p.dose > h.id50) {
+            const prev = Math.round(h.id50);
+            const next = Math.min(200, h.id50 + 82);
+            h.infectedFlash = 1.0;
+            addFloater(h, `Breakthrough (${prev}→${Math.round(next)})`, "#f87171");
+            h.id50 = next;
+            grayEvent = `Gray host had breakthrough infection (${p.dose} EU > ${prev} EU), boosting ID50 to ${Math.round(next)} EU`;
+          } else {
+            const prev = Math.round(h.id50);
+            const next = Math.min(200, h.id50 + mildBoost);
+            h.shieldFlash = 1.0;
+            addFloater(h, `Blocked (+${Math.round(next - prev)} EU)`, "#e5a855");
+            h.id50 = next;
+            grayEvent = `Gray host blocked ${p.dose} EU and gained a sub-clinical boost (${prev} → ${Math.round(next)} EU)`;
+          }
+        });
+
+        if (binEvent || grayEvent) {
+          setBanner(
+            `<strong>Latest Encounter:</strong> ${binEvent ? binEvent + ". " : ""}${grayEvent ? grayEvent + "." : ""}`
+          );
+        }
 
         tickCounter += dt;
-        if (tickCounter >= 0.08) {
+        if (tickCounter >= 0.1) {
           tickCounter = 0;
-          history.push(id50);
-          if (history.length > 140) history.shift();
+          binHost.history.push(binHost.id50);
+          grayHost.history.push(grayHost.id50);
+          if (binHost.history.length > 140) binHost.history.shift();
+          if (grayHost.history.length > 140) grayHost.history.shift();
         }
       }
 
-      function drawShieldStage() {
-        sCtx.clearRect(0, 0, SW, SH);
+      function drawHostStage(ctx, host) {
+        ctx.clearRect(0, 0, SW, SH);
 
-        // Subtle lane guide
-        sCtx.strokeStyle = "rgba(255,255,255,0.06)";
-        sCtx.lineWidth = 1;
-        sCtx.setLineDash([4, 5]);
-        sCtx.beginPath();
-        sCtx.moveTo(22, hostY);
-        sCtx.lineTo(hostX - 42, hostY);
-        sCtx.stroke();
-        sCtx.setLineDash([]);
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath();
+        ctx.moveTo(20, hostY);
+        ctx.lineTo(hostX - 40, hostY);
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-        // Labels on lane
-        sCtx.fillStyle = "#9b9ba5";
-        sCtx.font = "600 11px 'JetBrains Mono', monospace";
-        sCtx.fillText("INCOMING VIRAL DOSE", 22, 26);
-        sCtx.fillText("HOST SHIELD", hostX - 36, 26);
-        sCtx.fillText("ID50", 464, 26);
+        ctx.fillStyle = "#9b9ba5";
+        ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("VIRAL DOSE", 20, 22);
+        ctx.fillText("HOST SHIELD", hostX - 34, 22);
+        ctx.fillText("ID50", 428, 22);
 
-        // Incoming packets
-        for (const p of packets) {
-          sCtx.save();
-          sCtx.fillStyle = p.high ? "rgba(248,113,113,0.22)" : "rgba(208,143,57,0.22)";
-          sCtx.beginPath();
-          sCtx.arc(p.x, p.y, p.high ? 14 : 11, 0, Math.PI * 2);
-          sCtx.fill();
+        for (const p of host.packets) {
+          ctx.save();
+          ctx.fillStyle = p.high ? "rgba(248,113,113,0.22)" : "rgba(208,143,57,0.22)";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.high ? 13 : 10, 0, Math.PI * 2);
+          ctx.fill();
 
-          sCtx.fillStyle = p.high ? "#f87171" : "#e5a855";
-          sCtx.beginPath();
-          sCtx.arc(p.x, p.y, p.high ? 7 : 5.5, 0, Math.PI * 2);
-          sCtx.fill();
+          ctx.fillStyle = p.high ? "#f87171" : "#e5a855";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.high ? 6.5 : 5, 0, Math.PI * 2);
+          ctx.fill();
 
-          sCtx.fillStyle = "#ededef";
-          sCtx.font = "600 10.5px 'JetBrains Mono', monospace";
-          sCtx.textAlign = "center";
-          sCtx.fillText(p.label, p.x, p.y - 16);
-          sCtx.restore();
+          ctx.fillStyle = "#ededef";
+          ctx.font = "600 10px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(p.label, p.x, p.y - 15);
+          ctx.restore();
         }
 
-        // Host immunity aura & ring
-        const ratio = id50 / 200;
-        const ringColor = infectedFlash > 0.15 ? "#f87171" : id50ToColor(id50);
-        const auraRadius = 40 + ratio * 16 + shieldFlash * 8;
+        const ratio = host.id50 / 200;
+        const ringColor = host.infectedFlash > 0.15
+          ? "#f87171"
+          : host.isBinary
+            ? (host.binaryImmune ? "#34d399" : "#60a5fa")
+            : id50ToColor(host.id50);
 
-        const grad = sCtx.createRadialGradient(hostX, hostY, 12, hostX, hostY, auraRadius);
-        grad.addColorStop(0, infectedFlash > 0.15 ? "rgba(248,113,113,0.38)" : "rgba(208,143,57,0.22)");
+        const auraRadius = 36 + ratio * 15 + host.shieldFlash * 7;
+        const grad = ctx.createRadialGradient(hostX, hostY, 10, hostX, hostY, auraRadius);
+        grad.addColorStop(0, host.infectedFlash > 0.15 ? "rgba(248,113,113,0.38)" : "rgba(208,143,57,0.22)");
         grad.addColorStop(1, "rgba(0,0,0,0)");
-        sCtx.fillStyle = grad;
-        sCtx.beginPath();
-        sCtx.arc(hostX, hostY, auraRadius, 0, Math.PI * 2);
-        sCtx.fill();
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(hostX, hostY, auraRadius, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Outer shield arc proportional to ID50
-        sCtx.strokeStyle = "#26262c";
-        sCtx.lineWidth = 6;
-        sCtx.beginPath();
-        sCtx.arc(hostX, hostY, 34, 0, Math.PI * 2);
-        sCtx.stroke();
+        ctx.strokeStyle = "#26262c";
+        ctx.lineWidth = 5.5;
+        ctx.beginPath();
+        ctx.arc(hostX, hostY, 31, 0, Math.PI * 2);
+        ctx.stroke();
 
         if (ratio > 0.01) {
-          sCtx.strokeStyle = ringColor;
-          sCtx.lineWidth = 6 + shieldFlash * 2.5;
-          sCtx.lineCap = "round";
-          sCtx.beginPath();
-          sCtx.arc(hostX, hostY, 34, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
-          sCtx.stroke();
+          ctx.strokeStyle = ringColor;
+          ctx.lineWidth = 5.5 + host.shieldFlash * 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(hostX, hostY, 31, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
+          ctx.stroke();
         }
 
-        // Host core
-        sCtx.fillStyle = infectedFlash > 0.15 ? "#ef4444" : "#18181f";
-        sCtx.strokeStyle = ringColor;
-        sCtx.lineWidth = 2;
-        sCtx.beginPath();
-        sCtx.arc(hostX, hostY, 22, 0, Math.PI * 2);
-        sCtx.fill();
-        sCtx.stroke();
+        ctx.fillStyle = host.infectedFlash > 0.15 ? "#ef4444" : "#18181f";
+        ctx.strokeStyle = ringColor;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(hostX, hostY, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
 
-        sCtx.fillStyle = "#ededef";
-        sCtx.font = "700 13px 'JetBrains Mono', monospace";
-        sCtx.textAlign = "center";
-        sCtx.textBaseline = "middle";
-        sCtx.fillText(`${Math.round(id50)}`, hostX, hostY - 3);
-        sCtx.fillStyle = "#9b9ba5";
-        sCtx.font = "600 9.5px 'JetBrains Mono', monospace";
-        sCtx.fillText("EU", hostX, hostY + 11);
-        sCtx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#ededef";
+        ctx.font = "700 12px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        if (host.isBinary) {
+          ctx.fillText(host.binaryImmune ? "100%" : "0%", hostX, hostY);
+        } else {
+          ctx.fillText(`${Math.round(host.id50)}`, hostX, hostY - 4);
+          ctx.fillStyle = "#9b9ba5";
+          ctx.font = "600 9px 'JetBrains Mono', monospace";
+          ctx.fillText("EU", hostX, hostY + 10);
+        }
+        ctx.textBaseline = "alphabetic";
 
-        // Vertical ID50 Meter on far right
-        const mx = 468, my = 40, mw = 20, mh = 156;
-        sCtx.fillStyle = "#141418";
-        sCtx.strokeStyle = "#26262c";
-        sCtx.lineWidth = 1;
-        sCtx.fillRect(mx, my, mw, mh);
-        sCtx.strokeRect(mx, my, mw, mh);
+        // Vertical ID50 Meter
+        const mx = 432, my = 34, mw = 18, mh = 144;
+        ctx.fillStyle = "#141418";
+        ctx.strokeStyle = "#26262c";
+        ctx.lineWidth = 1;
+        ctx.fillRect(mx, my, mw, mh);
+        ctx.strokeRect(mx, my, mw, mh);
 
         const fillH = ratio * mh;
-        sCtx.fillStyle = ringColor;
-        sCtx.fillRect(mx + 2, my + mh - fillH, mw - 4, fillH);
+        ctx.fillStyle = ringColor;
+        ctx.fillRect(mx + 2, my + mh - fillH, mw - 4, fillH);
 
-        // Threshold tick markers at 48 EU (Mild) and 128 EU (High)
         const drawTick = (val, text, col) => {
           const ty = my + mh - (val / 200) * mh;
-          sCtx.strokeStyle = col;
-          sCtx.lineWidth = 1.5;
-          sCtx.beginPath();
-          sCtx.moveTo(mx - 6, ty);
-          sCtx.lineTo(mx + mw + 4, ty);
-          sCtx.stroke();
-          sCtx.fillStyle = col;
-          sCtx.font = "600 9.5px 'JetBrains Mono', monospace";
-          sCtx.textAlign = "right";
-          sCtx.fillText(text, mx - 9, ty + 3);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(mx - 5, ty);
+          ctx.lineTo(mx + mw + 4, ty);
+          ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.font = "600 9px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(text, mx - 8, ty + 3);
         };
         drawTick(128, "High", "#f87171");
         drawTick(48, "Mild", "#e5a855");
 
-        // Floating event badges
-        for (const f of floaters) {
-          sCtx.save();
-          sCtx.globalAlpha = Math.min(1, f.life);
-          sCtx.fillStyle = f.color;
-          sCtx.font = "700 11px 'JetBrains Mono', monospace";
-          sCtx.textAlign = "center";
-          sCtx.fillText(f.text, f.x, f.y);
-          sCtx.restore();
-        }
-
-        if (id50Readout) {
-          id50Readout.textContent =
-            mode === "binary"
-              ? binaryImmune
-                ? "100% Locked (200 EU)"
-                : "0% Susceptible (0 EU)"
-              : `${Math.round(id50)} / 200 EU`;
+        for (const f of host.floaters) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, f.life);
+          ctx.fillStyle = f.color;
+          ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(f.text, f.x, f.y);
+          ctx.restore();
         }
       }
 
-      function drawSparkline() {
-        gCtx.clearRect(0, 0, GW, GH);
-        const padL = 36, padR = 12, padT = 16, padB = 24;
+      function drawHostSpark(ctx, host) {
+        ctx.clearRect(0, 0, GW, GH);
+        const padL = 34, padR = 12, padT = 16, padB = 22;
         const pw = GW - padL - padR;
         const ph = GH - padT - padB;
 
-        // Horizontal guides
-        gCtx.strokeStyle = "#202027";
-        gCtx.lineWidth = 1;
+        ctx.strokeStyle = "#202027";
+        ctx.lineWidth = 1;
         [0, 100, 200].forEach((val) => {
           const y = padT + ph - (val / 200) * ph;
-          gCtx.beginPath();
-          gCtx.moveTo(padL, y);
-          gCtx.lineTo(padL + pw, y);
-          gCtx.stroke();
-          gCtx.fillStyle = "#9b9ba5";
-          gCtx.font = "500 10px 'JetBrains Mono', monospace";
-          gCtx.textAlign = "right";
-          gCtx.fillText(String(val), padL - 6, y + 3);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + pw, y);
+          ctx.stroke();
+          ctx.fillStyle = "#9b9ba5";
+          ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(host.isBinary ? (val === 200 ? "100%" : val === 0 ? "0%" : "") : String(val), padL - 6, y + 3);
         });
 
-        // High-dose dashed reference at 128 EU
-        const yHigh = padT + ph - (128 / 200) * ph;
-        gCtx.strokeStyle = "rgba(248,113,113,0.45)";
-        gCtx.setLineDash([4, 4]);
-        gCtx.beginPath();
-        gCtx.moveTo(padL, yHigh);
-        gCtx.lineTo(padL + pw, yHigh);
-        gCtx.stroke();
-        gCtx.setLineDash([]);
-        gCtx.fillStyle = "#f87171";
-        gCtx.font = "600 9.5px 'JetBrains Mono', monospace";
-        gCtx.textAlign = "left";
-        gCtx.fillText("High dose threshold (128 EU)", padL + 6, yHigh - 5);
-
-        if (history.length > 1) {
-          gCtx.strokeStyle = mode === "binary" ? "#64748b" : "#d08f39";
-          gCtx.lineWidth = 2.5;
-          gCtx.beginPath();
-          history.forEach((v, idx) => {
-            const x = padL + (idx / 139) * pw;
-            const y = padT + ph - (v / 200) * ph;
-            if (idx === 0) gCtx.moveTo(x, y);
-            else gCtx.lineTo(x, y);
-          });
-          gCtx.stroke();
+        if (!host.isBinary) {
+          const yHigh = padT + ph - (128 / 200) * ph;
+          ctx.strokeStyle = "rgba(248,113,113,0.45)";
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padL, yHigh);
+          ctx.lineTo(padL + pw, yHigh);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#f87171";
+          ctx.font = "600 9px 'JetBrains Mono', monospace";
+          ctx.textAlign = "left";
+          ctx.fillText("High dose threshold (128 EU)", padL + 6, yHigh - 4);
         }
 
-        gCtx.fillStyle = "#9b9ba5";
-        gCtx.font = "500 10px 'JetBrains Mono', monospace";
-        gCtx.textAlign = "center";
-        gCtx.fillText("Time → (live trajectory)", padL + pw / 2, GH - 6);
+        if (host.history.length > 1) {
+          ctx.strokeStyle = host.isBinary ? "#64748b" : "#d08f39";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          host.history.forEach((v, idx) => {
+            const x = padL + (idx / 139) * pw;
+            const y = padT + ph - (v / 200) * ph;
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#9b9ba5";
+        ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(host.isBinary ? "Binary Immunity Trajectory →" : "Continuous ID50 Trajectory →", padL + pw / 2, GH - 5);
       }
 
       function loopShield(now) {
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
         lastTs = now;
         if (isVisible) {
-          stepShield(dt);
-          drawShieldStage();
-          drawSparkline();
+          stepAllHosts(dt);
+          drawHostStage(binSCtx, binHost);
+          drawHostSpark(binGCtx, binHost);
+          drawHostStage(graySCtx, grayHost);
+          drawHostSpark(grayGCtx, grayHost);
+
+          if (binReadout) {
+            binReadout.textContent = binHost.binaryImmune ? "100% Locked" : "0% Susceptible";
+          }
+          if (grayReadout) {
+            grayReadout.textContent = `${Math.round(grayHost.id50)} / 200 EU`;
+          }
         }
         requestAnimationFrame(loopShield);
       }
 
-      resetShield();
+      resetBoth();
       requestAnimationFrame(loopShield);
     }
   }
@@ -496,36 +500,32 @@
 
       const PRESETS = {
         waves: {
-          label: "Recurring Self-Sustained Waves",
+          label: "Recurring Waves",
           tx: 0.64,
           decay: 0.72,
           boost: 2.0,
-          initMean: 88,
-          note: "<strong>Recurring Waves Regime:</strong> Exposure boosts push Mean ID50 upward right after each surge, then gradual decay pulls agents back below threshold—reigniting Wave 2, Wave 3, and beyond without lockdowns."
+          initMean: 88
         },
         endemic: {
           label: "Endemic Persistence",
           tx: 0.72,
           decay: 1.55,
           boost: 3.5,
-          initMean: 88,
-          note: "<strong>Endemic Persistence Regime:</strong> Faster immunity waning balances transmission into a continuous endemic plateau—while Binary SIR still hits a dead-end wall after one wave."
+          initMean: 88
         },
         single: {
           label: "Single Peak → Extinction",
           tx: 0.62,
           decay: 0.08,
           boost: 4.0,
-          initMean: 75,
-          note: "<strong>Single-Peak Extinction Regime:</strong> Very slow immunity decay lets one major wave sweep the population and burn out before enough hosts become vulnerable again."
+          initMean: 75
         },
         rapid: {
           label: "Rapid Extinction",
           tx: 0.22,
           decay: 0.20,
           boost: 6.0,
-          initMean: 105,
-          note: "<strong>Rapid Extinction Regime:</strong> High baseline cross-immunity paired with modest transmission chokes off chains of infection immediately."
+          initMean: 105
         }
       };
 
@@ -534,7 +534,7 @@
       const D = 20;
       const REC_BOOST = 95;
 
-      let currentPreset = "waves";
+      let currentPreset = "waves"; // string | "custom"
       let txRate = PRESETS.waves.tx;
       let decay = PRESETS.waves.decay;
       let crossBoost = PRESETS.waves.boost;
@@ -557,6 +557,49 @@
         const u = Math.max(1e-6, Math.random());
         const v = Math.random();
         return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      }
+
+      function buildPopNarrative() {
+        const curGrayI = grayHist.length ? grayHist[grayHist.length - 1] : 8;
+        const curSirI = sirHist.length ? sirHist[sirHist.length - 1] : 8;
+        const curMeanId = meanIdHist.length ? meanIdHist[meanIdHist.length - 1] : initMean;
+        const dose50 = Math.round(35 + txRate * 95);
+        const lowTailCount = grayAgents.filter((a) => a.id50 < 10).length;
+
+        let choiceRationale = "";
+        if (txRate <= 0.30) {
+          choiceRationale = `With transmission pressure kept low at <strong>${Math.round(txRate * 100)}%</strong> (effective breakthrough threshold <code>ID50 ≈ ${dose50} EU</code>), incoming exposures rarely overwhelm existing protection`;
+        } else if (decay <= 0.20) {
+          choiceRationale = `Pairing <strong>${Math.round(txRate * 100)}%</strong> transmission with minimal waning decay (<strong>${decay.toFixed(2)} EU/step</strong>) lets recovered agents retain protection far longer than the outbreak takes to sweep the pool`;
+        } else if (decay >= 1.25) {
+          choiceRationale = `Combining <strong>${Math.round(txRate * 100)}%</strong> transmission with rapid waning decay (<strong>${decay.toFixed(2)} EU/step</strong>) and <strong>+${crossBoost.toFixed(1)} EU</strong> sub-clinical boosts replenishes susceptible hosts continuously rather than in synchronized bursts`;
+        } else {
+          choiceRationale = `Balancing <strong>${Math.round(txRate * 100)}%</strong> transmission (<code>ID50 ≈ ${dose50} EU</code>) against moderate waning (<strong>${decay.toFixed(2)} EU/step</strong>) and <strong>+${crossBoost.toFixed(1)} EU</strong> cross-immunity nudges synchronizes population immunity into alternating surges and lulls`;
+        }
+
+        let liveObservation = "";
+        if (stepCount < 12) {
+          liveObservation = `On the live charts (step <em>t</em> = ${stepCount}), both populations start with 8 infectious seeds and Mean <code>ID50</code> near <strong>${curMeanId.toFixed(1)} EU</strong>—watch the dashed slate Binary SIR line spike and burn out while the solid emerald Gray Immunity curve responds to shifting immunity.`;
+        } else if (curSirI === 0 && curGrayI > 0) {
+          liveObservation = `On the live charts (<em>t</em> = ${stepCount}), Binary SIR has already extinguished (<strong>I = 0</strong>) behind a permanent recovered wall, whereas Gray Immunity sustains <strong>I = ${curGrayI}</strong> active cases at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> with <strong>${lowTailCount}</strong> agents pooled in the vulnerable <code>0–10 EU</code> histogram tail.`;
+        } else if (curGrayI === 0 && curSirI === 0) {
+          liveObservation = `On the live charts (<em>t</em> = ${stepCount}), both simulations have reached extinction (<strong>I = 0</strong>), leaving Gray Immunity at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> (<strong>${lowTailCount}</strong> agents in the <code>0–10 EU</code> bin) because transmission could not outpace the existing immunity barrier.`;
+        } else {
+          liveObservation = `On the live charts (<em>t</em> = ${stepCount}), Gray Immunity holds <strong>I = ${curGrayI}</strong> active cases against Binary SIR’s <strong>I = ${curSirI}</strong>; note how the dashed amber Mean <code>ID50</code> curve (currently <strong>${curMeanId.toFixed(1)} EU</strong>) lags behind the infection peak while <strong>${lowTailCount}</strong> agents occupy the <code>0–10 EU</code> histogram bin.`;
+        }
+
+        const heading =
+          currentPreset === "custom"
+            ? "Custom Regime Analysis:"
+            : `${PRESETS[currentPreset].label} Regime:`;
+
+        return `<strong>${heading}</strong> ${choiceRationale}. ${liveObservation}`;
+      }
+
+      function updateNarrative() {
+        if (statusBanner) {
+          statusBanner.innerHTML = buildPopNarrative();
+        }
       }
 
       function syncSlidersFromState() {
@@ -588,7 +631,7 @@
 
           sirAgents.push({
             x, y, vx, vy,
-            state: isSeed ? 1 : 0, // 0=S, 1=I, 2=R
+            state: isSeed ? 1 : 0,
             inf: isSeed ? D : 0
           });
           grayAgents.push({
@@ -600,6 +643,7 @@
         }
         recordSnapshot();
         drawAll();
+        updateNarrative();
       }
 
       function recordSnapshot() {
@@ -620,7 +664,6 @@
       function stepPopulation() {
         stepCount++;
 
-        // Move & update SIR
         for (const a of sirAgents) {
           a.x += a.vx;
           a.y += a.vy;
@@ -628,7 +671,7 @@
           if (a.y < 4 || a.y > AH - 4) { a.vy *= -1; a.y = Math.max(4, Math.min(AH - 4, a.y)); }
           if (a.state === 1) {
             a.inf--;
-            if (a.inf <= 0) a.state = 2; // Permanent R
+            if (a.inf <= 0) a.state = 2;
           }
         }
         const sirInfected = sirAgents.filter((a) => a.state === 1);
@@ -644,7 +687,6 @@
           }
         }
 
-        // Move & update Gray Immunity
         for (const a of grayAgents) {
           a.x += a.vx;
           a.y += a.vy;
@@ -682,6 +724,9 @@
 
         if (stepCount % 2 === 0) {
           recordSnapshot();
+        }
+        if (stepCount % 24 === 0) {
+          updateNarrative();
         }
       }
 
@@ -749,7 +794,6 @@
 
         const maxI = Math.max(120, ...sirHist, ...grayHist);
 
-        // Gridlines
         waveCtx.strokeStyle = "#202027";
         waveCtx.lineWidth = 1;
         [0, 0.5, 1].forEach((f) => {
@@ -769,7 +813,6 @@
           waveCtx.fillText(`${Math.round(200 * f)}`, padL + pw + 6, y + 3);
         });
 
-        // Axis labels
         waveCtx.fillStyle = "#9b9ba5";
         waveCtx.font = "600 9.5px 'JetBrains Mono', monospace";
         waveCtx.textAlign = "left";
@@ -826,7 +869,6 @@
         }
         const maxCount = Math.max(60, ...counts);
 
-        // Baseline & horizontal grid
         histCtx.strokeStyle = "#26262c";
         histCtx.lineWidth = 1;
         [0, 0.5, 1].forEach((f) => {
@@ -853,7 +895,6 @@
           histCtx.fillRect(x, y, Math.max(2, barW), bh);
         }
 
-        // X-axis ticks
         histCtx.fillStyle = "#9b9ba5";
         histCtx.font = "500 10px 'JetBrains Mono', monospace";
         histCtx.textAlign = "center";
@@ -892,7 +933,6 @@
             b.classList.toggle("is-active", active);
             b.setAttribute("aria-pressed", String(active));
           });
-          if (statusBanner) statusBanner.innerHTML = cfg.note;
           running = true;
           if (playBtn) playBtn.textContent = "Pause";
           resetSim();
@@ -922,6 +962,7 @@
       }
 
       const onCustomSlider = () => {
+        currentPreset = "custom";
         if (txSlider) txRate = Number(txSlider.value);
         if (decaySlider) decay = Number(decaySlider.value);
         if (boostSlider) crossBoost = Number(boostSlider.value);
@@ -930,10 +971,7 @@
           b.classList.remove("is-active");
           b.setAttribute("aria-pressed", "false");
         });
-        if (statusBanner) {
-          statusBanner.innerHTML =
-            `<strong>Custom Regime Parameters:</strong> Transmission <strong>${Math.round(txRate * 100)}%</strong>, Waning Decay <strong>${decay.toFixed(2)} EU/step</strong>, Cross-Immunity Boost <strong>+${crossBoost.toFixed(1)} EU</strong>. Watch how the balance shifts waves vs. extinction.`;
-        }
+        updateNarrative();
       };
       if (txSlider) txSlider.addEventListener("input", onCustomSlider);
       if (decaySlider) decaySlider.addEventListener("input", onCustomSlider);
@@ -952,7 +990,8 @@
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
         lastTs = now;
         if (isVisible && running) {
-          frameAcc += dt * 30 * simSpeed;
+          // 1x = 15 steps/sec (half of previous speed); 2x = 30 steps/sec (previous 1x speed)
+          frameAcc += dt * 15 * simSpeed;
           const steps = Math.min(4, Math.floor(frameAcc));
           if (steps > 0) {
             frameAcc -= steps;
