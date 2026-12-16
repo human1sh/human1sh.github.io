@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,33 +11,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
+  <link rel="stylesheet" href="./kinetic.css?v=20261216a" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
+  <script defer src="./kinetic.js?v=20261216a"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
 </head>
-<body class="has-left-rail">
-  <!-- Persistent Top Navigation Bar -->
+<body class="project-showcase">
+  <!-- Sticky Top Navigation Bar -->
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
-      <a class="identity" href="../../#about">
-        <span class="identity-brand">
-          <span class="identity-mark" aria-hidden="true">hb.</span>
-          <span>human1sh</span>
-        </span>
+      <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
+        <span class="identity-mark">hb.</span>
       </a>
 
       <div class="nav-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="../../#about" data-section="about">About</a>
-          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
-          <a href="../../#appointments" data-section="appointments">Experience</a>
-          <a href="../../#toolkit" data-section="toolkit">What I Can Do</a>
-          <a href="../../#publications" data-section="publications">Publications</a>
-          <a href="../../#notes" data-section="notes">Notes</a>
-          <a href="../../#contact" data-section="contact">Work With Me</a>
+        <nav class="site-nav" id="site-nav" aria-label="Project sections">
+          <a href="#overview" data-section="overview" class="is-active">Overview</a>
+          <a href="#context" data-section="context">Context</a>
+          <a href="#architecture" data-section="architecture">Pipeline</a>
+          <a href="#outcomes" data-section="outcomes">Outcomes</a>
+          <a href="#counterfactuals" data-section="counterfactuals">Simulation</a>
+          <a href="#bridge" data-section="bridge">Where Next</a>
+          <a href="../../#projects">← All Projects</a>
         </nav>
 
         <div class="nav-actions">
@@ -49,175 +53,577 @@
     </div>
   </header>
 
-  <div class="page-shell wrap">
-    <!-- Sticky Left Academic / Engineering Profile Panel -->
-    <aside class="profile-rail" aria-label="Profile">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar">
-            <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
-          </div>
-        </div>
-
-        <ul class="profile-list">
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Nagpur, India</span>
-          </li>
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>EO &amp; SciML Consultant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:himanshubhisikar@gmail.com">Email</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
-            <a href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="8" y2="16"/><circle cx="8" cy="7" r="0.5" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
-            <a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-            <a href="https://x.com/human11sh" target="_blank" rel="noopener noreferrer">X</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <a href="https://www.instagram.com/human1sh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li class="profile-theme-item">
-            <button class="theme-toggle profile-theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
-              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <span id="theme-label">Light mode</span>
-            </button>
-          </li>
-        </ul>
-
-        <p class="profile-credit">
-          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
-        </p>
-      </div>
-    </aside>
-
   <main>
-    <header class="project-page-head">
+    <!-- 1. Centered Hero Section (Question-Led Hook — No Spoiled Solution) -->
+    <section class="showcase-hero" id="overview">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
-        <div class="theme-kicker">Astrophysics &amp; Computational Imaging · IIA DST-SERB Era</div>
-        <h1 class="project-page-title">KINETIC</h1>
-        <p class="project-page-subtitle">Physics-Unrolled Tri-Band UV Super-Resolution &amp; Epistemic Uncertainty</p>
-        <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Sep 2024 – Oct 2025 (IIA Research Origin) · Packaged 2026</span>
-          <span><strong>Context:</strong> DST-SERB Project Associate – I with Dr. Smitha Subramanian, IIA Bengaluru</span>
-        </div>
-        <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
-          <a class="button-outline" href="../../#projects">All Projects</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">Astrophysics &amp; Computational Science</span>
-        </div>
-      </div>
-    </header>
-
-    <section class="project-story-wrap">
-      <div class="wrap">
-        <figure class="project-lead-figure">
-          <img src="../../images/projects/readme/kinetic/02_test_galaxies_restoration_panel.webp" alt="KINETIC primary diagnostic figure" />
-          <figcaption>Held-out galaxy restoration comparing blurry GALEX UV against high-resolution SDSS-guided reconstructions with conserved photometry and D4 uncertainty maps.</figcaption>
-        </figure>
-
-        <article class="readme-body">
-          <div class="plain-summary">
-            <p>
-              <strong>The problem:</strong> When two cameras observe the same scene at wildly different sharpness levels, classical science throws detail away by blurring the sharp image down to match the blurry one—while typical AI "super-resolution" models sharpen edges at the cost of inventing fake brightness that ruins real physical measurements.
-            </p>
-            <p>
-              <strong>What this builds:</strong> A physics-unrolled super-resolution pipeline (12-step unrolled Richardson–Lucy + SPADE U-Net) that sharpens blurry ultraviolet telescope images (4.2″) using high-resolution optical structure (1.3″) while strictly conserving total light (0.37% global flux error), mapping per-pixel uncertainty, and running in 141.8 ms via quantized ONNX CPU inference.
-            </p>
+        <div class="showcase-hero-center">
+          <div class="showcase-pill">
+            <span class="showcase-pill-dot" aria-hidden="true"></span>
+            <span>Astrophysics &amp; Computational Imaging · IIA DST-SERB Research</span>
           </div>
 
-          <h2>1. Context &amp; Why I Built This</h2>
+          <h1 class="showcase-hero-title">
+            KINETIC
+            <span class="showcase-hero-accent">Can We Sharpen Blurry UV Galaxies Without Inventing Light?</span>
+          </h1>
 
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>
-              Across multiple astrophysics projects, I kept running into the same frustrating rule: multi-wavelength instruments almost never share the same angular resolution, so the sharper image always has to suffer and get blurred down to match the coarsest instrument. I first saw this during my <strong>IFAS-VII</strong> collaboration combining crisp <em>Hubble Space Telescope</em> cutouts with coarser AstroSat/UVIT and Spitzer/IRAC observations—we bypassed PSF convolution only because we measured integrated galaxy fluxes rather than resolved inner structure.
-            </p>
-            <p>
-              The constraint hit directly during my <strong>NGC 4571</strong> MS thesis extension (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), where comparing radial surface-brightness profiles forced me to blur DECaLS <code>g</code> and <code>r</code> bands down to match UVIT FUV and NUV. Later, as DST-SERB Project Associate-I at IIA Bengaluru studying radial star formation in post-merger galaxies (<code>GALEX</code> vs. <code>SDSS</code>), the resolution mismatch became severe: native GALEX Far-UV (~4.2″ PSF, 1.5″/px) spans just ~27 × 27 pixels across a cutout where SDSS resolves 100 × 100, blurring away inner structure into coarse blended rings. Attending IUCAA&rsquo;s <strong>AI/ML Applications in Astronomy and Astrophysics (<code>AMAA</code>, Jan 2025)</strong> workshop mid-tenure crystallized the alternative&mdash;replacing purely classical PSF degradation with physics-constrained deep learning. <strong>KINETIC</strong> asked that inverse question: could we sharpen the blurry UV channel upward without corrupting a single percent of measured photon flux?
-            </p>
-          </div>
-
-          <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>
-            Standard super-resolution networks minimize pixel MSE or perceptual losses—which hallucinate bright optical structures into regions that are actually dead in UV (like red elliptical bulges). To prevent optical-only bulges from overwriting UV physics, KINETIC pairs three bands cleanly across 193 diverse galaxies: high-SNR GALEX <code>NUV</code> tells the model where UV-active star formation actually lives, while sharp <code>SDSS r-band</code> edges guide spatial structure through a 12-stage unrolled Richardson–Lucy backbone and SPADE-modulated U-Net.
-          </p>
-          <p>
-            Every output passes through an exact differentiable flux-conservation layer alongside forward PSF-convolved Poisson KL penalties—ensuring re-blurring the restored high-resolution image faithfully reproduces the raw telescope data. Finally, <code>D<sub>4</sub></code> dihedral symmetry ensembling maps per-pixel ±1σ uncertainty so downstream science knows which knots to trust, including auditing an honest failure outlier in the test suite.
+          <p class="showcase-hero-sub">
+            A physics-guided super-resolution pipeline developed during DST-SERB research with Dr. Smitha Subramanian at IIA Bengaluru—asking whether sharp optical galaxy photos can sharpen blurry ultraviolet images without distorting how bright the stars actually shine.
           </p>
 
-          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <ul>
-            <li><strong>Sharpened Real UV Structure:</strong> Delivered +29.05% effective-radius sharpening across all 24/24 unseen test galaxies and 36.17 dB PSNR under the Wald evaluation protocol (beating single-guide and bicubic baselines).</li>
-            <li><strong>Conserved Physical Photometry:</strong> Held global flux error to 0.366% (every test galaxy under 1.16%) and cut outer-disk 4″–16″ aperture error by 1.3× vs. Richardson–Lucy and 4.7× vs. bicubic.</li>
-            <li><strong>Mapped Calibrated Uncertainty:</strong> Computed test-time <code>D<sub>4</sub></code> equivariance spread averaging 5.27% per-pixel uncertainty across held-out profiles while auditing outlier failures transparently.</li>
-            <li><strong>Verified Tri-Band ONNX Edge Export:</strong> Quantized the 3-input model to 1.53 MB ONNX INT8 (3.27× smaller), running in 141.8 ms on CPU with 0.0001% flux drift (5/5 physics unit tests passing).</li>
-          </ul>
-
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>
-              Going from blurring sharp DECaLS frames down in my thesis to inverting a three-band deconvolution problem in KINETIC taught me the exact engineering principle behind all scientific imaging: a neural super-resolution model is useless as a measurement instrument unless you constrain its forward physics and prove it conserves the underlying signal.
-            </p>
+          <div class="showcase-cta-row">
+            <a class="button" href="#context">Start with Context &amp; Motivation ↓</a>
+            <a class="button-outline" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
           </div>
+        </div>
 
-          <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>This multi-resolution fusion and flux-conservation discipline transferred directly into multi-sensor Earth observation in <a href="../radar-hsi/"><code>RADAR-HSI</code></a> (fusing coarse 360 m ocean-color spectroscopy with 20 m SAR) and resolution-aware pixel alignment in <a href="../vistar/"><code>VISTAR</code></a>.</p>
-          <p><strong>Cross-Domain Equivalence:</strong> Physics-unrolled deconvolution with strict signal-amplitude conservation (0.366% flux error), 8-fold D4 rotational uncertainty, and INT8 edge latency addresses the same inverse problem as semiconductor wafer/eBeam enhancement and low-SNR MRI or microscopy reconstruction.</p>
-
-          <div class="chapter-nav">
-            <a href="../vistar/">← VISTAR</a>
-            <a href="../auto-gasp/">Next Story: AUTO-GASP →</a>
+        <div class="showcase-kpi-strip" aria-label="KINETIC benchmark summary">
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">193 Galaxies</span>
+            <span class="showcase-kpi-label">Tri-Band Dataset</span>
+            <span class="showcase-kpi-sub">145 / 24 / 24 mass-stratified</span>
           </div>
-        </article>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">4.2" → 1.3"</span>
+            <span class="showcase-kpi-label">3.2× PSF Sharpening</span>
+            <span class="showcase-kpi-sub">27×27 px up to 100×100 px</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">0.366% Error</span>
+            <span class="showcase-kpi-label">Flux Conservation</span>
+            <span class="showcase-kpi-sub">All 24 test galaxies &lt; 1.16%</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">1.53 MB ONNX</span>
+            <span class="showcase-kpi-label">INT8 CPU Inference</span>
+            <span class="showcase-kpi-sub">141.8 ms · 0.0001% flux drift</span>
+          </div>
+        </div>
       </div>
     </section>
-      <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
-      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
-    </div>
-  </footer>
+
+    <!-- 2. Context, Origin Story & Side-by-Side Animation #1 -->
+    <section class="showcase-band" id="context" aria-labelledby="context-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">01 · Context &amp; Motivation</span>
+          <h2 class="showcase-h2" id="context-heading">
+            Sharp Cameras Always Get <span class="showcase-h2--muted">Blurred Down.</span>
+          </h2>
+          <p class="showcase-lead">
+            When two telescopes capture the same galaxy at different sharpness levels, classical science blurs the sharp photo down to match the blurry one—because normal AI invents fake light.
+          </p>
+        </div>
+
+        <div class="motivation-prose">
+          <div class="story-callout-kicker">Research Context &amp; Motivation</div>
+          <p>
+            Across my <code>IFAS-VII</code> collaboration and my NGC 4571 MS thesis extension (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), comparing multi-wavelength images always forced sharp optical data to be blurred down to the coarsest instrument. During my DST-SERB Project Associate–I work with <strong>Dr. Smitha Subramanian</strong> at IIA Bengaluru studying radial star formation across <code>GALEX</code> UV and <code>SDSS</code> optical bands, this gap became severe: <code>GALEX FUV</code> ($4.2''$ blur) spans just $27 \times 27$ pixels across a $40''$ galaxy where <code>SDSS r-band</code> ($1.3''$) resolves $100 \times 100$. Inspired by IUCAA's <code>AMAA</code> (Jan 2025) workshop, <code>KINETIC</code> asks how we can sharpen coarse UV frames upward while conserving every photon.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <div class="problem-points">
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div>
+                <h3>The Ceiling: 4.2" UV Blur Blends Rings</h3>
+                <p>Native <code>GALEX FUV</code> spans roughly $27 \times 27$ pixels per cutout—blending spiral knots together and capping radial measurements to ~9 coarse concentric rings.</p>
+              </div>
+            </div>
+
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div>
+                <h3>The Trap: Optical-Only AI Hallucinations</h3>
+                <p>Standard super-resolution blindly copies crisp red starlight from <code>SDSS r</code> into UV images—inventing fake brightness in central bulges where newborn UV stars are absent.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="problem-diagram-card" aria-label="Optical-only hallucination vs KINETIC Tri-Band Physics">
+            <div class="problem-diagram-grid">
+              <div class="problem-inputs-stack">
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Coarse Target Band</span>
+                  <span class="problem-signal-title">GALEX FUV (4.2" PSF)</span>
+                  <span class="problem-signal-meta">27×27 px · exact photon budget</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">UV Activity Guard</span>
+                  <span class="problem-signal-title">GALEX NUV (High SNR)</span>
+                  <span class="problem-signal-meta">Blocks dead optical red bulges</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Edge Structure</span>
+                  <span class="problem-signal-title">SDSS r-Band (1.3" PSF)</span>
+                  <span class="problem-signal-meta">100×100 px spatial edges</span>
+                </div>
+              </div>
+
+              <div class="problem-core-box">
+                <span class="problem-core-badge">The Open Question</span>
+                <div class="problem-core-title">Can Physics Sharpen Galaxies Without Fake Light?</div>
+                <p class="problem-core-note">Unrolling 12 deconvolution steps, gating with NUV, and locking total flux before re-blur checks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animation 1: Optical Hallucination vs. KINETIC Physics-Unrolled Tri-Band Restoration -->
+        <div class="kn-sim-card kn-sim-card--primer" data-unroll-sim>
+          <div class="kn-sim-head">
+            <span class="kn-sim-kicker">Interactive Primer (1 of 2) · Physics-Guarded Deconvolution</span>
+            <h3>Optical-Only Hallucination vs. KINETIC Tri-Band Flux Lock</h3>
+            <p>Watch 12 unrolling steps sharpen a blurry <code>4.2"</code> UV galaxy toward <code>1.3"</code>—without <code>NUV</code> verification (left), optical edges inject a false glow into dead red bulges.</p>
+
+            <div class="kn-btn-group" role="group" aria-label="Galaxy morphology presets">
+              <button class="kn-pill-btn is-active" type="button" data-unroll-preset="quenched" aria-pressed="true">Dead Red Bulge + Ring</button>
+              <button class="kn-pill-btn" type="button" data-unroll-preset="merger" aria-pressed="false">Post-Merger Tidal Arms</button>
+              <button class="kn-pill-btn" type="button" data-unroll-preset="starburst" aria-pressed="false">UV-Bright Core</button>
+            </div>
+
+            <div class="kn-btn-group">
+              <button class="kn-pill-btn kn-pill-btn--action" type="button" data-unroll-replay>Replay 12 Unrolling Steps</button>
+            </div>
+          </div>
+
+          <div class="kn-compare-grid">
+            <!-- Left: Optical-Only Sharpening -->
+            <div class="kn-col">
+              <div class="kn-canvas-header">
+                <span class="kn-canvas-title">SDSS-Only AI (No NUV Guard · Optical Bleed)</span>
+                <span class="kn-canvas-stat" data-unroll-stat-sdss>Core Bias + Flux Err 12.6%</span>
+              </div>
+              <canvas class="kn-canvas" data-unroll-2d-sdss width="460" height="184" aria-label="2D UV reconstruction with false red optical bulge glowing in galaxy center"></canvas>
+              <canvas class="kn-canvas" data-unroll-1d-sdss width="460" height="158" aria-label="1D radial brightness curve showing inner core excess over true dashed profile"></canvas>
+            </div>
+
+            <!-- Right: KINETIC Tri-Band -->
+            <div class="kn-col kn-col--ours">
+              <div class="kn-canvas-header">
+                <span class="kn-canvas-title">KINETIC Tri-Band (NUV Guard + Flux Lock)</span>
+                <span class="kn-canvas-stat" data-unroll-stat-kin>Flux Err 0.37% (Conserved)</span>
+              </div>
+              <canvas class="kn-canvas" data-unroll-2d-kin width="460" height="184" aria-label="2D KINETIC tri-band reconstruction sharpening spiral knots while keeping quiescent center clean"></canvas>
+              <canvas class="kn-canvas" data-unroll-1d-kin width="460" height="158" aria-label="1D radial brightness curve matching ground truth profile across inner and outer rings"></canvas>
+            </div>
+          </div>
+
+          <div class="kn-controls-bar">
+            <label class="kn-slider-row">
+              <span class="kn-slider-meta">
+                <span class="kn-slider-label">Unrolling Step (1 → 12)</span>
+                <span class="kn-slider-val" data-unroll-step-val>12 / 12</span>
+              </span>
+              <input class="kn-range" type="range" min="1" max="12" step="1" value="12" data-unroll-step />
+            </label>
+
+            <label class="kn-slider-row">
+              <span class="kn-slider-meta">
+                <span class="kn-slider-label">NUV Activity Gate (%)</span>
+                <span class="kn-slider-val" data-unroll-nuv-val>95%</span>
+              </span>
+              <input class="kn-range" type="range" min="0" max="100" step="5" value="95" data-unroll-nuv />
+            </label>
+          </div>
+
+          <p class="kn-status-banner" data-unroll-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Merged Simulation Pipeline (Working of the Current Pipeline) -->
+    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">02 · Physics-Unrolled Deconvolution Architecture</span>
+          <h2 class="showcase-h2" id="arch-heading">How the 3-Stage KINETIC Pipeline Works</h2>
+          <p class="showcase-lead">
+            Pairing 12 unrolled Richardson–Lucy physics updates with a SPADE-modulated U-Net, exact light conservation, and 8-fold rotation confidence checks.
+          </p>
+        </div>
+
+        <div class="arch-container" data-arch-flow>
+          <div class="arch-header-row">
+            <div class="arch-header-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>KineticNet Tri-Band Processing Flow</span>
+            </div>
+            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
+          </div>
+
+          <div class="arch-diagram-grid" role="tablist" aria-label="KINETIC pipeline stages">
+            <div class="arch-col-input">
+              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Tri-Band Sky-Subtracted FITS Ingestion" data-detail-badge="src/wcs_aligner.py · 193 Galaxies">
+                <span class="arch-node-kicker">Input</span>
+                <span class="arch-node-title">Tri-Band FITS</span>
+                <span class="arch-node-sub">FUV · NUV · SDSS r</span>
+              </button>
+              <span class="arch-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <div class="arch-encoder-box">
+              <span class="arch-encoder-tag">Physics-Unrolled Deconvolution &amp; Flux Conservation</span>
+              <div class="arch-encoder-stages">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Stage 1: 12-Step Unrolled Richardson–Lucy" data-detail-badge="31×31 Moffat PSF Kernel">
+                  <span class="arch-node-kicker">Stage 1</span>
+                  <span class="arch-node-title">Unrolled RL (×12)</span>
+                  <span class="arch-node-sub">Exact telescope blur</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Stage 2: Tri-Band SPADE Modulated U-Net" data-detail-badge="NUV + SDSS r · ±0.45 cap">
+                  <span class="arch-node-kicker">Stage 2</span>
+                  <span class="arch-node-title">SPADE U-Net</span>
+                  <span class="arch-node-sub">Luptitude residual fix</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Stage 3: Flux Lock &amp; D4 Rotation Uncertainty" data-detail-badge="Global FE 0.366% · ±1σ">
+                  <span class="arch-node-kicker">Stage 3</span>
+                  <span class="arch-node-title">Flux Lock + D4 UQ</span>
+                  <span class="arch-node-sub">5.27% pixel uncertainty</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-col-output">
+              <span class="arch-arrow" aria-hidden="true">→</span>
+              <div class="arch-output-stack">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Forward PSF Consistency &amp; Wald Audit" data-detail-badge="src/loss.py · Poisson KL">
+                  <span class="arch-node-kicker">QA Check</span>
+                  <span class="arch-node-title">Re-Blur Verification</span>
+                  <span class="arch-node-sub">Poisson KL + 4″–16″ ring</span>
+                </button>
+                <div class="arch-v-connector" aria-hidden="true"></div>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Quantized Tri-Band ONNX CPU Export" data-detail-badge="src/export_onnx.py · INT8">
+                  <span class="arch-node-kicker">Output</span>
+                  <span class="arch-node-title">ONNX INT8 Edge</span>
+                  <span class="arch-node-sub">1.53 MB · 141.8 ms CPU</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
+            <div class="arch-detail-top">
+              <div class="arch-detail-title-group">
+                <h3 class="arch-detail-title">Tri-Band Sky-Subtracted FITS Ingestion</h3>
+                <span class="arch-detail-badge">src/wcs_aligner.py · 193 Galaxies</span>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="0">
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Aligns coarse <code>GALEX FUV</code> ($4.2''$) and <code>NUV</code> ($5.3''$) to <code>SDSS r-band</code> ($1.3''$, $0.396''/\text{px}$) on a common $100 \times 100$ tangent-plane grid using Poisson-safe UV sky subtraction across <code>193</code> diverse galaxies.</p>
+                  <div class="arch-io-row">
+                    <span>Splits: <code>145 train / 24 val / 24 test</code></span>
+                    <span>Stratified: <code>Galaxy stellar mass</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Replaces biased median sky subtraction with true Poisson photon background estimates</li>
+                    <li>Keeps total photon counts per pixel exact across coordinate reprojection</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="1" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Unrolls <code>12</code> differentiable Richardson–Lucy deconvolution updates inside the network using an explicit $31 \times 31$ <code>GALEX FUV</code> Moffat PSF kernel—inverting telescope optics before learned refinement.</p>
+                  <div class="arch-io-row">
+                    <span>Physics core: <code>12 unrolled RL steps</code></span>
+                    <span>PSF model: <code>31×31 Moffat kernel</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Guarantees non-negative surface brightness at every intermediate step</li>
+                    <li>Offloads optical blur geometry from black-box weights onto known physics</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="2" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Refines the unrolled estimate inside an invertible Luptitude space via a lightweight <code>SPADE U-Net</code> ($\sim 1.1\text{M}$ params, bounded correction $\pm 0.45$) guided by <code>GALEX NUV</code> + <code>SDSS r</code> gradient channels.</p>
+                  <div class="arch-io-row">
+                    <span>Guides: <code>SDSS r + ∂x,∂y + NUV</code></span>
+                    <span>Correction cap: <code>±0.45 Luptitude</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li><code>NUV</code> marks active UV star formation so red optical bulges cannot leak into FUV</li>
+                    <li>Bounded correction preserves genuine photometry while recovering fine spiral structure</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="3" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Passes every restored galaxy through a differentiable global flux-conservation layer, then evaluates <code>8</code> dihedral ($D_4$) flips &amp; rotations at test time to output per-pixel $\pm 1\sigma$ confidence maps.</p>
+                  <div class="arch-io-row">
+                    <span>Global FE: <code>0.366% (&lt;1.16% on all 24)</code></span>
+                    <span>Uncertainty: <code>5.27% mean ±1σ D4 spread</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Pins total galaxy luminosity tightly to observed GALEX photon counts</li>
+                    <li>Flags low-SNR outer knots where reconstruction confidence drops</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="4" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Re-blurs every $100 \times 100$ prediction back down through the Moffat PSF to $25 \times 25$ and scores Poisson KL likelihood plus outer-disk $4''\text{–}16''$ aperture flux against real data and Wald synthetic ground truth.</p>
+                  <div class="arch-io-row">
+                    <span>Outskirt FE: <code>4.866% (4.7× vs Bicubic)</code></span>
+                    <span>Wald PSNR: <code>36.17 dB · R_e err 4.96%</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Explicit anti-leak penalty stops dead optical cores from raising UV surface brightness</li>
+                    <li>Checks both total and outskirt brightness rings so outer star-forming disks stay accurate</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="5" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Exports the 3-input Tri-Band model to PyTorch, ONNX FP32 (<code>5.00 MB</code>), and ONNX INT8 (<code>1.53 MB</code>) gated by automated radiometric drift thresholds across all <code>24</code> unseen test galaxies.</p>
+                  <div class="arch-io-row">
+                    <span>ONNX INT8: <code>141.8 ms (7.05 FPS CPU)</code></span>
+                    <span>Drift: <code>0.0001% flux · +0.02 dB PSNR</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">How It Works</div>
+                  <ul class="arch-specs-list">
+                    <li>Verified by <code>6/6</code> unit tests covering PSF physics, D4 symmetry, sky math &amp; splits</li>
+                    <li>Shrinks memory footprint <code>3.27×</code> with zero scientific photometry loss</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Measured Outcomes & Evidence -->
+    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">03 · Measured Outcomes &amp; Honest Limits</span>
+          <h2 class="showcase-h2" id="outcomes-heading">Photometry Accuracy &amp; Test Restoration</h2>
+          <p class="showcase-lead">
+            Evaluated on <code>24</code> unseen galaxies with exact caveats reported: KINETIC sharpens structure across <code>24/24</code> galaxies while keeping global flux error at <code>0.366%</code>.
+          </p>
+        </div>
+
+        <div class="bench-grid kn-outcomes-bench-grid">
+          <!-- Left Card: 5-Axis Capability Radar -->
+          <div class="bench-card" data-radar-chart data-ours-label="KINETIC Tri-Band" data-base-label="Classical Baselines">
+            <h3>Capability Comparison: KINETIC Tri-Band vs. Baselines</h3>
+            <div class="bench-svg-wrap">
+              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis comparison of KINETIC Tri-Band vs Classical Baselines across Outskirt Flux Accuracy, Wald PSNR, Size Precision, D4 Uncertainty, and Edge Speed">
+                <!-- Concentric Pentagons -->
+                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+
+                <!-- Spokes -->
+                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
+
+                <!-- Baseline Polygon -->
+                <polygon points="180.0,104.0 198.1,139.1 196.0,167.0 166.0,164.2 152.0,136.0" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
+                <!-- KINETIC Polygon -->
+                <polygon points="180.0,54.8 265.9,117.1 233.0,218.0 127.0,218.0 94.1,117.1" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
+
+                <!-- Axis Labels -->
+                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Wald PSNR &amp; Rₑ</text>
+                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Outskirt Flux</text>
+                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Anti-Bulge NUV</text>
+                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">D4 Error Maps</text>
+                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">INT8 CPU Gate</text>
+
+                <!-- Interactive Metric Vertices -->
+                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="54.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Wald Restoration" data-ours="Best 36.17 dB PSNR &amp; 4.96% size Rₑ error (+29.05% sharpening)" data-base="Bicubic 30.28 dB (59.86% Rₑ err); RL 35.56 dB (higher Wald SSIM 0.949)"/>
+                <circle class="radar-vertex" tabindex="0" cx="265.9" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="4&quot;–16&quot; Outskirt Light" data-ours="4.866% outer error (1.3× vs RL, 4.7× vs Bicubic) · 0.366% global" data-base="Bicubic 22.879% outskirt error (note: Bicubic global FE is 0.145%)"/>
+                <circle class="radar-vertex" tabindex="0" cx="233.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Tri-Band Bulge Guard" data-ours="GALEX NUV cuts Wald Rₑ error 1.67× vs SDSS-Only guidance" data-base="SDSS-Only optical guide leaks red core flux into dead UV bulges"/>
+                <circle class="radar-vertex" tabindex="0" cx="127.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Pixel Confidence" data-ours="D4 symmetry outputs mean ±1σ spread of 5.27% across test galaxies" data-base="Classical RL and Bicubic provide single deterministic point estimates"/>
+                <circle class="radar-vertex" tabindex="0" cx="94.1" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="ONNX Edge Deployment" data-ours="1.53 MB INT8 model runs 141.8 ms on CPU with 0.0001% flux drift" data-base="PyTorch FP32 is 4.95 MB (3.2× larger)">
+                </circle>
+              </svg>
+
+              <div class="bench-legend">
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>KINETIC Tri-Band (Ours)</span>
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>Classical / Un-Guided</span>
+              </div>
+              <div class="radar-readout" aria-live="polite">
+                <strong>Hover or click any vertex:</strong> Inspect measured gains and honest limits across 24 test galaxies.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Switchable Real Held-Out Restoration Panels (Zoomable) -->
+          <div class="bench-card kn-figure-panel">
+            <h3>Held-Out Galaxy Restorations (Click to Zoom)</h3>
+            <div class="kn-figure-tabs" role="group" aria-label="Select KINETIC restoration panel">
+              <button class="kn-figure-tab is-active" type="button" data-kn-fig-tab="lead" aria-pressed="true">3 Headline Galaxies</button>
+              <button class="kn-figure-tab" type="button" data-kn-fig-tab="panel6" aria-pressed="false">Full 6-Galaxy Panel</button>
+            </div>
+            <button type="button" class="post-figure-plate kn-figure-plate" data-kn-fig-plate data-title="KINETIC Headline Restoration: SDSS r Guide, GALEX FUV Input, Restored HR FUV & Residual">
+              <img data-kn-fig-img src="../../images/projects/kinetic.webp?v=20261204m" alt="Three held-out galaxies comparing SDSS r-band guide, blurry GALEX FUV input, KINETIC restored HR FUV, and forward PSF residual" loading="lazy" />
+            </button>
+            <p class="kn-figure-cap" data-kn-fig-cap>
+              <strong>3-Galaxy Restoration Summary:</strong> Recovers compact UV star-forming knots from coarse <code>4.2" GALEX FUV</code> frames with <code>0.07%–0.73%</code> global flux error and quiet forward PSF residuals.
+            </p>
+          </div>
+        </div>
+
+        <div class="outcomes-grid kn-outcomes-strip">
+          <div class="outcome-card">
+            <div class="outcome-kicker">+29.05% Sharpening</div>
+            <p>Sharpened <code>24/24</code> unseen galaxies (<code>3.02×</code> peak intensity) and hit <code>36.17 dB</code> Wald PSNR.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">0.366% Flux Error</div>
+            <p>Every test galaxy stays within <code>1.16%</code> total flux; outer <code>4"–16"</code> error cut <code>4.7×</code> vs Bicubic.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">5.27% D4 Uncertainty</div>
+            <p>8-fold rotation check maps pixel-level $\pm 1\sigma$ uncertainty across restored star-forming knots.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">1.53 MB ONNX INT8</div>
+            <p><code>3.27×</code> smaller quantized CPU deployment running in <code>141.8 ms</code> with <code>0.0001%</code> drift.</p>
+          </div>
+        </div>
+
+        <div class="motivation-prose kn-reflection-card">
+          <div class="story-callout-kicker">Key Takeaway &amp; Honest Limits</div>
+          <p>
+            While simple <code>Bicubic</code> (<code>0.145%</code>) and <code>Richardson–Lucy</code> (<code>0.275%</code>) have slightly lower global averages—and <code>RL</code> edges Wald SSIM (<code>0.949</code> vs <code>0.935</code>)—this <code>24</code>-galaxy audit proved a clear engineering rule: AI sharpening is only trustworthy as a scientific instrument when you embed forward optics and verify conserved brightness.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Ablation & 24-Galaxy Diagnostics Lab (Animation #2) -->
+    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">04 · Interactive Benchmarks &amp; Galaxy Color Audit</span>
+          <h2 class="showcase-h2" id="cf-heading">Inspect 5 Methods &amp; 24 Test Galaxies</h2>
+          <p class="showcase-lead">
+            Compare all five reconstruction baselines side by side with real radial color shifts measured across every held-out galaxy in <code>uv_optical_radial_diagnostics.csv</code>.
+          </p>
+        </div>
+
+        <div class="kn-sim-card" data-eval-sim>
+          <div class="kn-sim-head">
+            <span class="kn-sim-kicker">Interactive Simulation (2 of 2) · Real Held-Out Test Telemetry</span>
+            <h3>5-Way Baseline Comparison &amp; 24-Galaxy Color Gradient Recovery</h3>
+            <p>Select a benchmark metric below—and click any column on the right chart to inspect how raw UV blur washed out each test galaxy's core-to-outskirts color difference until <code>KINETIC</code> restored it.</p>
+
+            <div class="kn-btn-group" role="group" aria-label="Select evaluation metric">
+              <button class="kn-pill-btn is-active" type="button" data-eval-metric="outFe" aria-pressed="true">Outskirt 4"–16" Error</button>
+              <button class="kn-pill-btn" type="button" data-eval-metric="waldPsnr" aria-pressed="false">Wald PSNR (dB)</button>
+              <button class="kn-pill-btn" type="button" data-eval-metric="waldRe" aria-pressed="false">Wald Size Rₑ Error</button>
+              <button class="kn-pill-btn" type="button" data-eval-metric="sharp" aria-pressed="false">Real Rₑ Sharpening</button>
+            </div>
+          </div>
+
+          <div class="kn-compare-grid">
+            <div class="kn-canvas-box">
+              <div class="kn-canvas-header">
+                <span class="kn-canvas-title">5-Method Benchmark (24 Unseen Galaxies)</span>
+                <span class="kn-canvas-stat" data-eval-bar-stat>Tri-Band: 4.87%</span>
+              </div>
+              <canvas class="kn-canvas" data-eval-bars width="460" height="278" aria-label="Horizontal bar chart comparing Bicubic, Richardson-Lucy, No-Guide, SDSS-Only, and Tri-Band KINETIC"></canvas>
+            </div>
+
+            <div class="kn-canvas-box">
+              <div class="kn-canvas-header">
+                <span class="kn-canvas-title">24 Test Galaxies · Radial Color Gradient Δ(FUV − r)</span>
+                <span class="kn-canvas-stat" data-eval-gal-stat>Test Gal #0: Δ(FUV − r) +1.16</span>
+              </div>
+              <canvas class="kn-canvas kn-canvas--interactive" data-eval-galaxies width="460" height="278" aria-label="Interactive scatter comparison of raw blurred vs KINETIC restored radial color gradients across all 24 test galaxies"></canvas>
+            </div>
+          </div>
+
+          <p class="kn-status-banner" data-eval-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Timeline Bridge -->
+    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
+      <div class="wrap">
+        <div class="bridge-card">
+          <div class="bridge-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="showcase-eyebrow">05 · Where This Led Next</span>
+          <h2 id="bridge-heading">From UV Galaxy Sharpening to Satellite Fusion</h2>
+          <p>
+            This multi-resolution fusion and brightness-conservation discipline transferred straight into Earth observation in <a href="../radar-hsi/"><code>RADAR-HSI</code></a> (sharpening 360 m ocean spectroscopy with 20 m radar), coordinate alignment in <a href="../vistar/"><code>VISTAR</code></a>, and prior-guided surrogates in <a href="../cell-pinn/"><code>Cell-PINN</code></a>.
+          </p>
+
+          <div class="bridge-actions">
+            <a class="button" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+            <a class="button-outline" href="../../#projects">← All Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
+      </div>
+    </footer>
   </main>
-  </div><!-- /.page-shell -->
+
+  <!-- Native accessible figure lightbox -->
+  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title">Figure</strong>
+      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
 </body>
 </html>
