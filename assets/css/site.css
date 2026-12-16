@@ -2058,7 +2058,7 @@ body.has-left-rail .project-page-head {
 
 /* Unified L-shaped transparent frame: fixed viewport height + isolated main scroll */
 @media (min-width: 761px) {
-  html, body.has-left-rail {
+  html:has(body.has-left-rail), body.has-left-rail {
     height: 100%;
     overflow: hidden;
   }

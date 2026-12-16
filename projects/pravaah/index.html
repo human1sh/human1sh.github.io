@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,33 +11,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216o" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script defer src="../../assets/js/project-showcase.js?v=20261216o"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/pravaah.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/pravaah.webp" />
 </head>
-<body class="has-left-rail">
-  <!-- Persistent Top Navigation Bar -->
+<body class="project-showcase">
+  <!-- Fixed/Sticky Project Navigation Bar -->
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
-      <a class="identity" href="../../#about">
-        <span class="identity-brand">
-          <span class="identity-mark" aria-hidden="true">hb.</span>
-          <span>human1sh</span>
-        </span>
+      <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
+        <span class="identity-mark">hb.</span>
       </a>
 
       <div class="nav-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="../../#about" data-section="about">About</a>
-          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
-          <a href="../../#appointments" data-section="appointments">Experience</a>
-          <a href="../../#toolkit" data-section="toolkit">What I Can Do</a>
-          <a href="../../#publications" data-section="publications">Publications</a>
-          <a href="../../#notes" data-section="notes">Notes</a>
-          <a href="../../#contact" data-section="contact">Work With Me</a>
+        <nav class="site-nav" id="site-nav" aria-label="Project sections">
+          <a href="#overview" data-section="overview" class="is-active">Overview</a>
+          <a href="#context" data-section="context">Context</a>
+          <a href="#architecture" data-section="architecture">Derivation</a>
+          <a href="#outcomes" data-section="outcomes">Outcomes</a>
+          <a href="#counterfactuals" data-section="counterfactuals">Audit</a>
+          <a href="#bridge" data-section="bridge">Where Next</a>
+          <a href="../../#projects">← All Projects</a>
         </nav>
 
         <div class="nav-actions">
@@ -49,160 +47,822 @@
     </div>
   </header>
 
-  <div class="page-shell wrap">
-    <!-- Sticky Left Academic / Engineering Profile Panel -->
-    <aside class="profile-rail" aria-label="Profile">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar">
-            <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
-          </div>
-        </div>
-
-        <ul class="profile-list">
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Nagpur, India</span>
-          </li>
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>EO &amp; SciML Consultant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:himanshubhisikar@gmail.com">Email</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
-            <a href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="8" y2="16"/><circle cx="8" cy="7" r="0.5" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
-            <a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-            <a href="https://x.com/human11sh" target="_blank" rel="noopener noreferrer">X</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <a href="https://www.instagram.com/human1sh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li class="profile-theme-item">
-            <button class="theme-toggle profile-theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
-              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <span id="theme-label">Light mode</span>
-            </button>
-          </li>
-        </ul>
-
-        <p class="profile-credit">
-          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
-        </p>
-      </div>
-    </aside>
-
   <main>
-    <header class="project-page-head">
+    <!-- 1. Centered Hero Section (Introduces Question & Scope — No Spoiled Solution) -->
+    <section class="showcase-hero" id="overview">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
-        <div class="theme-kicker">Scientific ML · Environmental Physics &amp; NCAP Audit</div>
-        <h1 class="project-page-title">PRAVAAH</h1>
-        <p class="project-page-subtitle">Physics-Regularized Atmospheric &amp; Aerosol Hybrid on 4.18M Indian CPCB Sensor-Hours</p>
-        <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Built 2026 (Dec 2026 Release · 2019–2025 NCAP Audit)</span>
-          <span><strong>Context:</strong> Independent SciML &amp; Clean-Air Policy Audit</span>
+        <div class="showcase-hero-center">
+          <div class="showcase-pill">
+            <span class="showcase-pill-dot" aria-hidden="true"></span>
+            <span>Scientific ML · Environmental Physics &amp; Urban Air Quality</span>
+          </div>
+
+          <h1 class="showcase-hero-title">
+            PRAVAAH
+            <span class="showcase-hero-accent">Can Clean-Air Audits Separate Policy from Weather?</span>
+          </h1>
+
+          <p class="showcase-hero-sub">
+            An empirical audit across <strong>4.18 million</strong> real hourly CPCB sensor records (2019–2025) asking a deceptively simple question: when city PM2.5 drops, how much is genuine emission reduction—and how much is just seasonal wind?
+          </p>
+
+          <div class="showcase-cta-row">
+            <a class="button" href="#context">Start with Context &amp; Motivation ↓</a>
+            <a class="button-outline" href="https://github.com/human1sh/PRAVAAH" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+          </div>
         </div>
-        <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/PRAVAAH" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
-          <a class="button-outline" href="../../#projects">All Projects</a>
+
+        <div class="showcase-kpi-strip" aria-label="Dataset and audit scope">
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">4.18M</span>
+            <span class="showcase-kpi-label">Hourly Sensor Records</span>
+            <span class="showcase-kpi-sub">CPCB CAAQM · 2019–2025 IST</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">71</span>
+            <span class="showcase-kpi-label">Indian Stations</span>
+            <span class="showcase-kpi-sub">59 eligible · 2.92M paired hrs</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">3 Tiers</span>
+            <span class="showcase-kpi-label">Climate Regimes</span>
+            <span class="showcase-kpi-sub">Chennai · Nagpur · Delhi-NCR</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">926.1 MB</span>
+            <span class="showcase-kpi-label">Parquet Row Pushdown</span>
+            <span class="showcase-kpi-sub">Streamed vs. 3.74 GB full</span>
+          </div>
         </div>
-        <div class="tag-row">
-          <span class="tag">Scientific ML</span>
-        </div>
-      </div>
-    </header>
-
-    <section class="project-story-wrap">
-      <div class="wrap">
-        <figure class="project-lead-figure">
-          <img src="../../images/projects/pravaah.webp" alt="PRAVAAH NCAP 2025 meteorology-normalized PM2.5 audit across Chennai, Nagpur, and Delhi-NCR" />
-          <figcaption>NCAP 2025 meteorology-normalized PM2.5 audit separating true emission trends from location-dependent wind dispersion across South (Chennai), Central (Nagpur), and North (Delhi-NCR) India.</figcaption>
-        </figure>
-
-        <article class="readme-body">
-          <div class="plain-summary">
-            <p><strong>The problem:</strong> Raw urban PM2.5 averages mislead clean-air audits—a favorable winter breeze looks like a policy victory, coastal sea breezes flatter southern cities relative to landlocked northern basins, and unconstrained neural networks routinely learn unphysical shortcuts where stronger winds somehow concentrate pollution.</p>
-            <p><strong>What I built:</strong> Using 4.18 million real hourly sensor records across 71 Indian stations (2019–2025), PRAVAAH embeds an algebraic ventilation-dilution backbone inside an autograd monotonicity constraint (<code>∂PM2.5/∂v_wind ≤ 0</code>), beating HistGBR on 2025 temporal accuracy (R² = 0.611 vs. 0.594) while cutting physics violations 6.3× across South (Chennai), Central (Nagpur), and North (Delhi-NCR) India.</p>
-            <p><strong>The bottom line:</strong> Counterfactual weather normalization flips headline narratives—Chennai stayed compliant (30.88 µg/m³ observed) and actually achieved genuine emission cuts (28.45 µg/m³ normalized) despite unfavorable 2025 weather (+2.44 µg/m³), Nagpur remained in the transitional mid-tier (45.38 observed vs. 46.83 normalized), and Delhi-NCR’s raw dip below 100 (96.47 µg/m³) was ~78% wind luck (−4.15 µg/m³), leaving structural pollution stalled at 100.62 µg/m³.</p>
-          </div>
-
-          <h2>1. Context &amp; Why I Built This</h2>
-
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>Growing up in Nagpur while watching Delhi-NCR disappear into winter smog every November made me skeptical of one-size-fits-all air-quality scorecards. Under India’s National Clean Air Programme (NCAP) and Swachh Vayu Survekshan, raw city averages conflate policy progress with geography—coastal winds, inland plateaus, and landlocked northern inversions behave like completely different physical systems. To test both policy performance and location-dependent dispersion honestly, I structured a three-region, three-tier audit spanning 2019–2025: South India’s coastal success story (Chennai, well below India’s 40 µg/m³ NAAQS limit), Central India’s transitional plateau middle ground (Nagpur), and North India’s chronic landlocked hotspot (Delhi-NCR). Built in 2026 (prototyped internally under VAYU-PINN and released as PRAVAAH), the pipeline streams 4.18 million real hourly CPCB CAAQM sensor records to separate genuine emission trends from meteorology.</p>
-          </div>
-
-          <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>Chasing raw tabular accuracy on municipal air sensors misses the actual scientific failure mode: unconstrained gradient-boosted trees and neural nets frequently predict higher PM2.5 when wind speed picks up—violating basic mass-conservation dilution on 11.8% to 15.7% of held-out 2025 hours. Drawing on my <strong>Geophysical Fluid Dynamics</strong> training (IISER Pune <code>ECS321</code>) for atmospheric boundary-layer transport, the exogenous detrending and causal time-series ideas explored at IUCAA&rsquo;s <strong><code>AMAA</code> (Jan 2025)</strong> AI/ML workshop, and the algebraic-prior &times; bounded-residual + autograd framework validated in sibling model <a href="../cell-pinn/">CELL-PINN</a>, I coupled a deterministic ventilation-dilution box backbone with an exponential humidity-gated residual (<code>exp(1.2 · tanh(MLP_res(x)))</code>) and penalized positive wind gradients (<code>∂PM2.5/∂v_wind ≤ 0</code>) via autograd. Testing across coastal Chennai (mean wind 2.38–4.19 m/s), plateau Nagpur (~0.88–1.04 m/s), and landlocked Delhi-NCR (~1.11 m/s) forced the model to generalize physical dilution across climate regimes rather than memorizing one city’s wind distribution.</p>
-
-          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <ul>
-            <li><strong>National Sensor Scale (2019–2025):</strong> Streamed <strong>4.18M hourly IST records</strong> across <strong>71 CPCB CAAQM stations</strong> (59 modeling-eligible stations; 2.92M paired PM2.5 + wind hours across Chennai, Nagpur, and Delhi-NCR) using Parquet row-group pushdown (926.1 MB downloaded vs. 3.74 GB full archives).</li>
-            <li><strong>Accuracy &amp; Physics Fidelity Across Unseen Years and Stations:</strong> On strict temporal OOD 2025 hours (430k test hours), PRAVAAH achieved <strong>R² = 0.611 ± 0.004</strong> (MAE <strong>31.85 µg/m³</strong>)—outperforming HistGBR (R² = 0.594, MAE 34.71 µg/m³)—while cutting wind-dilution monotonicity violations <strong>6.3×</strong> vs. unconstrained MLP (15.66% → 2.49%, vs. 11.80% HistGBR). On held-out unseen stations (607k hours), it achieved the lowest MAE (<strong>34.33 µg/m³</strong>, R² = 0.587) and cut violations <strong>4.7×</strong> vs. the unconstrained hybrid (13.72% → 2.94%).</li>
-            <li><strong>North × Central × South NCAP 2025 Counterfactual Audit:</strong> Weather normalization isolates geography from policy—<strong>Chennai (South · Successful)</strong> observed 30.88 µg/m³ vs. <strong>28.45 µg/m³</strong> normalized (real −1.78 µg/m³ emission cut despite +2.44 µg/m³ unfavorable 2025 weather; 87 GRAP-IV hours); <strong>Nagpur (Central · Mid)</strong> observed 45.38 µg/m³ vs. <strong>46.83 µg/m³</strong> normalized (−1.45 µg/m³ weather assist, 20 GRAP-IV hours); and <strong>Delhi-NCR (North · Needs Improvement)</strong> dipped to 96.47 µg/m³ observed vs. <strong>100.62 µg/m³</strong> normalized (nearly 78% of the raw −5.33 dip was −4.15 µg/m³ wind luck, alongside <strong>24,642</strong> GRAP-IV hours above 250 µg/m³).</li>
-            <li><strong>Edge-Ready Export:</strong> Compiled cleanly to quantized <strong>ONNX FP32</strong> (0.118 ms latency, <strong>3.07×</strong> faster than PyTorch’s 0.363 ms, 35.8 KB) and <strong>INT8</strong> (23.9 KB, 2.01× speedup, R² drift −0.0002, +0.007 µg/m³ MAE).</li>
-          </ul>
-
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>Comparing three different climate regimes surfaced two crucial auditing caveats. First, Nagpur’s +2.44 µg/m³ normalized rise between 2019–2024 (44.39) and 2025 (46.83) cannot be read purely as worsening emissions: Nagpur expanded from 1 CPCB monitor in 2019–2022 to 4 stations in 2023–2025, shifting spatial sampling. Second, even with strong coastal winds in Chennai (mean 4.19 m/s in 2025 vs. 1.11 m/s in Delhi-NCR), local stagnation still caused 87 severe hours above 250 µg/m³—proving that meteorology helps, but never replaces honest sensor-level auditing.</p>
-          </div>
-
-          <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>PRAVAAH caps the 2026 portfolio arc—bringing physical priors, out-of-distribution honesty, and sensor-aware uncertainty together across battery electrochemistry (<a href="../cell-pinn/">CELL-PINN</a>), maritime radar interference (<a href="../radar-hsi/">RADAR-HSI</a>), and location-dependent urban atmospheric policy.</p>
-          <p><strong>Cross-Domain Equivalence:</strong> Mathematically, pairing an advection–dilution backbone with autograd monotonicity bounds and ONNX INT8 export transfers directly to industrial digital twins, fluid/thermal surrogates, and time-series risk modeling.</p>
-
-          <div class="chapter-nav">
-            <a href="../../#projects">← All Projects</a>
-            <a href="../radar-hsi/">Next Story: RADAR-HSI →</a>
-          </div>
-        </article>
       </div>
     </section>
-      <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>© 2026 Himanshu Abhay Bhisikar · Nagpur, India</span>
-      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/PRAVAAH" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
-    </div>
-  </footer>
+
+    <!-- 2. Context & Full Refined Motivation (All Centered) -->
+    <section class="showcase-band" id="context" aria-labelledby="context-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">01 · Context &amp; Why I Built This</span>
+          <h2 class="showcase-h2" id="context-heading">
+            Raw City Averages Mislead <span class="showcase-h2--muted">Clean-Air Audits.</span>
+          </h2>
+          <p class="showcase-lead">
+            Under headline city scorecards, favorable weather looks identical to policy success—and standard machine learning fails to fix it.
+          </p>
+        </div>
+
+        <div class="motivation-prose">
+          <div class="story-callout-kicker">Personal Motivation &amp; Origin Story</div>
+          <p>
+            Growing up in Nagpur while watching Delhi-NCR disappear into winter smog every November made me skeptical of one-size-fits-all air-quality scorecards. Under India’s National Clean Air Programme (NCAP) and Swachh Vayu Survekshan, raw city averages conflate policy progress with geography—coastal winds, inland plateaus, and landlocked northern inversions behave like completely different physical systems.
+          </p>
+          <p>
+            To test both policy performance and location-dependent dispersion honestly, I structured a three-region, three-tier audit spanning <strong>2019–2025</strong>: South India’s coastal benchmark (<strong>Chennai</strong>, well below India’s 40 µg/m³ NAAQS limit), Central India’s transitional plateau middle ground (<strong>Nagpur</strong>), and North India’s chronic landlocked hotspot (<strong>Delhi-NCR</strong>). Built in 2026 (prototyped internally under VAYU-PINN and released as PRAVAAH), the pipeline streams <strong>4.18 million</strong> real hourly CPCB CAAQM sensor records to separate genuine emission trends from meteorology.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <div class="problem-points">
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              </div>
+              <div>
+                <h3>The Problem: Geography Disguised as Policy</h3>
+                <p>A favorable winter breeze looks like a clean-air victory, while coastal sea breezes flatter southern cities relative to landlocked northern basins.</p>
+              </div>
+            </div>
+
+            <div class="problem-point">
+              <div class="problem-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <h3>Why Unconstrained ML Fails</h3>
+                <p>Unconstrained neural nets and gradient-boosted trees learn unphysical shortcuts—predicting higher PM2.5 when wind speed rises on <strong>11.8%–15.7%</strong> of held-out 2025 hours.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="problem-diagram-card" aria-label="Three contrasting Indian climate regimes">
+            <div class="problem-diagram-grid">
+              <div class="problem-inputs-stack">
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">South · Coastal Sea Breeze</span>
+                  <span class="problem-signal-title">Chennai</span>
+                  <span class="problem-signal-meta">Mean wind 2.38–4.19 m/s</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">Central · Inland Plateau</span>
+                  <span class="problem-signal-title">Nagpur</span>
+                  <span class="problem-signal-meta">Mean wind ~0.88–1.04 m/s</span>
+                </div>
+                <div class="problem-signal-box">
+                  <span class="problem-signal-kicker">North · Landlocked Basin</span>
+                  <span class="problem-signal-title">Delhi-NCR</span>
+                  <span class="problem-signal-meta">Mean wind ~1.11 m/s</span>
+                </div>
+              </div>
+
+              <div class="problem-core-box">
+                <span class="problem-core-badge">The Open Question</span>
+                <div class="problem-core-title">Can One Model Generalize Dispersion Across All Three?</div>
+                <p class="problem-core-note">If a model memorizes one city’s wind distribution, counterfactual weather normalization fails. It must obey physical dilution everywhere.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Deriving the Physics Hybrid (Widget 1: Initial -> Complete Model Stepper + Interactive Architecture) -->
+    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">02 · The Turning Point &amp; Core Insight</span>
+          <h2 class="showcase-h2" id="arch-heading">Deriving the Physics-Constrained Hybrid</h2>
+          <p class="showcase-lead">
+            Drawing on <strong>Geophysical Fluid Dynamics</strong> (IISER Pune <code>ECS321</code>), we step from naive baselines to an algebraic ventilation-dilution backbone coupled with a bounded humidity residual <code>exp(1.2 · tanh(MLP_res(x)))</code> and autograd monotonicity <code>∂PM2.5/∂v_wind ≤ 0</code>.
+          </p>
+        </div>
+
+        <!-- Widget 1: Initial-to-Complete Model Derivation Stepper -->
+        <div class="evolution-widget" data-evo-scope data-evolution-widget>
+          <div class="evolution-top">
+            <h3 class="evolution-title">Interactive Derivation: From Raw Averages to Physics Hybrid (2025 Temporal OOD)</h3>
+            <span class="arch-hint">Step left-to-right to see how each failure mode motivates the final model</span>
+          </div>
+
+          <div class="evolution-steps" role="tablist" aria-label="Model derivation steps">
+            <button class="evolution-step-btn is-active" type="button" role="tab" aria-selected="true" data-evo="1">
+              <span class="evolution-step-kicker">Step 1 · Baseline</span>
+              <span class="evolution-step-name">Raw City Average</span>
+            </button>
+            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="2">
+              <span class="evolution-step-kicker">Step 2 · Naive ML</span>
+              <span class="evolution-step-name">Unconstrained MLP</span>
+            </button>
+            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="3">
+              <span class="evolution-step-kicker">Step 3 · Tabular Tree</span>
+              <span class="evolution-step-name">HistGBR Baseline</span>
+            </button>
+            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="4">
+              <span class="evolution-step-kicker">Step 4 · Derived Solution</span>
+              <span class="evolution-step-name">PRAVAAH Hybrid</span>
+            </button>
+          </div>
+
+          <div class="evolution-panel" data-evo="1">
+            <div class="evolution-panel-copy">
+              <h4>Initial State: Headline Annual Means Without Meteorology</h4>
+              <p>Policy scorecards compare raw annual PM2.5 averages directly. Geography and seasonal wind shifts masquerade as emission cuts, offering zero counterfactual control when weather changes year to year.</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Weather Separation</div>
+                <div class="evolution-metric-val">None (Conflated)</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Audit Verdict</div>
+                <div class="evolution-metric-val">Misleading across climates</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="evolution-panel" data-evo="2" hidden>
+            <div class="evolution-panel-copy">
+              <h4>Unconstrained Neural Network Learns Unphysical Shortcuts</h4>
+              <p>Fitting a standard MLP to 2.92M paired PM2.5 + wind hours captures correlations but violates mass-conservation dilution—predicting higher PM2.5 when wind rises on <strong>15.66%</strong> of held-out 2025 hours (and <strong>13.72%</strong> on unseen stations).</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">2025 Wind Violations</div>
+                <div class="evolution-metric-val">15.66%</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">Unseen-Station Violations</div>
+                <div class="evolution-metric-val">13.72%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="evolution-panel" data-evo="3" hidden>
+            <div class="evolution-panel-copy">
+              <h4>Strong Tabular Trees Still Violate Dilution Physics</h4>
+              <p>HistGBR improves 2025 temporal accuracy (<code>R² = 0.594</code>, MAE <code>34.71 µg/m³</code>), yet step-function tree splits still invert wind dilution on <strong>11.80%</strong> of held-out hours—making counterfactual wind sweeps noisy.</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">2025 OOD Accuracy</div>
+                <div class="evolution-metric-val">R² = 0.594 · MAE 34.71</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">2025 Wind Violations</div>
+                <div class="evolution-metric-val">11.80%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="evolution-panel" data-evo="4" hidden>
+            <div class="evolution-panel-copy">
+              <h4>Derived Solution: Dilution Backbone × Bounded Residual + Autograd</h4>
+              <p>Multiplying an algebraic ventilation-dilution backbone by <code>exp(1.2 · tanh(MLP_res(x)))</code> and penalizing <code>∂PM2.5/∂v_wind ≤ 0</code> beats HistGBR on accuracy (<code>R² = 0.611 ± 0.004</code>) while cutting violations <strong>6.3×</strong>.</p>
+            </div>
+            <div class="evolution-metrics">
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">2025 OOD Accuracy</div>
+                <div class="evolution-metric-val">R² = 0.611 · MAE 31.85</div>
+              </div>
+              <div class="evolution-metric-box">
+                <div class="evolution-metric-label">2025 Wind Violations</div>
+                <div class="evolution-metric-val">2.49% (6.3× reduction)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 6-Node Architecture Flow -->
+        <div class="arch-container" data-arch-flow>
+          <div class="arch-header-row">
+            <div class="arch-header-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              <span>PRAVAAH Architecture Flow</span>
+            </div>
+            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
+          </div>
+
+          <div class="arch-diagram-grid" role="tablist" aria-label="PRAVAAH architecture stages">
+            <div class="arch-col-input">
+              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Parquet Row-Group Pushdown" data-detail-badge="4.18M Records · 71 Stations">
+                <span class="arch-node-kicker">Input</span>
+                <span class="arch-node-title">CPCB Telemetry</span>
+                <span class="arch-node-sub">926.1 MB streamed</span>
+              </button>
+              <span class="arch-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <div class="arch-encoder-box">
+              <span class="arch-encoder-tag">Hybrid Physics Core</span>
+              <div class="arch-encoder-stages">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Three-Regime NCAP Stratification" data-detail-badge="2.92M Paired Hours">
+                  <span class="arch-node-kicker">Stage 1</span>
+                  <span class="arch-node-title">Regime Stratifier</span>
+                  <span class="arch-node-sub">South · Central · North</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Ventilation-Dilution Box Backbone" data-detail-badge="ECS321 Mass Conservation">
+                  <span class="arch-node-kicker">Stage 2</span>
+                  <span class="arch-node-title">Dilution Prior</span>
+                  <span class="arch-node-sub">Algebraic transport</span>
+                </button>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Humidity-Gated Residual + Autograd Physics" data-detail-badge="∂PM2.5/∂v_wind ≤ 0">
+                  <span class="arch-node-kicker">Stage 3</span>
+                  <span class="arch-node-title">Gated Residual</span>
+                  <span class="arch-node-sub">exp(1.2·tanh(MLP))</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-col-output">
+              <span class="arch-arrow" aria-hidden="true">→</span>
+              <div class="arch-output-stack">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Temporal &amp; Unseen-Station OOD Audit" data-detail-badge="430k + 607k Test Hours">
+                  <span class="arch-node-kicker">Validation</span>
+                  <span class="arch-node-title">OOD Evaluator</span>
+                  <span class="arch-node-sub">R² = 0.611 · 6.3× safer</span>
+                </button>
+                <div class="arch-v-connector" aria-hidden="true"></div>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Counterfactual Audit &amp; INT8 ONNX" data-detail-badge="0.118 ms FP32 · 23.9 KB INT8">
+                  <span class="arch-node-kicker">Output</span>
+                  <span class="arch-node-title">NCAP Audit &amp; Edge</span>
+                  <span class="arch-node-sub">3.07× PyTorch speedup</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
+            <div class="arch-detail-top">
+              <div class="arch-detail-title-group">
+                <h3 class="arch-detail-title">Parquet Row-Group Pushdown</h3>
+                <span class="arch-detail-badge">4.18M Records · 71 Stations</span>
+              </div>
+              <div class="arch-step-nav">
+                <button class="arch-step-btn" type="button" data-dir="-1" disabled>← Prev</button>
+                <button class="arch-step-btn" type="button" data-dir="1">Next →</button>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="0">
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Streams hourly CPCB CAAQM station data (2019–2025) via selective Parquet pushdown.</p>
+                  <div class="arch-io-row">
+                    <span>In: <code>3.74 GB Parquet archives</code></span>
+                    <span>Out: <code>4.18M hourly IST records</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li><strong>59</strong> modeling-eligible stations of 71 total</li>
+                    <li><strong>926.1 MB</strong> streamed (vs. 3.74 GB full)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="1" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Pairs 2.92M PM2.5 + wind hours across coastal, plateau, and landlocked regimes.</p>
+                  <div class="arch-io-row">
+                    <span>In: <code>59 eligible stations</code></span>
+                    <span>Out: <code>2.92M paired hours</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li><strong>Chennai:</strong> 2.38–4.19 m/s coastal wind</li>
+                    <li><strong>Nagpur / Delhi-NCR:</strong> ~0.88–1.11 m/s</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="2" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Embeds an algebraic ventilation-dilution box backbone grounded in boundary-layer fluid dynamics.</p>
+                  <div class="arch-io-row">
+                    <span>Prior: <code>Dilution box backbone</code></span>
+                    <span>Physics: <code>Mass conservation</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>Enforces inverse wind-speed scaling</li>
+                    <li>Prevents high-wind concentration artifacts</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="3" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Applies a bounded humidity-gated residual and penalizes positive wind gradients via autograd.</p>
+                  <div class="arch-io-row">
+                    <span>Residual: <code>exp(1.2 · tanh(MLP_res(x)))</code></span>
+                    <span>Penalty: <code>∂PM2.5/∂v_wind ≤ 0</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>Bounded gain preserves non-negativity</li>
+                    <li>Cuts 2025 violations <strong>6.3×</strong> vs. MLP</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="4" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Benchmarked on strict 2025 temporal holdout and completely unseen stations.</p>
+                  <div class="arch-io-row">
+                    <span>Temporal: <code>430k 2025 hrs</code></span>
+                    <span>Spatial: <code>607k unseen-station hrs</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li>2025: <strong>R² = 0.611 ± 0.004</strong>, <strong>2.49%</strong> violations</li>
+                    <li>Unseen stations: <strong>34.33 µg/m³</strong> MAE, <strong>4.7×</strong> safer</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-stage-panel" data-stage="5" hidden>
+              <div class="arch-stage-grid">
+                <div>
+                  <p class="arch-stage-summary">Computes fixed-weather 2025 scorecards and compiles to FP32 and INT8 ONNX.</p>
+                  <div class="arch-io-row">
+                    <span>FP32: <code>0.118 ms (35.8 KB)</code></span>
+                    <span>INT8: <code>23.9 KB (2.01× speedup)</code></span>
+                  </div>
+                </div>
+                <div class="arch-specs-card">
+                  <div class="arch-specs-label">Specifications</div>
+                  <ul class="arch-specs-list">
+                    <li><strong>3.07×</strong> faster than PyTorch (0.363 ms)</li>
+                    <li>INT8 drift: R² −0.0002, MAE +0.007 µg/m³</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Performance Benchmarks & Honest Takeaways -->
+    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">03 · Performance Benchmarks</span>
+          <h2 class="showcase-h2" id="outcomes-heading">Accuracy, Physics Fidelity &amp; Edge Speed</h2>
+          <p class="showcase-lead">Evaluated on strict 2025 temporal OOD (430k hours) and held-out unseen stations (607k hours) alongside CPU ONNX parity.</p>
+        </div>
+
+        <div class="bench-grid">
+          <!-- Left Card: 5-Axis Radar Chart (matching Bharath's Accuracy Radar) -->
+          <div class="bench-card" data-radar-chart>
+            <h3>Accuracy &amp; Physics Fidelity Comparison</h3>
+            <div class="bench-svg-wrap">
+              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis radar comparison of PRAVAAH vs Baseline across Temporal Physics, Temporal R2, Temporal MAE, Spatial Physics, and Edge Speed">
+                <!-- Concentric Pentagons -->
+                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
+                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+
+                <!-- Spokes -->
+                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
+                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
+
+                <!-- Baseline Polygon -->
+                <polygon points="180.0,61.2 262.6,118.2 227.1,209.9 131.8,211.3 150.5,135.4" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
+                <!-- PRAVAAH Polygon -->
+                <polygon points="180.0,52.4 264.9,117.4 231.4,215.7 125.8,219.6 94.2,117.1" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
+
+                <!-- Axis Labels -->
+                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Temporal Physics</text>
+                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Temporal R²</text>
+                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Temporal MAE</text>
+                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Spatial Physics</text>
+                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Edge Speedup</text>
+
+                <!-- Interactive Metric Vertices (hover/click for exact numbers) -->
+                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="52.4" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Temporal Physics (2025)" data-ours="97.51% monotonic (2.49% viol)" data-base="88.20% HistGBR / 84.34% MLP"/>
+                <circle class="radar-vertex" tabindex="0" cx="264.9" cy="117.4" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Temporal OOD R²" data-ours="0.611 ± 0.004" data-base="0.594 HistGBR"/>
+                <circle class="radar-vertex" tabindex="0" cx="231.4" cy="215.7" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Temporal OOD MAE" data-ours="31.85 µg/m³" data-base="34.71 µg/m³ HistGBR"/>
+                <circle class="radar-vertex" tabindex="0" cx="125.8" cy="219.6" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Spatial Physics (Unseen)" data-ours="97.06% monotonic (2.94% viol)" data-base="86.28% unconstrained (13.72% viol)"/>
+                <circle class="radar-vertex" tabindex="0" cx="94.2" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Inference Speed" data-ours="0.118 ms ONNX FP32 (3.07×)" data-base="0.363 ms PyTorch"/>
+              </svg>
+
+              <div class="bench-legend">
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>PRAVAAH (Ours)</span>
+                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>HistGBR / Unconstrained</span>
+              </div>
+              <div class="radar-readout" aria-live="polite">
+                <strong>Hover or click any vertex:</strong> PRAVAAH leads across Temporal R² (0.611), MAE (31.85), and 6.3× fewer physics violations.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Inference Speed Horizontal Bar SVG (matching Bharath's Latency Chart) -->
+          <div class="bench-card">
+            <h3>Inference Speed (ms / sample)</h3>
+            <div class="bench-svg-wrap">
+              <svg class="bench-svg" viewBox="0 0 420 210" role="img" aria-label="Horizontal bar chart comparing ONNX FP32 0.118 ms vs PyTorch 0.363 ms">
+                <!-- Vertical Dashed Gridlines (0 to 0.40 ms -> x=115..385, span=270) -->
+                <line x1="115" y1="22" x2="115" y2="170" stroke="#26262c" stroke-width="1"/>
+                <line x1="182.5" y1="22" x2="182.5" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="250" y1="22" x2="250" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="317.5" y1="22" x2="317.5" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="385" y1="22" x2="385" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Horizontal Axis Baseline -->
+                <line x1="115" y1="170" x2="385" y2="170" stroke="#3f3f46" stroke-width="1.2"/>
+
+                <!-- X Axis Ticks -->
+                <text x="115" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0</text>
+                <text x="182.5" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.1</text>
+                <text x="250" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.2</text>
+                <text x="317.5" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.3</text>
+                <text x="385" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.4 ms</text>
+
+                <!-- Row 1: ONNX FP32 (0.118 / 0.40 * 270 = 79.65px) -->
+                <text x="106" y="68" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">ONNX FP32 (Ours)</text>
+                <rect x="115" y="46" width="79.7" height="34" rx="5" fill="#d08f39"/>
+                <text x="203" y="67" fill="#e5a855" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">0.118 ms (35.8 KB)</text>
+
+                <!-- Row 2: PyTorch Reference (0.363 / 0.40 * 270 = 245.0px) -->
+                <text x="106" y="132" text-anchor="end" fill="#9b9ba5" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">PyTorch (Ref)</text>
+                <rect x="115" y="110" width="245.0" height="34" rx="5" fill="#475569"/>
+                <text x="368" y="131" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">0.363 ms</text>
+              </svg>
+            </div>
+            <div class="bench-callout">
+              <strong>ONNX FP32 is 3.07× faster than PyTorch</strong> (0.118 vs. 0.363 ms) · INT8 (23.9 KB) hits <strong>2.01× speedup</strong> with R² drift −0.0002 &amp; +0.007 µg/m³ MAE.
+            </div>
+          </div>
+        </div>
+
+        <div class="outcomes-grid">
+          <div class="outcome-card">
+            <div class="outcome-kicker">Auditing Caveat · Spatial Sampling (Nagpur)</div>
+            <p>Nagpur’s +2.44 µg/m³ normalized shift (44.39 → 46.83) coincides with expanding from 1 monitor (2019–2022) to 4 stations (2023–2025)—showing spatial rollout must be tracked alongside emissions.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">Auditing Caveat · Local Stagnation (Chennai)</div>
+            <p>Despite strong coastal winds (4.19 m/s in 2025) and compliant means (28.45 µg/m³ normalized), Chennai still logged 87 severe hours &gt;250 µg/m³—meteorology never replaces sensor-level auditing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Weather-Normalization Dial + Audit Explorer -->
+    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">04 · Interactive Counterfactual Simulation</span>
+          <h2 class="showcase-h2" id="cf-heading">Dial Out the Weather to See Real Emissions</h2>
+          <p class="showcase-lead">Move the slider from 0% (what headline city averages report) to 100% (PRAVAAH’s fixed-weather counterfactual) and watch each city’s PM2.5 shift live.</p>
+        </div>
+
+        <!-- Live Weather-Normalization Dial + Real-Time SVG Chart -->
+        <div class="cf-dial-card" data-cf-dial>
+          <div class="cf-dial-top">
+            <div class="cf-dial-title-wrap">
+              <h3>2025 NCAP Weather-Normalization Dial</h3>
+              <p>Interpolates each city from raw 2025 observation (0%) to meteorology-normalized structural emissions (100%).</p>
+            </div>
+            <div class="cf-dial-presets" role="group" aria-label="Weather correction presets">
+              <button class="cf-preset-btn is-active" type="button" data-dial-pct="0">0% Raw</button>
+              <button class="cf-preset-btn" type="button" data-dial-pct="50">50% Blended</button>
+              <button class="cf-preset-btn" type="button" data-dial-pct="100">100% Normalized</button>
+            </div>
+          </div>
+
+          <div class="cf-dial-controls">
+            <span class="cf-dial-end">0% Raw Scorecard</span>
+            <input class="cf-dial-range" type="range" min="0" max="100" value="0" step="1" aria-label="Weather normalization percentage" />
+            <span class="cf-dial-end cf-dial-end--norm">100% PRAVAAH Truth</span>
+          </div>
+
+          <div class="cf-svg-stage">
+            <svg class="cf-live-svg" viewBox="0 0 460 220" role="img" aria-label="Live interactive bar chart of 2025 PM2.5 across Delhi-NCR, Nagpur, and Chennai vs 40 µg/m³ NAAQS limit">
+              <!-- X Axis Grid (x=110..390 -> 0..110 µg/m³, 40 µg/m³ NAAQS at 110 + 40/110*280 = 211.8) -->
+              <line x1="110" y1="24" x2="110" y2="178" stroke="#26262c" stroke-width="1"/>
+              <line x1="211.8" y1="18" x2="211.8" y2="178" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="211.8" y="13" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">40 NAAQS</text>
+              <line x1="313.6" y1="24" x2="313.6" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="364.5" y1="24" x2="364.5" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="110" y1="178" x2="395" y2="178" stroke="#3f3f46" stroke-width="1.2"/>
+
+              <!-- Ticks -->
+              <text x="110" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0</text>
+              <text x="211.8" y="196" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono, monospace" font-size="11">40</text>
+              <text x="313.6" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">80</text>
+              <text x="364.5" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">100 µg/m³</text>
+
+              <!-- Delhi-NCR (raw 96.47 -> w=245.6) -->
+              <text x="100" y="57" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600">Delhi-NCR</text>
+              <rect data-cf-bar="delhi" x="110" y="38" width="245.6" height="28" rx="5" fill="#64748b"/>
+              <text data-cf-svg-val="delhi" x="363.6" y="56" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">96.47</text>
+
+              <!-- Nagpur (raw 45.38 -> w=115.5) -->
+              <text x="100" y="105" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600">Nagpur</text>
+              <rect data-cf-bar="nagpur" x="110" y="86" width="115.5" height="28" rx="5" fill="#64748b"/>
+              <text data-cf-svg-val="nagpur" x="233.5" y="104" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">45.38</text>
+
+              <!-- Chennai (raw 30.88 -> w=78.6) -->
+              <text x="100" y="153" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600">Chennai</text>
+              <rect data-cf-bar="chennai" x="110" y="134" width="78.6" height="28" rx="5" fill="#64748b"/>
+              <text data-cf-svg-val="chennai" x="196.6" y="152" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">30.88</text>
+            </svg>
+
+            <div class="cf-city-cards">
+              <div class="cf-city-row">
+                <div>
+                  <div class="cf-city-name">Delhi-NCR</div>
+                  <div class="cf-city-sub">North · Landlocked basin</div>
+                </div>
+                <div class="cf-city-right">
+                  <div class="cf-city-val" data-cf-val="delhi">96.47 µg/m³</div>
+                  <div class="cf-city-delta" data-cf-delta="delhi">Raw 2025 observed</div>
+                </div>
+              </div>
+
+              <div class="cf-city-row">
+                <div>
+                  <div class="cf-city-name">Nagpur</div>
+                  <div class="cf-city-sub">Central · Inland plateau</div>
+                </div>
+                <div class="cf-city-right">
+                  <div class="cf-city-val" data-cf-val="nagpur">45.38 µg/m³</div>
+                  <div class="cf-city-delta" data-cf-delta="nagpur">Raw 2025 observed</div>
+                </div>
+              </div>
+
+              <div class="cf-city-row">
+                <div>
+                  <div class="cf-city-name">Chennai</div>
+                  <div class="cf-city-sub">South · Coastal sea breeze</div>
+                </div>
+                <div class="cf-city-right">
+                  <div class="cf-city-val" data-cf-val="chennai">30.88 µg/m³</div>
+                  <div class="cf-city-delta" data-cf-delta="chennai">Raw 2025 observed</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="cf-dial-summary" aria-live="polite">
+            <strong>0% Weather Correction (Raw Scorecard):</strong> Delhi-NCR appears to dip below 100 (96.47 µg/m³) while Chennai sits at 30.88 µg/m³. Slide right to strip out 2025 meteorology.
+          </p>
+        </div>
+
+        <div class="audit-grid">
+          <div class="audit-explorer" data-audit-explorer>
+            <div class="audit-tabs" role="tablist" aria-label="Select NCAP region">
+              <button class="audit-tab is-active" type="button" role="tab" aria-selected="true" data-region="delhi">Delhi-NCR · North</button>
+              <button class="audit-tab" type="button" role="tab" aria-selected="false" data-region="nagpur">Nagpur · Central</button>
+              <button class="audit-tab" type="button" role="tab" aria-selected="false" data-region="chennai">Chennai · South</button>
+            </div>
+
+            <div class="audit-step-bar" role="tablist" aria-label="Counterfactual audit step">
+              <button class="audit-step-pill is-active" type="button" role="tab" aria-selected="true" data-audit-step="1">1. Raw Observation</button>
+              <button class="audit-step-pill" type="button" role="tab" aria-selected="false" data-audit-step="2">2. Weather Effect</button>
+              <button class="audit-step-pill" type="button" role="tab" aria-selected="false" data-audit-step="3">3. Structural Verdict</button>
+            </div>
+
+            <!-- Delhi-NCR -->
+            <div class="audit-panel" data-region="delhi">
+              <div class="audit-metrics-pair">
+                <div class="audit-stat">
+                  <div class="audit-stat-kicker">2025 Observed Mean</div>
+                  <div class="audit-stat-val">96.47 µg/m³</div>
+                  <div class="audit-stat-sub">Raw −5.33 µg/m³ dip</div>
+                </div>
+                <div class="audit-stat audit-stat--accent" data-min-step="3" hidden>
+                  <div class="audit-stat-kicker">2025 Meteo-Normalized</div>
+                  <div class="audit-stat-val">100.62 µg/m³</div>
+                  <div class="audit-stat-sub">24,642 GRAP-IV hrs (&gt;250)</div>
+                </div>
+                <div class="audit-stat audit-stat--accent" data-only-step="2" hidden>
+                  <div class="audit-stat-kicker">2025 Weather Contribution</div>
+                  <div class="audit-stat-val">−4.15 µg/m³</div>
+                  <div class="audit-stat-sub">~78% of raw −5.33 dip</div>
+                </div>
+                <div class="audit-stat" data-only-step="1">
+                  <div class="audit-stat-kicker">Headline Narrative</div>
+                  <div class="audit-stat-val">&lt; 100 µg/m³</div>
+                  <div class="audit-stat-sub">Advance to Step 2 to test wind</div>
+                </div>
+              </div>
+
+              <div class="audit-bar-wrap">
+                <div>
+                  <div class="bench-row-head"><span class="bench-row-label">Observed (vs. 40 µg/m³ NAAQS)</span><span class="bench-row-val">96.47 µg/m³</span></div>
+                  <div class="bench-track"><div class="bench-fill" style="width: 95.9%;"></div></div>
+                </div>
+                <div data-min-step="3" hidden>
+                  <div class="bench-row-head"><span class="bench-row-label">Normalized Structural Level</span><span class="bench-row-val"><strong>100.62 µg/m³</strong></span></div>
+                  <div class="bench-track"><div class="bench-fill bench-fill--ours" style="width: 100%;"></div></div>
+                </div>
+              </div>
+
+              <p class="audit-stage-note" data-only-step="1">Step 1: Raw averages show Delhi-NCR dipping below 100 µg/m³ (−5.33). Click Step 2 to isolate meteorology.</p>
+              <p class="audit-stage-note" data-only-step="2" hidden>Step 2: Holding meteorology fixed reveals −4.15 µg/m³ (~78%) came from favorable wind dispersion. Click Step 3 for final structural mean.</p>
+              <p class="audit-verdict" data-only-step="3" hidden><strong>Needs Improvement:</strong> Removing −4.15 µg/m³ wind luck leaves structural pollution stalled at <strong>100.62 µg/m³</strong> alongside 24,642 GRAP-IV hours.</p>
+            </div>
+
+            <!-- Nagpur -->
+            <div class="audit-panel" data-region="nagpur" hidden>
+              <div class="audit-metrics-pair">
+                <div class="audit-stat">
+                  <div class="audit-stat-kicker">2025 Observed Mean</div>
+                  <div class="audit-stat-val">45.38 µg/m³</div>
+                  <div class="audit-stat-sub">Transitional mid-tier</div>
+                </div>
+                <div class="audit-stat audit-stat--accent" data-min-step="3" hidden>
+                  <div class="audit-stat-kicker">2025 Meteo-Normalized</div>
+                  <div class="audit-stat-val">46.83 µg/m³</div>
+                  <div class="audit-stat-sub">20 GRAP-IV hrs (&gt;250)</div>
+                </div>
+                <div class="audit-stat audit-stat--accent" data-only-step="2" hidden>
+                  <div class="audit-stat-kicker">2025 Weather Contribution</div>
+                  <div class="audit-stat-val">−1.45 µg/m³</div>
+                  <div class="audit-stat-sub">Favorable weather assist</div>
+                </div>
+                <div class="audit-stat" data-only-step="1">
+                  <div class="audit-stat-kicker">Headline Narrative</div>
+                  <div class="audit-stat-val">45.38 µg/m³</div>
+                  <div class="audit-stat-sub">Advance to Step 2 to test wind</div>
+                </div>
+              </div>
+
+              <div class="audit-bar-wrap">
+                <div>
+                  <div class="bench-row-head"><span class="bench-row-label">Observed (vs. 40 µg/m³ NAAQS)</span><span class="bench-row-val">45.38 µg/m³</span></div>
+                  <div class="bench-track"><div class="bench-fill" style="width: 45.1%;"></div></div>
+                </div>
+                <div data-min-step="3" hidden>
+                  <div class="bench-row-head"><span class="bench-row-label">Normalized Structural Level</span><span class="bench-row-val"><strong>46.83 µg/m³</strong></span></div>
+                  <div class="bench-track"><div class="bench-fill bench-fill--ours" style="width: 46.5%;"></div></div>
+                </div>
+              </div>
+
+              <p class="audit-stage-note" data-only-step="1">Step 1: Raw 2025 mean places Nagpur in the transitional mid-tier above 40 µg/m³ NAAQS. Click Step 2 to isolate meteorology.</p>
+              <p class="audit-stage-note" data-only-step="2" hidden>Step 2: Meteorology provided a −1.45 µg/m³ dispersion assist in 2025. Click Step 3 for final structural mean.</p>
+              <p class="audit-verdict" data-only-step="3" hidden><strong>Transitional Mid-Tier:</strong> Structural level sits at <strong>46.83 µg/m³</strong> (20 GRAP-IV hours), shaped alongside Nagpur’s 1 → 4 monitor expansion.</p>
+            </div>
+
+            <!-- Chennai -->
+            <div class="audit-panel" data-region="chennai" hidden>
+              <div class="audit-metrics-pair">
+                <div class="audit-stat">
+                  <div class="audit-stat-kicker">2025 Observed Mean</div>
+                  <div class="audit-stat-val">30.88 µg/m³</div>
+                  <div class="audit-stat-sub">Compliant (&lt; 40 µg/m³)</div>
+                </div>
+                <div class="audit-stat audit-stat--accent" data-min-step="3" hidden>
+                  <div class="audit-stat-kicker">2025 Meteo-Normalized</div>
+                  <div class="audit-stat-val">28.45 µg/m³</div>
+                  <div class="audit-stat-sub">−1.78 real cut · 87 GRAP-IV</div>
+                </div>
+                <div class="audit-stat audit-stat--accent" data-only-step="2" hidden>
+                  <div class="audit-stat-kicker">2025 Weather Contribution</div>
+                  <div class="audit-stat-val">+2.44 µg/m³</div>
+                  <div class="audit-stat-sub">Unfavorable 2025 weather</div>
+                </div>
+                <div class="audit-stat" data-only-step="1">
+                  <div class="audit-stat-kicker">Headline Narrative</div>
+                  <div class="audit-stat-val">30.88 µg/m³</div>
+                  <div class="audit-stat-sub">Advance to Step 2 to test wind</div>
+                </div>
+              </div>
+
+              <div class="audit-bar-wrap">
+                <div>
+                  <div class="bench-row-head"><span class="bench-row-label">Observed (vs. 40 µg/m³ NAAQS)</span><span class="bench-row-val">30.88 µg/m³</span></div>
+                  <div class="bench-track"><div class="bench-fill" style="width: 30.7%;"></div></div>
+                </div>
+                <div data-min-step="3" hidden>
+                  <div class="bench-row-head"><span class="bench-row-label">Normalized Structural Level</span><span class="bench-row-val"><strong>28.45 µg/m³</strong></span></div>
+                  <div class="bench-track"><div class="bench-fill bench-fill--ours" style="width: 28.3%;"></div></div>
+                </div>
+              </div>
+
+              <p class="audit-stage-note" data-only-step="1">Step 1: Chennai observed 30.88 µg/m³, well below India’s 40 µg/m³ NAAQS limit. Click Step 2 to isolate meteorology.</p>
+              <p class="audit-stage-note" data-only-step="2" hidden>Step 2: 2025 meteorology actually pushed Chennai up by +2.44 µg/m³. Click Step 3 for true structural emissions.</p>
+              <p class="audit-verdict" data-only-step="3" hidden><strong>Compliant:</strong> Removing unfavorable 2025 weather reveals a genuine <strong>−1.78 µg/m³</strong> emission cut down to <strong>28.45 µg/m³</strong> (87 GRAP-IV hours).</p>
+            </div>
+          </div>
+
+          <figure class="audit-figure-card">
+            <button type="button" class="post-figure-plate" data-title="PRAVAAH NCAP 2025 Counterfactual Audit" style="all:unset;cursor:zoom-in;display:block;">
+              <img src="../../images/projects/pravaah.webp" alt="PRAVAAH NCAP 2025 meteorology-normalized PM2.5 audit across Chennai, Nagpur, and Delhi-NCR" />
+            </button>
+            <figcaption>NCAP 2025 raw vs. meteorology-normalized compliance (left) and weather-vs-emission attribution (right). Click figure to zoom.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Cross-Domain Equivalence (Centered, Without RADAR-HSI Tab) -->
+    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
+      <div class="wrap">
+        <div class="bridge-card">
+          <div class="bridge-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="showcase-eyebrow">05 · Where This Led Next</span>
+          <h2 id="bridge-heading">Cross-Domain Scientific ML</h2>
+          <p><strong>Cross-Domain Equivalence:</strong> Pairing an advection–dilution backbone with autograd monotonicity bounds and ONNX INT8 export transfers directly to industrial digital twins, fluid/thermal surrogates, and time-series risk modeling.</p>
+
+          <div class="bridge-actions">
+            <a class="button" href="https://github.com/human1sh/PRAVAAH" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+            <a class="button-outline" href="../../#projects">← All Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
+      </div>
+    </footer>
   </main>
-  </div><!-- /.page-shell -->
+
+  <!-- Native accessible figure lightbox -->
+  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title">Figure</strong>
+      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
 </body>
 </html>
