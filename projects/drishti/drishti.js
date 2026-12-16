@@ -372,16 +372,35 @@
     const btnPrev = document.getElementById("drishti-btn-prev");
     const btnPlay = document.getElementById("drishti-btn-play");
     const btnNext = document.getElementById("drishti-btn-next");
+    const btnReset = document.getElementById("drishti-btn-reset");
+    const routeHint = document.getElementById("drishti-route-hint");
 
     const telLen = document.getElementById("drishti-tel-len");
     const telHaz = document.getElementById("drishti-tel-haz");
     const telSlope = document.getElementById("drishti-tel-slope");
     const telEnergy = document.getElementById("drishti-tel-energy");
 
-    let orbitIdx = 3; // Default to 2023-03-14 (featured in drishti.webp)
+    const COLS = 64;
+    const ROWS = 27;
+    const CELL_PX = 10; // 640 x 270
+    const METERS_PER_CELL = 35;
+
+    let orbitIdx = 3; // Default to 2023-03-14
     let progress = 100;
     let playing = false;
     let rafId = null;
+
+    let startCell = { c: 4, r: ROWS - 5 };
+    let goalCell = { c: COLS - 5, r: 4 };
+    let clickStage = 0; // 0 = next click sets start, 1 = next click sets goal
+    let isCustom = false;
+
+    let pockets = [];
+    let hazardGrid = [];
+    let slopeGrid = [];
+    let shortestPts = [];
+    let safePts = [];
+    let customStats = null;
 
     function seeded(seed) {
       let s = seed;
@@ -391,8 +410,178 @@
       };
     }
 
-    function updateTelemetry() {
+    function buildTerrain() {
       const o = ORBITS[orbitIdx];
+      const rand = seeded(o.seed);
+      pockets = [];
+      const numPockets = Math.round(12 + o.shadowPct * 0.14);
+      for (let i = 0; i < numPockets; i++) {
+        pockets.push({
+          px: 44 + rand() * (canvas.width - 88),
+          py: 36 + rand() * (canvas.height - 72),
+          rx: 14 + rand() * 34,
+          ry: 10 + rand() * 22,
+          rot: rand() * Math.PI,
+          isSteep: rand() > 0.62
+        });
+      }
+
+      hazardGrid = Array.from({ length: ROWS }, () => new Float32Array(COLS));
+      slopeGrid = Array.from({ length: ROWS }, () => new Float32Array(COLS));
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const x = c * CELL_PX + CELL_PX * 0.5;
+          const y = r * CELL_PX + CELL_PX * 0.5;
+          let haz = 0.04;
+          let slope = 0.8;
+          for (let i = 0; i < pockets.length; i++) {
+            const p = pockets[i];
+            const dx = x - p.px;
+            const dy = y - p.py;
+            const cos = Math.cos(-p.rot);
+            const sin = Math.sin(-p.rot);
+            const lx = dx * cos - dy * sin;
+            const ly = dx * sin + dy * cos;
+            const d2 = (lx * lx) / (p.rx * p.rx) + (ly * ly) / (p.ry * p.ry);
+            if (d2 < 1.0) {
+              const strength = 1.0 - d2;
+              if (p.isSteep) {
+                haz = Math.max(haz, 0.55 + 0.45 * strength);
+                slope = Math.max(slope, 8.0 + 11.0 * strength);
+              } else {
+                haz = Math.max(haz, 0.28 + 0.35 * strength);
+                slope = Math.max(slope, 2.0 + 3.5 * strength);
+              }
+            }
+          }
+          hazardGrid[r][c] = haz;
+          slopeGrid[r][c] = slope;
+        }
+      }
+    }
+
+    function runAStar(start, goal, hazardAware) {
+      const key = (c, r) => r * COLS + c;
+      const startK = key(start.c, start.r);
+      const goalK = key(goal.c, goal.r);
+      const open = [startK];
+      const inOpen = new Uint8Array(COLS * ROWS);
+      const closed = new Uint8Array(COLS * ROWS);
+      const cameFrom = new Int32Array(COLS * ROWS).fill(-1);
+      const gScore = new Float32Array(COLS * ROWS).fill(Infinity);
+      const fScore = new Float32Array(COLS * ROWS).fill(Infinity);
+
+      gScore[startK] = 0;
+      fScore[startK] = Math.hypot(goal.c - start.c, goal.r - start.r);
+      inOpen[startK] = 1;
+
+      const dirs = [
+        [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
+        [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]
+      ];
+
+      while (open.length > 0) {
+        let bestIdx = 0;
+        let bestF = fScore[open[0]];
+        for (let i = 1; i < open.length; i++) {
+          if (fScore[open[i]] < bestF) {
+            bestF = fScore[open[i]];
+            bestIdx = i;
+          }
+        }
+        const curr = open.splice(bestIdx, 1)[0];
+        inOpen[curr] = 0;
+        if (curr === goalK) {
+          const path = [];
+          let k = curr;
+          while (k !== -1) {
+            const r = Math.floor(k / COLS);
+            const c = k % COLS;
+            path.push({ c, r, x: c * CELL_PX + CELL_PX * 0.5, y: r * CELL_PX + CELL_PX * 0.5 });
+            k = cameFrom[k];
+          }
+          path.reverse();
+          return path;
+        }
+        closed[curr] = 1;
+        const cr = Math.floor(curr / COLS);
+        const cc = curr % COLS;
+
+        for (let d = 0; d < dirs.length; d++) {
+          const nc = cc + dirs[d][0];
+          const nr = cr + dirs[d][1];
+          if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
+          const nk = key(nc, nr);
+          if (closed[nk]) continue;
+
+          let stepCost = dirs[d][2];
+          if (hazardAware) {
+            const sl = slopeGrid[nr][nc];
+            const hz = hazardGrid[nr][nc];
+            // Hard >15 deg tip-over wall unless it is the exact goal cell
+            if (sl > 15.0 && nk !== goalK) {
+              stepCost += 80.0;
+            } else {
+              stepCost *= 1.0 + 6.0 * hz + 0.18 * sl;
+            }
+          }
+
+          const tentativeG = gScore[curr] + stepCost;
+          if (tentativeG < gScore[nk]) {
+            cameFrom[nk] = curr;
+            gScore[nk] = tentativeG;
+            fScore[nk] = tentativeG + Math.hypot(goal.c - nc, goal.r - nr);
+            if (!inOpen[nk]) {
+              open.push(nk);
+              inOpen[nk] = 1;
+            }
+          }
+        }
+      }
+      return [
+        { c: start.c, r: start.r, x: start.c * CELL_PX + 5, y: start.r * CELL_PX + 5 },
+        { c: goal.c, r: goal.r, x: goal.c * CELL_PX + 5, y: goal.r * CELL_PX + 5 }
+      ];
+    }
+
+    function measurePath(pts) {
+      let len = 0;
+      let hazExp = 0;
+      let maxSlope = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const seg = Math.hypot(pts[i].c - pts[i - 1].c, pts[i].r - pts[i - 1].r) * METERS_PER_CELL;
+        len += seg;
+        const hz = hazardGrid[pts[i].r][pts[i].c];
+        const sl = slopeGrid[pts[i].r][pts[i].c];
+        hazExp += seg * hz;
+        if (sl > maxSlope) maxSlope = sl;
+      }
+      const energy = (len / 1000) * 2.95 * (1 + maxSlope * 0.012);
+      return { len: Math.round(len), haz: Math.round(hazExp), maxSlope, energy };
+    }
+
+    function solveRoutes() {
+      shortestPts = runAStar(startCell, goalCell, false);
+      safePts = runAStar(startCell, goalCell, true);
+      if (isCustom) {
+        const sh = measurePath(shortestPts);
+        const sf = measurePath(safePts);
+        const detourPct = sh.len > 0 ? ((sf.len - sh.len) / sh.len) * 100 : 0;
+        const hazRedPct = sh.haz > 0 ? ((sf.haz - sh.haz) / sh.haz) * 100 : 0;
+        customStats = {
+          shortest: sh,
+          safe: sf,
+          detour: (detourPct >= 0 ? "+" : "") + detourPct.toFixed(1) + "%",
+          hazRed: hazRedPct.toFixed(1) + "%"
+        };
+      } else {
+        customStats = null;
+      }
+    }
+
+    function updateTelemetry() {
+      const o = customStats || ORBITS[orbitIdx];
       if (telLen) {
         telLen.innerHTML = `<span class="drishti-tel-label">Safe Traverse</span><span class="drishti-tel-val">${o.safe.len} m</span><span class="drishti-tel-sub">Detour ${o.detour}</span>`;
       }
@@ -413,50 +602,25 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Dark lunar costmap background
       ctx.fillStyle = "#080c17";
       ctx.fillRect(0, 0, w, h);
 
-      const rand = seeded(o.seed);
-
       // Draw hazard / shadow pockets
-      const numPockets = Math.round(12 + o.shadowPct * 0.14);
-      for (let i = 0; i < numPockets; i++) {
-        const px = 44 + rand() * (w - 88);
-        const py = 36 + rand() * (h - 72);
-        const rx = 14 + rand() * 34;
-        const ry = 10 + rand() * 22;
-        const isSteep = rand() > 0.62;
-        ctx.fillStyle = isSteep ? "rgba(244, 63, 94, 0.22)" : "rgba(139, 92, 246, 0.16)";
+      for (let i = 0; i < pockets.length; i++) {
+        const p = pockets[i];
+        ctx.fillStyle = p.isSteep ? "rgba(244, 63, 94, 0.24)" : "rgba(139, 92, 246, 0.17)";
         ctx.beginPath();
-        ctx.ellipse(px, py, rx, ry, rand() * Math.PI, 0, Math.PI * 2);
+        ctx.ellipse(p.px, p.py, p.rx, p.ry, p.rot, 0, Math.PI * 2);
         ctx.fill();
-        if (isSteep) {
-          ctx.strokeStyle = "rgba(244, 63, 94, 0.45)";
+        if (p.isSteep) {
+          ctx.strokeStyle = "rgba(244, 63, 94, 0.5)";
           ctx.lineWidth = 1;
           ctx.stroke();
         }
       }
 
-      // Build deterministic shortest vs safe waypoints from Landing Pad (left) to Science Target (right)
-      const start = { x: 46, y: h - 42 };
-      const goal = { x: w - 46, y: 42 };
-      const steps = 40;
-      const shortestPts = [];
-      const safePts = [];
-
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const bx = start.x + (goal.x - start.x) * t;
-        const by = start.y + (goal.y - start.y) * t;
-        shortestPts.push({ x: bx, y: by });
-
-        // Safe path curves smoothly around central hazard corridor
-        const bend = Math.sin(t * Math.PI) * (o.seed % 2 === 0 ? -38 : 34) + Math.sin(t * Math.PI * 3) * 10;
-        safePts.push({ x: bx, y: by + bend });
-      }
-
-      const maxIdx = Math.max(1, Math.round((progress / 100) * steps));
+      const shMax = Math.max(1, Math.round((progress / 100) * (shortestPts.length - 1)));
+      const sfMax = Math.max(1, Math.round((progress / 100) * (safePts.length - 1)));
 
       // Shortest-Path A* (dashed coral)
       ctx.save();
@@ -464,10 +628,11 @@
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 5]);
       ctx.beginPath();
-      shortestPts.slice(0, maxIdx + 1).forEach((pt, idx) => {
-        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+      for (let i = 0; i <= shMax; i++) {
+        const pt = shortestPts[i];
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
         else ctx.lineTo(pt.x, pt.y);
-      });
+      }
       ctx.stroke();
       ctx.restore();
 
@@ -476,15 +641,16 @@
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 3;
       ctx.beginPath();
-      safePts.slice(0, maxIdx + 1).forEach((pt, idx) => {
-        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+      for (let i = 0; i <= sfMax; i++) {
+        const pt = safePts[i];
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
         else ctx.lineTo(pt.x, pt.y);
-      });
+      }
       ctx.stroke();
       ctx.restore();
 
       // Rover marker on safe path
-      const cur = safePts[maxIdx];
+      const cur = safePts[sfMax];
       ctx.fillStyle = "#38bdf8";
       ctx.beginPath();
       ctx.arc(cur.x, cur.y, 5.5, 0, Math.PI * 2);
@@ -494,26 +660,30 @@
       ctx.stroke();
 
       // Landing Pad (Green Triangle)
+      const sx = startCell.c * CELL_PX + 5;
+      const sy = startCell.r * CELL_PX + 5;
       ctx.fillStyle = "#34d399";
       ctx.beginPath();
-      ctx.moveTo(start.x, start.y - 8);
-      ctx.lineTo(start.x - 7, start.y + 6);
-      ctx.lineTo(start.x + 7, start.y + 6);
+      ctx.moveTo(sx, sy - 8);
+      ctx.lineTo(sx - 7, sy + 6);
+      ctx.lineTo(sx + 7, sy + 6);
       ctx.closePath();
       ctx.fill();
 
-      // Science Target (Yellow Star)
+      // Science Target (Yellow Circle)
+      const gx = goalCell.c * CELL_PX + 5;
+      const gy = goalCell.r * CELL_PX + 5;
       ctx.fillStyle = "#facc15";
       ctx.beginPath();
-      ctx.arc(goal.x, goal.y, 6, 0, Math.PI * 2);
+      ctx.arc(gx, gy, 6, 0, Math.PI * 2);
       ctx.fill();
 
       // Top-left strip badge
       ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
-      ctx.fillRect(10, 10, 270, 24);
+      ctx.fillRect(10, 10, 290, 24);
       ctx.fillStyle = "#e2e8f0";
       ctx.font = "600 11px 'JetBrains Mono', monospace";
-      ctx.fillText(`${o.id} · ${o.res} · Sun ${o.inc}`, 18, 26);
+      ctx.fillText(`${o.id} · ${o.res} · ${isCustom ? "Custom A*" : "Audited Orbit"}`, 18, 26);
 
       // Legend bottom-right
       ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
@@ -527,9 +697,52 @@
       if (progressVal) progressVal.textContent = Math.round(progress) + "%";
     }
 
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      const c = Math.max(0, Math.min(COLS - 1, Math.floor(x / CELL_PX)));
+      const r = Math.max(0, Math.min(ROWS - 1, Math.floor(y / CELL_PX)));
+
+      playing = false;
+      if (btnPlay) btnPlay.textContent = "▶ Play";
+
+      if (clickStage === 0) {
+        startCell = { c, r };
+        clickStage = 1;
+        isCustom = true;
+        if (routeHint) routeHint.textContent = "Landing Pad placed! Now click a 2nd point for the Science Target.";
+      } else {
+        goalCell = { c, r };
+        clickStage = 0;
+        isCustom = true;
+        if (routeHint) routeHint.textContent = "Live A* solved! Click again anywhere to pick a new Landing Pad.";
+      }
+      progress = 100;
+      if (progressSlider) progressSlider.value = "100";
+      solveRoutes();
+      updateTelemetry();
+      draw();
+    });
+
+    if (btnReset) {
+      btnReset.addEventListener("click", () => {
+        startCell = { c: 4, r: ROWS - 5 };
+        goalCell = { c: COLS - 5, r: 4 };
+        clickStage = 0;
+        isCustom = false;
+        progress = 100;
+        if (progressSlider) progressSlider.value = "100";
+        if (routeHint) routeHint.innerHTML = "Click any 2 points on the map to run live " + tex("A^*") + " (1st = Landing Pad, 2nd = Target)";
+        solveRoutes();
+        updateTelemetry();
+        draw();
+      });
+    }
+
     function stepAnim() {
       if (!playing) return;
-      progress += 0.8;
+      progress += 1.0;
       if (progress >= 100) {
         progress = 100;
         playing = false;
@@ -545,6 +758,8 @@
         stripBtns.forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
         orbitIdx = parseInt(btn.getAttribute("data-orbit-idx") || "3", 10);
+        buildTerrain();
+        solveRoutes();
         updateTelemetry();
         draw();
       });
@@ -599,6 +814,8 @@
       });
     }
 
+    buildTerrain();
+    solveRoutes();
     updateTelemetry();
     draw();
   }

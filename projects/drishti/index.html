@@ -484,8 +484,13 @@
               </div>
             </div>
 
+            <div class="drishti-status-strip" style="padding:0.42rem 0.68rem;">
+              <span id="drishti-route-hint">Click any 2 points on the map to run live $A^*$ (1st = Landing Pad, 2nd = Target)</span>
+              <button type="button" class="drishti-chip" id="drishti-btn-reset">Reset Default</button>
+            </div>
+
             <div class="drishti-canvas-wrap">
-              <canvas id="drishti-rover-canvas" width="640" height="270" aria-label="Interactive 2 km lunar rover A* traverse simulator"></canvas>
+              <canvas id="drishti-rover-canvas" width="640" height="270" style="cursor:crosshair;" aria-label="Interactive 2 km lunar rover A* traverse simulator — click any 2 points to route"></canvas>
             </div>
 
             <div class="drishti-transport-row">
