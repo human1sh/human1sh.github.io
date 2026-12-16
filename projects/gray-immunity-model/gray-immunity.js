@@ -84,9 +84,25 @@
 
       let binHost = makeHost(0, true);
       let grayHost = makeHost(72, false);
+      let lastEncounter = null;
 
       const setBanner = (html) => {
         if (statusBanner) statusBanner.innerHTML = html;
+      };
+
+      const buildShieldNarrative = (enc) => {
+        if (!enc) {
+          return `<strong>Model Choices &amp; Consequences:</strong> With waning set to <strong>${decayPerSec} EU/s</strong> and sub-clinical boost at <strong>+${mildBoost} EU</strong>, both hosts face identical viral packets simultaneously. Under <strong>Binary SIR</strong> (left), one infection locks immunity permanently at <code>100%</code> so the trajectory flatlines forever; under <strong>Gray Immunity</strong> (right), mild hits reinforce protection while quiet intervals slowly erode <code>ID50</code>, creating the sawtooth rise-and-decay curve below.`;
+        }
+        const doseLabel = enc.dose >= 100 ? `high <strong>${enc.dose} EU</strong>` : `mild <strong>${enc.dose} EU</strong>`;
+        const choicePart = `For this ${doseLabel} encounter under <strong>${decayPerSec} EU/s</strong> waning and <strong>+${mildBoost} EU</strong> sub-clinical boost, `;
+        const binPart = enc.binInfected
+          ? `the <strong>Binary SIR</strong> host contracted its sole allowed infection and snapped permanently to a flat <code>100%</code> ceiling`
+          : `the <strong>Binary SIR</strong> host stayed locked at its permanent <code>100%</code> wall, ignoring dose size and elapsed time`;
+        const grayPart = enc.grayBreakthrough
+          ? `Meanwhile, the <strong>Gray Immunity</strong> host’s <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) fell below the incoming dose, triggering a breakthrough infection that resets protection to <strong>${enc.grayNext} EU</strong> before waning resumes—producing the recurring dips and spikes on the bottom-right trajectory.`
+          : `Meanwhile, the <strong>Gray Immunity</strong> host’s <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) neutralized the dose and gained a sub-clinical boost to <strong>${enc.grayNext} EU</strong>, sustaining protection on the bottom-right graph without triggering illness unless quiet intervals erode it below future high doses.`;
+        return `<strong>Encounter Analysis:</strong> ${choicePart}${binPart}. ${grayPart}`;
       };
 
       const spawnPacket = (dose, label) => {
@@ -110,10 +126,9 @@
       const resetBoth = () => {
         binHost = makeHost(0, true);
         grayHost = makeHost(72, false);
+        lastEncounter = null;
         autoTimer = 0.5;
-        setBanner(
-          "<strong>Side-by-Side Comparison:</strong> Both individuals receive the exact same viral encounters. Left (<strong>Binary SIR</strong>) locks permanently at 100% after one hit; right (<strong>Gray Immunity</strong>) gains sub-clinical boosts on mild hits and fades slowly over quiet intervals."
-        );
+        setBanner(buildShieldNarrative(null));
       };
 
       if (mildBtn) {
@@ -146,12 +161,14 @@
         decaySlider.addEventListener("input", () => {
           decayPerSec = Number(decaySlider.value);
           if (decayValEl) decayValEl.textContent = `${decayPerSec} EU/s`;
+          setBanner(buildShieldNarrative(lastEncounter));
         });
       }
       if (boostSlider) {
         boostSlider.addEventListener("input", () => {
           mildBoost = Number(boostSlider.value);
           if (boostValEl) boostValEl.textContent = `+${mildBoost} EU`;
+          setBanner(buildShieldNarrative(lastEncounter));
         });
       }
 
@@ -200,45 +217,53 @@
           }
         }
 
-        let binEvent = null;
-        let grayEvent = null;
+        let encDose = null;
+        let binInfected = null;
+        let grayOutcome = null;
 
         stepHost(binHost, dt, (h, p) => {
+          encDose = p.dose;
           if (!h.binaryImmune) {
             h.binaryImmune = true;
             h.id50 = 200;
             h.infectedFlash = 1.0;
             addFloater(h, "Infected → Locked 100%", "#f87171");
-            binEvent = `Binary host was infected by ${p.dose} EU and snapped permanently to 100%`;
+            binInfected = true;
           } else {
             h.shieldFlash = 1.0;
             addFloater(h, "Blocked (Locked 100%)", "#34d399");
-            binEvent = `Binary host permanently blocked ${p.dose} EU (no waning)`;
+            binInfected = false;
           }
         });
 
         stepHost(grayHost, dt, (h, p) => {
+          encDose = p.dose;
           if (p.dose > h.id50) {
             const prev = Math.round(h.id50);
             const next = Math.min(200, h.id50 + 82);
             h.infectedFlash = 1.0;
             addFloater(h, `Breakthrough (${prev}→${Math.round(next)})`, "#f87171");
             h.id50 = next;
-            grayEvent = `Gray host had breakthrough infection (${p.dose} EU > ${prev} EU), boosting ID50 to ${Math.round(next)} EU`;
+            grayOutcome = { breakthrough: true, prev, next: Math.round(next) };
           } else {
             const prev = Math.round(h.id50);
             const next = Math.min(200, h.id50 + mildBoost);
             h.shieldFlash = 1.0;
             addFloater(h, `Blocked (+${Math.round(next - prev)} EU)`, "#e5a855");
             h.id50 = next;
-            grayEvent = `Gray host blocked ${p.dose} EU and gained a sub-clinical boost (${prev} → ${Math.round(next)} EU)`;
+            grayOutcome = { breakthrough: false, prev, next: Math.round(next) };
           }
         });
 
-        if (binEvent || grayEvent) {
-          setBanner(
-            `<strong>Latest Encounter:</strong> ${binEvent ? binEvent + ". " : ""}${grayEvent ? grayEvent + "." : ""}`
-          );
+        if (encDose !== null && binInfected !== null && grayOutcome !== null) {
+          lastEncounter = {
+            dose: encDose,
+            binInfected,
+            grayBreakthrough: grayOutcome.breakthrough,
+            grayPrev: grayOutcome.prev,
+            grayNext: grayOutcome.next
+          };
+          setBanner(buildShieldNarrative(lastEncounter));
         }
 
         tickCounter += dt;
