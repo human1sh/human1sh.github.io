@@ -260,15 +260,53 @@
 }
 
 /* ============================================================
-   Outcomes Solo Centered Radar Card (#outcomes)
+   Outcomes Left Radar + Right Stacked Figures (#outcomes)
    ============================================================ */
-.gi-bench-solo {
-  max-width: 680px;
-  margin-inline: auto;
+.gi-outcomes-bench-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: stretch;
 }
 
-.gi-bench-solo h3 {
+.gi-outcomes-bench-grid .bench-card h3 {
   text-align: center;
+}
+
+.gi-outcomes-bench-grid .bench-svg-wrap {
+  flex: 1;
+  justify-content: center;
+}
+
+.gi-figures-stack {
+  display: grid;
+  gap: 14px;
+  flex: 1;
+}
+
+.gi-figure-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gi-figure-item figcaption {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--muted);
+  text-align: center;
+}
+
+.gi-figure-item figcaption strong {
+  color: var(--ink);
+}
+
+.gi-figure-item figcaption code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 
 .outcomes-grid--four {
@@ -284,7 +322,7 @@
    Animation 2: Dual Population Arena & Wave Monitor (#counterfactuals)
    ============================================================ */
 .gi-pop-card {
-  margin-bottom: 28px;
+  margin-bottom: 0;
 }
 
 .gi-pop-controls-bar {
@@ -349,23 +387,19 @@
   color: var(--muted);
 }
 
-/* Matched Aspect Ratio Figure Cards */
-.gi-audit-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
+/* Matched Aspect Ratio Figure Plates */
 .gi-figure-plate {
   all: unset;
   cursor: zoom-in;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   background: #ffffff;
   border-radius: 6px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 6px;
   box-sizing: border-box;
 }
 
@@ -381,7 +415,7 @@
   .gi-shield-compare-grid,
   .gi-arenas-grid,
   .gi-charts-grid,
-  .gi-audit-grid,
+  .gi-outcomes-bench-grid,
   .gi-pop-controls-bar {
     grid-template-columns: 1fr;
   }
