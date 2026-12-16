@@ -176,7 +176,6 @@
   document.querySelectorAll("[data-cf-dial]").forEach((dial) => {
     const slider = dial.querySelector(".cf-dial-range");
     const presetBtns = Array.from(dial.querySelectorAll(".cf-preset-btn[data-dial-pct]"));
-    const playBtn = dial.querySelector("[data-dial-play]");
     const summaryEl = dial.querySelector(".cf-dial-summary");
 
     // Exact 2025 Observed vs. PRAVAAH Meteo-Normalized (µg/m³)
@@ -190,15 +189,6 @@
     const MAX_VAL = 110;
     const X0 = 110;
     const SPAN = 280;
-    let rafId = null;
-
-    const cancelAnim = () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      if (playBtn) playBtn.textContent = "▶ Animate";
-    };
 
     const applyPct = (pctRaw, shouldTrack = false) => {
       const pct = Math.max(0, Math.min(100, Math.round(Number(pctRaw))));
@@ -245,7 +235,7 @@
       if (summaryEl) {
         if (pct === 0) {
           summaryEl.innerHTML =
-            "<strong>0% Weather Correction (Raw Scorecard):</strong> Delhi-NCR appears to dip below 100 (96.47 µg/m³) while Chennai sits at 30.88 µg/m³. Slide right or press Play to strip out 2025 meteorology.";
+            "<strong>0% Weather Correction (Raw Scorecard):</strong> Delhi-NCR appears to dip below 100 (96.47 µg/m³) while Chennai sits at 30.88 µg/m³. Slide right to strip out 2025 meteorology.";
         } else if (pct < 100) {
           summaryEl.innerHTML = `<strong>${pct}% Weather Correction:</strong> Watch Delhi-NCR climb past its 96.47 dashed raw frame toward 100.62 µg/m³ while Chennai drops inside its raw frame toward 28.45 µg/m³.`;
         } else {
@@ -260,52 +250,13 @@
     };
 
     if (slider) {
-      slider.addEventListener("input", () => {
-        cancelAnim();
-        applyPct(slider.value, false);
-      });
+      slider.addEventListener("input", () => applyPct(slider.value, false));
       slider.addEventListener("change", () => applyPct(slider.value, true));
     }
 
     presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        cancelAnim();
-        applyPct(btn.dataset.dialPct, true);
-      });
+      btn.addEventListener("click", () => applyPct(btn.dataset.dialPct, true));
     });
-
-    if (playBtn) {
-      playBtn.addEventListener("click", () => {
-        if (rafId !== null) {
-          cancelAnim();
-          return;
-        }
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          applyPct(100, true);
-          return;
-        }
-        const curVal = slider ? Number(slider.value) : 0;
-        const startPct = curVal >= 98 ? 0 : curVal;
-        const duration = Math.max(450, Math.round(((100 - startPct) / 100) * 1400));
-        const t0 = performance.now();
-        playBtn.textContent = "❚❚ Pause";
-
-        const tick = (now) => {
-          const progress = Math.min(1, (now - t0) / duration);
-          const eased = 1 - Math.pow(1 - progress, 2);
-          const next = startPct + eased * (100 - startPct);
-          applyPct(next, false);
-          if (progress < 1) {
-            rafId = requestAnimationFrame(tick);
-          } else {
-            rafId = null;
-            playBtn.textContent = "▶ Animate";
-            applyPct(100, true);
-          }
-        };
-        rafId = requestAnimationFrame(tick);
-      });
-    }
 
     applyPct(slider ? slider.value : 0, false);
   });
