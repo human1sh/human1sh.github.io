@@ -2579,6 +2579,21 @@ body.has-left-rail .projects-grid.projects-grid--3x3,
   color: var(--primary);
 }
 
+.projects-grid--3x3 .project-metric {
+  margin: 4px 0 8px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  display: inline-block;
+  line-height: 1.35;
+}
+
 .projects-grid--3x3 .project-catchy {
   margin: 0;
   font-size: 0.88rem;
