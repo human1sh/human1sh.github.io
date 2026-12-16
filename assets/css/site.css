@@ -2644,3 +2644,24 @@ body.has-left-rail .projects-grid.projects-grid--3x3,
     box-sizing: border-box;
   }
 }
+
+/* Generous section breathing room & calmer 3x3 card spacing */
+body.has-left-rail .home-section {
+  padding-block: clamp(56px, 6.5vw, 84px);
+}
+
+body.has-left-rail .projects-grid.projects-grid--3x3,
+#projects-grid.projects-grid--3x3 {
+  gap: 1.75rem;
+}
+
+body.has-left-rail .timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+body.has-left-rail .timeline-desc {
+  margin-top: 0.4rem;
+  line-height: 1.6;
+}
