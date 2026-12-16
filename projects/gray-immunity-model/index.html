@@ -34,7 +34,7 @@
         <nav class="site-nav" id="site-nav" aria-label="Project sections">
           <a href="#overview" data-section="overview" class="is-active">Overview</a>
           <a href="#context" data-section="context">Context</a>
-          <a href="#architecture" data-section="architecture">Derivation</a>
+          <a href="#architecture" data-section="architecture">Pipeline</a>
           <a href="#outcomes" data-section="outcomes">Outcomes</a>
           <a href="#counterfactuals" data-section="counterfactuals">Simulation</a>
           <a href="#bridge" data-section="bridge">Where Next</a>
@@ -239,149 +239,54 @@
       </div>
     </section>
 
-    <!-- 3. Derivation & Architecture (Strictly Focused on Scientific & Algorithmic Work) -->
+    <!-- 3. How the Simulation Pipeline Works (Merged Architecture Flow) -->
     <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
       <div class="wrap">
         <div class="showcase-section-head">
-          <span class="showcase-eyebrow">02 · Model Formulation &amp; Architecture</span>
-          <h2 class="showcase-h2" id="arch-heading">Deriving the Continuous ID50 Model</h2>
+          <span class="showcase-eyebrow">02 · Simulation Pipeline &amp; Mechanism</span>
+          <h2 class="showcase-h2" id="arch-heading">How the Continuous ID50 Pipeline Works</h2>
           <p class="showcase-lead">
-            Moving from rigid binary compartments to a clean-room stochastic formulation (<code>COVID-Development.ipynb</code>) tracking continuous <code>ID50</code> immunity distributions across <em>N</em> = 5,000–10,000 agents.
+            Replacing binary SIR switches with <em>N</em> = 5,000–10,000 stochastic agents carrying continuous <code>ID50</code> and subclinical <code>SCE50</code> thresholds.
           </p>
         </div>
 
-        <!-- Widget 1: Model Derivation Stepper (No personal/time milestones) -->
-        <div class="evolution-widget" data-evo-scope data-evolution-widget>
-          <div class="evolution-top">
-            <h3 class="evolution-title">Interactive Derivation: From Binary SIR to Four Emergent Regimes</h3>
-            <span class="arch-hint">Step left-to-right to trace how each modeling choice unlocked multi-wave dynamics</span>
-          </div>
-
-          <div class="evolution-steps" role="tablist" aria-label="Model derivation steps">
-            <button class="evolution-step-btn is-active" type="button" role="tab" aria-selected="true" data-evo="1">
-              <span class="evolution-step-kicker">Step 1 · Baseline</span>
-              <span class="evolution-step-name">Classic Binary SIR</span>
-            </button>
-            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="2">
-              <span class="evolution-step-kicker">Step 2 · Audit</span>
-              <span class="evolution-step-name">Prototype Audit</span>
-            </button>
-            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="3">
-              <span class="evolution-step-kicker">Step 3 · Formulation</span>
-              <span class="evolution-step-name">Continuous ID50</span>
-            </button>
-            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="4">
-              <span class="evolution-step-kicker">Step 4 · Calibration</span>
-              <span class="evolution-step-name">Artifact-Free 4 Regimes</span>
-            </button>
-          </div>
-
-          <div class="evolution-panel" data-evo="1">
-            <div class="evolution-panel-copy">
-              <h4>Binary Compartments Force Artificial Interventions for Waves</h4>
-              <p>Classic SIR/SEIR equations collapse individual immunity into rigid susceptible and recovered compartments, allowing only one peak unless external lockdowns or artificial demographic resets are imposed.</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Immunity Representation</div>
-                <div class="evolution-metric-val">Binary (0% / 100%)</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Unforced Wave Output</div>
-                <div class="evolution-metric-val">Single Peak Only</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="evolution-panel" data-evo="2" hidden>
-            <div class="evolution-panel-copy">
-              <h4>Auditing Legacy Prototype Assumptions</h4>
-              <p>Inspecting an earlier individual-based prototype revealed subtle discrepancies in how exposure, dose thresholds, and recovery states interacted—motivating a clean-room rewrite directly from mechanistic first principles.</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Diagnosis</div>
-                <div class="evolution-metric-val">Coupling Discrepancies</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Design Decision</div>
-                <div class="evolution-metric-val">First-Principles Rewrite</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="evolution-panel" data-evo="3" hidden>
-            <div class="evolution-panel-copy">
-              <h4>Implementing Non-Compartmental Continuous ID50 Dynamics</h4>
-              <p>Implemented the continuous formulation in <code>COVID-Development.ipynb</code> across 5,000–10,000 agents, assigning every individual an <code>ID50</code> value that rises on exposure/cross-immunity and decays gradually over time.</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Implementation</div>
-                <div class="evolution-metric-val">COVID-Development.ipynb</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Population Scale</div>
-                <div class="evolution-metric-val">N = 5,000–10,000</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="evolution-panel" data-evo="4" hidden>
-            <div class="evolution-panel-copy">
-              <h4>Resolving 3D Histogram Artifacts &amp; Isolating Four Regimes</h4>
-              <p>Balanced cross-immunity increments against temporal decay rates and eliminated subtle 3D <code>ID50</code> histogram binning artifacts, cleanly separating simulations into rapid extinction, single-peak extinction, endemic persistence, and recurring waves.</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Emergent Dynamics</div>
-                <div class="evolution-metric-val">4 Distinct Regimes</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">External Lockdowns</div>
-                <div class="evolution-metric-val">0 Forced Parameters</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Widget 2: Interactive 6-Node Architecture Flow -->
+        <!-- Single Unified Interactive 6-Node Pipeline -->
         <div class="arch-container" data-arch-flow>
           <div class="arch-header-row">
             <div class="arch-header-title">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               <span>Gray Immunity Simulation Pipeline</span>
             </div>
-            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
+            <span class="arch-hint">Click any node (or press ← / →) to inspect each stage of the model</span>
           </div>
 
           <div class="arch-diagram-grid" role="tablist" aria-label="Gray Immunity pipeline stages">
             <div class="arch-col-input">
-              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Individual Agent Population" data-detail-badge="N = 5,000–10,000 Agents">
+              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Continuous Agent State Pool" data-detail-badge="N = 5,000–10,000 Agents">
                 <span class="arch-node-kicker">Input</span>
                 <span class="arch-node-title">Agent State Pool</span>
-                <span class="arch-node-sub">Continuous ID50 (EU)</span>
+                <span class="arch-node-sub">ID50 &amp; SCE50 (EU)</span>
               </button>
               <span class="arch-arrow" aria-hidden="true">→</span>
             </div>
 
             <div class="arch-encoder-box">
-              <span class="arch-encoder-tag">Stochastic Mechanistic Core</span>
+              <span class="arch-encoder-tag">Per-Step Stochastic Core</span>
               <div class="arch-encoder-stages">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Stochastic Exposure &amp; Dose Encounter" data-detail-badge="Pairwise Contact">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Hill-Sigmoid Exposure &amp; Infection" data-detail-badge="P_inf &amp; P_sce">
                   <span class="arch-node-kicker">Stage 1</span>
                   <span class="arch-node-title">Viral Encounter</span>
                   <span class="arch-node-sub">Dose vs. ID50 check</span>
                 </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Cross-Immunity Boost vs. Natural Decay" data-detail-badge="Core Biological Balance">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Small Immunity Effects vs. Decay" data-detail-badge="I_mf · I_sce · I_c vs. I_d">
                   <span class="arch-node-kicker">Stage 2</span>
                   <span class="arch-node-title">Boost &amp; Decay</span>
                   <span class="arch-node-sub">Continuous spectrum</span>
                 </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="3D ID50 Distribution Tracker" data-detail-badge="Binning Artifacts Fixed">
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Population ID50 Distribution Tracker" data-detail-badge="t = 0 to 1,000 steps">
                   <span class="arch-node-kicker">Stage 3</span>
-                  <span class="arch-node-title">3D ID50 Tracker</span>
-                  <span class="arch-node-sub">t = 0 to 1,000 steps</span>
+                  <span class="arch-node-title">ID50 Spectrum</span>
+                  <span class="arch-node-sub">Histogram &amp; mean</span>
                 </button>
               </div>
             </div>
@@ -389,16 +294,16 @@
             <div class="arch-col-output">
               <span class="arch-arrow" aria-hidden="true">→</span>
               <div class="arch-output-stack">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Four Qualitative Epidemic Regimes" data-detail-badge="Zero Lockdown Switches">
-                  <span class="arch-node-kicker">Emergence</span>
-                  <span class="arch-node-title">4 Dynamic Regimes</span>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Four Emergent Epidemic Regimes" data-detail-badge="Zero Lockdown Switches">
+                  <span class="arch-node-kicker">Dynamics</span>
+                  <span class="arch-node-title">4 Emergent Regimes</span>
                   <span class="arch-node-sub">Extinction to waves</span>
                 </button>
                 <div class="arch-v-connector" aria-hidden="true"></div>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Empirical Cross-Country Comparison" data-detail-badge="Journal of Biosciences 2024">
-                  <span class="arch-node-kicker">Validation</span>
-                  <span class="arch-node-title">7-Country Trends</span>
-                  <span class="arch-node-sub">Empirical peaks</span>
+                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Empirical Flank &amp; Peak Validation" data-detail-badge="OWID Peak Extraction">
+                  <span class="arch-node-kicker">Output</span>
+                  <span class="arch-node-title">Wave Validation</span>
+                  <span class="arch-node-sub">Dwarf &amp; symmetric peaks</span>
                 </button>
               </div>
             </div>
@@ -407,7 +312,7 @@
           <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
             <div class="arch-detail-top">
               <div class="arch-detail-title-group">
-                <h3 class="arch-detail-title">Individual Agent Population</h3>
+                <h3 class="arch-detail-title">Continuous Agent State Pool</h3>
                 <span class="arch-detail-badge">N = 5,000–10,000 Agents</span>
               </div>
             </div>
@@ -415,17 +320,17 @@
             <div class="arch-stage-panel" data-stage="0">
               <div class="arch-stage-grid">
                 <div>
-                  <p class="arch-stage-summary">Replaces rigid susceptible/infected/recovered compartments with 5,000–10,000 individual agents carrying continuous <code>ID50</code> immunity levels.</p>
+                  <p class="arch-stage-summary">Replaces rigid 0%/100% compartments with 5,000–10,000 agents, each carrying a continuous infection threshold <code>ID50</code>, subclinical threshold <code>SCE50</code>, and active infection state <code>S ∈ {0, 1}</code>.</p>
                   <div class="arch-io-row">
-                    <span>State: <code>Continuous ID50 (EU)</code></span>
-                    <span>Scale: <code>5,000–10,000 agents</code></span>
+                    <span>Init: <code>ID50 ~ N(100, 30) EU</code></span>
+                    <span>Exposure: <code>SCE50 ~ N(20, 5) EU</code></span>
                   </div>
                 </div>
                 <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
+                  <div class="arch-specs-label">How It Works</div>
                   <ul class="arch-specs-list">
-                    <li>No binary compartment walls</li>
-                    <li>Initialized from a smooth population immunity spectrum</li>
+                    <li>No permanent recovered compartment wall</li>
+                    <li>Contact dose <code>E</code> scales with restriction parameter <code>r</code></li>
                   </ul>
                 </div>
               </div>
@@ -434,17 +339,17 @@
             <div class="arch-stage-panel" data-stage="1" hidden>
               <div class="arch-stage-grid">
                 <div>
-                  <p class="arch-stage-summary">Simulates stochastic encounters where transmission outcome depends probabilistically on viral dose relative to an individual’s current <code>ID50</code>.</p>
+                  <p class="arch-stage-summary">Each step computes saturating transmission pressure <code>I_trans = (I_cmax · I_t) / (K + I_t)</code> and evaluates Hill-sigmoid probabilities for clinical infection <code>P_inf</code> and subclinical exposure <code>P_sce</code>.</p>
                   <div class="arch-io-row">
-                    <span>Input: <code>Stochastic contact</code></span>
-                    <span>Outcome: <code>Illness or sub-clinical hit</code></span>
+                    <span>Clinical: <code>E^a / (ID50^a + E^a)</code></span>
+                    <span>Subclinical: <code>E^a / (SCE50^a + E^a)</code></span>
                   </div>
                 </div>
                 <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
+                  <div class="arch-specs-label">How It Works</div>
                   <ul class="arch-specs-list">
-                    <li>Sub-threshold exposure avoids severe infection</li>
-                    <li>Captures individual heterogeneity naturally</li>
+                    <li>Higher <code>ID50</code> smoothly suppresses clinical infection odds</li>
+                    <li>Sub-threshold doses still register as mild exposures</li>
                   </ul>
                 </div>
               </div>
@@ -453,17 +358,17 @@
             <div class="arch-stage-panel" data-stage="2" hidden>
               <div class="arch-stage-grid">
                 <div>
-                  <p class="arch-stage-summary">Balances upward cross-immunity / exposure increments against gradual natural decay over time—driving the core feedback loop.</p>
+                  <p class="arch-stage-summary">Recovery increments <code>ID50</code> by <code>+I_mf</code>, subclinical hits add <code>+I_sce</code>, and unrelated infections add cross-immunity <code>+I_c</code> (prob. <code>P_c</code>), while unexposed hosts decay by <code>−I_d</code> per step.</p>
                   <div class="arch-io-row">
-                    <span>Upward: <code>Exposure / cross-immunity</code></span>
-                    <span>Downward: <code>Gradual decay</code></span>
+                    <span>Boosts: <code>+I_mf, +I_sce, +I_c</code></span>
+                    <span>Waning: <code>−I_d per quiet step</code></span>
                   </div>
                 </div>
                 <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
+                  <div class="arch-specs-label">How It Works</div>
                   <ul class="arch-specs-list">
-                    <li>Calibrated across wide boost-vs-decay regimes</li>
-                    <li>Produces phase-lagged waves between cases and mean ID50</li>
+                    <li>Balances upward small immunity effects against temporal decay</li>
+                    <li>Produces phase-lagged cycles between cases <code>I(t)</code> and mean <code>ID50</code></li>
                   </ul>
                 </div>
               </div>
@@ -472,17 +377,17 @@
             <div class="arch-stage-panel" data-stage="3" hidden>
               <div class="arch-stage-grid">
                 <div>
-                  <p class="arch-stage-summary">Tracks full population <code>ID50</code> histograms across time steps (<code>t = 0–1,000</code>), resolving subtle 3D binning artifacts.</p>
+                  <p class="arch-stage-summary">Records the evolving population-wide <code>ID50</code> histogram and mean threshold across <code>t = 0–1,000</code> steps—tracking how the low-immunity tail refills between surges.</p>
                   <div class="arch-io-row">
-                    <span>Axis: <code>0–200 EU spectrum</code></span>
-                    <span>Span: <code>t = 0, 200, ..., 1,000</code></span>
+                    <span>Spectrum: <code>0–200+ EU</code></span>
+                    <span>Output: <code>I(t) &amp; Mean ID50(t)</code></span>
                   </div>
                 </div>
                 <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
+                  <div class="arch-specs-label">How It Works</div>
                   <ul class="arch-specs-list">
-                    <li>Reveals low-immunity tail buildup before each wave</li>
-                    <li>Direct diagnostic link between histogram shift and resurgence</li>
+                    <li>Surges push the distribution rightward via boosting</li>
+                    <li>Quiet intervals drift the tail leftward until the next wave ignites</li>
                   </ul>
                 </div>
               </div>
@@ -491,17 +396,17 @@
             <div class="arch-stage-panel" data-stage="4" hidden>
               <div class="arch-stage-grid">
                 <div>
-                  <p class="arch-stage-summary">Sweeping the balance between immunity increment and decay naturally separates trajectories into four qualitatively distinct regimes.</p>
+                  <p class="arch-stage-summary">Varying the balance between small immunity effects and decay <code>I_d</code> separates trajectories into four qualitative regimes without forced lockdown switches.</p>
                   <div class="arch-io-row">
                     <span>Extinction: <code>Rapid &amp; 1-Peak</code></span>
                     <span>Persistence: <code>Endemic &amp; Multi-Wave</code></span>
                   </div>
                 </div>
                 <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
+                  <div class="arch-specs-label">Regime Outcomes</div>
                   <ul class="arch-specs-list">
                     <li>Rapid extinction &amp; single-peak extinction</li>
-                    <li>Endemic persistence &amp; recurring self-sustained waves</li>
+                    <li>Endemic plateau &amp; self-sustained recurring waves</li>
                   </ul>
                 </div>
               </div>
@@ -510,17 +415,17 @@
             <div class="arch-stage-panel" data-stage="5" hidden>
               <div class="arch-stage-grid">
                 <div>
-                  <p class="arch-stage-summary">Compared empirical epidemic peak trends across seven countries alongside collaborators prior to publication in <em>Journal of Biosciences</em>.</p>
+                  <p class="arch-stage-summary">Tests model predictions—dwarf peaks well below classical herd immunity and symmetric rise/fall flank slopes—against empirical OWID country trajectories.</p>
                   <div class="arch-io-row">
-                    <span>Empirical: <code>7-country peak comparison</code></span>
-                    <span>DOI: <code>10.1007/s12038-023-00382-y</code></span>
+                    <span>Published: <code>7-country peaks (J. Biosci. 2024)</code></span>
+                    <span>Extended: <code>6 countries (2020–2024)</code></span>
                   </div>
                 </div>
                 <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
+                  <div class="arch-specs-label">Key Diagnostics</div>
                   <ul class="arch-specs-list">
-                    <li>Tracks multi-wave intervals without policy forcing</li>
-                    <li>Published in Vol. 49, Art. 10 (2024)</li>
+                    <li>Half-max linear regression extracts up/down flank symmetry</li>
+                    <li>Separates intrinsic waning cycles from variant immune escape</li>
                   </ul>
                 </div>
               </div>
