@@ -823,7 +823,7 @@
       }
 
       var depth = 1 - s.z / w;
-      var r = Math.max(0.45, depth * (s.user ? 4.2 : 2.1));
+      var r = Math.max(0.9, depth * (s.user ? 7.0 : 4.2));
       ctx.globalAlpha = Math.min(0.95, 0.18 + depth * 0.82);
       ctx.fillStyle = s.color;
       ctx.beginPath();
