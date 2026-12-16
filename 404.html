@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Redirecting…</title>
+  <script>
+    (function () {
+      var seg = window.location.pathname.replace(/^\/+|\/+$/g, "");
+      var sections = ["about", "projects", "appointments", "toolkit", "publications", "notes", "contact"];
+      if (sections.indexOf(seg) !== -1) {
+        window.location.replace("/?section=" + encodeURIComponent(seg));
+      } else {
+        window.location.replace("/");
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>

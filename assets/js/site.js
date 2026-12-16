@@ -675,13 +675,23 @@
   }
 })();
 
-/* Clean URL bar: smooth-scroll in-page #section links without showing #hash */
+/* Clean path URLs (/about, /projects, /appointments, /toolkit, /publications, /notes, /contact) */
 (function () {
-  function scrollToId(id) {
+  var HOME_SECTIONS = {
+    about: true,
+    projects: true,
+    appointments: true,
+    toolkit: true,
+    publications: true,
+    notes: true,
+    contact: true
+  };
+
+  function scrollToId(id, instant) {
     if (!id) return false;
     var el = document.getElementById(id);
     if (!el) return false;
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduced = instant || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     return true;
   }
@@ -692,21 +702,44 @@
     var href = link.getAttribute("href");
     if (!href || href === "#") return;
     var id = href.slice(1);
-    if (scrollToId(id)) {
+    if (scrollToId(id, false)) {
       e.preventDefault();
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      if (window.history && window.history.pushState) {
+        if (document.body.classList.contains("has-left-rail") && HOME_SECTIONS[id]) {
+          window.history.pushState({ section: id }, "", "/" + id);
+        } else {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
       }
     }
   });
 
-  if (window.location.hash && window.location.hash.length > 1) {
-    var initId = window.location.hash.slice(1);
-    window.addEventListener("load", function () {
-      scrollToId(initId);
+  window.addEventListener("popstate", function () {
+    var seg = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    if (HOME_SECTIONS[seg]) {
+      scrollToId(seg, false);
+    } else if (!seg) {
+      scrollToId("about", false);
+    }
+  });
+
+  window.addEventListener("load", function () {
+    var params = new URLSearchParams(window.location.search);
+    var sec = params.get("section");
+    if (sec && HOME_SECTIONS[sec]) {
+      scrollToId(sec, true);
       if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        window.history.replaceState({ section: sec }, "", "/" + sec);
       }
-    });
-  }
+      return;
+    }
+    if (window.location.hash && window.location.hash.length > 1) {
+      var initId = window.location.hash.slice(1);
+      if (scrollToId(initId, true) && window.history && window.history.replaceState) {
+        if (document.body.classList.contains("has-left-rail") && HOME_SECTIONS[initId]) {
+          window.history.replaceState({ section: initId }, "", "/" + initId);
+        }
+      }
+    }
+  });
 })();
