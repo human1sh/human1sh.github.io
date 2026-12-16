@@ -752,7 +752,7 @@
   canvas.id = "hb-starfield";
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText =
-    "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.42;";
+    "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.78;";
   document.body.insertBefore(canvas, document.body.firstChild);
 
   var ctx = canvas.getContext("2d");
@@ -762,7 +762,7 @@
   var h = 0;
   var cx = 0;
   var cy = 0;
-  var NUM = 260;
+  var NUM = 420;
   var stars = [];
 
   function initStar(s, randomZ) {

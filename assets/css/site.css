@@ -1978,46 +1978,17 @@ html[data-theme="dark"] .project-thumb img {
   }
 }
 
-/* Single seamless sparse Hubble GOODS-S deep-field backdrop across both panels */
+/* Clean deep-space backdrop powered by live 3D radial starfield (#hb-starfield) */
 body.has-left-rail {
   position: relative;
   background: var(--bg);
   overflow-x: clip;
 }
 
-body.has-left-rail::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: url("../bkg.webp?v=20261204g") center / cover no-repeat;
-  /* Light mode renders galaxies in subtle warm bronze ink over paper */
-  filter: invert(1) sepia(1) saturate(1.4) contrast(1.06);
-  opacity: 0.22;
-  pointer-events: none;
-}
-
-html[data-theme="dark"] body.has-left-rail::before {
-  filter: sepia(0.25) contrast(1.04);
-  opacity: 0.84;
-}
-
-/* Unified viewport scrim so sidebar + main + footer switch theme in one atomic frame */
-body.has-left-rail::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: rgba(253, 252, 252, 0.30);
-  pointer-events: none;
-}
-
-html[data-theme="dark"] body.has-left-rail::after {
-  background: rgba(9, 9, 11, 0.30);
-}
-
 body.has-left-rail main,
 body.has-left-rail .site-footer {
+  position: relative;
+  z-index: 1;
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
