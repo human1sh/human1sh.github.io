@@ -241,9 +241,10 @@ html[data-theme="dark"] .site-header.is-stuck {
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
-  padding-block: 6px;
-  border-bottom: 2px solid transparent;
-  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background 160ms var(--ease-out);
 }
 
 .site-nav a:hover,
@@ -253,7 +254,8 @@ html[data-theme="dark"] .site-header.is-stuck {
 
 .site-nav a.is-active {
   color: var(--primary);
-  border-bottom-color: var(--primary);
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
   font-weight: 600;
 }
 

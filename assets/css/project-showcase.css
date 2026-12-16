@@ -57,7 +57,7 @@ body.project-showcase .wrap {
   margin-inline: auto;
 }
 
-/* 1. Sticky Top Bar (Project brand on left, section links on right) */
+/* 1. Sticky Top Bar (Exact alignment & golden active pill shared with site.css) */
 body.project-showcase .site-header {
   position: sticky;
   top: 0;
@@ -69,46 +69,14 @@ body.project-showcase .site-header {
 }
 
 body.project-showcase .site-header .header-bar.wrap {
-  min-height: 70px;
-  padding-inline: 0;
-  gap: 20px;
-}
-
-body.project-showcase .site-header .identity {
-  width: auto;
-  padding: 0;
-  font-size: clamp(16px, 1.4vw, 20px);
-  font-weight: 600;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-body.project-showcase .site-header .identity-mark {
-  font-size: 13px;
-  padding: 4px 10px;
-}
-
-body.project-showcase .site-header .nav-right {
-  flex: 1;
-  padding-left: 0;
-  justify-content: flex-end;
-  gap: 14px;
-}
-
-body.project-showcase .site-header .site-nav {
-  flex: 0 1 auto;
+  width: 100%;
   max-width: none;
-  min-width: 0;
-  gap: clamp(10px, 1.35vw, 22px);
+  min-height: 62px;
 }
 
 body.project-showcase .site-header .site-nav a {
   font-size: clamp(13.5px, 1.56vw, 22.5px);
-  padding: 6px 8px;
-  border-bottom: none;
+  padding: 6px 10px;
   border: 1px solid transparent;
   border-radius: 6px;
 }
