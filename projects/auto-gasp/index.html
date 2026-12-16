@@ -554,15 +554,8 @@
               <button class="ag-pill-btn" type="button" data-sersic-preset="relic" aria-pressed="false">Compact Relic</button>
               <button class="ag-pill-btn" type="button" data-sersic-preset="disk" aria-pressed="false">Exponential Disk</button>
             </div>
-          </div>
 
-          <div class="ag-playback-row">
-            <div class="ag-legend-strip">
-              <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#ededef;"></span>MAIN (Observation + Sky Noise)</span>
-              <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#d08f39;"></span>MODEL (2D &amp; 1D Trial Sérsic)</span>
-              <span class="ag-legend-dot"><span class="ag-legend-line" style="background:#34d399;"></span>RESIDUAL (Flat = Converged)</span>
-            </div>
-            <div class="ag-btn-group">
+            <div class="ag-btn-group" role="group" aria-label="Solver controls">
               <button class="ag-pill-btn is-active" type="button" data-sersic-autofit>Auto-Fit Solver: ON</button>
               <button class="ag-pill-btn ag-pill-btn--action" type="button" data-sersic-misfit>Reset Misfit</button>
             </div>
