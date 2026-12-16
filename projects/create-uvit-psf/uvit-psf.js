@@ -56,7 +56,10 @@
       let alpha = PRESETS.star0.alpha;
       let beta = PRESETS.star0.beta;
       let ie0 = PRESETS.star0.ie0;
-      let sweepR = 1.0;
+      const prefersReduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let sweepR = prefersReduced ? 6.5 : 1.0;
       let sweepDir = 1;
       let lastTs = performance.now();
       let isVisible = true;
@@ -276,6 +279,10 @@
             b.classList.toggle("is-active", act);
             b.setAttribute("aria-pressed", String(act));
           });
+          draw2DStar(g2Ctx, false);
+          draw1DProfile(g1Ctx, false);
+          draw2DStar(m2Ctx, true);
+          draw1DProfile(m1Ctx, true);
           updateBanner();
           emit(`uvit-primer-${btn.dataset.psfPreset}`);
         });
@@ -290,6 +297,10 @@
           b.classList.remove("is-active");
           b.setAttribute("aria-pressed", "false");
         });
+        draw2DStar(g2Ctx, false);
+        draw1DProfile(g1Ctx, false);
+        draw2DStar(m2Ctx, true);
+        draw1DProfile(m1Ctx, true);
         updateBanner();
       };
       if (alphaSlider) alphaSlider.addEventListener("input", onSlider);
@@ -308,7 +319,7 @@
       function loopPrimer(now) {
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
         lastTs = now;
-        if (isVisible) {
+        if (isVisible && !prefersReduced) {
           sweepR += sweepDir * dt * 2.4;
           if (sweepR >= 13.0) { sweepR = 13.0; sweepDir = -1; }
           if (sweepR <= 0.8) { sweepR = 0.8; sweepDir = 1; }
@@ -322,8 +333,12 @@
       }
 
       syncSliders();
+      draw2DStar(g2Ctx, false);
+      draw1DProfile(g1Ctx, false);
+      draw2DStar(m2Ctx, true);
+      draw1DProfile(m1Ctx, true);
       updateBanner();
-      requestAnimationFrame(loopPrimer);
+      if (!prefersReduced) requestAnimationFrame(loopPrimer);
     }
   }
 
@@ -367,9 +382,12 @@
       let fwhmA = PRESETS.uvit_decals.a; // UVIT (blue/cyan)
       let fwhmB = PRESETS.uvit_decals.b; // Optical (copper/amber)
       let targetFwhm = PRESETS.uvit_decals.target;
-      let sweepR = 1.5;
+      const prefersReduced2 =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let sweepR = prefersReduced2 ? 5.0 : 1.5;
       let sweepDir = 1;
-      let running = true;
+      let running = !prefersReduced2;
       let isVisible = true;
       let lastTs = performance.now();
 

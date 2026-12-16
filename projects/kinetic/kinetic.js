@@ -129,10 +129,13 @@
         }
       };
 
+      const prefersReduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let curGal = "quenched";
       let stepFrac = 1.0; // unrolling progress 0..1 (steps 1..12)
       let nuvWeight = 0.95; // NUV suppression weight (0..1)
-      let autoPlay = true;
+      let autoPlay = !prefersReduced;
       let lastTs = performance.now();
       let isVisible = true;
       let lastKey = "";
@@ -600,6 +603,7 @@
     const prevBtn = realRoot.querySelector("[data-real-prev]");
     const playBtn = realRoot.querySelector("[data-real-play]");
     const nextBtn = realRoot.querySelector("[data-real-next]");
+    const wipeBtn = realRoot.querySelector("[data-real-wipe]");
     const stepSlider = realRoot.querySelector("[data-real-step]");
     const stepValEl = realRoot.querySelector("[data-real-step-val]");
 
@@ -654,10 +658,16 @@
       const offB = makeOff();
       const offK = makeOff();
 
+      const prefersReducedReal =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let galaxies = [];
       let curIdx = 0;
-      let stepPos = 0.0; // continuous 0..4 index mapping Steps [0, 3, 6, 9, 12]
-      let playing = true;
+      let stepPos = prefersReducedReal ? 4.0 : 0.0; // continuous 0..4 index mapping Steps [0, 3, 6, 9, 12]
+      let playing = !prefersReducedReal;
+      let wipeMode = false;
+      let wipeFrac = 0.5;
+      let wipeDragging = false;
       let isVisible = true;
       let lastTs = performance.now();
       let holdTimer = 0;
@@ -718,6 +728,73 @@
         ctx.fillText(footerText, CW / 2, oy + size + 16);
       }
 
+      function blitWipeStamp(ctx, offBefore, offAfter, frac, footerText) {
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.fillStyle = "#08070d";
+        ctx.fillRect(0, 0, CW, CH);
+        const pad = 16;
+        const size = Math.min(CW - 2 * pad, CH - 34);
+        const ox = (CW - size) / 2;
+        const oy = 10;
+        const splitX = ox + size * frac;
+
+        ctx.imageSmoothingEnabled = true;
+
+        // Left of handle: Blurry GALEX Before
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(ox, oy, Math.max(0, splitX - ox), size);
+        ctx.clip();
+        ctx.drawImage(offBefore.oc, ox, oy, size, size);
+        ctx.restore();
+
+        // Right of handle: Live KINETIC Restoration
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(splitX, oy, Math.max(0, ox + size - splitX), size);
+        ctx.clip();
+        ctx.drawImage(offAfter.oc, ox, oy, size, size);
+        ctx.restore();
+
+        // Outer frame + divider hairline + knob
+        ctx.strokeStyle = "#26262c";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(ox, oy, size, size);
+
+        ctx.strokeStyle = "#e5a855";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(splitX, oy);
+        ctx.lineTo(splitX, oy + size);
+        ctx.stroke();
+
+        ctx.fillStyle = "#e5a855";
+        ctx.beginPath();
+        ctx.arc(splitX, oy + size / 2, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#09090d";
+        ctx.font = "700 8px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("↔", splitX, oy + size / 2 + 2.8);
+
+        // Micro side tags inside wipe box
+        ctx.font = "600 8.5px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "rgba(9, 9, 13, 0.78)";
+        ctx.fillRect(ox + 5, oy + 5, 58, 15);
+        ctx.fillRect(ox + size - 57, oy + 5, 52, 15);
+        ctx.fillStyle = "#fca5a5";
+        ctx.textAlign = "left";
+        ctx.fillText("4.2\" BLUR", ox + 9, oy + 15);
+        ctx.fillStyle = "#34d399";
+        ctx.textAlign = "right";
+        ctx.fillText("KINETIC", ox + size - 9, oy + 15);
+
+        ctx.fillStyle = "#9b9ba5";
+        ctx.font = "500 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(footerText, CW / 2, oy + size + 16);
+      }
+
       function renderReal() {
         const g = galaxies[curIdx];
         if (!g) return;
@@ -727,15 +804,25 @@
 
         blitStamp(sCtx, offS, "SDSS Optical Guide (1.3\" Crisp)");
         blitStamp(bCtx, offB, "GALEX UV Before (4.2\" Fuzzy)");
-        blitStamp(
-          kCtx,
-          offK,
-          realStep === 0
-            ? "Step 0/12 · Raw GALEX Blur"
-            : realStep === 12
-            ? "Step 12/12 · KINETIC Restored"
-            : `Step ${realStep}/12 · Deconvolving…`
-        );
+        if (wipeMode) {
+          blitWipeStamp(
+            kCtx,
+            offB,
+            offK,
+            wipeFrac,
+            `Wipe (${Math.round(wipeFrac * 100)}%) · Blurry vs. Step ${realStep}/12`
+          );
+        } else {
+          blitStamp(
+            kCtx,
+            offK,
+            realStep === 0
+              ? "Step 0/12 · Raw GALEX Blur"
+              : realStep === 12
+              ? "Step 12/12 · KINETIC Restored"
+              : `Step ${realStep}/12 · Deconvolving…`
+          );
+        }
 
         if (stepSlider) stepSlider.value = String(realStep);
         if (stepValEl) stepValEl.textContent = `Step ${realStep} / 12`;
@@ -761,10 +848,13 @@
         if (!g) return;
         paintSDSS(offS, g.sdss);
         paintMagmaInterpolated(offB, g.steps, 0);
-        stepPos = 0.0;
+        stepPos = prefersReducedReal ? 4.0 : 0.0;
         holdTimer = 0;
-        playing = true;
-        if (playBtn) { playBtn.classList.add("is-active"); playBtn.textContent = "Pause"; }
+        playing = !prefersReducedReal;
+        if (playBtn) {
+          playBtn.classList.toggle("is-active", playing);
+          playBtn.textContent = playing ? "Pause" : "Play";
+        }
         renderReal();
       }
 
@@ -811,6 +901,56 @@
           renderReal();
         });
       }
+
+      if (wipeBtn) {
+        wipeBtn.addEventListener("click", () => {
+          wipeMode = !wipeMode;
+          wipeBtn.classList.toggle("is-active", wipeMode);
+          wipeBtn.setAttribute("aria-pressed", String(wipeMode));
+          kinCanvas.classList.toggle("kn-canvas--wipe", wipeMode);
+          renderReal();
+          emit(`kinetic-wipe-${wipeMode ? "on" : "off"}`);
+        });
+      }
+
+      const updateWipePointer = (clientX) => {
+        const rect = kinCanvas.getBoundingClientRect();
+        const pad = 16;
+        const size = Math.min(CW - 2 * pad, CH - 34);
+        const ox = (CW - size) / 2;
+        const localX = ((clientX - rect.left) / rect.width) * CW;
+        wipeFrac = Math.max(0.06, Math.min(0.94, (localX - ox) / size));
+        if (!wipeMode) {
+          wipeMode = true;
+          if (wipeBtn) { wipeBtn.classList.add("is-active"); wipeBtn.setAttribute("aria-pressed", "true"); }
+          kinCanvas.classList.add("kn-canvas--wipe");
+        }
+        renderReal();
+      };
+
+      kinCanvas.addEventListener("pointerdown", (e) => {
+        wipeDragging = true;
+        kinCanvas.setPointerCapture(e.pointerId);
+        updateWipePointer(e.clientX);
+      });
+      kinCanvas.addEventListener("pointermove", (e) => {
+        if (!wipeDragging) return;
+        updateWipePointer(e.clientX);
+      });
+      kinCanvas.addEventListener("pointerup", () => { wipeDragging = false; });
+      kinCanvas.addEventListener("pointercancel", () => { wipeDragging = false; });
+
+      // ArrowLeft / ArrowRight step navigation when focused inside player controls or restoration canvas
+      realRoot.addEventListener("keydown", (e) => {
+        if (e.target === stepSlider) return; // range input handles arrows natively
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          if (prevBtn) prevBtn.click();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          if (nextBtn) nextBtn.click();
+        }
+      });
 
       if (stepSlider) {
         stepSlider.addEventListener("input", () => {

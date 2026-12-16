@@ -333,10 +333,13 @@
         btn.addEventListener("click", () => {
           const cfg = PRESETS[btn.dataset.coregPreset];
           if (!cfg) return;
+          const prefersReduced =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           rawDx = cfg.dx;
           rawDy = cfg.dy;
-          alignProgress = 0.0;
-          autoFft = true;
+          alignProgress = prefersReduced ? 1.0 : 0.0;
+          autoFft = !prefersReduced;
           if (fftBtn) { fftBtn.classList.add("is-active"); fftBtn.textContent = "Re-Run 2D FFT Snap"; }
           syncSliders();
           presetBtns.forEach((b) => {
@@ -351,8 +354,11 @@
 
       if (fftBtn) {
         fftBtn.addEventListener("click", () => {
-          alignProgress = 0.0;
-          autoFft = true;
+          const prefersReduced =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          alignProgress = prefersReduced ? 1.0 : 0.0;
+          autoFft = !prefersReduced;
           renderCoreg();
           emit("vistar-fft-resnap");
         });

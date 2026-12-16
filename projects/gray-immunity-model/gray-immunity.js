@@ -60,7 +60,10 @@
       const graySCtx = setupHiDPICanvas(grayStageCanvas, SW, SH);
       const grayGCtx = setupHiDPICanvas(graySparkCanvas, GW, GH);
 
-      let autoStream = true;
+      const prefersReduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let autoStream = !prefersReduced;
       let decayPerSec = Number(decaySlider ? decaySlider.value : 5);
       let mildBoost = Number(boostSlider ? boostSlider.value : 18);
       let autoTimer = 0.7;
@@ -569,7 +572,10 @@
       let crossBoost = PRESETS.waves.boost;
       let initMean = PRESETS.waves.initMean;
 
-      let running = true;
+      const prefersReducedPop =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let running = !prefersReducedPop;
       let simSpeed = 1;
       let stepCount = 0;
       let isVisible = true;

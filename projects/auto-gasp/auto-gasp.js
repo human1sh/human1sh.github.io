@@ -68,9 +68,12 @@
       const TRUE_RE = 2.83;
       const TRUE_N = 2.67;
       const PXS = 0.396;
+      const prefersReduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let neighborFlux = PRESETS.companion.flux;
       let sepPx = PRESETS.companion.sep;
-      let sweepR = 1.2;
+      let sweepR = prefersReduced ? 8.4 : 1.2;
       let sweepDir = 1;
       let lastTs = performance.now();
       let isVisible = true;
@@ -318,6 +321,10 @@
             b.classList.toggle("is-active", act);
             b.setAttribute("aria-pressed", String(act));
           });
+          draw2DCutout(r2Ctx, false);
+          draw1DProfile(r1Ctx, false);
+          draw2DCutout(c2Ctx, true);
+          draw1DProfile(c1Ctx, true);
           updateBanner();
           emit(`autogasp-mask-${btn.dataset.maskPreset}`);
         });
@@ -331,6 +338,10 @@
           b.classList.remove("is-active");
           b.setAttribute("aria-pressed", "false");
         });
+        draw2DCutout(r2Ctx, false);
+        draw1DProfile(r1Ctx, false);
+        draw2DCutout(c2Ctx, true);
+        draw1DProfile(c1Ctx, true);
         updateBanner();
       };
       if (fluxSlider) fluxSlider.addEventListener("input", onSlider);
@@ -348,7 +359,7 @@
       function loopMask(now) {
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
         lastTs = now;
-        if (isVisible) {
+        if (isVisible && !prefersReduced) {
           sweepR += sweepDir * dt * 2.1;
           if (sweepR >= 11.8) { sweepR = 11.8; sweepDir = -1; }
           if (sweepR <= 1.0) { sweepR = 1.0; sweepDir = 1; }
@@ -362,8 +373,12 @@
       }
 
       syncSliders();
+      draw2DCutout(r2Ctx, false);
+      draw1DProfile(r1Ctx, false);
+      draw2DCutout(c2Ctx, true);
+      draw1DProfile(c1Ctx, true);
       updateBanner();
-      requestAnimationFrame(loopMask);
+      if (!prefersReduced) requestAnimationFrame(loopMask);
     }
   }
 
@@ -421,11 +436,14 @@
         disk: { label: "Exponential Disk", re: 4.10, n: 1.05, q: 0.56 }
       };
 
+      const prefersReduced2 =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let target = { ...PRESETS.sample };
-      let trialRe = 4.40;
-      let trialN = 1.40;
-      let trialQ = 0.56;
-      let autoFitting = true;
+      let trialRe = prefersReduced2 ? PRESETS.sample.re : 4.40;
+      let trialN = prefersReduced2 ? PRESETS.sample.n : 1.40;
+      let trialQ = prefersReduced2 ? PRESETS.sample.q : 0.56;
+      let autoFitting = !prefersReduced2;
       let isVisible = true;
       let lastTs = performance.now();
       let lastUiKey = "";

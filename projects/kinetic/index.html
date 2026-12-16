@@ -16,11 +16,11 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
-  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
-  <link rel="stylesheet" href="./kinetic.css?v=20261216d" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216s" />
+  <link rel="stylesheet" href="./kinetic.css?v=20261216e" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
-  <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
-  <script defer src="./kinetic.js?v=20261216c"></script>
+  <script defer src="../../assets/js/project-showcase.js?v=20261216t"></script>
+  <script defer src="./kinetic.js?v=20261216d"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
@@ -602,9 +602,12 @@
             <div class="kn-canvas-box kn-col--ours">
               <div class="kn-canvas-header">
                 <span class="kn-canvas-title">Live KINETIC Restoration</span>
-                <span class="kn-canvas-stat" data-real-kin-stat>Sharpening 0/12</span>
+                <span class="kn-canvas-stat-group">
+                  <button class="kn-mini-pill" type="button" data-real-wipe aria-pressed="false" title="Toggle interactive blurry vs restored wipe divider">Split Wipe</button>
+                  <span class="kn-canvas-stat" data-real-kin-stat>Sharpening 0/12</span>
+                </span>
               </div>
-              <canvas class="kn-canvas" data-real-kin width="280" height="232" aria-label="Animated KINETIC restored high-resolution ultraviolet image sharpening step by step"></canvas>
+              <canvas class="kn-canvas" data-real-kin tabindex="0" width="280" height="232" aria-label="Animated KINETIC restored high-resolution ultraviolet image; click or drag to wipe against blurry GALEX input"></canvas>
             </div>
           </div>
 

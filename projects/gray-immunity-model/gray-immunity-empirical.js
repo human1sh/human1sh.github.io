@@ -96,7 +96,10 @@
   let dataset = null;
   let currentCountry = "India";
   let currentMode = "variant"; // "variant" | "stationary" | "custom"
-  let running = true;
+  const prefersReduced =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let running = !prefersReduced;
   let simSpeed = 1;
   let isVisible = true;
   let lastTs = performance.now();

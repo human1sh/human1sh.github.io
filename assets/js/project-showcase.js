@@ -1,4 +1,9 @@
 (() => {
+  const reducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.__hbReducedMotion = reducedMotion;
+
   const pageSlug =
     window.location.pathname
       .replace(/\/index\.html$/, "/")
@@ -10,6 +15,31 @@
       window.goatcounter.count({ path: `evt/${name}`, title: name, event: true });
     }
   };
+
+  // 0. Floating Quick Scroll-to-Top Pill on Showcase Pages
+  if (document.body.classList.contains("project-showcase")) {
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "showcase-top-btn";
+    topBtn.setAttribute("aria-label", "Scroll back to top");
+    topBtn.setAttribute("aria-hidden", "true");
+    topBtn.textContent = "↑ Top";
+    document.body.appendChild(topBtn);
+
+    const syncTopBtn = () => {
+      const show = window.scrollY > 520;
+      topBtn.classList.toggle("is-visible", show);
+      topBtn.setAttribute("aria-hidden", String(!show));
+      topBtn.tabIndex = show ? 0 : -1;
+    };
+
+    window.addEventListener("scroll", syncTopBtn, { passive: true });
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      emit(`top-${pageSlug}`);
+    });
+    syncTopBtn();
+  }
 
   // 1. Interactive Architecture Node Explorer (supports clicks and arrow keys)
   document.querySelectorAll("[data-arch-flow]").forEach((container) => {
