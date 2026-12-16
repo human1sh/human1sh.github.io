@@ -759,4 +759,373 @@
       updateAudit();
     }
   }
+
+  /* ==========================================================================
+     WIDGET 3: Individual 281-Basin Swath Map & Lake Audit Inspector
+     ========================================================================== */
+  const lakeRoot = document.querySelector("[data-lake-explorer]");
+  if (lakeRoot) {
+    const mapCanvas = lakeRoot.querySelector("[data-lake-map]");
+    const polyCanvas = lakeRoot.querySelector("[data-lake-poly]");
+    const listWrap = lakeRoot.querySelector("[data-lake-list]");
+    const mapStatEl = lakeRoot.querySelector("[data-lake-map-stat]");
+    const listStatEl = lakeRoot.querySelector("[data-lake-list-stat]");
+    const statusEl = lakeRoot.querySelector("[data-lake-status]");
+    const filterBtns = Array.from(lakeRoot.querySelectorAll("[data-lake-filter]"));
+    const sortBtns = Array.from(lakeRoot.querySelectorAll("[data-lake-sort]"));
+    const searchInput = lakeRoot.querySelector("[data-lake-search]");
+
+    const mId = lakeRoot.querySelector("[data-lake-id]");
+    const mTile = lakeRoot.querySelector("[data-lake-tile]");
+    const mFill = lakeRoot.querySelector("[data-lake-fill]");
+    const mArea = lakeRoot.querySelector("[data-lake-area]");
+    const mSpec = lakeRoot.querySelector("[data-lake-spec]");
+    const mGps = lakeRoot.querySelector("[data-lake-gps]");
+
+    if (mapCanvas && polyCanvas && listWrap) {
+      const WM = 500, HM = 360;
+      const WP = 164, HP = 146;
+      const mCtx = setupHiDPICanvas(mapCanvas, WM, HM);
+      const pCtx = setupHiDPICanvas(polyCanvas, WP, HP);
+
+      let allLakes = [];
+      let filtered = [];
+      let selectedId = 740100696; // Priority #1 critical tank by default, or first match
+      let statusFilter = "all";
+      let sortMode = "area";
+      let query = "";
+
+      const COLOR = {
+        ACTIVE_FILLED: "#22d3ee",
+        PARTIAL_STRESSED: "#e5a855",
+        DRY_OR_SILTED: "#f87171"
+      };
+      const BADGE = {
+        ACTIVE_FILLED: { cls: "vs-lake-badge--active", text: "Active" },
+        PARTIAL_STRESSED: { cls: "vs-lake-badge--partial", text: "Partial" },
+        DRY_OR_SILTED: { cls: "vs-lake-badge--dry", text: "Dry <15%" }
+      };
+
+      const LON_MIN = 83.278, LON_MAX = 83.458;
+      const LAT_MIN = 17.984, LAT_MAX = 18.172;
+      const padL = 42, padR = 16, padT = 26, padB = 34;
+      const pw = WM - padL - padR;
+      const ph = HM - padT - padB;
+
+      const xForLon = (lon) => padL + ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * pw;
+      const yForLat = (lat) => padT + ph - ((lat - LAT_MIN) / (LAT_MAX - LAT_MIN)) * ph;
+
+      function applyFilterSort() {
+        const q = query.trim().toLowerCase();
+        filtered = allLakes.filter((l) => {
+          if (statusFilter !== "all" && l.status !== statusFilter) return false;
+          if (q) {
+            return String(l.id).includes(q) || l.tile.toLowerCase().includes(q) || l.split.includes(q);
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sortMode === "driest") return a.fill - b.fill || b.area - a.area;
+          if (sortMode === "wettest") return b.fill - a.fill || b.area - a.area;
+          return b.area - a.area;
+        });
+
+        if (!filtered.some((l) => l.id === selectedId)) {
+          selectedId = filtered.length ? filtered[0].id : null;
+        }
+      }
+
+      function drawMap() {
+        mCtx.clearRect(0, 0, WM, HM);
+        mCtx.fillStyle = "#08090c";
+        mCtx.fillRect(0, 0, WM, HM);
+
+        // Cartosat-3 tilted swath footprint hint
+        mCtx.save();
+        mCtx.strokeStyle = "#20222a";
+        mCtx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach((f) => {
+          const x = padL + pw * f;
+          const y = padT + ph * f;
+          mCtx.beginPath(); mCtx.moveTo(x, padT); mCtx.lineTo(x, padT + ph); mCtx.stroke();
+          mCtx.beginPath(); mCtx.moveTo(padL, y); mCtx.lineTo(padL + pw, y); mCtx.stroke();
+        });
+        mCtx.strokeStyle = "#2c2e38";
+        mCtx.strokeRect(padL, padT, pw, ph);
+        mCtx.restore();
+
+        // Draw non-selected lakes first, selected last
+        let selectedLake = null;
+        allLakes.forEach((l) => {
+          if (l.id === selectedId) {
+            selectedLake = l;
+            return;
+          }
+          const inFilter = filtered.includes(l);
+          const x = xForLon(l.lon);
+          const y = yForLat(l.lat);
+          const r = Math.max(2.6, Math.min(10.5, 2.2 + Math.sqrt(l.area) * 2.4));
+          mCtx.fillStyle = COLOR[l.status] || "#9b9ba5";
+          mCtx.globalAlpha = inFilter ? 0.82 : 0.14;
+          mCtx.beginPath();
+          mCtx.arc(x, y, r, 0, Math.PI * 2);
+          mCtx.fill();
+        });
+        mCtx.globalAlpha = 1.0;
+
+        if (selectedLake) {
+          const sx = xForLon(selectedLake.lon);
+          const sy = yForLat(selectedLake.lat);
+          const sr = Math.max(5.5, Math.min(13, 3.2 + Math.sqrt(selectedLake.area) * 2.7));
+
+          mCtx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+          mCtx.lineWidth = 1;
+          mCtx.setLineDash([3, 3]);
+          mCtx.beginPath();
+          mCtx.moveTo(sx, padT); mCtx.lineTo(sx, padT + ph);
+          mCtx.moveTo(padL, sy); mCtx.lineTo(padL + pw, sy);
+          mCtx.stroke();
+          mCtx.setLineDash([]);
+
+          mCtx.fillStyle = COLOR[selectedLake.status] || "#e5a855";
+          mCtx.strokeStyle = "#ffffff";
+          mCtx.lineWidth = 2.2;
+          mCtx.beginPath();
+          mCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+          mCtx.fill();
+          mCtx.stroke();
+
+          mCtx.fillStyle = "#ffffff";
+          mCtx.font = "600 10px 'JetBrains Mono', monospace";
+          mCtx.textAlign = sx > WM * 0.68 ? "right" : "left";
+          mCtx.fillText(`OSM ${selectedLake.id}`, sx + (sx > WM * 0.68 ? -sr - 6 : sr + 6), sy - 4);
+        }
+
+        // Map coordinate labels
+        mCtx.fillStyle = "#9b9ba5";
+        mCtx.font = "500 9.5px 'JetBrains Mono', monospace";
+        mCtx.textAlign = "center";
+        [83.30, 83.35, 83.40, 83.45].forEach((ln) => {
+          mCtx.fillText(`${ln.toFixed(2)}°E`, xForLon(ln), HM - 10);
+        });
+        mCtx.textAlign = "right";
+        [18.00, 18.06, 18.12, 18.16].forEach((lt) => {
+          mCtx.fillText(`${lt.toFixed(2)}°`, padL - 5, yForLat(lt) + 3);
+        });
+        mCtx.textAlign = "left";
+        mCtx.fillStyle = "#d08f39";
+        mCtx.fillText("Click any lake on swath map", padL + 6, 16);
+        mCtx.textAlign = "right";
+        mCtx.fillStyle = "#9b9ba5";
+        mCtx.fillText(`Showing ${filtered.length} / ${allLakes.length} lakes`, WM - padR, 16);
+      }
+
+      function drawSelectedPolygon(lake) {
+        pCtx.clearRect(0, 0, WP, HP);
+        pCtx.fillStyle = "#08090c";
+        pCtx.fillRect(0, 0, WP, HP);
+        if (!lake) return;
+
+        const cx = WP / 2;
+        const cy = HP / 2 - 4;
+        const scale = Math.min(WP, HP) * 0.68;
+
+        const tracePoly = () => {
+          pCtx.beginPath();
+          if (lake.poly && lake.poly.length >= 3) {
+            lake.poly.forEach(([px, py], idx) => {
+              const x = cx + px * scale;
+              const y = cy + py * scale;
+              if (idx === 0) pCtx.moveTo(x, y);
+              else pCtx.lineTo(x, y);
+            });
+            pCtx.closePath();
+          } else {
+            pCtx.ellipse(cx, cy, scale * 0.36, scale * 0.28, 0, 0, Math.PI * 2);
+          }
+        };
+
+        // Dry/vegetated basin fill clipped to true polygon outline
+        pCtx.save();
+        tracePoly();
+        pCtx.clip();
+        pCtx.fillStyle = lake.ndvi >= 0.18 ? "rgba(229, 168, 85, 0.36)" : "rgba(248, 113, 113, 0.34)";
+        pCtx.fillRect(0, 0, WP, HP);
+
+        // Open-water fill fraction rising proportionally from bottom of basin silhouette
+        const waterRatio = Math.max(0, Math.min(1, lake.fill / 100));
+        const boxTop = cy - scale * 0.5;
+        const boxH = scale;
+        const waterTop = boxTop + boxH * (1 - waterRatio);
+        pCtx.fillStyle = "rgba(34, 211, 238, 0.72)";
+        pCtx.fillRect(0, waterTop, WP, HP - waterTop);
+        pCtx.restore();
+
+        // Outer OSM boundary outline
+        pCtx.strokeStyle = COLOR[lake.status] || "#ededef";
+        pCtx.lineWidth = 2;
+        tracePoly();
+        pCtx.stroke();
+
+        pCtx.fillStyle = "#9b9ba5";
+        pCtx.font = "600 9.5px 'JetBrains Mono', monospace";
+        pCtx.textAlign = "center";
+        pCtx.fillText(`True OSM Polygon · ${lake.fill.toFixed(1)}% Full`, WP / 2, HP - 8);
+      }
+
+      function renderDetails(lake) {
+        if (!lake) return;
+        if (mId) mId.textContent = `OSM ${lake.id}`;
+        if (mTile) mTile.textContent = `${lake.tile} (${lake.split})`;
+        if (mFill) {
+          mFill.textContent = `${lake.fill.toFixed(1)}% (${BADGE[lake.status]?.text || lake.status})`;
+          mFill.style.color = COLOR[lake.status] || "var(--ink)";
+        }
+        if (mArea) mArea.textContent = `${lake.water.toFixed(2)} / ${lake.area.toFixed(2)} ha`;
+        if (mSpec) mSpec.textContent = `${lake.ndwi.toFixed(3)} / ${lake.ndvi.toFixed(3)}`;
+        if (mGps) mGps.textContent = `${lake.lat.toFixed(4)}°N, ${lake.lon.toFixed(4)}°E`;
+
+        if (mapStatEl) mapStatEl.textContent = `Selected: OSM ${lake.id}`;
+        if (listStatEl) listStatEl.textContent = `${filtered.length} matching basins`;
+
+        if (statusEl) {
+          const cond =
+            lake.status === "ACTIVE_FILLED"
+              ? "well-filled post-monsoon open-water storage."
+              : lake.status === "PARTIAL_STRESSED"
+              ? "partially depleted water storage — monitor inflow channels."
+              : lake.ndvi >= 0.20
+              ? "heavy aquatic weed or vegetation cover across dry bed — inspect & desilt."
+              : "dry/silted basin floor needing field verification.";
+
+          const l1 = `<span class="vs-status-line"><strong>Selected Asset:</strong> <code>OSM ${lake.id}</code> (tile <code>${lake.tile}</code>, <code>${lake.split}</code> split) at <strong>${lake.lat.toFixed(5)}°N, ${lake.lon.toFixed(5)}°E</strong>.</span>`;
+          const l2 = `<span class="vs-status-line"><strong>Measured Storage:</strong> Holds <strong>${lake.water.toFixed(3)} ha</strong> of open water out of <strong>${lake.area.toFixed(3)} ha</strong> registered area (<strong>${lake.fill.toFixed(1)}% full</strong>).</span>`;
+          const l3 = `<span class="vs-status-line"><strong>Spectral Reading:</strong> Mean ${tex("\\mathrm{NDWI}")} = <strong>${lake.ndwi.toFixed(3)}</strong>, ${tex("\\mathrm{NDVI}")} = <strong>${lake.ndvi.toFixed(3)}</strong> — ${cond}</span>`;
+          statusEl.innerHTML = `${l1}${l2}${l3}`;
+        }
+      }
+
+      function renderList() {
+        listWrap.innerHTML = "";
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.style.cssText = "padding:14px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;";
+          empty.textContent = "No matching lakes found.";
+          listWrap.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((l) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vs-lake-row" + (l.id === selectedId ? " is-selected" : "");
+          btn.dataset.lakeRowId = String(l.id);
+          const b = BADGE[l.status] || { cls: "vs-lake-badge--active", text: l.status };
+          btn.innerHTML = `
+            <span>OSM ${l.id}</span>
+            <span>${l.area.toFixed(2)} ha</span>
+            <span>${l.fill.toFixed(1)}%</span>
+            <span>NDWI ${l.ndwi.toFixed(2)}</span>
+            <span class="vs-lake-badge ${b.cls}">${b.text}</span>
+          `;
+          btn.addEventListener("click", () => {
+            selectedId = l.id;
+            updateExplorerView();
+            emit(`vistar-lake-select-${l.id}`);
+          });
+          frag.appendChild(btn);
+        });
+        listWrap.appendChild(frag);
+      }
+
+      function updateExplorerView() {
+        const lake = filtered.find((l) => l.id === selectedId) || filtered[0] || allLakes[0];
+        if (lake) selectedId = lake.id;
+        drawMap();
+        drawSelectedPolygon(lake);
+        renderDetails(lake);
+        listWrap.querySelectorAll(".vs-lake-row").forEach((row) => {
+          row.classList.toggle("is-selected", row.dataset.lakeRowId === String(selectedId));
+        });
+      }
+
+      mapCanvas.addEventListener("click", (e) => {
+        if (!filtered.length) return;
+        const rect = mapCanvas.getBoundingClientRect();
+        const scaleX = WM / rect.width;
+        const scaleY = HM / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+        let best = null, bestD = 26 * 26;
+        filtered.forEach((l) => {
+          const dx = xForLon(l.lon) - mx;
+          const dy = yForLat(l.lat) - my;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < bestD) {
+            bestD = d2;
+            best = l;
+          }
+        });
+        if (best) {
+          selectedId = best.id;
+          updateExplorerView();
+          const row = listWrap.querySelector(`[data-lake-row-id="${best.id}"]`);
+          if (row) row.scrollIntoView({ block: "nearest" });
+          emit(`vistar-map-pick-${best.id}`);
+        }
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          statusFilter = btn.dataset.lakeFilter || "all";
+          filterBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle("is-active", act);
+            b.setAttribute("aria-pressed", String(act));
+          });
+          applyFilterSort();
+          renderList();
+          updateExplorerView();
+          emit(`vistar-lake-filter-${statusFilter}`);
+        });
+      });
+
+      sortBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sortMode = btn.dataset.lakeSort || "area";
+          sortBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle("is-active", act);
+            b.setAttribute("aria-pressed", String(act));
+          });
+          applyFilterSort();
+          renderList();
+          updateExplorerView();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          query = searchInput.value;
+          applyFilterSort();
+          renderList();
+          updateExplorerView();
+        });
+      }
+
+      fetch("./lakes-data.json?v=20261216b")
+        .then((r) => r.json())
+        .then((data) => {
+          allLakes = Array.isArray(data.lakes) ? data.lakes : [];
+          applyFilterSort();
+          renderList();
+          updateExplorerView();
+        })
+        .catch(() => {
+          if (statusEl) statusEl.textContent = "Unable to load 281-lake audit JSON.";
+        });
+    }
+  }
 })();

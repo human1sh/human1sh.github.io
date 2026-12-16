@@ -352,11 +352,191 @@
   line-height: 1;
 }
 
+/* ============================================================
+   WIDGET 3: Individual 281-Lake Swath Map & Telemetry Explorer
+   ============================================================ */
+.vs-sim-card--spaced {
+  margin-top: 26px;
+}
+
+.vs-lake-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 14px;
+  width: 100%;
+}
+
+.vs-search-input {
+  appearance: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  min-width: 220px;
+  outline: none;
+  transition: border-color 150ms;
+}
+
+.vs-search-input::placeholder {
+  color: var(--muted);
+}
+
+.vs-search-input:focus {
+  border-color: var(--primary);
+}
+
+.vs-lake-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+.vs-lake-map-canvas {
+  cursor: crosshair;
+}
+
+.vs-lake-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vs-lake-detail-card {
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--line));
+  border-radius: 10px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.vs-lake-poly-canvas {
+  width: 164px;
+  height: 146px;
+  border-radius: 8px;
+  background: #08090c;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  display: block;
+}
+
+.vs-lake-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vs-lake-metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+
+.vs-lake-metric-k {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.vs-lake-metric-v {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.vs-lake-list-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.vs-lake-scroll {
+  max-height: 192px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.vs-lake-row {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 7px 10px;
+  display: grid;
+  grid-template-columns: minmax(90px, 1.15fr) 72px 62px 68px 82px;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 140ms, background 140ms;
+}
+
+.vs-lake-row:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+}
+
+.vs-lake-row.is-selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.vs-lake-badge {
+  display: inline-block;
+  text-align: center;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.vs-lake-badge--active {
+  background: rgba(34, 211, 238, 0.14);
+  color: #22d3ee;
+}
+
+.vs-lake-badge--partial {
+  background: rgba(229, 168, 85, 0.16);
+  color: #e5a855;
+}
+
+.vs-lake-badge--dry {
+  background: rgba(248, 113, 113, 0.16);
+  color: #f87171;
+}
+
 @media (max-width: 1020px) {
   .vs-compare-grid,
   .vs-controls-bar,
   .vs-controls-bar--two,
-  .vs-outcomes-bench-grid {
+  .vs-outcomes-bench-grid,
+  .vs-lake-grid {
     grid-template-columns: 1fr;
   }
   .vs-outcomes-strip {
@@ -367,5 +547,15 @@
 @media (max-width: 760px) {
   .vs-outcomes-strip {
     grid-template-columns: 1fr;
+  }
+  .vs-lake-detail-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .vs-lake-row {
+    grid-template-columns: 1fr auto auto;
+  }
+  .vs-lake-row span:nth-child(4) {
+    display: none;
   }
 }

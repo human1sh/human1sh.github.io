@@ -17,10 +17,10 @@
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
   <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
-  <link rel="stylesheet" href="./vistar.css?v=20261216a" />
+  <link rel="stylesheet" href="./vistar.css?v=20261216b" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
   <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
-  <script defer src="./vistar.js?v=20261216a"></script>
+  <script defer src="./vistar.js?v=20261216b"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/vistar.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/vistar.webp" />
@@ -608,6 +608,87 @@
           </div>
 
           <p class="vs-status-banner" data-audit-status aria-live="polite"></p>
+        </div>
+
+        <!-- Widget 3: Interactive Explorer (3 of 3) · All 281 Audited Lakes & Tanks -->
+        <div class="vs-sim-card vs-sim-card--spaced" data-lake-explorer>
+          <div class="vs-sim-head">
+            <span class="vs-sim-kicker">Interactive Explorer (3 of 3) · Real Cartosat-3 Basin Telemetry</span>
+            <h3>Individual Vizianagaram Lakes, Tanks &amp; Field Priority Inspector</h3>
+            <p>Click any lake dot on the <code>~20 × 20 km</code> satellite swath map or filter the <code>281</code> real OpenStreetMap water basins below to inspect its exact polygon shape, fill percentage, water indices, and GPS coordinates.</p>
+
+            <div class="vs-lake-toolbar">
+              <div class="vs-btn-group" role="group" aria-label="Filter lakes by health status">
+                <button class="vs-pill-btn is-active" type="button" data-lake-filter="all" aria-pressed="true">All 281</button>
+                <button class="vs-pill-btn" type="button" data-lake-filter="DRY_OR_SILTED" aria-pressed="false">Critical Dry (15)</button>
+                <button class="vs-pill-btn" type="button" data-lake-filter="PARTIAL_STRESSED" aria-pressed="false">Partial (22)</button>
+                <button class="vs-pill-btn" type="button" data-lake-filter="ACTIVE_FILLED" aria-pressed="false">Active (244)</button>
+              </div>
+
+              <div class="vs-btn-group" role="group" aria-label="Sort basins">
+                <button class="vs-pill-btn vs-pill-btn--action is-active" type="button" data-lake-sort="area" aria-pressed="true">Largest Area</button>
+                <button class="vs-pill-btn vs-pill-btn--action" type="button" data-lake-sort="driest" aria-pressed="false">Driest First</button>
+                <button class="vs-pill-btn vs-pill-btn--action" type="button" data-lake-sort="wettest" aria-pressed="false">Fullest First</button>
+              </div>
+
+              <input class="vs-search-input" type="search" data-lake-search placeholder="Filter OSM ID or tile (e.g. 740100696)" aria-label="Filter lakes by OSM ID or tile ID" />
+            </div>
+          </div>
+
+          <div class="vs-lake-grid">
+            <!-- Left: Interactive Swath Locator Map -->
+            <div class="vs-canvas-box">
+              <div class="vs-canvas-header">
+                <span class="vs-canvas-title">Vizianagaram Swath Map (Click Any Basin)</span>
+                <span class="vs-canvas-stat" data-lake-map-stat>Selected: OSM 740100696</span>
+              </div>
+              <canvas class="vs-canvas vs-lake-map-canvas" data-lake-map width="500" height="360" aria-label="Interactive scatter map of 281 Vizianagaram lakes sized by area and colored by water status"></canvas>
+            </div>
+
+            <!-- Right: Selected Polygon + Metrics + Scrollable Lake Directory -->
+            <div class="vs-lake-right">
+              <div class="vs-lake-detail-card">
+                <canvas class="vs-lake-poly-canvas" data-lake-poly width="164" height="146" aria-label="True OpenStreetMap boundary silhouette and fill ratio of selected lake"></canvas>
+
+                <div class="vs-lake-metrics">
+                  <div class="vs-lake-metric">
+                    <span class="vs-lake-metric-k">OSM Map ID</span>
+                    <span class="vs-lake-metric-v" data-lake-id>OSM 740100696</span>
+                  </div>
+                  <div class="vs-lake-metric">
+                    <span class="vs-lake-metric-k">Tile · Spatial Split</span>
+                    <span class="vs-lake-metric-v" data-lake-tile>r10_c17 (val)</span>
+                  </div>
+                  <div class="vs-lake-metric">
+                    <span class="vs-lake-metric-k">Water Fill Status</span>
+                    <span class="vs-lake-metric-v" data-lake-fill>2.1% (Dry &lt;15%)</span>
+                  </div>
+                  <div class="vs-lake-metric">
+                    <span class="vs-lake-metric-k">Active / Registered</span>
+                    <span class="vs-lake-metric-v" data-lake-area>0.06 / 2.78 ha</span>
+                  </div>
+                  <div class="vs-lake-metric">
+                    <span class="vs-lake-metric-k">Mean NDWI / NDVI</span>
+                    <span class="vs-lake-metric-v" data-lake-spec>0.114 / 0.261</span>
+                  </div>
+                  <div class="vs-lake-metric">
+                    <span class="vs-lake-metric-k">GPS Center</span>
+                    <span class="vs-lake-metric-v" data-lake-gps>18.1077°N, 83.3850°E</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vs-lake-list-box">
+                <div class="vs-canvas-header">
+                  <span class="vs-canvas-title">Audited Lake Directory</span>
+                  <span class="vs-canvas-stat" data-lake-list-stat>281 matching basins</span>
+                </div>
+                <div class="vs-lake-scroll" data-lake-list role="listbox" aria-label="Select individual lake"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="vs-status-banner" data-lake-status aria-live="polite"></p>
         </div>
       </div>
     </section>
