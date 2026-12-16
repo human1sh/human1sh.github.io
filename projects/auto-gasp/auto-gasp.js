@@ -135,9 +135,9 @@
         }
 
         if (statusEl) {
-          const line1 = `<span class="ag-status-line"><strong>Setup:</strong> Neighbor flux <strong>${Math.round(neighborFlux * 100)}%</strong> at <strong>${sepPx} px</strong> (${(sepPx * PXS).toFixed(1)}") · active ring ${tex("r")} = <strong>${sweepR.toFixed(1)}"</strong>.</span>`;
-          const line2 = `<span class="ag-status-line"><strong>Unmasked (Left):</strong> Neighbor light pulls outer isophotes up, inflating ${tex("R_e")} to <strong>${reBias.toFixed(2)}" (+${rePct}%)</strong> and distorting ${tex("n")} to <strong>${nBias.toFixed(2)}</strong>.</span>`;
-          const line3 = `<span class="ag-status-line"><strong>S2.SEGM Masked (Right):</strong> Target-safe segmentation excludes the intruder while recovering ${tex("R_e")} = <strong>${TRUE_RE.toFixed(2)}"</strong> and ${tex("n")} = <strong>${TRUE_N.toFixed(2)}</strong>.</span>`;
+          const line1 = `<span class="ag-status-line"><strong>Setup:</strong> Neighbor at <strong>${Math.round(neighborFlux * 100)}%</strong> brightness, <strong>${sepPx} px</strong> (${(sepPx * PXS).toFixed(1)}") away · test ring ${tex("r")} = <strong>${sweepR.toFixed(1)}"</strong>.</span>`;
+          const line2 = `<span class="ag-status-line"><strong>Unmasked (Left):</strong> Extra starlight pulls outer rings up, making the galaxy look larger (${tex("R_e")} = <strong>${reBias.toFixed(2)}"</strong>, +${rePct}%) and flatter (${tex("n")} = <strong>${nBias.toFixed(2)}</strong>).</span>`;
+          const line3 = `<span class="ag-status-line"><strong>Masked (Right):</strong> <code>S2.SEGM</code> blocks the intruder while sparing the center—recovering true size ${tex("R_e")} = <strong>${TRUE_RE.toFixed(2)}"</strong> and ${tex("n")} = <strong>${TRUE_N.toFixed(2)}</strong>.</span>`;
           statusEl.innerHTML = `${line1}${line2}${line3}`;
         }
       };
@@ -733,11 +733,11 @@
         if (isoStatEl) isoStatEl.innerHTML = `RMS ${tex("\\Delta\\log_{10} I")} = ${rmsLog.toFixed(3)} dex`;
 
         if (statusEl) {
-          const line1 = `<span class="ag-status-line"><strong>Target vs. Trial:</strong> True ${tex("R_e")} = <strong>${target.re.toFixed(2)}"</strong>, ${tex("n")} = <strong>${target.n.toFixed(2)}</strong>, ${tex("b/a")} = <strong>${target.q.toFixed(2)}</strong> · Trial ${tex("R_e")} = <strong>${trialRe.toFixed(2)}"</strong>, ${tex("n")} = <strong>${trialN.toFixed(2)}</strong>.</span>`;
+          const line1 = `<span class="ag-status-line"><strong>Target vs. Model:</strong> True size ${tex("R_e")} = <strong>${target.re.toFixed(2)}"</strong>, sharpness ${tex("n")} = <strong>${target.n.toFixed(2)}</strong>, ${tex("b/a")} = <strong>${target.q.toFixed(2)}</strong> · Trial ${tex("R_e")} = <strong>${trialRe.toFixed(2)}"</strong>, ${tex("n")} = <strong>${trialN.toFixed(2)}</strong>.</span>`;
           const line2 = converged
-            ? `<span class="ag-status-line"><strong>Model Match:</strong> Trial Sérsic core &amp; wing slopes align cleanly across both 2D stamps and the 1D isophotal curve, eliminating error rings.</span>`
-            : `<span class="ag-status-line"><strong>Mismatched Structure:</strong> ${dN < -0.2 ? `Lower trial ${tex("n")} under-predicts the steep central core and lifts the outer wing.` : `Offset ${tex("R_e")} or ${tex("n")} leaves concentric bias rings in <code>RESIDUAL</code> and tilts the 1D curve.`}</span>`;
-          const line3 = `<span class="ag-status-line"><strong>Residual Verdict:</strong> ${tex("\\chi^2_\\nu")} = <strong>${chi2nu.toFixed(3)}</strong> (1D RMS <strong>${rmsLog.toFixed(3)} dex</strong>) — ${converged ? "converged to background sky noise." : "adjust sliders or run Auto-Fit Solver."}</span>`;
+            ? `<span class="ag-status-line"><strong>Model Match:</strong> Smooth model light matches both the bright center and outer halo across 2D stamps and the 1D curve.</span>`
+            : `<span class="ag-status-line"><strong>Mismatch Seen:</strong> ${dN < -0.2 ? `Lower ${tex("n")} under-predicts the bright core and lifts the outer edge.` : `Offset ${tex("R_e")} or ${tex("n")} leaves bright/dark rings in <code>RESIDUAL</code> and tilts the 1D curve.`}</span>`;
+          const line3 = `<span class="ag-status-line"><strong>Leftover Error:</strong> ${tex("\\chi^2_\\nu")} = <strong>${chi2nu.toFixed(3)}</strong> (1D RMS <strong>${rmsLog.toFixed(3)} dex</strong>) — ${converged ? "only faint sky static remains." : "adjust sliders or click Auto-Fit Solver."}</span>`;
           statusEl.innerHTML = `${line1}${line2}${line3}`;
         }
       }

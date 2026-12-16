@@ -60,7 +60,7 @@
         <div class="showcase-hero-center">
           <div class="showcase-pill">
             <span class="showcase-pill-dot" aria-hidden="true"></span>
-            <span>Astrophysics · 2D Galaxy Surface Brightness Decomposition</span>
+            <span>Astrophysics · Measuring Galaxy Shapes Automatically</span>
           </div>
 
           <h1 class="showcase-hero-title">
@@ -69,7 +69,7 @@
           </h1>
 
           <p class="showcase-hero-sub">
-            An automated Python + <code>SExtractor</code> + <code>GALFIT</code> pipeline developed with Dr. Smitha Subramanian at IIA Bengaluru (2022–2023) to decompose thousands of galaxies cleanly without neighboring stars or companions biasing structural sizes.
+            An automated Python pipeline built with Dr. Smitha Subramanian at IIA Bengaluru (2022–2023) to measure the true sizes and shapes of thousands of distant galaxies cleanly—without nearby stars or neighboring galaxies throwing off the measurement.
           </p>
 
           <div class="showcase-cta-row">
@@ -112,14 +112,14 @@
             Unmasked Neighbors <span class="showcase-h2--muted">Bias Galaxy Fits.</span>
           </h2>
           <p class="showcase-lead">
-            Manual 2D Sérsic fitting breaks down at survey scale—and unmasked companion stars or galaxies quietly inflate measured half-light radii ($R_e$).
+            Measuring galaxies one by one fails at survey scale—and light from nearby stars quietly makes a galaxy look larger than it really is.
           </p>
         </div>
 
         <div class="motivation-prose">
           <div class="story-callout-kicker">Research Context &amp; Motivation</div>
           <p>
-            Developed during a Visiting Student Programme Fellowship at the Indian Institute of Astrophysics (IIA), Bengaluru (October 2022 – July 2023) with <strong>Dr. Smitha Subramanian</strong>, <code>AUTO-GASP</code> supported structural morphology studies of compact massive relic galaxies ("red nuggets") alongside Luis C. Ho and S. Ramya. Quantifying intrinsic galaxy sizes across large SDSS samples required repeatable, target-safe 2D Sérsic decomposition benchmarked against the <strong>Alan Meert et al. (2015, 2016)</strong> reference catalogs—motivating a unified pipeline for automated companion masking, two-pass fitting, and residual verification.
+            Developed during a Visiting Student Programme Fellowship at the Indian Institute of Astrophysics (IIA), Bengaluru (October 2022 – July 2023) with <strong>Dr. Smitha Subramanian</strong>, <code>AUTO-GASP</code> supported studies of ultra-compact ancient galaxies ("red nuggets") alongside Luis C. Ho and S. Ramya. Telling dense early galaxies apart from normal ones across large sky surveys required reliable size and brightness measurements checked against the <strong>Alan Meert et al. (2015, 2016)</strong> catalogs—motivating software that automatically hides neighboring objects, fits galaxy light in two passes, and verifies leftover error images.
           </p>
         </div>
 
@@ -130,8 +130,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
               </div>
               <div>
-                <h3>The Bottleneck: Manual GALFIT Feedmes</h3>
-                <p>Writing per-galaxy <code>galfit.feedme</code> configs, checking masks, and re-running failed single passes by hand cannot scale to hundreds of SDSS targets.</p>
+                <h3>The Bottleneck: Slow Manual Setup</h3>
+                <p>Writing per-galaxy <code>galfit.feedme</code> configs, inspecting masks, and re-running failed fits by hand cannot scale to hundreds of sky survey targets.</p>
               </div>
             </div>
 
@@ -140,8 +140,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
               </div>
               <div>
-                <h3>The Trap: Neighbor Contamination &amp; Target Clipping</h3>
-                <p>Unmasked companion objects pull outer Sérsic slopes outward—while naive segmentation masks risk accidentally erasing the target galaxy core itself.</p>
+                <h3>The Trap: Neighbor Clutter vs. Over-Masking</h3>
+                <p>Leaving a neighboring star unmasked stretches the measured galaxy outskirts upward—while overly broad masks risk erasing parts of the galaxy core itself.</p>
               </div>
             </div>
           </div>
@@ -152,24 +152,24 @@
                 <div class="problem-signal-box">
                   <span class="problem-signal-kicker">Raw Cutout Hazard</span>
                   <span class="problem-signal-title">Companion Skew</span>
-                  <span class="problem-signal-meta">Inflates $R_e$ &amp; lowers index $n$</span>
+                  <span class="problem-signal-meta">Stretches size ($R_e$) &amp; flattens slope ($n$)</span>
                 </div>
                 <div class="problem-signal-box">
                   <span class="problem-signal-kicker">Target-Safe Shield</span>
-                  <span class="problem-signal-title">S2.SEGM Segmentation</span>
-                  <span class="problem-signal-meta">Preserves center · zeros intruders</span>
+                  <span class="problem-signal-title">S2.SEGM Neighbor Mask</span>
+                  <span class="problem-signal-meta">Spares galaxy center · hides clutter</span>
                 </div>
                 <div class="problem-signal-box">
-                  <span class="problem-signal-kicker">PSF Forward Model</span>
-                  <span class="problem-signal-title">Double-Pass GALFIT</span>
-                  <span class="problem-signal-meta">Convolves 2D Sérsic + sky</span>
+                  <span class="problem-signal-kicker">Telescope Blur Model</span>
+                  <span class="problem-signal-title">Two-Pass GALFIT</span>
+                  <span class="problem-signal-meta">Fits smooth light profile + sky</span>
                 </div>
               </div>
 
               <div class="problem-core-box">
                 <span class="problem-core-badge">The Open Question</span>
-                <div class="problem-core-title">Can One Automated Pipeline Fit Every Galaxy Cleanly?</div>
-                <p class="problem-core-note">Separating background intruders cleanly, converging in two passes, and emitting catalog tables.</p>
+                <div class="problem-core-title">Can One Automated Pipeline Measure Every Galaxy Cleanly?</div>
+                <p class="problem-core-note">Blocking nearby clutter automatically, converging in two passes, and saving clean tables.</p>
               </div>
             </div>
           </div>
@@ -178,9 +178,9 @@
         <!-- Animation 1: Side-by-Side Unmasked Fit vs. S2.SEGM Target-Safe Masking -->
         <div class="ag-sim-card ag-sim-card--primer" data-mask-primer>
           <div class="ag-sim-head">
-            <span class="ag-sim-kicker">Interactive Primer (1 of 2) · Neighbor Masking</span>
-            <h3>Unmasked Neighbor Contamination vs. S2.SEGM Target-Safe Masking</h3>
-            <p>Both panels analyze the same <code>81 × 81 px</code> target galaxy cutout—watch how an unmasked intruder pulls the sweeping aperture profile up until <code>S2.SEGM</code> shields it out.</p>
+            <span class="ag-sim-kicker">Interactive Primer (1 of 2) · Hiding Nearby Objects</span>
+            <h3>Unmasked Neighbor Clutter vs. S2.SEGM Target-Safe Masking</h3>
+            <p>Both panels measure the same small telescope image (<code>81 × 81 px</code>)—watch how light from a nearby star skews the outer brightness rings until <code>S2.SEGM</code> blocks it out.</p>
 
             <div class="ag-btn-group" role="group" aria-label="Neighbor contamination scenarios">
               <button class="ag-pill-btn is-active" type="button" data-mask-preset="companion" aria-pressed="true">Faint Companion</button>
@@ -214,7 +214,7 @@
           <div class="ag-controls-bar ag-controls-bar--two">
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Neighbor Relative Flux</span>
+                <span class="ag-slider-label">Neighbor Brightness</span>
                 <span class="ag-slider-val" data-mask-flux-val>65%</span>
               </span>
               <input class="ag-range" type="range" min="0.20" max="1.60" step="0.05" value="0.65" data-mask-flux />
@@ -222,7 +222,7 @@
 
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Intruder Separation ($\mathrm{px}$)</span>
+                <span class="ag-slider-label">Neighbor Distance ($\mathrm{px}$)</span>
                 <span class="ag-slider-val" data-mask-sep-val>22 px (8.7")</span>
               </span>
               <input class="ag-range" type="range" min="12" max="28" step="1" value="22" data-mask-sep />
@@ -241,7 +241,7 @@
           <span class="showcase-eyebrow">02 · Automated Fitting Architecture</span>
           <h2 class="showcase-h2" id="arch-heading">How the Two-Pass AUTO-GASP Pipeline Works</h2>
           <p class="showcase-lead">
-            From raw FITS science stamps and weights to target-safe <code>SExtractor</code> masks, double-pass <code>GALFIT</code> convolution, and machine-readable catalogs.
+            From raw telescope stamps and noise maps to neighbor-safe <code>SExtractor</code> masks, two-pass <code>GALFIT</code> light fitting, and clean data tables.
           </p>
         </div>
 
@@ -496,7 +496,7 @@
               <img src="../../images/projects/auto_gasp.webp?v=20261204m" alt="GALFIT 1C three-panel output showing MAIN Image, MODEL Image, and flat RESIDUAL Image for SDSS galaxy RD=133.256,32.189 with Reff = 2.834 arcsec, n = 2.666, and CHI2NU = 0.4979" loading="lazy" />
             </button>
             <p class="ag-figure-cap">
-              <strong>Real Pipeline Output (<code>RD=133.256,32.189</code>):</strong> Two-pass PSF-convolved fit yields $R_e = 2.834"$ ($7.157\text{ px}$), $n = 2.666$, and reduced $\chi^2_\nu = 0.4979$ with clean background-limited residuals.
+              <strong>Real Pipeline Output (<code>RD=133.256,32.189</code>):</strong> Two-pass fit recovers half-light radius $R_e = 2.834"$ ($7.157\text{ px}$), concentration $n = 2.666$, and leftover error $\chi^2_\nu = 0.4979$—showing almost pure sky static in <code>RESIDUAL</code>.
             </p>
           </div>
         </div>
@@ -504,17 +504,17 @@
         <div class="outcomes-grid ag-outcomes-strip">
           <div class="outcome-card">
             <div class="outcome-kicker">Target-Safe Masking</div>
-            <p>Auto-generated <code>S2.SEGM</code> masks zero nearby companions while preserving central target cores.</p>
+            <p><code>S2.SEGM</code> masks automatically block nearby objects while keeping the target galaxy intact.</p>
           </div>
 
           <div class="outcome-card">
-            <div class="outcome-kicker">Two-Pass Convergence</div>
-            <p>Mandatory <code>galfit -o3</code> refinement pass recovers $\chi^2_\nu = 0.4979$ without manual tuning.</p>
+            <div class="outcome-kicker">Two-Pass Polish</div>
+            <p>Mandatory second pass (<code>galfit -o3</code>) reaches clean $\chi^2_\nu = 0.4979$ without manual tuning.</p>
           </div>
 
           <div class="outcome-card">
-            <div class="outcome-kicker">Meert Benchmark</div>
-            <p>Measured $R_e$ and $n$ align cleanly with Alan Meert et al. (2015, 2016) SDSS catalogs.</p>
+            <div class="outcome-kicker">Catalog Verified</div>
+            <p>Measured sizes ($R_e$) and profiles ($n$) match Alan Meert et al. (2015, 2016) SDSS catalogs.</p>
           </div>
 
           <div class="outcome-card">
@@ -526,7 +526,7 @@
         <div class="motivation-prose ag-reflection-card">
           <div class="story-callout-kicker">Key Takeaway · Reliability Over Manual Tuning</div>
           <p>
-            Scaling <code>GALFIT</code> from a single showcase galaxy to an entire sample of compact relics highlighted why inverse problems fail silently when pre-processing is manual. Encoding deterministic target-safe segmentation and automated residual inspection directly into the pipeline remains a core engineering principle across all my physical modeling work.
+            Scaling galaxy measurement from a single textbook object to an entire catalog of compact relics showed why automated data cleanup matters more than hand-tuning models later. Building neighbor-safe masking and leftover-error checks directly into the pipeline remains a guiding principle across all my scientific software.
           </p>
         </div>
       </div>
@@ -536,18 +536,18 @@
     <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
       <div class="wrap">
         <div class="showcase-section-head">
-          <span class="showcase-eyebrow">04 · Interactive 2D &amp; 1D Decomposition Lab</span>
+          <span class="showcase-eyebrow">04 · Interactive 2D &amp; 1D Galaxy Fitting Lab</span>
           <h2 class="showcase-h2" id="cf-heading">Explore 2D Sérsic Fitting &amp; Residuals</h2>
           <p class="showcase-lead">
-            Inspect the live <code>81 × 81 px</code> 2D stamps alongside the 1D azimuthally averaged isophotal profile—drag sliders or let the solver converge to sky noise.
+            Watch how a smooth mathematical model is matched against a real noisy galaxy stamp—drag any shape slider or let the auto-fitter minimize leftover rings.
           </p>
         </div>
 
         <div class="ag-sim-card" data-sersic-sim>
           <div class="ag-sim-head">
-            <span class="ag-sim-kicker">Interactive Simulation (2 of 2) · 2D &amp; 1D Surface Brightness Decomposition</span>
-            <h3>Live MAIN, MODEL, RESIDUAL &amp; 1D Isophotal Fit Solver</h3>
-            <p>Mismatching effective radius $R_e$, Sérsic index $n$, or axis ratio $b/a$ leaves bright or dark rings in <code>RESIDUAL</code> and tilts the 1D radial profile until converged.</p>
+            <span class="ag-sim-kicker">Interactive Simulation (2 of 2) · Subtracting Model from Observation</span>
+            <h3>Live MAIN, MODEL, RESIDUAL &amp; 1D Radial Profile Solver</h3>
+            <p>Think of subtracting a smooth sketch from a photo: if half-light size $R_e$, core sharpness $n$, or roundness $b/a$ is off, bright or dark rings appear in <code>RESIDUAL</code> ($\mathrm{Real} - \mathrm{Model}$) and tilt the 1D brightness curve.</p>
 
             <div class="ag-btn-group" role="group" aria-label="Target galaxy presets">
               <button class="ag-pill-btn is-active" type="button" data-sersic-preset="sample" aria-pressed="true">RD=133.256 (Elliptical)</button>
@@ -564,7 +564,7 @@
           <div class="ag-controls-bar">
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Effective Radius ($R_e$)</span>
+                <span class="ag-slider-label">Half-Light Size ($R_e$)</span>
                 <span class="ag-slider-val" data-sersic-re-val>4.40" (11.1 px)</span>
               </span>
               <input class="ag-range" type="range" min="0.80" max="5.50" step="0.02" value="4.40" data-sersic-re />
@@ -572,7 +572,7 @@
 
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Sérsic Index ($n$)</span>
+                <span class="ag-slider-label">Core Sharpness ($n$)</span>
                 <span class="ag-slider-val" data-sersic-n-val>1.40</span>
               </span>
               <input class="ag-range" type="range" min="0.50" max="5.50" step="0.02" value="1.40" data-sersic-n />
@@ -580,7 +580,7 @@
 
             <label class="ag-slider-row">
               <span class="ag-slider-meta">
-                <span class="ag-slider-label">Axis Ratio ($b/a$)</span>
+                <span class="ag-slider-label">Roundness ($b/a$)</span>
                 <span class="ag-slider-val" data-sersic-q-val>0.56</span>
               </span>
               <input class="ag-range" type="range" min="0.35" max="1.00" step="0.01" value="0.56" data-sersic-q />
@@ -615,7 +615,7 @@
 
           <div class="ag-canvas-box ag-profile-box">
             <div class="ag-canvas-header">
-              <span class="ag-canvas-title">1D Azimuthally Averaged Isophotal Model · $I(r) = I_e \exp\!\left(-b_n\left[(r/R_e)^{1/n} - 1\right]\right)$</span>
+              <span class="ag-canvas-title">1D Radial Brightness Profile (Center to Outskirts) · $I(r) = I_e \exp\!\left(-b_n\left[(r/R_e)^{1/n} - 1\right]\right)$</span>
               <span class="ag-canvas-stat" data-sersic-1d-stat>RMS $\Delta\log_{10} I$ = 0.000 dex</span>
             </div>
             <canvas class="ag-canvas" data-sersic-1d width="940" height="224" aria-label="1D azimuthally averaged surface brightness profile and residual curve"></canvas>
@@ -636,7 +636,7 @@
           <span class="showcase-eyebrow">05 · Where This Led Next</span>
           <h2 id="bridge-heading">From Classical Galaxy Fitting to Neural Inversion &amp; GeoAI</h2>
           <p>
-            Convolving explicit physical models forward against real telescope stamps in <code>AUTO-GASP</code>—alongside our companion <a href="../../notes/">Series I optical decomposition notes</a>—laid the foundation for deep blind PSF deconvolution in <a href="../kinetic/"><code>KINETIC</code></a> and cross-sensor EO/SAR representation learning in <a href="../vistar/"><code>VISTAR</code></a>.
+            Modeling telescope blur and galaxy light explicitly in <code>AUTO-GASP</code>—alongside our companion <a href="../../notes/">optical fitting notes</a>—laid the foundation for AI-driven image sharpening in <a href="../kinetic/"><code>KINETIC</code></a> and multi-satellite Earth imaging in <a href="../vistar/"><code>VISTAR</code></a>.
           </p>
 
           <div class="bridge-actions">
