@@ -109,6 +109,11 @@
   white-space: nowrap;
 }
 
+#drishti-route-hint {
+  white-space: normal;
+  flex: 1 1 200px;
+}
+
 .drishti-status-strip strong {
   color: #e2e8f0;
   font-weight: 600;
@@ -150,6 +155,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .drishti-lab-head {
