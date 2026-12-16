@@ -92,17 +92,21 @@
 
       const buildShieldNarrative = (enc) => {
         if (!enc) {
-          return `<strong>Model Choices &amp; Consequences:</strong> With waning set to <strong>${decayPerSec} EU/s</strong> and sub-clinical boost at <strong>+${mildBoost} EU</strong>, both hosts face identical viral packets simultaneously. Under <strong>Binary SIR</strong> (left), one infection locks immunity permanently at <code>100%</code> so the trajectory flatlines forever; under <strong>Gray Immunity</strong> (right), mild hits reinforce protection while quiet intervals slowly erode <code>ID50</code>, creating the sawtooth rise-and-decay curve below.`;
+          return [
+            `<span class="gi-status-line"><strong>Model Choices:</strong> Waning set to <strong>${decayPerSec} EU/s</strong> and sub-clinical boost at <strong>+${mildBoost} EU</strong>; both hosts receive identical viral packets.</span>`,
+            `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> First infection locks immunity permanently at <code>100%</code>, flatlining the trajectory forever.</span>`,
+            `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> Mild hits reinforce protection while quiet intervals slowly erode <code>ID50</code>, producing the sawtooth curve above.</span>`
+          ].join("");
         }
         const doseLabel = enc.dose >= 100 ? `high <strong>${enc.dose} EU</strong>` : `mild <strong>${enc.dose} EU</strong>`;
-        const choicePart = `For this ${doseLabel} encounter under <strong>${decayPerSec} EU/s</strong> waning and <strong>+${mildBoost} EU</strong> sub-clinical boost, `;
-        const binPart = enc.binInfected
-          ? `the <strong>Binary SIR</strong> host contracted its sole allowed infection and snapped permanently to a flat <code>100%</code> ceiling`
-          : `the <strong>Binary SIR</strong> host stayed locked at its permanent <code>100%</code> wall, ignoring dose size and elapsed time`;
-        const grayPart = enc.grayBreakthrough
-          ? `Meanwhile, the <strong>Gray Immunity</strong> host’s <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) fell below the incoming dose, triggering a breakthrough infection that resets protection to <strong>${enc.grayNext} EU</strong> before waning resumes—producing the recurring dips and spikes on the bottom-right trajectory.`
-          : `Meanwhile, the <strong>Gray Immunity</strong> host’s <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) neutralized the dose and gained a sub-clinical boost to <strong>${enc.grayNext} EU</strong>, sustaining protection on the bottom-right graph without triggering illness unless quiet intervals erode it below future high doses.`;
-        return `<strong>Encounter Analysis:</strong> ${choicePart}${binPart}. ${grayPart}`;
+        const choiceLine = `<span class="gi-status-line"><strong>Encounter Analysis:</strong> Incoming ${doseLabel} encounter under <strong>${decayPerSec} EU/s</strong> waning and <strong>+${mildBoost} EU</strong> sub-clinical boost.</span>`;
+        const binLine = enc.binInfected
+          ? `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> Contracted its sole allowed infection and snapped permanently to a flat <code>100%</code> ceiling.</span>`
+          : `<span class="gi-status-line"><strong>Binary SIR (Left):</strong> Stayed locked at its permanent <code>100%</code> wall, ignoring dose size and elapsed time.</span>`;
+        const grayLine = enc.grayBreakthrough
+          ? `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) fell below the dose, triggering a breakthrough infection that resets protection to <strong>${enc.grayNext} EU</strong> before waning resumes.</span>`
+          : `<span class="gi-status-line"><strong>Gray Immunity (Right):</strong> <code>ID50</code> (<strong>${enc.grayPrev} EU</strong>) neutralized the dose with a sub-clinical boost to <strong>${enc.grayNext} EU</strong>, sustaining protection until quiet intervals erode it.</span>`;
+        return `${choiceLine}${binLine}${grayLine}`;
       };
 
       const spawnPacket = (dose, label) => {
@@ -602,23 +606,30 @@
           choiceRationale = `Balancing <strong>${Math.round(txRate * 100)}%</strong> transmission (<code>ID50 ≈ ${dose50} EU</code>) against moderate waning (<strong>${decay.toFixed(2)} EU/step</strong>) and <strong>+${crossBoost.toFixed(1)} EU</strong> cross-immunity nudges synchronizes population immunity into alternating surges and lulls`;
         }
 
-        let liveObservation = "";
-        if (stepCount < 12) {
-          liveObservation = `On the live charts (step <em>t</em> = ${stepCount}), both populations start with 8 infectious seeds and Mean <code>ID50</code> near <strong>${curMeanId.toFixed(1)} EU</strong>—watch the dashed slate Binary SIR line spike and burn out while the solid emerald Gray Immunity curve responds to shifting immunity.`;
-        } else if (curSirI === 0 && curGrayI > 0) {
-          liveObservation = `On the live charts (<em>t</em> = ${stepCount}), Binary SIR has already extinguished (<strong>I = 0</strong>) behind a permanent recovered wall, whereas Gray Immunity sustains <strong>I = ${curGrayI}</strong> active cases at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> with <strong>${lowTailCount}</strong> agents pooled in the vulnerable <code>0–10 EU</code> histogram tail.`;
-        } else if (curGrayI === 0 && curSirI === 0) {
-          liveObservation = `On the live charts (<em>t</em> = ${stepCount}), both simulations have reached extinction (<strong>I = 0</strong>), leaving Gray Immunity at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> (<strong>${lowTailCount}</strong> agents in the <code>0–10 EU</code> bin) because transmission could not outpace the existing immunity barrier.`;
-        } else {
-          liveObservation = `On the live charts (<em>t</em> = ${stepCount}), Gray Immunity holds <strong>I = ${curGrayI}</strong> active cases against Binary SIR’s <strong>I = ${curSirI}</strong>; note how the dashed amber Mean <code>ID50</code> curve (currently <strong>${curMeanId.toFixed(1)} EU</strong>) lags behind the infection peak while <strong>${lowTailCount}</strong> agents occupy the <code>0–10 EU</code> histogram bin.`;
-        }
-
         const heading =
           currentPreset === "custom"
             ? "Custom Regime Analysis:"
             : `${PRESETS[currentPreset].label} Regime:`;
 
-        return `<strong>${heading}</strong> ${choiceRationale}. ${liveObservation}`;
+        const choiceLine = `<span class="gi-status-line"><strong>${heading}</strong> ${choiceRationale}.</span>`;
+
+        let sirLine = "";
+        let grayLine = "";
+        if (stepCount < 12) {
+          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Starts with <strong>I = ${curSirI}</strong> infectious seeds—watch the dashed slate line spike once and burn out permanently behind recovered hosts.</span>`;
+          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Starts at <strong>I = ${curGrayI}</strong> and Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong>, responding smoothly as immunity shifts.</span>`;
+        } else if (curSirI === 0 && curGrayI > 0) {
+          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Already extinguished (<strong>I = 0</strong>) behind a permanent recovered wall.</span>`;
+          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Sustains <strong>I = ${curGrayI}</strong> active cases at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> with <strong>${lowTailCount}</strong> agents pooled in the vulnerable <code>0–10 EU</code> tail.</span>`;
+        } else if (curGrayI === 0 && curSirI === 0) {
+          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Reached permanent extinction (<strong>I = 0</strong>) once recovered hosts blocked transmission chains.</span>`;
+          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Also extinguished (<strong>I = 0</strong>) at Mean <code>ID50</code> = <strong>${curMeanId.toFixed(1)} EU</strong> (<strong>${lowTailCount}</strong> agents in <code>0–10 EU</code>) because transmission could not outpace existing protection.</span>`;
+        } else {
+          sirLine = `<span class="gi-status-line"><strong>Binary SIR (<em>t</em> = ${stepCount}):</strong> Holds <strong>I = ${curSirI}</strong> active cases as remaining susceptibles steadily lock into permanent recovery.</span>`;
+          grayLine = `<span class="gi-status-line"><strong>Gray Immunity (<em>t</em> = ${stepCount}):</strong> Holds <strong>I = ${curGrayI}</strong> active cases while Mean <code>ID50</code> (<strong>${curMeanId.toFixed(1)} EU</strong>) lags behind the wave peak with <strong>${lowTailCount}</strong> agents in the <code>0–10 EU</code> bin.</span>`;
+        }
+
+        return `${choiceLine}${sirLine}${grayLine}`;
       }
 
       function updateNarrative() {

@@ -259,6 +259,14 @@
   color: var(--primary-hi);
 }
 
+.gi-status-line {
+  display: block;
+}
+
+.gi-status-line + .gi-status-line {
+  margin-top: 6px;
+}
+
 /* ============================================================
    Outcomes Left Radar + Right Stacked Figures (#outcomes)
    ============================================================ */
