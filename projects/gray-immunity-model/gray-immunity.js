@@ -690,21 +690,32 @@
         sirHist.push(sirI);
         grayHist.push(grayI);
         meanIdHist.push(meanId);
-        if (sirHist.length > 260) {
+        if (sirHist.length > 420) {
           sirHist.shift();
           grayHist.shift();
           meanIdHist.shift();
         }
       }
 
-      function stepPopulation() {
+      function stepMotion(dtScale) {
+        for (const a of sirAgents) {
+          a.x += a.vx * dtScale;
+          a.y += a.vy * dtScale;
+          if (a.x < 4 || a.x > AW - 4) { a.vx *= -1; a.x = Math.max(4, Math.min(AW - 4, a.x)); }
+          if (a.y < 4 || a.y > AH - 4) { a.vy *= -1; a.y = Math.max(4, Math.min(AH - 4, a.y)); }
+        }
+        for (const a of grayAgents) {
+          a.x += a.vx * dtScale;
+          a.y += a.vy * dtScale;
+          if (a.x < 4 || a.x > AW - 4) { a.vx *= -1; a.x = Math.max(4, Math.min(AW - 4, a.x)); }
+          if (a.y < 4 || a.y > AH - 4) { a.vy *= -1; a.y = Math.max(4, Math.min(AH - 4, a.y)); }
+        }
+      }
+
+      function stepEpidemiology() {
         stepCount++;
 
         for (const a of sirAgents) {
-          a.x += a.vx;
-          a.y += a.vy;
-          if (a.x < 4 || a.x > AW - 4) { a.vx *= -1; a.x = Math.max(4, Math.min(AW - 4, a.x)); }
-          if (a.y < 4 || a.y > AH - 4) { a.vy *= -1; a.y = Math.max(4, Math.min(AH - 4, a.y)); }
           if (a.state === 1) {
             a.inf--;
             if (a.inf <= 0) a.state = 2;
@@ -724,10 +735,6 @@
         }
 
         for (const a of grayAgents) {
-          a.x += a.vx;
-          a.y += a.vy;
-          if (a.x < 4 || a.x > AW - 4) { a.vx *= -1; a.x = Math.max(4, Math.min(AW - 4, a.x)); }
-          if (a.y < 4 || a.y > AH - 4) { a.vy *= -1; a.y = Math.max(4, Math.min(AH - 4, a.y)); }
           if (a.inf > 0) {
             a.inf--;
             if (a.inf === 0) {
@@ -758,9 +765,7 @@
           }
         }
 
-        if (stepCount % 2 === 0) {
-          recordSnapshot();
-        }
+        recordSnapshot();
         if (stepCount % 24 === 0) {
           updateNarrative();
         }
@@ -1026,13 +1031,20 @@
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
         lastTs = now;
         if (isVisible && running) {
-          // 1x = 15 steps/sec (half of previous speed); 2x = 30 steps/sec (previous 1x speed)
-          frameAcc += dt * 15 * simSpeed;
+          // Render particle movement smoothly on every rAF tick (60/120fps)
+          const stepRate = 15 * simSpeed;
+          stepMotion(dt * stepRate);
+          drawArenaSIR();
+          drawArenaGray();
+
+          // Advance epidemiological state at 15 steps/sec (1x) or 30 steps/sec (2x)
+          frameAcc += dt * stepRate;
           const steps = Math.min(4, Math.floor(frameAcc));
           if (steps > 0) {
             frameAcc -= steps;
-            for (let k = 0; k < steps; k++) stepPopulation();
-            drawAll();
+            for (let k = 0; k < steps; k++) stepEpidemiology();
+            drawWavesChart();
+            drawHistogram();
           }
         }
         requestAnimationFrame(loopPop);
