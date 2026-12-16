@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,33 +11,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
+  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216s" />
+  <link rel="stylesheet" href="./drishti.css?v=20261216a" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script defer src="../../assets/js/project-showcase.js?v=20261216t"></script>
+  <script defer src="./drishti.js?v=20261216a"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/drishti.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/drishti.webp" />
 </head>
-<body class="has-left-rail">
-  <!-- Persistent Top Navigation Bar -->
+<body class="project-showcase">
+  <!-- Sticky Top Navigation Bar -->
   <header class="site-header" id="site-header">
     <div class="header-bar wrap">
-      <a class="identity" href="../../#about">
-        <span class="identity-brand">
-          <span class="identity-mark" aria-hidden="true">hb.</span>
-          <span>human1sh</span>
-        </span>
+      <a class="identity" href="../../#about" aria-label="Himanshu Bhisikar Home">
+        <span class="identity-mark">hb.</span>
       </a>
 
       <div class="nav-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="../../#about" data-section="about">About</a>
-          <a href="../../#projects" data-section="projects" class="is-active">Projects</a>
-          <a href="../../#appointments" data-section="appointments">Experience</a>
-          <a href="../../#toolkit" data-section="toolkit">What I Can Do</a>
-          <a href="../../#publications" data-section="publications">Publications</a>
-          <a href="../../#notes" data-section="notes">Notes</a>
-          <a href="../../#contact" data-section="contact">Work With Me</a>
+        <nav class="site-nav" id="site-nav" aria-label="Project sections">
+          <a href="#overview" data-section="overview" class="is-active">Overview</a>
+          <a href="#context" data-section="context">Context</a>
+          <a href="#architecture" data-section="architecture">Pipeline</a>
+          <a href="#outcomes" data-section="outcomes">Outcomes</a>
+          <a href="#counterfactuals" data-section="counterfactuals">Simulation</a>
+          <a href="#bridge" data-section="bridge">Where Next</a>
+          <a href="../../#projects">← All Projects</a>
         </nav>
 
         <div class="nav-actions">
@@ -49,175 +53,372 @@
     </div>
   </header>
 
-  <div class="page-shell wrap">
-    <!-- Sticky Left Academic / Engineering Profile Panel -->
-    <aside class="profile-rail" aria-label="Profile">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar">
-            <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
-          </div>
-        </div>
-
-        <ul class="profile-list">
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Nagpur, India</span>
-          </li>
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>EO &amp; SciML Consultant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:himanshubhisikar@gmail.com">Email</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
-            <a href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="8" y2="16"/><circle cx="8" cy="7" r="0.5" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
-            <a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-            <a href="https://x.com/human11sh" target="_blank" rel="noopener noreferrer">X</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <a href="https://www.instagram.com/human1sh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li class="profile-theme-item">
-            <button class="theme-toggle profile-theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
-              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <span id="theme-label">Light mode</span>
-            </button>
-          </li>
-        </ul>
-
-        <p class="profile-credit">
-          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
-        </p>
-      </div>
-    </aside>
-
   <main>
-    <header class="project-page-head">
+    <!-- 1. Hero Section -->
+    <section class="showcase-hero" id="overview">
       <div class="wrap">
-        <a class="project-crumb" href="../../#projects">← Back to All Projects</a>
-        <div class="theme-kicker">Space &amp; Planetary Autonomy · ISRO Chandrayaan-2</div>
-        <h1 class="project-page-title">DRISHTI</h1>
-        <p class="project-page-subtitle">Lunar South Pole Photometric Autonomy under Extreme Shadows (Chandrayaan-2 OHRC)</p>
-        <div class="story-meta-strip">
-          <span><strong>Timeline:</strong> Built 2026 · Rooted in 2023–2024 Post-CY3, LSST DSFP &amp; IIT Indore</span>
-          <span><strong>Context:</strong> Space Autonomy Engineering Sprint · Chandrayaan-2 OHRC Archive</span>
-        </div>
-        <div class="project-cta-row">
-          <a class="button" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">Source Code &amp; Setup on GitHub ↗</a>
-          <a class="button-outline" href="../../#projects">All Projects</a>
-        </div>
-        <div class="tag-row">
-          <span class="tag">Earth Observation &amp; CV</span><span class="tag">Space &amp; Aerospace</span>
-        </div>
-      </div>
-    </header>
-
-    <section class="project-story-wrap">
-      <div class="wrap">
-        <figure class="project-lead-figure">
-          <img src="../../images/projects/drishti.webp" alt="DRISHTI primary diagnostic figure" />
-          <figcaption>Chandrayaan-2 OHRC South Pole terrain perception pairing Shape-from-Shading slope estimates with calibrated U-Net hazard detection and safe A* routing.</figcaption>
-        </figure>
-
-        <article class="readme-body">
-          <div class="plain-summary">
-            <p>
-              <strong>The problem:</strong> Near the Moon's South Pole, grazing sunlight casts long, pitch-black shadows across up to 81% of a camera frame—causing ordinary computer vision detectors to mistake harmless flat shadows for steep craters and sunlit ridges for safe flat terrain.
-            </p>
-            <p>
-              <strong>What this builds:</strong> A physics-conditioned navigation pipeline built on ISRO's 0.24–0.28 m/px Chandrayaan-2 OHRC strips and TMC-2 elevation maps that pairs lunar surface-reflectance physics with a compact 64.7K-parameter neural hazard estimator running at 31 FPS on CPU to route polar rovers around &gt;15° slopes safely.
-            </p>
+        <div class="showcase-hero-center">
+          <div class="showcase-pill">
+            <span class="showcase-pill-dot" aria-hidden="true"></span>
+            <span>Space &amp; Planetary Autonomy · ISRO Chandrayaan-2 OHRC</span>
           </div>
 
-          <h2>1. Context &amp; Why I Built This</h2>
+          <h1 class="showcase-hero-title">
+            DRISHTI
+            <span class="showcase-hero-accent">Can a Lunar Rover See Safely Through 81% Pitch-Black Shadows?</span>
+          </h1>
 
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Motivation &amp; Origin Story</div>
-            <p>
-              While I had watched Chandrayaan-3 launch in person before leaving Bengaluru, my Visiting Student Fellowship at IIA wrapped up soon after—so I watched the historic soft landing and Pragyan's lunar traverse from back home in Nagpur in August 2023, the same month I completed <strong>ISRO&ndash;IIRS&rsquo;s Space Science &amp; Technology AwaReness Training (<code>START</code>)</strong>. Seeing Pragyan roll across the regolith sparked a natural next question as momentum grew around heavier next-generation polar missions like ISRO and JAXA's LUPEX (Chandrayaan-5): if an explorer ten times larger needs to survive extreme South Pole shadows, how would it map safe routes autonomously using existing 0.25 m/px <strong>Chandrayaan-2 OHRC</strong> data?
-            </p>
-            <p>
-              At the same time, I was broadening my quantitative toolkit—forking the <strong>LSST Data Science Fellowship Program (DSFP)</strong> notebooks to master statistical and machine learning practices for astronomy, before starting my tenure at <strong>IIT Indore</strong> in November 2023 modeling post-starburst galaxy SEDs with <code>EAZY</code>, <code>FAST++</code>, and cosmological simulations. While that conceptual motivation and inverse-modeling toolkit grew across 2023–2024, I engineered <strong>DRISHTI</strong> in 2026 as a standalone, reproducible lunar autonomy codebase strictly tested on pre-April 2024 ISRO OHRC data.
-            </p>
-          </div>
-
-          <h2>2. The Turning Point &amp; Core Insight</h2>
-          <p>
-            Comparing my IIT Indore SED modeling with lunar OHRC photometry revealed a clear methodological symmetry: both are inverse physical inference problems where raw observed brightness misleads unless inverted through a physical forward model. In post-starburst SED fitting (<code>EAZY</code> / <code>FAST++</code>), raw broadband colors tangle intrinsic star-formation histories with dust attenuation and age–metallicity degeneracies. On the lunar South Pole, raw OHRC intensity similarly entangles true surface topography with extreme <code>88°–90°</code> grazing sunlight—meaning naive pixel brightness cannot tell benign flat shadow apart from dangerous crater walls.
-          </p>
-          <p>
-            Applying that exact multi-cue discipline to DRISHTI solved the blind spot: inverting <strong>Lommel–Seeliger lunar reflectance</strong> and sunlit-normalized <strong>Frankot–Chellappa Shape-from-Shading</strong> alongside co-registered ISRO <strong>TMC-2 DEMs</strong> recovered physical slopes across shadowed regions. Training a compact <strong>64,707-parameter solar-frame U-Net</strong> on those physically grounded cues—paired with LSST DSFP-style probability calibration (<code>3.5%</code> Macro ECE), fragmentation power-law checks (<code>α = 2.93</code> boulders, <code>α = 1.044</code> craters), and slope-constrained (<code>≤ 15°</code>) connected-basin A* routing—produced fast, reliable edge navigation with zero synthetic terrain fallbacks. Complementing the photometry, spatial primitives from my 2019 <strong>ACM Winter School on Geometric Algorithms</strong> training—broad-phase AABB hazard culling, Delaunay/Voronoi clearance geometry, and <em>C</em><sup>2</sup> spline smoothing (<a href="../../notes/?track=series4">Series IV Notes</a>)—keep rover corridors smooth and collision-free.
+          <p class="showcase-hero-sub">
+            A 100% Indian lunar data autonomy pipeline built on ISRO's 0.24–0.28 m/px Chandrayaan-2 OHRC orbital strips and TMC-2 elevation maps—pairing lunar reflectance physics with a 64.7K-parameter optical hazard estimator to route polar rovers safely around &gt;15° slopes at 31 FPS on CPU.
           </p>
 
-          <h2>3. Measured Outcomes &amp; Honest Takeaways</h2>
-          <ul>
-            <li><strong>Audited Real Mission Strips:</strong> Validated strictly across 4 pre-April 2024 ISRO Chandrayaan-2 OHRC strips (<code>0.24–0.28 m/px</code>, up to <code>81%</code> shadow cover) and 2 South Polar TMC-2 DTMs over LUPEX candidate terrain.</li>
-            <li><strong>Sharpened Shadow Crater Detection:</strong> Delivered <code>+31.2%</code> relative crater F1 improvement (<code>1.9×</code> crater recall) at <code>3.5%</code> calibration ECE and a <code>0.038%</code> shadow false-alarm rate against classical baselines.</li>
-            <li><strong>Cut Rover Traverse Risk:</strong> Reduced A* rover hazard exposure by <code>46.0%–67.7%</code> and mean slope by <code>28.7%–47.9%</code>, keeping every failsafe route safely below <code>4.06°</code> (hard <code>15°</code> tip-over cap).</li>
-            <li><strong>Verified Flight-Like Speed:</strong> Exported the 64.7K-parameter U-Net to single-file ONNX FP32 running at <code>31.04 FPS</code> (<code>32.22 ms</code> on CPU, <code>2.82×</code> faster than PyTorch) with 18 unit and physics tests passing.</li>
-          </ul>
-
-          <div class="personal-note">
-            <div class="personal-note-kicker">Personal Reflection &amp; Lessons Learned</div>
-            <p>
-              Bringing together lessons from post-starburst galaxy SED fitting at IIT Indore, LSST DSFP notebooks, and Chandrayaan-2 South Pole geometry—and engineering them cleanly into DRISHTI in 2026—taught me a principle I build every model around: raw sensor brightness never tells the full truth until you model the geometry and physics shaping the observation. When physical priors carry the heavy lifting, even a 65K-parameter neural model can outperform brute-force architectures while running effortlessly on lightweight CPU hardware.
-            </p>
+          <div class="showcase-cta-row">
+            <a class="button" href="#context">Start with Context &amp; Motivation ↓</a>
+            <a class="button-outline" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
           </div>
+        </div>
 
-          <h2>4. Timeline Bridge — Where This Led Next</h2>
-          <p>This combination of physics-constrained inference, probability calibration, and lightweight ONNX edge engineering carried directly into environmental dispersion modeling in <a href="../pravaah/"><code>PRAVAAH</code></a>, multi-sensor maritime EO pipelines in <a href="../radar-hsi/"><code>RADAR-HSI</code></a>, and battery health modeling in <a href="../cell-pinn/"><code>CELL-PINN</code></a>.</p>
-          <p><strong>Cross-Domain Equivalence:</strong> Coupling surface photometry and slope constraints with temperature-scaled epistemic uncertainty (3.5% ECE) maps directly to extreme-lighting autonomous perception, robotics planning, and low-SNR medical/industrial segmentation.</p>
-
-          <div class="chapter-nav">
-            <a href="../cell-pinn/">← CELL-PINN</a>
-            <a href="../vistar/">Next Story: VISTAR →</a>
+        <div class="showcase-kpi-strip" aria-label="DRISHTI benchmark summary">
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">4 OHRC Strips</span>
+            <span class="showcase-kpi-label">CY5 / LUPEX Archive</span>
+            <span class="showcase-kpi-sub">0.24–0.28 m/px · up to 81% shadow</span>
           </div>
-        </article>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">+31.2% F1</span>
+            <span class="showcase-kpi-label">Crater Detection</span>
+            <span class="showcase-kpi-sub">1.9× recall · 3.5% ECE · 0.038% FAR</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">-46% to -68%</span>
+            <span class="showcase-kpi-label">Hazard Exposure</span>
+            <span class="showcase-kpi-sub">Max slope ≤ 4.06° (15° hard cap)</span>
+          </div>
+          <div class="showcase-kpi-item">
+            <span class="showcase-kpi-val">31.04 FPS</span>
+            <span class="showcase-kpi-label">425 KB ONNX FP32</span>
+            <span class="showcase-kpi-sub">32.22 ms CPU · 2.82× PyTorch</span>
+          </div>
+        </div>
       </div>
     </section>
-      <footer class="site-footer">
+
+    <!-- 2. Context & Interactive Photometry Primer -->
+    <section class="showcase-section" id="context">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-kicker">01 · Context &amp; Physical Motivation</span>
+          <h2 class="showcase-h2">Why Raw Brightness Fails at the South Pole</h2>
+          <p class="showcase-lead">
+            After watching Chandrayaan-3's launch and Pragyan's lunar traverse in August 2023 alongside completing ISRO–IIRS's <code>START</code> program, a natural engineering question emerged for heavier polar missions like ISRO–JAXA's LUPEX (Chandrayaan-5): how can an autonomous rover map safe routes using existing 0.25 m/px Chandrayaan-2 OHRC imagery when grazing $88^\circ\text{–}90^\circ$ sunlight turns up to 81% of a frame pitch-black? Applying the same inverse-modeling discipline from my IIT Indore post-starburst galaxy SED work (<code>EAZY</code> / <code>FAST++</code>) and LSST DSFP notebooks, I engineered DRISHTI in 2026 strictly on pre-April 2024 ISRO OHRC data.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <div class="problem-points">
+            <div class="problem-point">
+              <h3>Grazing $88^\circ\text{–}90^\circ$ Sunlight</h3>
+              <p>At the Shackleton–de Gerlache Ridge, a 1 m boulder casts a $30\text{–}57\,\text{m}$ shadow. Ordinary computer vision detectors mistake benign flat shadows for steep crater walls.</p>
+            </div>
+            <div class="problem-point">
+              <h3>The Brightness–Slope Illusion</h3>
+              <p>Just as broadband galaxy colors tangle star formation with dust, raw OHRC pixel intensity entangles surface topography with solar incidence—hiding sunlit $20^\circ$ walls in plain sight.</p>
+            </div>
+            <div class="problem-point">
+              <h3>Hard $15^\circ$ Tip-Over Wall</h3>
+              <p>A heavier polar rover cannot gamble on uncalibrated probabilities. Perception must couple physical slopes, calibrated uncertainty ($3.5\%$ ECE), and connected-basin $A^*$ routing.</p>
+            </div>
+          </div>
+
+          <div class="problem-diagram-card drishti-primer-card">
+            <div class="drishti-primer-head">
+              <h3>Interactive Primer · Grazing-Sun Shadow Illusion</h3>
+              <div class="drishti-mode-row" role="group" aria-label="Terrain scenario">
+                <button type="button" class="drishti-chip" data-primer-mode="flat">Flat Shadow</button>
+                <button type="button" class="drishti-chip is-active" data-primer-mode="crater">Crater Rim</button>
+                <button type="button" class="drishti-chip" data-primer-mode="boulder">Boulder Field</button>
+              </div>
+            </div>
+
+            <div class="drishti-canvas-wrap">
+              <canvas id="drishti-primer-canvas" width="560" height="236" aria-label="Interactive comparison of naive brightness detection versus DRISHTI Lommel-Seeliger photometry"></canvas>
+            </div>
+
+            <div class="drishti-slider-row">
+              <label class="drishti-slider-label" for="drishti-inc-slider">Solar Incidence Angle: <strong id="drishti-inc-val">88.4°</strong></label>
+              <input id="drishti-inc-slider" type="range" min="80.0" max="90.0" step="0.1" value="88.4" />
+            </div>
+
+            <div class="drishti-status-strip">
+              <span id="drishti-st-inc">Sun $i = 88.4^\circ$</span>
+              <span id="drishti-st-shadow">Shadow $35.8\,\text{m/m}$</span>
+              <span id="drishti-st-err">Crater Recall: 1.9× (+31.2% F1)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Unified 6-Node Pipeline -->
+    <section class="showcase-section" id="architecture">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-kicker">02 · End-to-End Architecture</span>
+          <h2 class="showcase-h2">From Raw PDS4 Strips to Safe Rover Routes</h2>
+          <p class="showcase-lead">
+            Click any stage below to inspect how DRISHTI streams gigabyte-scale ISRO OHRC strips via zero-copy <code>np.memmap</code>, inverts lunar reflectance physics, validates geological power laws, and plans admissible $A^*$ corridors.
+          </p>
+        </div>
+
+        <div class="arch-flow" data-arch-flow>
+          <div class="arch-nodes" role="tablist" aria-label="DRISHTI pipeline stages">
+            <button type="button" class="arch-node is-active" role="tab" aria-selected="true" data-stage="0">
+              <span class="arch-node-num">01</span>
+              <span class="arch-node-title">PDS4 OHRC Ingest</span>
+              <span class="arch-node-sub">0.25 m/px memmap</span>
+            </button>
+            <button type="button" class="arch-node" role="tab" aria-selected="false" data-stage="1">
+              <span class="arch-node-num">02</span>
+              <span class="arch-node-title">Polar Georef &amp; $J^{-1}$</span>
+              <span class="arch-node-sub">IAU:30100 + Sun</span>
+            </button>
+            <button type="button" class="arch-node" role="tab" aria-selected="false" data-stage="2">
+              <span class="arch-node-num">03</span>
+              <span class="arch-node-title">Lommel–Seeliger</span>
+              <span class="arch-node-sub">TMC-2 + SfS Slope</span>
+            </button>
+            <button type="button" class="arch-node" role="tab" aria-selected="false" data-stage="3">
+              <span class="arch-node-num">04</span>
+              <span class="arch-node-title">Planetary SFD</span>
+              <span class="arch-node-sub">$\alpha = 2.93$ Check</span>
+            </button>
+            <button type="button" class="arch-node" role="tab" aria-selected="false" data-stage="4">
+              <span class="arch-node-num">05</span>
+              <span class="arch-node-title">64.7K U-Net</span>
+              <span class="arch-node-sub">31.04 FPS ONNX</span>
+            </button>
+            <button type="button" class="arch-node" role="tab" aria-selected="false" data-stage="5">
+              <span class="arch-node-num">06</span>
+              <span class="arch-node-title">Connected $A^*$</span>
+              <span class="arch-node-sub">$\le 15^\circ$ GeoJSON</span>
+            </button>
+          </div>
+
+          <div class="arch-detail" data-arch-detail>
+            <div class="arch-stage-panel is-active" data-stage="0">
+              <div class="arch-detail-top">
+                <h3>01 · Zero-Copy ISRO PDS4 Multi-Strip Ingestion</h3>
+                <span class="arch-badge">src/data/ingest.py</span>
+              </div>
+              <p>Parses official ISRO Chandrayaan-2 OHRC PDS4 <code>.xml</code> labels (<code>&lt;isda:solar_incidence&gt;</code>, <code>&lt;isda:sun_azimuth&gt;</code>), skips preview products, enforces the strict <code>&lt; 2024-04-01</code> tenure cutoff, and streams <code>12,000 × 101,074 px</code> strips directly via <code>np.memmap</code> with zero synthetic terrain fallbacks.</p>
+            </div>
+            <div class="arch-stage-panel" data-stage="1" hidden>
+              <div class="arch-detail-top">
+                <h3>02 · South Polar Stereographic Jacobian Georeferencing</h3>
+                <span class="arch-badge">src/data/georef.py</span>
+              </div>
+              <p>Maps sensor coordinates <code>(Scan, Pixel)</code> to South Polar Stereographic <code>(X, Y)</code> and <code>IAU:30100 (Lat, Lon)</code> via $O(1)$ <code>RegularGridInterpolator</code>, then rotates compass solar azimuth into exact sensor-space illumination vectors via the inverse Jacobian $J^{-1}$.</p>
+            </div>
+            <div class="arch-stage-panel" data-stage="2" hidden>
+              <div class="arch-detail-top">
+                <h3>03 · Lommel–Seeliger Photometry &amp; Frankot–Chellappa SfS</h3>
+                <span class="arch-badge">src/physics/photometry.py</span>
+              </div>
+              <p>Co-registers <code>10 m/px</code> ISRO TMC-2 DTMs onto the OHRC grid and fills Permanently Shadowed Region (PSR) stereo voids using sunlit-regolith $I_0$ Frankot–Chellappa Shape-from-Shading alongside standardized Lommel–Seeliger reflectance normalization.</p>
+            </div>
+            <div class="arch-stage-panel" data-stage="3" hidden>
+              <div class="arch-detail-top">
+                <h3>04 · Planetary Geology CSFD &amp; Boulder SFD Verification</h3>
+                <span class="arch-badge">src/physics/sfd.py</span>
+              </div>
+              <p>Audits physical obstacle distributions directly in meters across <code>334</code> tiles (<code>1.4492 km²</code>): <code>6,634</code> boulders follow $N(&gt;D) \propto D^{-2.930}$ ($R^2 = 0.9683$), matching canonical lunar fragmentation, while <code>506</code> craters follow $\alpha = 1.044$ ($R^2 = 0.9904$).</p>
+            </div>
+            <div class="arch-stage-panel" data-stage="4" hidden>
+              <div class="arch-detail-top">
+                <h3>05 · 64.7K-Parameter Solar-Frame U-Net &amp; ONNX Edge Export</h3>
+                <span class="arch-badge">src/models/hazard_unet.py</span>
+              </div>
+              <p>Trained on physical multi-cue pseudo-labels (TMC-2 DEM + SfS + DoG) with temperature-scaled calibration (<code>3.5%</code> Macro ECE). Exported to a self-contained <code>425.4 KB</code> ONNX FP32 model running at <code>31.04 FPS</code> (<code>32.22 ms</code> on CPU, <code>2.82×</code> faster than PyTorch).</p>
+            </div>
+            <div class="arch-stage-panel" data-stage="5" hidden>
+              <div class="arch-detail-top">
+                <h3>06 · Connected-Basin $A^*$ &amp; Geometric Clearance</h3>
+                <span class="arch-badge">src/planning/astar.py</span>
+              </div>
+              <p>Max-pools ONNX hazard maps onto a conservative <code>~4.0 m/cell</code> grid with a hard <code>&gt; 15°</code> tip-over wall, guarantees connected landing-pad-to-science-target reachability via <code>scipy.ndimage.label</code>, and exports one failsafe GeoJSON traverse per orbit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Outcomes & Switchable Evidence -->
+    <section class="showcase-section" id="outcomes">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-kicker">03 · Measured Outcomes &amp; Evidence</span>
+          <h2 class="showcase-h2">Verified Across 4 Pre-April 2024 Orbits</h2>
+          <p class="showcase-lead">
+            Every metric below is audited strictly on 4 real ISRO Chandrayaan-2 OHRC strips over the Shackleton–de Gerlache Ridge (<code>2021-12-28</code> to <code>2023-03-14</code>) and 2 South Polar TMC-2 DTMs, backed by 18 passing unit and physics tests.
+          </p>
+        </div>
+
+        <div class="benchmark-grid">
+          <div class="benchmark-card">
+            <h3 class="benchmark-title">Multi-Axis Performance Profile</h3>
+            <div class="radar-wrap"
+                 data-radar-chart
+                 data-ours-label="DRISHTI U-Net + A*"
+                 data-base-label="Classical Solar Baseline"
+                 data-axes='["Crater Recall","Calibration (1-ECE)","Hazard Avoidance","Slope Safety","Edge CPU Speed"]'
+                 data-ours='[0.88, 0.965, 0.91, 0.95, 0.96]'
+                 data-base='[0.46, 0.960, 0.42, 0.61, 0.55]'>
+            </div>
+            <p class="benchmark-note">Normalized 0–1 comparison across Stage 1 crater recall (1.9× gain), probability calibration (3.5% ECE), Stage 2 hazard exposure reduction (-46% to -68%), slope safety (max ≤ 4.06°), and ONNX FP32 CPU speed (31.04 FPS).</p>
+          </div>
+
+          <div class="benchmark-card">
+            <div class="drishti-fig-tabs" role="tablist" aria-label="Diagnostic figures">
+              <button type="button" class="drishti-chip is-active" data-fig-tab="route">A* Rover Route</button>
+              <button type="button" class="drishti-chip" data-fig-tab="unet">Baseline vs. U-Net</button>
+              <button type="button" class="drishti-chip" data-fig-tab="onnx">ONNX Edge Latency</button>
+            </div>
+            <figure class="post-figure-plate">
+              <img id="drishti-outcome-img"
+                   src="../../images/projects/drishti.webp"
+                   alt="DRISHTI traversability cost map and A* safe rover route on 0.24 m/px Chandrayaan-2 OHRC"
+                   data-lightbox />
+              <figcaption id="drishti-outcome-cap">CY5/LUPEX 2023-03-14 strip (0.24 m/px): Hazard-Aware A* cuts hazard exposure by 67.1% (748 m → 246 m) with only +1.7% detour.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="outcomes-grid">
+          <div class="outcome-stat">
+            <span class="outcome-val">+31.2%</span>
+            <span class="outcome-label">Crater F1 Gain</span>
+            <span class="outcome-sub">0.2526 vs 0.1925 · 1.9× recall</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-val">3.5% ECE</span>
+            <span class="outcome-label">Calibrated Uncertainty</span>
+            <span class="outcome-sub">0.038% boulder shadow FAR</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-val">≤ 4.06°</span>
+            <span class="outcome-label">Max Failsafe Slope</span>
+            <span class="outcome-sub">-28.7% to -47.9% mean slope</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-val">32.22 ms</span>
+            <span class="outcome-label">ONNX FP32 CPU</span>
+            <span class="outcome-sub">425.4 KB · 4×10⁻⁶ parity diff</span>
+          </div>
+        </div>
+
+        <div class="reflection-card">
+          <h3>Honest Limits &amp; Engineering Caveats</h3>
+          <p>
+            First, because Stage 1 trains on multi-cue physical pseudo-labels rather than human-traced polygons, the classical DoG baseline slightly edges out the U-Net on boulder F1 (<code>0.6725</code> vs <code>0.6075</code>) since DoG directly mirrors the boulder pseudo-label generator, whereas the U-Net shines on topographic craters (<code>+31.2%</code> F1). Second, the <code>10 m/px</code> TMC-2 DTM introduces a resolution rollover on small craters ($\alpha = 1.044$ vs canonical $\sim 2.0$). Third, under extreme polar shadows, strict <code>24 m × 24 m</code> safe landing zone (SLZ) availability drops to <code>0.004%–3.13%</code>, requiring connected-basin reachability checks before planning.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Simulation Lab -->
+    <section class="showcase-section" id="counterfactuals">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-kicker">04 · Interactive Telemetry Lab</span>
+          <h2 class="showcase-h2">Explore All 4 CY5/LUPEX Rover Traverses</h2>
+          <p class="showcase-lead">
+            Switch between all 4 audited Chandrayaan-2 OHRC orbits to compare shortest-path versus hazard-aware $A^*$ routing, scrub the 2 km rover traverse, and inspect the empirical planetary size-frequency distributions.
+          </p>
+        </div>
+
+        <div class="drishti-lab-grid">
+          <div class="drishti-lab-card">
+            <div class="drishti-lab-head">
+              <h3>CY5/LUPEX Connected-Basin $A^*$ Traverse</h3>
+              <div class="drishti-strip-tabs" role="tablist" aria-label="Audited OHRC orbits">
+                <button type="button" class="drishti-chip" data-orbit-idx="0">2021-12-28</button>
+                <button type="button" class="drishti-chip" data-orbit-idx="1">2022-01-28</button>
+                <button type="button" class="drishti-chip" data-orbit-idx="2">2022-01-29</button>
+                <button type="button" class="drishti-chip is-active" data-orbit-idx="3">2023-03-14</button>
+              </div>
+            </div>
+
+            <div class="drishti-canvas-wrap">
+              <canvas id="drishti-rover-canvas" width="640" height="270" aria-label="Interactive 2 km lunar rover A* traverse simulator"></canvas>
+            </div>
+
+            <div class="drishti-transport-row">
+              <div class="drishti-transport-slider">
+                <label class="drishti-slider-label" for="drishti-progress-slider">Traverse: <strong id="drishti-progress-val">100%</strong></label>
+                <input id="drishti-progress-slider" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+              <div class="drishti-transport-btns">
+                <button type="button" class="drishti-btn" id="drishti-btn-prev">← Prev</button>
+                <button type="button" class="drishti-btn is-primary" id="drishti-btn-play">▶ Play</button>
+                <button type="button" class="drishti-btn" id="drishti-btn-next">Next →</button>
+              </div>
+            </div>
+
+            <div class="drishti-telemetry-grid">
+              <div class="drishti-tel-box" id="drishti-tel-len"></div>
+              <div class="drishti-tel-box" id="drishti-tel-haz"></div>
+              <div class="drishti-tel-box" id="drishti-tel-slope"></div>
+              <div class="drishti-tel-box" id="drishti-tel-energy"></div>
+            </div>
+          </div>
+
+          <div class="drishti-lab-card">
+            <div class="drishti-lab-head">
+              <h3>Planetary Geology SFD (1.45 km²)</h3>
+            </div>
+            <p class="benchmark-note" style="margin:0;">
+              Empirical cumulative size-frequency power laws $N(&gt;D) \propto D^{-\alpha}$ measured across <code>334</code> OHRC tiles—confirming physical obstacle realism before training.
+            </p>
+            <div class="drishti-canvas-wrap">
+              <canvas id="drishti-sfd-canvas" width="420" height="240" aria-label="Log-log cumulative size-frequency distribution of 6,634 boulders and 506 craters"></canvas>
+            </div>
+            <div class="drishti-sfd-legend">
+              <span><i class="drishti-dot" style="background:#38bdf8;"></i>6,634 Boulders ($\alpha = 2.930, R^2 = 0.968$)</span>
+              <span><i class="drishti-dot" style="background:#f59e0b;"></i>506 Craters ($\alpha = 1.044, R^2 = 0.990$)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Closing Bridge -->
+    <section class="showcase-section showcase-bridge" id="bridge">
+      <div class="wrap">
+        <div class="bridge-card">
+          <span class="showcase-kicker">05 · Where This Led Next</span>
+          <h2 class="showcase-h2">Physics-Guided Autonomy Across Domains</h2>
+          <p>
+            Coupling forward-model physics with calibrated epistemic uncertainty (<code>3.5%</code> ECE) and lightweight ONNX edge deployment carried directly into environmental dispersion modeling in <a href="../pravaah/"><code>PRAVAAH</code></a>, multi-sensor maritime EO pipelines in <a href="../radar-hsi/"><code>RADAR-HSI</code></a>, and battery health modeling in <a href="../cell-pinn/"><code>CELL-PINN</code></a>.
+          </p>
+          <div class="showcase-cta-row">
+            <a class="button" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
+            <a class="button-outline" href="../../#projects">← All Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="wrap footer-row">
       <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
-      <span><a href="../../#projects">← Back to Projects</a> · <a href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a></span>
     </div>
   </footer>
-  </main>
-  </div><!-- /.page-shell -->
+
+  <dialog id="figure-lightbox" class="figure-lightbox" aria-label="Expanded figure view">
+    <button type="button" class="lightbox-close" aria-label="Close expanded figure">×</button>
+    <img src="" alt="" />
+    <p class="lightbox-caption"></p>
+  </dialog>
 </body>
 </html>
