@@ -953,36 +953,6 @@ body.project-showcase .site-header .nav-actions {
   border-radius: 5px;
 }
 
-.arch-step-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.arch-step-btn {
-  appearance: none;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 5px 11px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 150ms, color 150ms;
-}
-
-.arch-step-btn:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.arch-step-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .arch-stage-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
@@ -1316,6 +1286,25 @@ body.project-showcase .site-header .nav-actions {
 .cf-preset-btn.is-active {
   background: var(--primary);
   border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.cf-play-btn {
+  appearance: none;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms, color 150ms, border-color 150ms;
+}
+
+.cf-play-btn:hover {
+  background: var(--primary);
   color: var(--on-primary);
 }
 

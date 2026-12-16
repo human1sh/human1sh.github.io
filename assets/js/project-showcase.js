@@ -11,21 +11,18 @@
     }
   };
 
-  // 1. Interactive Architecture Node Explorer (supports clicks, Prev/Next, arrow keys)
+  // 1. Interactive Architecture Node Explorer (supports clicks and arrow keys)
   document.querySelectorAll("[data-arch-flow]").forEach((container) => {
     const nodes = Array.from(container.querySelectorAll(".arch-node[data-stage]"));
     const panels = Array.from(container.querySelectorAll(".arch-stage-panel[data-stage]"));
     const titleEl = container.querySelector(".arch-detail-title");
     const badgeEl = container.querySelector(".arch-detail-badge");
-    const prevBtn = container.querySelector(".arch-step-btn[data-dir='-1']");
-    const nextBtn = container.querySelector(".arch-step-btn[data-dir='1']");
     if (!nodes.length || !panels.length) return;
 
-    let activeIdx = Math.max(0, nodes.findIndex((n) => n.classList.contains("is-active")));
+    const initialIdx = Math.max(0, nodes.findIndex((n) => n.classList.contains("is-active")));
 
     const selectStage = (idx, shouldTrack = false) => {
       const clamped = Math.max(0, Math.min(nodes.length - 1, idx));
-      activeIdx = clamped;
       const activeNode = nodes[clamped];
       const stageId = activeNode.dataset.stage;
 
@@ -45,8 +42,6 @@
       if (badgeEl) {
         badgeEl.textContent = activeNode.dataset.detailBadge || `Stage ${clamped + 1} of ${nodes.length}`;
       }
-      if (prevBtn) prevBtn.disabled = clamped === 0;
-      if (nextBtn) nextBtn.disabled = clamped === nodes.length - 1;
 
       if (shouldTrack) {
         emit(`arch-${pageSlug}-stage-${clamped + 1}`);
@@ -70,9 +65,7 @@
       });
     });
 
-    if (prevBtn) prevBtn.addEventListener("click", () => selectStage(activeIdx - 1, true));
-    if (nextBtn) nextBtn.addEventListener("click", () => selectStage(activeIdx + 1, true));
-    selectStage(activeIdx, false);
+    selectStage(initialIdx, false);
   });
 
   // 2. Interactive Model Evolution Stepper (Initial -> Physics Hybrid)
@@ -183,6 +176,7 @@
   document.querySelectorAll("[data-cf-dial]").forEach((dial) => {
     const slider = dial.querySelector(".cf-dial-range");
     const presetBtns = Array.from(dial.querySelectorAll(".cf-preset-btn[data-dial-pct]"));
+    const playBtn = dial.querySelector("[data-dial-play]");
     const summaryEl = dial.querySelector(".cf-dial-summary");
 
     // Exact 2025 Observed vs. PRAVAAH Meteo-Normalized (µg/m³)
@@ -196,9 +190,18 @@
     const MAX_VAL = 110;
     const X0 = 110;
     const SPAN = 280;
+    let rafId = null;
+
+    const cancelAnim = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (playBtn) playBtn.textContent = "▶ Animate";
+    };
 
     const applyPct = (pctRaw, shouldTrack = false) => {
-      const pct = Math.max(0, Math.min(100, Number(pctRaw)));
+      const pct = Math.max(0, Math.min(100, Math.round(Number(pctRaw))));
       const alpha = pct / 100;
       if (slider && Number(slider.value) !== pct) slider.value = String(pct);
 
@@ -220,7 +223,9 @@
           barEl.setAttribute("fill", alpha >= 0.5 ? "#d08f39" : "#64748b");
         }
         if (valSvgEl) {
-          const x = X0 + (cur / MAX_VAL) * SPAN + 8;
+          // Keep value label clear of both live bar and 0% raw ghost outline
+          const maxRef = Math.max(cur, c.raw);
+          const x = X0 + (maxRef / MAX_VAL) * SPAN + 8;
           valSvgEl.setAttribute("x", x.toFixed(1));
           valSvgEl.textContent = `${cur.toFixed(2)}`;
         }
@@ -240,12 +245,12 @@
       if (summaryEl) {
         if (pct === 0) {
           summaryEl.innerHTML =
-            "<strong>0% Weather Correction (Raw Scorecard):</strong> Delhi-NCR appears to dip below 100 (96.47 µg/m³) while Chennai sits at 30.88 µg/m³. Slide right to strip out 2025 meteorology.";
+            "<strong>0% Weather Correction (Raw Scorecard):</strong> Delhi-NCR appears to dip below 100 (96.47 µg/m³) while Chennai sits at 30.88 µg/m³. Slide right or press Play to strip out 2025 meteorology.";
         } else if (pct < 100) {
-          summaryEl.innerHTML = `<strong>${pct}% Weather Correction:</strong> Watch Delhi-NCR climb back toward 100.62 µg/m³ as favorable wind is removed, while Chennai drops toward 28.45 µg/m³.`;
+          summaryEl.innerHTML = `<strong>${pct}% Weather Correction:</strong> Watch Delhi-NCR climb past its 96.47 dashed raw frame toward 100.62 µg/m³ while Chennai drops inside its raw frame toward 28.45 µg/m³.`;
         } else {
           summaryEl.innerHTML =
-            "<strong>100% Meteo-Normalized (PRAVAAH Truth):</strong> Removing wind luck puts Delhi-NCR back over 100 (<strong>100.62 µg/m³</strong>) and reveals Chennai’s genuine emission cut (<strong>28.45 µg/m³</strong>).";
+            "<strong>100% Meteo-Normalized (PRAVAAH Truth):</strong> Removing wind luck pushes Delhi-NCR past 100 (<strong>100.62 µg/m³</strong>) and reveals Chennai’s genuine emission cut (<strong>28.45 µg/m³</strong>).";
         }
       }
 
@@ -255,13 +260,52 @@
     };
 
     if (slider) {
-      slider.addEventListener("input", () => applyPct(slider.value, false));
+      slider.addEventListener("input", () => {
+        cancelAnim();
+        applyPct(slider.value, false);
+      });
       slider.addEventListener("change", () => applyPct(slider.value, true));
     }
 
     presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyPct(btn.dataset.dialPct, true));
+      btn.addEventListener("click", () => {
+        cancelAnim();
+        applyPct(btn.dataset.dialPct, true);
+      });
     });
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (rafId !== null) {
+          cancelAnim();
+          return;
+        }
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          applyPct(100, true);
+          return;
+        }
+        const curVal = slider ? Number(slider.value) : 0;
+        const startPct = curVal >= 98 ? 0 : curVal;
+        const duration = Math.max(450, Math.round(((100 - startPct) / 100) * 1400));
+        const t0 = performance.now();
+        playBtn.textContent = "❚❚ Pause";
+
+        const tick = (now) => {
+          const progress = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - progress, 2);
+          const next = startPct + eased * (100 - startPct);
+          applyPct(next, false);
+          if (progress < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+            playBtn.textContent = "▶ Animate";
+            applyPct(100, true);
+          }
+        };
+        rafId = requestAnimationFrame(tick);
+      });
+    }
 
     applyPct(slider ? slider.value : 0, false);
   });
