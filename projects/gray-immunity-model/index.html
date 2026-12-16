@@ -13,10 +13,11 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
   <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261216r" />
-  <link rel="stylesheet" href="./gray-immunity.css?v=20261216d" />
+  <link rel="stylesheet" href="./gray-immunity.css?v=20261216e" />
   <script defer src="../../assets/js/site.js?v=20261215c"></script>
   <script defer src="../../assets/js/project-showcase.js?v=20261216s"></script>
   <script defer src="./gray-immunity.js?v=20261216e"></script>
+  <script defer src="./gray-immunity-empirical.js?v=20261216a"></script>
   <meta property="og:image" content="https://human1sh.github.io/images/projects/gray_immunity.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://human1sh.github.io/images/projects/gray_immunity.webp" />
@@ -35,7 +36,8 @@
           <a href="#context" data-section="context">Context</a>
           <a href="#architecture" data-section="architecture">Derivation</a>
           <a href="#outcomes" data-section="outcomes">Outcomes</a>
-          <a href="#counterfactuals" data-section="counterfactuals">Simulation</a>
+          <a href="#counterfactuals" data-section="counterfactuals">Theory Sim</a>
+          <a href="#empirical" data-section="empirical">Country Data</a>
           <a href="#bridge" data-section="bridge">Where Next</a>
           <a href="../../#projects">← All Projects</a>
         </nav>
@@ -640,14 +642,14 @@
       </div>
     </section>
 
-    <!-- 5. Animation #2 (Population Arena) + Aspect-Matched Paper Figures -->
+    <!-- 5. Theoretical Population Simulation (#counterfactuals) -->
     <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
       <div class="wrap">
         <div class="showcase-section-head">
-          <span class="showcase-eyebrow">04 · Live Population Simulation</span>
-          <h2 class="showcase-h2" id="cf-heading">Watch Epidemic Waves Emerge Live</h2>
+          <span class="showcase-eyebrow">04 · Theoretical Simulation</span>
+          <h2 class="showcase-h2" id="cf-heading">Watch Theoretical Waves Emerge Live</h2>
           <p class="showcase-lead">
-            Run the real-time agent arena side-by-side against Classic Binary SIR, switch across all four regimes, and watch the live <code>ID50</code> spectrum oscillate.
+            Run the unconstrained theoretical agent arena side-by-side against Classic Binary SIR, switch across all four regimes, and watch the live <code>ID50</code> spectrum oscillate.
           </p>
         </div>
 
@@ -655,7 +657,7 @@
         <div class="gi-sim-card gi-pop-card" data-pop-sim>
           <div class="gi-sim-head">
             <div class="gi-sim-title-wrap">
-              <span class="gi-sim-kicker">Interactive Simulation (2 of 2) · Population Emergence</span>
+              <span class="gi-sim-kicker">Theoretical Simulation · Pure Continuous ID50 Emergence</span>
               <h3>Binary SIR vs. Gray Immunity Live Agent Simulator (N = 300)</h3>
               <p>Both arenas share identical movement and contact physics—the only difference is binary compartments vs. continuous <code>ID50</code> immunity.</p>
             </div>
@@ -748,14 +750,152 @@
       </div>
     </section>
 
-    <!-- 6. Timeline Bridge -->
-    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
+    <!-- 6. Empirical Multi-Country Live Simulator (Actual 2020-2024 OWID Data) -->
+    <section class="showcase-band" id="empirical" aria-labelledby="emp-heading">
+      <div class="wrap">
+        <div class="showcase-section-head">
+          <span class="showcase-eyebrow">05 · Empirical Country Simulator (2020–2024)</span>
+          <h2 class="showcase-h2" id="emp-heading">Testing Gray Immunity on Actual Country Waves</h2>
+          <p class="showcase-lead">
+            Select a country from our extended Our World in Data series (<strong>2020-01-05 → 2024-08-04</strong>, 240 weeks) and run the stochastic <code>ID50</code> simulator live against real epidemic waves.
+          </p>
+        </div>
+
+        <div class="gi-sim-card gi-emp-card" data-emp-sim>
+          <div class="gi-sim-head">
+            <div class="gi-sim-title-wrap">
+              <span class="gi-sim-kicker">Empirical Simulation · Real National Data vs. Model (N = 1,200)</span>
+              <h3>Live Country Curve Calibration &amp; ID50 Spectrum</h3>
+              <p>Compare <strong>Stationary Gray Immunity</strong> (zero variant shifts) against <strong>Variant-Extended Gray Immunity</strong> (partial <code>ID50</code> escape) and <strong>Classic Binary SIR</strong> week-by-week.</p>
+            </div>
+
+            <div class="gi-emp-selectors">
+              <div class="gi-btn-group" role="group" aria-label="Select country">
+                <button class="gi-pill-btn is-active" type="button" data-emp-country="India" aria-pressed="true">India</button>
+                <button class="gi-pill-btn" type="button" data-emp-country="United States" aria-pressed="false">United States</button>
+                <button class="gi-pill-btn" type="button" data-emp-country="United Kingdom" aria-pressed="false">United Kingdom</button>
+                <button class="gi-pill-btn" type="button" data-emp-country="Spain" aria-pressed="false">Spain</button>
+                <button class="gi-pill-btn" type="button" data-emp-country="Brazil" aria-pressed="false">Brazil</button>
+                <button class="gi-pill-btn" type="button" data-emp-country="Indonesia" aria-pressed="false">Indonesia</button>
+              </div>
+
+              <div class="gi-btn-group" role="group" aria-label="Select empirical model mode">
+                <button class="gi-pill-btn is-active" type="button" data-emp-mode="variant" aria-pressed="true">Variant-Extended Gray</button>
+                <button class="gi-pill-btn" type="button" data-emp-mode="stationary" aria-pressed="false">Stationary Gray (No Variants)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gi-playback-row">
+            <div class="gi-legend-strip">
+              <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#f4f4f5;"></span>Observed OWID</span>
+              <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#34d399;"></span>Variant-Ext Gray</span>
+              <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#e5a855;"></span>Stationary Gray</span>
+              <span class="gi-legend-dot"><span class="gi-legend-line" style="background:#64748b;"></span>Binary SIR</span>
+            </div>
+            <div class="gi-btn-group">
+              <button class="gi-pill-btn is-active" type="button" data-emp-play>Pause</button>
+              <button class="gi-pill-btn" type="button" data-emp-speed>Speed: 1×</button>
+              <button class="gi-pill-btn" type="button" data-emp-reset>Replay</button>
+            </div>
+          </div>
+
+          <div class="gi-pop-controls-bar">
+            <label class="gi-slider-row">
+              <span class="gi-slider-meta">
+                <span class="gi-slider-label">Immunity Waning (I_d)</span>
+                <span class="gi-slider-val" data-emp-decay-val>1.8 EU/wk</span>
+              </span>
+              <input class="gi-range" type="range" min="0.4" max="3.6" step="0.1" value="1.8" data-emp-decay />
+            </label>
+
+            <label class="gi-slider-row">
+              <span class="gi-slider-meta">
+                <span class="gi-slider-label">Transmission Pressure (E)</span>
+                <span class="gi-slider-val" data-emp-e-val>9.0 EU</span>
+              </span>
+              <input class="gi-range" type="range" min="4.0" max="15.0" step="0.5" value="9.0" data-emp-e />
+            </label>
+
+            <label class="gi-slider-row">
+              <span class="gi-slider-meta">
+                <span class="gi-slider-label">Variant Escape Intensity</span>
+                <span class="gi-slider-val" data-emp-esc-val>100%</span>
+              </span>
+              <input class="gi-range" type="range" min="0" max="1.4" step="0.1" value="1.0" data-emp-esc />
+            </label>
+          </div>
+
+          <div class="gi-emp-grid">
+            <div class="gi-canvas-box">
+              <div class="gi-canvas-header">
+                <span class="gi-canvas-title">Live 240-Week Outbreak Fit vs. Observed OWID</span>
+                <span class="gi-canvas-stat" data-emp-curve-stat>India · wk 1/240</span>
+              </div>
+              <canvas class="gi-canvas" data-emp-curve width="600" height="290" aria-label="Live comparison of observed country COVID-19 waves against Gray Immunity and Binary SIR"></canvas>
+            </div>
+
+            <div class="gi-canvas-box">
+              <div class="gi-canvas-header">
+                <span class="gi-canvas-title">Live Population ID50 Distribution</span>
+                <span class="gi-canvas-stat" data-emp-hist-stat>Mean 100 EU</span>
+              </div>
+              <canvas class="gi-canvas" data-emp-hist width="380" height="290" aria-label="Live histogram of population ID50 levels across 240 weeks"></canvas>
+            </div>
+          </div>
+
+          <p class="gi-status-banner" data-emp-status aria-live="polite"></p>
+        </div>
+
+        <div class="gi-peaks-wrap">
+          <h3 class="gi-peaks-title" data-emp-peaks-title>India: Extracted Empirical Wave Peaks &amp; Flank Symmetry (2020–2024)</h3>
+          <table class="gi-peaks-table">
+            <thead>
+              <tr>
+                <th>Wave</th>
+                <th>Peak Date</th>
+                <th>7-Day Avg Peak</th>
+                <th>Upward Slope</th>
+                <th>Downward Slope</th>
+                <th>Symmetry |down/up|</th>
+              </tr>
+            </thead>
+            <tbody data-emp-peaks-body></tbody>
+          </table>
+        </div>
+
+        <div class="outcomes-grid outcomes-grid--four">
+          <div class="outcome-card">
+            <div class="outcome-kicker">1 · Dwarf Peaks Confirmed</div>
+            <p>Initial national waves (such as India’s Sept 2020 peak at <strong>92.3k/day</strong>) turned downward well before exhausting classical binary susceptibles—matching continuous subclinical and cross-immunity <code>ID50</code> shifts.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">2 · Symmetric Rise &amp; Fall Flanks</div>
+            <p>Across all six countries (e.g., India <strong>0.87–1.27</strong>, UK <strong>0.84–1.42</strong>, Spain <strong>0.92–1.28</strong>), major waves exhibit nearly balanced upward and downward slopes rather than skewed binary SIR tails.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">3 · Stationary vs. Variant Escape</div>
+            <p>Stationary Gray Immunity (<em>r</em> = <strong>0.39–0.54</strong>) generates recurring dwarf waves and endemic ripples natively, while adding partial <code>ID50</code> variant escape raises alignment to <em>r</em> = <strong>0.68–0.88</strong>.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-kicker">4 · Honest Scope Boundary</div>
+            <p>Binary SIR fails multi-wave timing (e.g., <em>r</em> = <strong>0.108</strong> in India) even when raw MAE looks small due to quiet 2022–2024 baselines—making peak structure and correlation essential diagnostics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Timeline Bridge -->
+    <section class="showcase-band showcase-band--tinted" id="bridge" aria-labelledby="bridge-heading">
       <div class="wrap">
         <div class="bridge-card">
           <div class="bridge-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           </div>
-          <span class="showcase-eyebrow">05 · Where This Led Next</span>
+          <span class="showcase-eyebrow">06 · Where This Led Next</span>
           <h2 id="bridge-heading">From First-Principles Biology to Astrophysics &amp; SciML</h2>
           <p>
             Building this individual-based Python simulator cemented my confidence in numerical modeling right as I stepped into IUCAA for my MS thesis—setting off an arc through automated telescope PSF modeling (<a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a>), galaxy decomposition (<a href="../auto-gasp/"><code>AUTO-GASP</code></a>), and physics-constrained neural networks (<a href="../cell-pinn/"><code>CELL-PINN</code></a>, <a href="../pravaah/"><code>PRAVAAH</code></a>).

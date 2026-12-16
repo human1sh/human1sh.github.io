@@ -418,11 +418,94 @@
   display: block;
 }
 
+/* ============================================================
+   Empirical Multi-Country Live Simulator (#empirical)
+   ============================================================ */
+.gi-emp-card {
+  margin-bottom: 24px;
+}
+
+.gi-emp-selectors {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.gi-emp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.gi-legend-line {
+  width: 15px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.gi-peaks-wrap {
+  overflow-x: auto;
+  background: rgba(17, 17, 20, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+}
+
+.gi-peaks-title {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.gi-peaks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.gi-peaks-table th {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.gi-peaks-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.gi-peaks-table tr:last-child td {
+  border-bottom: none;
+}
+
+.gi-peaks-table td:first-child {
+  font-family: var(--sans);
+  font-weight: 600;
+}
+
 /* Responsive adjustments */
 @media (max-width: 1020px) {
   .gi-shield-compare-grid,
   .gi-arenas-grid,
   .gi-charts-grid,
+  .gi-emp-grid,
   .gi-outcomes-bench-grid,
   .gi-pop-controls-bar {
     grid-template-columns: 1fr;
