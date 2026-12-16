@@ -78,14 +78,15 @@ body.project-showcase .site-header .identity-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--mono);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 13px;
   font-weight: 600;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-  padding: 2px 8px;
+  color: #d08f39;
+  background: rgba(208, 143, 57, 0.14);
+  border: 1px solid rgba(208, 143, 57, 0.38);
+  padding: 3px 9px;
   border-radius: 5px;
+  line-height: 1.2;
 }
 
 body.project-showcase .site-header .site-nav a {

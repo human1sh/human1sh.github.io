@@ -2513,10 +2513,11 @@ html[data-theme="dark"] .button.button-outline:hover { color: var(--primary); }
 /* ==========================================================================
    3x3 Project Showcase Cards with Hover Blur & "View portfolio" Pill
    ========================================================================== */
-.projects-grid.projects-grid--3x3 {
+body.has-left-rail .projects-grid.projects-grid--3x3,
+#projects-grid.projects-grid--3x3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .projects-grid--3x3 .project-card {
