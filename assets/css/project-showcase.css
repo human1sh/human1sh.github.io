@@ -57,7 +57,7 @@ body.project-showcase .wrap {
   margin-inline: auto;
 }
 
-/* 1. Sticky Top Bar (Exact alignment & golden active pill shared with site.css) */
+/* 1. Sticky Top Bar (Exact alignment, hb. logo badge & no bottom border) */
 body.project-showcase .site-header {
   position: sticky;
   top: 0;
@@ -65,13 +65,27 @@ body.project-showcase .site-header {
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: none;
 }
 
 body.project-showcase .site-header .header-bar.wrap {
   width: 100%;
   max-width: none;
   min-height: 62px;
+}
+
+body.project-showcase .site-header .identity-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  padding: 2px 8px;
+  border-radius: 5px;
 }
 
 body.project-showcase .site-header .site-nav a {
