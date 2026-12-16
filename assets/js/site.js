@@ -799,19 +799,31 @@
     var speed = reduced ? 0 : 0.65;
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
-      s.z -= speed;
-      if (s.z <= 1) initStar(s, false);
+      s.z -= s.user ? (reduced ? 0 : 4.2) : speed;
+      if (s.z <= 1) {
+        if (s.user) {
+          stars.splice(i, 1);
+          i--;
+          continue;
+        }
+        initStar(s, false);
+      }
 
       var k = 280 / s.z;
       var px = s.x * k + cx;
       var py = s.y * k + cy;
       if (px < -10 || px > w + 10 || py < -10 || py > h + 10) {
+        if (s.user) {
+          stars.splice(i, 1);
+          i--;
+          continue;
+        }
         initStar(s, false);
         continue;
       }
 
       var depth = 1 - s.z / w;
-      var r = Math.max(0.45, depth * 2.1);
+      var r = Math.max(0.45, depth * (s.user ? 4.2 : 2.1));
       ctx.globalAlpha = Math.min(0.95, 0.18 + depth * 0.82);
       ctx.fillStyle = s.color;
       ctx.beginPath();
@@ -828,6 +840,18 @@
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("click", function (ev) {
+    if (reduced || document.documentElement.getAttribute("data-theme") === "light") return;
+    if (ev.target && ev.target.closest && ev.target.closest("a, button, input, select, textarea, summary, canvas")) return;
+    var hue = 36 + Math.random() * 175;
+    stars.push({
+      x: ev.clientX - cx,
+      y: ev.clientY - cy,
+      z: Math.max(240, w * 0.45),
+      user: true,
+      color: "hsl(" + Math.round(hue) + ", 90%, 72%)"
+    });
+  });
   drawFrame();
   if (!reduced) requestAnimationFrame(loop);
 })();
