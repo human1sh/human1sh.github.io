@@ -692,7 +692,33 @@
     var el = document.getElementById(id);
     if (!el) return false;
     var reduced = instant || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    var behavior = reduced ? "auto" : "smooth";
+
+    // On desktop left-rail layout, align the section's title directly with the top half of the profile avatar
+    var mainEl = document.getElementById("main");
+    var avatarEl = document.querySelector(".profile-avatar");
+    if (
+      document.body.classList.contains("has-left-rail") &&
+      mainEl &&
+      avatarEl &&
+      window.innerWidth > 760 &&
+      mainEl.scrollHeight > mainEl.clientHeight
+    ) {
+      if (id === "about") {
+        mainEl.scrollTo({ top: 0, behavior: behavior });
+        return true;
+      }
+      var titleEl = el.querySelector("h1, h2, .home-heading") || el;
+      var avatarRect = avatarEl.getBoundingClientRect();
+      var titleRect = titleEl.getBoundingClientRect();
+      // Place the title cleanly inside the top half of the circular profile picture (matching About's h1)
+      var targetTop = avatarRect.top + Math.round(avatarRect.height * 0.14);
+      var targetScroll = Math.max(0, mainEl.scrollTop + (titleRect.top - targetTop));
+      mainEl.scrollTo({ top: targetScroll, behavior: behavior });
+      return true;
+    }
+
+    el.scrollIntoView({ behavior: behavior, block: "start" });
     return true;
   }
 

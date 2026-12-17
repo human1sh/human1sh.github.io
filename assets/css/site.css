@@ -2232,6 +2232,7 @@ body.has-left-rail .site-footer {
   margin-top: 20px;
   margin-left: 0;
   padding-inline: 0;
+  padding-bottom: 35vh;
 }
 
 body.has-left-rail .site-footer .wrap {
@@ -2284,6 +2285,9 @@ body.has-left-rail .site-footer .wrap {
   body.has-left-rail .home-section,
   body.has-left-rail .intro-hero {
     scroll-margin-top: 84px;
+  }
+  body.has-left-rail .site-footer {
+    padding-bottom: 0;
   }
 }
 
