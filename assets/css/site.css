@@ -3004,7 +3004,7 @@ body.no-top-bar .intro-text {
   body.no-top-bar #appointments .timeline {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px 16px;
+    gap: 10px 16px;
     margin: 0;
   }
   body.no-top-bar #appointments .timeline li {
@@ -3032,7 +3032,7 @@ body.no-top-bar .intro-text {
     font-weight: 400;
   }
   body.no-top-bar #appointments .timeline-title {
-    font-size: 17px;
+    font-size: 16.5px;
     line-height: 1.32;
   }
   body.no-top-bar #appointments .timeline-org {
@@ -3044,10 +3044,11 @@ body.no-top-bar .intro-text {
   body.no-top-bar #appointments .timeline-desc {
     display: block;
     margin-top: 5px;
-    font-size: 14.5px;
-    line-height: 1.42;
+    font-size: 14px;
+    line-height: 1.38;
+    min-height: calc(4 * 1.38em);
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
