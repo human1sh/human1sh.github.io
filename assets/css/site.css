@@ -2843,7 +2843,7 @@ body.no-top-bar .intro-hero {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: clamp(32px, 5vw, 64px) 96px;
+  padding-block: 76px 76px;
 }
 
 body.no-top-bar .intro-text {
@@ -2854,24 +2854,27 @@ body.no-top-bar .intro-text {
 /* Option 2: Asymmetric Split for #about */
 .about-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px);
-  align-items: center;
+  align-items: stretch;
   width: 100%;
 }
 
 .about-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: left;
 }
 
 .about-story #home-name {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .about-line {
-  margin: 14px 0 0;
-  font-size: 17.5px;
-  line-height: 1.58;
+  margin: 18px 0 0;
+  font-size: 18px;
+  line-height: 1.64;
   color: var(--muted);
 }
 
@@ -2886,7 +2889,14 @@ body.no-top-bar .intro-text {
 
 .about-story .hero-cta {
   justify-content: flex-start;
-  margin-top: 26px;
+  margin-top: 30px;
+}
+
+.about-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .about-stats {
@@ -2895,19 +2905,64 @@ body.no-top-bar .intro-text {
   gap: 14px;
 }
 
-.stat-tile {
+.stat-tile,
+.about-focus-card {
   background: color-mix(in srgb, var(--plate) 74%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 20px 20px 18px;
+  padding: 18px 20px;
   transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 
-.stat-tile:hover {
+.stat-tile:hover,
+.about-focus-card:hover {
   border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
   transform: translateY(-2px);
+}
+
+.about-kicker {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.about-method-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.about-method-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.about-method-list span {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.about-domains-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--muted);
 }
 
 .stat-value {
