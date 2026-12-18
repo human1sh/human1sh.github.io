@@ -2865,11 +2865,23 @@ body.no-top-bar .intro-text .hero-cta {
 .journey-dock {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 22px;
   transform: translateX(-50%);
   z-index: 50;
   pointer-events: auto;
   transition: opacity 700ms var(--ease-out) 260ms, transform 700ms var(--ease-out) 260ms;
+}
+
+.journey-dock--top {
+  bottom: auto;
+  top: 20px;
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.journey-dock--top.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
 }
 
 body.is-intro-typing .dfm-subtitle,
@@ -2888,10 +2900,10 @@ body.is-intro-typing .journey-dock {
 .journey-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 20px;
+  gap: 8px;
+  padding: 6px 18px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   text-decoration: none;
@@ -2904,16 +2916,20 @@ body.is-intro-typing .journey-dock {
   transform: translateY(-2px);
 }
 
+.journey-dock--top .journey-link:hover {
+  transform: translateY(2px);
+}
+
 .journey-label {
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 
 .journey-arrow {
-  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   color: var(--primary);
   line-height: 1;
 }

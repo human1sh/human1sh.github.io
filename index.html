@@ -23,8 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261218l" />
-  <script defer src="assets/js/site.js?v=20261218l"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261218m" />
+  <script defer src="assets/js/site.js?v=20261218m"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,7 +81,15 @@
 </head>
 <body class="no-top-bar">
 
-  <!-- Bottom-center journey navigation -->
+  <!-- Top-center previous section dock (hidden on splash) -->
+  <nav class="journey-dock journey-dock--top is-hidden" id="journey-top-dock" aria-label="Previous section">
+    <a class="journey-link" id="journey-top-link" href="#top">
+      <span class="journey-arrow" aria-hidden="true">&uarr;</span>
+      <span class="journey-label" id="journey-top-label">Home</span>
+    </a>
+  </nav>
+
+  <!-- Bottom-center next section dock -->
   <nav class="journey-dock" id="journey-dock" aria-label="Journey navigation">
     <a class="journey-link" id="journey-link" href="#about">
       <span class="journey-label" id="journey-label">About me</span>

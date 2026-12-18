@@ -966,22 +966,26 @@
   window.setTimeout(tick, 220);
 })();
 
-/* Bottom-center journey dock + one-section-at-a-time wheel stepper */
+/* Top-center (Prev) & Bottom-center (Next) journey docks + one-section-at-a-time wheel stepper */
 (function () {
   var dock = document.getElementById("journey-dock");
   var linkEl = document.getElementById("journey-link");
   var labelEl = document.getElementById("journey-label");
   var arrowEl = document.getElementById("journey-arrow");
 
+  var topDock = document.getElementById("journey-top-dock");
+  var topLinkEl = document.getElementById("journey-top-link");
+  var topLabelEl = document.getElementById("journey-top-label");
+
   var sections = [
-    { id: "top", nextLabel: "About me" },
-    { id: "about", nextLabel: "What I've built" },
-    { id: "projects", nextLabel: "Where I've worked" },
-    { id: "appointments", nextLabel: "How I think" },
-    { id: "toolkit", nextLabel: "What I've published" },
-    { id: "publications", nextLabel: "My lab notes" },
-    { id: "notes", nextLabel: "Work with me" },
-    { id: "contact", nextLabel: "Back to top" }
+    { id: "top", title: "Home", nextLabel: "About me" },
+    { id: "about", title: "About me", nextLabel: "What I've built" },
+    { id: "projects", title: "What I've built", nextLabel: "Where I've worked" },
+    { id: "appointments", title: "Where I've worked", nextLabel: "How I think" },
+    { id: "toolkit", title: "How I think", nextLabel: "What I've published" },
+    { id: "publications", title: "What I've published", nextLabel: "My lab notes" },
+    { id: "notes", title: "My lab notes", nextLabel: "Work with me" },
+    { id: "contact", title: "Work with me", nextLabel: "Back to top" }
   ].map(function (item) {
     item.el = document.getElementById(item.id);
     return item;
@@ -1002,14 +1006,27 @@
     if (bestIdx === activeIdx) return;
     activeIdx = bestIdx;
 
-    if (!dock || !linkEl || !labelEl || !arrowEl) return;
     var curr = sections[bestIdx];
+    var isFirst = bestIdx === 0;
     var isLast = bestIdx === sections.length - 1;
-    var target = isLast ? sections[0] : sections[bestIdx + 1];
 
-    linkEl.href = "#" + target.id;
-    labelEl.textContent = curr.nextLabel;
-    arrowEl.innerHTML = isLast ? "&uarr;" : "&darr;";
+    if (dock && linkEl && labelEl && arrowEl) {
+      var target = isLast ? sections[0] : sections[bestIdx + 1];
+      linkEl.href = "#" + target.id;
+      labelEl.textContent = curr.nextLabel;
+      arrowEl.innerHTML = isLast ? "&uarr;" : "&darr;";
+    }
+
+    if (topDock && topLinkEl && topLabelEl) {
+      if (isFirst) {
+        topDock.classList.add("is-hidden");
+      } else {
+        var prev = sections[bestIdx - 1];
+        topLinkEl.href = "#" + prev.id;
+        topLabelEl.textContent = prev.title;
+        topDock.classList.remove("is-hidden");
+      }
+    }
   }
 
   window.addEventListener("scroll", updateJourney, { passive: true });
