@@ -2986,7 +2986,7 @@ body.no-top-bar .intro-text {
     flex-direction: column;
     justify-content: flex-start;
     padding-top: 93px;
-    padding-bottom: 82px;
+    padding-bottom: 95px;
   }
 
   /* Projects ("Problems I've Solved"): 93px top padding (~34px clearance below top dock) */
@@ -3054,10 +3054,10 @@ body.no-top-bar .intro-text {
 
   /* Toolkit (What I Can Do): 2-col domain cards + 4-col Technical Stack strip */
   body.no-top-bar #toolkit {
-    padding-bottom: 72px;
+    padding-bottom: 95px;
   }
   body.no-top-bar #toolkit .home-heading {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
   body.no-top-bar #toolkit .home-heading p {
     font-size: 14.5px;
@@ -3066,13 +3066,13 @@ body.no-top-bar .intro-text {
   body.no-top-bar #toolkit .stack-block:first-of-type .stack-table {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 14px;
+    gap: 10px 14px;
   }
   body.no-top-bar #toolkit .stack-block:first-of-type .stack-row {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    padding: 9px 13px;
+    gap: 4px;
+    padding: 11px 14px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
@@ -3090,7 +3090,7 @@ body.no-top-bar .intro-text {
     line-height: 1.35;
   }
   body.no-top-bar #toolkit .stack-block:last-of-type {
-    margin-top: 12px;
+    margin-top: 18px;
   }
   body.no-top-bar #toolkit .stack-heading {
     font-size: 14.5px;
@@ -3130,7 +3130,7 @@ body.no-top-bar .intro-text {
     gap: 14px;
   }
   body.no-top-bar #notes .project-thumb {
-    height: 118px;
+    height: 174px;
   }
   body.no-top-bar #notes .project-body {
     padding: 12px 14px;
