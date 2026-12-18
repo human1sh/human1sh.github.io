@@ -3017,8 +3017,7 @@ body.no-top-bar .intro-text {
     display: contents;
   }
   body.no-top-bar #appointments .timeline-date,
-  body.no-top-bar #appointments .timeline-title,
-  body.no-top-bar #appointments .timeline-org {
+  body.no-top-bar #appointments .timeline-title {
     display: inline;
   }
   body.no-top-bar #appointments .timeline-date {
@@ -3034,12 +3033,9 @@ body.no-top-bar .intro-text {
     font-size: 15.5px;
     line-height: 1.35;
   }
-  body.no-top-bar #appointments .timeline-title::after {
-    content: " \00b7  ";
-    color: var(--muted);
-    font-weight: 400;
-  }
   body.no-top-bar #appointments .timeline-org {
+    display: block;
+    margin-top: 2px;
     font-size: 13.5px;
     line-height: 1.35;
   }
