@@ -3004,12 +3004,12 @@ body.no-top-bar .intro-text {
   body.no-top-bar #appointments .timeline {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 16px;
+    gap: 12px 16px;
     margin: 0;
   }
   body.no-top-bar #appointments .timeline li {
     display: block;
-    padding: 12px 15px;
+    padding: 13px 16px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
@@ -3023,7 +3023,7 @@ body.no-top-bar .intro-text {
     display: inline;
   }
   body.no-top-bar #appointments .timeline-date {
-    font-size: 12.5px;
+    font-size: 13.5px;
     line-height: 1.35;
   }
   body.no-top-bar #appointments .timeline-date::after {
@@ -3032,20 +3032,20 @@ body.no-top-bar .intro-text {
     font-weight: 400;
   }
   body.no-top-bar #appointments .timeline-title {
-    font-size: 15.5px;
+    font-size: 17px;
     line-height: 1.35;
   }
   body.no-top-bar #appointments .timeline-org {
     display: block;
-    margin-top: 2px;
-    font-size: 13.5px;
+    margin-top: 3px;
+    font-size: 14.5px;
     line-height: 1.35;
   }
   body.no-top-bar #appointments .timeline-desc {
     display: block;
     margin-top: 6px;
-    font-size: 13.5px;
-    line-height: 1.38;
+    font-size: 14.5px;
+    line-height: 1.42;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
