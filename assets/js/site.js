@@ -895,14 +895,15 @@
   var handleText = "human1sh";
   var nameText = "Himanshu";
   if (reduced) {
+    document.documentElement.classList.remove("is-intro-typing", "is-intro-pre");
     if (caretEl) caretEl.classList.add("is-done");
     return;
   }
 
-  document.body.classList.add("is-intro-typing");
   prefixEl.textContent = "";
   nameEl.textContent = "";
   dotEl.textContent = "";
+  document.documentElement.classList.remove("is-intro-pre");
 
   var phase = "prefix";
   var idx = 0;
@@ -957,7 +958,7 @@
       } else {
         if (caretEl) caretEl.classList.add("is-done");
         window.setTimeout(function () {
-          document.body.classList.remove("is-intro-typing");
+          document.documentElement.classList.remove("is-intro-typing");
         }, 120);
       }
     }

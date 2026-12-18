@@ -2884,14 +2884,18 @@ body.no-top-bar .intro-text .hero-cta {
   pointer-events: none;
 }
 
-body.is-intro-typing .dfm-subtitle,
-body.is-intro-typing .dfm-actions {
+html.is-intro-pre #splash-name {
+  opacity: 0;
+}
+
+html.is-intro-typing .dfm-subtitle,
+html.is-intro-typing .dfm-actions {
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;
 }
 
-body.is-intro-typing .journey-dock {
+html.is-intro-typing .journey-dock {
   opacity: 0;
   transform: translate(-50%, 8px);
   pointer-events: none;
