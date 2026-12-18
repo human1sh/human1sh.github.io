@@ -899,6 +899,7 @@
     return;
   }
 
+  document.body.classList.add("is-intro-typing");
   prefixEl.textContent = "";
   nameEl.textContent = "";
   dotEl.textContent = "";
@@ -953,8 +954,11 @@
       nameEl.textContent = nameText.slice(0, idx);
       if (idx < nameText.length) {
         window.setTimeout(tick, 60);
-      } else if (caretEl) {
-        caretEl.classList.add("is-done");
+      } else {
+        if (caretEl) caretEl.classList.add("is-done");
+        window.setTimeout(function () {
+          document.body.classList.remove("is-intro-typing");
+        }, 120);
       }
     }
   }
