@@ -2845,8 +2845,8 @@ body.no-top-bar .intro-hero {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  padding-top: 123px;
-  padding-bottom: 125px;
+  padding-top: 93px;
+  padding-bottom: 95px;
 }
 
 body.no-top-bar .intro-text {
@@ -2987,9 +2987,9 @@ body.no-top-bar .intro-text {
     padding-block: 84px 82px;
   }
 
-  /* Projects ("Problems I've Solved"): 128px top padding (~69px clearance below top dock) */
+  /* Projects ("Problems I've Solved"): 93px top padding (~34px clearance below top dock) */
   body.no-top-bar #projects {
-    padding-top: 128px;
+    padding-top: 93px;
   }
 
   /* Appointments: 2-column compact timeline grid */
