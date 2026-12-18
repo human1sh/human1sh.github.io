@@ -879,3 +879,116 @@
   drawFrame();
   if (!reduced) requestAnimationFrame(loop);
 })();
+
+/* Typewriter animation for #splash-name ("Hello, my name is Himanshu.") */
+(function () {
+  var h1 = document.getElementById("splash-name");
+  if (!h1) return;
+  var prefixEl = document.getElementById("typewriter-prefix");
+  var nameEl = document.getElementById("typewriter-name");
+  var dotEl = document.getElementById("typewriter-dot");
+  var caretEl = h1.querySelector(".dfm-caret");
+  if (!prefixEl || !nameEl || !dotEl) return;
+
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var prefixText = "Hello, my name is ";
+  var nameText = "Himanshu";
+  var dotText = ".";
+  if (reduced) {
+    if (caretEl) caretEl.classList.add("is-done");
+    return;
+  }
+
+  prefixEl.textContent = "";
+  nameEl.textContent = "";
+  dotEl.textContent = "";
+
+  var step = 0;
+  var total = prefixText.length + nameText.length + dotText.length;
+
+  function tick() {
+    step += 1;
+    if (step <= prefixText.length) {
+      prefixEl.textContent = prefixText.slice(0, step);
+    } else if (step <= prefixText.length + nameText.length) {
+      nameEl.textContent = nameText.slice(0, step - prefixText.length);
+    } else {
+      dotEl.textContent = ".";
+    }
+    if (step < total) {
+      var ch = step <= prefixText.length ? prefixText.charAt(step - 1) : "";
+      var delay = ch === "," ? 220 : 52;
+      window.setTimeout(tick, delay);
+    } else if (caretEl) {
+      caretEl.classList.add("is-done");
+    }
+  }
+
+  window.setTimeout(tick, 240);
+})();
+
+/* Left-edge Prev / Current / Next section rail */
+(function () {
+  var rail = document.getElementById("section-rail");
+  if (!rail) return;
+  var prevEl = document.getElementById("rail-prev");
+  var currEl = document.getElementById("rail-curr");
+  var nextEl = document.getElementById("rail-next");
+  if (!prevEl || !currEl || !nextEl) return;
+
+  var sections = [
+    { id: "top", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "projects", label: "Projects" },
+    { id: "appointments", label: "Experience" },
+    { id: "toolkit", label: "What I Can Do" },
+    { id: "publications", label: "Publications" },
+    { id: "notes", label: "Notes" },
+    { id: "contact", label: "Work With Me" }
+  ].map(function (item) {
+    item.el = document.getElementById(item.id);
+    return item;
+  }).filter(function (item) { return !!item.el; });
+
+  if (!sections.length) return;
+
+  var activeIdx = -1;
+  function updateRail() {
+    var midY = window.innerHeight * 0.42;
+    var bestIdx = 0;
+    for (var i = 0; i < sections.length; i++) {
+      var rect = sections[i].el.getBoundingClientRect();
+      if (rect.top <= midY) {
+        bestIdx = i;
+      }
+    }
+    if (bestIdx === activeIdx) return;
+    activeIdx = bestIdx;
+
+    var prev = bestIdx > 0 ? sections[bestIdx - 1] : null;
+    var curr = sections[bestIdx];
+    var next = bestIdx < sections.length - 1 ? sections[bestIdx + 1] : null;
+
+    currEl.querySelector(".rail-text").textContent = curr.label;
+
+    if (prev) {
+      prevEl.href = "#" + prev.id;
+      prevEl.querySelector(".rail-text").textContent = prev.label;
+      prevEl.classList.remove("is-empty");
+    } else {
+      prevEl.classList.add("is-empty");
+    }
+
+    if (next) {
+      nextEl.href = "#" + next.id;
+      nextEl.querySelector(".rail-text").textContent = next.label;
+      nextEl.classList.remove("is-empty");
+    } else {
+      nextEl.classList.add("is-empty");
+    }
+  }
+
+  window.addEventListener("scroll", updateRail, { passive: true });
+  window.addEventListener("resize", updateRail, { passive: true });
+  updateRail();
+})();
