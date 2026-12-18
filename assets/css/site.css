@@ -2851,54 +2851,89 @@ body.no-top-bar .intro-text {
   text-align: center;
 }
 
-body.no-top-bar .intro-text .hero-cta {
-  justify-content: center;
-  margin-top: 24px;
+/* Option 2: Asymmetric Split for #about */
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  width: 100%;
 }
 
-.about-bento {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  max-width: 1020px;
-  margin: 28px auto 0;
+.about-story {
   text-align: left;
 }
 
-.about-card {
+.about-story #home-name {
+  margin-bottom: 22px;
+}
+
+.about-line {
+  margin: 14px 0 0;
+  font-size: 17.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.about-line strong {
+  color: var(--ink);
+}
+
+.about-line a {
+  color: var(--primary);
+  text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.about-story .hero-cta {
+  justify-content: flex-start;
+  margin-top: 26px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat-tile {
   background: color-mix(in srgb, var(--plate) 74%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 20px 24px;
+  padding: 20px 20px 18px;
   transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 
-.about-card:hover {
+.stat-tile:hover {
   border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
   transform: translateY(-2px);
 }
 
-.about-kicker {
-  font-family: var(--mono);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.stat-value {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
   color: var(--primary);
-  margin-bottom: 10px;
 }
 
-.about-card p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.56;
+.stat-label {
+  margin-top: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
   color: var(--ink);
 }
 
-@media (max-width: 760px) {
-  .about-bento {
+.stat-sub {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .about-split {
     grid-template-columns: 1fr;
   }
 }
