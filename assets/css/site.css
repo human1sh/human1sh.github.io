@@ -2679,7 +2679,7 @@ body.has-left-rail .timeline-desc {
 
 .dfm-splash-inner {
   width: min(820px, 100%);
-  text-align: left;
+  text-align: center;
 }
 
 .dfm-title {
@@ -2693,7 +2693,7 @@ body.has-left-rail .timeline-desc {
 }
 
 .dfm-name-link {
-  color: inherit;
+  color: var(--primary);
   text-decoration: underline;
   text-decoration-color: var(--primary);
   text-decoration-thickness: 3px;
@@ -2702,7 +2702,7 @@ body.has-left-rail .timeline-desc {
 }
 
 .dfm-name-link:hover {
-  color: var(--primary);
+  color: var(--primary-hi);
 }
 
 .dfm-dot {
@@ -2710,7 +2710,7 @@ body.has-left-rail .timeline-desc {
 }
 
 .dfm-subtitle {
-  margin: 20px 0 0;
+  margin: 20px auto 0;
   font-family: var(--sans);
   font-size: clamp(1.2rem, 2.1vw, 1.65rem);
   font-weight: 400;
@@ -2724,6 +2724,7 @@ body.has-left-rail .timeline-desc {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px 14px;
   font-size: 15.5px;
   color: var(--muted);
