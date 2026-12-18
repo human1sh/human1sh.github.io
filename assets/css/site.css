@@ -2855,11 +2855,11 @@ body.no-top-bar .intro-text .hero-cta {
 /* Staggered fade-in after splash typewriter finishes */
 .dfm-subtitle,
 .dfm-actions {
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  transition: opacity 1000ms var(--ease-out), transform 1000ms var(--ease-out);
 }
 
 .dfm-actions {
-  transition-delay: 140ms;
+  transition-delay: 160ms;
 }
 
 .journey-dock {
@@ -2869,7 +2869,7 @@ body.no-top-bar .intro-text .hero-cta {
   transform: translateX(-50%);
   z-index: 50;
   pointer-events: auto;
-  transition: opacity 700ms var(--ease-out) 260ms, transform 700ms var(--ease-out) 260ms;
+  transition: opacity 1000ms var(--ease-out) 280ms, transform 1000ms var(--ease-out) 280ms;
 }
 
 .journey-dock--top {
