@@ -2638,7 +2638,7 @@ body.has-left-rail .projects-grid.projects-grid--3x3,
     box-sizing: border-box;
   }
   body.has-left-rail .page-shell main {
-    padding-right: clamp(16px, 1.8vw, 28px);
+    padding-right: clamp(36px, 3.5vw, 56px);
   }
 }
 
