@@ -2701,7 +2701,11 @@ body.has-left-rail .timeline-desc {
 .dfm-name-link {
   color: var(--primary);
   text-decoration: none;
-  transition: color 180ms var(--ease-out);
+  transition: color 180ms var(--ease-out), opacity 320ms var(--ease-out);
+}
+
+.dfm-name-link.is-swapping {
+  opacity: 0;
 }
 
 .dfm-name-link:hover {

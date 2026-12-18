@@ -880,7 +880,7 @@
   if (!reduced) requestAnimationFrame(loop);
 })();
 
-/* Typewriter animation for #splash-name ("Hello, my name is human1sh." -> "Hello, my name is Himanshu.") */
+/* Typewriter animation for #splash-name ("Hello, my name is Human1sh." -> fade in "Himanshu") */
 (function () {
   var h1 = document.getElementById("splash-name");
   if (!h1) return;
@@ -892,7 +892,7 @@
 
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var prefixText = "Hello, my name is ";
-  var handleText = "human1sh";
+  var handleText = "Human1sh";
   var nameText = "Himanshu";
   if (reduced) {
     document.documentElement.classList.remove("is-intro-typing", "is-intro-pre");
@@ -930,36 +930,17 @@
         window.setTimeout(tick, 55);
       } else {
         dotEl.textContent = ".";
-        phase = "erase";
-        idx = handleText.length;
-        window.setTimeout(tick, 550);
-      }
-      return;
-    }
-
-    if (phase === "erase") {
-      idx -= 1;
-      nameEl.textContent = handleText.slice(0, idx);
-      if (idx > 0) {
-        window.setTimeout(tick, 42);
-      } else {
-        phase = "name";
-        idx = 0;
-        window.setTimeout(tick, 140);
-      }
-      return;
-    }
-
-    if (phase === "name") {
-      idx += 1;
-      nameEl.textContent = nameText.slice(0, idx);
-      if (idx < nameText.length) {
-        window.setTimeout(tick, 60);
-      } else {
         if (caretEl) caretEl.classList.add("is-done");
         window.setTimeout(function () {
-          document.documentElement.classList.remove("is-intro-typing");
-        }, 120);
+          nameEl.classList.add("is-swapping");
+          window.setTimeout(function () {
+            nameEl.textContent = nameText;
+            nameEl.classList.remove("is-swapping");
+            window.setTimeout(function () {
+              document.documentElement.classList.remove("is-intro-typing");
+            }, 220);
+          }, 320);
+        }, 550);
       }
     }
   }
