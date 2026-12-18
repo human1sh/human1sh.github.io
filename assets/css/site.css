@@ -2977,14 +2977,16 @@ body.no-top-bar .intro-text {
 @media (min-width: 1024px) {
   body.no-top-bar #appointments,
   body.no-top-bar #toolkit,
+  body.no-top-bar #publications,
   body.no-top-bar #notes,
   body.no-top-bar #contact {
     box-sizing: border-box;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding-block: 84px 82px;
+    justify-content: flex-start;
+    padding-top: 93px;
+    padding-bottom: 82px;
   }
 
   /* Projects ("Problems I've Solved"): 93px top padding (~34px clearance below top dock) */
@@ -2994,7 +2996,7 @@ body.no-top-bar .intro-text {
 
   /* Appointments: 2-column compact timeline grid */
   body.no-top-bar #appointments {
-    padding-block: 74px 72px;
+    padding-bottom: 72px;
   }
   body.no-top-bar #appointments .home-heading {
     margin-bottom: 14px;
@@ -3052,7 +3054,7 @@ body.no-top-bar .intro-text {
 
   /* Toolkit (What I Can Do): 2-col domain cards + 4-col Technical Stack strip */
   body.no-top-bar #toolkit {
-    padding-block: 72px 72px;
+    padding-bottom: 72px;
   }
   body.no-top-bar #toolkit .home-heading {
     margin-bottom: 12px;
