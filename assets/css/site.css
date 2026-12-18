@@ -3056,25 +3056,25 @@ body.no-top-bar .intro-text {
 
   /* Toolkit (What I Can Do): 2-col domain cards + 4-col Technical Stack strip */
   body.no-top-bar #toolkit {
-    padding-bottom: 95px;
+    padding-bottom: 72px;
   }
   body.no-top-bar #toolkit .home-heading {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
   }
   body.no-top-bar #toolkit .home-heading p {
-    font-size: 14.5px;
+    font-size: 16.5px;
     line-height: 1.4;
   }
   body.no-top-bar #toolkit .stack-block:first-of-type .stack-table {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 14px;
+    gap: 8px 12px;
   }
   body.no-top-bar #toolkit .stack-block:first-of-type .stack-row {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 11px 14px;
+    gap: 2px;
+    padding: 8px 12px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
@@ -3083,19 +3083,19 @@ body.no-top-bar .intro-text {
     grid-column: 1 / -1;
   }
   body.no-top-bar #toolkit .stack-label {
-    font-size: 13.5px;
-    line-height: 1.22;
+    font-size: 15.5px;
+    line-height: 1.25;
     margin-bottom: 1px;
   }
   body.no-top-bar #toolkit .stack-line {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.35;
   }
   body.no-top-bar #toolkit .stack-block:last-of-type {
-    margin-top: 18px;
+    margin-top: 10px;
   }
   body.no-top-bar #toolkit .stack-heading {
-    font-size: 14.5px;
+    font-size: 16.5px;
     margin-bottom: 6px;
   }
   body.no-top-bar #toolkit .stack-block:last-of-type .stack-table {
@@ -3107,14 +3107,14 @@ body.no-top-bar .intro-text {
     display: flex;
     flex-direction: column;
     gap: 3px;
-    padding: 9px 11px;
+    padding: 8px 11px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
   }
   body.no-top-bar #toolkit .stack-block:last-of-type .stack-items {
-    font-size: 12px;
-    line-height: 1.36;
+    font-size: 14px;
+    line-height: 1.35;
   }
 
   /* Notes: 4-column single row */
