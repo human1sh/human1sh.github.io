@@ -927,24 +927,22 @@
   window.setTimeout(tick, 240);
 })();
 
-/* Left-edge Prev / Current / Next section rail */
+/* Bottom-center journey dock + one-section-at-a-time wheel stepper */
 (function () {
-  var rail = document.getElementById("section-rail");
-  if (!rail) return;
-  var prevEl = document.getElementById("rail-prev");
-  var currEl = document.getElementById("rail-curr");
-  var nextEl = document.getElementById("rail-next");
-  if (!prevEl || !currEl || !nextEl) return;
+  var dock = document.getElementById("journey-dock");
+  var linkEl = document.getElementById("journey-link");
+  var labelEl = document.getElementById("journey-label");
+  var arrowEl = document.getElementById("journey-arrow");
 
   var sections = [
-    { id: "top", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "projects", label: "Projects" },
-    { id: "appointments", label: "Experience" },
-    { id: "toolkit", label: "What I Can Do" },
-    { id: "publications", label: "Publications" },
-    { id: "notes", label: "Notes" },
-    { id: "contact", label: "Work With Me" }
+    { id: "top", nextLabel: "About me" },
+    { id: "about", nextLabel: "What I've built" },
+    { id: "projects", nextLabel: "Where I've worked" },
+    { id: "appointments", nextLabel: "How I think" },
+    { id: "toolkit", nextLabel: "What I've published" },
+    { id: "publications", nextLabel: "My lab notes" },
+    { id: "notes", nextLabel: "Work with me" },
+    { id: "contact", nextLabel: "Back to top" }
   ].map(function (item) {
     item.el = document.getElementById(item.id);
     return item;
@@ -953,7 +951,7 @@
   if (!sections.length) return;
 
   var activeIdx = -1;
-  function updateRail() {
+  function updateJourney() {
     var midY = window.innerHeight * 0.42;
     var bestIdx = 0;
     for (var i = 0; i < sections.length; i++) {
@@ -965,34 +963,21 @@
     if (bestIdx === activeIdx) return;
     activeIdx = bestIdx;
 
-    var prev = bestIdx > 0 ? sections[bestIdx - 1] : null;
+    if (!dock || !linkEl || !labelEl || !arrowEl) return;
     var curr = sections[bestIdx];
-    var next = bestIdx < sections.length - 1 ? sections[bestIdx + 1] : null;
+    var isLast = bestIdx === sections.length - 1;
+    var target = isLast ? sections[0] : sections[bestIdx + 1];
 
-    currEl.querySelector(".rail-text").textContent = curr.label;
-
-    if (prev) {
-      prevEl.href = "#" + prev.id;
-      prevEl.querySelector(".rail-text").textContent = prev.label;
-      prevEl.classList.remove("is-empty");
-    } else {
-      prevEl.classList.add("is-empty");
-    }
-
-    if (next) {
-      nextEl.href = "#" + next.id;
-      nextEl.querySelector(".rail-text").textContent = next.label;
-      nextEl.classList.remove("is-empty");
-    } else {
-      nextEl.classList.add("is-empty");
-    }
+    linkEl.href = "#" + target.id;
+    labelEl.textContent = curr.nextLabel;
+    arrowEl.innerHTML = isLast ? "&uarr;" : "&darr;";
   }
 
-  window.addEventListener("scroll", updateRail, { passive: true });
-  window.addEventListener("resize", updateRail, { passive: true });
-  updateRail();
+  window.addEventListener("scroll", updateJourney, { passive: true });
+  window.addEventListener("resize", updateJourney, { passive: true });
+  updateJourney();
 
-  /* One-section-at-a-time wheel & keyboard stepper */
+  /* One-section-at-a-time wheel stepper */
   var isStepping = false;
   var lockUntil = 0;
 
@@ -1003,7 +988,7 @@
     sections[idx].el.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(function () {
       isStepping = false;
-      updateRail();
+      updateJourney();
     }, 680);
   }
 
@@ -1015,7 +1000,7 @@
       return;
     }
 
-    updateRail();
+    updateJourney();
     var curr = sections[activeIdx];
     if (!curr) return;
     var rect = curr.el.getBoundingClientRect();
