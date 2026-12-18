@@ -321,7 +321,8 @@ html[data-theme="dark"] .site-header.is-stuck {
   margin-bottom: 0;
 }
 
-.intro-hero h1 {
+.intro-hero h1,
+.intro-hero #home-name {
   font-size: clamp(2.4rem, 4.6vw, 3.9rem);
   line-height: 1.03;
   letter-spacing: -0.025em;
@@ -2667,4 +2668,92 @@ body.has-left-rail .timeline {
 body.has-left-rail .timeline-desc {
   margin-top: 0.4rem;
   line-height: 1.6;
+}
+
+/* ---- dfm.io-inspired minimal full-viewport splash ---- */
+.dfm-splash {
+  min-height: calc(100vh - 102px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(32px, 5vw, 64px);
+  scroll-margin-top: 24px;
+}
+
+.dfm-splash-inner {
+  width: min(820px, 100%);
+  text-align: left;
+}
+
+.dfm-title {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dfm-name-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  transition: color 180ms var(--ease-out);
+}
+
+.dfm-name-link:hover {
+  color: var(--primary);
+}
+
+.dfm-dot {
+  color: var(--primary);
+}
+
+.dfm-subtitle {
+  margin: 20px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.dfm-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+.dfm-scroll-cue,
+.dfm-text-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  padding-bottom: 1px;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.dfm-scroll-cue:hover,
+.dfm-text-link:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.dfm-sep {
+  opacity: 0.45;
+}
+
+@media (max-width: 760px) {
+  .dfm-splash {
+    min-height: calc(100vh - 140px);
+  }
 }
