@@ -2999,17 +2999,17 @@ body.no-top-bar .intro-text {
     padding-bottom: 72px;
   }
   body.no-top-bar #appointments .home-heading {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   body.no-top-bar #appointments .timeline {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 16px;
+    gap: 8px 16px;
     margin: 0;
   }
   body.no-top-bar #appointments .timeline li {
     display: block;
-    padding: 10px 15px;
+    padding: 8px 14px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
@@ -3043,10 +3043,10 @@ body.no-top-bar .intro-text {
   }
   body.no-top-bar #appointments .timeline-desc {
     display: block;
-    margin-top: 5px;
-    font-size: 14px;
-    line-height: 1.38;
-    min-height: calc(4 * 1.38em);
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.32;
+    min-height: calc(4 * 1.32em);
     display: -webkit-box;
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
