@@ -2829,6 +2829,7 @@ body.has-left-rail .timeline-desc {
 html:has(body.no-top-bar) {
   scroll-snap-type: y proximity;
   scroll-behavior: smooth;
+  scroll-padding-top: 0;
 }
 
 body.no-top-bar .dfm-splash,
@@ -2840,11 +2841,12 @@ body.no-top-bar .home-section {
 }
 
 body.no-top-bar .intro-hero {
+  box-sizing: border-box;
   display: flex;
   align-items: stretch;
   justify-content: center;
-  padding-top: 122px;
-  padding-bottom: 64px;
+  padding-top: 123px;
+  padding-bottom: 125px;
 }
 
 body.no-top-bar .intro-text {
