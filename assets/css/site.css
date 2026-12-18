@@ -2987,9 +2987,9 @@ body.no-top-bar .intro-text {
     padding-block: 84px 82px;
   }
 
-  /* Projects ("Problems I've Solved"): 5x spacing below top dock (~347px clearance -> 405px top padding) */
+  /* Projects ("Problems I've Solved"): 128px top padding (~69px clearance below top dock) */
   body.no-top-bar #projects {
-    padding-top: 405px;
+    padding-top: 128px;
   }
 
   /* Appointments: 2-column compact timeline grid */
