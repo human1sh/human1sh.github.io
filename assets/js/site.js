@@ -991,4 +991,49 @@
   window.addEventListener("scroll", updateRail, { passive: true });
   window.addEventListener("resize", updateRail, { passive: true });
   updateRail();
+
+  /* One-section-at-a-time wheel & keyboard stepper */
+  var isStepping = false;
+  var lockUntil = 0;
+
+  function stepTo(idx) {
+    if (idx < 0 || idx >= sections.length) return;
+    isStepping = true;
+    lockUntil = Date.now() + 720;
+    sections[idx].el.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(function () {
+      isStepping = false;
+      updateRail();
+    }, 680);
+  }
+
+  window.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaY) < 4) return;
+    var now = Date.now();
+    if (isStepping || now < lockUntil) {
+      e.preventDefault();
+      return;
+    }
+
+    updateRail();
+    var curr = sections[activeIdx];
+    if (!curr) return;
+    var rect = curr.el.getBoundingClientRect();
+    var down = e.deltaY > 0;
+    var fitsViewport = curr.el.scrollHeight <= window.innerHeight + 24;
+
+    if (down) {
+      var atBottom = fitsViewport || rect.bottom <= window.innerHeight + 8;
+      if (atBottom && activeIdx < sections.length - 1) {
+        e.preventDefault();
+        stepTo(activeIdx + 1);
+      }
+    } else {
+      var atTop = fitsViewport || rect.top >= -8;
+      if (atTop && activeIdx > 0) {
+        e.preventDefault();
+        stepTo(activeIdx - 1);
+      }
+    }
+  }, { passive: false });
 })();
