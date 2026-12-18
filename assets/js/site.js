@@ -880,7 +880,7 @@
   if (!reduced) requestAnimationFrame(loop);
 })();
 
-/* Typewriter animation for #splash-name ("Hello, my name is Himanshu.") */
+/* Typewriter animation for #splash-name ("Hello, my name is human1sh." -> "Hello, my name is Himanshu.") */
 (function () {
   var h1 = document.getElementById("splash-name");
   if (!h1) return;
@@ -892,8 +892,8 @@
 
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var prefixText = "Hello, my name is ";
+  var handleText = "human1sh";
   var nameText = "Himanshu";
-  var dotText = ".";
   if (reduced) {
     if (caretEl) caretEl.classList.add("is-done");
     return;
@@ -903,28 +903,63 @@
   nameEl.textContent = "";
   dotEl.textContent = "";
 
-  var step = 0;
-  var total = prefixText.length + nameText.length + dotText.length;
+  var phase = "prefix";
+  var idx = 0;
 
   function tick() {
-    step += 1;
-    if (step <= prefixText.length) {
-      prefixEl.textContent = prefixText.slice(0, step);
-    } else if (step <= prefixText.length + nameText.length) {
-      nameEl.textContent = nameText.slice(0, step - prefixText.length);
-    } else {
-      dotEl.textContent = ".";
+    if (phase === "prefix") {
+      idx += 1;
+      prefixEl.textContent = prefixText.slice(0, idx);
+      if (idx < prefixText.length) {
+        var ch = prefixText.charAt(idx - 1);
+        window.setTimeout(tick, ch === "," ? 220 : 50);
+      } else {
+        phase = "handle";
+        idx = 0;
+        window.setTimeout(tick, 60);
+      }
+      return;
     }
-    if (step < total) {
-      var ch = step <= prefixText.length ? prefixText.charAt(step - 1) : "";
-      var delay = ch === "," ? 220 : 52;
-      window.setTimeout(tick, delay);
-    } else if (caretEl) {
-      caretEl.classList.add("is-done");
+
+    if (phase === "handle") {
+      idx += 1;
+      nameEl.textContent = handleText.slice(0, idx);
+      if (idx < handleText.length) {
+        window.setTimeout(tick, 55);
+      } else {
+        dotEl.textContent = ".";
+        phase = "erase";
+        idx = handleText.length;
+        window.setTimeout(tick, 550);
+      }
+      return;
+    }
+
+    if (phase === "erase") {
+      idx -= 1;
+      nameEl.textContent = handleText.slice(0, idx);
+      if (idx > 0) {
+        window.setTimeout(tick, 42);
+      } else {
+        phase = "name";
+        idx = 0;
+        window.setTimeout(tick, 140);
+      }
+      return;
+    }
+
+    if (phase === "name") {
+      idx += 1;
+      nameEl.textContent = nameText.slice(0, idx);
+      if (idx < nameText.length) {
+        window.setTimeout(tick, 60);
+      } else if (caretEl) {
+        caretEl.classList.add("is-done");
+      }
     }
   }
 
-  window.setTimeout(tick, 240);
+  window.setTimeout(tick, 220);
 })();
 
 /* Bottom-center journey dock + one-section-at-a-time wheel stepper */
