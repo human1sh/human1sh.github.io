@@ -3459,3 +3459,12 @@ html.is-intro-typing .journey-dock {
     margin-inline: auto;
   }
 }
+
+/* Hero legibility: brighter subtitle + soft dark halo so starfield dots don't cross the text */
+.dfm-splash-inner { position: relative; }
+.dfm-splash-inner::before {
+  content: ""; position: absolute; inset: -40px -80px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 60%, transparent) 55%, transparent 80%);
+}
+.dfm-subtitle { color: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
+.dfm-social-link { color: color-mix(in srgb, var(--ink) 85%, var(--bg)); }
