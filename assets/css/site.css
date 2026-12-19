@@ -3170,15 +3170,15 @@ body.no-top-bar .intro-text {
 
   /* Notes: 4-column single row */
   body.no-top-bar #notes {
-    padding-bottom: 72px;
+    padding-bottom: 68px;
   }
   body.no-top-bar #notes .home-heading {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   body.no-top-bar #notes .home-heading p {
-    font-size: 16px;
-    line-height: 1.42;
-    margin-bottom: 6px;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 4px;
   }
   body.no-top-bar #notes .projects-grid {
     display: grid;
@@ -3186,10 +3186,10 @@ body.no-top-bar .intro-text {
     gap: 14px;
   }
   body.no-top-bar #notes .project-thumb {
-    height: 160px;
+    height: 136px;
   }
   body.no-top-bar #notes .project-body {
-    padding: 13px 14px;
+    padding: 12px 14px;
     display: flex;
     flex-direction: column;
   }
@@ -3198,9 +3198,9 @@ body.no-top-bar .intro-text {
     line-height: 1.24;
   }
   body.no-top-bar #notes .project-kicker-row {
-    margin: 7px 0;
+    margin: 6px 0;
     flex-wrap: wrap;
-    gap: 5px 6px;
+    gap: 4px 6px;
     align-items: flex-start;
     flex-direction: column;
   }
@@ -3214,8 +3214,8 @@ body.no-top-bar .intro-text {
     white-space: nowrap;
   }
   body.no-top-bar #notes .project-body p {
-    font-size: 14px;
-    line-height: 1.42;
+    font-size: 15.5px;
+    line-height: 1.38;
     display: block;
     -webkit-line-clamp: unset;
     overflow: visible;
