@@ -2310,7 +2310,7 @@ body.has-left-rail .site-footer .wrap {
   padding-bottom: 1px;
 }
 .hero-text-cta:hover { border-bottom-color: var(--primary); }
-.common-thread { margin: 0 0 18px; color: var(--muted); }
+.common-thread { margin: 0 0 18px; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
 .project-analogue { font-size: 15.5px !important; color: var(--muted) !important; margin: 10px 0 12px !important; min-height: 0 !important; display: block !important; }
 .project-analogue strong { color: var(--ink); }
 .academia-drawer {
@@ -3039,6 +3039,10 @@ body.no-top-bar .intro-text {
   }
   body.no-top-bar #appointments .home-heading {
     margin-bottom: 16px;
+  }
+  body.no-top-bar #appointments .home-heading p {
+    font-size: 15.5px;
+    line-height: 1.48;
   }
   body.no-top-bar #appointments .timeline {
     display: grid;
