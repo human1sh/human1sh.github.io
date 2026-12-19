@@ -3322,6 +3322,15 @@ body.no-top-bar .intro-text {
   }
 }
 
+html.is-track-filtered .project-page-head,
+html.is-track-filtered .filter-bar {
+  display: none;
+}
+
+html.is-track-filtered main > .home-section {
+  padding-top: 92px;
+}
+
 .stat-tile:hover {
   border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
   transform: translateY(-2px);
