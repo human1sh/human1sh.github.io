@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,118 +15,18 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
-  <script>(function(){try{var t=localStorage.getItem("hb-theme");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=20261216a" />
-  <script defer src="../../assets/js/site.js?v=20261215c"></script>
+  <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20261219k" />
+  <script defer src="../../assets/js/site.js?v=20261218p"></script>
 </head>
-<body class="has-left-rail">
-  <!-- Persistent Top Navigation Bar -->
-  <header class="site-header" id="site-header">
-    <div class="header-bar wrap">
-      <a class="identity" href="../../#about">
-        <span class="identity-brand">
-          <span class="identity-mark" aria-hidden="true">hb.</span>
-          <span>human1sh</span>
-        </span>
-      </a>
-
-      <div class="nav-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="../../#about" data-section="about">About</a>
-          <a href="../../#projects" data-section="projects">Projects</a>
-          <a href="../../#appointments" data-section="appointments">Experience</a>
-          <a href="../../#toolkit" data-section="toolkit">What I Can Do</a>
-          <a href="../../#publications" data-section="publications">Publications</a>
-          <a href="../../#notes" data-section="notes" class="is-active">Notes</a>
-          <a href="../../#contact" data-section="contact">Work With Me</a>
-        </nav>
-
-        <div class="nav-actions">
-          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-            Menu
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="page-shell wrap">
-    <!-- Sticky Left Academic / Engineering Profile Panel -->
-    <aside class="profile-rail" aria-label="Profile">
-      <div class="profile-card">
-        <div class="profile-head">
-          <div class="profile-avatar">
-            <img src="../../images/Astronomy.jpg" width="168" height="168" alt="Multi-wavelength Crab Nebula composite from Hubble, Spitzer, and Chandra" />
-          </div>
-        </div>
-
-        <ul class="profile-list">
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Nagpur, India</span>
-          </li>
-          <li class="profile-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>EO &amp; SciML Consultant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:himanshubhisikar@gmail.com">Email</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <a href="https://www.linkedin.com/in/human1sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <a href="https://github.com/human1sh" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
-            <a href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <a href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="8" y2="16"/><circle cx="8" cy="7" r="0.5" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
-            <a href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
-            <a href="https://x.com/human11sh" target="_blank" rel="noopener noreferrer">X</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <a href="https://www.instagram.com/human1sh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li class="profile-theme-item">
-            <button class="theme-toggle profile-theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
-              <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <span id="theme-label">Light mode</span>
-            </button>
-          </li>
-        </ul>
-
-        <p class="profile-credit">
-          Backdrop: <a href="https://esahubble.org/images/heic1620a/" target="_blank" rel="noopener noreferrer">GOODS South field</a> · NASA, ESA/Hubble
-        </p>
-      </div>
-    </aside>
+<body class="no-top-bar">
+  <!-- Minimal top-center back dock matching current homepage layout -->
+  <nav class="journey-dock journey-dock--top" aria-label="Back navigation">
+    <a class="journey-link" href="../">
+      <span class="journey-arrow" aria-hidden="true">&larr;</span>
+      <span class="journey-label">All notes</span>
+    </a>
+  </nav>
 
   <main>
     <header class="project-page-head">
@@ -216,6 +116,5 @@ def monotone_chain_hull(points):
     </div>
   </footer>
   </main>
-  </div><!-- /.page-shell -->
 </body>
 </html>
