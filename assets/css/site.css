@@ -3498,3 +3498,8 @@ body.no-top-bar #appointments .timeline li { padding: 14px 20px 16px; }
 .pub-badge { display:inline-block; padding:1px 9px; border:1px solid var(--primary); border-radius:999px; color:var(--primary); font-size:.82em; font-weight:600; letter-spacing:.02em; }
 body.no-top-bar #toolkit .stack-row--learning { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 14px; }
 body.no-top-bar #toolkit .stack-row--learning .stack-label { margin: 0; font-style: italic; }
+
+/* Keep the footer in view with Work With Me (footer is ~74px tall) */
+@media (min-width: 1024px) {
+  body.no-top-bar #contact { min-height: calc(100vh - 74px); padding-bottom: 24px; }
+}
