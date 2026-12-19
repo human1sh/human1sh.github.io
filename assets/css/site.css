@@ -3128,13 +3128,14 @@ body.no-top-bar .intro-text {
     padding: 7px 0;
   }
   body.no-top-bar #toolkit .stack-label {
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.2;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.24;
     margin-bottom: 1px;
   }
   body.no-top-bar #toolkit .stack-block:last-of-type .stack-label {
-    font-size: 18.5px;
+    font-size: 18px;
     line-height: 1.24;
   }
   body.no-top-bar #toolkit .stack-line {
