@@ -3468,3 +3468,4 @@ html.is-intro-typing .journey-dock {
 }
 .dfm-subtitle { color: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
 .dfm-social-link { color: color-mix(in srgb, var(--ink) 85%, var(--bg)); }
+.dfm-social-link:hover { color: var(--primary); }
