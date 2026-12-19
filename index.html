@@ -23,9 +23,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}var r=document.documentElement;r.setAttribute("data-theme","dark");if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){r.classList.add("is-intro-typing","is-intro-pre");}})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261219x" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261219y" />
   <script defer src="assets/js/site.js?v=20261219a"></script>
-  <script defer src="assets/js/projects.js?v=20261219a"></script>
+  <script defer src="assets/js/projects.js?v=20261219b"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -186,19 +186,19 @@
       </div>
       <div class="pj-tiles" role="tablist" aria-label="Project lanes">
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-civil" id="pj-tab-civil" data-lane="civil">
-          <span class="pj-collage pj-collage--1" aria-hidden="true"><img src="images/projects/vistar.webp" alt="" loading="lazy" /></span>
+          <span class="pj-collage" aria-hidden="true"><img src="images/projects/vistar.webp" alt="" loading="lazy" /></span>
           <span class="pj-tile-text"><span class="pj-tile-title">Civil</span><span class="pj-tile-promise">Water, land and hazards from orbit</span><span class="pj-tile-count">1 project &middot; more soon</span></span>
         </button>
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-defence" id="pj-tab-defence" data-lane="defence">
-          <span class="pj-collage pj-collage--2" aria-hidden="true"><img src="images/projects/radar_hsi.webp" alt="" loading="lazy" /><img src="images/projects/drishti.webp" alt="" loading="lazy" /></span>
+          <span class="pj-collage" aria-hidden="true"><img src="images/projects/radar_hsi.webp" alt="" loading="lazy" /><img src="images/projects/drishti.webp" alt="" loading="lazy" /></span>
           <span class="pj-tile-text"><span class="pj-tile-title">Defence</span><span class="pj-tile-promise">Ships, terrain and targets, with calibrated confidence</span><span class="pj-tile-count">2 projects &middot; more soon</span></span>
         </button>
         <button class="pj-tile pj-tile--small" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-research" id="pj-tab-research" data-lane="research">
-          <span class="pj-collage pj-collage--3" aria-hidden="true"><img src="images/projects/kinetic.webp" alt="" loading="lazy" /><img src="images/projects/auto_gasp.webp" alt="" loading="lazy" /><img src="images/projects/create_uvit_psf.webp" alt="" loading="lazy" /></span>
+          <span class="pj-collage" aria-hidden="true"><img src="images/projects/kinetic.webp" alt="" loading="lazy" /><img src="images/projects/auto_gasp.webp" alt="" loading="lazy" /><img src="images/projects/create_uvit_psf.webp" alt="" loading="lazy" /></span>
           <span class="pj-tile-text"><span class="pj-tile-title">Research</span><span class="pj-tile-promise">Astrophysics and epidemiology, peer-reviewed</span><span class="pj-tile-count">4 projects</span></span>
         </button>
         <button class="pj-tile pj-tile--small" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-explore" id="pj-tab-explore" data-lane="explore">
-          <span class="pj-collage pj-collage--2" aria-hidden="true"><img src="images/projects/pravaah.webp" alt="" loading="lazy" /><img src="images/projects/cell_pinn.webp" alt="" loading="lazy" /></span>
+          <span class="pj-collage" aria-hidden="true"><img src="images/projects/pravaah.webp" alt="" loading="lazy" /><img src="images/projects/cell_pinn.webp" alt="" loading="lazy" /></span>
           <span class="pj-tile-text"><span class="pj-tile-title">Explorations</span><span class="pj-tile-promise">Physics-constrained ML, curiosity-driven</span><span class="pj-tile-count">2 projects</span></span>
         </button>
         </div>
@@ -208,114 +208,135 @@
       <div class="pj-stage">
       <div class="pj-panel" role="tabpanel" id="pj-panel-civil" aria-labelledby="pj-tab-civil" data-lane="civil" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Public-interest Earth observation: auditing water assets from 1.1&nbsp;m satellite imagery.</p>
-          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous projects">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next projects">&rarr;</button></div>
+          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
         </div>
-        <div class="pj-track" tabindex="0" aria-label="Civil projects, scroll sideways">
-          <article class="pj-card" id="pj-vistar" data-skills="sense estimate">
-            <div class="pj-thumb"><img src="images/projects/vistar.webp" alt="VISTAR result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num" data-count="56" data-prefix="" data-suffix="&nbsp;m" data-dec="0">56&nbsp;m</span><span class="pj-hero-label">geolocation error found and fixed</span><span class="pj-hero-sub">AP@50 0.106 &rarr; 0.383 on 1.1&nbsp;m Cartosat-3</span></div>
-              <h3><a class="pj-link" href="projects/vistar/">VISTAR</a></h3>
+        <article class="pj-spot" id="pj-vistar" data-slug="vistar" data-skills="sense estimate" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/vistar/" aria-label="Open VISTAR case study"><img src="images/projects/vistar.webp" alt="VISTAR result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>VISTAR</h3>
               <p class="pj-line">Auditing 281 urban water bodies on 1.1&nbsp;m ISRO Cartosat-3 imagery by fixing a 56&nbsp;m geolocation drift via 2D FFT and YOLOv8n.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></span><button class="pj-chip" type="button" data-jump="radar-hsi">Same method in Defence: RADAR-HSI &rarr;</button></div>
+              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/vistar/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same method in Defence: RADAR-HSI &rarr;</button></div>
             </div>
-          </article>
-          <article class="pj-card pj-card--soon" aria-label="Coming soon"><div class="pj-soon"><span class="pj-soon-mark">+</span><p>More civil EO projects are landing soon.</p></div></article>
-        </div>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="56" data-prefix="" data-suffix="&nbsp;m" data-dec="0">56&nbsp;m</span><span class="pj-hero-label">geolocation error found and fixed</span><span class="pj-hero-sub">AP@50 0.106 &rarr; 0.383 on 1.1&nbsp;m Cartosat-3</span></aside>
+        </article>
+        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><img src="images/projects/vistar.webp" alt="" loading="lazy" /><span class="pj-rail-name">VISTAR</span></button><span class="pj-rail-item pj-rail-item--soon" aria-hidden="true">+ more soon</span></div>
       </div>
       <div class="pj-panel" role="tabpanel" id="pj-panel-defence" aria-labelledby="pj-tab-defence" data-lane="defence" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Maritime awareness and rover/UGV perception, with a confidence an operator can act on.</p>
-          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous projects">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next projects">&rarr;</button></div>
+          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
         </div>
-        <div class="pj-track" tabindex="0" aria-label="Defence projects, scroll sideways">
-          <article class="pj-card" id="pj-radar-hsi" data-skills="sense estimate">
-            <div class="pj-thumb"><img src="images/projects/radar_hsi.webp" alt="RADAR-HSI result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num" data-count="0.9685" data-prefix="" data-suffix="" data-dec="4">0.9685</span><span class="pj-hero-label">AUC for dark-vessel detection</span><span class="pj-hero-sub">100% precision &middot; SAR + 10-band spectral</span></div>
-              <h3><a class="pj-link" href="projects/radar-hsi/">RADAR-HSI</a></h3>
+        <article class="pj-spot" id="pj-radar-hsi" data-slug="radar-hsi" data-skills="sense estimate" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/radar-hsi/" aria-label="Open RADAR-HSI case study"><img src="images/projects/radar_hsi.webp" alt="RADAR-HSI result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>RADAR-HSI</h3>
               <p class="pj-line">Spotting dark vessels and marine oil slicks through monsoon clouds by fusing ISRO EOS-04 SAR with 10-band OCM-3 spectroscopy.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></span><button class="pj-chip" type="button" data-jump="vistar">Civil twin: VISTAR &rarr;</button></div>
+              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/radar-hsi/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Civil twin: VISTAR &rarr;</button></div>
             </div>
-          </article>
-          <article class="pj-card" id="pj-drishti" data-skills="trust edge">
-            <div class="pj-thumb"><img src="images/projects/drishti.webp" alt="DRISHTI result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num" data-count="31" data-prefix="" data-suffix="&nbsp;FPS" data-dec="0">31&nbsp;FPS</span><span class="pj-hero-label">hazard perception on a CPU</span><span class="pj-hero-sub">3.5% ECE &middot; +31.2% crater F1</span></div>
-              <h3><a class="pj-link" href="projects/drishti/">DRISHTI</a></h3>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.9685" data-prefix="" data-suffix="" data-dec="4">0.9685</span><span class="pj-hero-label">AUC for dark-vessel detection</span><span class="pj-hero-sub">100% precision &middot; SAR + 10-band spectral</span></aside>
+        </article>
+        <article class="pj-spot" id="pj-drishti" data-slug="drishti" data-skills="trust edge" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/drishti/" aria-label="Open DRISHTI case study"><img src="images/projects/drishti.webp" alt="DRISHTI result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>DRISHTI</h3>
               <p class="pj-line">Helping lunar South Pole rovers see safely through 81% pitch-black shadows using Chandrayaan-2 OHRC photometry and live A* routing.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></span><span class="pj-chip pj-chip--static">Also: off-road UGV perception</span></div>
+              <div class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/drishti/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Also: off-road UGV perception</span></div>
             </div>
-          </article>
-          <article class="pj-card pj-card--soon" aria-label="Coming soon"><div class="pj-soon"><span class="pj-soon-mark">+</span><p>More defence projects are landing soon.</p></div></article>
-        </div>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="31" data-prefix="" data-suffix="&nbsp;FPS" data-dec="0">31&nbsp;FPS</span><span class="pj-hero-label">hazard perception on a CPU</span><span class="pj-hero-sub">3.5% ECE &middot; +31.2% crater F1</span></aside>
+        </article>
+        <div class="pj-rail" aria-label="Defence projects"><button class="pj-rail-item" type="button" data-slug="radar-hsi" data-skills="sense estimate"><img src="images/projects/radar_hsi.webp" alt="" loading="lazy" /><span class="pj-rail-name">RADAR-HSI</span></button><button class="pj-rail-item" type="button" data-slug="drishti" data-skills="trust edge"><img src="images/projects/drishti.webp" alt="" loading="lazy" /><span class="pj-rail-name">DRISHTI</span></button><span class="pj-rail-item pj-rail-item--soon" aria-hidden="true">+ more soon</span></div>
       </div>
       <div class="pj-panel" role="tabpanel" id="pj-panel-research" aria-labelledby="pj-tab-research" data-lane="research" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Peer-reviewed and under-review work from IIA, IUCAA and IISER Pune.</p>
-          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous projects">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next projects">&rarr;</button></div>
+          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
         </div>
-        <div class="pj-track" tabindex="0" aria-label="Research projects, scroll sideways">
-          <article class="pj-card" id="pj-kinetic" data-skills="sense trust">
-            <div class="pj-thumb"><img src="images/projects/kinetic.webp" alt="KINETIC result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num" data-count="0.366" data-prefix="" data-suffix="%" data-dec="3">0.366%</span><span class="pj-hero-label">flux error in UV super-resolution</span><span class="pj-hero-sub">3.2&times; sharper GALEX galaxies</span></div>
-              <h3><a class="pj-link" href="projects/kinetic/">KINETIC</a></h3>
+        <article class="pj-spot" id="pj-kinetic" data-slug="kinetic" data-skills="sense trust" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/kinetic/" aria-label="Open KINETIC case study"><img src="images/projects/kinetic.webp" alt="KINETIC result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>KINETIC</h3>
               <p class="pj-line">Sharpening blurry 4.2&Prime; GALEX UV galaxies 3.2&times; using sharp SDSS optical guides without inventing a single photon of light.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Trust</span></span></div>
+              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Trust</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/kinetic/">Open case study &rarr;</a></div>
             </div>
-          </article>
-          <article class="pj-card" id="pj-auto-gasp" data-skills="sense estimate">
-            <div class="pj-thumb"><img src="images/projects/auto_gasp.webp" alt="AUTO-GASP result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num">2D S&eacute;rsic</span><span class="pj-hero-label">automated galaxy photometry</span><span class="pj-hero-sub">neighbor-safe WCS masking + GALFIT</span></div>
-              <h3><a class="pj-link" href="projects/auto-gasp/">AUTO-GASP</a></h3>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.366" data-prefix="" data-suffix="%" data-dec="3">0.366%</span><span class="pj-hero-label">flux error in UV super-resolution</span><span class="pj-hero-sub">3.2&times; sharper GALEX galaxies</span></aside>
+        </article>
+        <article class="pj-spot" id="pj-auto-gasp" data-slug="auto-gasp" data-skills="sense estimate" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/auto-gasp/" aria-label="Open AUTO-GASP case study"><img src="images/projects/auto_gasp.webp" alt="AUTO-GASP result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>AUTO-GASP</h3>
               <p class="pj-line">Automating 2D S&eacute;rsic galaxy surface photometry with neighbor-safe WCS masking and PSF-convolved GALFIT decomposition.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></span></div>
+              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/auto-gasp/">Open case study &rarr;</a></div>
             </div>
-          </article>
-          <article class="pj-card" id="pj-create-uvit-psf" data-skills="sense">
-            <div class="pj-thumb"><img src="images/projects/create_uvit_psf.webp" alt="create_UVIT_PSF result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num">2-stage PSF</span><span class="pj-hero-label">empirical model for AstroSat/UVIT</span><span class="pj-hero-sub">Moffat + exponential, Gaia DR3 stars</span></div>
-              <h3><a class="pj-link" href="projects/create-uvit-psf/">create_UVIT_PSF</a></h3>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num">2D S&eacute;rsic</span><span class="pj-hero-label">automated galaxy photometry</span><span class="pj-hero-sub">neighbor-safe WCS masking + GALFIT</span></aside>
+        </article>
+        <article class="pj-spot" id="pj-create-uvit-psf" data-slug="create-uvit-psf" data-skills="sense" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/create-uvit-psf/" aria-label="Open create_UVIT_PSF case study"><img src="images/projects/create_uvit_psf.webp" alt="create_UVIT_PSF result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>create_UVIT_PSF</h3>
               <p class="pj-line">Modeling AstroSat/UVIT telescope optics with two-stage Moffat + exponential PSFs for bias-free multi-band galaxy colors.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Sense</span></span></div>
+              <div class="pj-skills"><span class="pj-skill">Sense</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/create-uvit-psf/">Open case study &rarr;</a></div>
             </div>
-          </article>
-          <article class="pj-card" id="pj-gray-immunity-model" data-skills="estimate trust">
-            <div class="pj-thumb"><img src="images/projects/gray_immunity.webp" alt="Gray-Immunity-model result preview" loading="lazy" /><span class="pj-status">Published</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num" data-count="7" data-prefix="" data-suffix="" data-dec="0">7</span><span class="pj-hero-label">countries validated</span><span class="pj-hero-sub">Journal of Biosciences (2024)</span></div>
-              <h3><a class="pj-link" href="projects/gray-immunity-model/">Gray-Immunity-model</a></h3>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num">2-stage PSF</span><span class="pj-hero-label">empirical model for AstroSat/UVIT</span><span class="pj-hero-sub">Moffat + exponential, Gaia DR3 stars</span></aside>
+        </article>
+        <article class="pj-spot" id="pj-gray-immunity-model" data-slug="gray-immunity-model" data-skills="estimate trust" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/gray-immunity-model/" aria-label="Open Gray-Immunity-model case study"><img src="images/projects/gray_immunity.webp" alt="Gray-Immunity-model result preview" loading="lazy" /><span class="pj-status">Published</span></a>
+            <div class="pj-spot-text">
+              <h3>Gray-Immunity-model</h3>
               <p class="pj-line">Replacing binary SIR immunity with continuous waning and cross-immunity across 7 countries, published in <em>Journal of Biosciences</em> (2024).</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span></span></div>
+              <div class="pj-skills"><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/gray-immunity-model/">Open case study &rarr;</a></div>
             </div>
-          </article>
-        </div>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="7" data-prefix="" data-suffix="" data-dec="0">7</span><span class="pj-hero-label">countries validated</span><span class="pj-hero-sub">Journal of Biosciences (2024)</span></aside>
+        </article>
+        <div class="pj-rail" aria-label="Research projects"><button class="pj-rail-item" type="button" data-slug="kinetic" data-skills="sense trust"><img src="images/projects/kinetic.webp" alt="" loading="lazy" /><span class="pj-rail-name">KINETIC</span></button><button class="pj-rail-item" type="button" data-slug="auto-gasp" data-skills="sense estimate"><img src="images/projects/auto_gasp.webp" alt="" loading="lazy" /><span class="pj-rail-name">AUTO-GASP</span></button><button class="pj-rail-item" type="button" data-slug="create-uvit-psf" data-skills="sense"><img src="images/projects/create_uvit_psf.webp" alt="" loading="lazy" /><span class="pj-rail-name">create_UVIT_PSF</span></button><button class="pj-rail-item" type="button" data-slug="gray-immunity-model" data-skills="estimate trust"><img src="images/projects/gray_immunity.webp" alt="" loading="lazy" /><span class="pj-rail-name">Gray-Immunity-model</span></button></div>
       </div>
       <div class="pj-panel" role="tabpanel" id="pj-panel-explore" aria-labelledby="pj-tab-explore" data-lane="explore" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Physics-constrained ML on air quality and batteries: where the method meets everyday problems.</p>
-          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous projects">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next projects">&rarr;</button></div>
+          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
         </div>
-        <div class="pj-track" tabindex="0" aria-label="Explorations projects, scroll sideways">
-          <article class="pj-card" id="pj-pravaah" data-skills="trust estimate">
-            <div class="pj-thumb"><img src="images/projects/pravaah.webp" alt="PRAVAAH result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num" data-count="6.3" data-prefix="" data-suffix="&times;" data-dec="1">6.3&times;</span><span class="pj-hero-label">fewer physically impossible predictions</span><span class="pj-hero-sub">4.18M CPCB station-hours</span></div>
-              <h3><a class="pj-link" href="projects/pravaah/">PRAVAAH</a></h3>
+        <article class="pj-spot" id="pj-pravaah" data-slug="pravaah" data-skills="trust estimate" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/pravaah/" aria-label="Open PRAVAAH case study"><img src="images/projects/pravaah.webp" alt="PRAVAAH result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>PRAVAAH</h3>
               <p class="pj-line">Separating real clean-air policy gains from weather luck across 4.18M CPCB station-hours using physics-regularized atmospheric dispersion.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Estimate</span></span></div>
+              <div class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Estimate</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/pravaah/">Open case study &rarr;</a></div>
             </div>
-          </article>
-          <article class="pj-card" id="pj-cell-pinn" data-skills="trust edge">
-            <div class="pj-thumb"><img src="images/projects/cell_pinn.webp" alt="CELL-PINN result preview" loading="lazy" /><span class="pj-status">Shipped</span></div>
-            <div class="pj-body">
-              <div class="pj-hero"><span class="pj-hero-num" data-count="4" data-prefix="~" data-suffix="&times;" data-dec="0">~4&times;</span><span class="pj-hero-label">lower end-of-life error than trees</span><span class="pj-hero-sub">0.101&nbsp;ms C++17 ONNX engine</span></div>
-              <h3><a class="pj-link" href="projects/cell-pinn/">CELL-PINN</a></h3>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="6.3" data-prefix="" data-suffix="&times;" data-dec="1">6.3&times;</span><span class="pj-hero-label">fewer physically impossible predictions</span><span class="pj-hero-sub">4.18M CPCB station-hours</span></aside>
+        </article>
+        <article class="pj-spot" id="pj-cell-pinn" data-slug="cell-pinn" data-skills="trust edge" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/cell-pinn/" aria-label="Open CELL-PINN case study"><img src="images/projects/cell_pinn.webp" alt="CELL-PINN result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>CELL-PINN</h3>
               <p class="pj-line">Forecasting Li-ion battery End-of-Life ~4&times; closer than trees with zero unphysical healing, shipped in a 0.101&nbsp;ms C++17 ONNX engine.</p>
-              <div class="pj-foot"><span class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></span></div>
+              <div class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/cell-pinn/">Open case study &rarr;</a></div>
             </div>
-          </article>
-        </div>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="4" data-prefix="~" data-suffix="&times;" data-dec="0">~4&times;</span><span class="pj-hero-label">lower end-of-life error than trees</span><span class="pj-hero-sub">0.101&nbsp;ms C++17 ONNX engine</span></aside>
+        </article>
+        <div class="pj-rail" aria-label="Explorations projects"><button class="pj-rail-item" type="button" data-slug="pravaah" data-skills="trust estimate"><img src="images/projects/pravaah.webp" alt="" loading="lazy" /><span class="pj-rail-name">PRAVAAH</span></button><button class="pj-rail-item" type="button" data-slug="cell-pinn" data-skills="trust edge"><img src="images/projects/cell_pinn.webp" alt="" loading="lazy" /><span class="pj-rail-name">CELL-PINN</span></button></div>
       </div>
       </div>
     </section>
