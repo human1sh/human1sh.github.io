@@ -3096,7 +3096,8 @@ body.no-top-bar .intro-text {
   }
   body.no-top-bar #toolkit .stack-label {
     font-size: 18.5px;
-    line-height: 1.22;
+    font-weight: 700;
+    line-height: 1.28;
     margin-bottom: 1px;
   }
   body.no-top-bar #toolkit .stack-line {
