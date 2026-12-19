@@ -3027,23 +3027,28 @@ body.no-top-bar .intro-text {
     padding-top: 78px;
   }
 
+  body.no-top-bar #projects .project-body p {
+    font-size: 15.5px;
+    line-height: 1.48;
+  }
+
   /* Appointments: 2-column compact timeline grid */
   body.no-top-bar #appointments {
-    padding-bottom: 72px;
+    padding-bottom: 64px;
     padding-inline: 12px;
   }
   body.no-top-bar #appointments .home-heading {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   body.no-top-bar #appointments .timeline {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px 14px;
+    gap: 6px 14px;
     margin: 0;
   }
   body.no-top-bar #appointments .timeline li {
     display: block;
-    padding: 8px 13px;
+    padding: 6px 12px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
@@ -3057,8 +3062,8 @@ body.no-top-bar .intro-text {
     display: inline;
   }
   body.no-top-bar #appointments .timeline-date {
-    font-size: 14px;
-    line-height: 1.3;
+    font-size: 13.5px;
+    line-height: 1.24;
   }
   body.no-top-bar #appointments .timeline-date::after {
     content: " \00b7  ";
@@ -3066,21 +3071,23 @@ body.no-top-bar .intro-text {
     font-weight: 400;
   }
   body.no-top-bar #appointments .timeline-title {
-    font-size: 17px;
-    line-height: 1.3;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.24;
   }
   body.no-top-bar #appointments .timeline-org {
     display: block;
-    margin-top: 2px;
-    font-size: 14.2px;
-    line-height: 1.3;
+    margin-top: 1px;
+    font-size: 14px;
+    line-height: 1.26;
   }
   body.no-top-bar #appointments .timeline-desc {
     display: block;
-    margin-top: 4px;
-    font-size: 14px;
-    line-height: 1.32;
-    min-height: calc(4 * 1.32em);
+    margin-top: 3px;
+    font-size: 15.5px;
+    line-height: 1.26;
+    min-height: calc(3 * 1.26em);
     display: -webkit-box;
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
@@ -3102,9 +3109,9 @@ body.no-top-bar .intro-text {
     flex-shrink: 0;
   }
   body.no-top-bar #toolkit .home-heading p {
-    font-size: 17px;
-    line-height: 1.35;
-    max-width: 760px;
+    font-size: 18.5px;
+    line-height: 1.3;
+    max-width: 780px;
     text-align: right;
   }
   body.no-top-bar #toolkit .stack-block:first-of-type .stack-table {
@@ -3135,7 +3142,7 @@ body.no-top-bar .intro-text {
     margin-bottom: 1px;
   }
   body.no-top-bar #toolkit .stack-block:last-of-type .stack-label {
-    font-size: 18px;
+    font-size: 19px;
     line-height: 1.24;
   }
   body.no-top-bar #toolkit .stack-line {
@@ -3168,6 +3175,21 @@ body.no-top-bar .intro-text {
     line-height: 1.28;
   }
 
+  /* Publications: larger editorial serif titles over standardized body text */
+  body.no-top-bar #publications .home-heading p {
+    font-size: 18.5px;
+    line-height: 1.48;
+  }
+  body.no-top-bar #publications .citation-title {
+    font-size: 21px;
+    line-height: 1.28;
+  }
+  body.no-top-bar #publications .citation-authors,
+  body.no-top-bar #publications .citation-venue {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
   /* Notes: 4-column single row */
   body.no-top-bar #notes {
     padding-bottom: 68px;
@@ -3176,8 +3198,8 @@ body.no-top-bar .intro-text {
     margin-bottom: 10px;
   }
   body.no-top-bar #notes .home-heading p {
-    font-size: 18px;
-    line-height: 1.4;
+    font-size: 18.5px;
+    line-height: 1.38;
     margin-bottom: 4px;
   }
   body.no-top-bar #notes .projects-grid {
@@ -3295,8 +3317,8 @@ body.no-top-bar .intro-text {
     margin: 6px 0 10px;
   }
   body.no-top-bar #contact .pilot-card p:not(.pilot-time) {
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 15.5px;
+    line-height: 1.48;
   }
 }
 
