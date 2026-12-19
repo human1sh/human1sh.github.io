@@ -3091,21 +3091,24 @@ body.no-top-bar .intro-text {
   body.no-top-bar #toolkit .stack-block:first-of-type .stack-row:last-child {
     grid-column: 1 / -1;
   }
+  body.no-top-bar #toolkit .stack-row {
+    padding: 7px 0;
+  }
   body.no-top-bar #toolkit .stack-label {
-    font-size: 17.5px;
-    line-height: 1.24;
+    font-size: 18.5px;
+    line-height: 1.22;
     margin-bottom: 1px;
   }
   body.no-top-bar #toolkit .stack-line {
-    font-size: 16px;
-    line-height: 1.38;
+    font-size: 18.5px;
+    line-height: 1.28;
   }
   body.no-top-bar #toolkit .stack-block:last-of-type {
-    margin-top: 14px;
+    margin-top: 10px;
   }
   body.no-top-bar #toolkit .stack-heading {
-    font-size: 18px;
-    margin-bottom: 6px;
+    font-size: 18.5px;
+    margin-bottom: 5px;
   }
   body.no-top-bar #toolkit .stack-block:last-of-type .stack-table {
     display: grid;
@@ -3115,15 +3118,15 @@ body.no-top-bar .intro-text {
   body.no-top-bar #toolkit .stack-block:last-of-type .stack-row {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    padding: 8px 12px;
+    gap: 2px;
+    padding: 7px 10px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
   }
   body.no-top-bar #toolkit .stack-block:last-of-type .stack-items {
-    font-size: 15.5px;
-    line-height: 1.34;
+    font-size: 18.5px;
+    line-height: 1.28;
   }
 
   /* Notes: 4-column single row */
