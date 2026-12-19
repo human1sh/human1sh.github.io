@@ -83,14 +83,6 @@ pts = np.array([[0.1, 0.2], [0.8, 0.3], [0.4, 0.9], [0.6, 0.6], [0.2, 0.7]])
 tri = Delaunay(pts)   # Empty-circle mesh for terrain / FEM interpolation
 vor = Voronoi(pts)    # Bisector skeleton for max-clearance corridors &amp; binning</code></pre>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Lunar Navigation, Geospatial Audits &amp; Astrophysics</div>
-            <p>
-              • <strong><a href="../../projects/drishti/">DRISHTI</a> (Polar Rover Routing):</strong> Voronoi bisectors between hazard basins define natural high-clearance corridors, while Delaunay triangulation over sparse TMC-2 elevation samples avoids sliver-induced slope spikes.<br>
-              • <strong><a href="../../projects/vistar/">VISTAR</a> &amp; <a href="../../projects/pravaah/">PRAVAAH</a>:</strong> Voronoi (Thiessen) polygons partition sparse station/pond networks for area-weighted auditing without arbitrary grid bias.<br>
-              • <strong>IFU &amp; UV Outer-Disk Astronomy:</strong> Connects directly to <a href="../integral-field-spectroscopy-interferometry/">Series I Part 6 (IFU Cubes)</a> for SNR-balanced spatial binning.
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../convex-hulls-plane-sweep-spatial-indexing/">← Part 1: Convex Hulls &amp; Plane Sweep</a>

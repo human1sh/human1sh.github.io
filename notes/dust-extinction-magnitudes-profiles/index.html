@@ -124,14 +124,6 @@ def elliptical_radius(x: np.ndarray, y: np.ndarray, xc: float, yc: float,
     v = -dx * np.cos(th) + dy * np.sin(th)
     return np.sqrt(u**2 + (v / q)**2)</code></pre>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Earth Observation &amp; Atmospheric Physics</div>
-            <p>
-              Astronomical extinction laws follow the exact radiative-transfer physics governing Earth-observing satellites:
-              <br>• <strong>Rayleigh &amp; Aerosol Atmospheric Correction:</strong> Just as Milky Way dust suppresses blue/UV starlight via $\exp(-\tau_\lambda)$ before we measure true stellar colors, atmospheric aerosols and Rayleigh scattering contaminate blue coastal reflectance in ocean-color spectroscopy (<a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a> OCM-3 $412\text{–}710\ \mathrm{nm}$ bands).
-              <br>• <strong>Physical Normalization vs. Raw Pixel Values:</strong> Normalizing counts per $\mathrm{arcsec}^2$ and de-projecting disk inclination mirrors radiometric top-of-atmosphere → surface reflectance calibration before computing quantitative indices (<a href="../../projects/vistar/"><code>VISTAR</code></a> water quality monitoring).
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../psf-modeling-homogenization/">← Part 2: PSFs &amp; Homogenization</a>

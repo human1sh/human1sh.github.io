@@ -119,14 +119,6 @@ def physics_monotonicity_loss(model, x, y_true, col_idx=0, lam_mono=5.0):
             As illustrated in Figure 3C, tuning $\lambda_{\text{mono}}$ cuts unphysical predictions several-fold while keeping out-of-sample $R^2$ virtually unchanged—turning a black-box regressor into a physically consistent surrogate ready for counterfactual auditing.
           </p>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Industrial Physics-AI, Energy Digital Twins &amp; Quantitative Modeling</div>
-            <p>
-              This exact inverse-prior + autograd pattern connects my astrophysics training directly to real-world Scientific ML systems:
-              <br>• <strong>Atmospheric &amp; Battery Physics (<a href="../../projects/pravaah/"><code>PRAVAAH</code></a> &amp; <a href="../../projects/cell-pinn/"><code>CELL-PINN</code></a>):</strong> The identical multiplicative prior + autograd monotonicity loss enforces wind-dilution physics across 4.18M CPCB air-quality hours and Arrhenius thermal decay across NASA lithium-ion battery cells.
-              <br>• <strong>Stochastic Dynamics &amp; Quantitative Modeling (<a href="../../projects/gray-immunity-model/"><code>Gray-Immunity-model</code></a>):</strong> Whether modeling subsurface flow, energy/grid loads, epidemic waning, or regularized alpha shrinkage in finance, pairing domain priors with strict out-of-sample validation and honest uncertainty bounds separates deployable models from fragile curve fits.
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../deep-vision-equivariance-low-snr-imaging/">← Module 2: Deep Vision &amp; Uncertainty</a>

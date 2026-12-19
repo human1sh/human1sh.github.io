@@ -176,14 +176,6 @@ def sigma_clipped_sky(pixels: np.ndarray, sigma: float = 3.0, iters: int = 5):
             </li>
           </ol>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Earth Observation &amp; Computer Vision</div>
-            <p>
-              Every concept here translates 1-for-1 into modern remote sensing and geospatial CV:
-              <br>• <strong>Iterative $3\sigma$ sky clipping → SAR CFAR Clutter Estimation:</strong> In my maritime SAR project (<a href="../../projects/radar-hsi/"><code>RADAR-HSI</code></a>), ocean-surface speckle plays the exact role of sky background—Cell-Averaging / Ordered-Statistics CFAR estimates local sea-clutter statistics around a guard band before thresholding ships.
-              <br>• <strong>WCS Alignment &amp; <code>DETECT_MINAREA</code> → Geolocation Registration &amp; False-Alarm Pruning:</strong> In high-res satellite pond detection (<a href="../../projects/vistar/"><code>VISTAR</code></a>), correcting WCS geolocation shifts via 2D FFT cross-correlation and pruning sub-resolution noise blobs eliminates classical spectral-index false alarms cleanly.
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../">← Notes Index</a>

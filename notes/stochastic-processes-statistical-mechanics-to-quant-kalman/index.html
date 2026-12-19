@@ -103,14 +103,6 @@ def drw_kalman_loglik(t, y, yerr, tau, sigma):
         P = ((1.0 - K) ** 2) * P + (K ** 2) * R  # 1D Joseph form
     return loglik</code></pre>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Complex Systems, Quantitative Finance &amp; Autonomous Perception</div>
-            <p>
-              • <strong>Stochastic Dynamics (<a href="../../projects/gray-immunity-model/">Gray-Immunity-model</a>):</strong> Vectorized stochastic agent-based modeling of continuous immunity decay published in <em>Journal of Biosciences</em> (2024).<br>
-              • <strong>Quantitative Finance &amp; Risk:</strong> Ornstein–Uhlenbeck mean-reversion pairs, stochastic volatility / Black–Scholes PDEs, and Kalman state-space filtering of latent alpha regimes.<br>
-              • <strong>Autonomous Perception &amp; Digital Twins (<a href="../../projects/drishti/">DRISHTI</a>, <a href="../../projects/cell-pinn/">CELL-PINN</a>):</strong> Multi-object LiDAR/Radar/IMU fusion (EKF/UKF/IMM) and real-time Ensemble Kalman Filter assimilation for physical digital twins.
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../non-stationary-time-series-leakage-free-validation/">← Module 1: Non-Stationary Astro Time Series &amp; OOD</a>

@@ -100,14 +100,6 @@ def purged_walk_forward_splits(mjd_epochs, n_splits=4, embargo_days=14.0):
         if len(test_idx) > 0:
             yield train_idx, test_idx</code></pre>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Environmental SciML, Earth Observation &amp; Quantitative Finance</div>
-            <p>
-              • <strong><a href="../../projects/pravaah/">PRAVAAH</a> (4.18M Hourly Records):</strong> Applies the exact same causal temporal holdout (train 2019–2024, audit unseen 2025) and exogenous meteorology detrending across 71 stations—beating HistGBR ($R^2 = 0.611$ vs. $0.594$) while cutting physical slope violations $6.3\times$.<br>
-              • <strong><a href="../../projects/cell-pinn/">CELL-PINN</a> &amp; <a href="../../projects/radar-hsi/">RADAR-HSI</a>:</strong> Enforces unseen-cell horizon extrapolation and $5\times 5$ spatial block splits (Mumbai $\to$ Andaman) to expose true regime shift.<br>
-              • <strong>Quantitative Alpha Research:</strong> Purged walk-forward splits, factor orthogonalization, and Deflated Sharpe multiple-testing hygiene transfer directly from time-domain survey astronomy to systematic equity/futures modeling.
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../bayesian-priors-physics-constrained-surrogates/">← Series II Module 3: Bayesian &amp; PINNs</a>

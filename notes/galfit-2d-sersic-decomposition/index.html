@@ -113,14 +113,6 @@
             <li><strong>Use residual patterns as physical detectors:</strong> As shown in <strong>Figure 4C</strong>, systematic dipole/symmetric positive wings in <code>Data − Model</code> aren't "bugs"—they quantitatively diagnose hidden physical sub-structures (bars, nuclear rings, spiral arms, or mergers) calling for a second Sérsic/exponential component!</li>
           </ul>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Physics-Informed Vision &amp; Model-Based CV</div>
-            <p>
-              2D parametric galaxy decomposition is mathematically identical to <strong>differentiable rendering &amp; physics forward models</strong> in computer vision:
-              <br>• Instead of throwing an unconstrained black-box autoencoder at an image, you define a compact, interpretable physical latent vector ($\{x_c, y_c, R_e, n, q, \theta_{\text{PA}}\}$), pass it through the exact instrument observation operator ($\otimes\,\text{PSF}$), and compare residuals in pixel space.
-              <br>• Look at how closely this echoes my hybrid Scientific ML repos: physics backbone + bounded residual inspection in <a href="../../projects/cell-pinn/"><code>CELL-PINN</code></a> and Photometric Shape-from-Shading forward priors in <a href="../../projects/drishti/"><code>DRISHTI</code></a>!
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../dust-extinction-magnitudes-profiles/">← Part 3: Extinction &amp; Radial Profiles</a>

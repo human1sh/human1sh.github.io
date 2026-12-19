@@ -159,14 +159,6 @@ def fourier_psf_matching_kernel(psf_src: np.ndarray, psf_tgt: np.ndarray, cutoff
             As shown in <strong>Figure 2B–C</strong>, convolving the sharp $1.4''$ UVIT PSF with $K$ collapses its Encircled Energy curve directly onto the broad $4.2''$ target curve with sub-percent central residuals—meaning aperture photometry across FUV, NUV, and optical bands now probes the exact same physical area in every galaxy.
           </p>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Computational Imaging &amp; Earth Observation</div>
-            <p>
-              Turning the forward PSF problem around is the heart of modern physics-guided deep learning:
-              <br>• <strong>PSF Deconvolution &amp; Flux Conservation (<a href="../../projects/kinetic/"><code>KINETIC</code></a>):</strong> In Part 2 we blurred a $1.4''$ image up to match $4.2''$. In <code>KINETIC</code>, we invert that arrow: fusing coarse GALEX UV ($4.2''$) with sharp SDSS $r$-band structural conditioning while penalizing a forward PSF-convolution loss ($\|\hat{I}_{\text{HR}} \otimes P_{\text{GALEX}} - I_{\text{LR}}\|$) so super-resolved galaxies hit 36.17 dB PSNR at only 0.366% global flux error!
-              <br>• <strong>Cross-Resolution Satellite Fusion (VIIRS + Resourcesat-2A LISS-3):</strong> Matching $24\ \mathrm{m}$ multispectral optical pixels to $460\ \mathrm{m}$ VIIRS Night-Time Lights relies on the exact same forward PSF + block-aggregation physics operator before radiance calibration.
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../photons-sky-source-extraction/">← Part 1: Photons, Sky &amp; Extraction</a>

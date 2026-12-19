@@ -87,14 +87,6 @@ knots = np.concatenate(([0]*k, np.linspace(0, 1, n - k + 1), [1]*k))
 spline = BSpline(knots, waypoints, k)
 smooth_path = spline(np.linspace(0, 1, 100))</code></pre>
 
-          <div class="callout-bridge">
-            <div class="callout-bridge-title">Bridge to Rover Path Planning, Vector Graphics &amp; SciML</div>
-            <p>
-              • <strong><a href="../../projects/drishti/">DRISHTI</a> (Smooth Rover Trajectories):</strong> Grid A* outputs jagged $45^\circ / 90^\circ$ steps; cubic B-spline smoothing turns discrete safe waypoints into $C^2$ curvature-bounded paths while using the convex-hull property to guarantee hazard clearance.<br>
-              • <strong><a href="../../projects/vistar/">VISTAR</a> (Boundary Regularization):</strong> Smooth spline contours compress noisy pixel-level water-basin masks into clean vector polygons.<br>
-              • <strong>Manim &amp; CAD Visualization:</strong> Programmatic mathematical animations in Manim rely directly on cubic Bézier segments and affine-invariant spline interpolation.
-            </p>
-          </div>
 
           <div class="chapter-nav">
             <a href="../voronoi-delaunay-spatial-tessellation/">← Part 2: Voronoi &amp; Delaunay</a>
