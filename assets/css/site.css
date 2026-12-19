@@ -3032,23 +3032,23 @@ body.no-top-bar .intro-text {
     line-height: 1.48;
   }
 
-  /* Appointments: 2-column compact timeline grid */
+  /* Appointments: 2-column spacious timeline grid */
   body.no-top-bar #appointments {
-    padding-bottom: 64px;
+    padding-bottom: 72px;
     padding-inline: 12px;
   }
   body.no-top-bar #appointments .home-heading {
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
   body.no-top-bar #appointments .timeline {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 14px;
+    gap: 14px 18px;
     margin: 0;
   }
   body.no-top-bar #appointments .timeline li {
     display: block;
-    padding: 6px 12px;
+    padding: 13px 16px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: color-mix(in srgb, var(--plate) 68%, transparent);
@@ -3063,7 +3063,7 @@ body.no-top-bar .intro-text {
   }
   body.no-top-bar #appointments .timeline-date {
     font-size: 13.5px;
-    line-height: 1.24;
+    line-height: 1.3;
   }
   body.no-top-bar #appointments .timeline-date::after {
     content: " \00b7  ";
@@ -3074,24 +3074,21 @@ body.no-top-bar .intro-text {
     font-family: var(--serif);
     font-size: 18px;
     font-weight: 600;
-    line-height: 1.24;
+    line-height: 1.3;
   }
   body.no-top-bar #appointments .timeline-org {
     display: block;
-    margin-top: 1px;
-    font-size: 14px;
-    line-height: 1.26;
+    margin-top: 3px;
+    font-size: 14.5px;
+    line-height: 1.32;
   }
   body.no-top-bar #appointments .timeline-desc {
     display: block;
-    margin-top: 3px;
+    margin-top: 7px;
     font-size: 15.5px;
-    line-height: 1.26;
-    min-height: calc(3 * 1.26em);
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    line-height: 1.42;
+    min-height: 0;
+    overflow: visible;
   }
 
   /* Toolkit (What I Can Do): 2-col domain cards + 4-col Technical Stack strip */

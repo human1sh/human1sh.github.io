@@ -965,8 +965,8 @@
     { id: "projects", title: "What I've built", nextLabel: "Where I've worked" },
     { id: "appointments", title: "Where I've worked", nextLabel: "How I think" },
     { id: "toolkit", title: "How I think", nextLabel: "What I've published" },
-    { id: "publications", title: "What I've published", nextLabel: "My lab notes" },
-    { id: "notes", title: "My lab notes", nextLabel: "Work with me" },
+    { id: "publications", title: "What I've published", nextLabel: "Derivations & notes" },
+    { id: "notes", title: "Derivations & notes", nextLabel: "Work with me" },
     { id: "contact", title: "Work with me", nextLabel: "Back to top" }
   ].map(function (item) {
     item.el = document.getElementById(item.id);
