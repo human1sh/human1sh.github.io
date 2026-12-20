@@ -296,28 +296,28 @@
         ctx.setLineDash([]);
 
         ctx.fillStyle = "#9b9ba5";
-        ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+        ctx.font = "600 13.5px 'JetBrains Mono', monospace";
         ctx.textAlign = "left";
-        ctx.fillText("VIRAL DOSE", 20, 22);
-        ctx.fillText("HOST SHIELD", hostX - 34, 22);
-        ctx.fillText("ID50", 428, 22);
+        ctx.fillText("VIRAL DOSE", 16, 24);
+        ctx.fillText("HOST SHIELD", hostX - 48, 24);
+        ctx.fillText("ID50", 424, 24);
 
         for (const p of host.packets) {
           ctx.save();
-          ctx.fillStyle = p.high ? "rgba(248,113,113,0.22)" : "rgba(208,143,57,0.22)";
+          ctx.fillStyle = p.high ? "rgba(248,113,113,0.25)" : "rgba(208,143,57,0.25)";
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.high ? 13 : 10, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.high ? 18 : 14, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = p.high ? "#f87171" : "#e5a855";
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.high ? 6.5 : 5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.high ? 9.5 : 7.5, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = "#ededef";
-          ctx.font = "600 10px 'JetBrains Mono', monospace";
+          ctx.font = "700 13px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText(p.label, p.x, p.y - 15);
+          ctx.fillText(p.label, p.x, p.y - 20);
           ctx.restore();
         }
 
@@ -328,8 +328,8 @@
             ? (host.binaryImmune ? "#34d399" : "#60a5fa")
             : id50ToColor(host.id50);
 
-        const auraRadius = 36 + ratio * 15 + host.shieldFlash * 7;
-        const grad = ctx.createRadialGradient(hostX, hostY, 10, hostX, hostY, auraRadius);
+        const auraRadius = 48 + ratio * 20 + host.shieldFlash * 9;
+        const grad = ctx.createRadialGradient(hostX, hostY, 14, hostX, hostY, auraRadius);
         grad.addColorStop(0, host.infectedFlash > 0.15 ? "rgba(248,113,113,0.38)" : "rgba(208,143,57,0.22)");
         grad.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = grad;
@@ -338,39 +338,39 @@
         ctx.fill();
 
         ctx.strokeStyle = "#26262c";
-        ctx.lineWidth = 5.5;
+        ctx.lineWidth = 8;
         ctx.beginPath();
-        ctx.arc(hostX, hostY, 31, 0, Math.PI * 2);
+        ctx.arc(hostX, hostY, 44, 0, Math.PI * 2);
         ctx.stroke();
 
         if (ratio > 0.01) {
           ctx.strokeStyle = ringColor;
-          ctx.lineWidth = 5.5 + host.shieldFlash * 2;
+          ctx.lineWidth = 8 + host.shieldFlash * 2.5;
           ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.arc(hostX, hostY, 31, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
+          ctx.arc(hostX, hostY, 44, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
           ctx.stroke();
         }
 
         ctx.fillStyle = host.infectedFlash > 0.15 ? "#ef4444" : "#18181f";
         ctx.strokeStyle = ringColor;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(hostX, hostY, 20, 0, Math.PI * 2);
+        ctx.arc(hostX, hostY, 29, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#ededef";
-        ctx.font = "700 12px 'JetBrains Mono', monospace";
+        ctx.font = "700 17px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         if (host.isBinary) {
           ctx.fillText(host.binaryImmune ? "100%" : "0%", hostX, hostY);
         } else {
-          ctx.fillText(`${Math.round(host.id50)}`, hostX, hostY - 4);
+          ctx.fillText(`${Math.round(host.id50)}`, hostX, hostY - 6);
           ctx.fillStyle = "#9b9ba5";
-          ctx.font = "600 9px 'JetBrains Mono', monospace";
-          ctx.fillText("EU", hostX, hostY + 10);
+          ctx.font = "600 12px 'JetBrains Mono', monospace";
+          ctx.fillText("EU", hostX, hostY + 12);
         }
         ctx.textBaseline = "alphabetic";
 
@@ -395,9 +395,9 @@
           ctx.lineTo(mx + mw + 4, ty);
           ctx.stroke();
           ctx.fillStyle = col;
-          ctx.font = "600 9px 'JetBrains Mono', monospace";
+          ctx.font = "700 12px 'JetBrains Mono', monospace";
           ctx.textAlign = "right";
-          ctx.fillText(text, mx - 8, ty + 3);
+          ctx.fillText(text, mx - 8, ty + 4);
         };
         drawTick(128, "High", "#f87171");
         drawTick(48, "Mild", "#e5a855");
@@ -406,7 +406,7 @@
           ctx.save();
           ctx.globalAlpha = Math.min(1, f.life);
           ctx.fillStyle = f.color;
-          ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+          ctx.font = "700 14px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText(f.text, f.x, f.y);
           ctx.restore();
@@ -428,9 +428,9 @@
           ctx.lineTo(padL + pw, y);
           ctx.stroke();
           ctx.fillStyle = "#9b9ba5";
-          ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+          ctx.font = "600 12.5px 'JetBrains Mono', monospace";
           ctx.textAlign = "right";
-          ctx.fillText(host.isBinary ? (val === 200 ? "100%" : val === 0 ? "0%" : "") : String(val), padL - 6, y + 3);
+          ctx.fillText(host.isBinary ? (val === 200 ? "100%" : val === 0 ? "0%" : "") : String(val), padL - 6, y + 4);
         });
 
         if (!host.isBinary) {
@@ -443,14 +443,14 @@
           ctx.stroke();
           ctx.setLineDash([]);
           ctx.fillStyle = "#f87171";
-          ctx.font = "600 9px 'JetBrains Mono', monospace";
+          ctx.font = "600 12px 'JetBrains Mono', monospace";
           ctx.textAlign = "left";
-          ctx.fillText("High dose threshold (128 EU)", padL + 6, yHigh - 4);
+          ctx.fillText("High dose (128 EU)", padL + 6, yHigh - 5);
         }
 
         if (host.history.length > 1) {
           ctx.strokeStyle = host.isBinary ? "#64748b" : "#d08f39";
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 3.2;
           ctx.beginPath();
           host.history.forEach((v, idx) => {
             const x = padL + (idx / 139) * pw;
@@ -462,9 +462,9 @@
         }
 
         ctx.fillStyle = "#9b9ba5";
-        ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+        ctx.font = "600 12.5px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
-        ctx.fillText(host.isBinary ? "Binary Immunity Trajectory →" : "Continuous ID50 Trajectory →", padL + pw / 2, GH - 5);
+        ctx.fillText(host.isBinary ? "Binary Immunity Trajectory →" : "Continuous ID50 Trajectory →", padL + pw / 2, GH - 4);
       }
 
       function loopShield(now) {
@@ -772,14 +772,14 @@
           else { rCnt++; sirCtx.fillStyle = "#34d399"; }
 
           sirCtx.beginPath();
-          sirCtx.arc(a.x, a.y, a.state === 1 ? 4.3 : 3.2, 0, Math.PI * 2);
+          sirCtx.arc(a.x, a.y, a.state === 1 ? 6.4 : 4.8, 0, Math.PI * 2);
           sirCtx.fill();
 
           if (a.state === 1) {
-            sirCtx.strokeStyle = "rgba(248,113,113,0.28)";
-            sirCtx.lineWidth = 1;
+            sirCtx.strokeStyle = "rgba(248,113,113,0.34)";
+            sirCtx.lineWidth = 1.4;
             sirCtx.beginPath();
-            sirCtx.arc(a.x, a.y, 11, 0, Math.PI * 2);
+            sirCtx.arc(a.x, a.y, 15, 0, Math.PI * 2);
             sirCtx.stroke();
           }
         }
@@ -798,18 +798,18 @@
             iCnt++;
             grayCtx.fillStyle = "#f87171";
             grayCtx.beginPath();
-            grayCtx.arc(a.x, a.y, 4.3, 0, Math.PI * 2);
+            grayCtx.arc(a.x, a.y, 6.4, 0, Math.PI * 2);
             grayCtx.fill();
 
-            grayCtx.strokeStyle = "rgba(248,113,113,0.3)";
-            grayCtx.lineWidth = 1;
+            grayCtx.strokeStyle = "rgba(248,113,113,0.34)";
+            grayCtx.lineWidth = 1.4;
             grayCtx.beginPath();
-            grayCtx.arc(a.x, a.y, 11, 0, Math.PI * 2);
+            grayCtx.arc(a.x, a.y, 15, 0, Math.PI * 2);
             grayCtx.stroke();
           } else {
             grayCtx.fillStyle = id50ToColor(a.id50);
             grayCtx.beginPath();
-            grayCtx.arc(a.x, a.y, 3.3, 0, Math.PI * 2);
+            grayCtx.arc(a.x, a.y, 4.9, 0, Math.PI * 2);
             grayCtx.fill();
           }
         }
@@ -837,22 +837,22 @@
           waveCtx.stroke();
 
           waveCtx.fillStyle = "#9b9ba5";
-          waveCtx.font = "500 10px 'JetBrains Mono', monospace";
+          waveCtx.font = "600 13px 'JetBrains Mono', monospace";
           waveCtx.textAlign = "right";
-          waveCtx.fillText(String(Math.round(maxI * f)), padL - 6, y + 3);
+          waveCtx.fillText(String(Math.round(maxI * f)), padL - 6, y + 4);
 
           waveCtx.fillStyle = "#e5a855";
           waveCtx.textAlign = "left";
-          waveCtx.fillText(`${Math.round(200 * f)}`, padL + pw + 6, y + 3);
+          waveCtx.fillText(`${Math.round(200 * f)}`, padL + pw + 6, y + 4);
         });
 
         waveCtx.fillStyle = "#9b9ba5";
-        waveCtx.font = "600 9.5px 'JetBrains Mono', monospace";
+        waveCtx.font = "700 12.5px 'JetBrains Mono', monospace";
         waveCtx.textAlign = "left";
-        waveCtx.fillText("Infected I(t)", padL, 11);
+        waveCtx.fillText("Infected I(t)", padL, 12);
         waveCtx.fillStyle = "#e5a855";
         waveCtx.textAlign = "right";
-        waveCtx.fillText("Mean ID50 (EU)", padL + pw, 11);
+        waveCtx.fillText("Mean ID50 (EU)", padL + pw, 12);
 
         const len = Math.max(2, sirHist.length);
         const plotLine = (arr, maxVal, color, width, dash) => {
@@ -872,14 +872,14 @@
           waveCtx.restore();
         };
 
-        plotLine(sirHist, maxI, "#64748b", 1.8, [5, 4]);
-        plotLine(meanIdHist, 200, "#d08f39", 2.0, [4, 3]);
-        plotLine(grayHist, maxI, "#34d399", 2.5, null);
+        plotLine(sirHist, maxI, "#64748b", 2.4, [5, 4]);
+        plotLine(meanIdHist, 200, "#d08f39", 2.6, [4, 3]);
+        plotLine(grayHist, maxI, "#34d399", 3.2, null);
 
         waveCtx.fillStyle = "#9b9ba5";
-        waveCtx.font = "500 10px 'JetBrains Mono', monospace";
+        waveCtx.font = "600 12.5px 'JetBrains Mono', monospace";
         waveCtx.textAlign = "center";
-        waveCtx.fillText(`Step t = ${stepCount} · Solid Green: Gray I(t) · Dashed Slate: Binary SIR · Amber: Mean ID50`, WW / 2, WH - 6);
+        waveCtx.fillText(`t=${stepCount} · Green: Gray I(t) · Slate: SIR · Amber: ID50`, WW / 2, WH - 5);
 
         if (waveStatEl) {
           const curGray = grayHist[grayHist.length - 1] || 0;
@@ -911,9 +911,9 @@
           histCtx.lineTo(padL + pw, y);
           histCtx.stroke();
           histCtx.fillStyle = "#9b9ba5";
-          histCtx.font = "500 10px 'JetBrains Mono', monospace";
+          histCtx.font = "600 13px 'JetBrains Mono', monospace";
           histCtx.textAlign = "right";
-          histCtx.fillText(String(Math.round(maxCount * f)), padL - 6, y + 3);
+          histCtx.fillText(String(Math.round(maxCount * f)), padL - 6, y + 4);
         });
 
         const barGap = 2;
@@ -929,13 +929,13 @@
         }
 
         histCtx.fillStyle = "#9b9ba5";
-        histCtx.font = "500 10px 'JetBrains Mono', monospace";
+        histCtx.font = "600 13px 'JetBrains Mono', monospace";
         histCtx.textAlign = "center";
         [0, 50, 100, 150, 200].forEach((eu) => {
           const x = padL + (eu / 200) * pw;
-          histCtx.fillText(String(eu), x, padT + ph + 13);
+          histCtx.fillText(String(eu), x, padT + ph + 15);
         });
-        histCtx.fillText("ID50 Spectrum (0 → 200 EU)", padL + pw / 2, HH - 4);
+        histCtx.fillText("ID50 Spectrum (0 → 200 EU)", padL + pw / 2, HH - 3);
 
         if (histStatEl) {
           const zeroBin = counts[0];
