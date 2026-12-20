@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RADAR-HSI v2.0: Sovereign Maritime ISR &amp; Coastal Spectroscopy · Himanshu Abhay Bhisikar</title>
+<title>RADAR-HSI: Sovereign Maritime ISR &amp; Coastal Spectroscopy · Himanshu Abhay Bhisikar</title>
 <meta name="description" content="100% sovereign ISRO EOS-04 SAR + EOS-06 OCM-3 + ResourceSat-2A LISS-4 maritime ISR engine: 0.9685 SAR AUC, 89.71× C++17 CFAR speedup, 2,764 FPS ONNX INT8, and 99.04% tip-and-cue savings.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -279,7 +279,7 @@ figure .n{font-size:.81rem;color:var(--mute);margin:.38rem 0 0;line-height:1.35}
 
 <nav class="topnav" aria-label="Page navigation">
   <a class="back" href="../../#projects">&larr; All projects</a>
-  <a class="gh" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener">GitHub &middot; RADAR-HSI v2.0 &#8599;</a>
+  <a class="gh" href="https://github.com/human1sh/RADAR-HSI" target="_blank" rel="noopener">GitHub &middot; RADAR-HSI &#8599;</a>
 </nav>
 
 <header class="hero">
@@ -293,7 +293,7 @@ figure .n{font-size:.81rem;color:var(--mute);margin:.38rem 0 0;line-height:1.35}
       <div><span>Ports / Scope</span><strong>8 Civil &amp; Naval Ports + Any <code>--city</code> (5,729&nbsp;km&sup2; verified)</strong></div>
       <div><span>Edge Runtime</span><strong>C++17 CFAR (89.71&times;) &middot; ONNX INT8 (2,764&nbsp;FPS)</strong></div>
     </div>
-    <p class="hero-origin">v2.0 Sovereign Engine &middot; 26 pytest + C++17 ctest verified &middot; Zero foreign EO dependencies</p>
+    <p class="hero-origin">Sovereign ISRO Engine &middot; 26 pytest + C++17 ctest verified &middot; Zero foreign EO dependencies</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading mode">
         <span>Reading mode:</span>
@@ -318,7 +318,7 @@ figure .n{font-size:.81rem;color:var(--mute);margin:.38rem 0 0;line-height:1.35}
       <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive RADAR-HSI maritime ISR visualization"></svg>
       <div id="ro">
         <span id="ro-left">ISRO EOS-04 SAR (20 m) + EOS-06 OCM-3 (360 m)</span>
-        <span id="ro-right">v2.0 Sovereign Engine &middot; 25 pytest passed</span>
+        <span id="ro-right">Sovereign ISRO Engine &middot; 26 pytest passed</span>
       </div>
     </div>
 
@@ -365,8 +365,8 @@ figure .n{font-size:.81rem;color:var(--mute);margin:.38rem 0 0;line-height:1.35}
     <div class="dual-box">
       <h3>What remains open</h3>
       <ul>
-        <li><strong>AIS &amp; scatterometer feeds:</strong> <code>Novasar-1_AIS</code> returned <code>HTTP 500</code> on Bhoonidhi and <code>EOS-06_SCAT_2B</code> had no <code>Online="Y"</code> granules; v2.0 ingests external AIS CSV/GeoJSON and uses calibrated SAR &sigma;&sup0;<sub>HH</sub> for wind-calm gating.</li>
-        <li><strong>Cross-biome spectral shift:</strong> Zero-shot <code>MaritimeSpectralTransformer</code> drops from <code>91.50%</code> (Mumbai) to <code>33.22%</code> (v1) / <code>14.05%</code> (v2) on oligotrophic Andaman waters due to NRSC <code>L2C-TSM</code> reporting a <code>2.18 mg/L</code> open-ocean baseline vs masked <code>NaN</code>s on Mumbai.</li>
+        <li><strong>AIS &amp; scatterometer feeds:</strong> <code>Novasar-1_AIS</code> returned <code>HTTP 500</code> on Bhoonidhi and <code>EOS-06_SCAT_2B</code> had no <code>Online="Y"</code> granules; the pipeline ingests external AIS CSV/GeoJSON and uses calibrated SAR &sigma;&sup0;<sub>HH</sub> for wind-calm gating.</li>
+        <li><strong>Cross-biome spectral shift:</strong> Zero-shot <code>MaritimeSpectralTransformer</code> drops from <code>91.50%</code> (Mumbai) to <code>33.22%</code> / <code>14.05%</code> on oligotrophic Andaman waters due to NRSC <code>L2C-TSM</code> reporting a <code>2.18 mg/L</code> open-ocean baseline vs masked <code>NaN</code>s on Mumbai.</li>
         <li><strong>Live port execution:</strong> <code>dual_sensor</code> STAC discovery (<code>20/20</code> granules) is verified for Karwar, Kochi, Visakhapatnam, and Chennai; full end-to-end runs are completed on Mumbai and Andaman.</li>
       </ul>
     </div>
@@ -382,7 +382,7 @@ figure .n{font-size:.81rem;color:var(--mute);margin:.38rem 0 0;line-height:1.35}
 <script>
 const PROJECT = {
   name: 'RADAR-HSI',
-  lead: 'Optical satellites go blind under monsoon clouds, and ships switch off AIS transponders at sea. RADAR-HSI v2.0 fuses 100% sovereign ISRO radar, ocean-color spectroscopy, and C++17 edge inference to track dark vessels, AIS spoofing, and oil slicks across any Indian port.',
+  lead: 'Optical satellites go blind under monsoon clouds, and ships switch off AIS transponders at sea. RADAR-HSI fuses 100% sovereign ISRO radar, ocean-color spectroscopy, and C++17 edge inference to track dark vessels, AIS spoofing, and oil slicks across any Indian port.',
   stats: [
     [0.9685, 4, '', 'SAR vessel ROC-AUC', '100% precision · 99 hulls (Mumbai) ↗', '#sent-2'],
     [89.71, 2, '×', 'C++17 CFAR speedup', '604.5 ms vs 54,233 ms · 100% parity ↗', '#sent-7'],
@@ -414,7 +414,7 @@ const PROJECT = {
     { m: 'ais', stage: 'AIS + Kalman', stagetech: 'Doppler-Hungarian',
       h: 'Catching dark vessels & AIS spoofing',
       plain: 'Moving ships appear shifted sideways in radar images, causing naive ship-to-AIS matching to miss real vessels and cry wolf. Compensating for motion and tracking kinematics catches both dark ships and fake GPS pings.',
-      tech: 'In the 99-hull stress test (with azimuth Doppler shifts + 8% spoofed pings), Doppler-Compensated Hungarian jumps F1 from 0.3678 to 1.0000 (0.0000 false-dark rate). v2.0 adds Joseph-form Kalman tracking (0 PSD failures), Mahalanobis spoof gating (1 spoof caught), and 5 STS clusters.',
+      tech: 'In the 99-hull stress test (with azimuth Doppler shifts + 8% spoofed pings), Doppler-Compensated Hungarian jumps F1 from 0.3678 to 1.0000 (0.0000 false-dark rate), paired with Joseph-form Kalman tracking (0 PSD failures), Mahalanobis spoof gating (1 spoof caught), and 5 STS clusters.',
       points: [
         ['0% false-dark rate', 'Naive nearest-neighbor suffers 65.43% false-dark rate; Doppler-Hungarian drops it to 0.00%.'],
         ['STS & spoofing', 'Detects 5 offshore Ship-to-Ship transfer clusters and rejects kinematic GPS teleportation.']
@@ -444,7 +444,7 @@ const PROJECT = {
     { m: 'band', stage: 'Band Pruning', stagetech: '10 → 6 Bands',
       h: 'Cutting satellite downlink by 40%',
       plain: 'Satellites have tight downlink budgets. By learning which ocean-color wavelengths matter most, RADAR-HSI drops 4 of 10 bands without losing accuracy—while beating uniform band spacing by 33 points.',
-      tech: 'MaritimeSpectralTransformer hits 91.50% (all 10 bands), 91.60% (Top-8), and 91.56% (Top-6 learned: 412, 443, 490, 510, 555, 620 nm) vs 58.58% for uniform 6-band spacing. Zero-shot Andaman regime accuracy drops to 33.22% (v1) / 14.05% (v2).',
+      tech: 'MaritimeSpectralTransformer hits 91.50% (all 10 bands), 91.60% (Top-8), and 91.56% (Top-6 learned: 412, 443, 490, 510, 555, 620 nm) vs 58.58% for uniform 6-band spacing. Zero-shot Andaman regime accuracy drops to 33.22% / 14.05%.',
       points: [
         ['40% bandwidth cut', 'Learned Top-6 retains 91.56% accuracy (κ = 0.8300) while discarding 4 redundant bands.'],
         ['Honest OOD audit', 'Reports the Mumbai → Andaman domain shift openly instead of hiding cross-biome failure.']
@@ -462,8 +462,8 @@ const PROJECT = {
       jargon: ['Integral-image CFAR', 'Prefix-sum tables compute annular background mean and variance in O(1) per pixel regardless of guard/background window radius.'],
       team: 'Bridges research Python directly into deterministic, production C++17 and ONNX Runtime.' },
     { m: 'ports', snap: 1, stage: 'Tip-and-Cue', stagetech: 'Any Indian Port',
-      h: 'v2.0: Any-port ISR & LISS-4 tip-and-cue',
-      plain: 'Instead of two static test scenes, v2.0 covers 8 curated civil and naval ports across West, East, and Island coasts—plus any coastal city via CLI—and tasks sharp 5.8 m LISS-4 cutouts only on top radar threats.',
+      h: 'Any-port ISR & LISS-4 tip-and-cue',
+      plain: 'Instead of two static test scenes, the engine covers 8 curated civil and naval ports across West, East, and Island coasts—plus any coastal city via CLI—and tasks sharp 5.8 m LISS-4 cutouts only on top radar threats.',
       tech: 'Dynamic port resolver (configs/ports.yaml + Nominatim --city seaward projection) verified 20/20 Online="Y" dual_sensor granules on Karwar, Kochi, Visakhapatnam, and Chennai. On Mumbai, SAR cues 5 ResourceSat-2A LISS-4 (5.8 m) priority chips—saving 99.04% optical area (99.81% top-1).',
       points: [
         ['Sovereign tip-and-cue', 'Wide-swath 20 m SAR cues narrow-swath 5.8 m optical LISS-4, cutting tasking area by 99.04%.'],
@@ -474,7 +474,7 @@ const PROJECT = {
     { m: 'zeroshot', x: 1, stage: 'OOD Audit', stagetech: 'Biome Sensitivity',
       h: 'Interactive audit: cross-biome shift',
       plain: 'Explore how coastal turbidity changes model confidence when transferring from turbid Mumbai shelf waters to clear Andaman waters—and why the Bragg wind gate matters when dark spots spike.',
-      tech: 'Illustrative sensitivity explorer grounded in Mumbai (91.50% v1 / 85.34% v2) vs Andaman zero-shot (33.22% v1 / 14.05% v2) regime accuracy and Andaman Bragg gate rejection (31/42 calm-sea spots filtered).',
+      tech: 'Illustrative sensitivity explorer grounded in Mumbai (91.50% / 85.34%) vs Andaman zero-shot (33.22% / 14.05%) regime accuracy and Andaman Bragg gate rejection (31/42 calm-sea spots filtered).',
       points: [
         ['Root cause found', 'NRSC L2C-TSM reports 2.18 mg/L open-ocean baseline on Andaman vs masked NaNs on Mumbai.'],
         ['Next engineering fix', 'Biome-aware radiometric normalization or 10-shot Andaman calibration restores regime accuracy.']
@@ -737,8 +737,8 @@ function drawStage() {
     svg.appendChild(mk('rect', { x: 60, y: 195, width: Math.round(460 * parseFloat(acc) / 100), height: 32, rx: 6, fill: biomeShift > 0.5 ? '#f87171' : '#4ade80' }));
     svg.appendChild(mk('text', { x: 530, y: 216, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 })).textContent = acc + '%';
 
-    svg.appendChild(mk('text', { x: 60, y: 280, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Mumbai (Case-2 Turbid): 91.50% (v1) / 85.34% (v2 physics-norm)';
-    svg.appendChild(mk('text', { x: 60, y: 310, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Andaman (Zero-Shot): 33.22% (v1) / 14.05% (v2, TSM 2.18 mg/L offset)';
+    svg.appendChild(mk('text', { x: 60, y: 280, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Mumbai (Case-2 Turbid): 91.50% / 85.34% (physics-norm)';
+    svg.appendChild(mk('text', { x: 60, y: 310, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Andaman (Zero-Shot): 33.22% / 14.05% (TSM 2.18 mg/L offset)';
     svg.appendChild(mk('text', { x: 60, y: 365, fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Bragg Wind-Calm Gate: Filters ' + bragg + ' low-wind lookalikes (31/42 on Andaman)';
     document.getElementById('ro-right').textContent = 'Biome Shift: ' + Math.round(biomeShift * 100) + '% · Regime Acc: ' + acc + '%';
   }
