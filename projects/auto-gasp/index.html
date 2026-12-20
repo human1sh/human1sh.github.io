@@ -505,9 +505,9 @@ const HUD_META = {
 
 let aRaf = 0, aT0 = 0;
 function stopAcadAnim(){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(L)L.innerHTML=''; }
-function runAcadAnim(fn){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
+function runAcadAnim(fn){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(!L)return; fn(0); aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
 function syncAcadAnim(m){
-  stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
+  stopAcadAnim(); const L=$('#acad-anim'); if(!L)return;
   if(m=='baseline'||m=='wcs'){
     const cx=285, cy=345;
     const hL=mk('line',{x1:cx-120,x2:cx+120,y1:cy,y2:cy,stroke:m=='baseline'?'#f87171':'#4ade80','stroke-width':1.4,'stroke-dasharray':'5 4'});

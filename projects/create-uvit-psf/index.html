@@ -497,9 +497,9 @@ const HUD_META = {
 
 let aRaf = 0, aT0 = 0;
 function stopAcadAnim(){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(L)L.innerHTML=''; }
-function runAcadAnim(fn){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
+function runAcadAnim(fn){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(!L)return; fn(0); aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
 function syncAcadAnim(m){
-  stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
+  stopAcadAnim(); const L=$('#acad-anim'); if(!L)return;
   if(m=='filter'){
     const ring=mk('circle',{cx:300,cy:330,r:36,fill:'none',stroke:'#4ade80','stroke-width':2});
     const arm=mk('line',{x1:300,y1:330,x2:440,y2:330,stroke:'#7dd3fc','stroke-width':2,opacity:'0.75'});

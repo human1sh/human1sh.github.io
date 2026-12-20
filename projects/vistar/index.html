@@ -866,7 +866,8 @@ function stopVistarAnim() {
 }
 function runVistarAnim(fn) {
   if (vAnimRaf) { cancelAnimationFrame(vAnimRaf); vAnimRaf = 0; }
-  if (RM || !vAnimLayer) return;
+  if (!vAnimLayer) return;
+  fn(0);
   vAnimT0 = performance.now();
   const loop = now => {
     fn((now - vAnimT0) * 0.001);
@@ -876,7 +877,7 @@ function runVistarAnim(fn) {
 }
 function syncVistarAnim(m) {
   stopVistarAnim();
-  if (RM || !vAnimLayer) return;
+  if (!vAnimLayer) return;
   if (m === 'question') {
     const line = mk('line', { x1: 20, x2: 580, y1: 120, y2: 120, stroke: '#7dd3fc', 'stroke-width': 2.2, opacity: '0.78' });
     const band = mk('rect', { x: 20, width: 560, y: 100, height: 22, fill: 'rgba(125,211,252,0.12)' });
