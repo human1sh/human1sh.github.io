@@ -698,7 +698,6 @@ function runAcadAnim(fn){ stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)ret
 function syncAcadAnim(m){
   stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
   if(m=='question'){
-    // Live side-by-side mini agent worlds (Binary SIR vs Gray Immunity)
     const boxL=mk('rect',{x:54,y:168,width:220,height:96,rx:8,fill:'rgba(11,11,14,0.88)',stroke:'#f87171','stroke-width':1.5});
     const boxR=mk('rect',{x:326,y:168,width:220,height:96,rx:8,fill:'rgba(11,11,14,0.88)',stroke:'#4ade80','stroke-width':1.5});
     const tL=mk('text',{x:164,y:186,'text-anchor':'middle',fill:'#f87171','font-family':'var(--mono)','font-size':10,'font-weight':600}); tL.textContent='BINARY SIR (1 wave → dies)';
@@ -708,10 +707,9 @@ function syncAcadAnim(m){
     const dL=Array.from({length:nDots},(_,i)=>mk('circle',{cx:76+(i%8)*24,cy:208+Math.floor(i/8)*28,r:6.5,fill:'#7dd3fc'}));
     const dR=Array.from({length:nDots},(_,i)=>mk('circle',{cx:348+(i%8)*24,cy:208+Math.floor(i/8)*28,r:6.5,fill:'#7dd3fc'}));
     dL.forEach(d=>L.append(d)); dR.forEach(d=>L.append(d));
-    // Synchronized wave cursor on main plot
-    const cur=mk('line',{x1:48,x2:48,y1:280,y2:486,stroke:'#f5c36a','stroke-width':1.8,opacity:'0.8','stroke-dasharray':'4 3'});
-    const dotG=mk('circle',{r:5.8,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.4});
-    const dotR=mk('circle',{r:5.8,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.4});
+    const cur=mk('line',{x1:48,x2:48,y1:280,y2:486,stroke:'#f5c36a','stroke-width':1.8,opacity:'0.82','stroke-dasharray':'4 3'});
+    const dotG=mk('circle',{r:6,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.5});
+    const dotR=mk('circle',{r:6,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.5});
     L.append(cur,dotR,dotG);
     runAcadAnim(t=>{
       const u=(t*0.18)%1, x=48+u*504;
@@ -721,44 +719,28 @@ function syncAcadAnim(m){
       cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
       dotG.setAttribute('cx',x.toFixed(1)); dotG.setAttribute('cy',yg.toFixed(1));
       dotR.setAttribute('cx',x.toFixed(1)); dotR.setAttribute('cy',yr.toFixed(1));
-      // Binary SIR: turns red once then locked green forever
-      dL.forEach((d,i)=>{
-        const th=0.14+(i/nDots)*0.22;
-        d.setAttribute('fill',u<th?'#7dd3fc':u<th+0.11?'#f87171':'#4ade80');
-      });
-      // Gray Immunity: shifts red -> green -> gold (gray) -> red (reinfected wave!)
-      dR.forEach((d,i)=>{
-        const ph=(u*2.4+i*0.11)%1;
-        d.setAttribute('fill',ph<0.24?'#f87171':ph<0.55?'#4ade80':ph<0.85?'#fbbf24':'#7dd3fc');
-      });
+      dL.forEach((d,i)=>{ const th=0.14+(i/nDots)*0.22; d.setAttribute('fill',u<th?'#7dd3fc':u<th+0.11?'#f87171':'#4ade80'); });
+      dR.forEach((d,i)=>{ const ph=(u*2.4+i*0.11)%1; d.setAttribute('fill',ph<0.24?'#f87171':ph<0.55?'#4ade80':ph<0.85?'#fbbf24':'#7dd3fc'); });
     });
-  } else if(m=='baseline'||m=='sie'||m=='sweep'||m=='explore'){
-    const yTop=(m=='sie')?264:(m=='sweep')?318:186, h=486-yTop;
-    const cur=mk('line',{x1:48,x2:48,y1:yTop,y2:486,stroke:'#f5c36a','stroke-width':1.9,opacity:'0.82','stroke-dasharray':'4 3'});
-    const dotG=mk('circle',{cx:48,cy:486,r:6.2,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.5});
-    const dotR=mk('circle',{cx:48,cy:486,r:5.6,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.5});
-    const tagBg=mk('rect',{x:54,y:yTop+2,width:132,height:20,rx:4,fill:'rgba(11,11,14,0.9)',stroke:'rgba(245,195,106,0.55)'});
-    const tag=mk('text',{x:60,y:yTop+16,fill:'#f5c36a','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
-    L.append(cur,dotR,dotG,tagBg,tag);
-    const liveSim=(m=='explore')?runGraySim(S.ic,S.id,0.1,S.seed,400,600,20):(m=='sie'?runGraySim(30*S.sie,3.0*S.sie,0.1,42,400,600,20*S.sie):SIM_BASE);
-    const mxI=(m=='explore')?Math.max(100,...liveSim.inf):(m=='sie'?Math.max(120,...liveSim.inf):140);
+  } else if(m=='baseline'){
+    const cur=mk('line',{x1:48,x2:48,y1:191,y2:486,stroke:'#f87171','stroke-width':2,opacity:'0.85','stroke-dasharray':'4 3'});
+    const dotR=mk('circle',{r:7,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.8});
+    const tagBg=mk('rect',{x:54,y:194,width:142,height:22,rx:4,fill:'rgba(11,11,14,0.92)',stroke:'#f87171'});
+    const tag=mk('text',{x:62,y:209,fill:'#fca5a5','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    L.append(cur,dotR,tagBg,tag);
     runAcadAnim(t=>{
-      const u=(t*0.18)%1, x=48+u*504, idx=Math.min(liveSim.inf.length-1,Math.floor(u*(liveSim.inf.length-1)));
-      const yg=486-Math.min(1,liveSim.inf[idx]/mxI)*h;
-      const yr=486-Math.min(1,Math.exp(-Math.pow((u-0.22)/(u<0.22?0.08:0.19),2)))*h;
+      const u=(t*0.20)%1, x=48+u*504;
+      const yr=486-295*Math.exp(-Math.pow((u-0.22)/(u<0.22?0.08:0.19),2));
       cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
-      dotG.setAttribute('cx',x.toFixed(1)); dotG.setAttribute('cy',yg.toFixed(1));
       dotR.setAttribute('cx',x.toFixed(1)); dotR.setAttribute('cy',yr.toFixed(1));
-      dotR.setAttribute('opacity',m=='baseline'?'1':'0');
-      const tx=(x>412?x-138:x+8);
-      tagBg.setAttribute('x',tx.toFixed(1)); tag.setAttribute('x',(tx+6).toFixed(1));
-      tag.textContent=`t=${Math.round(u*400)} · I=${liveSim.inf[idx]}/600`;
+      const tx=(x>400?x-148:x+8);
+      tagBg.setAttribute('x',tx.toFixed(1)); tag.setAttribute('x',(tx+8).toFixed(1));
+      tag.textContent=u>0.48?`t=${Math.round(u*400)} · EXTINCT (0)`:`t=${Math.round(u*400)} · SIR WAVE`;
     });
   } else if(m=='gray'){
-    // Glowing agent drifting across the ID50 immunity spectrum
-    const track=mk('line',{x1:88,x2:512,y1:186,y2:186,stroke:'rgba(255,255,255,0.2)','stroke-width':4,'stroke-linecap':'round'});
-    const agent=mk('circle',{cx:88,cy:186,r:9,fill:'#fbbf24',stroke:'#0b0b0e','stroke-width':2});
-    const aLbl=mk('text',{x:300,y:170,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    const track=mk('line',{x1:88,x2:512,y1:186,y2:186,stroke:'rgba(255,255,255,0.22)','stroke-width':4,'stroke-linecap':'round'});
+    const agent=mk('circle',{cx:88,cy:186,r:9.5,fill:'#fbbf24',stroke:'#0b0b0e','stroke-width':2});
+    const aLbl=mk('text',{x:300,y:170,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':10.8,'font-weight':600});
     L.append(track,agent,aLbl);
     const bars=[...$('#g-plot').querySelectorAll('rect')];
     runAcadAnim(t=>{
@@ -769,11 +751,81 @@ function syncAcadAnim(m){
       const k=Math.min(bars.length-1,Math.floor(u*bars.length));
       bars.forEach((b,i)=>b.setAttribute('opacity',i===k?'1':'0.62'));
     });
+  } else if(m=='sie'){
+    // CH 4: Pulsing 3-card SIE highlight + live synchronized curve tracer on exact (48..552, 264..486)
+    const cardHi=mk('rect',{x:44,y:164,width:164,height:74,rx:8,fill:'none',stroke:'#f5c36a','stroke-width':2.6});
+    const cur=mk('line',{x1:48,x2:48,y1:264,y2:486,stroke:'#f5c36a','stroke-width':2,'stroke-dasharray':'4 3'});
+    const dotG=mk('circle',{r:7,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.6});
+    const dotR=mk('circle',{r:6,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.5});
+    const tagBg=mk('rect',{x:54,y:266,width:146,height:22,rx:4,fill:'rgba(11,11,14,0.92)',stroke:'#4ade80'});
+    const tag=mk('text',{x:62,y:281,fill:'#4ade80','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    L.append(cardHi,cur,dotR,dotG,tagBg,tag);
+    const sim0=runGraySim(0,0,0.1,42,400,600,0);
+    const simLive=runGraySim(30*S.sie,3.0*S.sie,0.1,42,400,600,20*S.sie);
+    const mxI=Math.max(120,...sim0.inf,...simLive.inf);
+    runAcadAnim(t=>{
+      const ci=Math.floor(t*1.2)%3;
+      cardHi.setAttribute('x',String([44,218,392][ci]));
+      cardHi.setAttribute('stroke',['#7dd3fc','#4ade80','#f87171'][ci]);
+      const u=(t*0.20)%1, x=48+u*504, idx=Math.min(simLive.inf.length-1,Math.floor(u*(simLive.inf.length-1)));
+      const yg=486-Math.min(1,simLive.inf[idx]/mxI)*222;
+      const yr=486-Math.min(1,sim0.inf[idx]/mxI)*222;
+      cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
+      dotG.setAttribute('cx',x.toFixed(1)); dotG.setAttribute('cy',yg.toFixed(1));
+      dotR.setAttribute('cx',x.toFixed(1)); dotR.setAttribute('cy',yr.toFixed(1));
+      const tx=(x>395?x-152:x+8);
+      tagBg.setAttribute('x',tx.toFixed(1)); tag.setAttribute('x',(tx+8).toFixed(1));
+      tag.textContent=`t=${Math.round(u*400)} · I=${simLive.inf[idx]} (0%:${sim0.inf[idx]})`;
+    });
+  } else if(m=='sweep'){
+    // CH 5: Live triple-curve sweep tracer (I_c = 0, 30, 60 EU) + slope symmetry box highlight
+    const hiBox=mk('rect',{x:56,y:168,width:236,height:120,rx:7,fill:'none',stroke:'#f5c36a','stroke-width':2.2});
+    const cur=mk('line',{x1:48,x2:48,y1:318,y2:486,stroke:'#f5c36a','stroke-width':2,'stroke-dasharray':'4 3'});
+    const dZ=mk('circle',{r:5.8,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.4});
+    const dB=mk('circle',{r:6.5,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.5});
+    const dH=mk('circle',{r:5.8,fill:'#7dd3fc',stroke:'#0b0b0e','stroke-width':1.4});
+    const tagBg=mk('rect',{x:54,y:318,width:146,height:22,rx:4,fill:'rgba(11,11,14,0.92)',stroke:'#f5c36a'});
+    const tag=mk('text',{x:62,y:333,fill:'#f5c36a','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    L.append(hiBox,cur,dZ,dH,dB,tagBg,tag);
+    runAcadAnim(t=>{
+      const side=Math.floor(t*0.7)%2;
+      hiBox.setAttribute('x',side===0?'56':'306');
+      hiBox.setAttribute('stroke',side===0?'#f87171':'#4ade80');
+      const u=(t*0.20)%1, x=48+u*504, idx=Math.min(SIM_BASE.inf.length-1,Math.floor(u*(SIM_BASE.inf.length-1)));
+      cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
+      dZ.setAttribute('cx',x.toFixed(1)); dZ.setAttribute('cy',(486-Math.min(1,SIM_ZERO.inf[idx]/140)*168).toFixed(1));
+      dB.setAttribute('cx',x.toFixed(1)); dB.setAttribute('cy',(486-Math.min(1,SIM_BASE.inf[idx]/140)*168).toFixed(1));
+      dH.setAttribute('cx',x.toFixed(1)); dH.setAttribute('cy',(486-Math.min(1,SIM_HIGH.inf[idx]/140)*168).toFixed(1));
+      const tx=(x>395?x-152:x+8);
+      tagBg.setAttribute('x',tx.toFixed(1)); tag.setAttribute('x',(tx+8).toFixed(1));
+      tag.textContent=`t=${Math.round(u*400)} · I₀=${SIM_ZERO.inf[idx]} I₃₀=${SIM_BASE.inf[idx]}`;
+    });
   } else if(m=='empirical'){
     const bars=[...$('#g-plot').querySelectorAll('rect')];
     runAcadAnim(t=>{
       const k=Math.floor(t*1.6)%Math.max(1,bars.length);
       bars.forEach((b,i)=>b.setAttribute('opacity',i===k?'1':'0.62'));
+    });
+  } else if(m=='explore'){
+    // CH 9: Exact aligned dual-curve live ABM tracer on (64..552, 190..480)
+    const sim=runGraySim(S.ic,S.id,0.1,S.seed,400,600,20);
+    const mxI=Math.max(100,...sim.inf);
+    const cur=mk('line',{x1:64,x2:64,y1:190,y2:480,stroke:'#f5c36a','stroke-width':2,'stroke-dasharray':'4 3'});
+    const dotI=mk('circle',{r:7,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.8});
+    const dotId=mk('circle',{r:6.2,fill:'#d4953a',stroke:'#0b0b0e','stroke-width':1.6});
+    const tagBg=mk('rect',{x:72,y:194,width:170,height:24,rx:5,fill:'rgba(11,11,14,0.92)',stroke:'#4ade80'});
+    const tag=mk('text',{x:80,y:210,fill:'#4ade80','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    L.append(cur,dotId,dotI,tagBg,tag);
+    runAcadAnim(t=>{
+      const u=(t*0.18)%1, x=64+u*488, idx=Math.min(sim.inf.length-1,Math.floor(u*(sim.inf.length-1)));
+      const yI=480-Math.min(1,sim.inf[idx]/mxI)*290;
+      const yId=480-Math.min(1,sim.meanId[idx]/260)*290;
+      cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
+      dotI.setAttribute('cx',x.toFixed(1)); dotI.setAttribute('cy',yI.toFixed(1));
+      dotId.setAttribute('cx',x.toFixed(1)); dotId.setAttribute('cy',yId.toFixed(1));
+      const tx=(x>375?x-178:x+8);
+      tagBg.setAttribute('x',tx.toFixed(1)); tag.setAttribute('x',(tx+8).toFixed(1));
+      tag.textContent=`t=${Math.round(u*400)} · I=${sim.inf[idx]} · ID50=${sim.meanId[idx].toFixed(0)}`;
     });
   }
 }
