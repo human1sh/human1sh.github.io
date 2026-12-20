@@ -32,9 +32,9 @@ body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--san
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(11,11,14,.28) 0%,rgba(11,11,14,.42) 45%,rgba(11,11,14,.50) 100%),
+    linear-gradient(180deg,rgba(11,11,14,.62) 0%,rgba(11,11,14,.74) 45%,rgba(11,11,14,.82) 100%),
     url('../../images/projects/covers/cover-kinetic.jpg') center/cover no-repeat;
-  filter:brightness(1.28) saturate(1.14);
+  filter:brightness(.92) saturate(1.06);
 }
 header.hero,main,footer.cta{position:relative;z-index:1}
 section.block{position:relative;z-index:10}
@@ -124,6 +124,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 body:not(.tech) .te,body.tech .pl{display:none}
 
 .story-shell{position:relative}
+main#story{padding-bottom:140px}
 .story-pin{
   position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:2;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px;
