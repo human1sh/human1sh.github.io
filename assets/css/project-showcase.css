@@ -1607,7 +1607,9 @@ body.project-showcase .site-header .nav-actions {
 .bridge-card {
   max-width: 860px;
   margin-inline: auto;
-  background: rgba(17, 17, 20, 0.88);
+  background: rgba(14, 14, 18, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--line));
   border-radius: 16px;
   padding: clamp(28px, 4vw, 44px);
