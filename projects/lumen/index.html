@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN: Physics-Guided Urban Nightscape Cascade · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Hierarchical 460 m → 24 m → 4.8 m night-time lights super-resolution fusing VIIRS Black Marble with sovereign ISRO LISS-3 &amp; LISS-4 optics: 0.151% zero-shot flux error, 0.000013% Stage 2 error, 39.13× contrast.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;
+  --card:rgba(13,13,19,.88);
+  --ink:#f4f2ec;
+  --mute:#b2b0ba;
+  --line:rgba(255,255,255,.14);
+  --water:#7dd3fc;
+  --act:#4ade80;
+  --par:#fbbf24;
+  --dry:#f87171;
+  --box:#d4953a;
+  --stage:rgba(13,13,19,.86);
+  --serif:"STIX Two Text",Georgia,serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,11,14,.42) 0%,rgba(11,11,14,.58) 45%,rgba(11,11,14,.68) 100%),
+    url('../../images/projects/covers/cover-lumen.jpg') center/cover no-repeat;
+  filter:brightness(1.1) saturate(1.1);
+}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
+h3{font-size:1.18rem}
+p{margin:.5em 0;max-width:62ch}
+a{color:var(--box);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;border-radius:4px;font-size:.86em;color:var(--ink)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--water),var(--box));z-index:40}
+.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 22px;background:rgba(11,11,14,.84);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.topnav a.back,.topnav a.gh{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;
+  font-family:var(--mono);font-size:11.5px;padding:5px 13px;border-radius:999px;
+}
+.topnav a.back{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.topnav a.back:hover{border-color:var(--box);color:var(--box)}
+.topnav a.gh{background:var(--box);color:#0b0b0e;font-weight:600}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--water);
+  border:1px solid rgba(125,211,252,.4);background:rgba(125,211,252,.08);
+  padding:4px 12px;border-radius:999px;margin-bottom:14px;
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;text-align:center;
+}
+header.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%);
+}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(10px);transition:opacity 1050ms cubic-bezier(.22,1,.36,1),transform 1050ms cubic-bezier(.22,1,.36,1)}
+header.hero .wrap.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){header.hero .wrap{opacity:1;transform:none;transition:none}}
+header.hero h1{font-size:clamp(3.3rem,7.4vw,5.6rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#f5c36a;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.lead{font-size:1.15rem;color:rgba(244,242,236,.95);line-height:1.56;max-width:66ch;margin:0 auto;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero-brief{
+  width:min(920px,100%);margin:26px auto 0;padding:16px 20px;border-radius:10px;
+  background:rgba(11,11,14,.62);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;text-align:left;
+}
+.hero-brief div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
+.hero-brief div strong{display:block;font-size:.96rem;font-weight:600;color:var(--ink);line-height:1.35}
+.hero-origin{margin:15px auto 0;font-family:var(--mono);font-size:.82rem;color:rgba(244,242,236,.85);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-scroll{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:.76rem;color:var(--mute);text-decoration:none}
+.hero-scroll:hover{color:var(--box)}
+@media(max-width:720px){.hero-brief{grid-template-columns:1fr;text-align:center}}
+.hero-controls{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
+.tog{margin:0;font-size:.94rem;color:var(--mute);display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.tog button{padding:.42rem 1.05rem;font-size:.92rem;margin:0}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.9rem;text-decoration:none;background:var(--box);border:1px solid var(--box);color:#0b0b0e;font-weight:600}
+button,.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:999px;padding:.32rem .95rem;margin:.15rem .25rem .15rem 0;transition:border-color 160ms,background 160ms,color 160ms}
+button:hover,.chip:hover{border-color:var(--box)}
+button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+
+main#story{position:relative;max-width:1180px;margin:0 auto;padding:0 22px 110px}
+.story-shell{position:relative}
+.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.sentinels{position:relative;z-index:1;margin-top:calc(-100vh + 80px);pointer-events:none}
+.sentinel{height:68vh;scroll-margin-top:72px}
+.sentinel:last-child{height:100vh}
+
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.pipe-strip{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.pipe-pill{font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.02);margin:0;cursor:pointer;white-space:nowrap}
+.pipe-pill.on{border-color:var(--box);color:#0b0b0e;background:var(--box);font-weight:600}
+.stage svg{width:100%;height:100%;flex:1;min-height:0;display:block}
+#ro{font-family:var(--mono);font-size:.8rem;color:var(--mute);padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.deck{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.deck-body{flex:1;min-height:0;overflow-y:auto;padding:1.05rem 1.45rem;scrollbar-width:thin;display:flex;flex-direction:column}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.58rem 1.45rem;border-top:1px solid var(--line);background:rgba(13,13,19,.95);height:60px;flex:0 0 60px}
+.deck-nav button{margin:0;padding:.34rem 1.02rem;font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+.deck-nav button:disabled{opacity:.35;cursor:not-allowed}
+.deck-pos{font-family:var(--mono);font-size:.8rem;color:var(--mute);letter-spacing:.04em}
+
+.step{display:none;flex-direction:column;min-height:100%;animation:stepIn .35s ease}
+.step.on{display:flex}
+@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step small{font-family:var(--mono);font-size:.76rem;color:var(--water);letter-spacing:.08em;text-transform:uppercase}
+.stage-chip{display:inline-block;align-self:flex-start;margin:.28rem 0 0;font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid rgba(212,149,58,.4);color:var(--box);background:rgba(212,149,58,.08)}
+.step h2{margin:.28rem 0 .45rem;font-size:clamp(1.48rem,2.3vw,1.88rem)}
+.step p{color:rgba(244,242,236,.92);line-height:1.5;font-size:.98rem;margin:.35rem 0}
+.step p.te{display:none}
+body.tech .step p.pl{display:none}
+body.tech .step p.te{display:block}
+.ch-points{list-style:none;margin:.55rem 0;padding:0;display:grid;gap:.38rem}
+.ch-points li{font-size:.9rem;line-height:1.38;color:rgba(244,242,236,.88);padding-left:.85rem;border-left:2px solid rgba(125,211,252,.45)}
+.jargon{margin:.55rem 0;padding:.5rem .8rem;border-radius:8px;border-left:3px solid var(--box);background:rgba(212,149,58,.07);font-size:.85rem;line-height:1.38;color:rgba(244,242,236,.88)}
+.jargon b{color:var(--box);font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px}
+.team{margin-top:auto;padding-top:.55rem;border-top:1px dashed var(--line);font-size:.84rem;color:var(--mute);line-height:1.38}
+.team b{color:var(--water);font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.snap-row{display:flex;align-items:center;gap:12px;margin:.55rem 0 .35rem;flex-wrap:wrap}
+.snap-row label{flex:1 1 210px;min-width:0;display:block;font-family:var(--mono);font-size:.84rem;color:var(--mute)}
+.snap-row button{margin:0;flex:0 0 auto;padding:.34rem .95rem;font-size:.84rem;font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--box);margin-top:.2rem;cursor:pointer}
+#chips{margin-top:.45rem;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
+.chip{font-family:var(--mono);font-size:.78rem;padding:.24rem .68rem;margin:0}
+#drawer{margin-top:.4rem;font-size:.86rem;line-height:1.38;color:var(--mute)}
+
+section.block{padding:24px 22px 28px;min-height:calc(100vh - 64px);scroll-margin-top:64px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.10);position:relative;max-width:1180px;margin:0 auto}
+#gallery-s{padding-bottom:84px}
+.sec-foot{position:absolute;right:calc(22px + 1.65rem);bottom:24px;margin:0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:.65rem}
+.sec-head h2{font-size:clamp(1.6rem,2.6vw,2.15rem);text-shadow:0 2px 18px rgba(0,0,0,.88);margin:0}
+.sec-nav{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sec-btn{display:inline-flex;align-items:center;gap:6px;padding:.38rem 1rem;border-radius:999px;font-family:var(--mono);font-size:.8rem;text-decoration:none;border:1px solid var(--line);background:rgba(11,11,14,.72);color:var(--ink);backdrop-filter:blur(8px)}
+.sec-btn:hover{border-color:var(--box);color:var(--box);text-decoration:none}
+.sec-btn.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1.25rem;margin-top:.35rem}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.95rem 1.2rem;backdrop-filter:blur(10px);box-shadow:0 12px 28px rgba(0,0,0,.38);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+figcaption{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-bottom:.55rem;color:var(--ink);line-height:1.25}
+figure svg{width:100%;height:auto;max-height:122px;display:block}
+figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;max-width:100%;word-wrap:break-word;overflow-wrap:anywhere}
+.bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.in .bar,.in .sk{transform:scaleX(1)}
+.sk{display:flex;height:24px;border-radius:5px;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.lg{display:flex;flex-wrap:wrap;gap:.35rem 1.05rem;font-family:var(--mono);font-size:.8rem;margin-top:.55rem;color:rgba(244,242,236,.88)}
+.lg span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.lg i{display:inline-block;width:.68rem;height:.68rem;border-radius:2px}
+.big{font:600 2.3rem var(--serif);color:var(--box);line-height:1.1;margin:.15rem 0}
+
+.kpi-band{margin-top:1.1rem;padding:1rem 1.35rem;border-radius:10px;background:linear-gradient(155deg,rgba(125,211,252,.14) 0%,rgba(13,13,19,.9) 65%);border:1px solid rgba(125,211,252,.36);backdrop-filter:blur(10px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem 1.2rem}
+.kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:6px 8px;margin:-6px -8px}
+.kpi-band .kpi-item b{font:600 clamp(1.5rem,2.3vw,1.95rem) var(--serif);display:block;color:var(--water);line-height:1.06}
+.kpi-band .kpi-item span{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-top:.18rem}
+.kpi-band .kpi-item small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mute);margin-top:.12rem;line-height:1.3}
+@media(max-width:980px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dual-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:.55rem}
+@media(max-width:760px){.dual-wrap{grid-template-columns:1fr}}
+.dual-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;backdrop-filter:blur(10px)}
+.dual-box ul{margin:.35rem 0 0;padding-left:18px;color:rgba(244,242,236,.88);font-size:.93rem;line-height:1.45}
+.pill-c{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--water);border:1px solid rgba(125,211,252,.45);text-transform:uppercase;margin-left:6px}
+.pill-d{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--box);border:1px solid rgba(212,149,58,.5);text-transform:uppercase;margin-left:6px}
+.team-subhead{font-size:clamp(1.25rem,2vw,1.55rem);text-shadow:0 2px 18px rgba(0,0,0,.88);margin:1.1rem 0 .45rem}
+.hire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media(max-width:980px){.hire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hire div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--water);border-radius:10px;padding:.9rem 1.05rem;backdrop-filter:blur(10px)}
+.hire p{color:rgba(244,242,236,.84);font-size:.88rem;line-height:1.42;margin:0}
+.cta-row{margin-top:1.05rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.95rem 1.35rem;backdrop-filter:blur(10px)}
+.cta-row h2{margin:0;font-size:clamp(1.2rem,2vw,1.55rem)}
+.cta-links{display:flex;flex-wrap:wrap;gap:9px}
+.cta-links a{display:inline-flex;align-items:center;padding:7px 15px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.88rem;text-decoration:none}
+.cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e}
+@media(max-width:860px){.story-pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;height:calc(100vh - 72px)}.sec-foot{position:static;margin-top:1rem}#gallery-s{padding-bottom:28px}}
+</style>
+</head>
+<body>
+
+<div id="bar" aria-hidden="true"></div>
+<nav class="topnav" aria-label="Page navigation">
+  <a class="back" href="../../#projects">&larr; All projects</a>
+  <a class="gh" href="https://github.com/human1sh/LUMEN" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Civil &middot; Urban Nightscape EO &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
+    <h1>LUMEN</h1>
+    <p class="hero-hook">Sharpening Blurry Night-Time Lights 100&times; Without Losing a Single Photon</p>
+    <p class="lead" id="p-lead"></p>
+    <div class="hero-brief">
+      <div><span>Cascade</span><strong>VIIRS (460&nbsp;m) &rarr; ISRO LISS-3 (24&nbsp;m) &rarr; ISRO LISS-4 (4.8&nbsp;m)</strong></div>
+      <div><span>Generalization</span><strong>3 Training Cities + 2 Zero-Shot Test Cities (India)</strong></div>
+      <div><span>Edge Runtime</span><strong>222K-param U-Net &middot; ONNX FP32 (30.4&nbsp;ms, 0.000% drift)</strong></div>
+    </div>
+    <p class="hero-origin">30 pytest passed &middot; Exact 5&times;5 block flux conservation &middot; NetworkX + QField export</p>
+    <div class="hero-controls">
+      <div class="tog"><span>Read:</span><button id="m-plain" class="on" type="button">Plain English</button><button id="m-tech" type="button">Technical</button></div>
+      <nav class="hero-hooks"><a class="prim" href="#story">Interactive story &darr;</a></nav>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="stage">
+        <div class="pipe-strip" id="pipe-strip"></div>
+        <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive LUMEN night-time light cascade animation"></svg>
+        <div id="ro"><span id="ro-left">VIIRS Black Marble + ISRO LISS-3/LISS-4</span><span id="ro-right">30 pytest passed · 0.151% flux error</span></div>
+      </div>
+      <aside class="deck">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav"><button id="btn-prev" type="button" disabled>&larr; Prev</button><span class="deck-pos" id="deck-pos">1 / 9</span><button id="btn-next" type="button">Next &rarr;</button></div>
+      </aside>
+    </div>
+    <div class="sentinels" id="sentinels"></div>
+  </div>
+</main>
+
+<section class="block" id="gallery-s">
+  <div class="sec-head"><h2>The results in figures</h2></div>
+  <div class="gal" id="gal"></div>
+  <div class="kpi-band" id="stats"></div>
+  <div class="sec-nav sec-foot">
+    <a class="sec-btn" href="#sent-7">&larr; Transfer explorer &uarr;</a>
+    <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+  </div>
+</section>
+
+<section class="block" id="dual-use">
+  <div class="sec-head"><h2>Dual-use &amp; honest limitations</h2><div class="sec-nav"><a class="sec-btn" href="#gallery-s">&larr; Figures &uarr;</a><a class="sec-btn" href="#">Top &uarr;</a></div></div>
+  <div class="dual-wrap">
+    <div class="dual-box">
+      <h3>Same engine, two uses <span class="pill-c">Civil</span><span class="pill-d">Defence</span></h3>
+      <ul>
+        <li><strong style="color:var(--water)">Urban Lighting &amp; Safety:</strong> Maps dark arterial corridors down to <code>4.8 m</code> (<code>39.13×</code> road contrast) and prioritizes <code>6,755</code> Critical/High segments for field audit with QField exports.</li>
+        <li><strong style="color:var(--box)">Power-Outage &amp; Activity ISR:</strong> Flux-conserving night-light disaggregation tracks disaster blackouts, border infrastructure growth, and night-time industrial activity without hallucinating radiance over water.</li>
+      </ul>
+    </div>
+    <div class="dual-box">
+      <h3>What remains open</h3>
+      <ul>
+        <li><strong>No orbital 24 m / 4.8 m NTL truth:</strong> Validated via Wald’s Protocol (<code>26.86 dB</code> PSNR), zero-shot transfer across unseen cities, and public road/safety layers.</li>
+        <li><strong>Field lux calibration:</strong> Ground-truth pole luxmeter validation and Stage 3 (<code>1.2 m</code> Cartosat-3) await higher-resolution city deliveries.</li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="team-subhead">What a team gets from this work</h2>
+  <div class="hire" id="hire"></div>
+  <footer class="cta-row"><h2 id="ask"></h2><div class="cta-links" id="links"></div></footer>
+</section>
+
+<script>
+const PROJECT = {
+  lead: 'Public night-time satellite maps are 460 m blurry blobs — far too coarse to see which streets are dark. LUMEN fuses NASA VIIRS Black Marble with sovereign ISRO LISS-3 (24 m) and LISS-4 (5 m) imagery to sharpen city lighting nearly 100× while strictly conserving total light energy.',
+  stats: [
+    [0.151, 3, '%', 'Zero-shot flux error', 'Imbalance-aware multi-city test ↗', '#sent-5'],
+    [0.899, 3, '', 'Built-up AUC (OOD)', 'Up from 0.719 baseline ↗', '#sent-5'],
+    [0.000013, 6, '%', 'Stage 2 flux error', 'Exact 5×5 block conservation ↗', '#sent-6'],
+    [39.13, 2, '×', 'Road / park contrast', '134,223 canopy px protected ↗', '#sent-6'],
+    [30.38, 2, ' ms', 'ONNX FP32 latency', '1.58× vs PyTorch · 0.000% drift ↗', '#sent-8']
+  ],
+  chapters: [
+    { m: 'scale', stage: 'Problem', stagetech: '460m → 4.8m', h: 'The 100× resolution gap',
+      plain: 'VIIRS sees an entire neighborhood as one single glowing pixel. To tell lit highways from dark residential lanes, we need to break each 460 m block into 4.8 m street pixels without inventing fake light.',
+      tech: 'Hierarchical 2-stage cascade downscales ~460 m VIIRS Black Marble (area-weighted 384 m UTM) to 24 m via ISRO LISS-3 BOA, then 24 m → 4.8 m via ISRO LISS-4 MX + OSM road geometry.',
+      points: [['Physical rule', 'Sharpening without conserving total radiance breaks the satellite measurement.'], ['Sovereign optics', 'Uses ISRO ResourceSat-2A LISS-3 (24 m) and LISS-4 (5 m).']],
+      jargon: ['Why conservation matters', 'Standard super-resolution GANs hallucinate bright spots. LUMEN locks block radiance inside the forward PSF operator so city energy budgets stay exact.'],
+      team: 'Transfers astronomy flux-conservation rigor directly into urban EO.' },
+    { m: 'psf', stage: 'Stage 1', stagetech: '222K Dual-Branch', h: 'Physics-guided 24 m U-Net',
+      plain: 'A tiny dual-branch network learns how daytime roads and buildings carry nighttime light, while a forward camera-blur check guarantees the sharpened map sums back to the exact original VIIRS image.',
+      tech: '222,158-param DualBranchPhysicsUNet with differentiable Gaussian PSF + AvgPool_16 forward operator, convex SWIR MNDWI water & NDVI vegetation suppression, and imbalance-aware tail weighting.',
+      points: [['Held-out 24 m', '0.34% block flux error · 92.4% water suppression · 12.75× urban contrast.'], ['Wald 4× GT', '26.86 dB PSNR and 0.839 SSIM vs 24.31 dB / 0.718 bicubic.']],
+      jargon: ['MNDWI water gate', 'Shortwave infrared cleanly separates dark lakes and rivers from built-up concrete, stopping neural nets from spilling glow onto water.'],
+      team: 'Pairs lightweight 222K-param architecture with exact forward imaging physics.' },
+    { m: 'mask', stage: 'Masks', stagetech: 'Water & Veg↓', h: 'Keeping lakes & parks dark',
+      plain: 'Naive upsampling smears bright street glow straight across lakes and parks. Physical water and vegetation masks force radiance strictly back onto emitting roads and buildings.',
+      tech: 'Convex SWIR MNDWI (>0) suppresses 92.4%–98.0% of water leakage and NDVI (>0.55) suppresses 53.8% of vegetation leakage, outperforming bicubic (0.0%) and optical-index disaggregation (80.5%).',
+      points: [['98.0% water↓', 'Zero-shot unseen city A reaches 98.0% water suppression at 0.254% flux error.'], ['Zero hallucination', 'Non-emitting parks stay dark (9.27 mean vs 362.86 road mean).']],
+      jargon: ['SWIR optical physics', 'Water absorbs shortwave infrared strongly, making MNDWI far cleaner than visible bands for urban water suppression.'],
+      team: 'Embeds spectral domain constraints instead of hoping MSE loss learns dark water.' },
+    { m: 'split', stage: 'Split', stagetech: '12.29 km Blocks', h: 'Leak-free multi-city validation',
+      plain: 'Adjacent tiles share the same glow. Splitting cities into huge 12.29 km macro-blocks — and testing on two completely unseen cities — guarantees honest generalization numbers.',
+      tech: '86 held-out 24 m test tiles across 24 disjoint 12.29 km macro-blocks plus 28 Wald Protocol patches, evaluated zero-shot on two unseen Indian cities.',
+      points: [['3 train cities', 'Trained on diverse Indian urban fabrics before zero-shot city transfer.'], ['2 unseen tests', 'Zero-shot flux error stays below 0.29% on both unseen cities.']],
+      jargon: ['Spatial macro-blocks', 'Holding out whole 12 km districts prevents neighboring bright pixels from leaking easy answers into the test set.'],
+      team: 'Enforces strict spatial hygiene across multi-city EO benchmarks.' },
+    { m: 'ood', stage: 'Zero-Shot', stagetech: '0.719 → 0.899 AUC', h: 'Imbalance-aware multi-city leap',
+      plain: 'A model trained on one dense city under-predicts dim suburban corridors elsewhere. Balancing the training tail jumped unseen-city built-up detection from 0.719 to 0.899 AUC.',
+      tech: 'Multi-city fine-tuning with WeightedRandomSampler + w_tail_imbalance cut zero-shot flux error from 0.285% → 0.151% and boosted built-up AUC from 0.719 → 0.899 (94.45% water suppression).',
+      points: [['0.151% error', 'Nearly halves zero-shot radiance error on an unseen Indian city.'], ['0.899 AUC', '+0.180 gain over the single-city baseline.']],
+      jargon: ['Tail imbalance', 'Bright city cores dominate MSE loss. Re-weighting dim outer lanes lets the model see secondary streets accurately.'],
+      team: 'Diagnoses real distribution shifts and fixes them cleanly with data weighting.' },
+    { m: 'stage2', stage: 'Stage 2', stagetech: '4.8 m Exact 5×5', h: 'Stage 2: 4.8 m canopy-safe fusion',
+      plain: 'Tree-lined avenues look green from orbit, fooling vegetation masks into turning real roads pitch dark. A canopy-occlusion guard protects 134,223 road pixels while locking exact 5×5 flux.',
+      tech: '5040×4880 @ 4.8 m fusion combining ISRO LISS-4 (5 m NIR texture + NDVI), inherited MNDWI, and 33,873 OSM road segments: 0.000013% block flux error and 39.13× road/non-emit contrast.',
+      points: [['134,223 px saved', 'Avenue-tree overhang (NDVI > 0.45) stays protected from false suppression.'], ['0.000013% err', 'Exact mathematical 5×5 block conservation against Stage 1.']],
+      jargon: ['Canopy occlusion guard', 'Urban trees hide asphalt from optical bands. Intersecting road centerlines prevents vegetation masks from erasing lit avenues.'],
+      team: 'Spots subtle physical edge cases in real-world street-level satellite fusion.' },
+    { m: 'graph', stage: 'Criticality', stagetech: 'NetworkX + QField', h: 'Turning pixels into street priorities',
+      plain: 'Raw heatmaps do not tell crews where to install solar streetlights first. NetworkX graph analysis ranks every dark street by traffic flow, junctions, and safety risk for mobile field export.',
+      tech: 'Graph-theoretic betweenness centrality + junction degree + road class across 33,873 segments (218 corridors) flags 912 Critical + 5,843 High segments exported to QField GeoPackage.',
+      points: [['6,755 targets', 'Actionable Critical/High street segments ready for field inspection.'], ['Canopy audit', 'Flags 869 corridors with >= 30% avenue tree overhang.']],
+      jargon: ['Betweenness centrality', 'Measures which dark road segments carry the most shortest-path city traffic — prioritizing high-impact lighting upgrades.'],
+      team: 'Closes the full loop from satellite radiance to field-ready GIS work orders.' },
+    { m: 'transfer', snap: 1, stage: 'Transfer', stagetech: 'Unseen Cities', h: 'Interactive check: city transfer',
+      plain: 'Toggle between the two unseen zero-shot test cities to inspect how flux conservation, water suppression, and built-up AUC hold up without any local retraining.',
+      tech: 'Zero-shot Stage 1 metrics: Unseen City A (0.254% flux err, 98.0% water↓, 11.05× contrast, 0.820 AUC) vs Unseen City B imbalance-aware (0.151% flux err, 94.45% water↓, 8.42× contrast, 0.899 AUC).',
+      points: [['Sub-0.3% error', 'Both unseen cities preserve total VIIRS radiance within 0.29%.'], ['High water cut', '94.45%–98.0% water leakage suppressed zero-shot.']],
+      jargon: ['Zero-shot transfer', 'Evaluating on cities completely absent from training tests real deployment robustness across different urban geometries.'],
+      team: 'Proves generalization honestly across multiple distinct Indian cities.' },
+    { m: 'onnx', stage: 'Edge ONNX', stagetech: '30.4 ms CPU', h: 'Fast CPU ONNX deployment',
+      plain: 'The compact 222K-parameter model exports cleanly to ONNX Runtime on a regular laptop CPU — running 1.58× faster than PyTorch with 0.000% flux drift.',
+      tech: 'Intel i5-1035G1 benchmark (256×256 @ 24 m): PyTorch FP32 48.11 ms (926.6 KB) → ONNX FP32 30.38 ms (1.58×, 883.7 KB, 0.000% flux drift) → INT8 48.98 ms (290.2 KB, 3.2× smaller, 0.028% drift).',
+      points: [['0.000% drift', 'FP32 selected for exact speed + zero radiometric loss.'], ['3.2× smaller', 'Dynamic INT8 shrinks artifact size to 290.2 KB.']],
+      jargon: ['Hardware-honest benchmarking', 'Measuring real CPU latency shows INT8 is smaller but slightly slower on AVX-only i5 CPUs — so FP32 wins on throughput.'],
+      team: 'Benchmarks real hardware instead of blindly assuming INT8 is always faster.' }
+  ],
+  charts: [
+    { t: '1. Stage 1 Held-Out Water Leakage Cut (%)', k: 'bar', rows: [
+      ['Bicubic Upsampling', 0.5, '#f87171', '0.0%'],
+      ['Optical-Index Disagg.', 80.5, '#fbbf24', '80.5%'],
+      ['LUMEN Physics U-Net', 92.4, '#4ade80', '92.4%']
+    ], n: 'SWIR MNDWI > 0 water suppression across 86 held-out 24 m test tiles.' },
+    { t: '2. Zero-Shot Built-Up AUC (Unseen City B)', k: 'bar', rows: [
+      ['1-City Baseline (24 m)', 0.719, '#fbbf24', '0.719'],
+      ['Imbalance-Aware Multi-City', 0.899, '#4ade80', '0.899']
+    ], n: 'Flux error also dropped 0.285% → 0.151% with 94.45% water suppression.' },
+    { t: '3. Wald Protocol 4× Ground-Truth PSNR (dB)', k: 'bar', rows: [
+      ['Optical-Index Disagg.', 19.58, '#f87171', '19.58 dB'],
+      ['Bicubic Upsampling', 24.31, '#fbbf24', '24.31 dB'],
+      ['LUMEN Physics U-Net', 26.86, '#4ade80', '26.86 dB']
+    ], n: '28 held-out Wald patches · SSIM 0.839 vs 0.718 (bicubic).' },
+    { t: '4. ONNX CPU Latency (256×256 @ 24 m)', k: 'bar', rows: [
+      ['ONNX Dynamic INT8 (290 KB)', 48.98, '#fbbf24', '48.98 ms'],
+      ['PyTorch FP32 (927 KB)', 48.11, '#7dd3fc', '48.11 ms'],
+      ['ONNX FP32 (1.58× faster)', 30.38, '#4ade80', '30.38 ms']
+    ], n: 'Intel i5-1035G1 · FP32 achieves 0.000% relative flux drift.' },
+    { t: '5. Street Criticality Segments (33,873 total)', k: 'stack', total: 33873, rows: [
+      ['Critical', 912, '#f87171'],
+      ['High', 5843, '#fbbf24'],
+      ['Standard', 27118, '#7dd3fc']
+    ], n: 'NetworkX betweenness + junctions exported to QField mobile GIS.' },
+    { t: '6. Stage 2 Block Flux Error (4.8 m)', k: 'big', val: '0.000013%', sub: 'Exact 5×5 radiance conservation · 39.13× road/non-emit contrast', n: '134,223 canopy-occluded road pixels protected from false suppression.' }
+  ],
+  hire: [
+    ['Radiometric physics', '0.151% zero-shot Stage 1 flux error and 0.000013% Stage 2 block conservation.'],
+    ['OOD city transfer', 'Generalizes to 2 unseen Indian cities with 94.5%–98.0% water suppression.'],
+    ['Systems & GIS loop', '30 pytest tests, CI, ONNX benchmarking, NetworkX ranking, and QField export.'],
+    ['Edge-case judgment', 'Protects 134,223 avenue-canopy road pixels from naive vegetation masking.']
+  ],
+  ask: 'Need flux-conserving EO super-resolution or urban nightscape pipelines?',
+  links: [['Email Himanshu', 'mailto:himanshubhisikar@gmail.com', true], ['LUMEN on GitHub ↗', 'https://github.com/human1sh/LUMEN', false], ['All projects', '../../#projects', false]]
+};
+
+const CITIES = [
+  { name: 'Unseen City A (1-City)', flux: '0.254%', water: '98.0%', contrast: '11.05×', auc: '0.820' },
+  { name: 'Unseen City B (Multi-City)', flux: '0.151%', water: '94.45%', contrast: '8.42×', auc: '0.899' }
+];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+let cur = 0, cityIdx = 1, animRaf = 0, animT0 = 0, animUpdate = null;
+const svg = $('#svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btnPrev = $('#btn-prev'), btnNext = $('#btn-next'), pipeStrip = $('#pipe-strip');
+function stopAnim(){ if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;} animUpdate=null; }
+function startAnim(fn){ stopAnim(); animUpdate=fn; animT0=performance.now(); const lp=n=>{if(animUpdate)animUpdate((n-animT0)*0.001); if(!RM)animRaf=requestAnimationFrame(lp);}; fn(0); if(!RM)animRaf=requestAnimationFrame(lp); }
+function buildPipe(){ pipeStrip.innerHTML=''; PROJECT.chapters.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pipe-pill'+(i===cur?' on':''); b.textContent=(i+1)+'. '+c.stage; b.onclick=()=>jumpChapter(i,true); pipeStrip.appendChild(b); }); }
+function drawHud(t,l1,l2,l3,st='#7dd3fc'){ const g=mk('g',{id:'stage-hud'}); g.appendChild(mk('rect',{x:342,y:14,width:240,height:84,rx:8,fill:'rgba(11,11,14,0.92)',stroke:st,'stroke-width':1.4})); g.appendChild(mk('text',{x:356,y:34,fill:st,'font-family':'var(--mono)','font-size':11,'font-weight':600})).textContent=t; g.appendChild(mk('text',{x:356,y:53,fill:'#f4f2ec','font-family':'var(--mono)','font-size':10.5})).textContent=l1; g.appendChild(mk('text',{x:356,y:70,fill:'#b2b0ba','font-family':'var(--mono)','font-size':10})).textContent=l2; g.appendChild(mk('text',{x:356,y:86,fill:'#b2b0ba','font-family':'var(--mono)','font-size':10})).textContent=l3; svg.appendChild(g); }
+
+function drawStage(){
+  stopAnim(); svg.innerHTML=''; const m=PROJECT.chapters[cur].m;
+  for(let y=140;y<=500;y+=60) svg.appendChild(mk('line',{x1:30,y1:y,x2:570,y2:y,stroke:'rgba(255,255,255,0.045)'}));
+  if(m==='scale'||m==='psf'){
+    drawHud(m==='scale'?'1 · 100× CASCADE':'2 · PSF FORWARD CHECK','VIIRS: 460 m blob','Stage 1: 24 m LISS-3','Stage 2: 4.8 m LISS-4','#d4953a');
+    const boxes=[[55,220,130,130,'#fbbf24','460 m','VIIRS'],[235,220,130,130,'#7dd3fc','24 m','LISS-3'],[415,220,130,130,'#4ade80','4.8 m','LISS-4']];
+    const rects=boxes.map(([x,y,w,h,c,t1,t2])=>{ const r=mk('rect',{x,y,width:w,height:h,rx:8,fill:'rgba(255,255,255,0.04)',stroke:c,'stroke-width':1.8}); svg.append(r); svg.appendChild(mk('text',{x:x+w/2,y:y+h/2-4,'text-anchor':'middle',fill:c,'font-family':'var(--mono)','font-size':16,'font-weight':600})).textContent=t1; svg.appendChild(mk('text',{x:x+w/2,y:y+h/2+18,'text-anchor':'middle',fill:'#f4f2ec','font-family':'var(--mono)','font-size':11})).textContent=t2; return r; });
+    svg.appendChild(mk('text',{x:300,y:410,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12})).textContent='Flux Error: 0.34% (Stage 1) → 0.000013% (Stage 2)';
+    startAnim(t=>{ const k=Math.floor(t*1.2)%3; rects.forEach((r,i)=>r.setAttribute('opacity',i===k?'1':'0.48')); });
+  } else if(m==='mask'){
+    drawHud('3 · MNDWI & NDVI MASK','Water cut: 92.4%–98.0%','Veg cut: 53.8%','Non-emit mean: 9.27','#7dd3fc');
+    svg.appendChild(mk('rect',{x:65,y:190,width:210,height:210,rx:8,fill:'rgba(14,116,144,0.35)',stroke:'#7dd3fc','stroke-width':1.6}));
+    svg.appendChild(mk('text',{x:170,y:300,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':13,'font-weight':600})).textContent='WATER (DARK)';
+    svg.appendChild(mk('rect',{x:325,y:190,width:210,height:210,rx:8,fill:'rgba(212,149,58,0.18)',stroke:'#d4953a','stroke-width':1.6}));
+    svg.appendChild(mk('text',{x:430,y:300,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':13,'font-weight':600})).textContent='ROADS (LIT 39×)';
+    const wipe=mk('line',{x1:65,x2:65,y1:180,y2:410,stroke:'#4ade80','stroke-width':2.2}); svg.append(wipe);
+    startAnim(t=>{ const x=65+((t*0.35)%1)*470; wipe.setAttribute('x1',x.toFixed(1)); wipe.setAttribute('x2',x.toFixed(1)); });
+  } else if(m==='split'){
+    drawHud('4 · 12.29 KM BLOCKS','86 held-out 24 m tiles','24 disjoint blocks','Zero pixel leakage','#7dd3fc');
+    const cells=[]; for(let r=0;r<4;r++) for(let c=0;c<4;c++){ const col=(r+c)%4===0?'#4ade80':(r+c)%4===1?'#fbbf24':'#7dd3fc'; const rc=mk('rect',{x:118+c*92,y:150+r*74,width:80,height:64,rx:6,fill:col,opacity:0.4}); svg.append(rc); cells.push(rc); }
+    startAnim(t=>{ const k=Math.floor(t*5)%cells.length; cells.forEach((rc,i)=>rc.setAttribute('opacity',i===k?'1':i<k?'0.78':'0.3')); });
+  } else if(m==='ood'||m==='transfer'){
+    const c=CITIES[cityIdx]; drawHud(m==='ood'?'5 · MULTI-CITY LEAP':'8 · ZERO-SHOT CHECK',c.name,'Flux err: '+c.flux,'Built-up AUC: '+c.auc,'#4ade80');
+    const rows=[['1-City Baseline',0.719,'#fbbf24'],['Imbalance-Aware',0.899,'#4ade80']];
+    const bars=rows.map(([lb,v,col],i)=>{ const y=210+i*90; svg.appendChild(mk('text',{x:65,y:y-12,fill:'#f4f2ec','font-family':'var(--mono)','font-size':13})).textContent=lb; svg.appendChild(mk('rect',{x:65,y,width:420,height:32,rx:6,fill:'rgba(255,255,255,0.06)'})); const b=mk('rect',{x:65,y,width:Math.round(420*v),height:32,rx:6,fill:col}); svg.append(b); svg.appendChild(mk('text',{x:495,y:y+22,fill:col,'font-family':'var(--mono)','font-size':13,'font-weight':600})).textContent=v.toFixed(3); return b; });
+    svg.appendChild(mk('text',{x:300,y:420,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':12})).textContent=`${c.name}: water↓ ${c.water} · contrast ${c.contrast}`;
+    startAnim(t=>{ bars.forEach((b,i)=>b.setAttribute('opacity',(0.72+0.28*Math.sin(t*2.4+i)).toFixed(2))); });
+  } else if(m==='stage2'||m==='graph'){
+    drawHud(m==='stage2'?'6 · CANOPY GUARD 4.8 m':'7 · NETWORKX PRIORITY','134,223 px saved','33,873 road segments','6,755 Critical/High','#d4953a');
+    svg.appendChild(mk('line',{x1:70,y1:300,x2:530,y2:300,stroke:'#f5c36a','stroke-width':16,opacity:0.4}));
+    const pts=[[140,300],[240,300],[350,300],[460,300]];
+    const trees=pts.map(([cx,cy])=>{ const g=mk('circle',{cx,cy,r:28,fill:'rgba(74,222,128,0.22)',stroke:'#4ade80','stroke-width':1.8}); svg.append(g); return g; });
+    svg.appendChild(mk('text',{x:300,y:410,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent='912 Critical · 5,843 High · 869 canopy corridors';
+    startAnim(t=>{ trees.forEach((tr,i)=>tr.setAttribute('r',(24+6*Math.sin(t*2.2+i)).toFixed(1))); });
+  } else {
+    drawHud('9 · ONNX CPU BENCH','FP32: 30.38 ms (1.58×)','PyTorch: 48.11 ms','INT8: 48.98 ms (290 KB)','#4ade80');
+    const py=mk('rect',{x:185,y:215,width:0,height:24,rx:5,fill:'#7dd3fc'});
+    const ox=mk('rect',{x:185,y:275,width:0,height:24,rx:5,fill:'#4ade80'});
+    svg.appendChild(mk('text',{x:55,y:232,fill:'#f4f2ec','font-family':'var(--mono)','font-size':12})).textContent='PyTorch 48.1 ms';
+    svg.appendChild(mk('text',{x:55,y:292,fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent='ONNX FP32 30.4 ms';
+    svg.append(py,ox);
+    svg.appendChild(mk('text',{x:300,y:380,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':12})).textContent='0.000% relative flux drift · Intel i5-1035G1 CPU';
+    startAnim(t=>{ const p=(t*0.45)%1; py.setAttribute('width',Math.round(310*p)); ox.setAttribute('width',Math.round(310*Math.min(1,p*1.58)*0.63)); });
+  }
+}
+
+function renderSteps(){
+  deckBody.innerHTML=PROJECT.chapters.map((ch,i)=>{
+    const pts=ch.points?`<ul class="ch-points">${ch.points.map(([k,v])=>`<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>`:'';
+    const jarg=ch.jargon?`<div class="jargon"><b>${ch.jargon[0]}</b>${ch.jargon[1]}</div>`:'';
+    const ctrl=ch.snap?`<div id="chips">${CITIES.map((c,ci)=>`<button class="chip${ci===cityIdx?' on':''}" type="button" data-c="${ci}">${c.name.split(' (')[0]}</button>`).join('')}</div><div id="drawer"><b>${CITIES[cityIdx].name}:</b> flux ${CITIES[cityIdx].flux} · water↓ ${CITIES[cityIdx].water} · AUC ${CITIES[cityIdx].auc}</div>`:'';
+    return `<div class="step${i===cur?' on':''}"><small>Chapter ${i+1} of ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${ctrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
+  }).join('');
+  deckBody.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cityIdx=+b.dataset.c; renderSteps(); drawStage();});
+}
+function jumpChapter(i,doScroll){ if(i<0||i>=PROJECT.chapters.length)return; cur=i; $$('.step').forEach((e,k)=>e.classList.toggle('on',k===i)); deckBody.scrollTop=0; deckPos.textContent=(i+1)+' / '+PROJECT.chapters.length; btnPrev.disabled=i===0; btnNext.textContent=i<PROJECT.chapters.length-1?'Next →':'Figures ↓'; buildPipe(); drawStage(); if(doScroll){ const s=document.getElementById('sent-'+i); if(s)s.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); } }
+$('#sentinels').innerHTML=PROJECT.chapters.map((_,i)=>`<div class="sentinel" id="sent-${i}" data-idx="${i}"></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.idx; if(i!==cur)jumpChapter(i,false);}}),{rootMargin:'-35% 0px -55% 0px'});
+$$('.sentinel').forEach(el=>io.observe(el));
+
+$('#gal').innerHTML=PROJECT.charts.map(c=>{
+  let b='';
+  if(c.k==='bar'){ const mx=Math.max(...c.rows.map(r=>r[1])); b=`<svg viewBox="0 0 360 ${c.rows.length*38}">`+c.rows.map(([l,v,col,tx],i)=>{ const w=Math.max(8,Math.round(v/mx*240)); return `<text x="0" y="${i*38+13}" font-size="11.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text><rect class="bar" x="0" y="${i*38+18}" width="${w}" height="14" rx="3" fill="${col}"/><text x="${w+8}" y="${i*38+29}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${tx}</text>`; }).join('')+`</svg>`; }
+  else if(c.k==='stack'){ b=`<div class="sk">`+c.rows.map(([,v,col])=>`<i style="flex:${v};background:${col}"></i>`).join('')+`</div><div class="lg">`+c.rows.map(([l,v,col])=>`<span><i style="background:${col}"></i>${l}: ${v}</span>`).join('')+`</div>`; }
+  else b=`<div class="big">${c.val}</div><p style="margin:.2rem 0 0;color:var(--ink);font-size:.9rem">${c.sub}</p>`;
+  return `<figure><figcaption>${c.t}</figcaption>${b}<p class="n">${c.n}</p></figure>`;
+}).join('');
+const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:0.2});
+$$('figure').forEach(f=>fio.observe(f));
+$('#stats').innerHTML=PROJECT.stats.map(([to,dec,suf,lbl,sub,href])=>`<a class="kpi-item" href="${href}"><b data-to="${to}" data-dec="${dec}" data-suf="${suf}">${to.toFixed(dec)}${suf}</b><span>${lbl}</span><small>${sub}</small></a>`).join('');
+$('#hire').innerHTML=PROJECT.hire.map(([t,p])=>`<div><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('#ask').textContent=PROJECT.ask;
+$('#links').innerHTML=PROJECT.links.map(([t,u,p])=>`<a href="${u}" class="${p?'prim':''}"${u.startsWith('http')?' target="_blank" rel="noopener noreferrer"':''}>${t}</a>`).join('');
+$('#p-lead').textContent=PROJECT.lead;
+renderSteps(); buildPipe(); drawStage();
+const setLvl=t=>{document.body.classList.toggle('tech',t);$('#m-tech').classList.toggle('on',t);$('#m-plain').classList.toggle('on',!t);};
+$('#m-plain').onclick=()=>setLvl(0); $('#m-tech').onclick=()=>setLvl(1);
+btnPrev.onclick=()=>jumpChapter(cur-1,true);
+btnNext.onclick=()=>{ if(cur<PROJECT.chapters.length-1)jumpChapter(cur+1,true); else window.scrollTo({top:$('#gallery-s').offsetTop-64,behavior:RM?'auto':'smooth'}); };
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1); if(!id)return; const el=document.getElementById(id); if(!el)return; e.preventDefault(); window.scrollTo({top:el.offsetTop-64,behavior:RM?'auto':'smooth'});}));
+addEventListener('scroll',()=>{const d=document.documentElement,mx=Math.max(1,d.scrollHeight-innerHeight);$('#bar').style.width=Math.min(100,scrollY/mx*100)+'%';},{passive:true});
+requestAnimationFrame(()=>requestAnimationFrame(()=>{const w=$('header.hero .wrap'); if(w)w.classList.add('is-in');}));
+</script>
+</body>
+</html>

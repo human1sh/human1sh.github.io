@@ -190,8 +190,8 @@
       </div>
       <div class="pj-tiles" role="tablist" aria-label="Project lanes">
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-civil" id="pj-tab-civil" data-lane="civil">
-          <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><img src="images/domains/tile-civil-hazard.jpg" alt="" loading="lazy" /></span>
-          <span class="pj-tile-text"><span class="pj-tile-title">Civil</span><span class="pj-tile-promise">Water, land and hazards from orbit</span><span class="pj-tile-count">2 projects &middot; more soon</span></span>
+          <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><img src="images/domains/tile-civil-hazard.jpg" alt="" loading="lazy" /><img src="images/projects/covers/cover-lumen.jpg" alt="" loading="lazy" /></span>
+          <span class="pj-tile-text"><span class="pj-tile-title">Civil</span><span class="pj-tile-promise">Water, land and hazards from orbit</span><span class="pj-tile-count">3 projects &middot; more soon</span></span>
         </button>
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-defence" id="pj-tab-defence" data-lane="defence">
           <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-defence-maritime.jpg" alt="" loading="lazy" /><img src="images/domains/tile-defence-edge.jpg" alt="" loading="lazy" /></span>
@@ -238,7 +238,19 @@
           </div>
           <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="29.0" data-prefix="&minus;" data-suffix="%" data-dec="1">&minus;29.0%</span><span class="pj-hero-label">OOD RMS error vs MintPy</span><span class="pj-hero-sub">30.4&times; C++17 &middot; 94.3% LISS-4 cue savings</span></aside>
         </article>
-        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix</span></span></button><button class="pj-rail-item" type="button" data-slug="shvaas" data-skills="sense estimate trust edge"><img src="images/domains/tile-civil-hazard.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">SHVAAS</span><span class="pj-rail-metric">&minus;29% vs MintPy</span></span></button><span class="pj-rail-item pj-rail-item--soon" aria-hidden="true">+ more soon</span></div>
+        <article class="pj-spot" id="pj-lumen" data-slug="lumen" data-skills="sense estimate trust edge" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/lumen/" aria-label="Open LUMEN case study"><img src="images/projects/covers/cover-lumen.jpg" alt="LUMEN result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>LUMEN</h3>
+              <p class="pj-line">Sharpening 460&nbsp;m VIIRS night-time lights to 24&nbsp;m and 4.8&nbsp;m using sovereign ISRO LISS-3 &amp; LISS-4 optics with exact 5&times;5 block flux conservation.</p>
+              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/lumen/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Optical twin: VISTAR &rarr;</button></div>
+            </div>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.151" data-prefix="" data-suffix="%" data-dec="3">0.151%</span><span class="pj-hero-label">zero-shot flux error</span><span class="pj-hero-sub">0.899 OOD AUC &middot; 39.13&times; road contrast</span></aside>
+        </article>
+        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix</span></span></button><button class="pj-rail-item" type="button" data-slug="shvaas" data-skills="sense estimate trust edge"><img src="images/domains/tile-civil-hazard.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">SHVAAS</span><span class="pj-rail-metric">&minus;29% vs MintPy</span></span></button><button class="pj-rail-item" type="button" data-slug="lumen" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-lumen.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">LUMEN</span><span class="pj-rail-metric">0.151% err</span></span></button><span class="pj-rail-item pj-rail-item--soon" aria-hidden="true">+ more soon</span></div>
       </div>
       <div class="pj-panel" role="tabpanel" id="pj-panel-defence" aria-labelledby="pj-tab-defence" data-lane="defence" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Maritime awareness and rover/UGV perception, with a confidence an operator can act on.</p>
