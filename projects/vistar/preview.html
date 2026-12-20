@@ -35,7 +35,7 @@ HOW TO REUSE FOR ANOTHER PROJECT
   --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--bg);color:var(--ink)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
 h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
@@ -118,18 +118,37 @@ body:not(.tech) .te,body.tech .pl{display:none}
 .scrolly{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:2.2rem;padding-top:16px}
 .stage{
   position:sticky;top:64px;height:calc(100vh - 80px);min-height:420px;align-self:start;
-  display:flex;flex-direction:column;
+  display:flex;flex-direction:column;touch-action:pan-y;
   background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;
 }
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 #ro{
-  position:absolute;left:12px;right:12px;bottom:12px;
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:3;
   background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;
   padding:.5rem .8rem;font-family:var(--mono);font-size:.8rem;color:var(--ink);
   backdrop-filter:blur(8px);
 }
-.step{min-height:82vh;display:flex;align-items:center}
-.step:first-child{min-height:58vh;align-items:flex-start;padding-top:14px}
+.qa-overlay{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:4;
+  width:min(350px,86%);padding:18px 20px;border-radius:12px;
+  background:rgba(12,12,16,.95);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 22px 54px rgba(0,0,0,.62);backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity 320ms ease,transform 320ms ease;
+}
+.qa-overlay.is-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.qa-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-family:var(--mono);font-size:.82rem;border-bottom:1px solid var(--line)}
+.qa-row:last-of-type{border-bottom:0}
+.qa-pass{color:var(--act);font-weight:700}
+.qa-fail{color:var(--dry);font-weight:700}
+.qa-stamp{
+  position:absolute;right:14px;bottom:12px;transform:rotate(-8deg);
+  padding:4px 10px;border:2px solid var(--dry);border-radius:6px;
+  font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;
+  color:var(--dry);background:rgba(248,113,113,.1);text-transform:uppercase;
+}
+.step{min-height:82vh;display:flex;align-items:center;scroll-snap-align:center;touch-action:pan-y}
+.step:first-child{min-height:58vh;align-items:flex-start;padding-top:14px;scroll-snap-align:start}
+header.hero,section.block,footer.cta{scroll-snap-align:start}
 .step>div{
   background:var(--card);border:1px solid var(--line);border-left:4px solid var(--water);
   border-radius:10px;padding:1.25rem 1.45rem;width:100%;
@@ -143,7 +162,18 @@ body:not(.tech) .te,body.tech .pl{display:none}
 
 label{display:block;font-family:var(--mono);font-size:.8rem;color:var(--mute);margin:.75rem 0 .15rem}
 label output{float:right;color:var(--box);font-weight:600;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--box);cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--box);cursor:pointer;touch-action:none}
+.ch-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:.85rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.07)}
+.ch-nav button{font-family:var(--mono);font-size:.76rem;padding:.26rem .8rem;margin:0;border-radius:999px}
+.ch-nav button:disabled{opacity:.3;cursor:default;pointer-events:none}
+@keyframes dryPulse{0%{stroke-width:0;stroke:rgba(248,113,113,.9)}60%{stroke-width:9px;stroke:rgba(248,113,113,.35)}100%{stroke-width:0;stroke:rgba(248,113,113,0)}}
+.dot.pulse-dry{animation:dryPulse 900ms ease-out 1}
+#arrow,#fft{transition:opacity .35s ease}
+.kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:6px 8px;margin:-6px -8px;transition:background 160ms,transform 160ms}
+.kpi-band a.kpi-item:hover{background:rgba(255,255,255,.045);transform:translateY(-2px);text-decoration:none}
+.kpi-band a.kpi-item:hover b{color:#f5c36a}
+.wf-bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .75s ease}
+.in .wf-bar{transform:scaleY(1)}
 #hist{display:block;width:100%;height:74px;margin-top:.65rem}
 #hist rect{cursor:pointer;transition:opacity 160ms}
 #drawer{margin-top:.75rem;border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}
@@ -235,7 +265,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
   .wrap{padding:0 16px}
   .dw-top{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script src="basins.js"></script>
 </head>
@@ -272,12 +302,41 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
     <div class="stage">
       <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
       <svg viewBox="0 0 600 600" role="img" aria-label="Map of pond basins, registry boxes and audit status">
-        <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".6"/></pattern></defs>
+        <defs>
+          <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".6"/></pattern>
+          <radialGradient id="fftGlow" cx="62%" cy="76%" r="48%">
+            <stop offset="0%" stop-color="#f5c36a" stop-opacity="1"/>
+            <stop offset="22%" stop-color="#d4953a" stop-opacity=".85"/>
+            <stop offset="52%" stop-color="#7dd3fc" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#0b0b0e" stop-opacity="0"/>
+          </radialGradient>
+          <marker id="arrHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#f87171"/>
+          </marker>
+        </defs>
         <rect width="600" height="600" fill="url(#g)"/>
         <g id="blocks"></g>
         <g id="boxes"></g>
         <g id="dots"></g>
+        <g id="arrow" opacity="0" pointer-events="none"></g>
+        <g id="fft" opacity="0" pointer-events="none" transform="translate(396,18)">
+          <rect width="186" height="148" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.45)"/>
+          <text x="12" y="20" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">2D FFT CORRELATION</text>
+          <rect x="12" y="28" width="162" height="92" rx="6" fill="#0d1117" stroke="rgba(255,255,255,.08)"/>
+          <rect x="12" y="28" width="162" height="92" rx="6" fill="url(#fftGlow)"/>
+          <line x1="112.4" y1="28" x2="112.4" y2="120" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
+          <line x1="12" y1="97.9" x2="174" y2="97.9" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
+          <circle cx="112.4" cy="97.9" r="5" fill="#fff" stroke="#d4953a" stroke-width="2"/>
+          <text x="12" y="137" font-size="10" fill="#f1efe9" font-family="var(--mono)">Peak: (+20, -48) px  ~57 m</text>
+        </g>
       </svg>
+      <div class="qa-overlay" id="qa-overlay" aria-live="polite">
+        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--box);text-transform:uppercase;margin-bottom:8px;">ONNX Export Drift Gate (&le; 0.02 AP@50)</div>
+        <div class="qa-row"><span>PyTorch FP32</span><span>0.3834 &middot; 48.05 ms</span></div>
+        <div class="qa-row"><span>ONNX FP32 CPU</span><span class="qa-pass">PASS &middot; 53.51 ms (0.0000)</span></div>
+        <div class="qa-row"><span>ONNX INT8</span><span class="qa-fail">BLOCKED &middot; &minus;0.0227</span></div>
+        <div class="qa-stamp">Blocked &middot; &minus;0.0227 AP@50</div>
+      </div>
       <div id="ro" aria-live="polite"></div>
     </div>
     <div id="steps"></div>
@@ -327,11 +386,11 @@ const PROJECT = {
   name: 'VISTAR',
   lead: 'Satellites can check whether village ponds still hold water, but only if the maps line up with the pictures. This project finds a 56 m error in the maps and fixes it, using 1.1 m ISRO Cartosat-3 imagery over Vizianagaram, Andhra Pradesh.',
   stats: [
-    [56, 0, ' m', 'map error fixed', '+20 px E, −48 px N RPC drift'],
-    [3.6, 1, '×', 'better detection (AP@50)', '0.1058 → 0.3834 (1.62× vs NDWI)'],
-    [281, 0, '', 'ponds audited', 'Cartosat-3 1.1 m · 30 Oct 2020'],
-    [73.4, 1, '%', 'open-water fill', '494.7 of 673.9 ha active'],
-    [53.51, 2, ' ms', 'speed on a plain CPU', 'ONNX FP32 (18.7 FPS), 0.0000 drift; INT8 auto-rejected (−0.0227)']
+    [56, 0, ' m', 'map error fixed', '+20 px E, −48 px N · jump to fix ↗', '#ch-3'],
+    [3.6, 1, '×', 'better detection (AP@50)', '0.1058 → 0.3834 · see waterfall ↗', '#gallery-s'],
+    [281, 0, '', 'ponds audited', 'Explore live map ↗', '#ch-8'],
+    [73.4, 1, '%', 'open-water fill', '494.7 of 673.9 ha active ↗', '#ch-7'],
+    [53.51, 2, ' ms', 'speed on a plain CPU', 'ONNX FP32 · INT8 blocked ↗', '#ch-6']
   ],
   chapters: [
     { m: 'raw', stage: 'Input', stagetech: 'Cartosat-3 + OSM',
@@ -368,7 +427,7 @@ const PROJECT = {
       tech: 'Alignment alone lifted AP@50 2.4× (0.1058 → 0.2561); 512 px EO-safe NIR–Red–Green training lifted it to 0.3834 (1.62× over NDWI, 2.67× F1, false alarms 207 → 50).',
       jargon: ['Train: YOLOv8n', 'Compact 3.13M-parameter detector (5.5 GFLOPs) trained on 512 px NIR–Red–Green tiles with hue/saturation jitter turned off so water colour stays physical.'],
       team: 'Separates what the data fix won from what training won.' },
-    { m: 'done', stage: 'QA gate', stagetech: 'ONNX + drift',
+    { m: 'qa', stage: 'QA gate', stagetech: 'ONNX + drift',
       h: 'Ready for a laptop',
       plain: 'Field offices rarely have special hardware. The model runs on an ordinary laptop in about a twentieth of a second per tile, and an automatic check blocks any compressed version that quietly gets worse.',
       tech: 'ONNX FP32 on CPU (i5-1035G1): 53.51 ms per tile with 0.0000 AP@50 drift; the INT8 export dropped −0.0227 AP@50 and was rejected by the CI drift gate.',
@@ -386,12 +445,7 @@ const PROJECT = {
       team: 'Makes the result inspectable instead of asking for trust.' }
   ],
   charts: [
-    { t: 'Detection quality (AP@50, higher is better)', k: 'bar', rows: [
-      ['Raw map, YOLOv8n (416 px)', .1058, 'dry', '0.1058'],
-      ['Classical NDWI/NDVI baseline', .2360, 'par', '0.2360'],
-      ['Aligned YOLOv8n (416 px)', .2561, 'water', '0.2561'],
-      ['EO-safe YOLOv8n (512 px)', .3834, 'act', '0.3834']
-    ], n: 'Exact scores from 4_VISTAR/README.md on 37 held-out tiles (44 ponds). Alignment alone gave 2.4×; EO-safe 512 px added +50%.' },
+    { t: 'How AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: 'Exact scores from 4_VISTAR/README.md (37 held-out tiles, 44 ponds): alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%).' },
     { t: 'False alarms (lower is better)', k: 'bar', rows: [
       ['Classical colour rule', 207, 'dry', '207'],
       ['VISTAR (val-cal, conf 0.075)', 50, 'act', '50'],
@@ -426,6 +480,7 @@ const PROJECT = {
   links: [
     ['Defence twin: RADAR-HSI →', '../radar-hsi/', true],
     ['DRISHTI →', '../drishti/', false],
+    ['Email Himanshu', 'mailto:himanshubhisikar@gmail.com', false],
     ['VISTAR on GitHub ↗', 'https://github.com/human1sh/VISTAR', false],
     ['All projects', '../../#projects', false]
   ]
@@ -439,17 +494,28 @@ const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#nm').textContent = P.name;
 $('#ld').textContent = P.lead;
 $('#ask').textContent = P.ask;
-$('#stats').innerHTML = P.stats.map(s => `<div class="kpi-item"><b data-to="${s[0]}" data-dec="${s[1]}" data-suf="${s[2]}">0</b><span>${s[3]}</span><small>${s[4]}</small></div>`).join('');
+$('#stats').innerHTML = P.stats.map(s => `<a class="kpi-item" href="${s[5]}"><b data-to="${s[0]}" data-dec="${s[1]}" data-suf="${s[2]}">0</b><span>${s[3]}</span><small>${s[4]}</small></a>`).join('');
 $('#links').innerHTML = P.links.map(l => `<a class="${l[2] ? 'prim' : ''}" href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l[0]}</a>`).join('');
 $('#hire').innerHTML = P.hire.map(h => `<div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
 
 const SNAP = `<label for="tsl">Correction applied <output id="tout">0%</output></label><input id="tsl" type="range" min="0" max="100" value="0"><button id="snap" type="button">Run FFT snap</button>`;
-const EXP = `<label for="ndwi">Open-water cutoff, NDWI &ge; <output id="ndo">0.26</output></label><input id="ndwi" type="range" min="0.10" max="0.50" step="0.01" value="0.26"><label for="veg">Vegetation ceiling, NDVI &le; <output id="vgo">0.18</output></label><input id="veg" type="range" min="0.05" max="0.40" step="0.01" value="0.18"><div id="chips" role="group" aria-label="Filter by condition"><button class="chip on" type="button" data-f="all">All</button><button class="chip" type="button" data-f="dry">Dry</button><button class="chip" type="button" data-f="partial">Partial</button><button class="chip" type="button" data-f="active">Active</button></div><svg id="hist" viewBox="0 0 200 74" role="group" aria-label="Fill distribution, click a bar to filter"></svg><div id="drawer"></div>`;
+const EXP = `<label for="ndwi">Open-water cutoff, NDWI &ge; <output id="ndo">0.26</output></label><input id="ndwi" type="range" min="0.10" max="0.50" step="0.01" value="0.26"><label for="veg">Vegetation ceiling, NDVI &le; <output id="vgo">0.18</output></label><input id="veg" type="range" min="0.05" max="0.40" step="0.01" value="0.18"><div id="chips" role="group" aria-label="Filter by condition"><button class="chip on" type="button" data-f="all">All</button><button class="chip" type="button" data-f="dry">Dry</button><button class="chip" type="button" data-f="partial">Partial</button><button class="chip" type="button" data-f="active">Active</button></div><button id="next-dry" type="button" style="margin-top:.3rem;font-family:var(--mono);font-size:.78rem;">Next dry basin &rarr;</button><svg id="hist" viewBox="0 0 200 74" role="group" aria-label="Fill distribution, click a bar to filter"></svg><div id="drawer"></div>`;
 $('#steps').innerHTML = P.chapters.map((c, i) => {
   const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
   const jarg = c.jargon ? `<p class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</p>` : '';
-  return `<div class="step" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><div><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div></div>`;
+  const prevBtn = `<button type="button" class="ch-prev" data-go="${i - 1}"${i === 0 ? ' disabled' : ''}>&larr; Prev</button>`;
+  const nextBtn = i < P.chapters.length - 1
+    ? `<button type="button" class="ch-next" data-go="${i + 1}">Next &rarr;</button>`
+    : `<button type="button" class="ch-next" data-go="gal">Figures &darr;</button>`;
+  return `<div class="step" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><div><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p><div class="ch-nav">${prevBtn}${nextBtn}</div></div></div>`;
 }).join('');
+$$('.ch-nav button[data-go]').forEach(btn => {
+  btn.onclick = () => {
+    const g = btn.dataset.go;
+    const el = g === 'gal' ? $('#gallery-s') : document.getElementById('ch-' + g);
+    if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: g === 'gal' ? 'start' : 'center' });
+  };
+});
 
 // ---- synced pipeline stage pills inside the sticky map stage
 const stageChapters = P.chapters.map((c, i) => c.stage ? { idx: i, stage: c.stage } : null).filter(Boolean);
@@ -476,7 +542,28 @@ function syncStagePill(chIdx) {
 // ---- charts
 $('#gal').innerHTML = P.charts.map(c => {
   let b = '';
-  if (c.k == 'bar') {
+  if (c.k == 'waterfall') {
+    const steps = [
+      { lbl: 'Raw', y0: 0, y1: 0.1058, col: 'dry', txt: '0.1058' },
+      { lbl: '+2D FFT', y0: 0.1058, y1: 0.2561, col: 'water', txt: '+0.1503' },
+      { lbl: '+512px EO', y0: 0.2561, y1: 0.3834, col: 'box', txt: '+0.1273' },
+      { lbl: 'Final', y0: 0, y1: 0.3834, col: 'act', txt: '0.3834' }
+    ];
+    const maxV = 0.44, baseY = 122, H = 98, bw = 48, gap = 18;
+    const py = v => baseY - (v / maxV) * H;
+    b = `<svg viewBox="0 0 280 150" role="img" aria-label="${c.t}">` +
+      `<line x1="8" y1="${baseY}" x2="272" y2="${baseY}" stroke="var(--line)" stroke-width="1"/>` +
+      `<line x1="8" y1="${py(0.2360).toFixed(1)}" x2="272" y2="${py(0.2360).toFixed(1)}" stroke="var(--par)" stroke-dasharray="3 3" stroke-width="1"/>` +
+      `<text x="270" y="${(py(0.2360) - 4).toFixed(1)}" font-size="8.5" fill="var(--par)" text-anchor="end" font-family="var(--mono)">NDWI 0.236</text>` +
+      steps.map((s, i) => {
+        const x = 16 + i * (bw + gap);
+        const y = py(s.y1), h = Math.max(2, py(s.y0) - y);
+        const conn = i < 3 ? `<line x1="${x + bw}" y1="${py(s.y1).toFixed(1)}" x2="${x + bw + gap}" y2="${py(s.y1).toFixed(1)}" stroke="rgba(255,255,255,.2)" stroke-dasharray="2 2"/>` : '';
+        return conn + `<rect class="wf-bar" x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="var(--${s.col})"/>` +
+          `<text x="${x + bw / 2}" y="${(y - 5).toFixed(1)}" font-size="9.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">${s.txt}</text>` +
+          `<text x="${x + bw / 2}" y="${baseY + 14}" font-size="9.5" fill="var(--mute)" text-anchor="middle" font-family="var(--sans)">${s.lbl}</text>`;
+      }).join('') + '</svg>';
+  } else if (c.k == 'bar') {
     const mx = Math.max(...c.rows.map(r => r[1]));
     b = `<svg viewBox="0 0 280 ${c.rows.length * 36}" role="img" aria-label="${c.t}">` +
       c.rows.map((r, i) => {
@@ -563,7 +650,10 @@ $('#note').textContent = REAL
   ? 'All 281 basins, normalized polygon silhouettes, fill percentages, and spectral indices come directly from VISTAR (lakes-data.json, Cartosat-3 scene of 30 Oct 2020).'
   : 'Fallback mode: basins.js was not found.';
 
-// ---- drawStage: sticky map
+const ag = $('#arrow'), fg = $('#fft'), qaEl = $('#qa-overlay');
+let dryPulsed = false;
+const refBasin = B.reduce((best, b) => (!best || b.rad > best.rad) ? b : best, null);
+
 function drawStage() {
   const m = S.mode, ex = m == 'audit' || m == 'explore';
   const vis = b => {
@@ -580,20 +670,41 @@ function drawStage() {
   });
   bg.style.opacity = ['raw', 'snap', 'done'].includes(m) ? 1 : 0;
   kg.style.opacity = m == 'split' ? 1 : 0;
+  fg.setAttribute('opacity', m == 'snap' ? '1' : '0');
+  qaEl.classList.toggle('is-on', m == 'qa');
+
+  if ((m == 'raw' || m == 'snap') && S.t > 0.08 && refBasin) {
+    const x1 = refBasin.x, y1 = refBasin.y, x2 = x1 + 22 * S.t, y2 = y1 - 52.8 * S.t;
+    const shM = (Math.hypot(22, 52.8) * S.t).toFixed(0);
+    ag.innerHTML = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f87171" stroke-width="2.4" marker-end="url(#arrHead)"/>` +
+      `<rect x="${(x2 + 8).toFixed(1)}" y="${(y2 - 14).toFixed(1)}" width="54" height="20" rx="5" fill="rgba(11,11,14,.92)" stroke="#f87171"/>` +
+      `<text x="${(x2 + 35).toFixed(1)}" y="${(y2).toFixed(1)}" font-size="11" fill="#fca5a5" text-anchor="middle" font-family="var(--mono)" font-weight="600">${shM} m</text>`;
+    ag.setAttribute('opacity', '1');
+  } else {
+    ag.setAttribute('opacity', '0');
+  }
+
+  if (m == 'explore' && !dryPulsed && !RM) {
+    dryPulsed = true;
+    B.forEach(b => { if (stat(fill(b)) === 'dry') b.el.classList.add('pulse-dry'); });
+    setTimeout(() => B.forEach(b => b.el.classList.remove('pulse-dry')), 1100);
+  }
 
   const ro = $('#ro');
   if (m == 'raw' || m == 'snap') {
     const sh = Math.hypot(22, 52.8) * S.t;
     ro.textContent = `Shift ${sh.toFixed(0)} m · overlap ×${(1 + .32 * (1 - S.t)).toFixed(2)} vs raw · AP@50 ${S.t >= .99 ? '0.1058 (measured)' : S.t <= .01 ? '0.2561 (aligned) → 0.3834 (EO-safe)' : '≈' + (.1058 + .1503 * (1 - S.t)).toFixed(3) + ' (interpolated)'}`;
+  } else if (m == 'qa') {
+    ro.textContent = 'QA gate: ONNX FP32 PASS (53.51 ms, 0.0000 drift) · INT8 BLOCKED (−0.0227 AP@50)';
   } else if (m == 'done') {
     ro.textContent = 'Aligned: AP@50 0.3834 · F1 0.4839 · false alarms 207 → 50 · overlap ×1.32';
   } else if (m == 'split') {
     ro.textContent = 'Whole 5×5 blocks go to train (cyan), validation (gold), or test (green) — zero spatial leakage.';
   } else {
-    let a = 0, w = 0;
-    B.forEach(b => { a += fill(b) * b.w; w += b.w; });
+    let a = 0, w = 0, nA = 0, nP = 0, nD = 0;
+    B.forEach(b => { const f = fill(b), st = stat(f); a += f * b.w; w += b.w; if (st === 'active') nA++; else if (st === 'partial') nP++; else nD++; });
     const d = a / w - B.base0;
-    ro.textContent = `District open-water fill ${(a / w).toFixed(1)}% (${d >= 0 ? '+' : ''}${d.toFixed(1)} pts vs default) across ${B.length} real basins`;
+    ro.textContent = `Fill ${(a / w).toFixed(1)}% (${d >= 0 ? '+' : ''}${d.toFixed(1)} pts) · A ${nA} / P ${nP} / D ${nD}`;
   }
 }
 
@@ -651,7 +762,7 @@ function draw() {
 function go(m) {
   S.mode = m;
   if (m == 'raw') setT(1);
-  if (['done', 'split', 'audit', 'explore'].includes(m)) { bg.classList.remove('anim'); setT(0); }
+  if (['done', 'qa', 'split', 'audit', 'explore'].includes(m)) { bg.classList.remove('anim'); setT(0); }
   draw();
 }
 
@@ -661,6 +772,14 @@ function snap() { bg.classList.toggle('anim', !RM); $('#tsl').value = 100; $('#t
 $('#snap').onclick = () => { bg.classList.remove('anim'); setT(1); $('#tsl').value = 0; $('#tout').textContent = '0%'; requestAnimationFrame(() => requestAnimationFrame(snap)); };
 $('#ndwi').oninput = e => { S.thr = +e.target.value; $('#ndo').textContent = (+e.target.value).toFixed(2); draw(); };
 $('#veg').oninput = e => { S.veg = +e.target.value; $('#vgo').textContent = (+e.target.value).toFixed(2); draw(); };
+$('#next-dry').onclick = () => {
+  const drys = B.filter(b => stat(fill(b)) === 'dry');
+  if (!drys.length) return;
+  const cur = drys.findIndex(b => b.i === S.sel);
+  S.sel = drys[(cur + 1) % drys.length].i;
+  S.f = 'all'; S.bin = -1;
+  draw();
+};
 $$('#chips .chip').forEach(c => c.onclick = () => {
   S.f = c.dataset.f; S.bin = -1;
   history.replaceState(null, '', S.f == 'all' ? location.pathname : '#' + S.f);
