@@ -742,7 +742,7 @@ function syncAcadAnim(m){
     const agent=mk('circle',{cx:88,cy:186,r:9.5,fill:'#fbbf24',stroke:'#0b0b0e','stroke-width':2});
     const aLbl=mk('text',{x:300,y:170,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':10.8,'font-weight':600});
     L.append(track,agent,aLbl);
-    const bars=[...$('#g-plot').querySelectorAll('rect')];
+    const bars=[...$('#gi-plot').querySelectorAll('rect')];
     runAcadAnim(t=>{
       const u=0.5-0.5*Math.cos(t*0.85), ax=88+u*424, eu=Math.round(u*260);
       agent.setAttribute('cx',ax.toFixed(1));
@@ -801,7 +801,7 @@ function syncAcadAnim(m){
       tag.textContent=`t=${Math.round(u*400)} · I₀=${SIM_ZERO.inf[idx]} I₃₀=${SIM_BASE.inf[idx]}`;
     });
   } else if(m=='empirical'){
-    const bars=[...$('#g-plot').querySelectorAll('rect')];
+    const bars=[...$('#gi-plot').querySelectorAll('rect')];
     runAcadAnim(t=>{
       const k=Math.floor(t*1.6)%Math.max(1,bars.length);
       bars.forEach((b,i)=>b.setAttribute('opacity',i===k?'1':'0.62'));
