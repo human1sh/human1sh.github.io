@@ -397,47 +397,225 @@ function drawHud(t,l1,l2,l3,st='#7dd3fc'){ const g=mk('g',{id:'stage-hud'}); g.a
 
 function drawStage(){
   stopAnim(); svg.innerHTML=''; const m=PROJECT.chapters[cur].m;
-  for(let y=140;y<=500;y+=60) svg.appendChild(mk('line',{x1:30,y1:y,x2:570,y2:y,stroke:'rgba(255,255,255,0.045)'}));
-  if(m==='scale'||m==='psf'){
-    drawHud(m==='scale'?'1 · 100× CASCADE':'2 · PSF FORWARD CHECK','VIIRS: 460 m blob','Stage 1: 24 m LISS-3','Stage 2: 4.8 m LISS-4','#d4953a');
-    const boxes=[[55,220,130,130,'#fbbf24','460 m','VIIRS'],[235,220,130,130,'#7dd3fc','24 m','LISS-3'],[415,220,130,130,'#4ade80','4.8 m','LISS-4']];
-    const rects=boxes.map(([x,y,w,h,c,t1,t2])=>{ const r=mk('rect',{x,y,width:w,height:h,rx:8,fill:'rgba(255,255,255,0.04)',stroke:c,'stroke-width':1.8}); svg.append(r); svg.appendChild(mk('text',{x:x+w/2,y:y+h/2-4,'text-anchor':'middle',fill:c,'font-family':'var(--mono)','font-size':16,'font-weight':600})).textContent=t1; svg.appendChild(mk('text',{x:x+w/2,y:y+h/2+18,'text-anchor':'middle',fill:'#f4f2ec','font-family':'var(--mono)','font-size':11})).textContent=t2; return r; });
-    svg.appendChild(mk('text',{x:300,y:410,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12})).textContent='Flux Error: 0.34% (Stage 1) → 0.000013% (Stage 2)';
-    startAnim(t=>{ const k=Math.floor(t*1.2)%3; rects.forEach((r,i)=>r.setAttribute('opacity',i===k?'1':'0.48')); });
+  for(let y=135;y<=515;y+=60) svg.appendChild(mk('line',{x1:28,y1:y,x2:572,y2:y,stroke:'rgba(255,255,255,0.04)'}));
+
+  if(m==='scale'){
+    // UNIQUE 1: Single 460 m VIIRS pixel physically subdividing -> 24 m -> 4.8 m streets
+    drawHud('1 · 100× SUBDIVISION','VIIRS: 460 m single blob','Stage 1: 24 m LISS-3','Stage 2: 4.8 m streets','#d4953a');
+    svg.appendChild(mk('rect',{x:165,y:165,width:270,height:270,rx:10,fill:'rgba(251,191,36,0.12)',stroke:'#fbbf24','stroke-width':1.8}));
+    const blob=mk('circle',{cx:300,cy:300,r:108,fill:'rgba(251,191,36,0.38)'});
+    svg.append(blob);
+    const gridG=mk('g');
+    const cells=[];
+    for(let r=0;r<6;r++) for(let c=0;c<6;c++){
+      const onRoad=(r===2||r===3||c===2||c===3);
+      const rc=mk('rect',{x:172+c*43,y:172+r*43,width:40,height:40,rx:4,fill:onRoad?'#f5c36a':'#0f172a',stroke:onRoad?'#4ade80':'rgba(125,211,252,0.22)','stroke-width':1.1,opacity:0});
+      gridG.append(rc); cells.push({rc,onRoad});
+    }
+    svg.append(gridG);
+    const lbl=mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    svg.append(lbl);
+    startAnim(t=>{
+      const phase=(t*0.35)%3;
+      if(phase<1){
+        blob.setAttribute('opacity','0.85');
+        cells.forEach(({rc})=>rc.setAttribute('opacity','0'));
+        lbl.textContent='460 m VIIRS: 1 blurry radiance blob';
+      } else if(phase<2){
+        blob.setAttribute('opacity','0.25');
+        cells.forEach(({rc})=>rc.setAttribute('opacity','0.68'));
+        lbl.textContent='24 m LISS-3: separating urban blocks';
+      } else {
+        blob.setAttribute('opacity','0.05');
+        cells.forEach(({rc,onRoad})=>rc.setAttribute('opacity',onRoad?'0.96':'0.28'));
+        lbl.textContent='4.8 m LISS-4: exact street corridor resolved';
+      }
+    });
+  } else if(m==='psf'){
+    // UNIQUE 2: Forward PSF round-trip conservation check (Sharp -> Gaussian blur -> AvgPool_16 -> Δ=0%)
+    drawHud('2 · PSF ROUND-TRIP','222K DualBranchUNet','PSF ⊛ + AvgPool_16','Stage 1 flux err: 0.34%','#7dd3fc');
+    svg.appendChild(mk('rect',{x:42,y:215,width:118,height:118,rx:8,fill:'rgba(74,222,128,0.12)',stroke:'#4ade80','stroke-width':1.6}));
+    svg.appendChild(mk('text',{x:101,y:202,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':10.5})).textContent='PRED 24 m';
+    svg.appendChild(mk('rect',{x:241,y:215,width:118,height:118,rx:8,fill:'rgba(125,211,252,0.12)',stroke:'#7dd3fc','stroke-width':1.6}));
+    svg.appendChild(mk('text',{x:300,y:202,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':10.5})).textContent='PSF ⊛ BLUR';
+    svg.appendChild(mk('rect',{x:440,y:215,width:118,height:118,rx:8,fill:'rgba(251,191,36,0.14)',stroke:'#fbbf24','stroke-width':1.6}));
+    svg.appendChild(mk('text',{x:499,y:202,'text-anchor':'middle',fill:'#fbbf24','font-family':'var(--mono)','font-size':10.5})).textContent='VIIRS 460 m';
+    // Moving photon packet along pipeline
+    const pk=mk('circle',{cx:101,cy:274,r:10,fill:'#f5c36a'});
+    const kern=mk('circle',{cx:300,cy:274,r:22,fill:'none',stroke:'#7dd3fc','stroke-width':2,'stroke-dasharray':'4 3'});
+    svg.append(kern,pk);
+    const l1=mk('line',{x1:160,y1:274,x2:241,y2:274,stroke:'#7dd3fc','stroke-width':2,'stroke-dasharray':'5 4'});
+    const l2=mk('line',{x1:359,y1:274,x2:440,y2:274,stroke:'#fbbf24','stroke-width':2,'stroke-dasharray':'5 4'});
+    svg.append(l1,l2);
+    svg.appendChild(mk('rect',{x:140,y:375,width:320,height:54,rx:8,fill:'rgba(74,222,128,0.1)',stroke:'#4ade80'}));
+    svg.appendChild(mk('text',{x:300,y:407,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12.5,'font-weight':600})).textContent='∑(Pred) − ∑(VIIRS) = 0.34% · Wald 26.86 dB';
+    startAnim(t=>{
+      const u=(t*0.55)%1;
+      pk.setAttribute('cx',(101+u*398).toFixed(1));
+      pk.setAttribute('r',(9+Math.sin(u*Math.PI)*10).toFixed(1));
+      kern.setAttribute('r',(18+10*Math.sin(t*3.2)).toFixed(1));
+    });
   } else if(m==='mask'){
-    drawHud('3 · MNDWI & NDVI MASK','Water cut: 92.4%–98.0%','Veg cut: 53.8%','Non-emit mean: 9.27','#7dd3fc');
-    svg.appendChild(mk('rect',{x:65,y:190,width:210,height:210,rx:8,fill:'rgba(14,116,144,0.35)',stroke:'#7dd3fc','stroke-width':1.6}));
-    svg.appendChild(mk('text',{x:170,y:300,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':13,'font-weight':600})).textContent='WATER (DARK)';
-    svg.appendChild(mk('rect',{x:325,y:190,width:210,height:210,rx:8,fill:'rgba(212,149,58,0.18)',stroke:'#d4953a','stroke-width':1.6}));
-    svg.appendChild(mk('text',{x:430,y:300,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':13,'font-weight':600})).textContent='ROADS (LIT 39×)';
-    const wipe=mk('line',{x1:65,x2:65,y1:180,y2:410,stroke:'#4ade80','stroke-width':2.2}); svg.append(wipe);
-    startAnim(t=>{ const x=65+((t*0.35)%1)*470; wipe.setAttribute('x1',x.toFixed(1)); wipe.setAttribute('x2',x.toFixed(1)); });
+    // UNIQUE 3: Animated SWIR/NIR spectral probe separating Water, Veg, and Lit Road
+    drawHud('3 · SPECTRAL SUPPRESSION','Water cut: 92.4%–98.0%','Veg cut: 53.8%','Non-emit mean: 9.27','#7dd3fc');
+    const bands=['GREEN','RED','NIR','SWIR'];
+    const curves=[
+      {name:'Water (MNDWI>0)',col:'#7dd3fc',vals:[0.38,0.28,0.09,0.03]},
+      {name:'Vegetation (NDVI>0.55)',col:'#4ade80',vals:[0.22,0.14,0.86,0.44]},
+      {name:'Lit Concrete Road',col:'#d4953a',vals:[0.56,0.62,0.66,0.68]}
+    ];
+    svg.appendChild(mk('line',{x1:65,y1:420,x2:535,y2:420,stroke:'rgba(255,255,255,0.2)'}));
+    bands.forEach((b,i)=>svg.appendChild(mk('text',{x:100+i*130,y:444,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':11})).textContent=b);
+    curves.forEach((c,ci)=>{
+      const pts=c.vals.map((v,i)=>`${100+i*130},${415-v*215}`).join(' ');
+      svg.appendChild(mk('polyline',{points:pts,fill:'none',stroke:c.col,'stroke-width':2.6}));
+      svg.appendChild(mk('text',{x:65,y:165+ci*22,fill:c.col,'font-family':'var(--mono)','font-size':10.8,'font-weight':600})).textContent='— '+c.name;
+    });
+    const probe=mk('line',{x1:100,x2:100,y1:195,y2:420,stroke:'#f5c36a','stroke-width':2,'stroke-dasharray':'4 3'});
+    const dotW=mk('circle',{r:5.5,fill:'#7dd3fc'}), dotV=mk('circle',{r:5.5,fill:'#4ade80'}), dotR=mk('circle',{r:5.5,fill:'#d4953a'});
+    svg.append(probe,dotW,dotV,dotR);
+    startAnim(t=>{
+      const u=(t*0.3)%1, x=100+u*390, idx=Math.min(2,Math.floor(u*3)), f=u*3-idx;
+      const lerp=(arr)=>arr[idx]+(arr[idx+1]-arr[idx])*f;
+      probe.setAttribute('x1',x.toFixed(1)); probe.setAttribute('x2',x.toFixed(1));
+      dotW.setAttribute('cx',x.toFixed(1)); dotW.setAttribute('cy',(415-lerp(curves[0].vals)*215).toFixed(1));
+      dotV.setAttribute('cx',x.toFixed(1)); dotV.setAttribute('cy',(415-lerp(curves[1].vals)*215).toFixed(1));
+      dotR.setAttribute('cx',x.toFixed(1)); dotR.setAttribute('cy',(415-lerp(curves[2].vals)*215).toFixed(1));
+    });
   } else if(m==='split'){
-    drawHud('4 · 12.29 KM BLOCKS','86 held-out 24 m tiles','24 disjoint blocks','Zero pixel leakage','#7dd3fc');
-    const cells=[]; for(let r=0;r<4;r++) for(let c=0;c<4;c++){ const col=(r+c)%4===0?'#4ade80':(r+c)%4===1?'#fbbf24':'#7dd3fc'; const rc=mk('rect',{x:118+c*92,y:150+r*74,width:80,height:64,rx:6,fill:col,opacity:0.4}); svg.append(rc); cells.push(rc); }
-    startAnim(t=>{ const k=Math.floor(t*5)%cells.length; cells.forEach((rc,i)=>rc.setAttribute('opacity',i===k?'1':i<k?'0.78':'0.3')); });
-  } else if(m==='ood'||m==='transfer'){
-    const c=CITIES[cityIdx]; drawHud(m==='ood'?'5 · MULTI-CITY LEAP':'8 · ZERO-SHOT CHECK',c.name,'Flux err: '+c.flux,'Built-up AUC: '+c.auc,'#4ade80');
-    const rows=[['1-City Baseline',0.719,'#fbbf24'],['Imbalance-Aware',0.899,'#4ade80']];
-    const bars=rows.map(([lb,v,col],i)=>{ const y=210+i*90; svg.appendChild(mk('text',{x:65,y:y-12,fill:'#f4f2ec','font-family':'var(--mono)','font-size':13})).textContent=lb; svg.appendChild(mk('rect',{x:65,y,width:420,height:32,rx:6,fill:'rgba(255,255,255,0.06)'})); const b=mk('rect',{x:65,y,width:Math.round(420*v),height:32,rx:6,fill:col}); svg.append(b); svg.appendChild(mk('text',{x:495,y:y+22,fill:col,'font-family':'var(--mono)','font-size':13,'font-weight':600})).textContent=v.toFixed(3); return b; });
-    svg.appendChild(mk('text',{x:300,y:420,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':12})).textContent=`${c.name}: water↓ ${c.water} · contrast ${c.contrast}`;
-    startAnim(t=>{ bars.forEach((b,i)=>b.setAttribute('opacity',(0.72+0.28*Math.sin(t*2.4+i)).toFixed(2))); });
-  } else if(m==='stage2'||m==='graph'){
-    drawHud(m==='stage2'?'6 · CANOPY GUARD 4.8 m':'7 · NETWORKX PRIORITY','134,223 px saved','33,873 road segments','6,755 Critical/High','#d4953a');
-    svg.appendChild(mk('line',{x1:70,y1:300,x2:530,y2:300,stroke:'#f5c36a','stroke-width':16,opacity:0.4}));
-    const pts=[[140,300],[240,300],[350,300],[460,300]];
-    const trees=pts.map(([cx,cy])=>{ const g=mk('circle',{cx,cy,r:28,fill:'rgba(74,222,128,0.22)',stroke:'#4ade80','stroke-width':1.8}); svg.append(g); return g; });
-    svg.appendChild(mk('text',{x:300,y:410,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent='912 Critical · 5,843 High · 869 canopy corridors';
-    startAnim(t=>{ trees.forEach((tr,i)=>tr.setAttribute('r',(24+6*Math.sin(t*2.2+i)).toFixed(1))); });
+    // UNIQUE 4: 12.29 km macro-block checker with guard-band isolation scan
+    drawHud('4 · 12.29 KM BLOCKS','86 held-out 24 m tiles','24 disjoint blocks','0 px overlap verified','#7dd3fc');
+    const cells=[];
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++){
+      const tp=(r*4+c)%5===0?'TEST':(r*4+c)%4===0?'VAL':'TRAIN';
+      const col=tp==='TEST'?'#4ade80':tp==='VAL'?'#fbbf24':'#7dd3fc';
+      const rc=mk('rect',{x:114+c*94,y:148+r*72,width:84,height:62,rx:6,fill:col,opacity:0.35});
+      const tx=mk('text',{x:156+c*94,y:183+r*72,'text-anchor':'middle',fill:'#0b0b0e','font-family':'var(--mono)','font-size':10,'font-weight':600});
+      tx.textContent=tp; svg.append(rc,tx); cells.push(rc);
+    }
+    const guard=mk('rect',{x:114,y:148,width:84,height:62,rx:6,fill:'none',stroke:'#f4f2ec','stroke-width':2.5});
+    svg.append(guard);
+    svg.appendChild(mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':11.5,'font-weight':600})).textContent='pytest-verified: 0 pixels shared across train / val / test';
+    startAnim(t=>{
+      const k=Math.floor(t*3.2)%cells.length, r=Math.floor(k/4), c=k%4;
+      guard.setAttribute('x',String(114+c*94)); guard.setAttribute('y',String(148+r*72));
+      cells.forEach((rc,i)=>rc.setAttribute('opacity',i===k?'0.96':'0.52'));
+    });
+  } else if(m==='ood'){
+    // UNIQUE 5: Animated tail-imbalance distribution lifting secondary streets (AUC 0.719 -> 0.899)
+    drawHud('5 · TAIL IMBALANCE FIX','1-City AUC: 0.719','Multi-City AUC: 0.899','Flux err: 0.285% → 0.151%','#4ade80');
+    const ox=70, oy=405, bw=34;
+    const base=[12,24,42,68,95,120,145,165,180,190];
+    const lifted=[62,88,110,128,142,155,166,176,184,190];
+    const bars=base.map((v,i)=>{
+      const b=mk('rect',{x:ox+i*46,y:oy-v,width:bw,height:v,rx:4,fill:i<5?'#fbbf24':'#7dd3fc'});
+      svg.append(b); return b;
+    });
+    svg.appendChild(mk('line',{x1:ox,y1:oy,x2:ox+460,y2:oy,stroke:'rgba(255,255,255,0.2)'}));
+    svg.appendChild(mk('text',{x:ox,y:430,fill:'#fbbf24','font-family':'var(--mono)','font-size':10.5})).textContent='← Dim outer lanes (re-weighted)';
+    svg.appendChild(mk('text',{x:ox+456,y:430,'text-anchor':'end',fill:'#7dd3fc','font-family':'var(--mono)','font-size':10.5})).textContent='Bright city core →';
+    const badge=mk('text',{x:300,y:472,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    svg.append(badge);
+    startAnim(t=>{
+      const f=0.5-0.5*Math.cos(t*1.2);
+      bars.forEach((b,i)=>{
+        const h=base[i]+(lifted[i]-base[i])*f;
+        b.setAttribute('y',(oy-h).toFixed(1)); b.setAttribute('height',h.toFixed(1));
+        b.setAttribute('fill',i<5?(f>0.5?'#4ade80':'#fbbf24'):'#7dd3fc');
+      });
+      badge.textContent=`Zero-shot Built-up AUC: ${(0.719+(0.899-0.719)*f).toFixed(3)} · Flux err: ${(0.285-(0.285-0.151)*f).toFixed(3)}%`;
+    });
+  } else if(m==='stage2'){
+    // UNIQUE 6: Swaying avenue tree canopies over lit road protected by Canopy Occlusion Guard
+    drawHud('6 · CANOPY GUARD 4.8 m','134,223 road px saved','Block flux: 0.000013%','Contrast: 39.13×','#d4953a');
+    svg.appendChild(mk('rect',{x:50,y:255,width:500,height:72,rx:6,fill:'#1e293b',stroke:'#475569'}));
+    const roadGlow=mk('rect',{x:50,y:266,width:500,height:50,rx:4,fill:'rgba(245,195,106,0.45)'});
+    svg.append(roadGlow);
+    svg.appendChild(mk('line',{x1:65,y1:291,x2:535,y2:291,stroke:'#fef3c7','stroke-width':2.5,'stroke-dasharray':'14 14'}));
+    const shield=mk('rect',{x:50,y:252,width:500,height:78,rx:8,fill:'none',stroke:'#d4953a','stroke-width':2.6,'stroke-dasharray':'6 4'});
+    svg.append(shield);
+    const canopies=[130,235,345,455].map(cx=>{
+      const c=mk('circle',{cx,cy:291,r:38,fill:'rgba(74,222,128,0.28)',stroke:'#4ade80','stroke-width':1.8});
+      svg.append(c); return {c,cx};
+    });
+    const status=mk('text',{x:300,y:395,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    svg.append(status);
+    svg.appendChild(mk('text',{x:300,y:425,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':10.5})).textContent='OSM road centerline overrides NDVI > 0.45 tree overhang';
+    startAnim(t=>{
+      const guarded=Math.sin(t*1.1)>-0.25;
+      canopies.forEach(({c,cx},i)=>c.setAttribute('cx',(cx+Math.sin(t*1.6+i)*7).toFixed(1)));
+      shield.setAttribute('opacity',guarded?'1':'0.15');
+      roadGlow.setAttribute('fill',guarded?'rgba(245,195,106,0.55)':'rgba(15,23,42,0.75)');
+      status.setAttribute('fill',guarded?'#4ade80':'#f87171');
+      status.textContent=guarded?'✓ CANOPY GUARD ON: 134,223 road px lit (39.13× contrast)':'✗ NAIVE NDVI MASK: lit avenue falsely erased';
+    });
+  } else if(m==='graph'){
+    // UNIQUE 7: Live NetworkX road graph with traffic pulses flowing toward critical junctions
+    drawHud('7 · NETWORKX PRIORITY','33,873 road segments','912 Critical · 5,843 High','QField GeoPackage ready','#f87171');
+    const nodes=[[100,220,0],[220,185,1],[340,210,2],[465,195,0],[150,340,1],[285,320,2],[425,355,1],[285,435,0]];
+    const edges=[[0,1],[1,2],[2,3],[0,4],[1,5],[2,5],[2,6],[4,5],[5,6],[4,7],[5,7],[6,7]];
+    edges.forEach(([a,b])=>svg.appendChild(mk('line',{x1:nodes[a][0],y1:nodes[a][1],x2:nodes[b][0],y2:nodes[b][1],stroke:'rgba(125,211,252,0.32)','stroke-width':2.4})));
+    const pulseDot=edges.map(()=>mk('circle',{r:4,fill:'#f5c36a'}));
+    pulseDot.forEach(d=>svg.append(d));
+    const nEls=nodes.map(([x,y,lvl])=>{
+      const col=lvl===2?'#f87171':lvl===1?'#fbbf24':'#7dd3fc';
+      const c=mk('circle',{cx:x,cy:y,r:lvl===2?13:lvl===1?9:7,fill:col,stroke:'#0b0b0e','stroke-width':2});
+      svg.append(c); return {c,lvl};
+    });
+    svg.appendChild(mk('text',{x:300,y:486,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':10.5})).textContent='Red: Critical (912) · Gold: High (5,843) · Cyan: Standard · 869 canopy corridors';
+    startAnim(t=>{
+      pulseDot.forEach((d,i)=>{
+        const [a,b]=edges[i], p=(t*0.65+i*0.19)%1;
+        d.setAttribute('cx',(nodes[a][0]+(nodes[b][0]-nodes[a][0])*p).toFixed(1));
+        d.setAttribute('cy',(nodes[a][1]+(nodes[b][1]-nodes[a][1])*p).toFixed(1));
+      });
+      nEls.forEach(({c,lvl})=>{ if(lvl===2) c.setAttribute('r',(12+3.5*Math.sin(t*4)).toFixed(1)); });
+    });
+  } else if(m==='transfer'){
+    // UNIQUE 8: Interactive twin-needle radial gauges comparing Unseen City A vs B
+    const c=CITIES[cityIdx];
+    drawHud('8 · ZERO-SHOT GAUGES',c.name,'Flux err: '+c.flux,'Built-up AUC: '+c.auc,'#4ade80');
+    const gauges=[
+      {cx:165,cy:310,lbl:'Water Suppression',pct:parseFloat(c.water),txt:c.water,col:'#7dd3fc'},
+      {cx:435,cy:310,lbl:'Built-Up ROC-AUC',pct:parseFloat(c.auc)*100,txt:c.auc,col:'#4ade80'}
+    ];
+    const arcs=gauges.map(g=>{
+      svg.appendChild(mk('circle',{cx:g.cx,cy:g.cy,r:78,fill:'none',stroke:'rgba(255,255,255,0.08)','stroke-width':16}));
+      const circ=2*Math.PI*78;
+      const arc=mk('circle',{cx:g.cx,cy:g.cy,r:78,fill:'none',stroke:g.col,'stroke-width':16,'stroke-linecap':'round','stroke-dasharray':`${circ}`,'stroke-dashoffset':`${circ}`,transform:`rotate(-90 ${g.cx} ${g.cy})`});
+      svg.append(arc);
+      svg.appendChild(mk('text',{x:g.cx,y:g.cy+6,'text-anchor':'middle',fill:g.col,'font-family':'var(--serif)','font-size':28,'font-weight':700})).textContent=g.txt;
+      svg.appendChild(mk('text',{x:g.cx,y:g.cy+106,'text-anchor':'middle',fill:'#f4f2ec','font-family':'var(--mono)','font-size':11.5})).textContent=g.lbl;
+      return {arc,circ,pct:g.pct};
+    });
+    svg.appendChild(mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent=`${c.name} · Flux Error ${c.flux} · Contrast ${c.contrast}`;
+    startAnim(t=>{
+      const p=Math.min(1,t*1.4), ease=1-Math.pow(1-p,3);
+      arcs.forEach(({arc,circ,pct})=>arc.setAttribute('stroke-dashoffset',(circ*(1-ease*pct/100)).toFixed(1)));
+    });
   } else {
-    drawHud('9 · ONNX CPU BENCH','FP32: 30.38 ms (1.58×)','PyTorch: 48.11 ms','INT8: 48.98 ms (290 KB)','#4ade80');
-    const py=mk('rect',{x:185,y:215,width:0,height:24,rx:5,fill:'#7dd3fc'});
-    const ox=mk('rect',{x:185,y:275,width:0,height:24,rx:5,fill:'#4ade80'});
-    svg.appendChild(mk('text',{x:55,y:232,fill:'#f4f2ec','font-family':'var(--mono)','font-size':12})).textContent='PyTorch 48.1 ms';
-    svg.appendChild(mk('text',{x:55,y:292,fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent='ONNX FP32 30.4 ms';
-    svg.append(py,ox);
-    svg.appendChild(mk('text',{x:300,y:380,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':12})).textContent='0.000% relative flux drift · Intel i5-1035G1 CPU';
-    startAnim(t=>{ const p=(t*0.45)%1; py.setAttribute('width',Math.round(310*p)); ox.setAttribute('width',Math.round(310*Math.min(1,p*1.58)*0.63)); });
+    // UNIQUE 9: 3-lane CPU latency race + live model-size compression bar
+    drawHud('9 · ONNX CPU BENCH','FP32: 30.38 ms (1.58×)','PyTorch: 48.11 ms','INT8: 290.2 KB (3.2× smaller)','#4ade80');
+    const lanes=[
+      {lb:'PyTorch FP32 (927 KB)',ms:48.11,col:'#7dd3fc',y:185},
+      {lb:'ONNX FP32 (884 KB, 1.58×)',ms:30.38,col:'#4ade80',y:255},
+      {lb:'ONNX INT8 (290 KB, 3.2×↓)',ms:48.98,col:'#fbbf24',y:325}
+    ];
+    const racers=lanes.map(ln=>{
+      svg.appendChild(mk('text',{x:55,y:ln.y-10,fill:ln.col,'font-family':'var(--mono)','font-size':11.5,'font-weight':600})).textContent=ln.lb;
+      svg.appendChild(mk('rect',{x:55,y:ln.y,width:430,height:24,rx:5,fill:'rgba(255,255,255,0.06)'}));
+      const r=mk('rect',{x:55,y:ln.y,width:0,height:24,rx:5,fill:ln.col});
+      svg.append(r);
+      svg.appendChild(mk('text',{x:495,y:ln.y+17,fill:'#f4f2ec','font-family':'var(--mono)','font-size':11.5})).textContent=ln.ms+' ms';
+      return {r,ms:ln.ms};
+    });
+    svg.appendChild(mk('rect',{x:55,y:398,width:490,height:64,rx:8,fill:'rgba(74,222,128,0.08)',stroke:'#4ade80'}));
+    svg.appendChild(mk('text',{x:300,y:426,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent='SELECTED: ONNX FP32 (30.38 ms · 0.000% flux drift)';
+    svg.appendChild(mk('text',{x:300,y:448,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':10.5})).textContent='INT8 is 3.2× smaller but slower on AVX-only i5-1035G1 CPU';
+    startAnim(t=>{
+      const p=(t*0.38)%1;
+      racers.forEach(({r,ms})=>r.setAttribute('width',Math.round(430*Math.min(1,p*(48.98/ms)))));
+    });
   }
 }
 
