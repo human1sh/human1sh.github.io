@@ -240,7 +240,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           <rect width="600" height="600" fill="url(#g)"/>
           <g id="ag-field"></g>
           <g id="ag-sersic" opacity="0"></g>
-          <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
+          <g id="acad-anim" pointer-events="none"></g>
+        <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
             <rect id="hud-box" width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.48)"/>
             <text id="hud-t" x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600"></text>
             <text id="hud-1" x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)"></text>
@@ -502,6 +503,32 @@ const HUD_META = {
   explore:  ['#d4953a', '9 · SÉRSIC 1C EXPLORER', 'Adjust index n (0.5–6.0)', 'Adjust R_e (2″–24″)', '0.396″/px SDSS scale']
 };
 
+let aRaf = 0, aT0 = 0;
+function stopAcadAnim(){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(L)L.innerHTML=''; }
+function runAcadAnim(fn){ stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
+function syncAcadAnim(m){
+  stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
+  if(m=='question'||m=='baseline'||m=='wcs'||m=='feedme'){
+    const lock=mk('circle',{cx:285,cy:345,r:48,fill:'none',stroke:m=='baseline'?'#f87171':'#4ade80','stroke-width':2.2});
+    const sweep=mk('line',{x1:160,x2:410,y1:345,y2:345,stroke:'#d4953a','stroke-width':1.6,opacity:'0.6'});
+    L.append(lock,sweep);
+    runAcadAnim(t=>{
+      const p=(t*0.7)%1;
+      lock.setAttribute('r',(32+p*96).toFixed(1));
+      lock.setAttribute('opacity',(1-p).toFixed(2));
+      const y=250+190*(0.5-0.5*Math.cos(t*1.2));
+      sweep.setAttribute('y1',y.toFixed(1)); sweep.setAttribute('y2',y.toFixed(1));
+    });
+  } else if(m=='fit'||m=='output'){
+    const box=mk('rect',{x:42,y:m=='output'?148:195,width:162,height:162,rx:8,fill:'none',stroke:'#d4953a','stroke-width':2.4});
+    L.append(box);
+    runAcadAnim(t=>{
+      const idx=Math.floor(t*1.1)%3;
+      box.setAttribute('x',String(42+idx*176));
+      box.setAttribute('stroke',idx===2?'#4ade80':idx===1?'#7dd3fc':'#d4953a');
+    });
+  }
+}
 function drawStage() {
   const m = S.mode, fg = $('#ag-field'), sg = $('#ag-sersic');
   const [col, t, l1, l2, l3] = HUD_META[m];
@@ -595,6 +622,7 @@ function drawStage() {
   else if (m == 'batch') ro.textContent = 'CLI: --ra/--dec (single) or --batch (all RD=*) · pytest-verified offline logic';
   else if (m == 'output') ro.textContent = '10 outputs saved per target including 2 QC PNGs and galfit_params.txt';
   else ro.textContent = `Sérsic 1C: n = ${S.n.toFixed(1)} (${S.n < 1.8 ? 'disk-like' : S.n > 3.2 ? 'bulge/elliptical' : 'intermediate'}) · R_e = ${S.re.toFixed(1)}″ (${(S.re / 0.396).toFixed(1)} px)`;
+  syncAcadAnim(m);
 }
 
 function drawDrawer() {

@@ -262,7 +262,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           </defs>
           <rect width="600" height="600" fill="url(#g)"/>
           <g id="gi-plot"></g>
-          <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
+          <g id="acad-anim" pointer-events="none"></g>
+        <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
             <rect id="hud-box" width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.48)"/>
             <text id="hud-t" x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600"></text>
             <text id="hud-1" x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)"></text>
@@ -691,6 +692,43 @@ function syncStagePill(chIdx) {
   $$('.pipe-pill').forEach(p => p.classList.toggle('on', +p.dataset.ch === active));
 }
 
+let aRaf = 0, aT0 = 0;
+function stopAcadAnim(){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(L)L.innerHTML=''; }
+function runAcadAnim(fn){ stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
+function syncAcadAnim(m){
+  stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
+  if(m=='question'||m=='baseline'||m=='sie'||m=='sweep'||m=='explore'){
+    const yTop = (m=='sie') ? 264 : (m=='sweep') ? 318 : 186;
+    const h = 486 - yTop;
+    const cur = mk('line',{x1:48,x2:48,y1:yTop,y2:486,stroke:'#f5c36a','stroke-width':1.9,opacity:'0.82','stroke-dasharray':'4 3'});
+    const dotG = mk('circle',{cx:48,cy:486,r:6.2,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.6});
+    const dotR = mk('circle',{cx:48,cy:486,r:5.8,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.6});
+    const tagBg = mk('rect',{x:54,y:yTop+2,width:128,height:20,rx:4,fill:'rgba(11,11,14,0.88)',stroke:'rgba(245,195,106,0.5)'});
+    const tag = mk('text',{x:60,y:yTop+16,fill:'#f5c36a','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    L.append(cur,dotR,dotG,tagBg,tag);
+    const liveSim = (m=='explore') ? runGraySim(S.ic,S.id,0.1,S.seed,400,600,20) : (m=='sie' ? runGraySim(30*S.sie,3.0*S.sie,0.1,42,400,600,20*S.sie) : SIM_BASE);
+    const mxI = (m=='explore') ? Math.max(100, ...liveSim.inf) : (m=='sie' ? Math.max(120, ...liveSim.inf) : 140);
+    runAcadAnim(t=>{
+      const u=(t*0.18)%1, x=48+u*504, idx=Math.min(liveSim.inf.length-1, Math.floor(u*(liveSim.inf.length-1)));
+      const yg = 486 - Math.min(1, liveSim.inf[idx]/mxI)*h;
+      const yr = 486 - Math.min(1, Math.exp(-Math.pow((u-0.22)/(u<0.22?0.08:0.19),2)))*h;
+      cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
+      dotG.setAttribute('cx',x.toFixed(1)); dotG.setAttribute('cy',yg.toFixed(1));
+      dotR.setAttribute('cx',x.toFixed(1)); dotR.setAttribute('cy',yr.toFixed(1));
+      dotR.setAttribute('opacity', (m=='question'||m=='baseline')?'1':'0');
+      const tx = (x>415?x-134:x+8);
+      tagBg.setAttribute('x',tx.toFixed(1));
+      tag.setAttribute('x',(tx+6).toFixed(1));
+      tag.textContent = `t=${Math.round(u*400)} · I=${liveSim.inf[idx]}/600`;
+    });
+  } else if(m=='gray'||m=='empirical'){
+    const bars=[...$('#g-plot').querySelectorAll('rect')];
+    runAcadAnim(t=>{
+      const k=Math.floor(t*(m=='gray'?3.2:1.6))%Math.max(1,bars.length);
+      bars.forEach((b,i)=>b.setAttribute('opacity',i===k?'1':'0.62'));
+    });
+  }
+}
 function drawStage() {
   const m = S.mode, pg = $('#gi-plot');
   const showShield = (m === 'gray');
@@ -839,6 +877,7 @@ function drawStage() {
   else if (m == 'endemic') ro.textContent = 'T = 650 stochastic run: endemic persistence & irregular surges from immunity drift';
   else if (m == 'paper') ro.textContent = 'Published in Journal of Biosciences 49:10 (2024) · DOI: 10.1007/s12038-023-00382-y';
   else ro.textContent = `Live ABM (${S.country}): I_c=${S.ic} EU · I_d=${S.id.toFixed(1)} EU · seed #${S.seed}`;
+  syncAcadAnim(m);
 }
 
 function drawDrawer() {
