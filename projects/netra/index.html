@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NETRA: Terrain-Aware Multi-Sensor Siting · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="Where should radar and LWIR EO-IR sensors be sited on real Indian mountain terrain to minimize blind zones in under 25 ms on a single CPU core? Built on Copernicus GLO-30 with ISRO Bhoonidhi/MOSDAC clients (iDEX DISC-X PS 59).">
+<meta name="description" content="Where should radar and LWIR EO-IR sensors be sited on real Indian mountain terrain to minimize blind zones in under 25 ms on a single CPU core? 100% sovereign ISRO data (Cartosat-1 CartoDEM 30 m + INSAT-3DR, iDEX DISC-X PS 59).">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,9 +113,9 @@ footer.cta p{margin:0 auto 18px}
       <h1>NETRA</h1>
       <p class="subtitle"><strong>N</strong>etwork <strong>E</strong>valuation for <strong>T</strong>errain-aware <strong>R</strong>adar &amp; <strong>O</strong>ptical <strong>A</strong>rray Siting. Given a real 30&times;30&nbsp;km Himalayan tile and a budget of radar + LWIR EO-IR sensors, place them to minimize terrain-masked blind zones in under <strong>25&nbsp;ms</strong> per site on a single CPU core.</p>
       <div class="hero-stats">
-        <div class="stat"><b>47.8%</b><span>Ladakh coverage (25.2% redundant)</span></div>
-        <div class="stat amber"><b>24.6%</b><span>Arunachal monsoon (5.7&times; peak)</span></div>
-        <div class="stat green"><b>23.0 ms</b><span>C++17 1000&times;1000 radar (22.8&times; speedup)</span></div>
+        <div class="stat"><b>47.5%</b><span>Ladakh CartoDEM (25.0% redundant)</span></div>
+        <div class="stat amber"><b>23.8%</b><span>Arunachal CartoDEM (2.8&times; peak)</span></div>
+        <div class="stat green"><b>24.0 ms</b><span>C++17 1000&times;1000 radar (22.8&times; speedup)</span></div>
       </div>
     </div>
     <div class="canvas-card">
@@ -134,7 +134,7 @@ footer.cta p{margin:0 auto 18px}
     <div class="wrap">
       <div class="screen-tag">01 / Problem &amp; Baseline Failure</div>
       <h2>Why naive highest-peak siting fails in real Himalayan terrain</h2>
-      <p>Placing sensors on the highest elevation peaks maximizes altitude, not line-of-sight coverage. In steep valley-and-ridge regimes, crest shoulders shadow the slopes and valley floors immediately below them—the classic <em>dead-zone-below-crest</em> failure mode. On real <strong>Copernicus DEM GLO-30</strong> tiles from Arunachal Pradesh, naive highest-peak siting collapses to <strong>4.3%</strong> coverage—half of random placement (<strong>8.4%</strong>).</p>
+      <p>Placing sensors on the highest elevation peaks maximizes altitude, not line-of-sight coverage. In steep valley-and-ridge regimes, crest shoulders shadow the slopes and valley floors immediately below them—the classic <em>dead-zone-below-crest</em> failure mode. Across real <strong>ISRO Cartosat-1 CartoDEM 30&nbsp;m</strong> tiles from Ladakh and Arunachal Pradesh, naive highest-peak siting leaves 81.1%&ndash;91.5% of the area blind.</p>
       <div class="canvas-card" style="margin-top:16px">
         <canvas id="anim-ch1-crest" width="960" height="220" aria-label="Animated dead-zone-below-crest terrain masking geometry"></canvas>
         <div class="canvas-cap">
@@ -145,11 +145,11 @@ footer.cta p{margin:0 auto 18px}
       <div class="grid-2">
         <figure class="fig">
           <img src="../../images/projects/netra/02_coverage_comparison.png" alt="Ladakh coverage comparison: random vs highest-peak vs NETRA" loading="lazy">
-          <figcaption>Ladakh High-Altitude Ridge (3177&ndash;5804 m, Winter P90): NETRA lifts P_joint&ge;0.80 coverage from 18.8% (peak) to 47.7%.</figcaption>
+          <figcaption>Ladakh High-Altitude Ridge (CartoDEM 3151&ndash;5772 m, Winter P90): NETRA lifts P_joint&ge;0.80 coverage from 18.9% (peak) to 47.5%.</figcaption>
         </figure>
         <figure class="fig">
           <img src="../../images/projects/netra/11_arunachal_coverage_comparison.png" alt="Arunachal coverage comparison under monsoon degradation" loading="lazy">
-          <figcaption>Arunachal Forested Valley (188&ndash;1815 m, Monsoon P90): Peak siting drops to 4.3%; NETRA reaches 24.6% (5.7&times; higher).</figcaption>
+          <figcaption>Arunachal Forested Valley (CartoDEM 43&ndash;1924 m, Monsoon P90): Peak siting hits 8.5%; NETRA reaches 23.8% (2.8&times; higher).</figcaption>
         </figure>
       </div>
     </div>
@@ -172,7 +172,7 @@ footer.cta p{margin:0 auto 18px}
         <table>
           <thead>
             <tr>
-              <th>AOI (Copernicus GLO-30)</th>
+              <th>AOI (ISRO CartoDEM 30 m)</th>
               <th>Season (P90)</th>
               <th class="num">Random</th>
               <th class="num">Highest-Peak</th>
@@ -186,22 +186,22 @@ footer.cta p{margin:0 auto 18px}
             <tr>
               <td>Ladakh High-Altitude Ridge</td>
               <td>Winter Snow/Wind</td>
-              <td class="num">23.3%</td>
-              <td class="num">18.8%</td>
-              <td class="num hi">47.8%</td>
-              <td class="num hi">35.8%</td>
-              <td class="num">52.6%</td>
-              <td class="num">46.7&ndash;48.0%</td>
+              <td class="num">20.0%</td>
+              <td class="num">18.9%</td>
+              <td class="num hi">47.5%</td>
+              <td class="num hi">35.3%</td>
+              <td class="num">52.4%</td>
+              <td class="num">46.2&ndash;47.7%</td>
             </tr>
             <tr>
               <td>Arunachal Forested Valley</td>
               <td>Monsoon Fog/Cloud</td>
-              <td class="num">8.4%</td>
-              <td class="num">4.3%</td>
-              <td class="num hi">24.6%</td>
-              <td class="num hi">21.2%</td>
-              <td class="num">37.3%</td>
-              <td class="num">22.8&ndash;26.3%</td>
+              <td class="num">7.4%</td>
+              <td class="num">8.5%</td>
+              <td class="num hi">23.8%</td>
+              <td class="num hi">16.8%</td>
+              <td class="num">32.3%</td>
+              <td class="num">21.2&ndash;25.4%</td>
             </tr>
           </tbody>
         </table>
@@ -223,7 +223,7 @@ footer.cta p{margin:0 auto 18px}
   <section class="block" id="screen-3">
     <div class="wrap">
       <div class="screen-tag">03 / Compiled C++17 Kernel</div>
-      <h2>23.0 ms single-core evaluation on 1000&times;1000 (30 m) tiles</h2>
+      <h2>24.0 ms single-core evaluation on 1000&times;1000 (30 m) tiles</h2>
       <p>Replacing naive <code>O(R&sup3;)</code> per-cell ray marching with an exact <code>O(R&sup2;)</code> octant radial horizon-slope DP compiled to C++17 (<code>netra_cpp</code> via <code>pybind11</code> + standalone <code>ctest</code> suite) clears the 50&nbsp;ms operational CPU target with more than 2&times; headroom and bit-tight parity against the Python reference.</p>
       <div class="canvas-card" style="margin-top:16px">
         <canvas id="anim-ch3-octant" width="960" height="210" aria-label="Animated 8-octant radial horizon-slope DP expansion"></canvas>
@@ -247,26 +247,26 @@ footer.cta p{margin:0 auto 18px}
           <tbody>
             <tr>
               <td>Full Tile (1000&times;1000 @ 30 m) &mdash; Radar</td>
-              <td class="num">522.6 ms</td>
-              <td class="num hi">22.96 ms</td>
+              <td class="num">548.4 ms</td>
+              <td class="num hi">24.03 ms</td>
               <td class="num hi">22.8&times;</td>
-              <td class="num">2.32e-06</td>
+              <td class="num">1.58e-06</td>
               <td class="num">0.00e+00</td>
             </tr>
             <tr>
               <td>Full Tile (1000&times;1000 @ 30 m) &mdash; EO-IR</td>
               <td class="num">&mdash;</td>
-              <td class="num hi">16.14 ms</td>
+              <td class="num hi">15.56 ms</td>
               <td class="num">&mdash;</td>
               <td class="num">5.96e-08</td>
               <td class="num">0.00e+00</td>
             </tr>
             <tr>
               <td>Planning Grid (200&times;200 @ 150 m) &mdash; Radar</td>
-              <td class="num">71.83 ms</td>
-              <td class="num hi">0.96 ms</td>
-              <td class="num hi">74.9&times;</td>
-              <td class="num">2.32e-06</td>
+              <td class="num">74.56 ms</td>
+              <td class="num hi">0.93 ms</td>
+              <td class="num hi">80.3&times;</td>
+              <td class="num">1.58e-06</td>
               <td class="num">0.00e+00</td>
             </tr>
           </tbody>
@@ -290,7 +290,7 @@ footer.cta p{margin:0 auto 18px}
     <div class="wrap">
       <div class="screen-tag">04 / Sovereign ISRO Data Readiness</div>
       <h2>Authenticated Bhoonidhi &amp; MOSDAC clients verified online</h2>
-      <p>Alongside reproducible public <code>Copernicus GLO-30</code> benchmarks, <code>src/netra/isro_ingest.py</code> connects to official ISRO portals for sovereign Indian defence deployment. Credentials remain strictly local in gitignored <code>.env</code>.</p>
+      <p>NETRA runs on <strong>100% sovereign ISRO data</strong> via <code>src/netra/isro_ingest.py</code> and <code>src/netra/dem.py</code>. All non-ISRO DEMs have been removed. Credentials remain strictly local in gitignored <code>.env</code>.</p>
       <div class="canvas-card" style="margin-top:16px">
         <canvas id="anim-ch4-isro" width="960" height="210" aria-label="Animated INSAT-3DR geostationary scan and ISRO AOI beacons"></canvas>
         <div class="canvas-cap">
