@@ -2975,10 +2975,39 @@ body.no-top-bar .intro-text {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.82;
+  opacity: 0.9;
   transition: opacity 240ms var(--ease-out), transform 420ms var(--ease-out);
   z-index: 0;
   pointer-events: none;
+}
+
+.stat-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.stat-badge--civil {
+  color: #7dd3fc;
+  border-color: rgba(125, 211, 252, 0.45);
+}
+
+.stat-badge--defence {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
 }
 
 .stat-tile:hover {
