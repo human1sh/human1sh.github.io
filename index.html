@@ -190,8 +190,8 @@
       </div>
       <div class="pj-tiles" role="tablist" aria-label="Project lanes">
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-civil" id="pj-tab-civil" data-lane="civil">
-          <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /></span>
-          <span class="pj-tile-text"><span class="pj-tile-title">Civil</span><span class="pj-tile-promise">Water, land and hazards from orbit</span><span class="pj-tile-count">1 project &middot; more soon</span></span>
+          <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><img src="images/domains/tile-civil-hazard.jpg" alt="" loading="lazy" /></span>
+          <span class="pj-tile-text"><span class="pj-tile-title">Civil</span><span class="pj-tile-promise">Water, land and hazards from orbit</span><span class="pj-tile-count">2 projects &middot; more soon</span></span>
         </button>
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-defence" id="pj-tab-defence" data-lane="defence">
           <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-defence-maritime.jpg" alt="" loading="lazy" /><img src="images/domains/tile-defence-edge.jpg" alt="" loading="lazy" /></span>
@@ -211,7 +211,7 @@
       </div>
       <div class="pj-stage">
       <div class="pj-panel" role="tabpanel" id="pj-panel-civil" aria-labelledby="pj-tab-civil" data-lane="civil" hidden>
-        <div class="pj-panel-head"><p class="pj-intro">Public-interest Earth observation: auditing water assets from 1.1&nbsp;m satellite imagery.</p>
+        <div class="pj-panel-head"><p class="pj-intro">Public-interest Earth observation: optical water audits and live NISAR InSAR hazard monitoring.</p>
           <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
         </div>
         <article class="pj-spot" id="pj-vistar" data-slug="vistar" data-skills="sense estimate" hidden>
@@ -226,7 +226,19 @@
           </div>
           <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="56" data-prefix="" data-suffix="&nbsp;m" data-dec="0">56&nbsp;m</span><span class="pj-hero-label">geolocation error found and fixed</span><span class="pj-hero-sub">AP@50 0.106 &rarr; 0.383 on 1.1&nbsp;m Cartosat-3</span></aside>
         </article>
-        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix</span></span></button><span class="pj-rail-item pj-rail-item--soon" aria-hidden="true">+ more soon</span></div>
+        <article class="pj-spot" id="pj-shvaas" data-slug="shvaas" data-skills="sense estimate trust edge" hidden>
+          <div class="pj-spot-left">
+            <a class="pj-spot-media" href="projects/shvaas/" aria-label="Open SHVAAS case study"><img src="images/domains/tile-civil-hazard.jpg" alt="SHVAAS result preview" loading="lazy" /><span class="pj-status">Shipped</span></a>
+            <div class="pj-spot-text">
+              <h3>SHVAAS</h3>
+              <p class="pj-line">Millimetre-scale ground deformation &amp; dual-use CCD from live 2025&ndash;2026 NISAR L-band InSAR, Tropo-PINN, C++17 (30.4&times;), and ISRO LISS-4 tip-and-cue.</p>
+              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
+              <div class="pj-spot-actions"><a class="pj-open" href="projects/shvaas/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same C++17/cue stack: RADAR-HSI &rarr;</button></div>
+            </div>
+          </div>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="29.0" data-prefix="&minus;" data-suffix="%" data-dec="1">&minus;29.0%</span><span class="pj-hero-label">OOD RMS error vs MintPy</span><span class="pj-hero-sub">30.4&times; C++17 &middot; 94.3% LISS-4 cue savings</span></aside>
+        </article>
+        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix</span></span></button><button class="pj-rail-item" type="button" data-slug="shvaas" data-skills="sense estimate trust edge"><img src="images/domains/tile-civil-hazard.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">SHVAAS</span><span class="pj-rail-metric">&minus;29% vs MintPy</span></span></button><span class="pj-rail-item pj-rail-item--soon" aria-hidden="true">+ more soon</span></div>
       </div>
       <div class="pj-panel" role="tabpanel" id="pj-panel-defence" aria-labelledby="pj-tab-defence" data-lane="defence" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Maritime awareness and rover/UGV perception, with a confidence an operator can act on.</p>
