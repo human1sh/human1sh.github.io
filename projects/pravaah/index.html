@@ -1,843 +1,739 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
-  <title>PRAVAAH — Project Story · Himanshu Bhisikar</title>
-  <meta name="description" content="Physics-Regularized Atmospheric &amp; Aerosol Hybrid on 4.18M Indian CPCB Sensor-Hours" />
-  <meta name="author" content="Himanshu Abhay Bhisikar" />
-  <link rel="canonical" href="https://human1sh.github.io/projects/pravaah/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/css/site.css?v=20261219q" />
-  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261220b" />
-  <script defer src="../../assets/js/site.js?v=20261219a"></script>
-  <script defer src="../../assets/js/project-showcase.js?v=20261216t"></script>
-  <meta property="og:image" content="https://human1sh.github.io/images/projects/pravaah.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://human1sh.github.io/images/projects/pravaah.webp" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRAVAAH: Physics-Constrained Air Quality &amp; NCAP Audit · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Algebraic ventilation-dilution backbone + autograd wind-monotonicity PINN on 4.18M hourly Indian CPCB CAAQM records (2019–2025), cutting physical violations 6.3× and auditing NCAP cities.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;--card:rgba(13,13,19,.88);--ink:#f4f2ec;--mute:#b2b0ba;--line:rgba(255,255,255,.14);
+  --water:#7dd3fc;--act:#4ade80;--par:#fbbf24;--dry:#f87171;--box:#d4953a;--stage:rgba(13,13,19,.86);
+  --serif:"STIX Two Text",Georgia,serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,11,14,.62) 0%,rgba(11,11,14,.74) 45%,rgba(11,11,14,.82) 100%),url('../../images/projects/covers/cover-pravaah.jpg') center/cover no-repeat;
+  filter:brightness(.92) saturate(1.06);
+}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
+h3{font-size:1.18rem}
+p{margin:.5em 0;max-width:62ch}
+a{color:var(--box);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;border-radius:4px;font-size:.86em;color:var(--ink)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--water),var(--box));z-index:40}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(11,11,14,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:11.5px;padding:5px 13px;border-radius:999px}
+.topnav a.back{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.topnav a.back:hover{border-color:var(--box);color:var(--box)}
+.topnav a.gh{background:var(--box);color:#0b0b0e;font-weight:600}
+.topnav a.gh:hover{filter:brightness(1.08)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);border:1px solid rgba(125,211,252,.35);background:rgba(125,211,252,.07);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;text-align:center}
+header.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%)}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(10px);transition:opacity 1050ms cubic-bezier(.22,1,.36,1),transform 1050ms cubic-bezier(.22,1,.36,1)}
+header.hero .wrap.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){header.hero .wrap{opacity:1;transform:none;transition:none}}
+header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11.5px;background:rgba(11,11,14,.55);backdrop-filter:blur(6px)}
+header.hero h1{font-size:clamp(3.3rem,7.4vw,5.6rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#f5c36a;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.lead{font-size:1.18rem;color:rgba(244,242,236,.95);line-height:1.56;max-width:64ch;margin:0 auto;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero-brief{width:min(900px,100%);margin:28px auto 0;padding:16px 20px;border-radius:10px;background:rgba(11,11,14,.58);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;text-align:left}
+.hero-brief div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
+.hero-brief div strong{display:block;font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.35}
+.hero-origin{margin:16px auto 0;font-family:var(--mono);font-size:.82rem;color:rgba(244,242,236,.85);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-scroll{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:.76rem;color:var(--mute);text-decoration:none;letter-spacing:.04em;transition:color 160ms}
+.hero-scroll:hover{color:var(--box);text-decoration:none}
+@media(max-width:720px){.hero-brief{grid-template-columns:1fr;text-align:center}}
+.hero-controls{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
+.tog{margin:0;font-size:.94rem;color:var(--mute);display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.tog button{padding:.42rem 1.05rem;font-size:.92rem;margin:0}
+.hero-hooks{margin:0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.9rem;text-decoration:none;border:1px solid var(--line);background:rgba(11,11,14,.6);color:var(--ink);backdrop-filter:blur(6px);transition:border-color 160ms,color 160ms,transform 160ms}
+.hero-hooks a:hover{border-color:var(--box);color:var(--box);transform:translateY(-1px);text-decoration:none}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.hero-hooks a.prim:hover{filter:brightness(1.08);color:#0b0b0e}
+button,.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:999px;padding:.32rem .95rem;margin:.15rem .25rem .15rem 0;transition:border-color 160ms,background 160ms,color 160ms}
+button:hover,.chip:hover{border-color:var(--box)}
+button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--box);outline-offset:2px}
+body:not(.tech) .te,body.tech .pl{display:none}
+
+.story-shell{position:relative}
+main#story{padding-bottom:72px}
+.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
+.stage{height:100%;min-height:0;display:flex;flex-direction:column;touch-action:pan-y;position:relative;background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 42px rgba(0,0,0,.42)}
+.stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
+.deck{height:100%;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--box);border-radius:12px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.deck-body{flex:1 1 0;min-height:0;overflow-y:auto;padding:1.05rem 1.45rem;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.step{display:none}
+.step.on{display:block;animation:stepFade 260ms ease}
+@keyframes stepFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.deck-nav{flex:0 0 60px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 1.65rem;border-top:1px solid var(--line);background:rgba(11,11,14,.92)}
+.deck-nav button{font-family:var(--mono);font-size:.88rem;padding:.42rem 1.1rem;margin:0;border-radius:999px;min-width:116px;text-align:center}
+.deck-nav button#btn-next{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600;min-width:132px}
+.deck-nav button#btn-next:hover{filter:brightness(1.08)}
+.deck-nav button:disabled{opacity:.3;cursor:default;pointer-events:none}
+.deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
+.sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
+.sentinel{height:68vh;scroll-snap-align:start}
+.sentinel:last-child{height:100vh}
+#ro{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;padding:.62rem .95rem;font-family:var(--mono);font-size:.88rem;line-height:1.4;color:var(--ink);backdrop-filter:blur(8px)}
+.qa-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:4;width:min(380px,88%);padding:18px 20px;border-radius:12px;background:rgba(12,12,16,.95);border:1px solid rgba(255,255,255,.16);box-shadow:0 22px 54px rgba(0,0,0,.62);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity 320ms ease,transform 320ms ease}
+.qa-overlay.is-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.qa-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-family:var(--mono);font-size:.8rem;border-bottom:1px solid var(--line)}
+.qa-row:last-of-type{border-bottom:0}
+.qa-pass{color:var(--act);font-weight:700}
+.qa-stamp{position:absolute;right:14px;bottom:12px;transform:rotate(-7deg);padding:4px 10px;border:2px solid var(--act);border-radius:6px;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--act);background:rgba(74,222,128,.1);text-transform:uppercase}
+header.hero,section.block,footer.cta{scroll-snap-align:start}
+.step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
+.step h2{font-size:clamp(1.65rem,2.4vw,2.1rem);margin:.14em 0 .25em;line-height:1.1}
+.step p{color:rgba(244,242,236,.92);font-size:1.02rem;line-height:1.48;margin:.36em 0}
+.ch-points{margin:.48rem 0 0;padding-left:1.18rem;color:rgba(244,242,236,.88);font-size:.92rem;line-height:1.4}
+.ch-points li{margin-bottom:.22rem}
+.ch-points strong{color:var(--ink);font-weight:600}
+.team{font-size:.89rem;line-height:1.4;color:var(--mute);border-top:1px dashed var(--line);margin:.58rem 0 0;padding-top:.44rem}
+.team b{color:var(--water)}
+.snap-row{display:flex;align-items:center;gap:14px;margin-top:.55rem;padding:.52rem .75rem;border-radius:8px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.snap-ctrl{flex:1 1 auto;min-width:0}
+.snap-ctrl label{margin:0 0 .12rem}
+.snap-row button{flex:0 0 auto;margin:0;white-space:nowrap;font-family:var(--mono);font-size:.84rem;padding:.44rem 1.05rem}
+
+label{display:block;font-family:var(--mono);font-size:.83rem;color:var(--mute);margin:.4rem 0 .1rem}
+label output{float:right;color:var(--box);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--box);cursor:pointer;touch-action:none}
+#chips .chip{padding:.24rem .68rem;font-size:.82rem;margin:0}
+#drawer{margin-top:.55rem;border-top:1px solid var(--line);padding-top:.55rem;font-size:.86rem}
+#drawer dl{display:grid;grid-template-columns:auto 1fr;gap:.18rem .85rem;margin:.3rem 0}
+#drawer dt{color:var(--mute);font-family:var(--mono);font-size:.78rem}
+#drawer dd{margin:0;font-family:var(--mono);font-size:.82rem}
+
+.pipe-strip{display:flex;flex-wrap:wrap;gap:6px;padding:11px 13px;background:rgba(11,11,14,.9);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.pipe-pill{font-family:var(--mono);font-size:11.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:all 160ms;margin:0}
+.pipe-pill:hover{color:var(--ink);border-color:var(--mute)}
+.pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.stage-chip{display:inline-flex;align-items:center;gap:6px;margin:0 0 .3rem .6rem;font-family:var(--mono);font-size:11.5px;padding:3px 11px;border-radius:999px;background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.38);color:var(--water);vertical-align:middle}
+.jargon{margin:.55rem 0 0;padding:.54rem .82rem;border-radius:8px;background:rgba(255,255,255,.045);border-left:3px solid var(--box);font-size:.9rem;color:rgba(244,242,236,.88);line-height:1.42}
+.jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
+
+section.block{padding:20px 0 24px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.10);position:relative}
+#gallery-s{padding:14px 0 68px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:.35rem}
+.sec-head h2{font-size:clamp(1.55rem,2.5vw,2rem);text-shadow:0 2px 18px rgba(0,0,0,.88);margin:0}
+.sec-nav{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sec-foot{position:absolute;right:calc(22px + 1.65rem);bottom:27px;margin:0}
+.sec-btn{display:inline-flex;align-items:center;gap:6px;padding:.36rem .95rem;border-radius:999px;font-family:var(--mono);font-size:.8rem;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(11,11,14,.72);color:var(--ink);backdrop-filter:blur(8px);transition:border-color 160ms,color 160ms,transform 160ms}
+.sec-btn:hover{border-color:var(--box);color:var(--box);transform:translateY(-1px);text-decoration:none}
+.sec-btn.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.sec-btn.prim:hover{filter:brightness(1.08);color:#0b0b0e}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1.2rem;margin-top:.55rem}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.65rem 1.05rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 28px rgba(0,0,0,.38);overflow:hidden}
+figure figcaption{font-family:var(--serif);font-size:1.02rem;font-weight:600;margin-bottom:.28rem;color:var(--ink)}
+figure svg{width:100%;height:auto;max-height:84px;display:block}
+figure .n{color:var(--mute);font-size:.82rem;margin:.38rem 0 0;line-height:1.38}
+.bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .85s ease}
+.in .bar{transform:scaleX(1)}
+.sk{display:flex;height:20px;border-radius:5px;overflow:hidden;gap:2px;margin:.35rem 0}
+.sk i{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.in .sk i{transform:scaleX(1)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:.76rem;color:var(--mute)}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.big{font:600 2.05rem var(--serif);color:var(--box);line-height:1.12;margin:.12rem 0}
+.kpi-band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 18px;margin-top:.85rem;padding:13px 18px;border-radius:10px;background:rgba(11,11,14,.74);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px;transition:background 160ms,transform 160ms}
+.kpi-band a.kpi-item:hover{background:rgba(255,255,255,.05);transform:translateY(-2px);text-decoration:none}
+.kpi-band a.kpi-item:hover b{color:#f5c36a}
+.kpi-band b{font:600 1.65rem var(--serif);display:block;color:var(--box);line-height:1.08}
+.kpi-band span{color:var(--ink);font-size:.82rem;font-family:var(--mono);display:block;margin-top:2px}
+.kpi-band small{color:var(--water);font-size:.74rem;font-family:var(--mono);display:block;margin-top:1px}
+@media(max-width:920px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dual-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:.55rem}
+.dual-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dual-box h3{margin:0 0 8px;font-size:1.12rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-c,.pill-d{font-family:var(--mono);font-size:10.5px;padding:2px 9px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase}
+.pill-c{background:rgba(125,211,252,.14);border:1px solid rgba(125,211,252,.4);color:var(--water)}
+.pill-d{background:rgba(212,149,58,.15);border:1px solid rgba(212,149,58,.45);color:var(--box)}
+.dual-box ul{margin:0;padding-left:1.1rem;font-size:.91rem;line-height:1.45;color:rgba(244,242,236,.9)}
+.dual-box li{margin-bottom:5px}
+.team-subhead{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.7rem);margin:1.05rem 0 .45rem;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.hire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem 1.05rem}
+.hire>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.85rem 1.05rem;backdrop-filter:blur(10px)}
+.hire h3{margin:0 0 .22rem;color:var(--box);font-size:1.02rem}
+.hire p{margin:0;font-size:.88rem;line-height:1.42;color:rgba(244,242,236,.88)}
+@media(max-width:960px){.dual-wrap{grid-template-columns:1fr}.hire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hire{grid-template-columns:1fr}}
+.cta-row{margin-top:1.05rem;padding-top:.85rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.cta-row h2{margin:0;font-size:clamp(1.25rem,2vw,1.55rem);text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.cta-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cta-links a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.42rem 1.05rem;font-family:var(--mono);font-size:.82rem;background:rgba(11,11,14,.68);color:var(--ink)}
+.cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.cta-links a:hover{border-color:var(--box);text-decoration:none}
+
+@media(max-width:860px){
+  .story-pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;gap:10px;height:calc(100vh - 72px);min-height:520px}
+  .stage{height:100%}
+  .deck{height:100%}
+  .deck-body{padding:.9rem 1.05rem}
+  .deck-nav{padding:0 1rem;flex:0 0 54px}
+  .deck-nav button{min-width:92px;padding:.35rem .8rem;font-size:.8rem}
+  .sentinels{margin-top:calc(-1 * (100vh - 72px))}
+  .sec-foot{position:static;margin-top:12px;justify-content:flex-end}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto;scroll-snap-type:none}
+}
+</style>
 </head>
-<body class="project-showcase no-top-bar">
-  <!-- Minimal top-center back dock matching current homepage layout -->
-  <nav class="journey-dock journey-dock--top" aria-label="Back navigation">
-    <a class="journey-link" href="../../#projects">
-      <span class="journey-arrow" aria-hidden="true">&larr;</span>
-      <span class="journey-label">All projects</span>
-    </a>
-  </nav>
-
-  <main>
-    <!-- 1. Centered Hero Section (Introduces Question & Scope — No Spoiled Solution) -->
-    <section class="showcase-hero" id="overview">
-      <div class="wrap">
-        <div class="showcase-hero-center">
-          <div class="showcase-pill">
-            <span class="showcase-pill-dot" aria-hidden="true"></span>
-            <span>Scientific ML · Environmental Physics &amp; Urban Air Quality</span>
-          </div>
-
-          <h1 class="showcase-hero-title">
-            PRAVAAH
-            <span class="showcase-hero-accent">Can Clean-Air Audits Separate Policy from Weather?</span>
-          </h1>
-
-          <p class="showcase-hero-sub">
-            An empirical audit across <strong>4.18 million</strong> real hourly CPCB sensor records (2019–2025) asking a deceptively simple question: when city PM2.5 drops, how much is genuine emission reduction—and how much is just seasonal wind?
-          </p>
-        </div>
-
-        <div class="showcase-kpi-strip" aria-label="Dataset and audit scope">
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">4.18M</span>
-            <span class="showcase-kpi-label">Hourly Sensor Records</span>
-            <span class="showcase-kpi-sub">CPCB CAAQM · 2019–2025 IST</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">71</span>
-            <span class="showcase-kpi-label">Indian Stations</span>
-            <span class="showcase-kpi-sub">59 eligible · 2.92M paired hrs</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">3 Tiers</span>
-            <span class="showcase-kpi-label">Climate Regimes</span>
-            <span class="showcase-kpi-sub">Chennai · Nagpur · Delhi-NCR</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">926.1 MB</span>
-            <span class="showcase-kpi-label">Parquet Row Pushdown</span>
-            <span class="showcase-kpi-sub">Streamed vs. 3.74 GB full</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Context & Full Refined Motivation (All Centered) -->
-    <section class="showcase-band" id="context" aria-labelledby="context-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">01 · Context &amp; Why I Built This</span>
-          <h2 class="showcase-h2" id="context-heading">
-            Raw City Averages Mislead <span class="showcase-h2--muted">Clean-Air Audits.</span>
-          </h2>
-          <p class="showcase-lead">
-            Under headline city scorecards, favorable weather looks identical to policy success—and standard machine learning fails to fix it.
-          </p>
-        </div>
-
-        <div class="motivation-prose">
-          <div class="story-callout-kicker">Personal Motivation &amp; Origin Story</div>
-          <p>
-            Growing up in Nagpur while watching Delhi-NCR disappear into winter smog every November made me skeptical of one-size-fits-all air-quality scorecards. Under India’s National Clean Air Programme (NCAP) and Swachh Vayu Survekshan, raw city averages conflate policy progress with geography—coastal winds, inland plateaus, and landlocked northern inversions behave like completely different physical systems.
-          </p>
-          <p>
-            To test both policy performance and location-dependent dispersion honestly, I structured a three-region, three-tier audit spanning <strong>2019–2025</strong>: South India’s coastal benchmark (<strong>Chennai</strong>, well below India’s 40 µg/m³ NAAQS limit), Central India’s transitional plateau middle ground (<strong>Nagpur</strong>), and North India’s chronic landlocked hotspot (<strong>Delhi-NCR</strong>). Built in 2026 (prototyped internally under VAYU-PINN and released as PRAVAAH), the pipeline streams <strong>4.18 million</strong> real hourly CPCB CAAQM sensor records to separate genuine emission trends from meteorology.
-          </p>
-        </div>
-
-        <div class="problem-grid">
-          <div class="problem-points">
-            <div class="problem-point">
-              <div class="problem-icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
-              </div>
-              <div>
-                <h3>The Problem: Geography Disguised as Policy</h3>
-                <p>A favorable winter breeze looks like a clean-air victory, while coastal sea breezes flatter southern cities relative to landlocked northern basins.</p>
-              </div>
-            </div>
-
-            <div class="problem-point">
-              <div class="problem-icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              </div>
-              <div>
-                <h3>Why Unconstrained ML Fails</h3>
-                <p>Unconstrained neural nets and gradient-boosted trees learn unphysical shortcuts—predicting higher PM2.5 when wind speed rises on <strong>11.8%–15.7%</strong> of held-out 2025 hours.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="problem-diagram-card" aria-label="Three contrasting Indian climate regimes">
-            <div class="problem-diagram-grid">
-              <div class="problem-inputs-stack">
-                <div class="problem-signal-box">
-                  <span class="problem-signal-kicker">South · Coastal Sea Breeze</span>
-                  <span class="problem-signal-title">Chennai</span>
-                  <span class="problem-signal-meta">Mean wind 2.38–4.19 m/s</span>
-                </div>
-                <div class="problem-signal-box">
-                  <span class="problem-signal-kicker">Central · Inland Plateau</span>
-                  <span class="problem-signal-title">Nagpur</span>
-                  <span class="problem-signal-meta">Mean wind ~0.88–1.04 m/s</span>
-                </div>
-                <div class="problem-signal-box">
-                  <span class="problem-signal-kicker">North · Landlocked Basin</span>
-                  <span class="problem-signal-title">Delhi-NCR</span>
-                  <span class="problem-signal-meta">Mean wind ~1.11 m/s</span>
-                </div>
-              </div>
-
-              <div class="problem-core-box">
-                <span class="problem-core-badge">The Open Question</span>
-                <div class="problem-core-title">Can One Model Generalize Dispersion Across All Three?</div>
-                <p class="problem-core-note">If a model memorizes one city’s wind distribution, counterfactual weather normalization fails. It must obey physical dilution everywhere.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Deriving the Physics Hybrid (Widget 1: Initial -> Complete Model Stepper + Interactive Architecture) -->
-    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">02 · The Turning Point &amp; Core Insight</span>
-          <h2 class="showcase-h2" id="arch-heading">Deriving the Physics-Constrained Hybrid</h2>
-          <p class="showcase-lead">
-            Drawing on <strong>Geophysical Fluid Dynamics</strong> (IISER Pune <code>ECS321</code>), we step from naive baselines to an algebraic ventilation-dilution backbone coupled with a bounded humidity residual <code>exp(1.2 · tanh(MLP_res(x)))</code> and autograd monotonicity <code>∂PM2.5/∂v_wind ≤ 0</code>.
-          </p>
-        </div>
-
-        <!-- Widget 1: Initial-to-Complete Model Derivation Stepper -->
-        <div class="evolution-widget" data-evo-scope data-evolution-widget>
-          <div class="evolution-top">
-            <h3 class="evolution-title">Interactive Derivation: From Raw Averages to Physics Hybrid (2025 Temporal OOD)</h3>
-            <span class="arch-hint">Step left-to-right to see how each failure mode motivates the final model</span>
-          </div>
-
-          <div class="evolution-steps" role="tablist" aria-label="Model derivation steps">
-            <button class="evolution-step-btn is-active" type="button" role="tab" aria-selected="true" data-evo="1">
-              <span class="evolution-step-kicker">Step 1 · Baseline</span>
-              <span class="evolution-step-name">Raw City Average</span>
-            </button>
-            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="2">
-              <span class="evolution-step-kicker">Step 2 · Naive ML</span>
-              <span class="evolution-step-name">Unconstrained MLP</span>
-            </button>
-            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="3">
-              <span class="evolution-step-kicker">Step 3 · Tabular Tree</span>
-              <span class="evolution-step-name">HistGBR Baseline</span>
-            </button>
-            <button class="evolution-step-btn" type="button" role="tab" aria-selected="false" data-evo="4">
-              <span class="evolution-step-kicker">Step 4 · Derived Solution</span>
-              <span class="evolution-step-name">PRAVAAH Hybrid</span>
-            </button>
-          </div>
-
-          <div class="evolution-panel" data-evo="1">
-            <div class="evolution-panel-copy">
-              <h4>Initial State: Headline Annual Means Without Meteorology</h4>
-              <p>Policy scorecards compare raw annual PM2.5 averages directly. Geography and seasonal wind shifts masquerade as emission cuts, offering zero counterfactual control when weather changes year to year.</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Weather Separation</div>
-                <div class="evolution-metric-val">None (Conflated)</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Audit Verdict</div>
-                <div class="evolution-metric-val">Misleading across climates</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="evolution-panel" data-evo="2" hidden>
-            <div class="evolution-panel-copy">
-              <h4>Unconstrained Neural Network Learns Unphysical Shortcuts</h4>
-              <p>Fitting a standard MLP to 2.92M paired PM2.5 + wind hours captures correlations but violates mass-conservation dilution—predicting higher PM2.5 when wind rises on <strong>15.66%</strong> of held-out 2025 hours (and <strong>13.72%</strong> on unseen stations).</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">2025 Wind Violations</div>
-                <div class="evolution-metric-val">15.66%</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">Unseen-Station Violations</div>
-                <div class="evolution-metric-val">13.72%</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="evolution-panel" data-evo="3" hidden>
-            <div class="evolution-panel-copy">
-              <h4>Strong Tabular Trees Still Violate Dilution Physics</h4>
-              <p>HistGBR improves 2025 temporal accuracy (<code>R² = 0.594</code>, MAE <code>34.71 µg/m³</code>), yet step-function tree splits still invert wind dilution on <strong>11.80%</strong> of held-out hours—making counterfactual wind sweeps noisy.</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">2025 OOD Accuracy</div>
-                <div class="evolution-metric-val">R² = 0.594 · MAE 34.71</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">2025 Wind Violations</div>
-                <div class="evolution-metric-val">11.80%</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="evolution-panel" data-evo="4" hidden>
-            <div class="evolution-panel-copy">
-              <h4>Derived Solution: Dilution Backbone × Bounded Residual + Autograd</h4>
-              <p>Multiplying an algebraic ventilation-dilution backbone by <code>exp(1.2 · tanh(MLP_res(x)))</code> and penalizing <code>∂PM2.5/∂v_wind ≤ 0</code> beats HistGBR on accuracy (<code>R² = 0.611 ± 0.004</code>) while cutting violations <strong>6.3×</strong>.</p>
-            </div>
-            <div class="evolution-metrics">
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">2025 OOD Accuracy</div>
-                <div class="evolution-metric-val">R² = 0.611 · MAE 31.85</div>
-              </div>
-              <div class="evolution-metric-box">
-                <div class="evolution-metric-label">2025 Wind Violations</div>
-                <div class="evolution-metric-val">2.49% (6.3× reduction)</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive 6-Node Architecture Flow -->
-        <div class="arch-container" data-arch-flow>
-          <div class="arch-header-row">
-            <div class="arch-header-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-              <span>PRAVAAH Architecture Flow</span>
-            </div>
-            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
-          </div>
-
-          <div class="arch-diagram-grid" role="tablist" aria-label="PRAVAAH architecture stages">
-            <div class="arch-col-input">
-              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Parquet Row-Group Pushdown" data-detail-badge="4.18M Records · 71 Stations">
-                <span class="arch-node-kicker">Input</span>
-                <span class="arch-node-title">CPCB Telemetry</span>
-                <span class="arch-node-sub">926.1 MB streamed</span>
-              </button>
-              <span class="arch-arrow" aria-hidden="true">→</span>
-            </div>
-
-            <div class="arch-encoder-box">
-              <span class="arch-encoder-tag">Hybrid Physics Core</span>
-              <div class="arch-encoder-stages">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Three-Regime NCAP Stratification" data-detail-badge="2.92M Paired Hours">
-                  <span class="arch-node-kicker">Stage 1</span>
-                  <span class="arch-node-title">Regime Stratifier</span>
-                  <span class="arch-node-sub">South · Central · North</span>
-                </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Ventilation-Dilution Box Backbone" data-detail-badge="ECS321 Mass Conservation">
-                  <span class="arch-node-kicker">Stage 2</span>
-                  <span class="arch-node-title">Dilution Prior</span>
-                  <span class="arch-node-sub">Algebraic transport</span>
-                </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Humidity-Gated Residual + Autograd Physics" data-detail-badge="∂PM2.5/∂v_wind ≤ 0">
-                  <span class="arch-node-kicker">Stage 3</span>
-                  <span class="arch-node-title">Gated Residual</span>
-                  <span class="arch-node-sub">exp(1.2·tanh(MLP))</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="arch-col-output">
-              <span class="arch-arrow" aria-hidden="true">→</span>
-              <div class="arch-output-stack">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Temporal &amp; Unseen-Station OOD Audit" data-detail-badge="430k + 607k Test Hours">
-                  <span class="arch-node-kicker">Validation</span>
-                  <span class="arch-node-title">OOD Evaluator</span>
-                  <span class="arch-node-sub">R² = 0.611 · 6.3× safer</span>
-                </button>
-                <div class="arch-v-connector" aria-hidden="true"></div>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Counterfactual Audit &amp; INT8 ONNX" data-detail-badge="0.118 ms FP32 · 23.9 KB INT8">
-                  <span class="arch-node-kicker">Output</span>
-                  <span class="arch-node-title">NCAP Audit &amp; Edge</span>
-                  <span class="arch-node-sub">3.07× PyTorch speedup</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
-            <div class="arch-detail-top">
-              <div class="arch-detail-title-group">
-                <h3 class="arch-detail-title">Parquet Row-Group Pushdown</h3>
-                <span class="arch-detail-badge">4.18M Records · 71 Stations</span>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="0">
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Streams hourly CPCB CAAQM station data (2019–2025) via selective Parquet pushdown.</p>
-                  <div class="arch-io-row">
-                    <span>In: <code>3.74 GB Parquet archives</code></span>
-                    <span>Out: <code>4.18M hourly IST records</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
-                  <ul class="arch-specs-list">
-                    <li><strong>59</strong> modeling-eligible stations of 71 total</li>
-                    <li><strong>926.1 MB</strong> streamed (vs. 3.74 GB full)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="1" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Pairs 2.92M PM2.5 + wind hours across coastal, plateau, and landlocked regimes.</p>
-                  <div class="arch-io-row">
-                    <span>In: <code>59 eligible stations</code></span>
-                    <span>Out: <code>2.92M paired hours</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
-                  <ul class="arch-specs-list">
-                    <li><strong>Chennai:</strong> 2.38–4.19 m/s coastal wind</li>
-                    <li><strong>Nagpur / Delhi-NCR:</strong> ~0.88–1.11 m/s</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="2" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Embeds an algebraic ventilation-dilution box backbone grounded in boundary-layer fluid dynamics.</p>
-                  <div class="arch-io-row">
-                    <span>Prior: <code>Dilution box backbone</code></span>
-                    <span>Physics: <code>Mass conservation</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
-                  <ul class="arch-specs-list">
-                    <li>Enforces inverse wind-speed scaling</li>
-                    <li>Prevents high-wind concentration artifacts</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="3" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Applies a bounded humidity-gated residual and penalizes positive wind gradients via autograd.</p>
-                  <div class="arch-io-row">
-                    <span>Residual: <code>exp(1.2 · tanh(MLP_res(x)))</code></span>
-                    <span>Penalty: <code>∂PM2.5/∂v_wind ≤ 0</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
-                  <ul class="arch-specs-list">
-                    <li>Bounded gain preserves non-negativity</li>
-                    <li>Cuts 2025 violations <strong>6.3×</strong> vs. MLP</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="4" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Benchmarked on strict 2025 temporal holdout and completely unseen stations.</p>
-                  <div class="arch-io-row">
-                    <span>Temporal: <code>430k 2025 hrs</code></span>
-                    <span>Spatial: <code>607k unseen-station hrs</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
-                  <ul class="arch-specs-list">
-                    <li>2025: <strong>R² = 0.611 ± 0.004</strong>, <strong>2.49%</strong> violations</li>
-                    <li>Unseen stations: <strong>34.33 µg/m³</strong> MAE, <strong>4.7×</strong> safer</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="5" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Computes fixed-weather 2025 scorecards and compiles to FP32 and INT8 ONNX.</p>
-                  <div class="arch-io-row">
-                    <span>FP32: <code>0.118 ms (35.8 KB)</code></span>
-                    <span>INT8: <code>23.9 KB (2.01× speedup)</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">Specifications</div>
-                  <ul class="arch-specs-list">
-                    <li><strong>3.07×</strong> faster than PyTorch (0.363 ms)</li>
-                    <li>INT8 drift: R² −0.0002, MAE +0.007 µg/m³</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Performance Benchmarks & Honest Takeaways -->
-    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">03 · Performance Benchmarks</span>
-          <h2 class="showcase-h2" id="outcomes-heading">Accuracy, Physics Fidelity &amp; Edge Speed</h2>
-          <p class="showcase-lead">Evaluated on strict 2025 temporal OOD (430k hours) and held-out unseen stations (607k hours) alongside CPU ONNX parity.</p>
-        </div>
-
-        <div class="bench-grid">
-          <!-- Left Card: 5-Axis Radar Chart (matching Bharath's Accuracy Radar) -->
-          <div class="bench-card" data-radar-chart>
-            <h3>Accuracy &amp; Physics Fidelity Comparison</h3>
-            <div class="bench-svg-wrap">
-              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis radar comparison of PRAVAAH vs Baseline across Temporal Physics, Temporal R2, Temporal MAE, Spatial Physics, and Edge Speed">
-                <!-- Concentric Pentagons -->
-                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
-
-                <!-- Spokes -->
-                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
-
-                <!-- Baseline Polygon -->
-                <polygon points="180.0,61.2 262.6,118.2 227.1,209.9 131.8,211.3 150.5,135.4" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
-                <!-- PRAVAAH Polygon -->
-                <polygon points="180.0,52.4 264.9,117.4 231.4,215.7 125.8,219.6 94.2,117.1" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
-
-                <!-- Axis Labels -->
-                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Temporal Physics</text>
-                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Temporal R²</text>
-                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Temporal MAE</text>
-                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Spatial Physics</text>
-                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Edge Speedup</text>
-
-                <!-- Interactive Metric Vertices (hover/click for exact numbers) -->
-                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="52.4" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Temporal Physics (2025)" data-ours="97.51% monotonic (2.49% viol)" data-base="88.20% HistGBR / 84.34% MLP"/>
-                <circle class="radar-vertex" tabindex="0" cx="264.9" cy="117.4" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Temporal OOD R²" data-ours="0.611 ± 0.004" data-base="0.594 HistGBR"/>
-                <circle class="radar-vertex" tabindex="0" cx="231.4" cy="215.7" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Temporal OOD MAE" data-ours="31.85 µg/m³" data-base="34.71 µg/m³ HistGBR"/>
-                <circle class="radar-vertex" tabindex="0" cx="125.8" cy="219.6" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Spatial Physics (Unseen)" data-ours="97.06% monotonic (2.94% viol)" data-base="86.28% unconstrained (13.72% viol)"/>
-                <circle class="radar-vertex" tabindex="0" cx="94.2" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Inference Speed" data-ours="0.118 ms ONNX FP32 (3.07×)" data-base="0.363 ms PyTorch"/>
-              </svg>
-
-              <div class="bench-legend">
-                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>PRAVAAH (Ours)</span>
-                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>HistGBR / Unconstrained</span>
-              </div>
-              <div class="radar-readout" aria-live="polite">
-                <strong>Hover or click any vertex:</strong> PRAVAAH leads across Temporal R² (0.611), MAE (31.85), and 6.3× fewer physics violations.
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Card: Inference Speed Horizontal Bar SVG (matching Bharath's Latency Chart) -->
-          <div class="bench-card">
-            <h3>Inference Speed (ms / sample)</h3>
-            <div class="bench-svg-wrap">
-              <svg class="bench-svg" viewBox="0 0 420 210" role="img" aria-label="Horizontal bar chart comparing ONNX FP32 0.118 ms vs PyTorch 0.363 ms">
-                <!-- Vertical Dashed Gridlines (0 to 0.40 ms -> x=115..385, span=270) -->
-                <line x1="115" y1="22" x2="115" y2="170" stroke="#26262c" stroke-width="1"/>
-                <line x1="182.5" y1="22" x2="182.5" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="250" y1="22" x2="250" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="317.5" y1="22" x2="317.5" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="385" y1="22" x2="385" y2="170" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
-
-                <!-- Horizontal Axis Baseline -->
-                <line x1="115" y1="170" x2="385" y2="170" stroke="#3f3f46" stroke-width="1.2"/>
-
-                <!-- X Axis Ticks -->
-                <text x="115" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0</text>
-                <text x="182.5" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.1</text>
-                <text x="250" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.2</text>
-                <text x="317.5" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.3</text>
-                <text x="385" y="188" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0.4 ms</text>
-
-                <!-- Row 1: ONNX FP32 (0.118 / 0.40 * 270 = 79.65px) -->
-                <text x="106" y="68" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">ONNX FP32 (Ours)</text>
-                <rect x="115" y="46" width="79.7" height="34" rx="5" fill="#d08f39"/>
-                <text x="203" y="67" fill="#e5a855" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">0.118 ms (35.8 KB)</text>
-
-                <!-- Row 2: PyTorch Reference (0.363 / 0.40 * 270 = 245.0px) -->
-                <text x="106" y="132" text-anchor="end" fill="#9b9ba5" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">PyTorch (Ref)</text>
-                <rect x="115" y="110" width="245.0" height="34" rx="5" fill="#475569"/>
-                <text x="368" y="131" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">0.363 ms</text>
-              </svg>
-            </div>
-            <div class="bench-callout">
-              <strong>ONNX FP32 is 3.07× faster than PyTorch</strong> (0.118 vs. 0.363 ms) · INT8 (23.9 KB) hits <strong>2.01× speedup</strong> with R² drift −0.0002 &amp; +0.007 µg/m³ MAE.
-            </div>
-          </div>
-        </div>
-
-        <div class="outcomes-grid">
-          <div class="outcome-card">
-            <div class="outcome-kicker">Auditing Caveat · Spatial Sampling (Nagpur)</div>
-            <p>Nagpur’s +2.44 µg/m³ normalized shift (44.39 → 46.83) coincides with expanding from 1 monitor (2019–2022) to 4 stations (2023–2025)—showing spatial rollout must be tracked alongside emissions.</p>
-          </div>
-
-          <div class="outcome-card">
-            <div class="outcome-kicker">Auditing Caveat · Local Stagnation (Chennai)</div>
-            <p>Despite strong coastal winds (4.19 m/s in 2025) and compliant means (28.45 µg/m³ normalized), Chennai still logged 87 severe hours &gt;250 µg/m³—meteorology never replaces sensor-level auditing.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Interactive Weather-Normalization Dial + Audit Explorer -->
-    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">04 · Interactive Counterfactual Simulation</span>
-          <h2 class="showcase-h2" id="cf-heading">Dial Out the Weather to See Real Emissions</h2>
-          <p class="showcase-lead">Move the slider from 0% (what headline city averages report) to 100% (PRAVAAH’s fixed-weather counterfactual) and watch each city’s PM2.5 shift live.</p>
-        </div>
-
-        <!-- Live Weather-Normalization Dial + Real-Time SVG Chart -->
-        <div class="cf-dial-card" data-cf-dial>
-          <div class="cf-dial-top">
-            <div class="cf-dial-title-wrap">
-              <h3>2025 NCAP Weather-Normalization Dial</h3>
-              <p>Interpolates each city from raw 2025 observation (0%) to meteorology-normalized structural emissions (100%).</p>
-            </div>
-            <div class="cf-dial-presets" role="group" aria-label="Weather correction presets">
-              <button class="cf-preset-btn is-active" type="button" data-dial-pct="0">0% Raw</button>
-              <button class="cf-preset-btn" type="button" data-dial-pct="50">50% Blended</button>
-              <button class="cf-preset-btn" type="button" data-dial-pct="100">100% Normalized</button>
-            </div>
-          </div>
-
-          <div class="cf-dial-controls">
-            <span class="cf-dial-end">0% Raw Scorecard</span>
-            <input class="cf-dial-range" type="range" min="0" max="100" value="0" step="1" aria-label="Weather normalization percentage" />
-            <span class="cf-dial-end cf-dial-end--norm">100% PRAVAAH Truth</span>
-          </div>
-
-          <div class="cf-svg-stage">
-            <svg class="cf-live-svg" viewBox="0 0 460 220" role="img" aria-label="Live interactive bar chart of 2025 PM2.5 across Delhi-NCR, Nagpur, and Chennai vs 40 µg/m³ NAAQS limit">
-              <!-- X Axis Grid (x=110..390 -> 0..110 µg/m³, 40 µg/m³ NAAQS at 110 + 40/110*280 = 211.8) -->
-              <line x1="110" y1="24" x2="110" y2="178" stroke="#26262c" stroke-width="1"/>
-              <line x1="211.8" y1="18" x2="211.8" y2="178" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <text x="211.8" y="13" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">40 NAAQS</text>
-              <line x1="313.6" y1="24" x2="313.6" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
-              <line x1="364.5" y1="24" x2="364.5" y2="178" stroke="#26262c" stroke-width="1" stroke-dasharray="4 4"/>
-              <line x1="110" y1="178" x2="395" y2="178" stroke="#3f3f46" stroke-width="1.2"/>
-
-              <!-- Ticks -->
-              <text x="110" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">0</text>
-              <text x="211.8" y="196" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono, monospace" font-size="11">40</text>
-              <text x="313.6" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">80</text>
-              <text x="364.5" y="196" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="11">100 µg/m³</text>
-              <text x="252" y="214" text-anchor="middle" fill="#9b9ba5" font-family="JetBrains Mono, monospace" font-size="10">Dashed frame = 0% Raw Observed baseline</text>
-
-              <!-- Delhi-NCR (raw 96.47 -> w=245.6) -->
-              <text x="100" y="57" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600">Delhi-NCR</text>
-              <rect x="110" y="38" width="245.6" height="28" rx="5" fill="rgba(148,163,184,0.10)" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>
-              <rect data-cf-bar="delhi" x="110" y="38" width="245.6" height="28" rx="5" fill="#64748b"/>
-              <text data-cf-svg-val="delhi" x="363.6" y="56" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">96.47</text>
-
-              <!-- Nagpur (raw 45.38 -> w=115.5) -->
-              <text x="100" y="105" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600">Nagpur</text>
-              <rect x="110" y="86" width="115.5" height="28" rx="5" fill="rgba(148,163,184,0.10)" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>
-              <rect data-cf-bar="nagpur" x="110" y="86" width="115.5" height="28" rx="5" fill="#64748b"/>
-              <text data-cf-svg-val="nagpur" x="233.5" y="104" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">45.38</text>
-
-              <!-- Chennai (raw 30.88 -> w=78.6) -->
-              <text x="100" y="153" text-anchor="end" fill="#ededef" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600">Chennai</text>
-              <rect x="110" y="134" width="78.6" height="28" rx="5" fill="rgba(148,163,184,0.10)" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>
-              <rect data-cf-bar="chennai" x="110" y="134" width="78.6" height="28" rx="5" fill="#64748b"/>
-              <text data-cf-svg-val="chennai" x="196.6" y="152" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">30.88</text>
-            </svg>
-
-            <div class="cf-city-cards">
-              <div class="cf-city-row">
-                <div>
-                  <div class="cf-city-name">Delhi-NCR</div>
-                  <div class="cf-city-sub">North · Landlocked basin</div>
-                </div>
-                <div class="cf-city-right">
-                  <div class="cf-city-val" data-cf-val="delhi">96.47 µg/m³</div>
-                  <div class="cf-city-delta" data-cf-delta="delhi">Raw 2025 observed</div>
-                </div>
-              </div>
-
-              <div class="cf-city-row">
-                <div>
-                  <div class="cf-city-name">Nagpur</div>
-                  <div class="cf-city-sub">Central · Inland plateau</div>
-                </div>
-                <div class="cf-city-right">
-                  <div class="cf-city-val" data-cf-val="nagpur">45.38 µg/m³</div>
-                  <div class="cf-city-delta" data-cf-delta="nagpur">Raw 2025 observed</div>
-                </div>
-              </div>
-
-              <div class="cf-city-row">
-                <div>
-                  <div class="cf-city-name">Chennai</div>
-                  <div class="cf-city-sub">South · Coastal sea breeze</div>
-                </div>
-                <div class="cf-city-right">
-                  <div class="cf-city-val" data-cf-val="chennai">30.88 µg/m³</div>
-                  <div class="cf-city-delta" data-cf-delta="chennai">Raw 2025 observed</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p class="cf-dial-summary" aria-live="polite">
-            <strong>0% Weather Correction (Raw Scorecard):</strong> Delhi-NCR appears to dip below 100 (96.47 µg/m³) while Chennai sits at 30.88 µg/m³. Slide right to strip out 2025 meteorology.
-          </p>
-        </div>
-
-        <div class="audit-grid">
-          <div class="audit-explorer" data-audit-explorer>
-            <div class="audit-tabs" role="tablist" aria-label="Select NCAP region">
-              <button class="audit-tab is-active" type="button" role="tab" aria-selected="true" data-region="delhi">Delhi-NCR · North</button>
-              <button class="audit-tab" type="button" role="tab" aria-selected="false" data-region="nagpur">Nagpur · Central</button>
-              <button class="audit-tab" type="button" role="tab" aria-selected="false" data-region="chennai">Chennai · South</button>
-            </div>
-
-            <div class="audit-step-bar" role="tablist" aria-label="Counterfactual audit step">
-              <button class="audit-step-pill is-active" type="button" role="tab" aria-selected="true" data-audit-step="1">1. Raw Observation</button>
-              <button class="audit-step-pill" type="button" role="tab" aria-selected="false" data-audit-step="2">2. Weather Effect</button>
-              <button class="audit-step-pill" type="button" role="tab" aria-selected="false" data-audit-step="3">3. Structural Verdict</button>
-            </div>
-
-            <!-- Delhi-NCR -->
-            <div class="audit-panel" data-region="delhi">
-              <div class="audit-metrics-pair">
-                <div class="audit-stat">
-                  <div class="audit-stat-kicker">2025 Observed Mean</div>
-                  <div class="audit-stat-val">96.47 µg/m³</div>
-                  <div class="audit-stat-sub">Raw −5.33 µg/m³ dip</div>
-                </div>
-                <div class="audit-stat audit-stat--accent" data-min-step="3" hidden>
-                  <div class="audit-stat-kicker">2025 Meteo-Normalized</div>
-                  <div class="audit-stat-val">100.62 µg/m³</div>
-                  <div class="audit-stat-sub">24,642 GRAP-IV hrs (&gt;250)</div>
-                </div>
-                <div class="audit-stat audit-stat--accent" data-only-step="2" hidden>
-                  <div class="audit-stat-kicker">2025 Weather Contribution</div>
-                  <div class="audit-stat-val">−4.15 µg/m³</div>
-                  <div class="audit-stat-sub">~78% of raw −5.33 dip</div>
-                </div>
-                <div class="audit-stat" data-only-step="1">
-                  <div class="audit-stat-kicker">Headline Narrative</div>
-                  <div class="audit-stat-val">&lt; 100 µg/m³</div>
-                  <div class="audit-stat-sub">Advance to Step 2 to test wind</div>
-                </div>
-              </div>
-
-              <div class="audit-bar-wrap">
-                <div>
-                  <div class="bench-row-head"><span class="bench-row-label">Observed (vs. 40 µg/m³ NAAQS)</span><span class="bench-row-val">96.47 µg/m³</span></div>
-                  <div class="bench-track"><div class="bench-fill" style="width: 95.9%;"></div></div>
-                </div>
-                <div data-min-step="3" hidden>
-                  <div class="bench-row-head"><span class="bench-row-label">Normalized Structural Level</span><span class="bench-row-val"><strong>100.62 µg/m³</strong></span></div>
-                  <div class="bench-track"><div class="bench-fill bench-fill--ours" style="width: 100%;"></div></div>
-                </div>
-              </div>
-
-              <p class="audit-stage-note" data-only-step="1">Step 1: Raw averages show Delhi-NCR dipping below 100 µg/m³ (−5.33). Click Step 2 to isolate meteorology.</p>
-              <p class="audit-stage-note" data-only-step="2" hidden>Step 2: Holding meteorology fixed reveals −4.15 µg/m³ (~78%) came from favorable wind dispersion. Click Step 3 for final structural mean.</p>
-              <p class="audit-verdict" data-only-step="3" hidden><strong>Needs Improvement:</strong> Removing −4.15 µg/m³ wind luck leaves structural pollution stalled at <strong>100.62 µg/m³</strong> alongside 24,642 GRAP-IV hours.</p>
-            </div>
-
-            <!-- Nagpur -->
-            <div class="audit-panel" data-region="nagpur" hidden>
-              <div class="audit-metrics-pair">
-                <div class="audit-stat">
-                  <div class="audit-stat-kicker">2025 Observed Mean</div>
-                  <div class="audit-stat-val">45.38 µg/m³</div>
-                  <div class="audit-stat-sub">Transitional mid-tier</div>
-                </div>
-                <div class="audit-stat audit-stat--accent" data-min-step="3" hidden>
-                  <div class="audit-stat-kicker">2025 Meteo-Normalized</div>
-                  <div class="audit-stat-val">46.83 µg/m³</div>
-                  <div class="audit-stat-sub">20 GRAP-IV hrs (&gt;250)</div>
-                </div>
-                <div class="audit-stat audit-stat--accent" data-only-step="2" hidden>
-                  <div class="audit-stat-kicker">2025 Weather Contribution</div>
-                  <div class="audit-stat-val">−1.45 µg/m³</div>
-                  <div class="audit-stat-sub">Favorable weather assist</div>
-                </div>
-                <div class="audit-stat" data-only-step="1">
-                  <div class="audit-stat-kicker">Headline Narrative</div>
-                  <div class="audit-stat-val">45.38 µg/m³</div>
-                  <div class="audit-stat-sub">Advance to Step 2 to test wind</div>
-                </div>
-              </div>
-
-              <div class="audit-bar-wrap">
-                <div>
-                  <div class="bench-row-head"><span class="bench-row-label">Observed (vs. 40 µg/m³ NAAQS)</span><span class="bench-row-val">45.38 µg/m³</span></div>
-                  <div class="bench-track"><div class="bench-fill" style="width: 45.1%;"></div></div>
-                </div>
-                <div data-min-step="3" hidden>
-                  <div class="bench-row-head"><span class="bench-row-label">Normalized Structural Level</span><span class="bench-row-val"><strong>46.83 µg/m³</strong></span></div>
-                  <div class="bench-track"><div class="bench-fill bench-fill--ours" style="width: 46.5%;"></div></div>
-                </div>
-              </div>
-
-              <p class="audit-stage-note" data-only-step="1">Step 1: Raw 2025 mean places Nagpur in the transitional mid-tier above 40 µg/m³ NAAQS. Click Step 2 to isolate meteorology.</p>
-              <p class="audit-stage-note" data-only-step="2" hidden>Step 2: Meteorology provided a −1.45 µg/m³ dispersion assist in 2025. Click Step 3 for final structural mean.</p>
-              <p class="audit-verdict" data-only-step="3" hidden><strong>Transitional Mid-Tier:</strong> Structural level sits at <strong>46.83 µg/m³</strong> (20 GRAP-IV hours), shaped alongside Nagpur’s 1 → 4 monitor expansion.</p>
-            </div>
-
-            <!-- Chennai -->
-            <div class="audit-panel" data-region="chennai" hidden>
-              <div class="audit-metrics-pair">
-                <div class="audit-stat">
-                  <div class="audit-stat-kicker">2025 Observed Mean</div>
-                  <div class="audit-stat-val">30.88 µg/m³</div>
-                  <div class="audit-stat-sub">Compliant (&lt; 40 µg/m³)</div>
-                </div>
-                <div class="audit-stat audit-stat--accent" data-min-step="3" hidden>
-                  <div class="audit-stat-kicker">2025 Meteo-Normalized</div>
-                  <div class="audit-stat-val">28.45 µg/m³</div>
-                  <div class="audit-stat-sub">−1.78 real cut · 87 GRAP-IV</div>
-                </div>
-                <div class="audit-stat audit-stat--accent" data-only-step="2" hidden>
-                  <div class="audit-stat-kicker">2025 Weather Contribution</div>
-                  <div class="audit-stat-val">+2.44 µg/m³</div>
-                  <div class="audit-stat-sub">Unfavorable 2025 weather</div>
-                </div>
-                <div class="audit-stat" data-only-step="1">
-                  <div class="audit-stat-kicker">Headline Narrative</div>
-                  <div class="audit-stat-val">30.88 µg/m³</div>
-                  <div class="audit-stat-sub">Advance to Step 2 to test wind</div>
-                </div>
-              </div>
-
-              <div class="audit-bar-wrap">
-                <div>
-                  <div class="bench-row-head"><span class="bench-row-label">Observed (vs. 40 µg/m³ NAAQS)</span><span class="bench-row-val">30.88 µg/m³</span></div>
-                  <div class="bench-track"><div class="bench-fill" style="width: 30.7%;"></div></div>
-                </div>
-                <div data-min-step="3" hidden>
-                  <div class="bench-row-head"><span class="bench-row-label">Normalized Structural Level</span><span class="bench-row-val"><strong>28.45 µg/m³</strong></span></div>
-                  <div class="bench-track"><div class="bench-fill bench-fill--ours" style="width: 28.3%;"></div></div>
-                </div>
-              </div>
-
-              <p class="audit-stage-note" data-only-step="1">Step 1: Chennai observed 30.88 µg/m³, well below India’s 40 µg/m³ NAAQS limit. Click Step 2 to isolate meteorology.</p>
-              <p class="audit-stage-note" data-only-step="2" hidden>Step 2: 2025 meteorology actually pushed Chennai up by +2.44 µg/m³. Click Step 3 for true structural emissions.</p>
-              <p class="audit-verdict" data-only-step="3" hidden><strong>Compliant:</strong> Removing unfavorable 2025 weather reveals a genuine <strong>−1.78 µg/m³</strong> emission cut down to <strong>28.45 µg/m³</strong> (87 GRAP-IV hours).</p>
-            </div>
-          </div>
-
-          <figure class="audit-figure-card">
-            <button type="button" class="post-figure-plate" data-title="PRAVAAH NCAP 2025 Counterfactual Audit" style="all:unset;cursor:zoom-in;display:block;">
-              <img src="../../images/projects/pravaah.webp" alt="PRAVAAH NCAP 2025 meteorology-normalized PM2.5 audit across Chennai, Nagpur, and Delhi-NCR" />
-            </button>
-            <figcaption>NCAP 2025 raw vs. meteorology-normalized compliance (left) and weather-vs-emission attribution (right). Click figure to zoom.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Cross-Domain Equivalence (Centered, Without RADAR-HSI Tab) -->
-    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
-      <div class="wrap">
-        <div class="bridge-card">
-          <div class="bridge-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <span class="showcase-eyebrow">05 · Where This Led Next</span>
-          <h2 id="bridge-heading">Cross-Domain Scientific ML</h2>
-          <p><strong>Cross-Domain Equivalence:</strong> Pairing an advection–dilution backbone with autograd monotonicity bounds and ONNX INT8 export transfers directly to industrial digital twins, fluid/thermal surrogates, and time-series risk modeling.</p>
-
-          <div class="bridge-actions">
-            <a class="button" href="https://github.com/human1sh/PRAVAAH" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="wrap footer-row">
-        <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
-      </div>
-    </footer>
-  </main>
-
-  <!-- Native accessible figure lightbox -->
-  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
-    <div class="lightbox-bar">
-      <strong id="lightbox-title">Figure</strong>
-      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+<body>
+<div id="bar"></div>
+<nav class="topnav">
+  <a class="back" href="../../#projects">&larr; All projects</a>
+  <a class="gh" href="https://github.com/human1sh/PRAVAAH" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Explorations &middot; CPCB CAAQM &amp; SciML &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
+    <h1 id="nm"></h1>
+    <p class="hero-hook">Physics-regularized urban air quality &amp; meteorology-normalized NCAP audit across 4.18M hourly Indian records.</p>
+    <p class="lead" id="ld"></p>
+    <div class="hero-brief">
+      <div><span>Input / Data</span><strong>4.18M hourly CPCB CAAQM records · 71 stations</strong></div>
+      <div><span>Airsheds</span><strong>Chennai (Coastal) · Nagpur (Plateau) · Delhi-NCR (IGP)</strong></div>
+      <div><span>Dual-Use</span><strong>NCAP emission attribution + Edge ONNX telemetry</strong></div>
     </div>
-    <img id="lightbox-img" src="" alt="" />
-  </dialog>
+    <p class="hero-origin">Algebraic ventilation-dilution backbone inspired by SED inverse modeling at <strong>IIT Indore</strong> &middot; 5-seed benchmark on real 2019–2025 CPCB data.</p>
+    <div class="hero-controls">
+      <div class="tog" role="group" aria-label="Reading depth">
+        Read:
+        <button id="bpl" class="on" type="button">Plain English</button>
+        <button id="bte" type="button">Technical</button>
+      </div>
+      <nav class="hero-hooks" aria-label="Jump to section">
+        <a class="prim" href="#story">Interactive story &darr;</a>
+      </nav>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main class="wrap" id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="stage">
+        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+        <svg id="p-svg" viewBox="0 0 600 600" role="img" aria-label="Physics-regularized air quality dispersion and NCAP audit stage">
+          <defs>
+            <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width=".6"/></pattern>
+          </defs>
+          <rect width="600" height="600" fill="url(#g)"/>
+          <g id="p-plot"></g>
+          <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
+            <rect id="hud-box" width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.48)"/>
+            <text id="hud-t" x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600"></text>
+            <text id="hud-1" x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)"></text>
+            <text id="hud-2" x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)"></text>
+            <text id="hud-3" x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)"></text>
+          </g>
+        </svg>
+        <div class="qa-overlay" id="qa-overlay" aria-hidden="true">
+          <div style="font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:8px">ONNX CPU &amp; Drift Guardrail</div>
+          <div class="qa-row"><span>PyTorch CPU (batch=256)</span><span class="qa-pass">0.363 ms</span></div>
+          <div class="qa-row"><span>ONNX FP32 (35.8 KB)</span><span class="qa-pass">0.118 ms (3.07&times;)</span></div>
+          <div class="qa-row"><span>ONNX INT8 (23.9 KB)</span><span class="qa-pass">2.01&times; · -0.0002 R&sup2;</span></div>
+          <div class="qa-row"><span>Negative PM2.5 rate</span><span class="qa-pass">0.00%</span></div>
+          <div class="qa-stamp">PASS</div>
+        </div>
+        <div id="ro" aria-live="polite"></div>
+      </div>
+
+      <aside class="deck" aria-label="Interactive story chapters">
+        <div class="deck-body" id="steps"></div>
+        <div class="deck-nav">
+          <button type="button" id="btn-prev" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <button type="button" id="btn-next">Next &rarr;</button>
+        </div>
+      </aside>
+    </div>
+    <div class="sentinels" id="sentinels" aria-hidden="true"></div>
+  </div>
+</main>
+
+<section class="block wrap" id="gallery-s">
+  <div class="sec-head">
+    <h2>The results in figures</h2>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
+  <div class="sec-nav sec-foot">
+    <a class="sec-btn" href="#sent-8">&larr; Airshed explorer &uarr;</a>
+    <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+  </div>
+</section>
+
+<section class="block wrap" id="dual-use">
+  <div class="sec-head">
+    <h2>Dual-use &amp; honest limitations</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#gallery-s">&larr; Figures &uarr;</a>
+      <a class="sec-btn" href="#">Top &uarr;</a>
+    </div>
+  </div>
+  <div class="dual-wrap">
+    <div class="dual-box">
+      <h3>Same method, two uses <span class="pill-c">Policy</span><span class="pill-d">Edge SciML</span></h3>
+      <ul>
+        <li><strong style="color:var(--water)">NCAP Policy Attribution:</strong> Separates genuine emission cuts from lucky wind dispersion across Chennai, Nagpur, and Delhi-NCR.</li>
+        <li><strong style="color:var(--box)">Monotonic Sensor Telemetry:</strong> Bounded algebraic backbone + autograd monotonicity generalizes to any sparse, noisy physical sensor network deployed on CPU.</li>
+      </ul>
+    </div>
+    <div class="dual-box">
+      <h3>What remains open</h3>
+      <ul>
+        <li><strong>Modest raw accuracy gain:</strong> +0.017 R&sup2; over HistGBR (`0.611` vs `0.594`); the main contribution is physical consistency, not raw accuracy.</li>
+        <li><strong>Counterfactual point estimates:</strong> NCAP-normalized city values are model-based estimates without formal uncertainty intervals yet.</li>
+        <li><strong>Station expansion confound:</strong> Nagpur&rsquo;s `1 &rarr; 4` station growth confounds its raw 2019–2025 trend.</li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="team-subhead">What a team gets from this work</h2>
+  <div class="hire" id="hire"></div>
+  <footer class="cta-row" aria-label="Contact and repository links">
+    <h2 id="ask"></h2>
+    <div class="cta-links" id="links"></div>
+  </footer>
+</section>
+
+<script>
+const PROJECT = {
+  name: 'PRAVAAH',
+  lead: 'Black-box air-quality ML often predicts that stronger winds trap more pollution. Combining an algebraic ventilation-dilution backbone with an autograd wind constraint cuts physical violations 6.3× on 4.18M hourly Indian CPCB records.',
+  stats: [
+    [4.18, 2, 'M', 'hourly CPCB records', '71 stations · 2.92M valid PM2.5+wind ↗', '#sent-0'],
+    [6.3, 1, '×', 'fewer wind violations', '15.66% MLP → 2.49% PravaahPINN ↗', '#sent-3'],
+    [0.611, 3, '', 'temporal OOD R² (2025)', 'vs 0.594 HistGBR · 5-seed mean ↗', '#sent-7'],
+    [3.07, 2, '×', 'ONNX CPU speedup', '0.118 ms vs 0.363 ms PyTorch ↗', '#sent-6'],
+    [78, 0, '%', 'Delhi dip from wind', '96.47 obs → 100.62 µg/m³ norm ↗', '#sent-5']
+  ],
+  chapters: [
+    { m: 'question', stage: 'Input', stagetech: '4.18M CPCB hrs',
+      h: 'The question',
+      plain: 'Did air quality in Indian cities genuinely improve in 2025, or did stronger winds simply blow pollution away? Standard ML models mix up emissions and weather — often predicting higher PM2.5 when wind speed rises.',
+      tech: 'Ingests 4,175,792 hourly IST records (71 CPCB stations, 59 eligible, 2.92M valid PM2.5 + wind hours) across Chennai, Nagpur, and Delhi-NCR via Parquet row-group pushdown (926.1 MB vs 3.74 GB).',
+      points: [
+        ['Three airsheds', 'Chennai (Coastal), Nagpur (Plateau), and Delhi-NCR (landlocked Indo-Gangetic Plain).'],
+        ['Core question', 'Can algebraic priors + autograd monotonicity enforce wind dilution without hurting R²?']
+      ],
+      jargon: ['Wind dilution', 'In atmospheric physics, stronger wind disperses pollutants: ∂PM2.5/∂v_wind ≤ 0. Models that violate this confuse weather shifts with emission cuts.'],
+      team: 'Starts with a falsifiable physical & policy question before choosing a model family.' },
+    { m: 'baseline', stage: 'Baseline', stagetech: 'HistGBR / MLP',
+      h: 'Where black-box ML breaks',
+      plain: 'Tree ensembles and standard neural networks fit average correlations well, yet break basic physics on 12% to 16% of test hours — predicting rising pollution as wind speeds up.',
+      tech: 'On the 2025 temporal OOD split (430k hours), HistGBR reaches R² = 0.594 (MAE = 34.71 µg/m³) with 11.80% wind-dilution violations; an unconstrained MLP violates 15.66% of test points.',
+      points: [
+        ['HistGBR', '11.80% physical violations (∂PM2.5/∂v_wind > 0) on unseen 2025 hours.'],
+        ['Unconstrained MLP', '15.66% violations — unsuitable for counterfactual weather normalization.']
+      ],
+      jargon: ['Physical violation rate', 'Fraction of test samples where the model gradient ∂PM2.5/∂v_wind is positive, meaning it predicts wind concentrates pollution.'],
+      team: 'Audits baseline models for physical consistency, not just aggregate R².' },
+    { m: 'box', stage: 'Backbone', stagetech: '1/(v_w + v_0)',
+      h: 'Algebraic box-model backbone',
+      plain: 'Instead of asking a neural network to relearn dispersion from scratch, we wire an algebraic box model directly into the output: emissions divided by wind speed, scaled by humidity.',
+      tech: 'Backbone: [(softplus(w^T x_src + b) + 1) / (v_wind + v_0)] · [1 + α_RH · max(0, RH/100 - 0.5)²]. Strictly positive (> 0) and structurally decreasing in v_wind.',
+      points: [
+        ['Zero negatives', 'Softplus numerator + positive denominator guarantees 0.00% negative PM2.5.'],
+        ['Humidity factor', 'Captures hygroscopic aerosol growth above 50% relative humidity.']
+      ],
+      jargon: ['Box-model prior', 'A first-principles mass-balance approximation where steady-state concentration scales inversely with ventilation wind speed.'],
+      team: 'Encodes known domain structure directly into the architecture.' },
+    { m: 'pinn', snap: 1, stage: 'Penalty', stagetech: 'λ_mono · ReLU',
+      h: 'Bounded residual + autograd penalty',
+      plain: 'A small residual network learns local urban patterns on top of the box model, while an automatic-differentiation penalty punishes any upward slope with wind speed.',
+      tech: 'Multiplies the backbone by exp(1.2 · tanh(MLP_res(x))) and trains with Huber loss + λ_mono · E[ReLU(∂PM2.5/∂v_wind)²]. Cuts violations 5.2× vs λ=0 (12.95% → 2.49%) and 6.3× vs MLP.',
+      points: [
+        ['Bounded correction', 'exp(1.2 · tanh(·)) keeps residual adjustments smooth and strictly positive.'],
+        ['6.3× reduction', 'Drops test violations from 15.66% (MLP) down to 2.49% on 2025 OOD data.']
+      ],
+      jargon: ['Autograd physics penalty', 'Differentiating the network output with respect to wind speed during training to directly penalize unphysical positive slopes.'],
+      team: 'Balances expressive ML residuals with hard-bounded physical regularization.' },
+    { m: 'split', stage: 'Splits', stagetech: 'OOD + Spatial',
+      h: 'Temporal OOD & held-out stations',
+      plain: 'We tested the model on two hard splits: predicting a future year (2025) it never trained on, and predicting completely unseen monitoring stations.',
+      tech: 'Temporal OOD (train ≤ 2023, val 2024, test 2025: 430k hrs) and Spatial Held-Out Stations (607k hrs, zero station overlap). Spatial violations drop 4.7× (13.72% → 2.94%) with lowest MAE (34.33 µg/m³).',
+      points: [
+        ['Temporal OOD (2025)', 'R² = 0.611 ± 0.004, MAE = 31.85 µg/m³ across 5 seeds.'],
+        ['Spatial held-out', 'R² = 0.587 ± 0.006, MAE = 34.33 µg/m³, 2.94% violations vs 8.81% HistGBR.']
+      ],
+      jargon: ['Spatial OOD split', 'Holding out entire CPCB stations during training so the model cannot memorize local sensor biases.'],
+      team: 'Verifies generalization across both future time and unseen sensor locations.' },
+    { m: 'ncap', stage: 'NCAP', stagetech: '3 Regimes',
+      h: '2025 meteorology-normalized NCAP audit',
+      plain: 'Once wind is held fixed to historical norms, the policy picture flips: Chennai’s improvement is real, while 78% of Delhi-NCR’s apparent 2025 dip was favorable wind.',
+      tech: 'Counterfactual weather normalization across 2025: Chennai 30.88 → 28.45 µg/m³ (-1.78 µg/m³ real cut; 87 GRAP-IV hrs); Nagpur 45.38 → 46.83 µg/m³ (20 hrs); Delhi-NCR 96.47 → 100.62 µg/m³ (-4.15 µg/m³ wind assist = 78% of dip; 24,642 GRAP-IV hrs).',
+      points: [
+        ['Chennai (Coastal)', 'Compliant (< 40 µg/m³ NAAQS) even against unfavorable 2025 dispersion (+2.44 µg/m³).'],
+        ['Delhi-NCR (IGP)', '2.41× NAAQS; weather-normalized PM2.5 remains stalled at 100.62 µg/m³.']
+      ],
+      jargon: ['Meteorology normalization', 'Evaluating the trained PINN over historical weather distributions to isolate emission changes from year-to-year wind luck.'],
+      team: 'Translates physics-constrained ML into actionable environmental policy insights.' },
+    { m: 'qa', stage: 'QA Gate', stagetech: 'ONNX 0.118 ms',
+      h: 'ONNX FP32 & INT8 deployment',
+      plain: 'Exported to ONNX Runtime for CPU deployment, the model runs over 3× faster than PyTorch in 36 KB — and quantized INT8 passes a strict accuracy-drift check.',
+      tech: 'ONNX FP32 achieves 0.118 ms p50 latency vs 0.363 ms PyTorch (3.07× speedup, batch=256, 35.8 KB). Dynamic INT8 (23.9 KB, 2.01× speedup) passes drift guardrail: ΔR² = -0.0002, ΔMAE = +0.007 µg/m³.',
+      points: [
+        ['3.07× CPU speedup', '0.118 ms per 256-sample batch in 35.8 KB FP32 ONNX.'],
+        ['Drift guardrail', 'INT8 quantized model verified within 0.0002 R² of FP32.']
+      ],
+      jargon: ['Drift guardrail', 'Automated CI check verifying that quantized INT8 outputs do not diverge from FP32 beyond a tight R²/MAE tolerance.'],
+      team: 'Ships lightweight, latency-benchmarked artifacts with automated drift gates.' },
+    { m: 'benchmark', stage: 'Benchmark', stagetech: '5-Seed Audit',
+      h: '5-seed benchmark & honest limits',
+      plain: 'Across 5 random seeds, PRAVAAH edges out HistGBR on accuracy while slashing physical violations — and we openly document where uncertainty intervals are still needed.',
+      tech: '5-seed Temporal OOD: PravaahPINN R² = 0.611 ± 0.004 (MAE 31.85) vs HistGBR R² = 0.594 (MAE 34.71). Limitations: +0.017 R² is modest; NCAP values lack CIs; Nagpur 1→4 station expansion confounds trend.',
+      points: [
+        ['Consistent gain', 'Low seed variance (±0.004 R²) across all 5 runs.'],
+        ['Honest scope', 'Main contribution is physical consistency (6.3× fewer violations), not raw R².']
+      ],
+      jargon: ['Counterfactual uncertainty', 'Quantifying confidence bounds around normalized city estimates — listed as an open next step.'],
+      team: 'Reports multi-seed variance and limitations candidly without overclaiming.' },
+    { m: 'explore', x: 1, stage: 'Explore', stagetech: 'Wind × Airshed',
+      h: 'Explore wind dilution & NCAP regimes',
+      plain: 'Adjust wind speed and relative humidity, or switch between Chennai, Nagpur, and Delhi-NCR, to inspect how the algebraic box backbone enforces dilution across regimes.',
+      tech: 'Interactive exploration of the PRAVAAH dispersion curve across wind speed (0.5–6.0 m/s), relative humidity (30–95%), and the 2025 NCAP city audit.',
+      jargon: ['Illustrative curve', 'The dispersion curve below visualizes the exact algebraic 1/(v_wind + v_0) × RH backbone; city table shows exact 2025 NCAP audit values.'],
+      team: 'Connects the mathematical equation directly to real Indian city airshed regimes.' }
+  ],
+  charts: [
+    { t: 'Temporal OOD (2025): Physical wind violations (%)', k: 'bar', rows: [
+      ['Unconstrained MLP', 15.66, 'dry', '15.66%'],
+      ['PravaahPINN (λ=0)', 12.95, 'par', '12.95%'],
+      ['HistGBR baseline', 11.80, 'par', '11.80%'],
+      ['PravaahPINN (λ_mono)', 2.49, 'act', '2.49% (6.3×↓)']
+    ], n: '430k test hours (2025) · lower violation rate is better.' },
+    { t: 'Spatial Held-Out Stations: Violations & MAE', k: 'bar', rows: [
+      ['PravaahPINN (λ=0)', 13.72, 'dry', '13.72% viol'],
+      ['HistGBR baseline', 8.81, 'par', '8.81% viol'],
+      ['PravaahPINN (λ=5)', 2.94, 'act', '2.94% (34.33 MAE)']
+    ], n: '607k test hours across unseen stations (4.7× violation cut).' },
+    { t: '2025 NCAP Audit: Observed vs Normalized PM2.5', k: 'bar', rows: [
+      ['Chennai (obs → norm)', 28.45, 'act', '30.88 → 28.45'],
+      ['Nagpur (obs → norm)', 46.83, 'par', '45.38 → 46.83'],
+      ['Delhi-NCR (obs → norm)', 100.62, 'dry', '96.47 → 100.62']
+    ], n: 'µg/m³ · 78% of Delhi-NCR raw dip came from favorable 2025 wind.' },
+    { t: 'CPCB dataset coverage (2019–2025)', k: 'stack', rows: [
+      ['Valid PM2.5+wind (2.92M)', 2.92, 'act'],
+      ['Other / QA-filtered (1.26M)', 1.26, 'water']
+    ], n: '4.18M hourly IST records across 71 CPCB stations (926.1 MB Parquet).' },
+    { t: 'CPU inference p50 latency (ONNX)', k: 'bar', rows: [
+      ['PyTorch CPU (batch=256)', 0.363, 'par', '0.363 ms'],
+      ['ONNX FP32 (35.8 KB)', 0.118, 'act', '0.118 ms (3.07×)']
+    ], n: 'INT8 (23.9 KB) runs 2.01× faster with -0.0002 R² drift.' },
+    { t: 'Temporal OOD R² (5 seeds)', k: 'big', big: '0.611 ± 0.004', n: 'Outperforms HistGBR (0.594) with 31.85 µg/m³ MAE.' }
+  ],
+  hire: [
+    ['Encodes domain physics', 'Replaced pure black-box ML with an algebraic 1/(v_wind + v_0) dispersion backbone + autograd penalty.'],
+    ['Proves OOD rigor', 'Evaluated on both future-year (2025) and zero-overlap held-out station splits across 5 seeds.'],
+    ['Audits policy claims', 'Showed 78% of Delhi-NCR’s 2025 raw PM2.5 dip was favorable wind rather than emission cuts.'],
+    ['Ships lean ONNX CPU', '35.8 KB FP32 model at 0.118 ms p50 latency with automated INT8 drift guardrails.']
+  ],
+  ask: 'Building physics-constrained ML for environmental or sensor telemetry? Let’s talk.',
+  links: [
+    ['Email Himanshu', 'mailto:himanshubhisikar@gmail.com', true],
+    ['PRAVAAH on GitHub ↗', 'https://github.com/human1sh/PRAVAAH', false],
+    ['All projects', '../../#projects', false]
+  ]
+};
+
+const CITIES = {
+  Chennai: { regime: 'South · Coastal · Successful', obs: '30.88 µg/m³', norm: '28.45 µg/m³', wind: '+2.44 µg/m³ (unfavorable)', grap: '87 hrs', base: 42 },
+  Nagpur: { regime: 'Central · Plateau · Transitional', obs: '45.38 µg/m³', norm: '46.83 µg/m³', wind: '-1.45 µg/m³ (mild assist)', grap: '20 hrs', base: 68 },
+  'Delhi-NCR': { regime: 'North · IGP · Needs Structural Cut', obs: '96.47 µg/m³', norm: '100.62 µg/m³', wind: '-4.15 µg/m³ (78% of dip)', grap: '24,642 hrs', base: 145 }
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], P = PROJECT;
+const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+requestAnimationFrame(() => requestAnimationFrame(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }));
+setTimeout(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }, 120);
+
+$('#nm').textContent = P.name;
+$('#ld').textContent = P.lead;
+$('#ask').textContent = P.ask;
+$('#stats').innerHTML = P.stats.map(s => `<a class="kpi-item" href="${s[5]}"><b data-to="${s[0]}" data-dec="${s[1]}" data-suf="${s[2]}">0</b><span>${s[3]}</span><small>${s[4]}</small></a>`).join('');
+$('#links').innerHTML = P.links.map(l => `<a class="${l[2] ? 'prim' : ''}" href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l[0]}</a>`).join('');
+$('#hire').innerHTML = P.hire.map(h => `<div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
+
+const SNAP = `<div class="snap-row"><div class="snap-ctrl"><label for="tsl">Monotonicity λ_mono <output id="tout">0%</output></label><input id="tsl" type="range" min="0" max="100" value="0"></div><button id="snap" type="button">Enforce λ_mono</button></div>`;
+const EXP = `<label for="svw">Wind speed v_wind (m/s) <output id="svwo">2.5</output></label><input id="svw" type="range" min="0.5" max="6.0" step="0.25" value="2.5"><label for="srh">Relative humidity (%) <output id="srho">65%</output></label><input id="srh" type="range" min="30" max="95" step="5" value="65"><div id="chips" role="group" aria-label="Select airshed" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:.3rem">${Object.keys(CITIES).map((c, i) => `<button class="chip${i===0?' on':''}" type="button" data-f="${c}">${c}</button>`).join('')}</div><div id="drawer"></div>`;
+$('#steps').innerHTML = P.chapters.map((c, i) => {
+  const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
+  const pts = c.points && c.points.length ? `<ul class="ch-points">${c.points.map(p => `<li><strong>${p[0]}:</strong> ${p[1]}</li>`).join('')}</ul>` : '';
+  const jarg = c.jargon ? `<div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>` : '';
+  return `<div class="step${i === 0 ? ' on' : ''}" id="ch-${i}" data-idx="${i}" data-mode="${c.m}"><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${pts}${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div>`;
+}).join('');
+$('#sentinels').innerHTML = P.chapters.map((_, i) => `<div class="sentinel" id="sent-${i}" data-idx="${i}"></div>`).join('');
+
+const PIPE_STAGES = [
+  ['Input', 0], ['Baseline', 1], ['Backbone', 2], ['Penalty', 3],
+  ['Splits', 4], ['NCAP', 5], ['QA Gate', 6], ['Benchmark', 7], ['Explore', 8]
+];
+$('#pipe-strip').innerHTML = PIPE_STAGES.map(([lbl, ch], i) => `<button type="button" class="pipe-pill${i === 0 ? ' on' : ''}" data-ch="${ch}">${lbl}</button>`).join('');
+$$('.pipe-pill').forEach(b => b.addEventListener('click', () => jumpChapter(+b.dataset.ch, true)));
+function syncStagePill(idx) { $$('.pipe-pill').forEach(b => b.classList.toggle('on', +b.dataset.ch === idx)); }
+
+const S = { mode: 'question', lam: 0, vw: 2.5, rh: 65, city: 'Chennai' };
+let curCh = 0, ran = false;
+
+const HUD_META = {
+  question:  ['#7dd3fc', '1 · CPCB 2019–2025', '4.18M hourly IST records', '71 stations · 2.92M valid', 'Coastal · Plateau · IGP'],
+  baseline:  ['#f87171', '2 · BLACK-BOX BREAKS', 'MLP: 15.66% wind violations', 'HistGBR: 11.80% violations', 'Confuses wind with cuts'],
+  box:       ['#d4953a', '3 · ALGEBRAIC BACKBONE', 'PM2.5 ~ 1/(v_w + v_0) · RH', 'Strictly > 0 (0% negative)', 'Monotonic in wind speed'],
+  pinn:      ['#4ade80', '4 · AUTOGRAD PENALTY', 'ReLU(∂PM2.5/∂v_wind)²', 'Violations: 12.95% → 2.49%', '6.3× fewer than MLP'],
+  split:     ['#7dd3fc', '5 · HARD OOD SPLITS', 'Temporal 2025: 430k hrs', 'Spatial held-out: 607k hrs', '4.7× fewer spatial viols'],
+  ncap:      ['#fbbf24', '6 · 2025 NCAP AUDIT', 'Chennai: 30.88 → 28.45', 'Nagpur: 45.38 → 46.83', 'Delhi: 78% dip from wind'],
+  qa:        ['#4ade80', '7 · ONNX CPU GATE', 'FP32: 0.118 ms (3.07×)', 'INT8: 23.9 KB (2.01×)', 'ΔR² = -0.0002 (PASS)'],
+  benchmark: ['#7dd3fc', '8 · 5-SEED BENCHMARK', 'PravaahPINN: 0.611 ± 0.004', 'HistGBR: 0.594 R²', 'MAE: 31.85 vs 34.71'],
+  explore:   ['#d4953a', '9 · AIRSHED EXPLORER', 'Live 1/(v_w+v_0) × RH', '3 NCAP city regimes', 'Inspect wind sensitivity']
+};
+
+function drawStage() {
+  const m = S.mode, pg = $('#p-plot');
+  $('#qa-overlay').classList.toggle('is-on', m == 'qa');
+  const [col, t, l1, l2, l3] = HUD_META[m];
+  $('#hud-box').setAttribute('stroke', col);
+  $('#hud-t').setAttribute('fill', col); $('#hud-t').textContent = t;
+  $('#hud-1').textContent = l1; $('#hud-2').textContent = l2; $('#hud-3').textContent = l3;
+  pg.innerHTML = '';
+
+  pg.append(mk('rect', { x: 24, y: 112, width: 552, height: 424, rx: 10, fill: 'rgba(11,11,14,.68)', stroke: 'var(--line)' }));
+
+  if (m == 'question' || m == 'box' || m == 'explore') {
+    const city = CITIES[S.city];
+    const base = m == 'explore' ? city.base : 95;
+    const rhFac = m == 'explore' ? 1 + 0.65 * Math.pow(Math.max(0, S.rh / 100 - 0.5), 2) : 1.05;
+    pg.appendChild(mk('text', { x: 48, y: 146, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent =
+      m == 'question' ? 'OBSERVED PM2.5 VS WIND SPEED (3 REGIMES)' :
+      m == 'box' ? 'ALGEBRAIC 1/(v_wind + v_0) × RH BACKBONE' :
+      `${S.city.toUpperCase()} DISPERSION (RH ${S.rh}%)`;
+    const pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const vw = 0.5 + (i / 40) * 5.5;
+      const pm = (base * 2.2 / (vw + 0.9)) * rhFac;
+      const x = 58 + (i / 40) * 484;
+      const y = 482 - Math.min(1, pm / 260) * 300;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    pg.append(mk('polygon', { points: `58,482 ${pts.join(' ')} 542,482`, fill: 'rgba(125,211,252,.13)' }));
+    pg.append(mk('polyline', { points: pts.join(' '), fill: 'none', stroke: m == 'box' ? 'var(--box)' : 'var(--water)', 'stroke-width': 3.6 }));
+    if (m == 'explore') {
+      const pmCur = (base * 2.2 / (S.vw + 0.9)) * rhFac;
+      const cx = 58 + ((S.vw - 0.5) / 5.5) * 484;
+      const cy = 482 - Math.min(1, pmCur / 260) * 300;
+      pg.append(mk('line', { x1: cx, y1: 182, x2: cx, y2: 482, stroke: 'var(--box)', 'stroke-dasharray': '4 3', 'stroke-width': 1.8 }));
+      pg.append(mk('circle', { cx, cy, r: 7.5, fill: 'var(--box)', stroke: '#0b0b0e', 'stroke-width': 2 }));
+      pg.appendChild(mk('text', { x: Math.min(430, cx + 10), y: Math.max(198, cy - 10), fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = `${pmCur.toFixed(1)} µg/m³`;
+    }
+    pg.appendChild(mk('text', { x: 48, y: 518, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = '0.5 m/s (stagnant)           Wind Speed v_wind           6.0 m/s (dispersed)';
+  } else if (m == 'baseline' || m == 'pinn') {
+    const lam = m == 'baseline' ? 0 : S.lam;
+    pg.appendChild(mk('text', { x: 48, y: 146, fill: m == 'baseline' ? 'var(--dry)' : 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 })).textContent =
+      m == 'baseline' ? 'BLACK-BOX VIOLATIONS: ∂PM2.5/∂v_wind > 0' : `AUTOGRAD λ_mono = ${(lam * 100).toFixed(0)}% (VIOLATIONS ↓)`;
+    const pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const vw = 0.5 + (i / 40) * 5.5;
+      const bump = (1 - lam) * 58 * Math.exp(-Math.pow((vw - 4.1) / 0.85, 2));
+      const pm = 190 / (vw + 0.9) + bump;
+      const x = 58 + (i / 40) * 484;
+      const y = 482 - Math.min(1, pm / 220) * 290;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    pg.append(mk('polyline', { points: pts.join(' '), fill: 'none', stroke: lam < 0.5 ? 'var(--dry)' : 'var(--act)', 'stroke-width': 3.6 }));
+    if (lam < 0.6) {
+      pg.appendChild(mk('text', { x: 375, y: 270, 'text-anchor': 'middle', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'Unphysical upward bump!';
+    } else {
+      pg.appendChild(mk('text', { x: 375, y: 270, 'text-anchor': 'middle', fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'Monotonic dilution restored (2.49%)';
+    }
+    pg.appendChild(mk('text', { x: 48, y: 518, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = `Violations: ${(15.66 - 13.17 * lam).toFixed(2)}%   ·   Negative PM2.5: 0.00%`;
+  } else if (m == 'split' || m == 'benchmark') {
+    pg.appendChild(mk('text', { x: 48, y: 146, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 })).textContent =
+      m == 'split' ? 'TEMPORAL (430k) & SPATIAL HELD-OUT (607k) VIOLATIONS' : '5-SEED TEMPORAL OOD R² & MAE COMPARISON';
+    const bars = m == 'split'
+      ? [['MLP (Temporal)', 15.66, 'var(--dry)', '15.66%'], ['HistGBR (Temporal)', 11.80, 'var(--par)', '11.80%'], ['PravaahPINN (Temporal)', 2.49, 'var(--act)', '2.49%'], ['PravaahPINN (Spatial)', 2.94, 'var(--act)', '2.94%']]
+      : [['HistGBR R²', 0.594, 'var(--par)', '0.594 (34.71 MAE)'], ['PravaahPINN R²', 0.611, 'var(--act)', '0.611 ± 0.004'], ['Spatial R²', 0.587, 'var(--water)', '0.587 (34.33 MAE)']];
+    const mx = m == 'split' ? 16 : 0.7;
+    bars.forEach(([lbl, val, col, tag], i) => {
+      const y = 188 + i * 74;
+      pg.appendChild(mk('text', { x: 48, y, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = lbl;
+      pg.append(mk('rect', { x: 48, y: y + 10, width: Math.max(18, (val / mx) * 340), height: 24, rx: 5, fill: col, opacity: .88 }));
+      pg.appendChild(mk('text', { x: 58 + Math.max(18, (val / mx) * 340), y: y + 27, fill: col, 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = tag;
+    });
+  } else if (m == 'ncap') {
+    pg.appendChild(mk('text', { x: 48, y: 146, fill: 'var(--par)', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 })).textContent = '2025 NCAP: OBSERVED VS WIND-NORMALIZED PM2.5';
+    const rows = [
+      ['Chennai', 30.88, 28.45, 'var(--act)', '-1.78 real cut'],
+      ['Nagpur', 45.38, 46.83, 'var(--par)', '+2.44 vs base'],
+      ['Delhi-NCR', 96.47, 100.62, 'var(--dry)', '78% dip = wind']
+    ];
+    rows.forEach(([city, obs, norm, col, note], i) => {
+      const y = 188 + i * 96;
+      pg.appendChild(mk('text', { x: 48, y, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 })).textContent = `${city} (${note})`;
+      pg.append(mk('rect', { x: 48, y: y + 10, width: (obs / 110) * 440, height: 18, rx: 4, fill: 'var(--water)', opacity: .75 }));
+      pg.appendChild(mk('text', { x: 56 + (obs / 110) * 440, y: y + 24, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12.5 })).textContent = `Obs ${obs}`;
+      pg.append(mk('rect', { x: 48, y: y + 34, width: (norm / 110) * 440, height: 18, rx: 4, fill: col, opacity: .9 }));
+      pg.appendChild(mk('text', { x: 56 + (norm / 110) * 440, y: y + 48, fill: col, 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 })).textContent = `Norm ${norm}`;
+    });
+    pg.append(mk('line', { x1: 48 + (40 / 110) * 440, y1: 170, x2: 48 + (40 / 110) * 440, y2: 488, stroke: 'rgba(255,255,255,.35)', 'stroke-dasharray': '4 3' }));
+    pg.appendChild(mk('text', { x: 48 + (40 / 110) * 440 + 6, y: 514, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 12.5 })).textContent = 'NAAQS 40 µg/m³';
+  }
+
+  const ro = $('#ro');
+  if (m == 'question') ro.textContent = '4.18M hourly CPCB records across 71 Indian stations (Chennai, Nagpur, Delhi-NCR)';
+  else if (m == 'baseline') ro.textContent = 'HistGBR violates wind dilution 11.80% of the time; unconstrained MLP violates 15.66%';
+  else if (m == 'box') ro.textContent = 'Algebraic 1/(v_wind + v_0) × RH backbone guarantees 0.00% negative predictions';
+  else if (m == 'pinn') ro.textContent = `Autograd λ_mono ${(S.lam * 100).toFixed(0)}%: cuts wind violations 6.3× vs MLP (15.66% → 2.49%)`;
+  else if (m == 'split') ro.textContent = '2025 Temporal OOD (430k hrs) & Spatial Held-Out (607k hrs, 2.94% violations)';
+  else if (m == 'ncap') ro.textContent = 'Delhi-NCR: 78% of 2025 raw dip came from favorable wind (-4.15 µg/m³ → 100.62 norm)';
+  else if (m == 'qa') ro.textContent = 'ONNX FP32 0.118 ms (3.07× PyTorch, 35.8 KB) · INT8 23.9 KB (-0.0002 R² drift)';
+  else if (m == 'benchmark') ro.textContent = '5-seed Temporal OOD: PravaahPINN R² = 0.611 ± 0.004 vs HistGBR 0.594';
+  else {
+    const c = CITIES[S.city];
+    ro.textContent = `${S.city}: Obs ${c.obs} → Wind-Norm ${c.norm} · Weather ${c.wind}`;
+  }
+}
+
+function drawDrawer() {
+  const c = CITIES[S.city];
+  $('#drawer').innerHTML = `<dl><dt>Regime</dt><dd>${c.regime}</dd><dt>2025 Obs / Norm</dt><dd>${c.obs} &rarr; ${c.norm}</dd><dt>GRAP-IV hours</dt><dd>${c.grap} (${c.wind})</dd></dl>`;
+}
+
+function jumpChapter(idx, doScroll) {
+  if (idx < 0 || idx >= P.chapters.length) return;
+  curCh = idx;
+  $$('.step').forEach((x, k) => x.classList.toggle('on', k === idx));
+  $('.deck-body').scrollTop = 0;
+  $('#deck-pos').textContent = (idx + 1) + ' / ' + P.chapters.length;
+  $('#btn-prev').disabled = idx === 0;
+  $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
+  syncStagePill(idx);
+  S.mode = P.chapters[idx].m;
+  if (S.mode == 'pinn' && !ran) { ran = true; S.lam = 0; drawStage(); setTimeout(() => $('#snap').click(), 360); }
+  else drawStage();
+  if (doScroll) {
+    const s = document.getElementById('sent-' + idx);
+    if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+
+$('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
+$('#btn-next').onclick = () => {
+  if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
+  else window.scrollTo({ top: $('#gallery-s').offsetTop - 64, behavior: RM ? 'auto' : 'smooth' });
+};
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  window.scrollTo({ top: el.offsetTop - 64, behavior: RM ? 'auto' : 'smooth' });
+}));
+
+$('#gal').innerHTML = P.charts.map(c => {
+  let b = '';
+  if (c.k == 'bar') {
+    const mx = Math.max(...c.rows.map(r => r[1]));
+    b = `<svg viewBox="0 0 336 ${c.rows.length * 42}" role="img" aria-label="${c.t}">` +
+      c.rows.map((r, i) => {
+        const w = Math.max(8, r[1] / mx * 195);
+        return `<text x="0" y="${i * 42 + 14}" font-size="12" fill="rgba(244,242,236,.85)" font-family="var(--sans)">${r[0]}</text>` +
+          `<rect class="bar" y="${i * 42 + 20}" width="${w}" height="15" rx="3" fill="var(--${r[2]})"/>` +
+          `<text x="${w + 8}" y="${i * 42 + 32}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)">${r[3]}</text>`;
+      }).join('') + '</svg>';
+  } else if (c.k == 'stack') {
+    b = `<div class="sk">${c.rows.map(r => `<i style="flex:${r[1]};background:var(--${r[2]})"></i>`).join('')}</div>` +
+      `<div class="lg">${c.rows.map(r => `<span><i style="background:var(--${r[2]})"></i>${r[0]}</span>`).join('')}</div>`;
+  } else {
+    b = `<div class="big">${c.big}</div>`;
+  }
+  return `<figure><figcaption>${c.t}</figcaption>${b}<p class="n">${c.n}</p></figure>`;
+}).join('');
+const fio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .3 });
+$$('figure').forEach(f => fio.observe(f));
+
+const lvl = t => { document.body.classList.toggle('tech', t); $('#bte').classList.toggle('on', t); $('#bpl').classList.toggle('on', !t); };
+$('#bpl').onclick = () => lvl(0);
+$('#bte').onclick = () => lvl(1);
+
+$('#tsl').oninput = e => { S.lam = e.target.value / 100; $('#tout').textContent = e.target.value + '%'; drawStage(); };
+$('#snap').onclick = () => {
+  if (RM) { S.lam = 1; $('#tsl').value = 100; $('#tout').textContent = '100%'; drawStage(); return; }
+  const t0 = performance.now();
+  const anim = now => {
+    const p = Math.min(1, (now - t0) / 850);
+    S.lam = 1 - Math.pow(1 - p, 3);
+    $('#tsl').value = Math.round(S.lam * 100); $('#tout').textContent = Math.round(S.lam * 100) + '%';
+    drawStage();
+    if (p < 1) requestAnimationFrame(anim);
+  };
+  requestAnimationFrame(anim);
+};
+$('#svw').oninput = e => { S.vw = +e.target.value; $('#svwo').textContent = (+e.target.value).toFixed(2); drawStage(); };
+$('#srh').oninput = e => { S.rh = +e.target.value; $('#srho').textContent = e.target.value + '%'; drawStage(); };
+$$('#chips .chip').forEach(c => c.onclick = () => {
+  S.city = c.dataset.f;
+  $$('#chips .chip').forEach(x => x.classList.toggle('on', x === c));
+  drawDrawer(); drawStage();
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const idx = +e.target.dataset.idx;
+  if (idx !== curCh) jumpChapter(idx, false);
+}), { rootMargin: '-35% 0px -55% 0px' });
+$$('.sentinel').forEach(s => io.observe(s));
+
+drawDrawer(); drawStage();
+
+addEventListener('scroll', () => {
+  const d = document.documentElement, max = Math.max(1, d.scrollHeight - innerHeight);
+  $('#bar').style.width = Math.min(100, scrollY / max * 100) + '%';
+}, { passive: true });
+
+let kpiRan = false;
+const kio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || kpiRan) return;
+  kpiRan = true;
+  $$('#stats b').forEach(el => {
+    const to = +el.dataset.to, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = performance.now();
+    const tick = n => {
+      const p = RM ? 1 : Math.min(1, (n - t0) / 1100);
+      el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  kio.disconnect();
+}), { threshold: .25 });
+kio.observe($('#stats'));
+</script>
 </body>
 </html>
