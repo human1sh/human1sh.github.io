@@ -33,7 +33,7 @@ body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(11,11,14,.42) 0%,rgba(11,11,14,.58) 45%,rgba(11,11,14,.68) 100%),
-    url('../../images/domains/tile-civil-hazard.jpg') center/cover no-repeat;
+    url('../../images/projects/covers/cover-shvaas.jpg') center/cover no-repeat;
   filter:brightness(1.1) saturate(1.1);
 }
 header.hero,main,footer.cta{position:relative;z-index:1}
@@ -454,10 +454,10 @@ const PROJECT = {
     { m: 'cpp', stage: 'C++17 + ONNX', stagetech: '30.4× Speedup',
       h: 'Bit-exact C++17 & ONNX Runtime',
       plain: 'Running a Kalman smoother over 94,000 pixels takes seconds in Python. Rewriting the core in C++17 with ONNX Runtime finishes in ~0.2 seconds with zero mathematical difference.',
-      tech: 'Native shvaas_infer C++17 engine hits 30.4× speedup on Joshimath (210.6 ms vs 6,401 ms) and Delhi-NCR (307.7 ms vs 9,359 ms), 24.7× on Langtang (313.0 ms), 0.0 max abs velocity diff, 0 PSD failures, and ONNX FP32 drift of 0.0001%–0.0004%.',
+      tech: 'Native shvaas_infer C++17 engine hits 30.4× speedup on Joshimath (210.6 ms vs 6,401 ms) and Delhi-NCR (307.7 ms vs 9,359 ms), 24.7× on Langtang (313.0 ms), 0.0 max abs velocity diff, 0 PSD failures, and selects ONNX FP32 (36.6 KB, 0.0001%–0.0004% drift) after holding back INT8 (1.65%–2.30% drift, >1.0% guardrail).',
       points: [
         ['Bit-exact parity', 'vel_max_abs_diff_m_yr = 0.0 and exact BH/FDR alert match verified via ctest.'],
-        ['Tiny ONNX model', '36.6 KB FP32 / 27.7 KB INT8 Tropo-PINN executes natively in 59–79 ms.']
+        ['Tiny ONNX model', 'FP32 (36.6 KB, 59–79 ms) selected over INT8 (27.7 KB, 1.65%–2.30% drift rejected).']
       ],
       jargon: ['Deterministic edge core', 'Identical numerical outputs between Python research code and compiled C++17 mean zero surprise regressions during deployment.'],
       team: 'Turns scientific Python models into fast, deterministic C++17 production binaries.' },
