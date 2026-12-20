@@ -71,21 +71,33 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 header.hero{
-  position:relative;padding:118px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;
+  position:relative;padding:128px 0 72px;border-bottom:1px solid var(--line);overflow:hidden;
+  text-align:center;
 }
 header.hero::before{
   content:"";position:absolute;inset:0;z-index:0;
   background:
-    linear-gradient(180deg,rgba(11,11,14,.74) 0%,rgba(11,11,14,.62) 45%,rgba(11,11,14,.97) 100%),
-    linear-gradient(90deg,rgba(11,11,14,.92) 0%,rgba(11,11,14,.55) 60%,rgba(11,11,14,.8) 100%),
+    radial-gradient(ellipse at center,rgba(11,11,14,.64) 0%,rgba(11,11,14,.92) 72%,#0b0b0e 100%),
     url('../../images/domains/tile-civil-optical.jpg') center/cover no-repeat;
 }
-header.hero .wrap{position:relative;z-index:1}
-.lead{font-size:1.2rem;color:rgba(241,239,233,.84);line-height:1.55}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.lead{font-size:1.2rem;color:rgba(241,239,233,.86);line-height:1.55;margin-inline:auto}
 .stats{display:flex;flex-wrap:wrap;gap:1.2rem 2.8rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .stats b{font:600 2.15rem var(--serif);display:block;color:var(--box);line-height:1.08}
 .stats span{color:var(--mute);font-size:.9rem;font-family:var(--mono)}
-.tog{margin-top:1.5rem;font-size:.9rem;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tog{margin-top:1.4rem;font-size:.9rem;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.hero-hooks{
+  margin-top:1.65rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;
+}
+.hero-hooks a{
+  display:inline-flex;align-items:center;gap:6px;padding:.48rem 1.05rem;border-radius:999px;
+  font-family:var(--mono);font-size:.8rem;text-decoration:none;
+  border:1px solid var(--line);background:rgba(11,11,14,.6);color:var(--ink);
+  backdrop-filter:blur(6px);transition:border-color 160ms,color 160ms,transform 160ms;
+}
+.hero-hooks a:hover{border-color:var(--box);color:var(--box);transform:translateY(-1px);text-decoration:none}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.hero-hooks a.prim:hover{filter:brightness(1.08);color:#0b0b0e}
 button,.chip{
   font:inherit;cursor:pointer;border:1px solid var(--line);
   background:rgba(255,255,255,.03);color:var(--ink);
@@ -237,10 +249,16 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
       <button id="bpl" class="on" type="button">Plain English</button>
       <button id="bte" type="button">Technical</button>
     </div>
+    <nav class="hero-hooks" aria-label="Jump to section">
+      <a class="prim" href="#story">Interactive story &darr;</a>
+      <a href="#ch-8">Try the 281-basin map &darr;</a>
+      <a href="#gallery-s">Figures &amp; metrics &darr;</a>
+      <a href="#dual-use">Dual-use &amp; limits &darr;</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="story">
   <div class="scrolly">
     <div class="stage">
       <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
@@ -263,7 +281,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
   <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
 </section>
 
-<section class="block wrap">
+<section class="block wrap" id="dual-use">
   <h2>Dual-use &amp; honest limitations</h2>
   <div class="dual-wrap">
     <div class="dual-box">
