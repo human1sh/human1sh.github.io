@@ -100,9 +100,10 @@ body:not(.tech) .te,body.tech .pl{display:none}
 .scrolly{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:2.4rem;padding-top:24px}
 .stage{
   position:sticky;top:76px;height:calc(100vh - 96px);min-height:420px;align-self:start;
+  display:flex;flex-direction:column;
   background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;
 }
-.stage svg{width:100%;height:100%;display:block}
+.stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 #ro{
   position:absolute;left:12px;right:12px;bottom:12px;
   background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;
@@ -151,12 +152,42 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
 .lg i{display:inline-block;width:.65rem;height:.65rem;margin-right:.35rem;border-radius:2px;vertical-align:middle}
 .big{font:600 2.6rem var(--serif);color:var(--box)}
 
-.flow{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.1rem 0}
-.flow button{border-radius:8px;padding:.65rem 1rem;text-align:left;font-size:.9rem}
-.flow button b{display:block;font-family:var(--serif);font-size:1rem}
-.flow button small{font-family:var(--mono);font-size:.74rem;opacity:.8}
-#pd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.4rem;min-height:7.5rem}
-#pd h3{margin-top:0;color:var(--box);font-size:1.3rem}
+.pipe-strip{
+  display:flex;flex-wrap:wrap;gap:5px;padding:10px 12px;
+  background:rgba(11,11,14,.88);border-bottom:1px solid var(--line);
+  position:relative;z-index:2;
+}
+.pipe-pill{
+  font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;
+  transition:all 160ms;margin:0;
+}
+.pipe-pill:hover{color:var(--ink);border-color:var(--mute)}
+.pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.stage-chip{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 .35rem .5rem;
+  font-family:var(--mono);font-size:10.5px;padding:2px 9px;border-radius:999px;
+  background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.35);color:var(--water);
+  vertical-align:middle;
+}
+.jargon{
+  margin:.65rem 0 0;padding:.55rem .8rem;border-radius:6px;
+  background:rgba(255,255,255,.035);border-left:2px solid var(--box);
+  font-size:.86rem;color:rgba(241,239,233,.82);line-height:1.45;
+}
+.jargon b{font-family:var(--mono);font-size:.78rem;color:var(--box);letter-spacing:.03em;margin-right:.35rem}
+
+.kpi-band{
+  margin-top:2.2rem;padding:1.6rem 1.8rem;border-radius:12px;
+  background:linear-gradient(155deg,rgba(212,149,58,.11) 0%,rgba(16,16,22,.96) 65%);
+  border:1px solid rgba(212,149,58,.32);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2rem 1.6rem;
+}
+.kpi-band .kpi-item b{font:600 clamp(1.85rem,3vw,2.45rem) var(--serif);display:block;color:var(--box);line-height:1.06}
+.kpi-band .kpi-item span{display:block;font-size:.9rem;font-weight:600;color:var(--ink);margin-top:.3rem}
+.kpi-band .kpi-item small{display:block;font-family:var(--mono);font-size:.74rem;color:var(--mute);margin-top:.2rem;line-height:1.35}
+@media(max-width:980px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kpi-band{grid-template-columns:1fr}}
 
 .dual-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1.1rem}
 .dual-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.15rem 1.35rem}
@@ -201,7 +232,6 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
     <div class="eyebrow">Civil &middot; Optical EO &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="nm"></h1>
     <p class="lead" id="ld"></p>
-    <div class="stats" id="stats"></div>
     <div class="tog" role="group" aria-label="Reading level">
       <span>Read it in:</span>
       <button id="bpl" class="on" type="button">Plain English</button>
@@ -213,6 +243,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
 <main class="wrap">
   <div class="scrolly">
     <div class="stage">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
       <svg viewBox="0 0 600 600" role="img" aria-label="Map of pond basins, registry boxes and audit status">
         <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".6"/></pattern></defs>
         <rect width="600" height="600" fill="url(#g)"/>
@@ -229,13 +260,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
 <section class="block wrap" id="gallery-s">
   <h2>The results in figures</h2>
   <div class="gal" id="gal"></div>
-</section>
-
-<section class="block wrap">
-  <h2>The pipeline, stage by stage</h2>
-  <p style="color:var(--mute)">Pick a stage, or use the left and right arrow keys.</p>
-  <div class="flow" id="flow" role="tablist"></div>
-  <div id="pd" role="tabpanel" aria-live="polite"></div>
+  <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
 </section>
 
 <section class="block wrap">
@@ -275,43 +300,58 @@ const PROJECT = {
   name: 'VISTAR',
   lead: 'Satellites can check whether village ponds still hold water, but only if the maps line up with the pictures. This project finds a 56 m error in the maps and fixes it, using 1.1 m ISRO Cartosat-3 imagery over Vizianagaram, Andhra Pradesh.',
   stats: [
-    [56, 0, ' m', 'map error fixed'],
-    [3.6, 1, '×', 'better detection (AP@50)'],
-    [281, 0, '', 'ponds audited'],
-    [73.4, 1, '%', 'open-water fill']
+    [56, 0, ' m', 'map error fixed', '+20 px E, −48 px N RPC drift'],
+    [3.6, 1, '×', 'better detection (AP@50)', '0.1058 → 0.3834 (1.62× vs NDWI)'],
+    [281, 0, '', 'ponds audited', 'Cartosat-3 1.1 m · 30 Oct 2020'],
+    [73.4, 1, '%', 'open-water fill', '494.7 of 673.9 ha active'],
+    [53.51, 2, ' ms', 'speed on a plain CPU', 'ONNX FP32 (18.7 FPS), 0.0000 drift; INT8 auto-rejected (−0.0227)']
   ],
   chapters: [
-    { m: 'raw', h: 'The question',
+    { m: 'raw', stage: 'Input', stagetech: 'Cartosat-3 + OSM',
+      h: 'The question',
       plain: 'After the monsoon, villages rely on small ponds called tanks. Officials need to know which still hold water and which have dried up, but nobody can walk to hundreds of them.',
       tech: 'Audit 281 OSM-mapped basins from 1.1 m, 4-band Cartosat-3 MX imagery (18,767 × 18,340 px, 30 Oct 2020, EPSG:32644).',
+      jargon: ['Input: Cartosat-3 + OSM', 'Percentile-stretched 11-bit satellite scene (2nd–98th pct) paired with 298 map polygons, audited for missing pixels and band shifts before any model runs.'],
       team: 'Starts from a real user need, not from a model.' },
     { m: 'raw', h: 'First attempt: it fails',
       plain: 'A simple colour rule mistakes dark shadows and wet soil for water, and a first AI detector scored poorly too. Both raised far too many false alarms.',
       tech: 'Classical NDWI/NDVI thresholding produced 207 false alarms across 37 test tiles (0.2360 AP@50); YOLOv8n on raw unaligned tiles stalled at 0.1058 AP@50.',
+      jargon: ['NDWI / AP@50', 'NDWI compares green vs. near-IR light to highlight water. AP@50 scores how often predicted boxes overlap true ponds by at least 50%.'],
       team: 'Sets a baseline first, so every later gain is measurable.' },
     { m: 'raw', h: 'The discovery',
       plain: 'Drawing the map labels on the photo showed them sliding off the ponds, by about half a football field. The AI was not the problem; its answer key was crooked.',
       tech: 'Without DEM correction (DEMCorrection=False), the scene sat +20 px E and −48 px N (about 57 m) from the GPS labels.',
+      jargon: ['RPC / DEM drift', 'Raw satellite images carry approximate map coordinates; without terrain elevation (DEM) correction, flat-earth geometry shifts features tens of metres off GPS.'],
       team: 'Looks at the data before tuning the model.' },
-    { m: 'snap', snap: 1, h: 'The fix',
+    { m: 'snap', snap: 1, stage: 'Align', stagetech: '2D FFT',
+      h: 'The fix',
       plain: 'A trick from astronomy: slide one picture over the other until they match best. That puts every label back on its pond.',
       tech: '2D FFT cross-correlation co-registration lifted water overlap 1.32× (±2 px across all four quadrants). Same idea as WCS alignment in AUTO-GASP.',
+      jargon: ['Align: 2D FFT', 'A fast frequency-domain trick that tests every horizontal and vertical shift at once to find the exact offset snapping map labels onto real water.'],
       team: 'Carries methods across fields.' },
-    { m: 'split', h: 'Testing it honestly',
+    { m: 'split', stage: 'Split', stagetech: '5×5 blocks',
+      h: 'Testing it honestly',
       plain: 'Nearby ponds look alike, so letting the model peek at neighbours would flatter its score. I cut the map into blocks and kept test blocks fully apart.',
       tech: '5×5 macro-blocks with bounding-box and plane-sweep checks (pytest-verified): 175 train, 39 val, 37 test tiles, zero leakage.',
+      jargon: ['Split: 5×5 blocks', 'Grouping tiles into indivisible geographic squares ensures train, validation, and test ponds never sit next to each other — zero spatial leakage.'],
       team: 'Guards against inflated metrics.' },
-    { m: 'done', h: 'The result',
+    { m: 'done', stage: 'Train', stagetech: 'YOLOv8n',
+      h: 'The result',
       plain: 'Detection quality rose 3.6× and false alarms fell 4.1×, beating the colour rule at its own game.',
       tech: 'Alignment alone lifted AP@50 2.4× (0.1058 → 0.2561); 512 px EO-safe NIR–Red–Green training lifted it to 0.3834 (1.62× over NDWI, 2.67× F1, false alarms 207 → 50).',
+      jargon: ['Train: YOLOv8n', 'Compact 3.13M-parameter detector (5.5 GFLOPs) trained on 512 px NIR–Red–Green tiles with hue/saturation jitter turned off so water colour stays physical.'],
       team: 'Separates what the data fix won from what training won.' },
-    { m: 'done', h: 'Ready for a laptop',
+    { m: 'done', stage: 'QA gate', stagetech: 'ONNX + drift',
+      h: 'Ready for a laptop',
       plain: 'Field offices rarely have special hardware. The model runs on an ordinary laptop in about a twentieth of a second per tile, and an automatic check blocks any compressed version that quietly gets worse.',
       tech: 'ONNX FP32 on CPU (i5-1035G1): 53.51 ms per tile with 0.0000 AP@50 drift; the INT8 export dropped −0.0227 AP@50 and was rejected by the CI drift gate.',
+      jargon: ['QA gate: ONNX + drift', 'ONNX exports the model to run fast without a GPU; the drift gate compares accuracy against PyTorch and blocks compressed exports that lose > 0.02 AP@50.'],
       team: 'Thinks about deployment and ships a QA gate.' },
-    { m: 'audit', h: 'The audit',
+    { m: 'audit', stage: 'Output', stagetech: '281 ponds',
+      h: 'The audit',
       plain: 'Most of the 281 ponds hold healthy water, about two dozen are partially stressed, and 15 are dry or silted. The output is a plain-language report that district teams can act on.',
       tech: '73.4% open-water fill (494.7 of 673.9 ha), formatted into stakeholder reports for MGNREGA and Mission Amrit Sarovar teams.',
+      jargon: ['Output: 281 ponds', 'Open-water masks inside each co-registered outline classify basins as Active (≥40%), Partial (15–40%), or Dry (<15%) for maintenance triage.'],
       team: 'The output is a decision, not just a score.' },
     { m: 'explore', x: 1, h: 'Try it yourself',
       plain: 'Move the water cutoffs, filter by condition, or click a bar or a dot. Everything on the map stays linked to the real 281 Vizianagaram ponds.',
@@ -347,16 +387,7 @@ const PROJECT = {
       ['Train', 175, 'water'],
       ['Validation', 39, 'par'],
       ['Test', 37, 'act']
-    ], n: 'Whole 5×5 geographic macro-blocks, pytest-verified zero leakage.' },
-    { t: 'Speed on a plain CPU', k: 'big', big: '53.51 ms', n: 'ONNX Runtime FP32 per tile (18.7 FPS), 0.0000 AP@50 drift. INT8 was auto-rejected (−0.0227).' }
-  ],
-  pipeline: [
-    ['Input', 'Cartosat-3 + OSM', 'Percentile-stretched 11-bit scene (18,767 × 18,340 px) and 298 map polygons, audited for missing pixels and band shifts.'],
-    ['Align', '2D FFT', 'Recovers the +20 px E / −48 px N (~56 m) RPC drift mathematically before training begins.'],
-    ['Split', '5×5 blocks', 'Bounding-box and plane-sweep checks keep train (175), val (39), and test (37) blocks strictly disjoint.'],
-    ['Train', 'YOLOv8n', 'NIR–Red–Green 512 px tiles with hue/saturation jitter disabled (3.13M parameters, 5.5 GFLOPs).'],
-    ['QA gate', 'ONNX + drift', 'CPU benchmark enforces ≤ 0.02 AP@50 drift — automatically blocking the regressed INT8 export.'],
-    ['Output', '281 ponds', 'Fill percentage, status triage, and plain-language report ready for district planners.']
+    ], n: 'Whole 5×5 geographic macro-blocks, pytest-verified zero leakage.' }
   ],
   hire: [
     ['Owns the problem end to end', 'From a raw 11-bit satellite scene to a district-level decision report.'],
@@ -381,13 +412,39 @@ const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#nm').textContent = P.name;
 $('#ld').textContent = P.lead;
 $('#ask').textContent = P.ask;
-$('#stats').innerHTML = P.stats.map(s => `<div><b data-to="${s[0]}" data-dec="${s[1]}" data-suf="${s[2]}">0</b><span>${s[3]}</span></div>`).join('');
+$('#stats').innerHTML = P.stats.map(s => `<div class="kpi-item"><b data-to="${s[0]}" data-dec="${s[1]}" data-suf="${s[2]}">0</b><span>${s[3]}</span><small>${s[4]}</small></div>`).join('');
 $('#links').innerHTML = P.links.map(l => `<a class="${l[2] ? 'prim' : ''}" href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l[0]}</a>`).join('');
 $('#hire').innerHTML = P.hire.map(h => `<div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
 
 const SNAP = `<label for="tsl">Correction applied <output id="tout">0%</output></label><input id="tsl" type="range" min="0" max="100" value="0"><button id="snap" type="button">Run FFT snap</button>`;
 const EXP = `<label for="ndwi">Open-water cutoff, NDWI &ge; <output id="ndo">0.26</output></label><input id="ndwi" type="range" min="0.10" max="0.50" step="0.01" value="0.26"><label for="veg">Vegetation ceiling, NDVI &le; <output id="vgo">0.18</output></label><input id="veg" type="range" min="0.05" max="0.40" step="0.01" value="0.18"><div id="chips" role="group" aria-label="Filter by condition"><button class="chip on" type="button" data-f="all">All</button><button class="chip" type="button" data-f="dry">Dry</button><button class="chip" type="button" data-f="partial">Partial</button><button class="chip" type="button" data-f="active">Active</button></div><svg id="hist" viewBox="0 0 200 74" role="group" aria-label="Fill distribution, click a bar to filter"></svg><div id="drawer"></div>`;
-$('#steps').innerHTML = P.chapters.map((c, i) => `<div class="step" data-mode="${c.m}"><div><small>Chapter ${i + 1} of ${P.chapters.length}</small><h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div></div>`).join('');
+$('#steps').innerHTML = P.chapters.map((c, i) => {
+  const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
+  const jarg = c.jargon ? `<p class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</p>` : '';
+  return `<div class="step" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><div><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div></div>`;
+}).join('');
+
+// ---- synced pipeline stage pills inside the sticky map stage
+const stageChapters = P.chapters.map((c, i) => c.stage ? { idx: i, stage: c.stage } : null).filter(Boolean);
+const ps = $('#pipe-strip');
+stageChapters.forEach((sc, k) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pipe-pill' + (k === 0 ? ' on' : '');
+  b.setAttribute('role', 'tab'); b.dataset.ch = sc.idx; b.textContent = sc.stage;
+  b.onclick = () => document.getElementById('ch-' + sc.idx).scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+  ps.append(b);
+});
+ps.addEventListener('keydown', e => {
+  const kids = [...ps.children], cur = kids.indexOf(document.activeElement);
+  if (cur < 0) return;
+  if (e.key == 'ArrowRight') { kids[(cur + 1) % kids.length].focus(); kids[(cur + 1) % kids.length].click(); }
+  if (e.key == 'ArrowLeft') { kids[(cur - 1 + kids.length) % kids.length].focus(); kids[(cur - 1 + kids.length) % kids.length].click(); }
+});
+function syncStagePill(chIdx) {
+  let active = stageChapters[0].idx;
+  stageChapters.forEach(sc => { if (sc.idx <= chIdx) active = sc.idx; });
+  $$('.pipe-pill').forEach(p => p.classList.toggle('on', +p.dataset.ch === active));
+}
 
 // ---- charts
 $('#gal').innerHTML = P.charts.map(c => {
@@ -588,6 +645,7 @@ let ran = false;
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   $$('.step').forEach(x => x.classList.toggle('on', x == e.target));
+  syncStagePill(+e.target.dataset.idx);
   const m = e.target.dataset.mode;
   if (m == 'snap' && !ran) { ran = true; go('snap'); setTimeout(() => $('#snap').click(), 500); }
   else go(m);
@@ -603,34 +661,23 @@ addEventListener('scroll', () => {
   $('#bar').style.width = Math.min(100, scrollY / max * 100) + '%';
 }, { passive: true });
 
-$$('.stats b').forEach(el => {
-  const to = +el.dataset.to, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = performance.now();
-  const tick = n => {
-    const p = RM ? 1 : Math.min(1, (n - t0) / 1100);
-    el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + suf;
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-});
-
-// ---- pipeline
-let pi = 0; const fl = $('#flow');
-P.pipeline.forEach((p, i) => {
-  const b = document.createElement('button');
-  b.setAttribute('role', 'tab'); b.type = 'button';
-  b.innerHTML = `<b>${p[0]}</b><small>${p[1]}</small>`;
-  b.onclick = () => sp(i); fl.append(b);
-});
-function sp(i) {
-  pi = (i + P.pipeline.length) % P.pipeline.length;
-  $$('#flow button').forEach((b, k) => { b.classList.toggle('on', k == pi); b.setAttribute('aria-selected', k == pi); });
-  $('#pd').innerHTML = `<h3>${P.pipeline[pi][0]}: ${P.pipeline[pi][1]}</h3><p>${P.pipeline[pi][2]}</p>`;
-}
-fl.addEventListener('keydown', e => {
-  if (e.key == 'ArrowRight') { sp(pi + 1); fl.children[pi].focus(); }
-  if (e.key == 'ArrowLeft') { sp(pi - 1); fl.children[pi].focus(); }
-});
-sp(0);
+// Count-up triggers when the headline KPI band scrolls into view below "The results in figures"
+let kpiRan = false;
+const kio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || kpiRan) return;
+  kpiRan = true;
+  $$('#stats b').forEach(el => {
+    const to = +el.dataset.to, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = performance.now();
+    const tick = n => {
+      const p = RM ? 1 : Math.min(1, (n - t0) / 1100);
+      el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  kio.disconnect();
+}), { threshold: .25 });
+kio.observe($('#stats'));
 </script>
 </body>
 </html>
