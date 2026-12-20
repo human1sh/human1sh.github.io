@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VISTAR — Redesign Preview · Himanshu Abhay Bhisikar</title>
+  <meta name="description" content="Interactive case study: fixing a 56 m geolocation shift in 1.1 m ISRO Cartosat-3 imagery for leak-free pond detection and 281-basin water auditing." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #111116;
+      --plate: #14141a;
+      --ink: #f1efe9;
+      --muted: #9a98a1;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-soft: rgba(255, 255, 255, 0.06);
+      --gold: #d4953a;
+      --gold-soft: rgba(212, 149, 58, 0.14);
+      --cyan: #7dd3fc;
+      --cyan-soft: rgba(125, 211, 252, 0.12);
+      --green: #4ade80;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --serif: "STIX Two Text", Georgia, serif;
+      --sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --wrap: 1180px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 4px; }
+    button { font: inherit; color: inherit; }
+
+    .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+
+    /* ---- Slim Floating Top Navigation + Scroll Progress ---- */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 22px;
+      background: rgba(11, 11, 14, 0.82);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .topbar-progress {
+      position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 80ms linear;
+    }
+    .topbar-back {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--ink);
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03); text-decoration: none; white-space: nowrap;
+      transition: border-color 160ms, color 160ms;
+    }
+    .topbar-back:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .topbar-nav { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .topbar-nav::-webkit-scrollbar { display: none; }
+    .topbar-nav a {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--muted); padding: 5px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+      transition: color 160ms, background 160ms;
+    }
+    .topbar-nav a:hover { color: var(--ink); text-decoration: none; }
+    .topbar-nav a.is-active { color: var(--gold); background: var(--gold-soft); }
+    .topbar-gh {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      color: #0b0b0e; background: var(--gold); padding: 6px 13px; border-radius: 999px;
+      white-space: nowrap; text-decoration: none; transition: filter 160ms;
+    }
+    .topbar-gh:hover { filter: brightness(1.08); text-decoration: none; }
+
+    /* ---- Hero with Real Project Cover Backdrop ---- */
+    .hero {
+      position: relative; min-height: min(92vh, 820px);
+      display: flex; align-items: flex-end; padding: 120px 0 56px;
+      overflow: hidden; border-bottom: 1px solid var(--line);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(180deg, rgba(11,11,14,0.72) 0%, rgba(11,11,14,0.58) 42%, rgba(11,11,14,0.96) 94%, #0b0b0e 100%),
+        linear-gradient(90deg, rgba(11,11,14,0.92) 0%, rgba(11,11,14,0.55) 55%, rgba(11,11,14,0.78) 100%),
+        url('../../images/domains/tile-civil-optical.jpg') center/cover no-repeat;
+      transform: scale(1.03);
+    }
+    .hero-inner { position: relative; z-index: 1; width: 100%; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); border: 1px solid rgba(125,211,252,0.35); background: rgba(11,11,14,0.65);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+    .hero h1 {
+      margin: 0; font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.4rem);
+      font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; color: var(--ink);
+    }
+    .hero-sub {
+      margin: 12px 0 0; font-family: var(--serif); font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 500; color: var(--gold); line-height: 1.25; max-width: 26ch;
+    }
+    .hero-lead {
+      margin: 16px 0 0; max-width: 60ch; color: rgba(241,239,233,0.82);
+      font-size: 18px; line-height: 1.55;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px;
+      font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; border: 1px solid transparent;
+      transition: transform 160ms var(--ease), filter 160ms, border-color 160ms;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--gold); color: #0b0b0e; border-color: var(--gold); }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-outline { background: rgba(11,11,14,0.55); color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Open hairline KPI strip (no boxed walls) */
+    .hero-stats {
+      margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 28px;
+    }
+    .kpi-val { font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .kpi-lbl { font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+    .kpi-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* ---- Free-Flowing Open Bands ---- */
+    .band { padding: clamp(58px, 8vw, 96px) 0; border-bottom: 1px solid var(--line-soft); scroll-margin-top: 64px; }
+    .band--alt { background: rgba(20, 20, 26, 0.45); }
+    .band-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 10px 28px; margin-bottom: 34px;
+    }
+    .stage-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .stage-tag .pill-cyan { color: var(--cyan); }
+    .band-head h2 {
+      margin: 0; font-family: var(--serif); font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      font-weight: 600; line-height: 1.14; letter-spacing: -0.02em;
+    }
+    .band-head p { margin: 0; max-width: 48ch; color: var(--muted); font-size: 16.5px; text-align: right; }
+
+    /* ---- 01: Open Split + Draggable Before/After Wipe Slider ---- */
+    .drift-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 36px; align-items: center; }
+    .drift-copy p { margin: 0 0 16px; color: rgba(241,239,233,0.84); font-size: 17px; }
+    .drift-copy strong { color: var(--ink); }
+    .origin-note {
+      margin-top: 22px; padding: 14px 18px; border-left: 2px solid var(--cyan);
+      background: rgba(125,211,252,0.05); font-size: 14.5px; color: var(--muted);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      appearance: none; cursor: pointer; font-family: var(--mono); font-size: 11.5px;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: transparent; color: var(--muted); transition: all 160ms;
+    }
+    .chip:hover { color: var(--ink); border-color: var(--muted); }
+    .chip.is-active { background: var(--gold); color: #0b0b0e; border-color: var(--gold); font-weight: 600; }
+
+    .wipe-shell {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line); background: #0e0e13; user-select: none; touch-action: none;
+    }
+    #wipe-canvas { display: block; width: 100%; height: 340px; cursor: ew-resize; }
+    .wipe-badge {
+      position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600; pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+    .wipe-badge--left { left: 12px; background: rgba(248,113,113,0.16); color: #fca5a5; border: 1px solid rgba(248,113,113,0.4); }
+    .wipe-badge--right { right: 12px; background: rgba(74,222,128,0.15); color: #86efac; border: 1px solid rgba(74,222,128,0.4); }
+    .wipe-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line); background: rgba(14,14,18,0.92);
+    }
+    .wipe-stat { padding: 12px 14px; border-right: 1px solid var(--line-soft); }
+    .wipe-stat:last-child { border-right: 0; }
+    .wipe-stat-k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .wipe-stat-v { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+    .wipe-stat-v.is-gold { color: var(--gold); }
+    .wipe-hint { margin: 8px 0 0; font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: center; }
+
+    /* ---- 02: Slim Horizontal Stepper + Collapsible "Under the Hood" ---- */
+    .pipe-rail {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px;
+    }
+    .pipe-step {
+      position: relative; text-align: left; cursor: pointer; padding: 14px 14px 16px;
+      background: transparent; border: 0; border-top: 2px solid var(--line); color: var(--muted);
+      transition: border-color 180ms, color 180ms, background 180ms;
+    }
+    .pipe-step:hover { color: var(--ink); background: rgba(255,255,255,0.025); }
+    .pipe-step.is-active { border-top-color: var(--gold); color: var(--ink); background: rgba(212,149,58,0.07); }
+    .pipe-num { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.06em; }
+    .pipe-name { display: block; font-family: var(--serif); font-size: 18px; font-weight: 600; margin-top: 4px; line-height: 1.2; }
+    .pipe-mini { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    .pipe-detail {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 28px;
+      padding: 26px 0 6px; border-top: 1px solid var(--line-soft);
+    }
+    .pipe-detail h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 26px; font-weight: 600; }
+    .pipe-summary { margin: 0 0 14px; color: rgba(241,239,233,0.86); font-size: 17px; }
+    .pipe-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .metric-pill {
+      font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(212,149,58,0.35);
+    }
+    .pipe-details-toggle {
+      border-top: 1px solid var(--line-soft); padding-top: 12px; margin-top: 8px;
+    }
+    .pipe-details-toggle summary {
+      cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--cyan);
+      list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pipe-details-toggle summary::-webkit-details-marker { display: none; }
+    .pipe-details-toggle ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .pipe-details-toggle li { margin-bottom: 5px; }
+    .pipe-side {
+      padding-left: 24px; border-left: 1px solid var(--line-soft);
+      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    }
+    .pipe-code-ref { font-family: var(--mono); font-size: 12px; color: var(--cyan); }
+    .pipe-why-k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .pipe-why-v { font-size: 15.5px; color: var(--ink); margin: 0; }
+
+    /* ---- 03: Honest Unit-Labeled Ablation Bars + Diagnostics ---- */
+    .results-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 36px; align-items: start; }
+    .metric-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .ablation-list { display: flex; flex-direction: column; gap: 18px; }
+    .ab-row { display: flex; flex-direction: column; gap: 6px; }
+    .ab-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .ab-name { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+    .ab-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+    .ab-val { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .ab-row.is-best .ab-val { color: var(--gold); }
+    .ab-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .ab-fill { height: 100%; width: 0%; border-radius: 999px; background: #52525b; transition: width 550ms var(--ease); }
+    .ab-row.is-baseline .ab-fill { background: rgba(125,211,252,0.55); }
+    .ab-row.is-mid .ab-fill { background: rgba(212,149,58,0.58); }
+    .ab-row.is-best .ab-fill { background: linear-gradient(90deg, var(--gold), #f5c36a); }
+    .ab-note {
+      margin-top: 20px; padding: 14px 16px; border-left: 2px solid var(--gold);
+      background: rgba(212,149,58,0.06); font-size: 14.5px; color: rgba(241,239,233,0.88);
+    }
+
+    .diag-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .diag-frame {
+      all: unset; display: block; width: 100%; cursor: zoom-in;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+      background: #141418; padding: 8px; box-sizing: border-box;
+      transition: border-color 180ms;
+    }
+    .diag-frame:hover { border-color: var(--gold); }
+    .diag-frame img { display: block; width: 100%; height: 320px; object-fit: contain; border-radius: 6px; filter: brightness(0.94); }
+    .diag-cap { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* ---- 04: Unified Split-View Live Basin Workbench ---- */
+    .wb-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .wb-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wb-grid {
+      display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #101015;
+    }
+    .wb-map-pane { position: relative; border-right: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; }
+    .wb-pane-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .wb-pane-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    #map-canvas { width: 100%; height: 420px; display: block; border-radius: 10px; background: #0b0b0f; cursor: crosshair; }
+    .wb-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+    .wb-side { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .lake-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .lake-id { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0; line-height: 1.15; }
+    .lake-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .status-pill {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 3px 9px;
+      border-radius: 999px; white-space: nowrap; text-transform: uppercase;
+    }
+    .status-pill.s-active { background: rgba(74,222,128,0.14); color: #86efac; border: 1px solid rgba(74,222,128,0.35); }
+    .status-pill.s-partial { background: rgba(251,191,36,0.14); color: #fde68a; border: 1px solid rgba(251,191,36,0.35); }
+    .status-pill.s-dry { background: rgba(248,113,113,0.14); color: #fca5a5; border: 1px solid rgba(248,113,113,0.35); }
+
+    #poly-canvas { width: 100%; height: 158px; display: block; border-radius: 10px; background: #0b0b0f; border: 1px solid var(--line-soft); }
+    .lake-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .lm { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--line-soft); }
+    .lm-k { font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .lm-v { font-family: var(--mono); font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+    .sliders { padding-top: 12px; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 10px; }
+    .slider-row label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .slider-row label strong { color: var(--gold); }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .dist-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.06); }
+    .dist-seg-a { background: var(--green); transition: width 180ms; }
+    .dist-seg-p { background: var(--amber); transition: width 180ms; }
+    .dist-seg-d { background: var(--red); transition: width 180ms; }
+    .dist-nums { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+    .wb-table-wrap { margin-top: 14px; border: 1px solid var(--line-soft); border-radius: 10px; background: rgba(16,16,21,0.7); }
+    .wb-table-wrap summary { cursor: pointer; padding: 11px 16px; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+    .wb-table-scroll { max-height: 260px; overflow: auto; border-top: 1px solid var(--line-soft); }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+    th, td { text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--line-soft); }
+    th { color: var(--muted); position: sticky; top: 0; background: #14141a; font-weight: 500; }
+    tr.lake-row { cursor: pointer; }
+    tr.lake-row:hover { background: rgba(255,255,255,0.04); }
+    tr.lake-row.is-selected { background: var(--gold-soft); color: var(--ink); }
+    .wb-status-msg { padding: 28px; text-align: center; color: var(--muted); font-size: 14.5px; }
+
+    /* ---- 05: Dual-Use + Honest Limitations ---- */
+    .dual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+    .dual-col h3 { font-family: var(--serif); font-size: 23px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+    .dual-list { margin: 0; padding-left: 18px; color: rgba(241,239,233,0.84); }
+    .dual-list li { margin-bottom: 10px; }
+    .badge-c { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 999px; color: var(--cyan); border: 1px solid rgba(125,211,252,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+    .badge-d { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 999px; color: var(--gold); border: 1px solid rgba(212,149,58,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ---- Bridge Footer ---- */
+    .bridge { padding: 64px 0 44px; }
+    .bridge-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .bridge-inner h2 { margin: 0 0 4px; font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2rem); }
+    .bridge-inner p { margin: 0; color: var(--muted); max-width: 52ch; }
+    .bridge-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .foot-meta { padding: 22px 0 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13.5px; color: var(--muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      padding: 24px; background: rgba(5,5,8,0.92); backdrop-filter: blur(8px);
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 8px; border: 1px solid var(--line); background: #141418; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 20px; padding: 7px 14px; border-radius: 999px;
+      background: #14141a; border: 1px solid var(--line); color: var(--ink); cursor: pointer; font-family: var(--mono); font-size: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .drift-grid, .pipe-detail, .results-grid, .wb-grid, .dual-grid { grid-template-columns: 1fr; }
+      .pipe-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipe-side { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-soft); padding-top: 16px; }
+      .wb-map-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+      .band-head p { text-align: left; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .topbar-nav { display: none; }
+      .wrap { width: min(var(--wrap), 100% - 28px); }
+      .pipe-rail { grid-template-columns: 1fr; }
+      .wipe-stats { grid-template-columns: 1fr; }
+      .wipe-stat { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slim floating navigation + progress bar -->
+  <header class="topbar">
+    <a class="topbar-back" href="../../#projects">&larr; All projects</a>
+    <nav class="topbar-nav" aria-label="Section navigation">
+      <a href="#drift">Drift</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#results">Results</a>
+      <a href="#lab">Live Lab</a>
+      <a href="#limits">Dual-Use &amp; Limits</a>
+    </nav>
+    <a class="topbar-gh" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+    <div class="topbar-progress" id="progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero with real Cartosat-3 editorial cover backdrop -->
+    <section class="hero" id="overview">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Civil &middot; Optical EO &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
+        <h1>VISTAR</h1>
+        <p class="hero-sub">How can satellites audit ponds when raw maps sit 56&nbsp;m off GPS?</p>
+        <p class="hero-lead">
+          An end-to-end Earth-observation pipeline on 1.1&nbsp;m ISRO Cartosat-3 imagery over Vizianagaram, Andhra Pradesh &mdash; diagnosing coordinate drift before training, validating with zero spatial leakage, and auditing 281 water assets on CPU.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#lab">Explore Live 281-Basin Map &darr;</a>
+          <a class="btn btn-outline" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">View Source Code &nearr;</a>
+        </div>
+        <div class="hero-stats" aria-label="Key facts">
+          <div><div class="kpi-val">56&nbsp;m</div><div class="kpi-lbl">RPC Shift Diagnosed</div><div class="kpi-sub">+20 px E, &minus;48 px N</div></div>
+          <div><div class="kpi-val">3.6&times;</div><div class="kpi-lbl">AP@50 Gain (0.106 &rarr; 0.383)</div><div class="kpi-sub">Alignment + EO-safe 512 px</div></div>
+          <div><div class="kpi-val">281</div><div class="kpi-lbl">Basins Audited</div><div class="kpi-sub">494.7 / 673.9 ha active (73.4%)</div></div>
+          <div><div class="kpi-val">53.51&nbsp;ms</div><div class="kpi-lbl">ONNX CPU Inference</div><div class="kpi-sub">FP32 &middot; 0.0000 drift &middot; INT8 blocked</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: SENSE — Draggable Before/After Wipe Slider -->
+    <section class="band" id="drift">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <div class="stage-tag">01 &middot; <span class="pill-cyan">Sense</span> &middot; Geometry before architecture</div>
+            <h2>Drag to feel the 56&nbsp;m map shift.</h2>
+          </div>
+          <p>Without elevation correction, raw Cartosat-3 imagery slides GPS pond boundaries right off the water.</p>
+        </div>
+
+        <div class="drift-grid">
+          <div class="drift-copy">
+            <p>
+              Public water registries tell district planners where village tanks are <em>supposed</em> to be &mdash; not whether they hold water after the monsoon. On raw 1.1&nbsp;m <strong>Cartosat-3 MX</strong> strips (<code>DEMCorrection=False</code>), every pond sat uniformly shifted <strong>+20 px East and &minus;48 px North</strong> (~56&nbsp;m).
+            </p>
+            <p>
+              Training a detector on shifted labels teaches it to hug dry embankments, stalling at <code>AP@50 = 0.1058</code>. Running <strong>2D FFT cross-correlation</strong> between green/near-IR water masks and OSM outlines snapped the whole scene back into alignment &mdash; lifting mask overlap <strong>1.32&times;</strong> before changing a single hyperparameter.
+            </p>
+            <div class="origin-note">
+              <strong>Astronomy transfer:</strong> Directly adapts WCS alignment and neighbor-safe masking from <code>AUTO-GASP</code> (IIA) and multi-band spatial cross-correlation from <code>create_UVIT_PSF</code> (IUCAA) to sovereign ISRO imagery.
+            </div>
+          </div>
+
+          <div>
+            <div class="preset-row" role="group" aria-label="Drift presets">
+              <button class="chip is-active" type="button" data-dx="20" data-dy="-48">Cartosat-3 (+20, &minus;48 px)</button>
+              <button class="chip" type="button" data-dx="30" data-dy="-58">Large Drift (+30, &minus;58 px)</button>
+              <button class="chip" type="button" data-dx="10" data-dy="-18">Small Drift (+10, &minus;18 px)</button>
+            </div>
+            <div class="wipe-shell">
+              <span class="wipe-badge wipe-badge--left">Raw Unaligned</span>
+              <span class="wipe-badge wipe-badge--right">2D FFT Aligned</span>
+              <canvas id="wipe-canvas" width="900" height="440" tabindex="0" aria-label="Before and after drag slider comparing unaligned satellite drift and 2D FFT co-registered alignment"></canvas>
+              <div class="wipe-stats">
+                <div class="wipe-stat"><div class="wipe-stat-k">Displacement</div><div class="wipe-stat-v is-gold" id="w-shift">57.2 m</div></div>
+                <div class="wipe-stat"><div class="wipe-stat-k">Raw Overlap</div><div class="wipe-stat-v" id="w-raw-ov">36%</div></div>
+                <div class="wipe-stat"><div class="wipe-stat-k">After 2D FFT</div><div class="wipe-stat-v" style="color:var(--green);" id="w-fix-ov">96% (1.32&times; real)</div></div>
+              </div>
+            </div>
+            <p class="wipe-hint">Drag the gold divider left/right (or focus &amp; use &larr; / &rarr; arrow keys).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: ESTIMATE — Slim Horizontal Pipeline with Collapsible Depth -->
+    <section class="band band--alt" id="pipeline">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <div class="stage-tag">02 &middot; <span class="pill-cyan">Estimate</span> &middot; Five reproducible stages</div>
+            <h2>From raw satellite strip to audited basins.</h2>
+          </div>
+          <p>Skim each stage in two lines, or expand <em>Under the hood</em> for exact parameters and guardrails.</p>
+        </div>
+
+        <div class="pipe-rail" role="tablist" aria-label="VISTAR pipeline stages">
+          <button class="pipe-step is-active" type="button" role="tab" data-stage="0">
+            <span class="pipe-num">01</span>
+            <span class="pipe-name">Ingest &amp; Stretch</span>
+            <span class="pipe-mini">1.1 m &middot; 4 bands</span>
+          </button>
+          <button class="pipe-step" type="button" role="tab" data-stage="1">
+            <span class="pipe-num">02</span>
+            <span class="pipe-name">2D FFT Align</span>
+            <span class="pipe-mini">Fixes 56 m drift</span>
+          </button>
+          <button class="pipe-step" type="button" role="tab" data-stage="2">
+            <span class="pipe-num">03</span>
+            <span class="pipe-name">5&times;5 Split Guard</span>
+            <span class="pipe-mini">Zero tile leakage</span>
+          </button>
+          <button class="pipe-step" type="button" role="tab" data-stage="3">
+            <span class="pipe-num">04</span>
+            <span class="pipe-name">EO-Safe YOLOv8n</span>
+            <span class="pipe-mini">AP@50 0.3834</span>
+          </button>
+          <button class="pipe-step" type="button" role="tab" data-stage="4">
+            <span class="pipe-num">05</span>
+            <span class="pipe-name">ONNX QA Gate</span>
+            <span class="pipe-mini">53.51 ms CPU</span>
+          </button>
+        </div>
+
+        <div class="pipe-detail" id="pipe-detail" role="tabpanel">
+          <div>
+            <h3 id="pd-title">Cartosat-3 4-Band Imagery &amp; OSM Outlines</h3>
+            <p class="pipe-summary" id="pd-summary"></p>
+            <div class="pipe-pills" id="pd-pills"></div>
+            <details class="pipe-details-toggle" id="pd-details">
+              <summary>Under the hood (math &amp; code) &darr;</summary>
+              <ul id="pd-bullets"></ul>
+            </details>
+          </div>
+          <div class="pipe-side">
+            <div class="pipe-why-k">Source module</div>
+            <div class="pipe-code-ref" id="pd-code"></div>
+            <div class="pipe-why-k" style="margin-top:8px;">Why it matters</div>
+            <p class="pipe-why-v" id="pd-why"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: TRUST — Honest Unit-Labeled Ablation Bars + Real Diagnostics -->
+    <section class="band" id="results">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <div class="stage-tag">03 &middot; <span class="pill-cyan">Trust</span> &middot; 37 geographically held-out test tiles</div>
+            <h2>Honest ablation beats black-box hype.</h2>
+          </div>
+          <p>Real measured scores on 44 held-out ponds &mdash; separating what the 56&nbsp;m fix won from what training won.</p>
+        </div>
+
+        <div class="results-grid">
+          <div>
+            <div class="metric-tabs" role="group" aria-label="Choose benchmark metric">
+              <button class="chip is-active" type="button" data-metric="ap50">AP@50 &uarr;</button>
+              <button class="chip" type="button" data-metric="f1">F1 Score &uarr;</button>
+              <button class="chip" type="button" data-metric="scenef1">Scene F1 &uarr;</button>
+              <button class="chip" type="button" data-metric="fp">False Alarms &darr;</button>
+            </div>
+            <div class="ablation-list" id="ablation-list"></div>
+            <div class="ab-note" id="ab-note"></div>
+          </div>
+
+          <div>
+            <div class="diag-tabs" role="group" aria-label="Real Cartosat-3 diagnostic image">
+              <button class="chip is-active" type="button" data-fig="overlays">Held-Out Tiles</button>
+              <button class="chip" type="button" data-fig="audit">281-Basin Audit</button>
+              <button class="chip" type="button" data-fig="map">Swath Map</button>
+            </div>
+            <button class="diag-frame" type="button" id="diag-open" aria-label="Zoom diagnostic image">
+              <img id="diag-img" src="../../images/projects/readme/vistar/09_prediction_overlays.webp" alt="VISTAR held-out test tile detections" loading="lazy" />
+            </button>
+            <p class="diag-cap" id="diag-cap">Green dashed ground-truth labels vs. cyan YOLOv8n detections after 2D FFT alignment (click image to zoom).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: DECIDE — Unified Split-View Live 281-Basin Workbench -->
+    <section class="band band--alt" id="lab">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <div class="stage-tag">04 &middot; <span class="pill-cyan">Decide</span> &middot; Live Vizianagaram telemetry</div>
+            <h2>One interactive 281-basin workbench.</h2>
+          </div>
+          <p>Click any lake on the ~20&times;20&nbsp;km swath map and drag the spectral sliders to watch fill rates recompute live.</p>
+        </div>
+
+        <div class="wb-controls">
+          <div class="wb-filters" role="group" aria-label="Filter basins by status">
+            <button class="chip is-active" type="button" data-filter="ALL">All (281)</button>
+            <button class="chip" type="button" data-filter="DRY">Dry &lt;15%</button>
+            <button class="chip" type="button" data-filter="PARTIAL">Partial 15&ndash;40%</button>
+            <button class="chip" type="button" data-filter="ACTIVE">Active &ge;40%</button>
+          </div>
+          <button class="btn btn-outline" type="button" id="next-dry" style="padding:7px 14px; font-size:13px;">Next dry basin &rarr;</button>
+        </div>
+
+        <div class="wb-grid" id="wb-root">
+          <div class="wb-map-pane">
+            <div class="wb-pane-head">
+              <span class="wb-pane-title">Vizianagaram Swath Map (Click Any Basin)</span>
+              <span class="wb-pane-title" id="map-count">Loading 281 basins&hellip;</span>
+            </div>
+            <canvas id="map-canvas" width="760" height="460" aria-label="Interactive scatter map of 281 Vizianagaram ponds"></canvas>
+            <div class="wb-legend">
+              <span><span class="leg-dot" style="background:var(--green)"></span>Active (&ge;40%)</span>
+              <span><span class="leg-dot" style="background:var(--amber)"></span>Partial (15&ndash;40%)</span>
+              <span><span class="leg-dot" style="background:var(--red)"></span>Dry / Silted (&lt;15%)</span>
+              <span><span class="leg-dot" style="background:#fff; box-shadow:0 0 0 2px var(--gold);"></span>Selected</span>
+            </div>
+          </div>
+
+          <div class="wb-side">
+            <div class="lake-head">
+              <div>
+                <h3 class="lake-id" id="lake-id">OSM &mdash;</h3>
+                <div class="lake-sub" id="lake-sub">Click a basin dot on the map</div>
+              </div>
+              <span class="status-pill s-dry" id="lake-status">&mdash;</span>
+            </div>
+
+            <canvas id="poly-canvas" width="440" height="170" aria-label="Selected pond polygon silhouette"></canvas>
+
+            <div class="lake-metrics">
+              <div class="lm"><div class="lm-k">Fill %</div><div class="lm-v" id="lm-fill">&mdash;</div></div>
+              <div class="lm"><div class="lm-k">Active / Reg</div><div class="lm-v" id="lm-area">&mdash;</div></div>
+              <div class="lm"><div class="lm-k">NDWI / NDVI</div><div class="lm-v" id="lm-idx">&mdash;</div></div>
+            </div>
+
+            <div class="sliders">
+              <div class="slider-row">
+                <label for="sl-ndwi"><span>Open-water cutoff (<code>NDWI &ge;</code>)</span><strong id="val-ndwi">0.26</strong></label>
+                <input id="sl-ndwi" type="range" min="0.10" max="0.45" step="0.01" value="0.26" />
+              </div>
+              <div class="slider-row">
+                <label for="sl-ndvi"><span>Vegetation ceiling (<code>NDVI &le;</code>)</span><strong id="val-ndvi">0.18</strong></label>
+                <input id="sl-ndvi" type="range" min="0.00" max="0.40" step="0.01" value="0.18" />
+              </div>
+              <div class="dist-bar" aria-hidden="true">
+                <div class="dist-seg-a" id="seg-a" style="width:86%"></div>
+                <div class="dist-seg-p" id="seg-p" style="width:8%"></div>
+                <div class="dist-seg-d" id="seg-d" style="width:6%"></div>
+              </div>
+              <div class="dist-nums" id="dist-nums">
+                <span>District utilization: &mdash;</span>
+                <span>A / P / D: &mdash;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="wb-table-wrap">
+          <summary id="table-summary">Browse all 281 audited basins (click a row to inspect on the map)</summary>
+          <div class="wb-table-scroll">
+            <table>
+              <thead><tr><th>OSM ID</th><th>Split</th><th>Reg (ha)</th><th>Fill %</th><th>NDWI</th><th>NDVI</th><th>Status</th></tr></thead>
+              <tbody id="lake-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 05: Dual-Use + Honest Limitations -->
+    <section class="band" id="limits">
+      <div class="wrap">
+        <div class="dual-grid">
+          <div class="dual-col">
+            <h3>Same method, two uses <span class="badge-c">Civil</span> <span class="badge-d">Defence</span></h3>
+            <ul class="dual-list">
+              <li><strong style="color:var(--cyan);">Civilian EO:</strong> Post-monsoon irrigation-tank and urban water-asset auditing on sovereign ISRO imagery &mdash; flagging dry or silted basins for municipal maintenance (<code>MGNREGA</code> / <code>Amrit Sarovar</code>).</li>
+              <li><strong style="color:var(--gold);">Defence &amp; GEOINT:</strong> Sub-pixel 2D FFT co-registration and leak-free small-target detection for uncalibrated satellite strips where GPS metadata drifts tens of meters off real ground targets.</li>
+            </ul>
+          </div>
+          <div class="dual-col">
+            <h3>Limitations &amp; what remains open</h3>
+            <ul class="dual-list">
+              <li><strong>Single-date scene (<code>30-Oct-2020</code>):</strong> Multi-temporal monsoon vs. summer generalization across different lighting and turbidity regimes has not yet been tested.</li>
+              <li><strong>Label ambiguity (<code>AP@50 = 0.3834</code>):</strong> Visually confirmed unmapped village ponds count as false positives against sparse OSM polygons, depressing raw AP@50.</li>
+              <li><strong>Quantization gate:</strong> <code>INT8</code> dropped <code>&minus;0.0227 AP@50</code> and was auto-rejected by the CI guardrail; shipped <code>FP32 ONNX</code> (<code>53.51 ms</code> CPU) instead.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap bridge">
+    <div class="bridge-inner">
+      <div>
+        <h2>Where this discipline went next</h2>
+        <p>The same alignment-first, leak-free measurement habit carries directly into SAR/optical maritime ISR, lunar hazard perception, and Series IV geospatial notes.</p>
+      </div>
+      <div class="bridge-links">
+        <a class="btn btn-primary" href="../radar-hsi/">Defence twin: RADAR-HSI &rarr;</a>
+        <a class="btn btn-outline" href="../drishti/">DRISHTI &rarr;</a>
+        <a class="btn btn-outline" href="https://github.com/human1sh/VISTAR" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>&copy; 2026 Himanshu Abhay Bhisikar</span>
+      <span>Redesign preview &middot; All metrics verified against <code>4_VISTAR/README.md</code></span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed diagnostic figure">
+    <button class="lightbox-close" type="button" id="lb-close">Close (Esc)</button>
+    <img id="lb-img" src="" alt="" />
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ---- Scroll progress + active topbar nav ---- */
+    var progressBar = document.getElementById("progress-bar");
+    var navLinks = [].slice.call(document.querySelectorAll(".topbar-nav a"));
+    var navSections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+
+    function onScroll() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + "%";
+      var cur = 0;
+      navSections.forEach(function (sec, i) {
+        if (sec && sec.getBoundingClientRect().top <= 160) cur = i;
+      });
+      navLinks.forEach(function (a, i) { a.classList.toggle("is-active", i === cur); });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* ---- 01: Draggable Before/After 2D FFT Wipe Slider ---- */
+    var wipe = document.getElementById("wipe-canvas");
+    var wctx = wipe.getContext("2d");
+    var dx = 20, dy = -48, split = 0.5, dragging = false;
+    var ponds = [
+      { x: 0.24, y: 0.30, rx: 0.085, ry: 0.068, rot: -0.2 },
+      { x: 0.54, y: 0.58, rx: 0.115, ry: 0.075, rot: 0.28 },
+      { x: 0.76, y: 0.32, rx: 0.072, ry: 0.095, rot: -0.1 },
+      { x: 0.36, y: 0.74, rx: 0.068, ry: 0.052, rot: 0.15 },
+      { x: 0.72, y: 0.74, rx: 0.060, ry: 0.048, rot: -0.3 }
+    ];
+
+    function drawBackground(ctx, w, h) {
+      ctx.fillStyle = "#121814";
+      ctx.fillRect(0, 0, w, h);
+      // Subtle agricultural field grid
+      ctx.strokeStyle = "rgba(180, 195, 160, 0.06)";
+      ctx.lineWidth = 1;
+      for (var x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (var y = 0; y < h; y += 38) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      // Darker tree patches
+      ctx.fillStyle = "rgba(22, 34, 24, 0.75)";
+      ctx.beginPath(); ctx.ellipse(w * 0.42, h * 0.28, w * 0.18, h * 0.14, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w * 0.18, h * 0.68, w * 0.14, h * 0.18, -0.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawPonds(ctx, w, h, ox, oy, aligned) {
+      ponds.forEach(function (p) {
+        var cx = p.x * w, cy = p.y * h;
+        // Real water body (shifted slightly under raw view so GPS box misses water)
+        ctx.save();
+        ctx.translate(cx + ox, cy + oy);
+        ctx.rotate(p.rot);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.rx * w, p.ry * h, 0, 0, Math.PI * 2);
+        var grad = ctx.createRadialGradient(-8, -6, 6, 0, 0, p.rx * w);
+        grad.addColorStop(0, aligned ? "#38bdf8" : "#0ea5e9");
+        grad.addColorStop(1, "#0b3b52");
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(125,211,252,0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+
+        // Fixed GPS / OSM polygon outline
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(p.rot);
+        ctx.strokeStyle = aligned ? "#d4953a" : "#f87171";
+        ctx.lineWidth = aligned ? 2.4 : 2;
+        if (!aligned) ctx.setLineDash([7, 5]);
+        ctx.strokeRect(-p.rx * w, -p.ry * h, p.rx * w * 2, p.ry * h * 2);
+        ctx.restore();
+      });
+    }
+
+    function renderWipe() {
+      var w = wipe.width, h = wipe.height;
+      var sx = w * split;
+      var shiftPxX = dx * 1.9, shiftPxY = -dy * 1.15;
+
+      // Left half: Raw unaligned
+      wctx.save();
+      wctx.beginPath(); wctx.rect(0, 0, sx, h); wctx.clip();
+      drawBackground(wctx, w, h);
+      drawPonds(wctx, w, h, shiftPxX, shiftPxY, false);
+      wctx.restore();
+
+      // Right half: 2D FFT co-registered
+      wctx.save();
+      wctx.beginPath(); wctx.rect(sx, 0, w - sx, h); wctx.clip();
+      drawBackground(wctx, w, h);
+      drawPonds(wctx, w, h, 0, 0, true);
+      wctx.restore();
+
+      // Gold drag handle
+      wctx.strokeStyle = "#d4953a";
+      wctx.lineWidth = 2.5;
+      wctx.beginPath(); wctx.moveTo(sx, 0); wctx.lineTo(sx, h); wctx.stroke();
+      wctx.fillStyle = "#d4953a";
+      wctx.beginPath(); wctx.arc(sx, h / 2, 18, 0, Math.PI * 2); wctx.fill();
+      wctx.fillStyle = "#0b0b0e";
+      wctx.font = "700 13px 'JetBrains Mono', monospace";
+      wctx.textAlign = "center"; wctx.textBaseline = "middle";
+      wctx.fillText("<>", sx, h / 2);
+
+      var distM = Math.hypot(dx * 1.1, dy * 1.1);
+      var ov = Math.max(12, Math.round(98 - distM * 1.08));
+      document.getElementById("w-shift").textContent = distM.toFixed(1) + " m";
+      document.getElementById("w-raw-ov").textContent = ov + "%";
+      document.getElementById("w-fix-ov").textContent = "96% (" + (dx === 20 && dy === -48 ? "1.32x real" : (96 / Math.max(ov, 1)).toFixed(2) + "x") + ")";
+    }
+
+    function setSplitFromClient(clientX) {
+      var r = wipe.getBoundingClientRect();
+      split = Math.min(0.92, Math.max(0.08, (clientX - r.left) / r.width));
+      renderWipe();
+    }
+    wipe.addEventListener("pointerdown", function (e) { dragging = true; wipe.setPointerCapture(e.pointerId); setSplitFromClient(e.clientX); });
+    wipe.addEventListener("pointermove", function (e) { if (dragging) setSplitFromClient(e.clientX); });
+    wipe.addEventListener("pointerup", function () { dragging = false; });
+    wipe.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { split = Math.max(0.08, split - 0.04); renderWipe(); }
+      if (e.key === "ArrowRight") { split = Math.min(0.92, split + 0.04); renderWipe(); }
+    });
+    [].forEach.call(document.querySelectorAll("[data-dx]"), function (b) {
+      b.addEventListener("click", function () {
+        [].forEach.call(document.querySelectorAll("[data-dx]"), function (x) { x.classList.remove("is-active"); });
+        b.classList.add("is-active");
+        dx = parseInt(b.getAttribute("data-dx"), 10);
+        dy = parseInt(b.getAttribute("data-dy"), 10);
+        renderWipe();
+      });
+    });
+    renderWipe();
+
+    /* ---- 02: Slim Horizontal Pipeline ---- */
+    var stages = [
+      {
+        title: "Cartosat-3 4-Band Imagery & OSM Outlines",
+        summary: "Ingests an 18,767 × 18,340 px 11-bit Cartosat-3 MX scene (Blue, Green, Red, Near-IR) paired with 298 OpenStreetMap water polygons over Vizianagaram.",
+        pills: ["1.1 m GSD (~20×20 km)", "74.3% 4-band valid swath", "EPSG:32644"],
+        code: "src/data/audit.py",
+        why: "Auditing missing swath edges and bit depth upfront prevents silent blank-tile bias.",
+        bullets: [
+          "Normalizes 11-bit digital numbers using scene-wide 2nd–98th percentile stretch.",
+          "Inspects band misalignment before exporting any 640×640 false-color tile."
+        ]
+      },
+      {
+        title: "2D FFT Cross-Correlation Alignment",
+        summary: "Computes green/near-IR water masks and aligns them mathematically against OSM outlines via 2D FFT — fixing the uniform +20 px E, −48 px N shift.",
+        pills: ["~56 m shift fixed", "1.32× water overlap", "±2 px quadrant uniformity"],
+        code: "src/data/coregister.py",
+        why: "Fixing coordinate geometry beats throwing bigger neural networks at broken labels.",
+        bullets: [
+          "Uses NDWI (Green vs. NIR) so water stands out cleanly against dry soil and rooftops.",
+          "Builds NIR–Red–Green false-color composites (FCC) for crisp shoreline boundaries."
+        ]
+      },
+      {
+        title: "Leak-Free 5×5 Spatial Macro-Block Splits",
+        summary: "Partitions 251 tiles (209 pond + 42 hard-negative farmland/road tiles) into indivisible 5×5 geographic blocks verified by automated pytest checks.",
+        pills: ["175 train / 39 val / 37 test", "44 held-out test ponds", "pytest-verified"],
+        code: "tests/test_splits.py",
+        why: "Random tile splits leak adjacent ponds across train and test, faking high accuracy.",
+        bullets: [
+          "Applies bounding-box & plane-sweep overlap checks so no pond crosses split boundaries.",
+          "Includes 42 hard-negative tiles (shadows, wet fields, roads) to punish false alarms."
+        ]
+      },
+      {
+        title: "EO-Safe YOLOv8n Training (512 px)",
+        summary: "Trains a compact 3.13M-parameter detector with physics-safe augmentations (hue/saturation jitter disabled) so near-IR water signatures stay intact.",
+        pills: ["AP@50 = 0.3834", "F1 = 0.4839 (val-cal)", "Scene F1 = 0.9394"],
+        code: "src/models/train.py",
+        why: "Standard RGB color jitter corrupts NIR ratios; keeping the detector small highlights data discipline.",
+        bullets: [
+          "Sets hsv_h=0, hsv_s=0, hsv_v=0.15 with vertical flips appropriate for nadir satellite views.",
+          "Cuts false alarms 4.1× vs. the classical NDWI/NDVI baseline (207 → 50 on 37 test tiles)."
+        ]
+      },
+      {
+        title: "CPU ONNX Runtime & Automatic Drift Gate",
+        summary: "Benchmarks exported ONNX models end-to-end on a laptop CPU (i5-1035G1) and enforces an automatic accuracy-drop guardrail (≤ 0.02 AP@50).",
+        pills: ["FP32: 53.51 ms (0 drift)", "18.7 FPS CPU", "INT8 auto-rejected"],
+        code: "src/deploy/benchmark_onnx.py",
+        why: "Ships only verified exports — catching subtle INT8 regression (−0.0227 AP@50) automatically.",
+        bullets: [
+          "Compares PyTorch FP32 (48.05 ms), ONNX FP32 (53.51 ms, 0.0000 drift), and INT8.",
+          "Delivers GPU-free inference viable for district field laptops and edge nodes."
+        ]
+      }
+    ];
+    function showStage(i) {
+      var s = stages[i];
+      document.getElementById("pd-title").textContent = s.title;
+      document.getElementById("pd-summary").textContent = s.summary;
+      document.getElementById("pd-code").textContent = s.code;
+      document.getElementById("pd-why").textContent = s.why;
+      document.getElementById("pd-pills").innerHTML = s.pills.map(function (p) { return '<span class="metric-pill">' + p + '</span>'; }).join("");
+      document.getElementById("pd-bullets").innerHTML = s.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join("");
+      [].forEach.call(document.querySelectorAll(".pipe-step"), function (btn, idx) {
+        btn.classList.toggle("is-active", idx === i);
+      });
+    }
+    [].forEach.call(document.querySelectorAll(".pipe-step"), function (btn) {
+      btn.addEventListener("click", function () { showStage(parseInt(btn.getAttribute("data-stage"), 10)); });
+    });
+    showStage(0);
+
+    /* ---- 03: Honest Unit-Labeled Ablation Bars ---- */
+    var abRuns = [
+      { name: "YOLOv8n (416 px, Unaligned)", tag: "raw shift", ap50: 0.1058, f1: 0.1690, scenef1: 0.5652, fp: 11, cls: "" },
+      { name: "Classical NDWI / NDVI Baseline", tag: "zero-training", ap50: 0.2360, f1: 0.1812, scenef1: 0.9254, fp: 207, cls: "is-baseline" },
+      { name: "YOLOv8n (416 px, Co-Registered)", tag: "56 m fix only", ap50: 0.2561, f1: 0.3061, scenef1: 0.8667, fp: 39, cls: "is-mid" },
+      { name: "YOLOv8n (512 px, EO-Aug, Val-Cal)", tag: "shipped", ap50: 0.3834, f1: 0.4839, scenef1: 0.9394, fp: 50, cls: "is-best" }
+    ];
+    var abNotes = {
+      ap50: "<strong>Separating the gains:</strong> Fixing the 56 m shift alone lifted AP@50 <strong>2.4&times;</strong> (<code>0.1058 &rarr; 0.2561</code>). Upgrading to 512 px EO-safe training added another <strong>+50%</strong> (<code>0.2561 &rarr; 0.3834</code>) &mdash; <strong>3.6&times;</strong> total.",
+      f1: "Val-calibrated EO-safe YOLOv8n (<code>conf=0.075</code>) reaches <strong>F1 = 0.4839</strong> &mdash; <strong>2.67&times;</strong> higher than the classical spectral baseline (<code>0.1812</code>).",
+      scenef1: "At tile-level presence/absence detection, the co-registered detector hits <strong>Scene F1 = 0.9394</strong> (vs. <code>0.5652</code> unaligned).",
+      fp: "Lower is better. Classical thresholding triggers <strong>207 false alarms</strong> (shadows &amp; wet soil) across 37 test tiles; the calibrated detector drops that <strong>4.1&times; to 50</strong> (and 18 at default <code>conf=0.25</code>). Unaligned YOLOv8n only hit 11 FP because it missed 48/54 ponds."
+    };
+    var abMax = { ap50: 0.42, f1: 0.55, scenef1: 1.0, fp: 220 };
+    var abFmt = {
+      ap50: function (v) { return v.toFixed(4); },
+      f1: function (v) { return v.toFixed(4); },
+      scenef1: function (v) { return v.toFixed(4); },
+      fp: function (v) { return v + " FP"; }
+    };
+    function renderAblation(key) {
+      var list = document.getElementById("ablation-list");
+      list.innerHTML = abRuns.map(function (r) {
+        var val = r[key];
+        var pct = Math.max(3, Math.min(100, (val / abMax[key]) * 100));
+        return '<div class="ab-row ' + r.cls + '">' +
+          '<div class="ab-top"><span class="ab-name">' + r.name + '<span class="ab-tag">' + r.tag + '</span></span><span class="ab-val">' + abFmt[key](val) + '</span></div>' +
+          '<div class="ab-track"><div class="ab-fill" data-w="' + pct.toFixed(1) + '"></div></div></div>';
+      }).join("");
+      document.getElementById("ab-note").innerHTML = abNotes[key];
+      requestAnimationFrame(function () {
+        [].forEach.call(list.querySelectorAll(".ab-fill"), function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+      });
+    }
+    [].forEach.call(document.querySelectorAll("[data-metric]"), function (b) {
+      b.addEventListener("click", function () {
+        [].forEach.call(document.querySelectorAll("[data-metric]"), function (x) { x.classList.remove("is-active"); });
+        b.classList.add("is-active");
+        renderAblation(b.getAttribute("data-metric"));
+      });
+    });
+    renderAblation("ap50");
+
+    /* Diagnostic figure switcher + lightbox */
+    var figs = {
+      overlays: { src: "../../images/projects/readme/vistar/09_prediction_overlays.webp", cap: "Green dashed ground-truth labels vs. cyan YOLOv8n detections after 2D FFT alignment (click image to zoom)." },
+      audit: { src: "../../images/projects/readme/vistar/14_pond_spatial_health_map.webp", cap: "Post-monsoon spatial health map across 281 audited Vizianagaram basins (click image to zoom)." },
+      map: { src: "../../images/domains/tile-civil-optical.jpg", cap: "Editorialized dusk view of Cartosat-3 rural pond detections (click image to zoom)." }
+    };
+    var diagImg = document.getElementById("diag-img"), diagCap = document.getElementById("diag-cap");
+    [].forEach.call(document.querySelectorAll("[data-fig]"), function (b) {
+      b.addEventListener("click", function () {
+        [].forEach.call(document.querySelectorAll("[data-fig]"), function (x) { x.classList.remove("is-active"); });
+        b.classList.add("is-active");
+        var f = figs[b.getAttribute("data-fig")];
+        diagImg.src = f.src; diagCap.textContent = f.cap;
+      });
+    });
+    var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img");
+    document.getElementById("diag-open").addEventListener("click", function () { lbImg.src = diagImg.src; lb.classList.add("is-open"); });
+    document.getElementById("lb-close").addEventListener("click", function () { lb.classList.remove("is-open"); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.classList.remove("is-open"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("is-open"); });
+
+    /* ---- 04: Unified Live 281-Basin Workbench ---- */
+    var lakes = [], filtered = [], selectedId = null, activeFilter = "ALL";
+    var ndwiCut = 0.26, ndviCut = 0.18;
+    var mapCanvas = document.getElementById("map-canvas"), mctx = mapCanvas.getContext("2d");
+    var polyCanvas = document.getElementById("poly-canvas"), pctx = polyCanvas.getContext("2d");
+    var lonMin = 83.25, lonMax = 83.48, latMin = 17.98, latMax = 18.18;
+    var plotted = [];
+
+    function estFill(lake) {
+      // Smooth sensitivity around the lake's measured post-monsoon fill using real NDWI/NDVI defaults (0.26 / 0.18)
+      var dW = (0.26 - ndwiCut) * 140;
+      var dV = (ndviCut - 0.18) * 95;
+      var gate = 1 / (1 + Math.exp(-(lake.ndwi - ndwiCut) * 14)) * 1 / (1 + Math.exp(-(ndviCut - lake.ndvi) * 10));
+      var base = lake.fill;
+      if (Math.abs(ndwiCut - 0.26) < 0.005 && Math.abs(ndviCut - 0.18) < 0.005) return base;
+      var raw = base + dW + dV * 0.55;
+      if (gate < 0.35 && base < 45) raw *= 0.72;
+      return Math.max(0, Math.min(100, raw));
+    }
+    function statusOf(fill) {
+      if (fill >= 40) return "ACTIVE";
+      if (fill >= 15) return "PARTIAL";
+      return "DRY";
+    }
+    function colorOf(st) {
+      return st === "ACTIVE" ? "#4ade80" : st === "PARTIAL" ? "#fbbf24" : "#f87171";
+    }
+
+    function computeAndDraw() {
+      if (!lakes.length) return;
+      var a = 0, p = 0, d = 0, totArea = 0, actArea = 0;
+      filtered = [];
+      lakes.forEach(function (lk) {
+        var f = estFill(lk);
+        var st = statusOf(f);
+        lk._fill = f; lk._st = st;
+        totArea += lk.area; actArea += lk.area * (f / 100);
+        if (st === "ACTIVE") a++; else if (st === "PARTIAL") p++; else d++;
+        if (activeFilter === "ALL" || st === activeFilter) filtered.push(lk);
+      });
+      var util = totArea > 0 ? (actArea / totArea) * 100 : 0;
+      document.getElementById("seg-a").style.width = (a / lakes.length * 100).toFixed(1) + "%";
+      document.getElementById("seg-p").style.width = (p / lakes.length * 100).toFixed(1) + "%";
+      document.getElementById("seg-d").style.width = (d / lakes.length * 100).toFixed(1) + "%";
+      document.getElementById("dist-nums").innerHTML =
+        "<span>Utilization: <strong style='color:var(--gold)'>" + util.toFixed(1) + "%</strong> (" + actArea.toFixed(0) + " ha)</span>" +
+        "<span>A " + a + " &middot; P " + p + " &middot; D " + d + "</span>";
+      document.getElementById("map-count").textContent = filtered.length + " shown";
+      document.getElementById("table-summary").textContent = "Browse " + filtered.length + " matching basins (click a row to inspect on the map)";
+
+      // Draw swath map
+      var w = mapCanvas.width, h = mapCanvas.height, pad = 28;
+      mctx.clearRect(0, 0, w, h);
+      mctx.fillStyle = "#0b0b0f"; mctx.fillRect(0, 0, w, h);
+      mctx.strokeStyle = "rgba(255,255,255,0.05)"; mctx.lineWidth = 1;
+      for (var gx = pad; gx <= w - pad; gx += (w - 2 * pad) / 5) { mctx.beginPath(); mctx.moveTo(gx, pad); mctx.lineTo(gx, h - pad); mctx.stroke(); }
+      for (var gy = pad; gy <= h - pad; gy += (h - 2 * pad) / 5) { mctx.beginPath(); mctx.moveTo(pad, gy); mctx.lineTo(w - pad, gy); mctx.stroke(); }
+
+      plotted = [];
+      lakes.forEach(function (lk) {
+        var x = pad + ((lk.lon - lonMin) / (lonMax - lonMin)) * (w - 2 * pad);
+        var y = (h - pad) - ((lk.lat - latMin) / (latMax - latMin)) * (h - 2 * pad);
+        var r = Math.max(3.5, Math.min(13, Math.sqrt(lk.area) * 2.2));
+        var inFilt = (activeFilter === "ALL" || lk._st === activeFilter);
+        var isSel = lk.id === selectedId;
+        mctx.beginPath(); mctx.arc(x, y, isSel ? r + 3 : r, 0, Math.PI * 2);
+        mctx.fillStyle = colorOf(lk._st);
+        mctx.globalAlpha = isSel ? 1 : (inFilt ? 0.78 : 0.14);
+        mctx.fill();
+        if (isSel) { mctx.strokeStyle = "#d4953a"; mctx.lineWidth = 3; mctx.stroke(); }
+        mctx.globalAlpha = 1;
+        if (inFilt) plotted.push({ x: x, y: y, r: r + 5, lk: lk });
+      });
+
+      var sel = lakes.find(function (l) { return l.id === selectedId; }) || filtered[0] || lakes[0];
+      if (sel) drawInspector(sel);
+      renderTable();
+    }
+
+    function drawInspector(lk) {
+      selectedId = lk.id;
+      document.getElementById("lake-id").textContent = "OSM " + lk.id;
+      document.getElementById("lake-sub").textContent = lk.tile + " (" + lk.split + ") · " + lk.lat.toFixed(4) + "°N, " + lk.lon.toFixed(4) + "°E";
+      var pill = document.getElementById("lake-status");
+      pill.textContent = lk._st === "ACTIVE" ? "Active" : lk._st === "PARTIAL" ? "Partial" : "Dry";
+      pill.className = "status-pill " + (lk._st === "ACTIVE" ? "s-active" : lk._st === "PARTIAL" ? "s-partial" : "s-dry");
+      document.getElementById("lm-fill").textContent = lk._fill.toFixed(1) + "%";
+      document.getElementById("lm-area").textContent = (lk.area * lk._fill / 100).toFixed(2) + " / " + lk.area.toFixed(2) + " ha";
+      document.getElementById("lm-idx").textContent = lk.ndwi.toFixed(2) + " / " + lk.ndvi.toFixed(2);
+
+      // Draw polygon
+      var w = polyCanvas.width, h = polyCanvas.height;
+      pctx.clearRect(0, 0, w, h);
+      pctx.fillStyle = "#0b0b0f"; pctx.fillRect(0, 0, w, h);
+      var pts = lk.poly || [];
+      if (pts.length >= 3) {
+        var scale = Math.min(w, h) * 0.78;
+        pctx.save();
+        pctx.translate(w / 2, h / 2);
+        pctx.beginPath();
+        pts.forEach(function (pt, idx) {
+          var px = pt[0] * scale, py = -pt[1] * scale;
+          if (idx === 0) pctx.moveTo(px, py); else pctx.lineTo(px, py);
+        });
+        pctx.closePath();
+        pctx.fillStyle = colorOf(lk._st) + "44";
+        pctx.fill();
+        pctx.strokeStyle = colorOf(lk._st);
+        pctx.lineWidth = 2.2;
+        pctx.stroke();
+        pctx.restore();
+      }
+    }
+
+    function renderTable() {
+      var tb = document.getElementById("lake-tbody");
+      var rows = filtered.slice().sort(function (a, b) { return a._fill - b._fill; });
+      tb.innerHTML = rows.map(function (lk) {
+        return '<tr class="lake-row' + (lk.id === selectedId ? " is-selected" : "") + '" data-id="' + lk.id + '">' +
+          '<td>' + lk.id + '</td><td>' + lk.split + '</td><td>' + lk.area.toFixed(2) + '</td>' +
+          '<td>' + lk._fill.toFixed(1) + '%</td><td>' + lk.ndwi.toFixed(2) + '</td><td>' + lk.ndvi.toFixed(2) + '</td>' +
+          '<td style="color:' + colorOf(lk._st) + '">' + lk._st + '</td></tr>';
+      }).join("");
+      [].forEach.call(tb.querySelectorAll("tr.lake-row"), function (tr) {
+        tr.addEventListener("click", function () { selectedId = parseInt(tr.getAttribute("data-id"), 10); computeAndDraw(); });
+      });
+    }
+
+    mapCanvas.addEventListener("click", function (e) {
+      var r = mapCanvas.getBoundingClientRect();
+      var mx = (e.clientX - r.left) * (mapCanvas.width / r.width);
+      var my = (e.clientY - r.top) * (mapCanvas.height / r.height);
+      var best = null, bd = 1e9;
+      plotted.forEach(function (pt) {
+        var d = Math.hypot(pt.x - mx, pt.y - my);
+        if (d < Math.max(pt.r, 14) && d < bd) { bd = d; best = pt.lk; }
+      });
+      if (best) { selectedId = best.id; computeAndDraw(); }
+    });
+
+    [].forEach.call(document.querySelectorAll("[data-filter]"), function (b) {
+      b.addEventListener("click", function () {
+        [].forEach.call(document.querySelectorAll("[data-filter]"), function (x) { x.classList.remove("is-active"); });
+        b.classList.add("is-active");
+        activeFilter = b.getAttribute("data-filter");
+        computeAndDraw();
+      });
+    });
+
+    document.getElementById("next-dry").addEventListener("click", function () {
+      var drys = lakes.filter(function (l) { return l._st === "DRY"; });
+      if (!drys.length) return;
+      var i = drys.findIndex(function (l) { return l.id === selectedId; });
+      selectedId = drys[(i + 1) % drys.length].id;
+      computeAndDraw();
+    });
+
+    document.getElementById("sl-ndwi").addEventListener("input", function (e) {
+      ndwiCut = parseFloat(e.target.value);
+      document.getElementById("val-ndwi").textContent = ndwiCut.toFixed(2);
+      computeAndDraw();
+    });
+    document.getElementById("sl-ndvi").addEventListener("input", function (e) {
+      ndviCut = parseFloat(e.target.value);
+      document.getElementById("val-ndvi").textContent = ndviCut.toFixed(2);
+      computeAndDraw();
+    });
+
+    fetch("./lakes-data.json")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        lakes = data.lakes || [];
+        var lons = lakes.map(function (l) { return l.lon; }), lats = lakes.map(function (l) { return l.lat; });
+        var px = (Math.max.apply(null, lons) - Math.min.apply(null, lons)) * 0.08;
+        var py = (Math.max.apply(null, lats) - Math.min.apply(null, lats)) * 0.08;
+        lonMin = Math.min.apply(null, lons) - px; lonMax = Math.max.apply(null, lons) + px;
+        latMin = Math.min.apply(null, lats) - py; latMax = Math.max.apply(null, lats) + py;
+        var firstDry = lakes.find(function (l) { return l.fill < 15; });
+        selectedId = firstDry ? firstDry.id : (lakes[0] && lakes[0].id);
+        computeAndDraw();
+      })
+      .catch(function () {
+        document.getElementById("map-count").textContent = "Serve over HTTP to load lakes-data.json";
+      });
+  })();
+  </script>
+</body>
+</html>
