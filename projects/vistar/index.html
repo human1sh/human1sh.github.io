@@ -865,7 +865,7 @@ function stopVistarAnim() {
   if (vAnimLayer) vAnimLayer.innerHTML = '';
 }
 function runVistarAnim(fn) {
-  stopVistarAnim();
+  if (vAnimRaf) { cancelAnimationFrame(vAnimRaf); vAnimRaf = 0; }
   if (RM || !vAnimLayer) return;
   vAnimT0 = performance.now();
   const loop = now => {

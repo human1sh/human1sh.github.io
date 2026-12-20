@@ -648,7 +648,7 @@ const HUD_META = {
 
 let aRaf = 0, aT0 = 0;
 function stopAcadAnim(){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(L)L.innerHTML=''; }
-function runAcadAnim(fn){ stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
+function runAcadAnim(fn){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
 function syncAcadAnim(m){
   stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
   if(m=='question'||m=='baseline'){
