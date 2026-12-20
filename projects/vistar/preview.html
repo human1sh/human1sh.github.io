@@ -71,7 +71,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 header.hero{
-  position:relative;padding:128px 0 72px;border-bottom:1px solid var(--line);overflow:hidden;
+  position:relative;padding:68px 0 22px;border-bottom:1px solid var(--line);overflow:hidden;
   text-align:center;
 }
 header.hero::before{
@@ -81,17 +81,23 @@ header.hero::before{
     url('../../images/domains/tile-civil-optical.jpg') center/cover no-repeat;
 }
 header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-.lead{font-size:1.2rem;color:rgba(241,239,233,.86);line-height:1.55;margin-inline:auto}
+header.hero .eyebrow{margin-bottom:6px;padding:2px 10px;font-size:10.5px}
+header.hero h1{font-size:clamp(2.05rem,4vw,3rem);margin:0 0 6px;line-height:1.02}
+.lead{font-size:1rem;color:rgba(241,239,233,.86);line-height:1.42;max-width:74ch;margin:0 auto}
 .stats{display:flex;flex-wrap:wrap;gap:1.2rem 2.8rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .stats b{font:600 2.15rem var(--serif);display:block;color:var(--box);line-height:1.08}
 .stats span{color:var(--mute);font-size:.9rem;font-family:var(--mono)}
-.tog{margin-top:1.4rem;font-size:.9rem;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.hero-controls{
+  margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;
+}
+.tog{margin:0;font-size:.82rem;color:var(--mute);display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+.tog button{padding:.22rem .72rem;font-size:.8rem;margin:0}
 .hero-hooks{
-  margin-top:1.65rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;
+  margin:0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;
 }
 .hero-hooks a{
-  display:inline-flex;align-items:center;gap:6px;padding:.48rem 1.05rem;border-radius:999px;
-  font-family:var(--mono);font-size:.8rem;text-decoration:none;
+  display:inline-flex;align-items:center;gap:5px;padding:.28rem .8rem;border-radius:999px;
+  font-family:var(--mono);font-size:.74rem;text-decoration:none;
   border:1px solid var(--line);background:rgba(11,11,14,.6);color:var(--ink);
   backdrop-filter:blur(6px);transition:border-color 160ms,color 160ms,transform 160ms;
 }
@@ -109,9 +115,9 @@ button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;f
 button:focus-visible,input:focus-visible,a:focus-visible,svg [tabindex]:focus-visible{outline:2px solid var(--box);outline-offset:2px}
 body:not(.tech) .te,body.tech .pl{display:none}
 
-.scrolly{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:2.4rem;padding-top:24px}
+.scrolly{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:2.2rem;padding-top:16px}
 .stage{
-  position:sticky;top:76px;height:calc(100vh - 96px);min-height:420px;align-self:start;
+  position:sticky;top:64px;height:calc(100vh - 80px);min-height:420px;align-self:start;
   display:flex;flex-direction:column;
   background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;
 }
@@ -123,6 +129,7 @@ body:not(.tech) .te,body.tech .pl{display:none}
   backdrop-filter:blur(8px);
 }
 .step{min-height:82vh;display:flex;align-items:center}
+.step:first-child{min-height:58vh;align-items:flex-start;padding-top:14px}
 .step>div{
   background:var(--card);border:1px solid var(--line);border-left:4px solid var(--water);
   border-radius:10px;padding:1.25rem 1.45rem;width:100%;
@@ -244,17 +251,19 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
     <div class="eyebrow">Civil &middot; Optical EO &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="nm"></h1>
     <p class="lead" id="ld"></p>
-    <div class="tog" role="group" aria-label="Reading level">
-      <span>Read it in:</span>
-      <button id="bpl" class="on" type="button">Plain English</button>
-      <button id="bte" type="button">Technical</button>
+    <div class="hero-controls">
+      <div class="tog" role="group" aria-label="Reading level">
+        <span>Read:</span>
+        <button id="bpl" class="on" type="button">Plain English</button>
+        <button id="bte" type="button">Technical</button>
+      </div>
+      <nav class="hero-hooks" aria-label="Jump to section">
+        <a class="prim" href="#story">Interactive story &darr;</a>
+        <a href="#ch-8">281-basin map &darr;</a>
+        <a href="#gallery-s">Figures &amp; metrics &darr;</a>
+        <a href="#dual-use">Dual-use &amp; limits &darr;</a>
+      </nav>
     </div>
-    <nav class="hero-hooks" aria-label="Jump to section">
-      <a class="prim" href="#story">Interactive story &darr;</a>
-      <a href="#ch-8">Try the 281-basin map &darr;</a>
-      <a href="#gallery-s">Figures &amp; metrics &darr;</a>
-      <a href="#dual-use">Dual-use &amp; limits &darr;</a>
-    </nav>
   </div>
 </header>
 
