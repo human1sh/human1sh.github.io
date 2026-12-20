@@ -3663,14 +3663,9 @@ html[data-theme="dark"] #notes .project-thumb img {
   filter: brightness(0.94);
 }
 html[data-theme="dark"] #notes .project-thumb img[src*="track_imaging"],
-html[data-theme="dark"] #notes .project-thumb img[src*="track_stochastic"] {
-  object-fit: cover;
-}
+html[data-theme="dark"] #notes .project-thumb img[src*="track_stochastic"],
 html[data-theme="dark"] #notes .project-thumb img[src*="track_sciml"] {
-  background: #141418;
-  padding: 8px;
-  box-sizing: border-box;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 /* Title left (larger) + grey subtitle right, keeping the top-center dock clear */
@@ -3757,5 +3752,34 @@ body.no-top-bar #contact .home-heading h2 {
   body.no-top-bar #notes .home-heading p {
     text-align: left;
     flex: none;
+  }
+}
+
+/* Keep #toolkit Learning row clear of the fixed bottom "What I've published ↓" dock at 1280×900 */
+@media (min-width: 1024px) {
+  body.no-top-bar #toolkit {
+    padding-top: 76px;
+    padding-bottom: 112px;
+  }
+  body.no-top-bar #toolkit .home-heading {
+    margin-bottom: 10px;
+  }
+  body.no-top-bar #toolkit .stack-block:first-of-type .stack-row {
+    padding: 5px 12px;
+  }
+  body.no-top-bar #toolkit .stack-line {
+    font-size: 16px;
+    line-height: 1.28;
+  }
+  body.no-top-bar #toolkit .stack-heading {
+    margin: 12px 0 6px;
+    font-size: 24px;
+  }
+  body.no-top-bar #toolkit .stack-block:last-of-type .stack-row {
+    padding: 6px 10px;
+  }
+  body.no-top-bar #toolkit .stack-block:last-of-type .stack-items {
+    font-size: 14.5px;
+    line-height: 1.35;
   }
 }

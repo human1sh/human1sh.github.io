@@ -1781,3 +1781,40 @@ body.project-showcase .footer-row {
     padding: 7px 12px;
   }
 }
+
+/* Keep "← All projects" pinned top-left so it never slices through centered h2 headings */
+body.project-showcase .journey-dock--top {
+  left: 20px;
+  top: 18px;
+  transform: none;
+}
+
+body.project-showcase .journey-dock--top .journey-link {
+  background: rgba(14, 14, 18, 0.92);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+body.project-showcase .journey-dock--top .journey-link:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+  transform: translateY(1px);
+}
+
+/* Stop starfield dots from bleeding through dark case-study cards */
+body.project-showcase .problem-diagram-card,
+body.project-showcase .arch-container,
+body.project-showcase .arch-feature-card,
+body.project-showcase .audit-explorer,
+body.project-showcase .audit-figure-card,
+body.project-showcase .bench-card,
+body.project-showcase .cf-dial-card,
+body.project-showcase .evolution-widget,
+body.project-showcase .outcome-card,
+body.project-showcase .showcase-kpi-item,
+body.project-showcase .story-callout,
+body.project-showcase .bridge-card {
+  background: rgba(14, 14, 18, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
