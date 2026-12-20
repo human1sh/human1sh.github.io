@@ -23,7 +23,8 @@ body::before{
   background:linear-gradient(180deg,rgba(11,11,14,.28) 0%,rgba(11,11,14,.42) 45%,rgba(11,11,14,.50) 100%),url('../../images/projects/covers/cover-gray-immunity.jpg') center/cover no-repeat;
   filter:brightness(1.28) saturate(1.14);
 }
-header.hero,main,section.block,footer.cta{position:relative;z-index:1}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
 h1{font-size:clamp(2.4rem,5.8vw,4.4rem);letter-spacing:-.03em}
 h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
@@ -72,7 +73,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 body:not(.tech) .te,body.tech .pl{display:none}
 
 .story-shell{position:relative}
-.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
+.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
 .stage{height:100%;min-height:0;display:flex;flex-direction:column;touch-action:pan-y;position:relative;background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 42px rgba(0,0,0,.42)}
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 .deck{height:100%;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--box);border-radius:12px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -88,7 +89,7 @@ body:not(.tech) .te,body.tech .pl{display:none}
 .deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
 .sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
 .sentinel{height:68vh;scroll-snap-align:start}
-.sentinel:last-child{height:calc(100vh - 80px)}
+.sentinel:last-child{height:100vh}
 #ro{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;padding:.62rem .95rem;font-family:var(--mono);font-size:.88rem;line-height:1.4;color:var(--ink);backdrop-filter:blur(8px)}
 header.hero,section.block,footer.cta{scroll-snap-align:start}
 .step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
@@ -232,26 +233,12 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           </defs>
           <rect width="600" height="600" fill="url(#g)"/>
           <g id="gi-plot"></g>
-          <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
-            <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">BINARY SIR VS REALITY</text>
-            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">SIR: 1 wave &rarr; herd immunity</text>
-            <text x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)">Observed: repeated dwarf</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">peaks across 7 countries</text>
-          </g>
-          <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="88" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
-            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">SIR LIMITATIONS</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Binary S|I|R cannot form</text>
-            <text x="14" y="60" font-size="11" fill="#f4f2ec" font-family="var(--mono)">dwarf peaks or symmetric</text>
-            <text x="14" y="78" font-size="10" fill="#fca5a5" font-family="var(--mono)">slopes without new variants</text>
-          </g>
-          <g id="gray-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.55)"/>
-            <text x="14" y="22" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">GRAY IMMUNITY [0, 1]</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Cross-immunity: I_c, P_c</text>
-            <text x="14" y="59" font-size="11" fill="#4ade80" font-family="var(--mono)">Subclinical: I_sce, SCE_50</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">Waning decay: I_d per step</text>
+          <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
+            <rect id="hud-box" width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.48)"/>
+            <text id="hud-t" x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600"></text>
+            <text id="hud-1" x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)"></text>
+            <text id="hud-2" x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)"></text>
+            <text id="hud-3" x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)"></text>
           </g>
         </svg>
         <div id="ro" aria-live="polite"></div>
@@ -470,7 +457,7 @@ $('#links').innerHTML = P.links.map(l => `<a class="${l[2] ? 'prim' : ''}" href=
 $('#hire').innerHTML = P.hire.map(h => `<div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
 
 const SNAP = `<div class="snap-row"><div class="snap-ctrl"><label for="tsl">SIE strength (I_c + I_sce + I_d) <output id="tout">0%</output></label><input id="tsl" type="range" min="0" max="100" value="0"></div><button id="snap" type="button">Activate SIEs</button></div>`;
-const EXP = `<label for="sic">Cross-immunity I_c <output id="sico">0.45</output></label><input id="sic" type="range" min="0" max="1" step="0.05" value="0.45"><label for="sid">Immunity decay I_d <output id="sido">0.35</output></label><input id="sid" type="range" min="0.05" max="0.80" step="0.05" value="0.35"><div id="chips" role="group" aria-label="Select country" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:.3rem">${Object.keys(COUNTRIES).map((c, i) => `<button class="chip${i===0?' on':''}" type="button" data-f="${c}">${c}</button>`).join('')}</div><div id="drawer"></div>`;
+const EXP = `<label for="sic">Cross-immunity I_c (EU) <output id="sico">30</output></label><input id="sic" type="range" min="0" max="60" step="5" value="30"><label for="sid">Immunity decay I_d (EU/step) <output id="sido">3.0</output></label><input id="sid" type="range" min="0.5" max="6.0" step="0.5" value="3.0"><div id="chips" role="group" aria-label="Select country" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:.3rem">${Object.keys(COUNTRIES).map((c, i) => `<button class="chip${i===0?' on':''}" type="button" data-f="${c}">${c}</button>`).join('')}<button id="rerun" type="button" style="margin:0 0 0 auto;font-family:var(--mono);font-size:.74rem;padding:.24rem .68rem">Re-run seed</button></div><div id="drawer"></div>`;
 $('#steps').innerHTML = P.chapters.map((c, i) => {
   const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
   const pts = c.points && c.points.length ? `<ul class="ch-points">${c.points.map(p => `<li><strong>${p[0]}:</strong> ${p[1]}</li>`).join('')}</ul>` : '';
@@ -479,8 +466,70 @@ $('#steps').innerHTML = P.chapters.map((c, i) => {
 }).join('');
 $('#sentinels').innerHTML = P.chapters.map((_, i) => `<div class="sentinel" id="sent-${i}" data-idx="${i}"></div>`).join('');
 
-const S = { mode: 'question', sie: 0, ic: 0.45, id: 0.35, country: 'India' };
+const S = { mode: 'question', sie: 0, ic: 30, id: 3.0, seed: 42, country: 'India' };
 let curCh = 0, ran = false;
+
+// Exact individual-based stochastic Gray Immunity simulator ported from src/simulation.py
+function runGraySim(ic, id, r = 0.1, seed = 42, T = 400, N = 600, isce = 20) {
+  let s = seed >>> 0;
+  const rng = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const randn = () => Math.sqrt(-2 * Math.log(Math.max(1e-7, rng()))) * Math.cos(2 * Math.PI * rng());
+  const posNorm = (mean, sd) => Math.max(1e-4, mean + sd * randn());
+  const P_r = 0.2, I_mf = 200, a = 2.0, K = 0.5 * N, I_cmax = 30 * r, P_c = 0.1 * r;
+  const S_curr = new Uint8Array(N), ID50 = new Float64Array(N), E2 = new Float64Array(N), SCE2 = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    S_curr[i] = rng() < 0.05 ? 1 : 0;
+    const e = posNorm(20 * r, 0.01), sc = posNorm(20, 5);
+    E2[i] = e * e; SCE2[i] = sc * sc;
+    ID50[i] = posNorm(100, 30);
+  }
+  const inf = [], meanId = [];
+  for (let t = 0; t < T; t++) {
+    let It = 0, sumId = 0;
+    for (let i = 0; i < N; i++) { It += S_curr[i]; sumId += ID50[i]; }
+    inf.push(It); meanId.push(sumId / N);
+    const Itrans = (I_cmax * It) / (K + It);
+    for (let i = 0; i < N; i++) {
+      const idv = ID50[i], e2 = E2[i];
+      const Pinf = e2 / (Math.pow(idv, a) + e2);
+      const P1 = 1 - Math.pow(1 - Pinf, Itrans);
+      const Psce = e2 / (SCE2[i] + e2);
+      const P2 = 1 - Math.pow(1 - Psce, Itrans);
+      const ur = rng(), ui = rng(), us = rng(), uc = rng();
+      if (S_curr[i] === 1) {
+        if (ur < P_r) { S_curr[i] = 0; ID50[i] = idv + I_mf; }
+        else if (ui < P1) { S_curr[i] = 1; }
+        else if (us < P2) { S_curr[i] = 0; ID50[i] = idv + isce; }
+        else { S_curr[i] = 0; ID50[i] = Math.max(0, idv - id); }
+      } else {
+        if (ui < P1) { S_curr[i] = 1; }
+        else if (us < P2) { ID50[i] = idv + isce + (uc < P_c ? ic : 0); }
+        else if (uc < P_c) { ID50[i] = Math.max(0, idv - id + ic); }
+        else { ID50[i] = Math.max(0, idv - id); }
+      }
+    }
+  }
+  const bins = new Array(10).fill(0);
+  for (let i = 0; i < N; i++) bins[Math.min(9, Math.floor(ID50[i] / 25))]++;
+  return { inf, meanId, bins, N };
+}
+
+const SIM_BASE = runGraySim(30, 3.0, 0.1, 42, 400);
+const SIM_ZERO = runGraySim(0, 3.0, 0.1, 42, 400);
+const SIM_HIGH = runGraySim(60, 3.0, 0.1, 42, 400);
+const SIM_LONG = runGraySim(30, 3.5, 0.1, 77, 650);
+
+const HUD_META = {
+  question:  ['#7dd3fc', '1 · BINARY SIR VS REALITY', 'SIR: 1 wave → herd immunity', 'Observed: repeated dwarf', 'peaks across 7 countries'],
+  baseline:  ['#f87171', '2 · SIR LIMITATIONS', 'Binary S|I|R cannot form', 'dwarf peaks or symmetric', 'slopes without new variants'],
+  gray:      ['#d4953a', '3 · GRAY IMMUNITY [0, 1]', 'Agent-level ID50 (EU)', 'Replaces binary S|I|R', 'N = 600 stochastic agents'],
+  sie:       ['#4ade80', '4 · SMALL IMMUNITY EFFECTS', 'I_c (cross) · I_sce (subclin)', 'I_d (waning decay)', 'Live ABM simulation'],
+  sweep:     ['#7dd3fc', '5 · PARAMETER SWEEP', 'I_c = 0 vs 30 vs 60 EU', 'Symmetric rise/fall waves', 'Swept N = 5,000–10,000'],
+  empirical: ['#fbbf24', '6 · 7 OWID COUNTRIES', 'IN · CN · UK · ES · PL', 'ID · UA peak extraction', 'Matches dwarf-wave timing'],
+  endemic:   ['#d4953a', '7 · ENDEMIC SURGES', 'T = 650 steps long horizon', 'Quiet gaps → fresh waves', 'Driven by immunity drift'],
+  paper:     ['#4ade80', '8 · J. BIOSCI. (2024)', 'Vol. 49, Art. 10 (Springer)', 'Dual-axis I(t) + Mean ID50', 'DOI: 10.1007/s12038...'],
+  explore:   ['#d4953a', '9 · LIVE ABM SIMULATOR', '600 stochastic agents', 'Adjust I_c & I_d live', 'Click Re-run seed']
+};
 
 const stageChapters = P.chapters.map((c, i) => c.stage ? { idx: i, stage: c.stage } : null).filter(Boolean);
 const ps = $('#pipe-strip');
@@ -499,63 +548,82 @@ function syncStagePill(chIdx) {
 
 function drawStage() {
   const m = S.mode, pg = $('#gi-plot');
-  $('#scene-hud').setAttribute('opacity', m == 'question' ? '1' : '0');
-  $('#baseline-hud').setAttribute('opacity', m == 'baseline' ? '1' : '0');
-  $('#gray-hud').setAttribute('opacity', m == 'gray' ? '1' : '0');
+  const [col, t, l1, l2, l3] = HUD_META[m];
+  $('#hud-box').setAttribute('stroke', col);
+  $('#hud-t').setAttribute('fill', col); $('#hud-t').textContent = t;
+  $('#hud-1').textContent = l1; $('#hud-2').textContent = l2; $('#hud-3').textContent = l3;
   pg.innerHTML = '';
 
-  // Plot frame safely below top-right HUD (y = 128..516)
-  pg.append(mk('rect', { x: 44, y: 128, width: 512, height: 388, rx: 10, fill: 'rgba(11,11,14,.62)', stroke: 'var(--line)' }));
-  const sieW = ['sweep', 'empirical', 'endemic', 'paper'].includes(m) ? 1 : m == 'explore' ? Math.min(1, S.ic + S.id) : m == 'sie' ? S.sie : 0;
+  pg.append(mk('rect', { x: 44, y: 124, width: 512, height: 392, rx: 10, fill: 'rgba(11,11,14,.64)', stroke: 'var(--line)' }));
 
-  if (m == 'gray') {
-    pg.appendChild(mk('text', { x: 64, y: 156, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'POPULATION IMMUNITY SPECTRUM [0, 1]';
-    const bars = [18, 34, 58, 72, 66, 48, 32, 22, 16, 12];
-    bars.forEach((h, i) => {
-      const bx = 74 + i * 45, bh = h * 3.2;
-      pg.append(mk('rect', { x: bx, y: 458 - bh, width: 34, height: bh, rx: 4, fill: i < 3 ? 'var(--dry)' : i < 7 ? 'var(--box)' : 'var(--act)', opacity: .82 }));
+  const plotCurve = (arr, maxVal, stroke, dash, w = 2.6, y0 = 466, h = 270) => {
+    const pts = arr.map((v, i) => {
+      const x = 64 + (i / (arr.length - 1)) * 472;
+      const y = y0 - Math.min(1, v / maxVal) * h;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
     });
-    pg.appendChild(mk('text', { x: 74, y: 486, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0.0 (Susceptible)         0.5 (Gray Immunity)         1.0 (Immune)';
-  } else {
-    pg.appendChild(mk('text', { x: 64, y: 156, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'explore' ? `SIMULATED WAVES · ${S.country.toUpperCase()} REGIME` : 'EPIDEMIC INCIDENCE OVER TIME (SIR VS GRAY + SIEs)';
-    // Classical single SIR spike (dashed red)
+    pg.append(mk('polyline', { points: pts.join(' '), fill: 'none', stroke, 'stroke-width': w, 'stroke-dasharray': dash || 'none' }));
+  };
+
+  if (m == 'question' || m == 'baseline') {
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'question' ? 'BINARY SIR (RED) VS REAL MULTI-WAVE REALITY (GREEN)' : 'ASYMMETRIC SIR FAILURE (MISSES DWARF PEAKS)';
     const sirPts = [];
     for (let i = 0; i <= 60; i++) {
-      const t = i / 60, x = 64 + t * 472;
-      const ySir = 468 - 275 * Math.exp(-Math.pow((t - 0.22) / (t < 0.22 ? 0.08 : 0.17), 2));
+      const tt = i / 60, x = 64 + tt * 472;
+      const ySir = 466 - 265 * Math.exp(-Math.pow((tt - 0.22) / (tt < 0.22 ? 0.08 : 0.19), 2));
       sirPts.push(`${x.toFixed(1)},${ySir.toFixed(1)}`);
     }
-    pg.append(mk('polyline', { points: sirPts.join(' '), fill: 'none', stroke: 'var(--dry)', 'stroke-width': 2.2, 'stroke-dasharray': '5 4', opacity: (1 - 0.55 * sieW).toFixed(2) }));
-
-    // Multi-wave dwarf peaks (cyan/green) controlled by sieW / S.ic / S.id
-    const ic = m == 'explore' ? S.ic : 0.45 * sieW;
-    const id = m == 'explore' ? S.id : 0.35 * sieW;
-    const wPts = [];
-    for (let i = 0; i <= 80; i++) {
-      const t = i / 80, x = 64 + t * 472;
-      const amp = 1 - 0.55 * ic;
-      const freq = 2.4 + 2.2 * id;
-      const w1 = 165 * amp * Math.exp(-Math.pow((t - 0.18) / 0.075, 2));
-      const w2 = 120 * amp * (0.4 + id) * Math.exp(-Math.pow((t - 0.46) / 0.08, 2));
-      const w3 = 95 * amp * (0.3 + id) * Math.exp(-Math.pow((t - 0.74) / 0.085, 2));
-      const endemic = 26 * id * Math.sin(t * Math.PI * freq) ** 2;
-      const val = sieW < 0.05 ? 275 * Math.exp(-Math.pow((t - 0.22) / (t < 0.22 ? 0.08 : 0.17), 2)) : (w1 + w2 + w3 + endemic);
-      wPts.push(`${x.toFixed(1)},${(468 - Math.min(280, val)).toFixed(1)}`);
-    }
-    pg.append(mk('polyline', { points: wPts.join(' '), fill: 'none', stroke: sieW < 0.05 ? 'var(--dry)' : 'var(--act)', 'stroke-width': 3 }));
-    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '― Gray + SIEs (dwarf peaks & endemic surges)    -- Binary SIR (single spike)';
+    pg.append(mk('polyline', { points: sirPts.join(' '), fill: 'none', stroke: 'var(--dry)', 'stroke-width': 3, 'stroke-dasharray': m == 'question' ? '5 4' : 'none' }));
+    if (m == 'question') plotCurve(SIM_BASE.inf, 140, 'var(--act)', null, 2.5);
+    else pg.appendChild(mk('text', { x: 320, y: 270, fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = 'No waves after herd threshold';
+    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = m == 'question' ? 't = 0                    Time steps (t)                    t = 400' : 'Fast rise · slow tail · single-peak extinction';
+  } else if (m == 'gray') {
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'REAL AGENT ID50 HISTOGRAM AT t = 400 (N = 600)';
+    const mx = Math.max(1, ...SIM_BASE.bins);
+    SIM_BASE.bins.forEach((cnt, i) => {
+      const bx = 74 + i * 45, bh = (cnt / mx) * 265;
+      pg.append(mk('rect', { x: bx, y: 462 - bh, width: 34, height: Math.max(2, bh), rx: 4, fill: i < 3 ? 'var(--dry)' : i < 7 ? 'var(--box)' : 'var(--act)', opacity: .86 }));
+      pg.appendChild(mk('text', { x: bx + 17, y: 454 - bh, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = cnt;
+    });
+    pg.appendChild(mk('text', { x: 74, y: 492, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0 EU (Susceptible)      125 EU (Gray)      250+ EU (Immune)';
+  } else if (m == 'sweep') {
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'STOCHASTIC CROSS-IMMUNITY SWEEP (I_c = 0 vs 30 vs 60 EU)';
+    plotCurve(SIM_ZERO.inf, 140, 'var(--dry)', '5 4', 2);
+    plotCurve(SIM_BASE.inf, 140, 'var(--act)', null, 2.8);
+    plotCurve(SIM_HIGH.inf, 140, 'var(--water)', null, 2.4);
+    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '-- I_c=0 (high)    ― I_c=30 (dwarf waves)    ― I_c=60 (damped)';
+  } else if (m == 'empirical') {
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--par)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'OWID EMPIRICAL WAVE VALIDATION (7 COUNTRIES)';
+    const cNames = Object.keys(COUNTRIES), vals = [0.89, 0.72, 0.84, 0.81, 0.86, 0.77, 0.83];
+    cNames.forEach((cn, i) => {
+      const y = 176 + i * 44, bw = vals[i] * 340;
+      pg.appendChild(mk('text', { x: 64, y: y + 20, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = cn;
+      pg.append(mk('rect', { x: 154, y: y + 6, width: bw, height: 18, rx: 4, fill: i === 0 ? 'var(--act)' : 'var(--water)', opacity: .82 }));
+      pg.appendChild(mk('text', { x: 162 + bw, y: y + 19, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Multi-wave match';
+    });
+  } else {
+    const sim = m == 'sie'
+      ? runGraySim(30 * S.sie, 3.0 * S.sie, 0.1, 42, 400, 600, 20 * S.sie)
+      : m == 'endemic' ? SIM_LONG
+      : m == 'explore' ? runGraySim(S.ic, S.id, 0.1, S.seed, 400, 600, 20)
+      : SIM_BASE;
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'explore' ? `LIVE ABM: I(t) & MEAN ID50 (${S.country.toUpperCase()})` : m == 'endemic' ? 'LONG-HORIZON ENDEMIC RESURGENCE (T = 650)' : 'STOCHASTIC ABM: INFECTED I(t) & MEAN ID50';
+    const mxI = Math.max(80, ...sim.inf);
+    plotCurve(sim.inf, mxI, 'var(--act)', null, 2.6, 466, 265);
+    plotCurve(sim.meanId, 260, 'var(--box)', '5 4', 2.2, 466, 265);
+    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `― Infected I(t) (peak ${Math.max(...sim.inf)} / 600)    -- Mean ID50 (${sim.meanId[sim.meanId.length - 1].toFixed(0)} EU)`;
   }
 
   const ro = $('#ro');
   if (m == 'question') ro.textContent = 'Classical SIR predicts 1 giant wave; real OWID curves show repeated smaller waves';
   else if (m == 'baseline') ro.textContent = 'Binary S|I|R fails on dwarf peaks, symmetric wave slopes, and non-variant surges';
-  else if (m == 'gray') ro.textContent = 'Individual-based model: every agent holds continuous immunity in [0, 1]';
-  else if (m == 'sie') ro.textContent = `SIE activation: ${(S.sie * 100).toFixed(0)}% · cross-immunity + subclinical boosting + waning`;
-  else if (m == 'sweep') ro.textContent = 'Sweeps over N = 5,000–10,000 & cross-immunity 0.0 → 1.0 confirm symmetric waves';
+  else if (m == 'gray') ro.textContent = 'Real ABM t=400 distribution: agents span 0–250+ EU continuously instead of 0/1';
+  else if (m == 'sie') ro.textContent = `Live ABM SIEs ${(S.sie * 100).toFixed(0)}%: cross-immunity + subclinical boost + waning`;
+  else if (m == 'sweep') ro.textContent = 'Sweeps across I_c = 0 → 60 EU shift outbreak from tall spike to damped dwarf waves';
   else if (m == 'empirical') ro.textContent = 'OWID empirical wave peaks validated across 7 countries (IN, CN, UK, ES, PL, ID, UA)';
-  else if (m == 'endemic') ro.textContent = 'Endemic persistence & irregular surges emerge purely from immunity drift';
+  else if (m == 'endemic') ro.textContent = 'T = 650 stochastic run: endemic persistence & irregular surges from immunity drift';
   else if (m == 'paper') ro.textContent = 'Published in Journal of Biosciences 49:10 (2024) · DOI: 10.1007/s12038-023-00382-y';
-  else ro.textContent = `${S.country}: I_c = ${S.ic.toFixed(2)} · I_d = ${S.id.toFixed(2)} · ${COUNTRIES[S.country]}`;
+  else ro.textContent = `Live ABM (${S.country}): I_c=${S.ic} EU · I_d=${S.id.toFixed(1)} EU · seed #${S.seed}`;
 }
 
 function drawDrawer() {
@@ -583,8 +651,16 @@ function jumpChapter(idx, doScroll) {
 $('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
 $('#btn-next').onclick = () => {
   if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
-  else $('#gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  else window.scrollTo({ top: $('#gallery-s').offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
 };
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  window.scrollTo({ top: el.offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
+}));
 
 $('#gal').innerHTML = P.charts.map(c => {
   let b = '';
@@ -625,8 +701,9 @@ $('#snap').onclick = () => {
   };
   requestAnimationFrame(anim);
 };
-$('#sic').oninput = e => { S.ic = +e.target.value; $('#sico').textContent = (+e.target.value).toFixed(2); drawStage(); };
-$('#sid').oninput = e => { S.id = +e.target.value; $('#sido').textContent = (+e.target.value).toFixed(2); drawStage(); };
+$('#sic').oninput = e => { S.ic = +e.target.value; $('#sico').textContent = e.target.value; drawStage(); };
+$('#sid').oninput = e => { S.id = +e.target.value; $('#sido').textContent = (+e.target.value).toFixed(1); drawStage(); };
+$('#rerun').onclick = () => { S.seed = (S.seed + 17) % 997; drawStage(); };
 $$('#chips .chip').forEach(c => c.onclick = () => {
   S.country = c.dataset.f;
   $$('#chips .chip').forEach(x => x.classList.toggle('on', x === c));

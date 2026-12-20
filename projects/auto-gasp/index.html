@@ -23,7 +23,8 @@ body::before{
   background:linear-gradient(180deg,rgba(11,11,14,.28) 0%,rgba(11,11,14,.42) 45%,rgba(11,11,14,.50) 100%),url('../../images/projects/covers/cover-auto-gasp.jpg') center/cover no-repeat;
   filter:brightness(1.28) saturate(1.14);
 }
-header.hero,main,section.block,footer.cta{position:relative;z-index:1}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
 h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
 h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
@@ -72,7 +73,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 body:not(.tech) .te,body.tech .pl{display:none}
 
 .story-shell{position:relative}
-.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
+main#story{padding-bottom:110px}
+.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
 .stage{height:100%;min-height:0;display:flex;flex-direction:column;touch-action:pan-y;position:relative;background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 42px rgba(0,0,0,.42)}
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 .deck{height:100%;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--box);border-radius:12px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -88,7 +90,7 @@ body:not(.tech) .te,body.tech .pl{display:none}
 .deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
 .sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
 .sentinel{height:68vh;scroll-snap-align:start}
-.sentinel:last-child{height:calc(100vh - 80px)}
+.sentinel:last-child{height:100vh}
 #ro{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;padding:.62rem .95rem;font-family:var(--mono);font-size:.88rem;line-height:1.4;color:var(--ink);backdrop-filter:blur(8px)}
 header.hero,section.block,footer.cta{scroll-snap-align:start}
 .step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
@@ -237,26 +239,12 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           <rect width="600" height="600" fill="url(#g)"/>
           <g id="ag-field"></g>
           <g id="ag-sersic" opacity="0"></g>
-          <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
-            <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">WCS TARGET FIELD</text>
-            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">Folder: RD={RA},{DEC}</text>
-            <text x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)">I_image + I_weight + I_psf</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">SDSS 0.396&Prime;/px scale</text>
-          </g>
-          <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="90" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
-            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">NEIGHBOR CONTAMINATION</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Unmasked stars skew outer</text>
-            <text x="14" y="59" font-size="11" fill="#f4f2ec" font-family="var(--mono)">sky, n, and R_e fits</text>
-            <text x="14" y="78" font-size="10" fill="#fca5a5" font-family="var(--mono)">Manual masks don&rsquo;t scale</text>
-          </g>
-          <g id="wcs-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.55)"/>
-            <text x="14" y="22" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">WCS TARGET ISOLATION</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">skycoord_to_pixel(RA, Dec)</text>
-            <text x="14" y="59" font-size="11" fill="#4ade80" font-family="var(--mono)">Target kept &middot; neighbors</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">masked in S2.SEGM.fits</text>
+          <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
+            <rect id="hud-box" width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.48)"/>
+            <text id="hud-t" x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600"></text>
+            <text id="hud-1" x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)"></text>
+            <text id="hud-2" x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)"></text>
+            <text id="hud-3" x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)"></text>
           </g>
         </svg>
         <div id="ro" aria-live="polite"></div>
@@ -499,74 +487,99 @@ const NEIGHBORS = [
   [230, 185, 14], [360, 470, 20], [115, 330, 15], [475, 325, 19]
 ];
 
+const HUD_META = {
+  question: ['#7dd3fc', '1 · WCS TARGET FIELD', 'Folder: RD={RA},{DEC}', 'I_image + I_weight + I_psf', 'SDSS 0.396″/px scale'],
+  baseline: ['#f87171', '2 · NEIGHBOR BIAS', 'Unmasked stars skew outer', 'sky, n, and R_e fits', 'Manual masks don’t scale'],
+  wcs:      ['#d4953a', '3 · WCS TARGET LOCK', 'skycoord_to_pixel(RA, Dec)', 'Isolates target in S1.SEG', 'Writes gal-prop.fits'],
+  mask:     ['#4ade80', '4 · NEIGHBOR-SAFE MASK', 'Removes target ID from S1', 'S2.SEGM blocks neighbors', 'Target wings 100% clear'],
+  feedme:   ['#fbbf24', '5 · PARAMETER INJECTION', 'Reads X,Y · b/a · PA', 'Wires I_psf & I_weight', 'Updates galfit.feedme'],
+  fit:      ['#7dd3fc', '6 · DOUBLE-PASS GALFIT', 'Pass 1: galfit galfit.feedme', 'Pass 2: galfit -o3 galfit.01', 'Writes 3D imgblock.fits'],
+  batch:    ['#d4953a', '7 · CLI & BATCH MODE', 'Single: --ra --dec', 'Batch: --batch (all RD=*)', 'Offline pytest verified'],
+  output:   ['#4ade80', '8 · 10 ARTIFACTS LOGGED', '2 QC PNGs + 5 FITS + cube', 'Parses n, R_e, μ_e, χ²_ν', 'Saves galfit_params.txt'],
+  explore:  ['#d4953a', '9 · SÉRSIC 1C EXPLORER', 'Adjust index n (0.5–6.0)', 'Adjust R_e (2″–24″)', '0.396″/px SDSS scale']
+};
+
 function drawStage() {
   const m = S.mode, fg = $('#ag-field'), sg = $('#ag-sersic');
-  $('#scene-hud').setAttribute('opacity', m == 'question' ? '1' : '0');
-  $('#baseline-hud').setAttribute('opacity', m == 'baseline' ? '1' : '0');
-  $('#wcs-hud').setAttribute('opacity', m == 'wcs' ? '1' : '0');
+  const [col, t, l1, l2, l3] = HUD_META[m];
+  $('#hud-box').setAttribute('stroke', col);
+  $('#hud-t').setAttribute('fill', col); $('#hud-t').textContent = t;
+  $('#hud-1').textContent = l1; $('#hud-2').textContent = l2; $('#hud-3').textContent = l3;
+
   fg.innerHTML = ''; sg.innerHTML = '';
 
   if (m == 'explore') {
     sg.setAttribute('opacity', '1'); fg.setAttribute('opacity', '0');
-    sg.append(mk('rect', { x: 46, y: 120, width: 508, height: 396, rx: 10, fill: 'rgba(11,11,14,.6)', stroke: 'var(--line)' }));
-    sg.appendChild(mk('text', { x: 66, y: 148, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = `1C SÉRSIC PROFILE: n = ${S.n.toFixed(1)}, R_e = ${S.re.toFixed(1)}″`;
+    sg.append(mk('rect', { x: 46, y: 128, width: 508, height: 390, rx: 10, fill: 'rgba(11,11,14,.6)', stroke: 'var(--line)' }));
+    sg.appendChild(mk('text', { x: 66, y: 156, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = `1C SÉRSIC PROFILE: n = ${S.n.toFixed(1)}, R_e = ${S.re.toFixed(1)}″`;
     const bn = 1.9992 * S.n - 0.3271;
     const pts = [];
     for (let i = 0; i <= 40; i++) {
       const r = i * 0.75, x = 66 + (r / 30) * 468;
       const dmu = 1.0857 * bn * (Math.pow(Math.max(0.02, r / S.re), 1 / S.n) - 1);
-      const y = Math.min(480, Math.max(170, 235 + dmu * 26));
+      const y = Math.min(480, Math.max(175, 235 + dmu * 26));
       pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
     }
     const xRe = 66 + (S.re / 30) * 468;
-    sg.append(mk('line', { x1: xRe, y1: 168, x2: xRe, y2: 482, stroke: 'var(--box)', 'stroke-dasharray': '4 3', 'stroke-width': 1.8 }));
-    sg.appendChild(mk('text', { x: xRe + 6, y: 186, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `R_e = ${S.re.toFixed(1)}″`;
+    sg.append(mk('line', { x1: xRe, y1: 174, x2: xRe, y2: 482, stroke: 'var(--box)', 'stroke-dasharray': '4 3', 'stroke-width': 1.8 }));
+    sg.appendChild(mk('text', { x: xRe + 6, y: 192, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `R_e = ${S.re.toFixed(1)}″`;
     sg.append(mk('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--act)', 'stroke-width': 3 }));
     sg.appendChild(mk('text', { x: 66, y: 500, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0″ (center)                           Radius (arcsec)                           30″';
   } else if (m == 'fit' || m == 'output') {
     fg.setAttribute('opacity', '1'); sg.setAttribute('opacity', '0');
     const panels = [['MAIN', 'url(#galCore)', '#7dd3fc'], ['MODEL (1C)', 'url(#galCore)', '#d4953a'], ['RESIDUAL', 'none', '#4ade80']];
     panels.forEach((p, idx) => {
-      const px = 42 + idx * 176, py = 185;
-      fg.append(mk('rect', { x: px, y: py, width: 164, height: 240, rx: 8, fill: 'rgba(11,11,14,.8)', stroke: 'var(--line)' }));
+      const px = 42 + idx * 176, py = m == 'output' ? 148 : 195;
+      fg.append(mk('rect', { x: px, y: py, width: 164, height: 225, rx: 8, fill: 'rgba(11,11,14,.8)', stroke: 'var(--line)' }));
       fg.appendChild(mk('text', { x: px + 82, y: py + 24, 'text-anchor': 'middle', fill: p[2], 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = p[0];
       if (idx < 2) {
-        fg.append(mk('ellipse', { cx: px + 82, cy: py + 132, rx: 56, ry: 34, transform: `rotate(-25 ${px + 82} ${py + 132})`, fill: p[1] }));
+        fg.append(mk('ellipse', { cx: px + 82, cy: py + 124, rx: 56, ry: 34, transform: `rotate(-25 ${px + 82} ${py + 124})`, fill: p[1] }));
       } else {
         for (let k = 0; k < 28; k++) {
-          const rx = px + 20 + ((k * 37) % 124), ry = py + 45 + ((k * 53) % 175);
+          const rx = px + 20 + ((k * 37) % 124), ry = py + 45 + ((k * 53) % 160);
           fg.append(mk('circle', { cx: rx, cy: ry, r: 1.6, fill: 'rgba(255,255,255,.35)' }));
         }
-        fg.appendChild(mk('text', { x: px + 82, y: py + 220, 'text-anchor': 'middle', fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Clean noise floor';
+        fg.appendChild(mk('text', { x: px + 82, y: py + 208, 'text-anchor': 'middle', fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Clean noise floor';
       }
+    });
+    if (m == 'output') {
+      fg.append(mk('rect', { x: 42, y: 394, width: 516, height: 112, rx: 8, fill: 'rgba(11,11,14,.9)', stroke: 'rgba(74,222,128,.4)' }));
+      fg.appendChild(mk('text', { x: 60, y: 420, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = 'galfit_params.txt · 10 OUTPUTS WRITTEN';
+      fg.appendChild(mk('text', { x: 60, y: 446, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'RD=133.256,32.189  Re=2.834″  n=2.666  χ²_ν=0.498';
+      fg.appendChild(mk('text', { x: 60, y: 472, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'S1/S2/S3.fits · gal-prop.fits · imgblock.fits · 2 PNGs';
+    }
+  } else if (m == 'batch') {
+    fg.setAttribute('opacity', '1'); sg.setAttribute('opacity', '0');
+    const dirs = ['RD=133.2,32.1', 'RD=189.2,12.3', 'RD=214.8,41.6', 'RD=162.4,08.9', 'RD=195.1,27.4', 'RD=148.7,19.2'];
+    dirs.forEach((d, idx) => {
+      const x = 56 + (idx % 2) * 252, y = 148 + Math.floor(idx / 2) * 116;
+      fg.append(mk('rect', { x, y, width: 232, height: 96, rx: 8, fill: 'rgba(11,11,14,.85)', stroke: idx < 5 ? 'var(--act)' : 'var(--box)' }));
+      fg.appendChild(mk('text', { x: x + 16, y: y + 28, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = d;
+      fg.appendChild(mk('text', { x: x + 16, y: y + 52, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'SExtractor → GALFIT -o3';
+      fg.appendChild(mk('text', { x: x + 16, y: y + 74, fill: idx < 5 ? 'var(--act)' : 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = idx < 5 ? '✓ 10 files logged' : '⟳ Batch running';
     });
   } else {
     fg.setAttribute('opacity', '1'); sg.setAttribute('opacity', '0');
-    const maskAmt = ['feedme', 'batch'].includes(m) ? 1 : m == 'mask' ? S.mask : 0;
-    // Target galaxy at (285, 345)
+    const maskAmt = m == 'feedme' ? 1 : m == 'mask' ? S.mask : 0;
     fg.append(mk('ellipse', { cx: 285, cy: 345, rx: 92, ry: 54, transform: 'rotate(-24 285 345)', fill: 'url(#galCore)' }));
-    if (m == 'wcs' || m == 'mask' || m == 'feedme' || m == 'batch') {
-      fg.append(mk('ellipse', { cx: 285, cy: 345, rx: 96, ry: 58, transform: 'rotate(-24 285 345)', fill: 'none', stroke: 'var(--act)', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+    if (['wcs', 'mask', 'feedme'].includes(m)) {
+      fg.append(mk('ellipse', { cx: 285, cy: 345, rx: 96, ry: 58, transform: 'rotate(-24 285 345)', fill: 'none', stroke: m == 'feedme' ? 'var(--box)' : 'var(--act)', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
     }
     if (m == 'wcs') {
-      fg.append(mk('line', { x1: 265, y1: 345, x2: 305, y2: 345, stroke: '#7dd3fc', 'stroke-width': 1.8 }));
-      fg.append(mk('line', { x1: 285, y1: 325, x2: 285, y2: 365, stroke: '#7dd3fc', 'stroke-width': 1.8 }));
+      fg.append(mk('line', { x1: 265, y1: 345, x2: 305, y2: 345, stroke: '#7dd3fc', 'stroke-width': 2 }));
+      fg.append(mk('line', { x1: 285, y1: 325, x2: 285, y2: 365, stroke: '#7dd3fc', 'stroke-width': 2 }));
+    }
+    if (m == 'feedme') {
+      fg.append(mk('line', { x1: 285, y1: 345, x2: 370, y2: 305, stroke: 'var(--box)', 'stroke-width': 2 }));
+      fg.append(mk('line', { x1: 285, y1: 345, x2: 255, y2: 295, stroke: 'var(--water)', 'stroke-width': 1.8 }));
+      fg.appendChild(mk('text', { x: 376, y: 302, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'PA, b/a';
+      fg.appendChild(mk('text', { x: 205, y: 288, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'X, Y';
     }
     NEIGHBORS.forEach(([nx, ny, nr]) => {
       fg.append(mk('circle', { cx: nx, cy: ny, r: nr, fill: 'rgba(125,211,252,.55)', opacity: (1 - 0.88 * maskAmt).toFixed(2) }));
-      if (m == 'baseline') {
-        fg.append(mk('circle', { cx: nx, cy: ny, r: nr + 7, fill: 'none', stroke: 'var(--dry)', 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }));
-      }
-      if (maskAmt > 0.05) {
-        fg.append(mk('circle', { cx: nx, cy: ny, r: nr + 4, fill: 'rgba(11,11,14,.86)', stroke: 'var(--box)', 'stroke-width': 1.5, opacity: maskAmt.toFixed(2) }));
-      }
+      if (m == 'baseline') fg.append(mk('circle', { cx: nx, cy: ny, r: nr + 7, fill: 'none', stroke: 'var(--dry)', 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }));
+      if (maskAmt > 0.05) fg.append(mk('circle', { cx: nx, cy: ny, r: nr + 4, fill: 'rgba(11,11,14,.86)', stroke: 'var(--box)', 'stroke-width': 1.5, opacity: maskAmt.toFixed(2) }));
     });
-    if (m == 'feedme') {
-      fg.append(mk('rect', { x: 46, y: 120, width: 250, height: 86, rx: 8, fill: 'rgba(11,11,14,.92)', stroke: 'var(--box)' }));
-      fg.appendChild(mk('text', { x: 60, y: 144, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'galfit.feedme INJECTED';
-      fg.appendChild(mk('text', { x: 60, y: 164, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'X,Y · b/a · PA · I_psf.fits';
-      fg.appendChild(mk('text', { x: 60, y: 184, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Mask: S2.SEGM.fits';
-    }
   }
 
   const ro = $('#ro');
@@ -608,8 +621,16 @@ function jumpChapter(idx, doScroll) {
 $('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
 $('#btn-next').onclick = () => {
   if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
-  else $('#gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  else window.scrollTo({ top: $('#gallery-s').offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
 };
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  window.scrollTo({ top: el.offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
+}));
 
 $('#gal').innerHTML = P.charts.map(c => {
   let b = '';

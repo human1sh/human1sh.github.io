@@ -23,7 +23,8 @@ body::before{
   background:linear-gradient(180deg,rgba(11,11,14,.28) 0%,rgba(11,11,14,.42) 45%,rgba(11,11,14,.50) 100%),url('../../images/projects/covers/cover-uvit-psf.jpg') center/cover no-repeat;
   filter:brightness(1.28) saturate(1.14);
 }
-header.hero,main,section.block,footer.cta{position:relative;z-index:1}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
 h1{font-size:clamp(2.6rem,6.5vw,4.8rem);letter-spacing:-.03em}
 h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
@@ -72,7 +73,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 body:not(.tech) .te,body.tech .pl{display:none}
 
 .story-shell{position:relative}
-.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
+.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
 .stage{height:100%;min-height:0;display:flex;flex-direction:column;touch-action:pan-y;position:relative;background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 42px rgba(0,0,0,.42)}
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 .deck{height:100%;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--box);border-radius:12px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -88,7 +89,7 @@ body:not(.tech) .te,body.tech .pl{display:none}
 .deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
 .sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
 .sentinel{height:68vh;scroll-snap-align:start}
-.sentinel:last-child{height:calc(100vh - 80px)}
+.sentinel:last-child{height:100vh}
 #ro{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;padding:.62rem .95rem;font-family:var(--mono);font-size:.88rem;line-height:1.4;color:var(--ink);backdrop-filter:blur(8px)}
 header.hero,section.block,footer.cta{scroll-snap-align:start}
 .step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
@@ -232,26 +233,12 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           <rect width="600" height="600" fill="url(#g)"/>
           <g id="uv-field"></g>
           <g id="uv-plot" opacity="0"></g>
-          <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
-            <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">UVIT FIELD &middot; 14&prime; FOV</text>
-            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">FUV / NUV FITS frames</text>
-            <text x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)">Default cutout: 81 &times; 81 px</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">Goal: UV&ndash;DECaLS matching</text>
-          </g>
-          <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="88" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
-            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">SINGLE-GAUSSIAN FAILS</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Misses r &gt; 6&Prime; UV halo tail</text>
-            <text x="14" y="60" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Biases UV&ndash;optical colors</text>
-            <text x="14" y="78" font-size="10" fill="#fca5a5" font-family="var(--mono)">Needs Moffat + Exponential</text>
-          </g>
-          <g id="gaia-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.55)"/>
-            <text x="14" y="22" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">GAIA DR3 CROSS-MATCH</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">astroquery.gaia 14&prime; cone</text>
-            <text x="14" y="59" font-size="11" fill="#4ade80" font-family="var(--mono)">IRAFStarFinder (&lt;2000 px)</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">Rejects saturated/blended</text>
+          <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
+            <rect id="hud-box" width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.48)"/>
+            <text id="hud-t" x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600"></text>
+            <text id="hud-1" x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)"></text>
+            <text id="hud-2" x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)"></text>
+            <text id="hud-3" x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)"></text>
           </g>
         </svg>
         <div id="ro" aria-live="polite"></div>
@@ -491,30 +478,46 @@ function syncStagePill(chIdx) {
 
 const STARS = [[140,210,7],[260,310,10],[430,270,8],[185,435,9],[345,455,7],[480,410,6],[105,340,6],[315,180,8],[225,245,6],[390,355,9]];
 
+const HUD_META = {
+  question:  ['#7dd3fc', '1 · UVIT 14′ FOV', 'FUV / NUV FITS frames', 'Default cutout: 81 × 81 px', 'Goal: UV–DECaLS matching'],
+  baseline:  ['#f87171', '2 · GAUSSIAN FAILS', 'Misses r > 6″ UV halo tail', 'Biases UV–optical colors', 'Needs Moffat + Exponential'],
+  gaia:      ['#d4953a', '3 · GAIA DR3 MATCH', 'astroquery.gaia 14′ cone', 'IRAFStarFinder (<2000 px)', 'Rejects saturated/blended'],
+  fit2stage: ['#4ade80', '4 · 2-STAGE FIT', 'Stage 1: r > 6″ exp tail', 'Stage 2: Moffat + Exp core', 'Stabilizes 6 parameters'],
+  filter:    ['#7dd3fc', '5 · AUTO BAND DETECT', 'FUV: F148W/F154W/F169M', 'NUV: N242W/N263M', 'Native WCSAxes (no aplpy)'],
+  review:    ['#fbbf24', '6 · 2-PANEL REVIEW', 'Log-flux + thumbnail inset', 'Fractional residual curve', 'Keep Candidate #i? [y/N]'],
+  batch:     ['#d4953a', '7 · HEADLESS BATCH', '--non-interactive flag', '--auto-accept mode', 'Offline pytest verified'],
+  output:    ['#4ade80', '8 · 3 PSF ARTIFACTS', 'Star_i-PSF-FIT.fits', 'Star_i-PSF-PAR.fits (6 val)', 'Star_i-PSF-1DP.png'],
+  explore:   ['#d4953a', '9 · PSF EXPLORER', 'Adjust Moffat slope β', 'Adjust tail scale h₀', 'Live core FWHM readout']
+};
+
 function drawStage() {
   const m = S.mode, fg = $('#uv-field'), pg = $('#uv-plot');
-  $('#scene-hud').setAttribute('opacity', m == 'question' ? '1' : '0');
-  $('#baseline-hud').setAttribute('opacity', m == 'baseline' ? '1' : '0');
-  $('#gaia-hud').setAttribute('opacity', m == 'gaia' ? '1' : '0');
+  const [col, t, l1, l2, l3] = HUD_META[m];
+  $('#hud-box').setAttribute('stroke', col);
+  $('#hud-t').setAttribute('fill', col); $('#hud-t').textContent = t;
+  $('#hud-1').textContent = l1; $('#hud-2').textContent = l2; $('#hud-3').textContent = l3;
+
   fg.innerHTML = ''; pg.innerHTML = '';
 
   if (['fit2stage', 'review', 'explore'].includes(m)) {
     pg.setAttribute('opacity', '1'); fg.setAttribute('opacity', '0');
-    pg.append(mk('rect', { x: 46, y: 118, width: 508, height: 398, rx: 10, fill: 'rgba(11,11,14,.6)', stroke: 'var(--line)' }));
-    pg.appendChild(mk('text', { x: 66, y: 146, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'review' ? 'STAR_i-PSF-1DP.png (LOG FLUX + RESIDUAL)' : `1D RADIAL PSF PROFILE (β = ${S.beta.toFixed(1)}, h₀ = ${S.h0.toFixed(1)}″)`;
+    const plotH = m == 'review' ? 275 : 390;
+    pg.append(mk('rect', { x: 46, y: 122, width: 508, height: plotH, rx: 10, fill: 'rgba(11,11,14,.6)', stroke: 'var(--line)' }));
+    pg.appendChild(mk('text', { x: 66, y: 148, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'review' ? 'STAR_0-PSF-1DP.png · TOP: LOG FLUX' : `1D RADIAL PSF PROFILE (β = ${S.beta.toFixed(1)}, h₀ = ${S.h0.toFixed(1)}″)`;
     const x6 = 66 + (6 / 15) * 468;
-    pg.append(mk('rect', { x: x6, y: 164, width: 66 + 468 - x6, height: 280, fill: 'rgba(212,149,58,.08)', stroke: 'rgba(212,149,58,.25)', 'stroke-dasharray': '4 3' }));
+    pg.append(mk('rect', { x: x6, y: 164, width: 66 + 468 - x6, height: plotH - 72, fill: 'rgba(212,149,58,.08)', stroke: 'rgba(212,149,58,.25)', 'stroke-dasharray': '4 3' }));
     pg.appendChild(mk('text', { x: x6 + 8, y: 184, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'r > 6″ Exponential wing';
 
     const alpha = 1.4, wFit = m == 'fit2stage' ? S.fit : 1;
     const tot = [], mof = [], exp = [];
+    const scaleY = m == 'review' ? 48 : 68;
     for (let i = 0; i <= 38; i++) {
       const r = i * 0.4, x = 66 + (r / 15.2) * 468;
       const im = Math.pow(1 + (r / alpha) * (r / alpha), -S.beta);
       const ie = 0.08 * Math.exp(-r / S.h0);
-      const yM = Math.min(436, 175 - Math.log10(Math.max(1e-4, im)) * 68);
-      const yE = Math.min(436, 175 - Math.log10(Math.max(1e-4, ie)) * 68);
-      const yT = Math.min(436, 175 - Math.log10(Math.max(1e-4, im + ie * wFit)) * 68);
+      const yM = Math.min(122 + plotH - 38, 175 - Math.log10(Math.max(1e-4, im)) * scaleY);
+      const yE = Math.min(122 + plotH - 38, 175 - Math.log10(Math.max(1e-4, ie)) * scaleY);
+      const yT = Math.min(122 + plotH - 38, 175 - Math.log10(Math.max(1e-4, im + ie * wFit)) * scaleY);
       mof.push(`${x.toFixed(1)},${yM.toFixed(1)}`);
       exp.push(`${x.toFixed(1)},${yE.toFixed(1)}`);
       tot.push(`${x.toFixed(1)},${yT.toFixed(1)}`);
@@ -523,27 +526,52 @@ function drawStage() {
     pg.append(mk('polyline', { points: mof.join(' '), fill: 'none', stroke: 'var(--water)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', opacity: .8 }));
     pg.append(mk('polyline', { points: exp.join(' '), fill: 'none', stroke: 'var(--par)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', opacity: (0.25 + 0.75 * wFit).toFixed(2) }));
     pg.append(mk('polyline', { points: tot.join(' '), fill: 'none', stroke: 'var(--act)', 'stroke-width': 3 }));
-    pg.appendChild(mk('text', { x: 66, y: 468, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0″ (core)                    6″ wing boundary                    15″';
-    pg.appendChild(mk('text', { x: 66, y: 492, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '― Total model   -- Moffat core   -- Exp tail   ● Data';
+
+    if (m == 'review') {
+      pg.append(mk('rect', { x: 46, y: 408, width: 508, height: 108, rx: 10, fill: 'rgba(11,11,14,.75)', stroke: 'var(--line)' }));
+      pg.appendChild(mk('text', { x: 66, y: 430, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'BOTTOM: FRACTIONAL RESIDUAL (Data − Model) / Data';
+      pg.append(mk('line', { x1: 66, y1: 468, x2: 534, y2: 468, stroke: 'rgba(255,255,255,.25)', 'stroke-dasharray': '3 3' }));
+      const rPts = [];
+      for (let i = 0; i <= 24; i++) {
+        const x = 66 + (i / 24) * 468, dy = Math.sin(i * 0.7) * 14 * Math.exp(-i / 18);
+        rPts.push(`${x.toFixed(1)},${(468 + dy).toFixed(1)}`);
+      }
+      pg.append(mk('polyline', { points: rPts.join(' '), fill: 'none', stroke: 'var(--water)', 'stroke-width': 2.2 }));
+    } else {
+      pg.appendChild(mk('text', { x: 66, y: 472, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0″ (core)                    6″ wing boundary                    15″';
+      pg.appendChild(mk('text', { x: 66, y: 494, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '― Total model   -- Moffat core   -- Exp tail   ● Data';
+    }
+  } else if (m == 'filter') {
+    fg.setAttribute('opacity', '1'); pg.setAttribute('opacity', '0');
+    const bands = [['F148W (FUV)', '148 nm', '#7dd3fc'], ['F154W (FUV)', '154 nm', '#7dd3fc'], ['F169M (FUV)', '169 nm', '#7dd3fc'], ['N242W (NUV)', '242 nm', '#d4953a'], ['N263M (NUV)', '263 nm', '#d4953a']];
+    bands.forEach((b, i) => {
+      const y = 140 + i * 74;
+      fg.append(mk('rect', { x: 56, y, width: 488, height: 58, rx: 8, fill: 'rgba(11,11,14,.82)', stroke: 'var(--line)' }));
+      fg.append(mk('rect', { x: 56, y, width: 10, height: 58, rx: 3, fill: b[2] }));
+      fg.appendChild(mk('text', { x: 82, y: y + 26, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = b[0];
+      fg.appendChild(mk('text', { x: 82, y: y + 46, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `Auto-parsed from FITS header · λ_eff ${b[1]}`;
+      fg.appendChild(mk('text', { x: 524, y: y + 34, 'text-anchor': 'end', fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = 'WCSAxes OK';
+    });
+  } else if (m == 'batch' || m == 'output') {
+    fg.setAttribute('opacity', '1'); pg.setAttribute('opacity', '0');
+    const items = m == 'batch'
+      ? [['F148W_RD=217.5,63.8', '✓ 81×81 · --auto-accept'], ['N242W_RD=217.5,63.8', '✓ 101×101 · --auto-accept'], ['F154W_RD=189.2,12.3', '✓ 81×81 · pytest verified'], ['N263M_RD=133.2,32.1', '✓ 81×81 · saved to output/']]
+      : [['Star_0-PSF-FIT.fits', '81×81 calibrated FITS cutout'], ['Star_0-PSF-PAR.fits', 'I_m0, α, β, I_e0, h₀, FWHM table'], ['Star_0-PSF-1DP.png', '2-panel log-flux + residual plot']];
+    items.forEach((it, i) => {
+      const y = 148 + i * (m == 'batch' ? 88 : 118);
+      fg.append(mk('rect', { x: 56, y, width: 488, height: m == 'batch' ? 72 : 96, rx: 10, fill: 'rgba(11,11,14,.85)', stroke: i === 1 ? 'var(--box)' : 'var(--act)' }));
+      fg.appendChild(mk('text', { x: 78, y: y + 32, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = it[0];
+      fg.appendChild(mk('text', { x: 78, y: y + 56, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = it[1];
+    });
   } else {
     fg.setAttribute('opacity', '1'); pg.setAttribute('opacity', '0');
-    fg.append(mk('circle', { cx: 280, cy: 345, r: 195, fill: 'none', stroke: 'rgba(125,211,252,.25)', 'stroke-dasharray': '6 4', 'stroke-width': 1.5 }));
+    fg.append(mk('circle', { cx: 280, cy: 345, r: 185, fill: 'none', stroke: 'rgba(125,211,252,.25)', 'stroke-dasharray': '6 4', 'stroke-width': 1.5 }));
     STARS.forEach(([sx, sy, sr], idx) => {
       fg.append(mk('circle', { cx: sx, cy: sy, r: sr * 2.2, fill: 'rgba(125,211,252,.14)' }));
       fg.append(mk('circle', { cx: sx, cy: sy, r: sr * 0.65, fill: '#f4f2ec' }));
-      if (m == 'baseline') {
-        fg.append(mk('circle', { cx: sx, cy: sy, r: sr * 1.1, fill: 'none', stroke: 'var(--dry)', 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }));
-      }
-      if (['gaia', 'filter', 'batch', 'output'].includes(m)) {
-        fg.append(mk('circle', { cx: sx, cy: sy, r: sr * 1.8, fill: 'none', stroke: idx < 7 ? 'var(--act)' : 'var(--box)', 'stroke-width': 1.6 }));
-      }
+      if (m == 'baseline') fg.append(mk('circle', { cx: sx, cy: sy, r: sr * 1.1, fill: 'none', stroke: 'var(--dry)', 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }));
+      if (m == 'gaia') fg.append(mk('circle', { cx: sx, cy: sy, r: sr * 1.8, fill: 'none', stroke: idx < 7 ? 'var(--act)' : 'var(--box)', 'stroke-width': 1.6 }));
     });
-    if (m == 'filter' || m == 'batch' || m == 'output') {
-      fg.append(mk('rect', { x: 46, y: 120, width: 256, height: 84, rx: 8, fill: 'rgba(11,11,14,.92)', stroke: 'var(--box)' }));
-      fg.appendChild(mk('text', { x: 60, y: 144, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = m == 'filter' ? 'AUTO FILTER: F148W / N242W' : m == 'batch' ? '--non-interactive --auto-accept' : 'SAVED 3 PSF ARTIFACTS';
-      fg.appendChild(mk('text', { x: 60, y: 164, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = m == 'output' ? 'Star_i-PSF-FIT.fits + PAR.fits' : 'WCSAxes field overlay';
-      fg.appendChild(mk('text', { x: 60, y: 184, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = m == 'output' ? 'Star_i-PSF-1DP.png' : 'Zero aplpy legacy dependency';
-    }
   }
 
   const ro = $('#ro');
@@ -587,8 +615,16 @@ function jumpChapter(idx, doScroll) {
 $('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
 $('#btn-next').onclick = () => {
   if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
-  else $('#gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  else window.scrollTo({ top: $('#gallery-s').offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
 };
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  window.scrollTo({ top: el.offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
+}));
 
 $('#gal').innerHTML = P.charts.map(c => {
   let b = '';

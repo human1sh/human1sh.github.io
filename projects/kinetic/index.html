@@ -36,7 +36,8 @@ body::before{
     url('../../images/projects/covers/cover-kinetic.jpg') center/cover no-repeat;
   filter:brightness(1.28) saturate(1.14);
 }
-header.hero,main,section.block,footer.cta{position:relative;z-index:1}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
 h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
 h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
@@ -124,7 +125,7 @@ body:not(.tech) .te,body.tech .pl{display:none}
 
 .story-shell{position:relative}
 .story-pin{
-  position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:5;
+  position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:2;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px;
 }
 .stage{
@@ -156,7 +157,7 @@ body:not(.tech) .te,body.tech .pl{display:none}
 .deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
 .sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
 .sentinel{height:68vh;scroll-snap-align:start}
-.sentinel:last-child{height:calc(100vh - 80px)}
+.sentinel:last-child{height:100vh}
 #ro{
   position:absolute;left:12px;right:12px;bottom:12px;z-index:3;
   background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;
@@ -365,26 +366,12 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           <g id="k-galaxy" transform="translate(300,360)"></g>
           <g id="k-split" opacity="0"></g>
           <g id="k-profile" opacity="0"></g>
-          <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
-            <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">GALEX FUV + SDSS r</text>
-            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">FUV: 4.2&Prime; PSF (27&times;27 px)</text>
-            <text x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)">SDSS r: 1.3&Prime; PSF (100&times;100)</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">3.2&times; resolution gap</text>
-          </g>
-          <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="94" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
-            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">BASELINE FAILURE MODES</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Bicubic: 22.88% outskirt FE</text>
-            <text x="14" y="60" font-size="11" fill="#f4f2ec" font-family="var(--mono)">RL 15:   6.33% outskirt FE</text>
-            <text x="14" y="79" font-size="10" fill="#fca5a5" font-family="var(--mono)">PSF wings smear 4&Prime;&ndash;16&Prime; light</text>
-          </g>
-          <g id="leak-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(251,191,36,.55)"/>
-            <text x="14" y="22" font-size="10.5" fill="#fbbf24" font-family="var(--mono)" font-weight="600">OPTICAL-ONLY HAZARD</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">SDSS-only R_e err: 8.28%</text>
-            <text x="14" y="59" font-size="11" fill="#4ade80" font-family="var(--mono)">+NUV gate R_e err: 4.96%</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">Blocks dead red bulges</text>
+          <g id="stage-hud" pointer-events="none" transform="translate(342,14)">
+            <rect id="hud-box" width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.48)"/>
+            <text id="hud-t" x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600"></text>
+            <text id="hud-1" x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)"></text>
+            <text id="hud-2" x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)"></text>
+            <text id="hud-3" x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)"></text>
           </g>
         </svg>
         <div class="qa-overlay" id="qa-overlay" aria-live="polite">
@@ -645,13 +632,27 @@ function syncStagePill(chIdx) {
   $$('.pipe-pill').forEach(p => p.classList.toggle('on', +p.dataset.ch === active));
 }
 
+const HUD_META = {
+  question: ['#7dd3fc', '1 · GALEX FUV + SDSS r', 'FUV: 4.2″ PSF (27×27 px)', 'SDSS r: 1.3″ PSF (100×100)', '3.2× resolution gap'],
+  baseline: ['#f87171', '2 · BASELINE FAILURES', 'Bicubic: 22.88% outskirt FE', 'RL 15:   6.33% outskirt FE', 'Wings smear 4″–16″ light'],
+  leak:     ['#fbbf24', '3 · OPTICAL-GUIDE TRAP', 'SDSS-only R_e err: 8.28%', '+NUV gate R_e err: 4.96%', 'Blocks dead red bulges'],
+  unroll:   ['#d4953a', '4 · 12-STEP RL + SPADE', 'Moffat 31×31 forward PSF', 'Poisson KL + flux lock', 'Global FE < 1.16%'],
+  split:    ['#7dd3fc', '5 · MASS-STRATIFIED SPLIT', '145 train / 24 val / 24 test', 'Wald 4× synthetic GT', 'D4-safe augmentation'],
+  done:     ['#4ade80', '6 · TRI-BAND RESULT', 'Global FE: 0.366% (24/24)', 'Outskirt FE: 4.866%', 'Wald PSNR: 36.17 dB'],
+  qa:       ['#4ade80', '7 · ONNX CPU DRIFT GATE', 'FP32: 159.1 ms (0.0000%)', 'INT8: 141.8 ms (0.0001%)', '3.27× smaller · 1.53 MB'],
+  uq:       ['#7dd3fc', '8 · D4 EQUIVARIANCE UQ', '8 dihedral symmetries', 'Mean ±1σ: 5.27% per pixel', 'Range: 2.47%–7.21%'],
+  explore:  ['#d4953a', '9 · METHOD EXPLORER', 'Compare all 5 methods', 'Slide 4″–16″ annulus', '24 unseen test galaxies']
+};
+
 function drawStage() {
   const m = S.mode, kg = $('#k-galaxy'), ks = $('#k-split'), kp = $('#k-profile');
-  const sHud = $('#scene-hud'), bHud = $('#baseline-hud'), lHud = $('#leak-hud'), qaEl = $('#qa-overlay');
-  sHud.setAttribute('opacity', m == 'question' ? '1' : '0');
-  bHud.setAttribute('opacity', m == 'baseline' ? '1' : '0');
-  lHud.setAttribute('opacity', m == 'leak' ? '1' : '0');
+  const qaEl = $('#qa-overlay');
   qaEl.classList.toggle('is-on', m == 'qa');
+
+  const [col, t, l1, l2, l3] = HUD_META[m];
+  $('#hud-box').setAttribute('stroke', col);
+  $('#hud-t').setAttribute('fill', col); $('#hud-t').textContent = t;
+  $('#hud-1').textContent = l1; $('#hud-2').textContent = l2; $('#hud-3').textContent = l3;
 
   kg.innerHTML = ''; ks.innerHTML = ''; kp.innerHTML = '';
   if (m == 'split') {
@@ -661,58 +662,62 @@ function drawStage() {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       if (idx >= 193) break;
       const fill = idx < 145 ? 'var(--water)' : idx < 169 ? 'var(--par)' : 'var(--act)';
-      ks.append(mk('rect', { x: 58 + c * (bw + 2), y: 120 + r * 28, width: bw - 4, height: 22, rx: 3, fill, opacity: .72 }));
+      ks.append(mk('rect', { x: 58 + c * (bw + 2), y: 128 + r * 27, width: bw - 4, height: 21, rx: 3, fill, opacity: .72 }));
       idx++;
     }
-    ks.appendChild(mk('text', { x: 58, y: 102, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = '193 galaxies · mass-stratified: 145 train (cyan) / 24 val (gold) / 24 test (green)';
-  } else if (m == 'uq' || m == 'explore') {
+    ks.appendChild(mk('text', { x: 58, y: 112, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = '193 galaxies · 145 train (cyan) / 24 val (gold) / 24 test (green)';
+  } else if (m == 'uq' || m == 'explore' || m == 'done') {
     kp.setAttribute('opacity', '1'); kg.setAttribute('opacity', '0'); ks.setAttribute('opacity', '0');
-    const met = METHODS[S.mth];
+    const met = METHODS[m == 'done' ? 'tri' : S.mth];
     kp.append(mk('rect', { x: 46, y: 128, width: 508, height: 390, rx: 10, fill: 'rgba(11,11,14,.6)', stroke: 'var(--line)' }));
-    kp.appendChild(mk('text', { x: 66, y: 156, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'uq' ? 'D4 EQUIVARIANCE RADIAL PROFILE (±1σ = 5.27%)' : `${met.name.toUpperCase()} RADIAL SURFACE BRIGHTNESS`;
-    // Outskirt band highlight 4"-16"
+    kp.appendChild(mk('text', { x: 66, y: 156, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'uq' ? 'D4 EQUIVARIANCE RADIAL PROFILE (±1σ = 5.27%)' : m == 'done' ? 'BICUBIC vs RL vs TRI-BAND RADIAL RECOVERY' : `${met.name.toUpperCase()} RADIAL SURFACE BRIGHTNESS`;
     const x4 = 66 + (4 / 18) * 468, x16 = 66 + (16 / 18) * 468, xAp = 66 + (S.ap / 18) * 468;
     kp.append(mk('rect', { x: x4, y: 174, width: x16 - x4, height: 300, fill: 'rgba(212,149,58,.08)', stroke: 'rgba(212,149,58,.25)', 'stroke-dasharray': '4 3' }));
     if (m == 'explore') {
       kp.append(mk('line', { x1: xAp, y1: 174, x2: xAp, y2: 474, stroke: 'var(--box)', 'stroke-width': 2 }));
       kp.appendChild(mk('text', { x: xAp + 6, y: 192, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `r = ${S.ap}″`;
     }
-    const pts = [], hi = [], lo = [];
-    for (let i = 0; i <= 36; i++) {
-      const r = i * 0.5, x = 66 + (r / 18) * 468;
-      const baseY = 205 + 240 * (1 - Math.exp(-r / (4.2 + 2.4 * (1 - met.sharp))));
-      const ring = 22 * met.sharp * Math.exp(-Math.pow((r - 8.5) / 2.2, 2));
-      const y = baseY - ring;
-      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-      hi.push(`${x.toFixed(1)},${(y - 12).toFixed(1)}`);
-      lo.unshift(`${x.toFixed(1)},${(y + 12).toFixed(1)}`);
+    const drawCurve = (sharp, stroke, dash) => {
+      const pts = [], hi = [], lo = [];
+      for (let i = 0; i <= 36; i++) {
+        const r = i * 0.5, x = 66 + (r / 18) * 468;
+        const baseY = 205 + 240 * (1 - Math.exp(-r / (4.2 + 2.4 * (1 - sharp))));
+        const ring = 22 * sharp * Math.exp(-Math.pow((r - 8.5) / 2.2, 2));
+        const y = baseY - ring;
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        hi.push(`${x.toFixed(1)},${(y - 12).toFixed(1)}`);
+        lo.unshift(`${x.toFixed(1)},${(y + 12).toFixed(1)}`);
+      }
+      if (m == 'uq') kp.append(mk('polygon', { points: hi.concat(lo).join(' '), fill: 'rgba(125,211,252,.22)' }));
+      kp.append(mk('polyline', { points: pts.join(' '), fill: 'none', stroke, 'stroke-width': dash ? 2 : 3, 'stroke-dasharray': dash || 'none' }));
+    };
+    if (m == 'done') {
+      drawCurve(0.15, 'var(--dry)', '5 4');
+      drawCurve(0.72, 'var(--par)', '4 3');
+      drawCurve(1.0, 'var(--act)', null);
+    } else {
+      drawCurve(met.sharp, m == 'uq' ? 'var(--water)' : met.col, null);
     }
-    if (m == 'uq') kp.append(mk('polygon', { points: hi.concat(lo).join(' '), fill: 'rgba(125,211,252,.22)' }));
-    kp.append(mk('polyline', { points: pts.join(' '), fill: 'none', stroke: m == 'uq' ? 'var(--water)' : met.col, 'stroke-width': 3 }));
     kp.appendChild(mk('text', { x: 66, y: 496, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0″ (core)                              4″–16″ outskirt annulus                              18″';
   } else {
     kg.setAttribute('opacity', '1'); ks.setAttribute('opacity', '0'); kp.setAttribute('opacity', '0');
-    const sharp = m == 'done' ? 1 : m == 'unroll' ? S.u : 0;
-    // Outer UV halo
+    const sharp = m == 'unroll' ? S.u : m == 'qa' ? 1 : m == 'baseline' ? 0.15 : 0;
     kg.append(mk('circle', { cx: 0, cy: 0, r: 168, fill: 'url(#fuvBlur)', opacity: 0.9 - 0.35 * sharp }));
-    // Spiral / star-forming ring revealed as sharp increases
     [68, 114, 152].forEach((rad, i) => {
       kg.append(mk('circle', {
         cx: 0, cy: 0, r: rad, fill: 'none',
-        stroke: i === 1 ? 'var(--box)' : 'var(--water)',
+        stroke: m == 'baseline' ? 'var(--dry)' : i === 1 ? 'var(--box)' : 'var(--water)',
         'stroke-width': (1.4 + 2.2 * sharp).toFixed(1),
-        'stroke-dasharray': i === 2 ? '6 5' : 'none',
-        opacity: (0.18 + 0.72 * sharp).toFixed(2)
+        'stroke-dasharray': m == 'baseline' ? '4 4' : i === 2 ? '6 5' : 'none',
+        opacity: (0.2 + 0.7 * sharp).toFixed(2)
       }));
     });
-    // Optical red bulge trap in Ch. 3
     if (m == 'leak') {
       kg.append(mk('circle', { cx: 0, cy: 0, r: 58, fill: 'url(#redBulge)' }));
       kg.appendChild(mk('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'DEAD RED BULGE';
     } else {
       kg.append(mk('circle', { cx: 0, cy: 0, r: 18 - 6 * sharp, fill: '#f4f2ec', opacity: .88 }));
     }
-    // Coarse 27x27 pixel grid overlay on blurry stages
     if (sharp < 0.7) {
       const op = ((1 - sharp) * 0.22).toFixed(2);
       for (let k = -140; k <= 140; k += 28) {
@@ -720,7 +725,6 @@ function drawStage() {
         kg.append(mk('line', { x1: -140, y1: k, x2: 140, y2: k, stroke: `rgba(255,255,255,${op})` }));
       }
     }
-    // Radial aperture rings 4"-16"
     kg.append(mk('circle', { cx: 0, cy: 0, r: 50, fill: 'none', stroke: 'rgba(255,255,255,.25)', 'stroke-dasharray': '3 3' }));
     kg.append(mk('circle', { cx: 0, cy: 0, r: 162, fill: 'none', stroke: 'rgba(255,255,255,.25)', 'stroke-dasharray': '3 3' }));
     kg.appendChild(mk('text', { x: 0, y: 192, 'text-anchor': 'middle', fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `PSF sharpening: ${(sharp * 100).toFixed(0)}% · 4″–16″ outskirt annulus`;
@@ -767,8 +771,16 @@ function jumpChapter(idx, doScroll) {
 $('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
 $('#btn-next').onclick = () => {
   if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
-  else $('#gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  else window.scrollTo({ top: $('#gallery-s').offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
 };
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  window.scrollTo({ top: el.offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
+}));
 
 $('#gal').innerHTML = P.charts.map(c => {
   let b = '';
