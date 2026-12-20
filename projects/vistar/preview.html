@@ -20,23 +20,31 @@ HOW TO REUSE FOR ANOTHER PROJECT
 <style>
 :root{
   --bg:#0b0b0e;
-  --card:rgba(16,16,22,.94);
-  --ink:#f1efe9;
-  --mute:#9a98a1;
-  --line:rgba(255,255,255,.11);
+  --card:rgba(13,13,19,.88);
+  --ink:#f4f2ec;
+  --mute:#b2b0ba;
+  --line:rgba(255,255,255,.14);
   --water:#7dd3fc;
   --act:#4ade80;
   --par:#fbbf24;
   --dry:#f87171;
   --box:#d4953a;
-  --stage:#101016;
+  --stage:rgba(13,13,19,.86);
   --serif:"STIX Two Text",Georgia,serif;
   --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--bg);color:var(--ink)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,11,14,.28) 0%,rgba(11,11,14,.42) 45%,rgba(11,11,14,.50) 100%),
+    url('../../images/domains/tile-civil-optical.jpg') center/cover no-repeat;
+  filter:brightness(1.28) saturate(1.14);
+}
+header.hero,main,section.block,footer.cta{position:relative;z-index:1}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
 h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
 h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
@@ -76,24 +84,23 @@ header.hero{
   text-align:center;
 }
 header.hero::before{
-  content:"";position:absolute;inset:0;z-index:0;
-  background:
-    radial-gradient(ellipse at center,rgba(11,11,14,.58) 0%,rgba(11,11,14,.90) 72%,#0b0b0e 100%),
-    url('../../images/domains/tile-civil-optical.jpg') center/cover no-repeat;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%);
 }
 header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11px}
-header.hero h1{font-size:clamp(3.2rem,7.2vw,5.4rem);margin:0 0 8px;line-height:.98}
-.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:500;color:var(--box);line-height:1.25}
-.lead{font-size:1.12rem;color:rgba(241,239,233,.86);line-height:1.52;max-width:64ch;margin:0 auto}
+header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11.5px;background:rgba(11,11,14,.55);backdrop-filter:blur(6px)}
+header.hero h1{font-size:clamp(3.3rem,7.4vw,5.6rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#f5c36a;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.lead{font-size:1.18rem;color:rgba(244,242,236,.95);line-height:1.56;max-width:64ch;margin:0 auto;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 .hero-brief{
-  width:min(880px,100%);margin:28px auto 0;padding:16px 0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  width:min(900px,100%);margin:28px auto 0;padding:16px 20px;border-radius:10px;
+  background:rgba(11,11,14,.58);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;text-align:left;
 }
-.hero-brief div span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
-.hero-brief div strong{display:block;font-size:.94rem;font-weight:600;color:var(--ink);line-height:1.35}
-.hero-origin{margin:16px auto 0;font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.hero-brief div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
+.hero-brief div strong{display:block;font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.35}
+.hero-origin{margin:16px auto 0;font-family:var(--mono);font-size:.82rem;color:rgba(244,242,236,.85);text-shadow:0 1px 12px rgba(0,0,0,.9)}
 .hero-scroll{
   position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;
   font-family:var(--mono);font-size:.76rem;color:var(--mute);text-decoration:none;letter-spacing:.04em;
@@ -134,42 +141,45 @@ body:not(.tech) .te,body.tech .pl{display:none}
 
 .story-shell{position:relative}
 .story-pin{
-  position:sticky;top:64px;height:calc(100vh - 80px);min-height:460px;z-index:5;
-  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:1.6rem;padding-top:4px;
+  position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:5;
+  display:grid;grid-template-columns:minmax(0,1.0fr) minmax(0,1.0fr);gap:1.4rem;padding-top:4px;
 }
 .stage{
   height:100%;min-height:0;
   display:flex;flex-direction:column;touch-action:pan-y;position:relative;
   background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 42px rgba(0,0,0,.42);
 }
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 .deck{
   height:100%;min-height:0;display:flex;flex-direction:column;
   background:var(--card);border:1px solid var(--line);border-left:4px solid var(--box);
-  border-radius:12px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.35);
+  border-radius:12px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.45);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
-.deck-body{flex:1 1 0;min-height:0;overflow-y:auto;padding:1.25rem 1.45rem;touch-action:pan-y}
+.deck-body{flex:1 1 0;min-height:0;overflow-y:auto;padding:1.05rem 1.45rem;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 .step{display:none}
 .step.on{display:block;animation:stepFade 260ms ease}
 @keyframes stepFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .deck-nav{
-  flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:0 1.25rem;border-top:1px solid var(--line);background:rgba(11,11,14,.92);
+  flex:0 0 60px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 1.65rem;border-top:1px solid var(--line);background:rgba(11,11,14,.92);
 }
 .deck-nav button{
-  font-family:var(--mono);font-size:.78rem;padding:.34rem .9rem;margin:0;border-radius:999px;
-  min-width:104px;text-align:center;
+  font-family:var(--mono);font-size:.88rem;padding:.42rem 1.1rem;margin:0;border-radius:999px;
+  min-width:116px;text-align:center;
 }
-.deck-nav button#btn-next{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600;min-width:118px}
+.deck-nav button#btn-next{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600;min-width:132px}
 .deck-nav button#btn-next:hover{filter:brightness(1.08)}
 .deck-nav button:disabled{opacity:.3;cursor:default;pointer-events:none}
-.deck-pos{font-family:var(--mono);font-size:.76rem;color:var(--mute);white-space:nowrap}
+.deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
 .sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
 .sentinel{height:68vh;scroll-snap-align:start}
 #ro{
   position:absolute;left:12px;right:12px;bottom:12px;z-index:3;
   background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;
-  padding:.5rem .8rem;font-family:var(--mono);font-size:.8rem;color:var(--ink);
+  padding:.62rem .95rem;font-family:var(--mono);font-size:.88rem;line-height:1.4;color:var(--ink);
   backdrop-filter:blur(8px);
 }
 .qa-overlay{
@@ -191,18 +201,20 @@ body:not(.tech) .te,body.tech .pl{display:none}
   color:var(--dry);background:rgba(248,113,113,.1);text-transform:uppercase;
 }
 header.hero,section.block,footer.cta{scroll-snap-align:start}
-.step>div{
-  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--water);
-  border-radius:10px;padding:1.25rem 1.45rem;width:100%;
-  box-shadow:0 16px 38px rgba(0,0,0,.35);
-}
-.step.on>div{border-left-color:var(--box)}
-.step small{font-family:var(--mono);font-size:.78rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
-.step p{color:rgba(241,239,233,.88)}
-.team{font-size:.86rem;color:var(--mute);border-top:1px dashed var(--line);margin-top:.9rem;padding-top:.55rem}
+.step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
+.step h2{font-size:clamp(1.65rem,2.4vw,2.1rem);margin:.14em 0 .25em;line-height:1.1}
+.step p{color:rgba(244,242,236,.92);font-size:1.02rem;line-height:1.48;margin:.36em 0}
+.ch-points{margin:.48rem 0 0;padding-left:1.18rem;color:rgba(244,242,236,.88);font-size:.92rem;line-height:1.4}
+.ch-points li{margin-bottom:.22rem}
+.ch-points strong{color:var(--ink);font-weight:600}
+.team{font-size:.89rem;line-height:1.4;color:var(--mute);border-top:1px dashed var(--line);margin:.58rem 0 0;padding-top:.44rem}
 .team b{color:var(--water)}
+.snap-row{display:flex;align-items:center;gap:14px;margin-top:.55rem;padding:.52rem .75rem;border-radius:8px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.snap-ctrl{flex:1 1 auto;min-width:0}
+.snap-ctrl label{margin:0 0 .12rem}
+.snap-row button{flex:0 0 auto;margin:0;white-space:nowrap;font-family:var(--mono);font-size:.84rem;padding:.44rem 1.05rem}
 
-label{display:block;font-family:var(--mono);font-size:.8rem;color:var(--mute);margin:.75rem 0 .15rem}
+label{display:block;font-family:var(--mono);font-size:.83rem;color:var(--mute);margin:.4rem 0 .1rem}
 label output{float:right;color:var(--box);font-weight:600;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--box);cursor:pointer;touch-action:none}
 .ch-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:.85rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.07)}
@@ -210,15 +222,16 @@ input[type=range]{width:100%;accent-color:var(--box);cursor:pointer;touch-action
 .ch-nav button:disabled{opacity:.3;cursor:default;pointer-events:none}
 @keyframes dryPulse{0%{stroke-width:0;stroke:rgba(248,113,113,.9)}60%{stroke-width:9px;stroke:rgba(248,113,113,.35)}100%{stroke-width:0;stroke:rgba(248,113,113,0)}}
 .dot.pulse-dry{animation:dryPulse 900ms ease-out 1}
-#arrow,#fft{transition:opacity .35s ease}
+#arrow,#fft,#scene-hud,#baseline-hud,#drift-hud,#fp-layer,#drift-lines{transition:opacity .35s ease}
 .kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:6px 8px;margin:-6px -8px;transition:background 160ms,transform 160ms}
 .kpi-band a.kpi-item:hover{background:rgba(255,255,255,.045);transform:translateY(-2px);text-decoration:none}
 .kpi-band a.kpi-item:hover b{color:#f5c36a}
 .wf-bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .75s ease}
 .in .wf-bar{transform:scaleY(1)}
-#hist{display:block;width:100%;height:74px;margin-top:.65rem}
+#chips .chip{padding:.24rem .68rem;font-size:.82rem;margin:0}
+#hist{display:block;width:100%;height:50px;margin-top:.38rem}
 #hist rect{cursor:pointer;transition:opacity 160ms}
-#drawer{margin-top:.75rem;border-top:1px solid var(--line);padding-top:.7rem;font-size:.88rem}
+#drawer{margin-top:.5rem;border-top:1px solid var(--line);padding-top:.5rem;font-size:.86rem}
 .dw-top{display:grid;grid-template-columns:1fr 96px;gap:12px;align-items:center}
 #drawer dl{display:grid;grid-template-columns:auto 1fr;gap:.18rem .85rem;margin:.35rem 0}
 #drawer dt{color:var(--mute);font-family:var(--mono);font-size:.78rem}
@@ -230,81 +243,95 @@ input[type=range]{width:100%;accent-color:var(--box);cursor:pointer;touch-action
 #boxes.anim{transition:transform 1.1s cubic-bezier(.3,.8,.3,1),opacity .4s}
 #boxes rect{fill:none;stroke:var(--box);stroke-width:1.8;stroke-dasharray:5 3}
 
-section.block{padding:72px 0;border-top:1px solid rgba(255,255,255,.06)}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;margin-top:1.4rem}
-figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem}
-figcaption{font-family:var(--serif);font-size:1.05rem;font-weight:600;margin-bottom:.55rem;color:var(--ink)}
-figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
+section.block{padding:76px 0;border-top:1px solid rgba(255,255,255,.10);position:relative}
+section.block>h2{font-size:clamp(1.85rem,3.2vw,2.45rem);text-shadow:0 2px 18px rgba(0,0,0,.88);margin-bottom:.3em}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.35rem 1.55rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.38);overflow:hidden}
+figcaption{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin-bottom:.75rem;color:var(--ink);line-height:1.25}
+figure .n{font-size:.94rem;color:var(--mute);margin:.78rem 0 0;line-height:1.5}
 .bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
 .in .bar,.in .sk{transform:scaleX(1)}
-.sk{display:flex;height:24px;border-radius:4px;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
-.lg{font-family:var(--mono);font-size:.78rem;margin-top:.55rem;color:var(--mute)}
-.lg span{margin-right:.9rem;white-space:nowrap}
-.lg i{display:inline-block;width:.65rem;height:.65rem;margin-right:.35rem;border-radius:2px;vertical-align:middle}
-.big{font:600 2.6rem var(--serif);color:var(--box)}
+.sk{display:flex;height:30px;border-radius:6px;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.lg{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;font-family:var(--mono);font-size:.9rem;margin-top:.72rem;color:rgba(244,242,236,.88);line-height:1.4}
+.lg span{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.lg i{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;flex:0 0 auto}
+.big{font:600 2.8rem var(--serif);color:var(--box)}
 
 .pipe-strip{
-  display:flex;flex-wrap:wrap;gap:5px;padding:10px 12px;
-  background:rgba(11,11,14,.88);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:6px;padding:11px 13px;
+  background:rgba(11,11,14,.9);border-bottom:1px solid var(--line);
   position:relative;z-index:2;
 }
 .pipe-pill{
-  font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:999px;
+  font-family:var(--mono);font-size:11.5px;padding:4px 11px;border-radius:999px;
   border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;
   transition:all 160ms;margin:0;
 }
 .pipe-pill:hover{color:var(--ink);border-color:var(--mute)}
 .pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
 .stage-chip{
-  display:inline-flex;align-items:center;gap:6px;margin:0 0 .35rem .5rem;
-  font-family:var(--mono);font-size:10.5px;padding:2px 9px;border-radius:999px;
-  background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.35);color:var(--water);
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 .3rem .6rem;
+  font-family:var(--mono);font-size:11.5px;padding:3px 11px;border-radius:999px;
+  background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.38);color:var(--water);
   vertical-align:middle;
 }
 .jargon{
-  margin:.65rem 0 0;padding:.55rem .8rem;border-radius:6px;
-  background:rgba(255,255,255,.035);border-left:2px solid var(--box);
-  font-size:.86rem;color:rgba(241,239,233,.82);line-height:1.45;
+  margin:.55rem 0 0;padding:.54rem .82rem;border-radius:8px;
+  background:rgba(255,255,255,.045);border-left:3px solid var(--box);
+  font-size:.9rem;color:rgba(244,242,236,.88);line-height:1.42;
 }
-.jargon b{font-family:var(--mono);font-size:.78rem;color:var(--box);letter-spacing:.03em;margin-right:.35rem}
+.jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
 
 .kpi-band{
-  margin-top:2.2rem;padding:1.6rem 1.8rem;border-radius:12px;
-  background:linear-gradient(155deg,rgba(212,149,58,.11) 0%,rgba(16,16,22,.96) 65%);
-  border:1px solid rgba(212,149,58,.32);
+  margin-top:2.2rem;padding:1.65rem 1.85rem;border-radius:12px;
+  background:linear-gradient(155deg,rgba(212,149,58,.14) 0%,rgba(13,13,19,.9) 65%);
+  border:1px solid rgba(212,149,58,.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2rem 1.6rem;
 }
-.kpi-band .kpi-item b{font:600 clamp(1.85rem,3vw,2.45rem) var(--serif);display:block;color:var(--box);line-height:1.06}
-.kpi-band .kpi-item span{display:block;font-size:.9rem;font-weight:600;color:var(--ink);margin-top:.3rem}
-.kpi-band .kpi-item small{display:block;font-family:var(--mono);font-size:.74rem;color:var(--mute);margin-top:.2rem;line-height:1.35}
+.kpi-band .kpi-item b{font:600 clamp(1.95rem,3vw,2.55rem) var(--serif);display:block;color:var(--box);line-height:1.06}
+.kpi-band .kpi-item span{display:block;font-size:.94rem;font-weight:600;color:var(--ink);margin-top:.3rem}
+.kpi-band .kpi-item small{display:block;font-family:var(--mono);font-size:.78rem;color:var(--mute);margin-top:.22rem;line-height:1.38}
 @media(max-width:980px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.kpi-band{grid-template-columns:1fr}}
 
 .dual-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1.1rem}
-.dual-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.15rem 1.35rem}
-.dual-box ul{margin:.4rem 0 0;padding-left:18px;color:rgba(241,239,233,.84)}
-.dual-box li{margin-bottom:.45rem}
+.dual-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.35rem 1.55rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dual-box h3{font-size:1.3rem}
+.dual-box ul{margin:.55rem 0 0;padding-left:18px;color:rgba(244,242,236,.88);font-size:1rem;line-height:1.58}
+.dual-box li{margin-bottom:.5rem}
 .pill-c{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--water);border:1px solid rgba(125,211,252,.45);text-transform:uppercase;letter-spacing:.06em;margin-left:6px}
 .pill-d{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--box);border:1px solid rgba(212,149,58,.5);text-transform:uppercase;letter-spacing:.06em;margin-left:6px}
 
-.hire{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:1.2rem}
-.hire div{border-top:2px solid var(--box);padding-top:.7rem}
-.hire p{color:var(--mute);font-size:.95rem}
+.hire{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;margin-top:1.2rem}
+.hire div{
+  background:var(--card);border:1px solid var(--line);border-top:3px solid var(--box);
+  border-radius:10px;padding:1.2rem 1.35rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.hire h3{font-size:1.2rem;margin-top:.1em}
+.hire p{color:rgba(244,242,236,.84);font-size:.98rem;line-height:1.55}
 
-.cta{padding:44px 0 64px;border-top:1px solid var(--line)}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.cta{padding:44px 0 68px;border-top:1px solid rgba(255,255,255,.10)}
+.cta-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.35rem 1.7rem;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
 .cta-row h2{margin:0;font-size:clamp(1.35rem,2.4vw,1.8rem)}
 .cta-links{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .cta a{
   display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;
-  border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;
+  border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap;
 }
 .cta a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e}
 .cta a:hover{border-color:var(--box)}
 
 @media(max-width:860px){
   .story-pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;gap:10px;height:calc(100vh - 72px);min-height:520px}
-  .deck-body{padding:1rem 1.1rem}
+  .deck-body{padding:1.1rem 1.2rem}
+  .step h2{font-size:1.55rem}
+  .step p{font-size:1.02rem;line-height:1.55}
+  .jargon{font-size:.9rem}
   .wrap{padding:0 16px}
   .dw-top{grid-template-columns:1fr}
 }
@@ -368,9 +395,33 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
           </defs>
           <rect width="600" height="600" fill="url(#g)"/>
           <g id="blocks"></g>
+          <g id="fp-layer" opacity="0" pointer-events="none"></g>
+          <g id="drift-lines" opacity="0" pointer-events="none"></g>
           <g id="boxes"></g>
           <g id="dots"></g>
           <g id="arrow" opacity="0" pointer-events="none"></g>
+          <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(18,18)">
+            <rect width="236" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
+            <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">SCENE OVERVIEW &middot; CARTOSAT-3</text>
+            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">281 basins &middot; 673.9 ha mapped</text>
+            <text x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)">18,767 &times; 18,340 px &middot; 1.1 m GSD</text>
+            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">30 Oct 2020 &middot; 74.3% valid swath</text>
+          </g>
+          <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,18)">
+            <rect width="240" height="98" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
+            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">BASELINE FAILURE MODES</text>
+            <text x="14" y="43" font-size="11" fill="#f4f2ec" font-family="var(--mono)">NDWI rule: 0.236 AP &middot; 207 FP</text>
+            <text x="14" y="61" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Raw YOLO:  0.106 AP &middot; 48 FN</text>
+            <line x1="14" y1="71" x2="226" y2="71" stroke="rgba(255,255,255,.12)"/>
+            <text x="14" y="87" font-size="9.5" fill="#b2b0ba" font-family="var(--mono)">&#9675; Illustrative shadow / soil FPs</text>
+          </g>
+          <g id="drift-hud" opacity="0" pointer-events="none" transform="translate(348,18)">
+            <rect width="234" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.55)"/>
+            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">RPC DRIFT DETECTED</text>
+            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">dx +20 px E (+22.0 m)</text>
+            <text x="14" y="59" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">dy &minus;48 px N (&minus;52.8 m)</text>
+            <text x="14" y="75" font-size="10" fill="#fca5a5" font-family="var(--mono)">Uniform &plusmn;2 px across 4 quadrants</text>
+          </g>
           <g id="fft" opacity="0" pointer-events="none" transform="translate(396,18)">
             <rect width="186" height="148" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.45)"/>
             <text x="12" y="20" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">2D FFT CORRELATION</text>
@@ -456,56 +507,90 @@ const PROJECT = {
     [53.51, 2, ' ms', 'speed on a plain CPU', 'ONNX FP32 · INT8 blocked ↗', '#sent-6']
   ],
   chapters: [
-    { m: 'raw', stage: 'Input', stagetech: 'Cartosat-3 + OSM',
+    { m: 'question', stage: 'Input', stagetech: 'Cartosat-3 + OSM',
       h: 'The question',
-      plain: 'After the monsoon, villages rely on small ponds called tanks. Officials need to know which still hold water and which have dried up, but nobody can walk to hundreds of them.',
-      tech: 'Audit 281 OSM-mapped basins from 1.1 m, 4-band Cartosat-3 MX imagery (18,767 × 18,340 px, 30 Oct 2020, EPSG:32644).',
-      jargon: ['Input: Cartosat-3 + OSM', 'Percentile-stretched 11-bit satellite scene (2nd–98th pct) paired with 298 map polygons, audited for missing pixels and band shifts before any model runs.'],
-      team: 'Starts from a real user need, not from a model.' },
-    { m: 'raw', h: 'First attempt: it fails',
-      plain: 'A simple colour rule mistakes dark shadows and wet soil for water, and a first AI detector scored poorly too. Both raised far too many false alarms.',
-      tech: 'Classical NDWI/NDVI thresholding produced 207 false alarms across 37 test tiles (0.2360 AP@50); YOLOv8n on raw unaligned tiles stalled at 0.1058 AP@50.',
-      jargon: ['NDWI / AP@50', 'NDWI compares green vs. near-IR light to highlight water. AP@50 scores how often predicted boxes overlap true ponds by at least 50%.'],
-      team: 'Sets a baseline first, so every later gain is measurable.' },
+      plain: 'After the monsoon, villages across semi-arid India rely on small ponds called tanks for farming and drinking water. District teams need to know which ones actually hold water and which have dried up or silted over, but nobody can walk to hundreds of sites.',
+      tech: 'Audit 281 OSM-mapped basins inside one sovereign 1.1 m, 4-band Cartosat-3 MX scene (ProductID 204840441, 18,767 × 18,340 px, 30 Oct 2020, EPSG:32644, ~20 × 20 km).',
+      points: [
+        ['Survey scale', '98 small ponds (< 1 ha) and 183 large tanks (≥ 1 ha), totaling 673.9 ha.'],
+        ['Radiometry', '11-bit uint16 Blue, Green, Red, and NIR bands with 74.3% valid 4-band swath coverage.']
+      ],
+      jargon: ['Input: Cartosat-3 + OSM', 'Before any model trains, the pipeline percentile-stretches the 11-bit satellite scene (2nd–98th pct) and pairs it with 298 OpenStreetMap polygons, auditing missing pixels and band alignment first.'],
+      team: 'Starts from a real district planning need (MGNREGA / Mission Amrit Sarovar), not from picking a trendy model architecture.' },
+    { m: 'baseline', h: 'First attempt: it fails',
+      plain: 'A simple colour rule that looks for blue-green water gets fooled by dark shadows, wet ploughed soil, and roof glare — raising 207 false alarms on just 37 test patches. Our first AI detector fared even worse, missing almost 9 out of 10 real ponds.',
+      tech: 'On 37 held-out test tiles (44 ponds), the classical 4-band NDWI/NDVI + morphology baseline scored 0.2360 AP@50 with 207 false positives (F1 0.1812). Unaligned YOLOv8n (FCC 416 px, 20 ep) stalled at 0.1058 AP@50 (TP 6 / FP 11 / FN 48).',
+      points: [
+        ['Colour rule', 'High recall (0.568), but only 0.108 precision because wet soil mimics water.'],
+        ['Raw YOLOv8n', 'High-confidence guesses missed 48 ponds because labels did not match water edges.']
+      ],
+      jargon: ['NDWI / AP@50', 'NDWI compares green against near-infrared light to spotlight open water. AP@50 measures how reliably predicted boxes overlap real ponds by at least 50% (IoU ≥ 0.50).'],
+      team: 'Establishes an honest classical and raw-ML baseline first, so every later improvement can be measured cleanly.' },
     { m: 'raw', h: 'The discovery',
-      plain: 'Drawing the map labels on the photo showed them sliding off the ponds, by about half a football field. The AI was not the problem; its answer key was crooked.',
-      tech: 'Without DEM correction (DEMCorrection=False), the scene sat +20 px E and −48 px N (about 57 m) from the GPS labels.',
-      jargon: ['RPC / DEM drift', 'Raw satellite images carry approximate map coordinates; without terrain elevation (DEM) correction, flat-earth geometry shifts features tens of metres off GPS.'],
-      team: 'Looks at the data before tuning the model.' },
+      plain: 'Before blaming the AI, I drew the map outlines straight on top of the satellite photo. Every single outline had slid off its pond in the exact same direction — by roughly half a football field. The model was not broken; its answer key was crooked.',
+      tech: 'Un-orthorectified Cartosat-3 imagery carried a systematic global RPC geolocation bias relative to WGS84/OSM. Without DEM correction, the entire scene sat +20 px East (+22.0 m) and −48 px North (−52.8 m) off GPS labels (~56 m total).',
+      points: [
+        ['Uniform shift', 'Measured within ±2 px across all four scene quadrants — pure translation, not camera warp.'],
+        ['Why training failed', 'Small ponds (< 1 ha) shifted completely outside their training boxes.']
+      ],
+      jargon: ['RPC / DEM drift', 'Raw satellite products carry approximate Rational Polynomial Coefficients (RPC) instead of survey-grade terrain coordinates. Without Digital Elevation Model (DEM) orthorectification, features sit tens of metres off GPS maps.'],
+      team: 'Inspects the raw data and labels visually before wasting compute tuning hyperparameters.' },
     { m: 'snap', snap: 1, stage: 'Align', stagetech: '2D FFT',
       h: 'The fix',
-      plain: 'A trick from astronomy: slide one picture over the other until they match best. That puts every label back on its pond.',
-      tech: '2D FFT cross-correlation co-registration lifted water overlap 1.32× (±2 px across all four quadrants). Same idea as WCS alignment in AUTO-GASP.',
-      jargon: ['Align: 2D FFT', 'A fast frequency-domain trick that tests every horizontal and vertical shift at once to find the exact offset snapping map labels onto real water.'],
-      team: 'Carries methods across fields.' },
+      plain: 'Think of holding two transparent sheets up to a window: one sheet marks water seen by the satellite, and the other marks ponds drawn on the map. Sliding one sheet over the other using a fast frequency-domain trick from astronomy snaps every single outline back onto its real pond in one shot — no manual pinning, pond by pond.',
+      tech: 'Rasterized all 298 OSM water polygons into a binary mask and cross-correlated them against Cartosat-3’s NDWI water mask via a global 2D FFT (O(N log N) convolution theorem). The single sharp correlation peak recovered dx = +20 px (+22.0 m E), dy = −48 px (−52.8 m N), verified uniform to ±2 px across all four quadrants.',
+      points: [
+        ['Shift recovered', '+20 px East (+22.0 m), −48 px North (−52.8 m) — locked in automatically with zero hand-clicked ground control points.'],
+        ['Overlap gain', 'Water-mask overlap inside OSM polygon apertures jumped 1.32× immediately after shifting.'],
+        ['Cross-field transfer', 'Direct adaptation of WCS plate-solving and image registration from my optical astronomy pipeline (AUTO-GASP).']
+      ],
+      jargon: ['Align: 2D FFT cross-correlation', 'A fast frequency-domain method that evaluates every possible horizontal and vertical shift between two images simultaneously. Instead of guessing pixel by pixel, it turns spatial matching into a single multiplication, surfacing the true alignment offset as one unmistakable brightness peak.'],
+      team: 'Carries proven physical measurement techniques across fields — turning astronomy registration habits into a fix for uncalibrated sovereign satellite strips.' },
     { m: 'split', stage: 'Split', stagetech: '5×5 blocks',
       h: 'Testing it honestly',
-      plain: 'Nearby ponds look alike, so letting the model peek at neighbours would flatter its score. I cut the map into blocks and kept test blocks fully apart.',
-      tech: '5×5 macro-blocks with bounding-box and plane-sweep checks (pytest-verified): 175 train, 39 val, 37 test tiles, zero leakage.',
-      jargon: ['Split: 5×5 blocks', 'Grouping tiles into indivisible geographic squares ensures train, validation, and test ponds never sit next to each other — zero spatial leakage.'],
-      team: 'Guards against inflated metrics.' },
+      plain: 'Neighboring ponds share the same soil, tree cover, and lighting. If nearby patches end up in both the study set and the final exam, an AI can memorize the neighborhood and earn an inflated score. I divided the map into large indivisible blocks and kept test blocks completely walled off.',
+      tech: 'Partitioned 251 non-overlapping 640 × 640 tiles (209 positive + 42 hard-negative background) into an indivisible 5 × 5 spatial macro-block grid: 175 train, 39 validation, and 37 test tiles (44 held-out test ponds).',
+      points: [
+        ['Zero leakage', 'Bounding-box and plane-sweep overlap checks run automatically inside pytest (tests/test_splits.py).'],
+        ['Threshold hygiene', 'Confidence threshold (0.075) is calibrated solely on validation tiles, never peeked from test.']
+      ],
+      jargon: ['Split: 5×5 spatial macro-blocks', 'Standard random train/test splits leak information in satellite imagery because adjacent tiles share identical terrain and lighting. Grouping tiles into rigid geographic squares guarantees fair evaluation on unseen ground.'],
+      team: 'Guards against flattering, unrepeatable metrics with automated unit tests.' },
     { m: 'done', stage: 'Train', stagetech: 'YOLOv8n',
       h: 'The result',
-      plain: 'Detection quality rose 3.6× and false alarms fell 4.1×, beating the colour rule at its own game.',
-      tech: 'Alignment alone lifted AP@50 2.4× (0.1058 → 0.2561); 512 px EO-safe NIR–Red–Green training lifted it to 0.3834 (1.62× over NDWI, 2.67× F1, false alarms 207 → 50).',
-      jargon: ['Train: YOLOv8n', 'Compact 3.13M-parameter detector (5.5 GFLOPs) trained on 512 px NIR–Red–Green tiles with hue/saturation jitter turned off so water colour stays physical.'],
-      team: 'Separates what the data fix won from what training won.' },
+      plain: 'Without changing the AI architecture at all, fixing the map alignment and respecting the satellite’s infrared colours lifted detection quality 3.6× and cut false alarms more than 4× — decisively beating the classical colour rule.',
+      tech: 'Keeping YOLOv8n fixed (3.13M params, 5.5 GFLOPs), co-registration alone lifted AP@50 2.4× (0.1058 → 0.2561). Moving to 512 px NIR–Red–Green tiles (35 ep, EO-safe aug) reached 0.3834 AP@50 — 1.62× over NDWI, 2.67× F1 (0.4839), false alarms 207 → 50 (18 at default conf 0.25).',
+      points: [
+        ['Attribution', 'Data fix won +0.1503 AP@50 (+142%); EO-safe 512 px training won +0.1273 AP@50 (+50%).'],
+        ['Honest caveat', 'Visual review (tile r04_c23) shows several “false positives” are real village ponds missing from OSM.']
+      ],
+      jargon: ['Train: EO-safe YOLOv8n', 'Standard photo augmentations randomly twist colour hue and saturation — corrupting the physical meaning of near-infrared water reflection. Setting hsv_h=0 and hsv_s=0 keeps spectral physics intact while keeping flips and mosaics.'],
+      team: 'Separates what the data fix won from what training won via clean ablations.' },
     { m: 'qa', stage: 'QA gate', stagetech: 'ONNX + drift',
       h: 'Ready for a laptop',
-      plain: 'Field offices rarely have special hardware. The model runs on an ordinary laptop in about a twentieth of a second per tile, and an automatic check blocks any compressed version that quietly gets worse.',
-      tech: 'ONNX FP32 on CPU (i5-1035G1): 53.51 ms per tile with 0.0000 AP@50 drift; the INT8 export dropped −0.0227 AP@50 and was rejected by the CI drift gate.',
-      jargon: ['QA gate: ONNX + drift', 'ONNX exports the model to run fast without a GPU; the drift gate compares accuracy against PyTorch and blocks compressed exports that lose > 0.02 AP@50.'],
-      team: 'Thinks about deployment and ships a QA gate.' },
+      plain: 'District field offices rarely have expensive graphics cards. The final model runs on an ordinary laptop CPU in about a twentieth of a second per patch — and an automated safety check rejects any compressed version that quietly loses accuracy.',
+      tech: 'Exported to ONNX Runtime (opset 17) and benchmarked end-to-end (preprocess + forward + NMS) on Intel Core i5-1035G1 CPU across 37 test tiles (5 warmup + 30 timed runs).',
+      points: [
+        ['Shipped FP32', '53.51 ms mean (62.71 ms p95, 18.69 FPS, 12.1 MB) with 0.0000 AP@50 drift vs. PyTorch FP32 (48.05 ms).'],
+        ['Blocked INT8', 'Quantization ran slower on CPU (61.56 ms) and lost −0.0227 AP@50, exceeding the 0.02 CI drift gate.']
+      ],
+      jargon: ['QA gate: ONNX + drift check', 'Exporting a model for CPU speed can silently degrade detections. The automated guardrail evaluates the exported runtime on the full held-out test set and refuses to ship if AP@50 drops more than 0.02.'],
+      team: 'Designs for real deployment constraints and treats accuracy regressions as a blocked build.' },
     { m: 'audit', stage: 'Output', stagetech: '281 ponds',
       h: 'The audit',
-      plain: 'Most of the 281 ponds hold healthy water, about two dozen are partially stressed, and 15 are dry or silted. The output is a plain-language report that district teams can act on.',
-      tech: '73.4% open-water fill (494.7 of 673.9 ha), formatted into stakeholder reports for MGNREGA and Mission Amrit Sarovar teams.',
-      jargon: ['Output: 281 ponds', 'Open-water masks inside each co-registered outline classify basins as Active (≥40%), Partial (15–40%), or Dry (<15%) for maintenance triage.'],
-      team: 'The output is a decision, not just a score.' },
+      plain: 'Across the 281 mapped ponds, most held healthy post-monsoon water, about two dozen showed partial stress, and 15 were dry or overgrown. Instead of handing officials a raw table of model scores, the pipeline outputs a triage report ready for field teams.',
+      tech: 'Intersected calibrated 4-band open-water masks (NDWI ≥ 0.26, NDVI ≤ 0.18, land median NDWI = 0.126) with co-registered exact OSM polygon apertures (cv2.fillPoly): 494.7 of 673.9 ha active (73.4% district utilization).',
+      points: [
+        ['Size breakdown', 'Small ponds (< 1 ha): 66.8% utilized (8.2% critical). Large tanks (≥ 1 ha): 74.0% utilized (3.8% critical).'],
+        ['Threshold robustness', 'Sweeping NDWI across 0.24–0.28 keeps utilization tight at 73.4% ± 3.0% (14–17 dry ponds).']
+      ],
+      jargon: ['Output: Polygon-exact audit', 'Bounding boxes include dry banks and trees. Using the snapped polygon outline as an exact aperture measures only true open-water pixels inside each basin, classifying it Active (≥40%), Partial (15–40%), or Dry (<15%).'],
+      team: 'Turns calibrated model outputs into an actionable, uncertainty-bounded decision report.' },
     { m: 'explore', x: 1, h: 'Try it yourself',
-      plain: 'Move the water cutoffs, filter by condition, or click a bar or a dot. Everything on the map stays linked to the real 281 Vizianagaram ponds.',
-      tech: 'Interactive sensitivity of the real 281-basin telemetry around the default NDWI ≥ 0.26 / NDVI ≤ 0.18 cutoffs; click any basin to inspect its shape and indices.',
-      team: 'Makes the result inspectable instead of asking for trust.' }
+      plain: 'Slide the water and vegetation cutoffs, filter by condition, click any histogram bar, or select a dot on the map. Every number stays linked live to the real 281 Vizianagaram basins.',
+      tech: 'Interactive sensitivity explorer around the default NDWI ≥ 0.26 / NDVI ≤ 0.18 thresholds. Click any dot to inspect its real coordinates, fill area, spectral indices, and normalized polygon silhouette.',
+      jargon: ['Sensitivity check', 'Sliders apply a fast linear sensitivity approximation around the real baseline telemetry so you can see which boundary basins flip status first when water-mask cutoffs tighten or relax.'],
+      team: 'Makes the final audit inspectable and transparent instead of asking reviewers to take a summary number on faith.' }
   ],
   charts: [
     { t: 'How AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: 'Exact scores from 4_VISTAR/README.md (37 held-out tiles, 44 ponds): alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%).' },
@@ -559,12 +644,13 @@ $('#stats').innerHTML = P.stats.map(s => `<a class="kpi-item" href="${s[5]}"><b 
 $('#links').innerHTML = P.links.map(l => `<a class="${l[2] ? 'prim' : ''}" href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l[0]}</a>`).join('');
 $('#hire').innerHTML = P.hire.map(h => `<div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
 
-const SNAP = `<label for="tsl">Correction applied <output id="tout">0%</output></label><input id="tsl" type="range" min="0" max="100" value="0"><button id="snap" type="button">Run FFT snap</button>`;
-const EXP = `<label for="ndwi">Open-water cutoff, NDWI &ge; <output id="ndo">0.26</output></label><input id="ndwi" type="range" min="0.10" max="0.50" step="0.01" value="0.26"><label for="veg">Vegetation ceiling, NDVI &le; <output id="vgo">0.18</output></label><input id="veg" type="range" min="0.05" max="0.40" step="0.01" value="0.18"><div id="chips" role="group" aria-label="Filter by condition"><button class="chip on" type="button" data-f="all">All</button><button class="chip" type="button" data-f="dry">Dry</button><button class="chip" type="button" data-f="partial">Partial</button><button class="chip" type="button" data-f="active">Active</button></div><button id="next-dry" type="button" style="margin-top:.3rem;font-family:var(--mono);font-size:.78rem;">Next dry basin &rarr;</button><svg id="hist" viewBox="0 0 200 74" role="group" aria-label="Fill distribution, click a bar to filter"></svg><div id="drawer"></div>`;
+const SNAP = `<div class="snap-row"><div class="snap-ctrl"><label for="tsl">Correction applied <output id="tout">0%</output></label><input id="tsl" type="range" min="0" max="100" value="0"></div><button id="snap" type="button">Run FFT snap</button></div>`;
+const EXP = `<label for="ndwi">Open-water cutoff, NDWI &ge; <output id="ndo">0.26</output></label><input id="ndwi" type="range" min="0.10" max="0.50" step="0.01" value="0.26"><label for="veg">Vegetation ceiling, NDVI &le; <output id="vgo">0.18</output></label><input id="veg" type="range" min="0.05" max="0.40" step="0.01" value="0.18"><div id="chips" role="group" aria-label="Filter by condition" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:.2rem"><button class="chip on" type="button" data-f="all">All</button><button class="chip" type="button" data-f="dry">Dry</button><button class="chip" type="button" data-f="partial">Partial</button><button class="chip" type="button" data-f="active">Active</button><button id="next-dry" type="button" style="margin:0 0 0 auto;font-family:var(--mono);font-size:.76rem;padding:.26rem .75rem">Next dry &rarr;</button></div><svg id="hist" viewBox="0 0 200 74" role="group" aria-label="Fill distribution, click a bar to filter"></svg><div id="drawer"></div>`;
 $('#steps').innerHTML = P.chapters.map((c, i) => {
   const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
-  const jarg = c.jargon ? `<p class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</p>` : '';
-  return `<div class="step${i === 0 ? ' on' : ''}" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div>`;
+  const pts = c.points && c.points.length ? `<ul class="ch-points">${c.points.map(p => `<li><strong>${p[0]}:</strong> ${p[1]}</li>`).join('')}</ul>` : '';
+  const jarg = c.jargon ? `<div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>` : '';
+  return `<div class="step${i === 0 ? ' on' : ''}" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${pts}${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div>`;
 }).join('');
 
 // Build invisible scroll sentinels so vertical scrolling steps through chapters cleanly behind the pinned deck
@@ -627,28 +713,28 @@ $('#gal').innerHTML = P.charts.map(c => {
       { lbl: '+512px EO', y0: 0.2561, y1: 0.3834, col: 'box', txt: '+0.1273' },
       { lbl: 'Final', y0: 0, y1: 0.3834, col: 'act', txt: '0.3834' }
     ];
-    const maxV = 0.44, baseY = 122, H = 98, bw = 48, gap = 18;
+    const maxV = 0.45, baseY = 128, H = 102, bw = 56, gap = 22;
     const py = v => baseY - (v / maxV) * H;
-    b = `<svg viewBox="0 0 280 150" role="img" aria-label="${c.t}">` +
-      `<line x1="8" y1="${baseY}" x2="272" y2="${baseY}" stroke="var(--line)" stroke-width="1"/>` +
-      `<line x1="8" y1="${py(0.2360).toFixed(1)}" x2="272" y2="${py(0.2360).toFixed(1)}" stroke="var(--par)" stroke-dasharray="3 3" stroke-width="1"/>` +
-      `<text x="270" y="${(py(0.2360) - 4).toFixed(1)}" font-size="8.5" fill="var(--par)" text-anchor="end" font-family="var(--mono)">NDWI 0.236</text>` +
+    b = `<svg viewBox="0 0 336 154" role="img" aria-label="${c.t}">` +
+      `<line x1="10" y1="${baseY}" x2="326" y2="${baseY}" stroke="var(--line)" stroke-width="1"/>` +
+      `<line x1="10" y1="${py(0.2360).toFixed(1)}" x2="326" y2="${py(0.2360).toFixed(1)}" stroke="var(--par)" stroke-dasharray="3 3" stroke-width="1"/>` +
+      `<text x="14" y="${(py(0.2360) - 5).toFixed(1)}" font-size="10" fill="var(--par)" text-anchor="start" font-family="var(--mono)">NDWI 0.236</text>` +
       steps.map((s, i) => {
-        const x = 16 + i * (bw + gap);
+        const x = 23 + i * (bw + gap);
         const y = py(s.y1), h = Math.max(2, py(s.y0) - y);
-        const conn = i < 3 ? `<line x1="${x + bw}" y1="${py(s.y1).toFixed(1)}" x2="${x + bw + gap}" y2="${py(s.y1).toFixed(1)}" stroke="rgba(255,255,255,.2)" stroke-dasharray="2 2"/>` : '';
+        const conn = i < 3 ? `<line x1="${x + bw}" y1="${py(s.y1).toFixed(1)}" x2="${x + bw + gap}" y2="${py(s.y1).toFixed(1)}" stroke="rgba(255,255,255,.22)" stroke-dasharray="2 2"/>` : '';
         return conn + `<rect class="wf-bar" x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="var(--${s.col})"/>` +
-          `<text x="${x + bw / 2}" y="${(y - 5).toFixed(1)}" font-size="9.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">${s.txt}</text>` +
-          `<text x="${x + bw / 2}" y="${baseY + 14}" font-size="9.5" fill="var(--mute)" text-anchor="middle" font-family="var(--sans)">${s.lbl}</text>`;
+          `<text x="${x + bw / 2}" y="${(y - 6).toFixed(1)}" font-size="11" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">${s.txt}</text>` +
+          `<text x="${x + bw / 2}" y="${baseY + 17}" font-size="11.5" fill="var(--mute)" text-anchor="middle" font-family="var(--sans)">${s.lbl}</text>`;
       }).join('') + '</svg>';
   } else if (c.k == 'bar') {
     const mx = Math.max(...c.rows.map(r => r[1]));
-    b = `<svg viewBox="0 0 280 ${c.rows.length * 36}" role="img" aria-label="${c.t}">` +
+    b = `<svg viewBox="0 0 336 ${c.rows.length * 42}" role="img" aria-label="${c.t}">` +
       c.rows.map((r, i) => {
-        const w = Math.max(6, r[1] / mx * 185);
-        return `<text x="0" y="${i * 36 + 12}" font-size="10.5" fill="var(--mute)" font-family="var(--sans)">${r[0]}</text>` +
-          `<rect class="bar" y="${i * 36 + 17}" width="${w}" height="13" rx="3" fill="var(--${r[2]})"/>` +
-          `<text x="${w + 7}" y="${i * 36 + 27}" font-size="11" fill="var(--ink)" font-family="var(--mono)">${r[3]}</text>`;
+        const w = Math.max(8, r[1] / mx * 240);
+        return `<text x="0" y="${i * 42 + 14}" font-size="12.5" fill="rgba(244,242,236,.85)" font-family="var(--sans)">${r[0]}</text>` +
+          `<rect class="bar" y="${i * 42 + 20}" width="${w}" height="15" rx="3" fill="var(--${r[2]})"/>` +
+          `<text x="${w + 9}" y="${i * 42 + 32}" font-size="12.5" fill="var(--ink)" font-family="var(--mono)">${r[3]}</text>`;
       }).join('') + '</svg>';
   } else if (c.k == 'stack') {
     b = `<div class="sk">${c.rows.map(r => `<i style="flex:${r[1]};background:var(--${r[2]})"></i>`).join('')}</div>` +
@@ -689,12 +775,12 @@ if (REAL) {
 }
 
 const firstDry = B.findIndex(b => b.base < 15);
-const S = { mode: 'raw', t: 1, f: 'all', bin: -1, sel: firstDry >= 0 ? firstDry : 0, thr: .26, veg: .18 };
+const S = { mode: 'question', t: 1, f: 'all', bin: -1, sel: firstDry >= 0 ? firstDry : 0, thr: .26, veg: .18 };
 const fill = b => Math.max(0, Math.min(100, b.base - (S.thr - .26) * 100 + (S.veg - .18) * 60));
 const stat = f => f < 15 ? 'dry' : f < 40 ? 'partial' : 'active';
 const cl = b => ({ dry: 'var(--dry)', partial: 'var(--par)', active: 'var(--act)' }[stat(fill(b))]);
 
-const dg = $('#dots'), bg = $('#boxes'), kg = $('#blocks');
+const dg = $('#dots'), bg = $('#boxes'), kg = $('#blocks'), fpLayer = $('#fp-layer'), dlLayer = $('#drift-lines');
 B.forEach(b => {
   const c = mk('circle', { class: 'dot', cx: b.x.toFixed(1), cy: b.y.toFixed(1), r: b.rad.toFixed(1), role: 'button', 'aria-label': 'Basin OSM ' + b.id });
   c.onclick = () => { if (S.mode == 'explore' || S.mode == 'audit') { S.sel = b.i; draw(); } };
@@ -703,8 +789,30 @@ B.forEach(b => {
   if (b.rad > 5.2 && bg.children.length < 36) {
     const m = b.rad + 4;
     bg.append(mk('rect', { x: (b.x - m).toFixed(1), y: (b.y - m).toFixed(1), width: (2 * m).toFixed(1), height: (2 * m).toFixed(1), rx: 2 }));
+    if (dlLayer.children.length < 18) {
+      dlLayer.append(mk('line', {
+        x1: b.x.toFixed(1), y1: b.y.toFixed(1),
+        x2: (b.x + 22).toFixed(1), y2: (b.y - 52.8).toFixed(1),
+        stroke: 'rgba(248,113,113,.45)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3'
+      }));
+    }
   }
 });
+
+// Deterministic illustrative false-alarm rings (shadows & wet soil) for Chapter 2 baseline mode
+let seed = 4219;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+for (let i = 0; i < 42; i++) {
+  const fx = 46 + rnd() * 508, fy = 58 + rnd() * 484;
+  if (fx > 325 && fy < 128) continue;
+  const sz = 10 + rnd() * 14;
+  fpLayer.append(mk('rect', {
+    x: (fx - sz / 2).toFixed(1), y: (fy - sz / 2).toFixed(1), width: sz.toFixed(1), height: sz.toFixed(1), rx: 2,
+    fill: 'rgba(248,113,113,.12)', stroke: 'rgba(248,113,113,.78)', 'stroke-width': 1.4, 'stroke-dasharray': '3 2'
+  }));
+  fpLayer.append(mk('line', { x1: (fx - 3.5).toFixed(1), y1: (fy - 3.5).toFixed(1), x2: (fx + 3.5).toFixed(1), y2: (fy + 3.5).toFixed(1), stroke: '#f87171', 'stroke-width': 1.2 }));
+  fpLayer.append(mk('line', { x1: (fx + 3.5).toFixed(1), y1: (fy - 3.5).toFixed(1), x2: (fx - 3.5).toFixed(1), y2: (fy + 3.5).toFixed(1), stroke: '#f87171', 'stroke-width': 1.2 }));
+}
 
 'TTETT VTTVT TTTET ETTVT TVTTE'.replace(/ /g, '').split('').forEach((k, i) => {
   kg.append(mk('rect', {
@@ -727,6 +835,7 @@ function updateChipCounts() {
 // Footer note removed per minimal closing row
 
 const ag = $('#arrow'), fg = $('#fft'), qaEl = $('#qa-overlay');
+const sHud = $('#scene-hud'), bHud = $('#baseline-hud'), dHud = $('#drift-hud');
 let dryPulsed = false;
 const refBasin = B.reduce((best, b) => (!best || b.rad > best.rad) ? b : best, null);
 
@@ -738,23 +847,36 @@ function drawStage() {
   };
   B.forEach(b => {
     const on = m != 'explore' || vis(b);
-    b.el.style.fill = ex ? cl(b) : 'var(--water)';
-    b.el.style.opacity = on ? (ex ? .9 : .55) : .11;
+    if (m == 'baseline') {
+      b.el.style.fill = 'var(--water)';
+      b.el.style.opacity = .32;
+    } else if (m == 'question') {
+      b.el.style.fill = 'var(--water)';
+      b.el.style.opacity = .76;
+    } else {
+      b.el.style.fill = ex ? cl(b) : 'var(--water)';
+      b.el.style.opacity = on ? (ex ? .92 : .58) : .11;
+    }
     b.el.style.stroke = b.i == S.sel && ex ? '#fff' : 'none';
     b.el.setAttribute('stroke-width', 2.4);
     b.el.setAttribute('tabindex', ex && on ? 0 : -1);
   });
   bg.style.opacity = ['raw', 'snap', 'done'].includes(m) ? 1 : 0;
   kg.style.opacity = m == 'split' ? 1 : 0;
+  fpLayer.setAttribute('opacity', m == 'baseline' ? '1' : '0');
+  dlLayer.setAttribute('opacity', m == 'raw' ? '1' : '0');
+  sHud.setAttribute('opacity', m == 'question' ? '1' : '0');
+  bHud.setAttribute('opacity', m == 'baseline' ? '1' : '0');
+  dHud.setAttribute('opacity', m == 'raw' ? '1' : '0');
   fg.setAttribute('opacity', m == 'snap' ? '1' : '0');
   qaEl.classList.toggle('is-on', m == 'qa');
 
   if ((m == 'raw' || m == 'snap') && S.t > 0.08 && refBasin) {
     const x1 = refBasin.x, y1 = refBasin.y, x2 = x1 + 22 * S.t, y2 = y1 - 52.8 * S.t;
     const shM = (Math.hypot(22, 52.8) * S.t).toFixed(0);
-    ag.innerHTML = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f87171" stroke-width="2.4" marker-end="url(#arrHead)"/>` +
-      `<rect x="${(x2 + 8).toFixed(1)}" y="${(y2 - 14).toFixed(1)}" width="54" height="20" rx="5" fill="rgba(11,11,14,.92)" stroke="#f87171"/>` +
-      `<text x="${(x2 + 35).toFixed(1)}" y="${(y2).toFixed(1)}" font-size="11" fill="#fca5a5" text-anchor="middle" font-family="var(--mono)" font-weight="600">${shM} m</text>`;
+    ag.innerHTML = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f87171" stroke-width="2.6" marker-end="url(#arrHead)"/>` +
+      `<rect x="${(x2 + 8).toFixed(1)}" y="${(y2 - 14).toFixed(1)}" width="58" height="22" rx="5" fill="rgba(11,11,14,.94)" stroke="#f87171"/>` +
+      `<text x="${(x2 + 37).toFixed(1)}" y="${(y2 + 1).toFixed(1)}" font-size="11.5" fill="#fca5a5" text-anchor="middle" font-family="var(--mono)" font-weight="600">${shM} m</text>`;
     ag.setAttribute('opacity', '1');
   } else {
     ag.setAttribute('opacity', '0');
@@ -767,7 +889,11 @@ function drawStage() {
   }
 
   const ro = $('#ro');
-  if (m == 'raw' || m == 'snap') {
+  if (m == 'question') {
+    ro.textContent = 'Scene swath: 281 OSM basins across ~20 × 20 km · 74.3% valid 4-band Cartosat-3 MX · 30 Oct 2020';
+  } else if (m == 'baseline') {
+    ro.textContent = 'Baseline fails: NDWI/NDVI 207 false alarms (0.2360 AP@50) · raw YOLOv8n 0.1058 AP@50 (TP 6 / FN 48)';
+  } else if (m == 'raw' || m == 'snap') {
     const sh = Math.hypot(22, 52.8) * S.t;
     ro.textContent = `Shift ${sh.toFixed(0)} m · overlap ×${(1 + .32 * (1 - S.t)).toFixed(2)} vs raw · AP@50 ${S.t >= .99 ? '0.1058 (measured)' : S.t <= .01 ? '0.2561 (aligned) → 0.3834 (EO-safe)' : '≈' + (.1058 + .1503 * (1 - S.t)).toFixed(3) + ' (interpolated)'}`;
   } else if (m == 'qa') {
@@ -837,7 +963,7 @@ function draw() {
 
 function go(m) {
   S.mode = m;
-  if (m == 'raw') setT(1);
+  if (m == 'raw' || m == 'question' || m == 'baseline') setT(1);
   if (['done', 'qa', 'split', 'audit', 'explore'].includes(m)) { bg.classList.remove('anim'); setT(0); }
   draw();
 }
