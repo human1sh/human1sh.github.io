@@ -74,14 +74,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 body:not(.tech) .te,body.tech .pl{display:none}
 
 .story-shell{position:relative}
-main#story{padding-bottom:140px}
+main#story{padding-bottom:72px}
 .story-pin{position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px}
 .stage{height:100%;min-height:0;display:flex;flex-direction:column;touch-action:pan-y;position:relative;background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 42px rgba(0,0,0,.42)}
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 .stage-anim{flex:1 1 0;min-height:0;overflow-y:auto;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 .stage-anim[hidden]{display:none}
-.gi-shield-compare-grid,.gi-arenas-grid,.gi-charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gi-shield-col,.gi-canvas-box{background:rgba(11,11,14,.72);border:1px solid var(--line);border-radius:8px;padding:7px 8px;display:flex;flex-direction:column;gap:5px}
+.gi-shield-compare-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.gi-shield-row{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.gi-arenas-grid,.gi-charts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.gi-shield-col,.gi-canvas-box{min-width:0;overflow:hidden;background:rgba(11,11,14,.72);border:1px solid var(--line);border-radius:8px;padding:7px 8px;display:flex;flex-direction:column;gap:5px}
 .gi-canvas-header{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:10.5px}
 .gi-canvas-title{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gi-canvas-stat{color:var(--water);white-space:nowrap;font-size:10px}
@@ -148,7 +150,7 @@ input[type=range]{width:100%;accent-color:var(--box);cursor:pointer;touch-action
 .jargon{margin:.55rem 0 0;padding:.54rem .82rem;border-radius:8px;background:rgba(255,255,255,.045);border-left:3px solid var(--box);font-size:.9rem;color:rgba(244,242,236,.88);line-height:1.42}
 .jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
 
-section.block{padding:24px 0 28px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.10);position:relative;scroll-margin-top:64px}
+section.block{padding:20px 0 24px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.10);position:relative}
 .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:.35rem}
 .sec-head h2{font-size:clamp(1.55rem,2.5vw,2rem);text-shadow:0 2px 18px rgba(0,0,0,.88);margin:0}
 .sec-nav{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -276,16 +278,20 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
                 <span class="gi-canvas-title">Classic Binary SIR (0% / 100%)</span>
                 <span class="gi-canvas-stat" data-shield-readout-binary>0% Susceptible</span>
               </div>
-              <canvas class="gi-canvas" data-shield-stage-binary width="480" height="210" aria-label="Binary SIR host shield animation"></canvas>
-              <canvas class="gi-canvas" data-shield-spark-binary width="480" height="145" aria-label="Binary SIR personal immunity trajectory"></canvas>
+              <div class="gi-shield-row">
+                <canvas class="gi-canvas" data-shield-stage-binary width="480" height="210" aria-label="Binary SIR host shield animation"></canvas>
+                <canvas class="gi-canvas" data-shield-spark-binary width="480" height="145" aria-label="Binary SIR personal immunity trajectory"></canvas>
+              </div>
             </div>
             <div class="gi-shield-col">
               <div class="gi-canvas-header">
                 <span class="gi-canvas-title">Gray Immunity (0–200 EU)</span>
                 <span class="gi-canvas-stat" data-shield-readout-gray>72 / 200 EU</span>
               </div>
-              <canvas class="gi-canvas" data-shield-stage-gray width="480" height="210" aria-label="Gray Immunity host shield animation"></canvas>
-              <canvas class="gi-canvas" data-shield-spark-gray width="480" height="145" aria-label="Gray Immunity continuous ID50 trajectory"></canvas>
+              <div class="gi-shield-row">
+                <canvas class="gi-canvas" data-shield-stage-gray width="480" height="210" aria-label="Gray Immunity host shield animation"></canvas>
+                <canvas class="gi-canvas" data-shield-spark-gray width="480" height="145" aria-label="Gray Immunity continuous ID50 trajectory"></canvas>
+              </div>
             </div>
           </div>
           <div class="gi-shield-actions">
@@ -729,12 +735,46 @@ function drawStage() {
       pg.appendChild(mk('text', { x: bx + 17, y: 454 - bh, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = cnt;
     });
     pg.appendChild(mk('text', { x: 74, y: 492, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0 EU (Susceptible)      125 EU (Gray)      250+ EU (Immune)';
+  } else if (m == 'sie') {
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = `THREE SMALL IMMUNITY EFFECTS (ACTIVE: ${(S.sie * 100).toFixed(0)}%)`;
+    const cards = [
+      ['1. Cross-Immunity (+I_c)', '+30 EU baseline nudge', 'var(--water)', 64],
+      ['2. Subclinical (+I_sce)', '+20 EU mild boost', 'var(--act)', 226],
+      ['3. Waning Decay (-I_d)', '-3.0 EU/step fade', 'var(--dry)', 388]
+    ];
+    cards.forEach(([title, sub, col, cx]) => {
+      pg.append(mk('rect', { x: cx, y: 168, width: 148, height: 64, rx: 7, fill: 'rgba(255,255,255,.04)', stroke: col, 'stroke-opacity': (0.3 + 0.7 * S.sie).toFixed(2) }));
+      pg.appendChild(mk('text', { x: cx + 10, y: 192, fill: col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = title;
+      pg.appendChild(mk('text', { x: cx + 10, y: 212, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = sub;
+    });
+    const sim0 = runGraySim(0, 0, 0.1, 42, 400, 600, 0);
+    const simLive = runGraySim(30 * S.sie, 3.0 * S.sie, 0.1, 42, 400, 600, 20 * S.sie);
+    const mxI = Math.max(120, ...sim0.inf, ...simLive.inf);
+    plotCurve(sim0.inf, mxI, 'var(--dry)', '5 4', 2.0, 466, 200);
+    plotCurve(simLive.inf, mxI, 'var(--act)', null, 2.8, 466, 200);
+    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `-- SIE 0% (single spike)    ― SIE ${(S.sie * 100).toFixed(0)}% (peak ${Math.max(...simLive.inf)} / 600)`;
   } else if (m == 'sweep') {
-    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'STOCHASTIC CROSS-IMMUNITY SWEEP (I_c = 0 vs 30 vs 60 EU)';
-    plotCurve(SIM_ZERO.inf, 140, 'var(--dry)', '5 4', 2);
-    plotCurve(SIM_BASE.inf, 140, 'var(--act)', null, 2.8);
-    plotCurve(SIM_HIGH.inf, 140, 'var(--water)', null, 2.4);
-    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '-- I_c=0 (high)    ― I_c=30 (dwarf waves)    ― I_c=60 (damped)';
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'SYMMETRIC WAVE SLOPES & CROSS-IMMUNITY SWEEP (I_c = 0 → 60)';
+    // Top mini-panel: Asymmetric SIR vs Symmetric Gray peak
+    pg.append(mk('rect', { x: 64, y: 166, width: 472, height: 118, rx: 7, fill: 'rgba(255,255,255,.03)', stroke: 'var(--line)' }));
+    const asym = [], sym = [];
+    for (let i = 0; i <= 40; i++) {
+      const u = i / 40, x = 84 + u * 200;
+      const ya = 268 - 74 * Math.exp(-Math.pow((u - 0.25) / (u < 0.25 ? 0.09 : 0.28), 2));
+      asym.push(`${x.toFixed(1)},${ya.toFixed(1)}`);
+      const x2 = 316 + u * 200;
+      const ys = 268 - 74 * Math.exp(-Math.pow((u - 0.5) / 0.16, 2));
+      sym.push(`${x2.toFixed(1)},${ys.toFixed(1)}`);
+    }
+    pg.append(mk('polyline', { points: asym.join(' '), fill: 'none', stroke: 'var(--dry)', 'stroke-width': 2.4 }));
+    pg.appendChild(mk('text', { x: 184, y: 186, 'text-anchor': 'middle', fill: 'var(--dry)', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Binary SIR: fast rise, slow tail';
+    pg.append(mk('polyline', { points: sym.join(' '), fill: 'none', stroke: 'var(--act)', 'stroke-width': 2.6 }));
+    pg.appendChild(mk('text', { x: 416, y: 186, 'text-anchor': 'middle', fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Gray: symmetric rise ≈ fall';
+    // Bottom panel: I_c sweep
+    plotCurve(SIM_ZERO.inf, 140, 'var(--dry)', '5 4', 2, 466, 155);
+    plotCurve(SIM_BASE.inf, 140, 'var(--act)', null, 2.8, 466, 155);
+    plotCurve(SIM_HIGH.inf, 140, 'var(--water)', null, 2.4, 466, 155);
+    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '-- I_c=0 (tall spike)    ― I_c=30 (dwarf waves)    ― I_c=60 (damped)';
   } else if (m == 'empirical') {
     pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--par)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'OWID EMPIRICAL WAVE VALIDATION (7 COUNTRIES)';
     const cNames = Object.keys(COUNTRIES), vals = [0.89, 0.72, 0.84, 0.81, 0.86, 0.77, 0.83];
@@ -744,17 +784,46 @@ function drawStage() {
       pg.append(mk('rect', { x: 154, y: y + 6, width: bw, height: 18, rx: 4, fill: i === 0 ? 'var(--act)' : 'var(--water)', opacity: .82 }));
       pg.appendChild(mk('text', { x: 162 + bw, y: y + 19, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Multi-wave match';
     });
+  } else if (m == 'paper') {
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'JOURNAL OF BIOSCIENCES 49:10 (2024) · RESEARCH ARC';
+    const miles = [
+      ['May 2021', 'Continuous [0,1] immunity hypothesis', 'var(--water)'],
+      ['Aug 2021', 'N = 5k–10k stochastic sweeps', 'var(--box)'],
+      ['Sep 2021', '7-country OWID peak extraction', 'var(--par)'],
+      ['Jan 2024', 'Peer-reviewed in J. Biosci. 49:10', 'var(--act)']
+    ];
+    miles.forEach(([dt, desc, col], i) => {
+      const y = 178 + i * 48;
+      pg.append(mk('circle', { cx: 82, cy: y + 12, r: 7, fill: col }));
+      if (i < miles.length - 1) pg.append(mk('line', { x1: 82, y1: y + 20, x2: 82, y2: y + 52, stroke: 'var(--line)', 'stroke-width': 2 }));
+      pg.appendChild(mk('text', { x: 104, y: y + 10, fill: col, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = dt;
+      pg.appendChild(mk('text', { x: 104, y: y + 26, fill: '#f4f2ec', 'font-family': 'var(--sans)', 'font-size': 13 })).textContent = desc;
+    });
+    const preds = ['✓ Repeated waves', '✓ Dwarf peaks', '✓ Symmetric slopes', '✓ Endemic surges'];
+    preds.forEach((p, i) => {
+      const bx = 64 + (i % 2) * 240, by = 386 + Math.floor(i / 2) * 44;
+      pg.append(mk('rect', { x: bx, y: by, width: 226, height: 34, rx: 6, fill: 'rgba(74,222,128,.08)', stroke: 'rgba(74,222,128,.35)' }));
+      pg.appendChild(mk('text', { x: bx + 12, y: by + 21, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = p;
+    });
+    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'DOI: 10.1007/s12038-023-00382-y · MIT-licensed Python codebase';
   } else {
-    const sim = m == 'sie'
-      ? runGraySim(30 * S.sie, 3.0 * S.sie, 0.1, 42, 400, 600, 20 * S.sie)
-      : m == 'endemic' ? SIM_LONG
-      : m == 'explore' ? runGraySim(S.ic, S.id, 0.1, S.seed, 400, 600, 20)
-      : SIM_BASE;
-    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'explore' ? `LIVE ABM: I(t) & MEAN ID50 (${S.country.toUpperCase()})` : m == 'endemic' ? 'LONG-HORIZON ENDEMIC RESURGENCE (T = 650)' : 'STOCHASTIC ABM: INFECTED I(t) & MEAN ID50';
-    const mxI = Math.max(80, ...sim.inf);
-    plotCurve(sim.inf, mxI, 'var(--act)', null, 2.6, 466, 265);
-    plotCurve(sim.meanId, 260, 'var(--box)', '5 4', 2.2, 466, 265);
-    pg.appendChild(mk('text', { x: 64, y: 494, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `― Infected I(t) (peak ${Math.max(...sim.inf)} / 600)    -- Mean ID50 (${sim.meanId[sim.meanId.length - 1].toFixed(0)} EU)`;
+    const sim = runGraySim(S.ic, S.id, 0.1, S.seed, 400, 600, 20);
+    const peakI = Math.max(...sim.inf);
+    const finalId = sim.meanId[sim.meanId.length - 1];
+    pg.appendChild(mk('text', { x: 64, y: 152, fill: 'var(--act)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = `LIVE ABM (${S.country.toUpperCase()}): I(t) & MEAN ID50`;
+    const mxI = Math.max(100, peakI);
+    // Y-axis grid & ticks
+    [0, 0.5, 1].forEach(f => {
+      const y = 456 - f * 255;
+      pg.append(mk('line', { x1: 64, y1: y, x2: 536, y2: y, stroke: 'rgba(255,255,255,.08)', 'stroke-dasharray': '3 3' }));
+      pg.appendChild(mk('text', { x: 60, y: y + 4, 'text-anchor': 'end', fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 9.5 })).textContent = Math.round(f * mxI);
+    });
+    // Shaded area under I(t)
+    const areaPts = sim.inf.map((v, i) => `${(64 + (i / (sim.inf.length - 1)) * 472).toFixed(1)},${(456 - Math.min(1, v / mxI) * 255).toFixed(1)}`);
+    pg.append(mk('polygon', { points: `64,456 ${areaPts.join(' ')} 536,456`, fill: 'rgba(74,222,128,.14)' }));
+    plotCurve(sim.inf, mxI, 'var(--act)', null, 2.8, 456, 255);
+    plotCurve(sim.meanId, 260, 'var(--box)', '5 4', 2.2, 456, 255);
+    pg.appendChild(mk('text', { x: 64, y: 492, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `― Infected I(t) (peak ${peakI}/600)    -- Mean ID50 (${finalId.toFixed(0)} EU)    t=0→400`;
   }
 
   const ro = $('#ro');
@@ -794,7 +863,7 @@ function jumpChapter(idx, doScroll) {
 $('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
 $('#btn-next').onclick = () => {
   if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
-  else window.scrollTo({ top: $('#gallery-s').offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
+  else window.scrollTo({ top: $('#gallery-s').offsetTop - 64, behavior: RM ? 'auto' : 'smooth' });
 };
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href').slice(1);
@@ -802,7 +871,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const el = document.getElementById(id);
   if (!el) return;
   e.preventDefault();
-  window.scrollTo({ top: el.offsetTop - 56, behavior: RM ? 'auto' : 'smooth' });
+  window.scrollTo({ top: el.offsetTop - 64, behavior: RM ? 'auto' : 'smooth' });
 }));
 
 $('#gal').innerHTML = P.charts.map(c => {
