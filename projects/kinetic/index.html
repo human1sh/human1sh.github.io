@@ -1,686 +1,849 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
-  <title>KINETIC — Project Story · Himanshu Bhisikar</title>
-  <meta name="description" content="Physics-Unrolled Tri-Band UV Super-Resolution &amp; Epistemic Uncertainty" />
-  <meta name="author" content="Himanshu Abhay Bhisikar" />
-  <link rel="canonical" href="https://human1sh.github.io/projects/kinetic/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=20261219q" />
-  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261220b" />
-  <link rel="stylesheet" href="./kinetic.css?v=20261216e" />
-  <script defer src="../../assets/js/site.js?v=20261219a"></script>
-  <script defer src="../../assets/js/project-showcase.js?v=20261216t"></script>
-  <script defer src="./kinetic.js?v=20261216d"></script>
-  <meta property="og:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://human1sh.github.io/images/projects/kinetic.webp" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KINETIC: Tri-Band UV Super-Resolution &amp; Flux Conservation · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Physics-unrolled 12-step Richardson–Lucy + SPADE U-Net sharpening 4.2″ GALEX FUV galaxies 3.2× using SDSS r-band and GALEX NUV with 0.366% global flux error.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;
+  --card:rgba(13,13,19,.88);
+  --ink:#f4f2ec;
+  --mute:#b2b0ba;
+  --line:rgba(255,255,255,.14);
+  --water:#7dd3fc;
+  --act:#4ade80;
+  --par:#fbbf24;
+  --dry:#f87171;
+  --box:#d4953a;
+  --stage:rgba(13,13,19,.86);
+  --serif:"STIX Two Text",Georgia,serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,11,14,.28) 0%,rgba(11,11,14,.42) 45%,rgba(11,11,14,.50) 100%),
+    url('../../images/projects/covers/cover-kinetic.jpg') center/cover no-repeat;
+  filter:brightness(1.28) saturate(1.14);
+}
+header.hero,main,section.block,footer.cta{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
+h3{font-size:1.18rem}
+p{margin:.5em 0;max-width:62ch}
+a{color:var(--box);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;border-radius:4px;font-size:.86em;color:var(--ink)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--water),var(--box));z-index:40}
+.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 22px;background:rgba(11,11,14,.84);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.topnav a.back,.topnav a.gh{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;
+  font-family:var(--mono);font-size:11.5px;padding:5px 13px;border-radius:999px;
+}
+.topnav a.back{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.topnav a.back:hover{border-color:var(--box);color:var(--box)}
+.topnav a.gh{background:var(--box);color:#0b0b0e;font-weight:600}
+.topnav a.gh:hover{filter:brightness(1.08)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--water);
+  border:1px solid rgba(125,211,252,.35);background:rgba(125,211,252,.07);
+  padding:4px 12px;border-radius:999px;margin-bottom:14px;
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;text-align:center;
+}
+header.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%);
+}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11.5px;background:rgba(11,11,14,.55);backdrop-filter:blur(6px)}
+header.hero h1{font-size:clamp(3.3rem,7.4vw,5.6rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#f5c36a;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.lead{font-size:1.18rem;color:rgba(244,242,236,.95);line-height:1.56;max-width:64ch;margin:0 auto;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero-brief{
+  width:min(900px,100%);margin:28px auto 0;padding:16px 20px;border-radius:10px;
+  background:rgba(11,11,14,.58);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;text-align:left;
+}
+.hero-brief div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
+.hero-brief div strong{display:block;font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.35}
+.hero-origin{margin:16px auto 0;font-family:var(--mono);font-size:.82rem;color:rgba(244,242,236,.85);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-scroll{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;
+  font-family:var(--mono);font-size:.76rem;color:var(--mute);text-decoration:none;letter-spacing:.04em;transition:color 160ms;
+}
+.hero-scroll:hover{color:var(--box);text-decoration:none}
+@media(max-width:720px){.hero-brief{grid-template-columns:1fr;text-align:center}}
+.hero-controls{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px}
+.tog{margin:0;font-size:.82rem;color:var(--mute);display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+.tog button{padding:.22rem .72rem;font-size:.8rem;margin:0}
+.hero-hooks{margin:0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.hero-hooks a{
+  display:inline-flex;align-items:center;gap:5px;padding:.28rem .8rem;border-radius:999px;
+  font-family:var(--mono);font-size:.74rem;text-decoration:none;
+  border:1px solid var(--line);background:rgba(11,11,14,.6);color:var(--ink);
+  backdrop-filter:blur(6px);transition:border-color 160ms,color 160ms,transform 160ms;
+}
+.hero-hooks a:hover{border-color:var(--box);color:var(--box);transform:translateY(-1px);text-decoration:none}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.hero-hooks a.prim:hover{filter:brightness(1.08);color:#0b0b0e}
+button,.chip{
+  font:inherit;cursor:pointer;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--ink);
+  border-radius:999px;padding:.32rem .95rem;margin:.15rem .25rem .15rem 0;
+  transition:border-color 160ms,background 160ms,color 160ms;
+}
+button:hover,.chip:hover{border-color:var(--box)}
+button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--box);outline-offset:2px}
+body:not(.tech) .te,body.tech .pl{display:none}
+
+.story-shell{position:relative}
+.story-pin{
+  position:sticky;top:64px;height:calc(100vh - 80px);min-height:500px;z-index:5;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;padding-top:4px;
+}
+.stage{
+  height:100%;min-height:0;
+  display:flex;flex-direction:column;touch-action:pan-y;position:relative;
+  background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 42px rgba(0,0,0,.42);
+}
+.stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
+.deck{
+  height:100%;min-height:0;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--box);
+  border-radius:12px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.45);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.deck-body{flex:1 1 0;min-height:0;overflow-y:auto;padding:1.05rem 1.45rem;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.step{display:none}
+.step.on{display:block;animation:stepFade 260ms ease}
+@keyframes stepFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.deck-nav{
+  flex:0 0 60px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 1.65rem;border-top:1px solid var(--line);background:rgba(11,11,14,.92);
+}
+.deck-nav button{font-family:var(--mono);font-size:.88rem;padding:.42rem 1.1rem;margin:0;border-radius:999px;min-width:116px;text-align:center}
+.deck-nav button#btn-next{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600;min-width:132px}
+.deck-nav button#btn-next:hover{filter:brightness(1.08)}
+.deck-nav button:disabled{opacity:.3;cursor:default;pointer-events:none}
+.deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
+.sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
+.sentinel{height:68vh;scroll-snap-align:start}
+.sentinel:last-child{height:calc(100vh - 80px)}
+#ro{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:3;
+  background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;
+  padding:.62rem .95rem;font-family:var(--mono);font-size:.88rem;line-height:1.4;color:var(--ink);
+  backdrop-filter:blur(8px);
+}
+.qa-overlay{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:4;
+  width:min(380px,88%);padding:18px 20px;border-radius:12px;
+  background:rgba(12,12,16,.95);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 22px 54px rgba(0,0,0,.62);backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity 320ms ease,transform 320ms ease;
+}
+.qa-overlay.is-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.qa-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-family:var(--mono);font-size:.8rem;border-bottom:1px solid var(--line)}
+.qa-row:last-of-type{border-bottom:0}
+.qa-pass{color:var(--act);font-weight:700}
+.qa-stamp{
+  position:absolute;right:14px;bottom:12px;transform:rotate(-7deg);
+  padding:4px 10px;border:2px solid var(--act);border-radius:6px;
+  font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;
+  color:var(--act);background:rgba(74,222,128,.1);text-transform:uppercase;
+}
+header.hero,section.block,footer.cta{scroll-snap-align:start}
+.step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
+.step h2{font-size:clamp(1.65rem,2.4vw,2.1rem);margin:.14em 0 .25em;line-height:1.1}
+.step p{color:rgba(244,242,236,.92);font-size:1.02rem;line-height:1.48;margin:.36em 0}
+.ch-points{margin:.48rem 0 0;padding-left:1.18rem;color:rgba(244,242,236,.88);font-size:.92rem;line-height:1.4}
+.ch-points li{margin-bottom:.22rem}
+.ch-points strong{color:var(--ink);font-weight:600}
+.team{font-size:.89rem;line-height:1.4;color:var(--mute);border-top:1px dashed var(--line);margin:.58rem 0 0;padding-top:.44rem}
+.team b{color:var(--water)}
+.snap-row{display:flex;align-items:center;gap:14px;margin-top:.55rem;padding:.52rem .75rem;border-radius:8px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.snap-ctrl{flex:1 1 auto;min-width:0}
+.snap-ctrl label{margin:0 0 .12rem}
+.snap-row button{flex:0 0 auto;margin:0;white-space:nowrap;font-family:var(--mono);font-size:.84rem;padding:.44rem 1.05rem}
+
+label{display:block;font-family:var(--mono);font-size:.83rem;color:var(--mute);margin:.4rem 0 .1rem}
+label output{float:right;color:var(--box);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--box);cursor:pointer;touch-action:none}
+#chips .chip{padding:.24rem .68rem;font-size:.82rem;margin:0}
+#drawer{margin-top:.55rem;border-top:1px solid var(--line);padding-top:.55rem;font-size:.86rem}
+#drawer dl{display:grid;grid-template-columns:auto 1fr;gap:.18rem .85rem;margin:.3rem 0}
+#drawer dt{color:var(--mute);font-family:var(--mono);font-size:.78rem}
+#drawer dd{margin:0;font-family:var(--mono);font-size:.82rem}
+
+.pipe-strip{
+  display:flex;flex-wrap:wrap;gap:6px;padding:11px 13px;
+  background:rgba(11,11,14,.9);border-bottom:1px solid var(--line);position:relative;z-index:2;
+}
+.pipe-pill{
+  font-family:var(--mono);font-size:11.5px;padding:4px 11px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:all 160ms;margin:0;
+}
+.pipe-pill:hover{color:var(--ink);border-color:var(--mute)}
+.pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.stage-chip{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 .3rem .6rem;
+  font-family:var(--mono);font-size:11.5px;padding:3px 11px;border-radius:999px;
+  background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.38);color:var(--water);vertical-align:middle;
+}
+.jargon{
+  margin:.55rem 0 0;padding:.54rem .82rem;border-radius:8px;
+  background:rgba(255,255,255,.045);border-left:3px solid var(--box);
+  font-size:.9rem;color:rgba(244,242,236,.88);line-height:1.42;
+}
+.jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
+
+section.block{padding:24px 0 28px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.10);position:relative;scroll-margin-top:64px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:.35rem}
+.sec-head h2{font-size:clamp(1.55rem,2.5vw,2rem);text-shadow:0 2px 18px rgba(0,0,0,.88);margin:0}
+.sec-nav{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sec-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:.36rem .95rem;border-radius:999px;
+  font-family:var(--mono);font-size:.8rem;text-decoration:none;cursor:pointer;
+  border:1px solid var(--line);background:rgba(11,11,14,.72);color:var(--ink);
+  backdrop-filter:blur(8px);transition:border-color 160ms,color 160ms,transform 160ms;
+}
+.sec-btn:hover{border-color:var(--box);color:var(--box);transform:translateY(-1px);text-decoration:none}
+.sec-btn.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.sec-btn.prim:hover{filter:brightness(1.08);color:#0b0b0e}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1.1rem;margin-top:.45rem}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.68rem 1.05rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 28px rgba(0,0,0,.38);overflow:hidden}
+figcaption{font-family:var(--serif);font-size:1.08rem;font-weight:600;margin-bottom:.38rem;color:var(--ink);line-height:1.2}
+figure svg{max-height:88px;width:100%;display:block}
+figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
+.bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.in .bar,.in .sk{transform:scaleX(1)}
+.sk{display:flex;height:22px;border-radius:5px;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.lg{display:flex;flex-wrap:wrap;gap:.3rem .95rem;font-family:var(--mono);font-size:.82rem;margin-top:.45rem;color:rgba(244,242,236,.88);line-height:1.35}
+.lg span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.lg i{display:inline-block;width:.68rem;height:.68rem;border-radius:2px;flex:0 0 auto}
+.big{font:600 2.2rem var(--serif);color:var(--box);line-height:1.1}
+
+.kpi-band{
+  margin-top:.95rem;padding:.92rem 1.35rem;border-radius:10px;
+  background:linear-gradient(155deg,rgba(212,149,58,.14) 0%,rgba(13,13,19,.9) 65%);
+  border:1px solid rgba(212,149,58,.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem 1.2rem;
+}
+.kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:6px 8px;margin:-6px -8px;transition:background 160ms,transform 160ms}
+.kpi-band a.kpi-item:hover{background:rgba(255,255,255,.045);transform:translateY(-2px);text-decoration:none}
+.kpi-band .kpi-item b{font:600 clamp(1.5rem,2.3vw,1.95rem) var(--serif);display:block;color:var(--box);line-height:1.06}
+.kpi-band .kpi-item span{display:block;font-size:.86rem;font-weight:600;color:var(--ink);margin-top:.2rem}
+.kpi-band .kpi-item small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mute);margin-top:.14rem;line-height:1.3}
+@media(max-width:980px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kpi-band{grid-template-columns:1fr}}
+
+.dual-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:.55rem}
+@media(max-width:760px){.dual-wrap{grid-template-columns:1fr}}
+.dual-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dual-box h3{font-size:1.14rem;margin:0 0 .35rem}
+.dual-box ul{margin:.35rem 0 0;padding-left:18px;color:rgba(244,242,236,.88);font-size:.93rem;line-height:1.45}
+.dual-box li{margin-bottom:.32rem}
+.pill-c{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--water);border:1px solid rgba(125,211,252,.45);text-transform:uppercase;letter-spacing:.06em;margin-left:6px}
+.pill-d{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--box);border:1px solid rgba(212,149,58,.5);text-transform:uppercase;letter-spacing:.06em;margin-left:6px}
+
+.team-subhead{font-size:clamp(1.25rem,2vw,1.55rem);text-shadow:0 2px 18px rgba(0,0,0,.88);margin:1.1rem 0 .45rem}
+.hire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:0}
+@media(max-width:980px){.hire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hire{grid-template-columns:1fr}}
+.hire div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--box);border-radius:10px;padding:.9rem 1.05rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hire h3{font-size:1.05rem;margin:0 0 .25rem}
+.hire p{color:rgba(244,242,236,.84);font-size:.88rem;line-height:1.42;margin:0}
+
+.cta-row{
+  margin-top:1.05rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.95rem 1.35rem;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.cta-row h2{margin:0;font-size:clamp(1.2rem,2vw,1.55rem)}
+.cta-links{display:flex;flex-wrap:wrap;gap:9px;margin:0}
+.cta-links a{
+  display:inline-flex;align-items:center;padding:7px 15px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.88rem;text-decoration:none;white-space:nowrap;
+}
+.cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e}
+.cta-links a:hover{border-color:var(--box)}
+
+@media(max-width:860px){
+  .story-pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;gap:10px;height:calc(100vh - 72px);min-height:520px}
+  .deck-body{padding:1rem 1.15rem}
+  .step h2{font-size:1.5rem}
+  .wrap{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body class="project-showcase no-top-bar">
-  <!-- Minimal top-center back dock matching current homepage layout -->
-  <nav class="journey-dock journey-dock--top" aria-label="Back navigation">
-    <a class="journey-link" href="../../#projects">
-      <span class="journey-arrow" aria-hidden="true">&larr;</span>
-      <span class="journey-label">All projects</span>
-    </a>
-  </nav>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<nav class="topnav" aria-label="Page navigation">
+  <a class="back" href="../../#projects">&larr; All projects</a>
+  <a class="gh" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+</nav>
 
-  <main>
-    <!-- 1. Centered Hero Section (Question-Led Hook — No Spoiled Solution) -->
-    <section class="showcase-hero" id="overview">
-      <div class="wrap">
-        <div class="showcase-hero-center">
-          <div class="showcase-pill">
-            <span class="showcase-pill-dot" aria-hidden="true"></span>
-            <span>Astrophysics &amp; Computational Imaging · IIA DST-SERB Research</span>
-          </div>
-
-          <h1 class="showcase-hero-title">
-            KINETIC
-            <span class="showcase-hero-accent">Can We Sharpen Blurry UV Galaxies Without Inventing Light?</span>
-          </h1>
-
-          <p class="showcase-hero-sub">
-            A physics-guided super-resolution pipeline developed independently as a computational parallel alongside my DST-SERB research at IIA Bengaluru—asking whether sharp optical galaxy photos can sharpen blurry ultraviolet images without distorting how bright the stars actually shine.
-          </p>
-        </div>
-
-        <div class="showcase-kpi-strip" aria-label="KINETIC benchmark summary">
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">193 Galaxies</span>
-            <span class="showcase-kpi-label">Tri-Band Dataset</span>
-            <span class="showcase-kpi-sub">145 / 24 / 24 mass-stratified</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">4.2" → 1.3"</span>
-            <span class="showcase-kpi-label">3.2× PSF Sharpening</span>
-            <span class="showcase-kpi-sub">27×27 px up to 100×100 px</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">0.366% Error</span>
-            <span class="showcase-kpi-label">Flux Conservation</span>
-            <span class="showcase-kpi-sub">All 24 test galaxies &lt; 1.16%</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">1.53 MB ONNX</span>
-            <span class="showcase-kpi-label">INT8 CPU Inference</span>
-            <span class="showcase-kpi-sub">141.8 ms · 0.0001% flux drift</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Context, Origin Story & Side-by-Side Animation #1 -->
-    <section class="showcase-band" id="context" aria-labelledby="context-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">01 · Context &amp; Motivation</span>
-          <h2 class="showcase-h2" id="context-heading">
-            Sharp Cameras Always Get <span class="showcase-h2--muted">Blurred Down.</span>
-          </h2>
-          <p class="showcase-lead">
-            When two telescopes capture the same galaxy at different sharpness levels, classical science blurs the sharp photo down to match the blurry one—because normal AI invents fake light.
-          </p>
-        </div>
-
-        <div class="motivation-prose">
-          <div class="story-callout-kicker">Research Context &amp; Motivation</div>
-          <p>
-            Across my <code>IFAS-VII</code> collaboration and the calibration module <a href="../create-uvit-psf/"><code>create_UVIT_PSF</code></a> used for NGC 4571 multi-band photometry, comparing multi-wavelength images always forced sharp optical data to be blurred down to the coarsest instrument. During my DST-SERB Project Associate–I research on radial star formation across <code>GALEX</code> UV and <code>SDSS</code> optical bands at IIA Bengaluru, this mismatch became severe: <code>GALEX FUV</code> ($4.2''$ blur) spans just $27 \times 27$ pixels across a $40''$ galaxy where <code>SDSS r-band</code> ($1.3''$) resolves $100 \times 100$. Building <code>KINETIC</code> as an independent computational parallel asked how far coarse UV frames can be sharpened upward while strictly conserving every photon.
-          </p>
-        </div>
-
-        <div class="problem-grid">
-          <div class="problem-points">
-            <div class="problem-point">
-              <div class="problem-icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-              </div>
-              <div>
-                <h3>The Ceiling: 4.2" UV Blur Blends Rings</h3>
-                <p>Native <code>GALEX FUV</code> spans roughly $27 \times 27$ pixels per cutout—blending spiral knots together and capping radial measurements to ~9 coarse concentric rings.</p>
-              </div>
-            </div>
-
-            <div class="problem-point">
-              <div class="problem-icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </div>
-              <div>
-                <h3>The Trap: Optical-Only AI Hallucinations</h3>
-                <p>Standard super-resolution blindly copies crisp red starlight from <code>SDSS r</code> into UV images—inventing fake brightness in central bulges where newborn UV stars are absent.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="problem-diagram-card" aria-label="Optical-only hallucination vs KINETIC Tri-Band Physics">
-            <div class="problem-diagram-grid">
-              <div class="problem-inputs-stack">
-                <div class="problem-signal-box">
-                  <span class="problem-signal-kicker">Coarse Target Band</span>
-                  <span class="problem-signal-title">GALEX FUV (4.2" PSF)</span>
-                  <span class="problem-signal-meta">27×27 px · exact photon budget</span>
-                </div>
-                <div class="problem-signal-box">
-                  <span class="problem-signal-kicker">UV Activity Guard</span>
-                  <span class="problem-signal-title">GALEX NUV (High SNR)</span>
-                  <span class="problem-signal-meta">Blocks dead optical red bulges</span>
-                </div>
-                <div class="problem-signal-box">
-                  <span class="problem-signal-kicker">Edge Structure</span>
-                  <span class="problem-signal-title">SDSS r-Band (1.3" PSF)</span>
-                  <span class="problem-signal-meta">100×100 px spatial edges</span>
-                </div>
-              </div>
-
-              <div class="problem-core-box">
-                <span class="problem-core-badge">The Open Question</span>
-                <div class="problem-core-title">Can Physics Sharpen Galaxies Without Fake Light?</div>
-                <p class="problem-core-note">Unrolling 12 deconvolution steps, gating with NUV, and locking total flux before re-blur checks.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Animation 1: Optical Hallucination vs. KINETIC Physics-Unrolled Tri-Band Restoration -->
-        <div class="kn-sim-card kn-sim-card--primer" data-unroll-sim>
-          <div class="kn-sim-head">
-            <span class="kn-sim-kicker">Interactive Primer (1 of 2) · Physics-Guarded Deconvolution</span>
-            <h3>Optical-Only Hallucination vs. KINETIC Tri-Band Flux Lock</h3>
-            <p class="kn-sim-sub-oneline">Watch 12 unrolling steps sharpen a blurry <code>4.2"</code> UV galaxy toward <code>1.3"</code>—without <code>NUV</code> verification (left), optical edges inject a false core glow.</p>
-
-            <div class="kn-btn-group" role="group" aria-label="Galaxy morphology presets and replay">
-              <button class="kn-pill-btn is-active" type="button" data-unroll-preset="quenched" aria-pressed="true">Dead Red Bulge + Ring</button>
-              <button class="kn-pill-btn" type="button" data-unroll-preset="merger" aria-pressed="false">Post-Merger Tidal Arms</button>
-              <button class="kn-pill-btn" type="button" data-unroll-preset="starburst" aria-pressed="false">UV-Bright Core</button>
-              <button class="kn-pill-btn kn-pill-btn--action" type="button" data-unroll-replay>Replay 12 Unrolling Steps</button>
-            </div>
-          </div>
-
-          <div class="kn-compare-grid">
-            <!-- Left: Optical-Only Sharpening -->
-            <div class="kn-col">
-              <div class="kn-canvas-header">
-                <span class="kn-canvas-title">SDSS-Only AI (No NUV Guard · Optical Bleed)</span>
-                <span class="kn-canvas-stat" data-unroll-stat-sdss>Core Bias + Flux Err 12.6%</span>
-              </div>
-              <canvas class="kn-canvas" data-unroll-2d-sdss width="460" height="184" aria-label="2D UV reconstruction with false red optical bulge glowing in galaxy center"></canvas>
-              <canvas class="kn-canvas" data-unroll-1d-sdss width="460" height="158" aria-label="1D radial brightness curve showing inner core excess over true dashed profile"></canvas>
-            </div>
-
-            <!-- Right: KINETIC Tri-Band -->
-            <div class="kn-col kn-col--ours">
-              <div class="kn-canvas-header">
-                <span class="kn-canvas-title">KINETIC Tri-Band (NUV Guard + Flux Lock)</span>
-                <span class="kn-canvas-stat" data-unroll-stat-kin>Flux Err 0.37% (Conserved)</span>
-              </div>
-              <canvas class="kn-canvas" data-unroll-2d-kin width="460" height="184" aria-label="2D KINETIC tri-band reconstruction sharpening spiral knots while keeping quiescent center clean"></canvas>
-              <canvas class="kn-canvas" data-unroll-1d-kin width="460" height="158" aria-label="1D radial brightness curve matching ground truth profile across inner and outer rings"></canvas>
-            </div>
-          </div>
-
-          <div class="kn-controls-bar">
-            <label class="kn-slider-row">
-              <span class="kn-slider-meta">
-                <span class="kn-slider-label">Sharpening Step (1 Blurry → 12 Crisp)</span>
-                <span class="kn-slider-val" data-unroll-step-val>12 / 12</span>
-              </span>
-              <input class="kn-range" type="range" min="1" max="12" step="1" value="12" data-unroll-step />
-            </label>
-
-            <label class="kn-slider-row">
-              <span class="kn-slider-meta">
-                <span class="kn-slider-label">UV Safety Filter (Stops Fake Core)</span>
-                <span class="kn-slider-val" data-unroll-nuv-val>95%</span>
-              </span>
-              <input class="kn-range" type="range" min="0" max="100" step="5" value="95" data-unroll-nuv />
-            </label>
-          </div>
-
-          <p class="kn-status-banner" data-unroll-status aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Merged Simulation Pipeline (Working of the Current Pipeline) -->
-    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">02 · Physics-Unrolled Deconvolution Architecture</span>
-          <h2 class="showcase-h2" id="arch-heading">How the 3-Stage KINETIC Pipeline Works</h2>
-          <p class="showcase-lead">
-            Pairing 12 unrolled Richardson–Lucy physics updates with a SPADE-modulated U-Net, exact light conservation, and 8-fold rotation confidence checks.
-          </p>
-        </div>
-
-        <div class="arch-container" data-arch-flow>
-          <div class="arch-header-row">
-            <div class="arch-header-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>KineticNet Tri-Band Processing Flow</span>
-            </div>
-            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
-          </div>
-
-          <div class="arch-diagram-grid" role="tablist" aria-label="KINETIC pipeline stages">
-            <div class="arch-col-input">
-              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Tri-Band Sky-Subtracted FITS Ingestion" data-detail-badge="src/wcs_aligner.py · 193 Galaxies">
-                <span class="arch-node-kicker">Input</span>
-                <span class="arch-node-title">Tri-Band FITS</span>
-                <span class="arch-node-sub">FUV · NUV · SDSS r</span>
-              </button>
-              <span class="arch-arrow" aria-hidden="true">→</span>
-            </div>
-
-            <div class="arch-encoder-box">
-              <span class="arch-encoder-tag">Physics-Unrolled Deconvolution &amp; Flux Conservation</span>
-              <div class="arch-encoder-stages">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Stage 1: 12-Step Unrolled Richardson–Lucy" data-detail-badge="31×31 Moffat PSF Kernel">
-                  <span class="arch-node-kicker">Stage 1</span>
-                  <span class="arch-node-title">Unrolled RL (×12)</span>
-                  <span class="arch-node-sub">Exact telescope blur</span>
-                </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Stage 2: Tri-Band SPADE Modulated U-Net" data-detail-badge="NUV + SDSS r · ±0.45 cap">
-                  <span class="arch-node-kicker">Stage 2</span>
-                  <span class="arch-node-title">SPADE U-Net</span>
-                  <span class="arch-node-sub">Luptitude residual fix</span>
-                </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Stage 3: Flux Lock &amp; D4 Rotation Uncertainty" data-detail-badge="Global FE 0.366% · ±1σ">
-                  <span class="arch-node-kicker">Stage 3</span>
-                  <span class="arch-node-title">Flux Lock + D4 UQ</span>
-                  <span class="arch-node-sub">5.27% pixel uncertainty</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="arch-col-output">
-              <span class="arch-arrow" aria-hidden="true">→</span>
-              <div class="arch-output-stack">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Forward PSF Consistency &amp; Wald Audit" data-detail-badge="src/loss.py · Poisson KL">
-                  <span class="arch-node-kicker">QA Check</span>
-                  <span class="arch-node-title">Re-Blur Verification</span>
-                  <span class="arch-node-sub">Poisson KL + 4″–16″ ring</span>
-                </button>
-                <div class="arch-v-connector" aria-hidden="true"></div>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Quantized Tri-Band ONNX CPU Export" data-detail-badge="src/export_onnx.py · INT8">
-                  <span class="arch-node-kicker">Output</span>
-                  <span class="arch-node-title">ONNX INT8 Edge</span>
-                  <span class="arch-node-sub">1.53 MB · 141.8 ms CPU</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
-            <div class="arch-detail-top">
-              <div class="arch-detail-title-group">
-                <h3 class="arch-detail-title">Tri-Band Sky-Subtracted FITS Ingestion</h3>
-                <span class="arch-detail-badge">src/wcs_aligner.py · 193 Galaxies</span>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="0">
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Aligns coarse <code>GALEX FUV</code> ($4.2''$) and <code>NUV</code> ($5.3''$) to <code>SDSS r-band</code> ($1.3''$, $0.396''/\text{px}$) on a common $100 \times 100$ tangent-plane grid using Poisson-safe UV sky subtraction across <code>193</code> diverse galaxies.</p>
-                  <div class="arch-io-row">
-                    <span>Splits: <code>145 train / 24 val / 24 test</code></span>
-                    <span>Stratified: <code>Galaxy stellar mass</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Replaces biased median sky subtraction with true Poisson photon background estimates</li>
-                    <li>Keeps total photon counts per pixel exact across coordinate reprojection</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="1" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Unrolls <code>12</code> differentiable Richardson–Lucy deconvolution updates inside the network using an explicit $31 \times 31$ <code>GALEX FUV</code> Moffat PSF kernel—inverting telescope optics before learned refinement.</p>
-                  <div class="arch-io-row">
-                    <span>Physics core: <code>12 unrolled RL steps</code></span>
-                    <span>PSF model: <code>31×31 Moffat kernel</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Guarantees non-negative surface brightness at every intermediate step</li>
-                    <li>Offloads optical blur geometry from black-box weights onto known physics</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="2" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Refines the unrolled estimate inside an invertible Luptitude space via a lightweight <code>SPADE U-Net</code> ($\sim 1.1\text{M}$ params, bounded correction $\pm 0.45$) guided by <code>GALEX NUV</code> + <code>SDSS r</code> gradient channels.</p>
-                  <div class="arch-io-row">
-                    <span>Guides: <code>SDSS r + ∂x,∂y + NUV</code></span>
-                    <span>Correction cap: <code>±0.45 Luptitude</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li><code>NUV</code> marks active UV star formation so red optical bulges cannot leak into FUV</li>
-                    <li>Bounded correction preserves genuine photometry while recovering fine spiral structure</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="3" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Passes every restored galaxy through a differentiable global flux-conservation layer, then evaluates <code>8</code> dihedral ($D_4$) flips &amp; rotations at test time to output per-pixel $\pm 1\sigma$ confidence maps.</p>
-                  <div class="arch-io-row">
-                    <span>Global FE: <code>0.366% (&lt;1.16% on all 24)</code></span>
-                    <span>Uncertainty: <code>5.27% mean ±1σ D4 spread</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Pins total galaxy luminosity tightly to observed GALEX photon counts</li>
-                    <li>Flags low-SNR outer knots where reconstruction confidence drops</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="4" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Re-blurs every $100 \times 100$ prediction back down through the Moffat PSF to $25 \times 25$ and scores Poisson KL likelihood plus outer-disk $4''\text{–}16''$ aperture flux against real data and Wald synthetic ground truth.</p>
-                  <div class="arch-io-row">
-                    <span>Outskirt FE: <code>4.866% (4.7× vs Bicubic)</code></span>
-                    <span>Wald PSNR: <code>36.17 dB · R_e err 4.96%</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Explicit anti-leak penalty stops dead optical cores from raising UV surface brightness</li>
-                    <li>Checks both total and outskirt brightness rings so outer star-forming disks stay accurate</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="5" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Exports the 3-input Tri-Band model to PyTorch, ONNX FP32 (<code>5.00 MB</code>), and ONNX INT8 (<code>1.53 MB</code>) gated by automated radiometric drift thresholds across all <code>24</code> unseen test galaxies.</p>
-                  <div class="arch-io-row">
-                    <span>ONNX INT8: <code>141.8 ms (7.05 FPS CPU)</code></span>
-                    <span>Drift: <code>0.0001% flux · +0.02 dB PSNR</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Verified by <code>6/6</code> unit tests covering PSF physics, D4 symmetry, sky math &amp; splits</li>
-                    <li>Shrinks memory footprint <code>3.27×</code> with zero scientific photometry loss</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Measured Outcomes & Evidence -->
-    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">03 · Measured Outcomes &amp; Honest Limits</span>
-          <h2 class="showcase-h2" id="outcomes-heading">Photometry Accuracy &amp; Test Restoration</h2>
-          <p class="showcase-lead">
-            Evaluated on <code>24</code> unseen galaxies with exact caveats reported: KINETIC sharpens structure across <code>24/24</code> galaxies while keeping global flux error at <code>0.366%</code>.
-          </p>
-        </div>
-
-        <div class="bench-grid kn-outcomes-bench-grid">
-          <!-- Left Card: 5-Axis Capability Radar -->
-          <div class="bench-card" data-radar-chart data-ours-label="KINETIC Tri-Band" data-base-label="Classical Baselines">
-            <h3>Capability Comparison: KINETIC Tri-Band vs. Baselines</h3>
-            <div class="bench-svg-wrap">
-              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis comparison of KINETIC Tri-Band vs Classical Baselines across Outskirt Flux Accuracy, Wald PSNR, Size Precision, D4 Uncertainty, and Edge Speed">
-                <!-- Concentric Pentagons -->
-                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
-
-                <!-- Spokes -->
-                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
-
-                <!-- Baseline Polygon -->
-                <polygon points="180.0,104.0 198.1,139.1 196.0,167.0 166.0,164.2 152.0,136.0" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
-                <!-- KINETIC Polygon -->
-                <polygon points="180.0,54.8 265.9,117.1 233.0,218.0 127.0,218.0 94.1,117.1" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
-
-                <!-- Axis Labels -->
-                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Wald PSNR &amp; Rₑ</text>
-                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Outskirt Flux</text>
-                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Anti-Bulge NUV</text>
-                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">D4 Error Maps</text>
-                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">INT8 CPU Gate</text>
-
-                <!-- Interactive Metric Vertices -->
-                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="54.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Wald Restoration" data-ours="Best 36.17 dB PSNR &amp; 4.96% size Rₑ error (+29.05% sharpening)" data-base="Bicubic 30.28 dB (59.86% Rₑ err); RL 35.56 dB (higher Wald SSIM 0.949)"/>
-                <circle class="radar-vertex" tabindex="0" cx="265.9" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="4&quot;–16&quot; Outskirt Light" data-ours="4.866% outer error (1.3× vs RL, 4.7× vs Bicubic) · 0.366% global" data-base="Bicubic 22.879% outskirt error (note: Bicubic global FE is 0.145%)"/>
-                <circle class="radar-vertex" tabindex="0" cx="233.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Tri-Band Bulge Guard" data-ours="GALEX NUV cuts Wald Rₑ error 1.67× vs SDSS-Only guidance" data-base="SDSS-Only optical guide leaks red core flux into dead UV bulges"/>
-                <circle class="radar-vertex" tabindex="0" cx="127.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Pixel Confidence" data-ours="D4 symmetry outputs mean ±1σ spread of 5.27% across test galaxies" data-base="Classical RL and Bicubic provide single deterministic point estimates"/>
-                <circle class="radar-vertex" tabindex="0" cx="94.1" cy="117.1" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="ONNX Edge Deployment" data-ours="1.53 MB INT8 model runs 141.8 ms on CPU with 0.0001% flux drift" data-base="PyTorch FP32 is 4.95 MB (3.2× larger)">
-                </circle>
-              </svg>
-
-              <div class="bench-legend">
-                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>KINETIC Tri-Band (Ours)</span>
-                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>Classical / Un-Guided</span>
-              </div>
-              <div class="radar-readout" aria-live="polite">
-                <strong>Hover or click any vertex:</strong> Inspect measured gains and honest limits across 24 test galaxies.
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Card: Switchable Real Held-Out Restoration Panels (Zoomable) -->
-          <div class="bench-card kn-figure-panel">
-            <h3>Held-Out Galaxy Restorations (Click to Zoom)</h3>
-            <div class="kn-figure-tabs" role="group" aria-label="Select KINETIC restoration panel">
-              <button class="kn-figure-tab is-active" type="button" data-kn-fig-tab="lead" aria-pressed="true">3 Headline Galaxies</button>
-              <button class="kn-figure-tab" type="button" data-kn-fig-tab="panel6" aria-pressed="false">Full 6-Galaxy Panel</button>
-            </div>
-            <button type="button" class="post-figure-plate kn-figure-plate" data-kn-fig-plate data-title="KINETIC Headline Restoration: SDSS r Guide, GALEX FUV Input, Restored HR FUV & Residual">
-              <img data-kn-fig-img src="../../images/projects/kinetic.webp?v=20261204m" alt="Three held-out galaxies comparing SDSS r-band guide, blurry GALEX FUV input, KINETIC restored HR FUV, and forward PSF residual" loading="lazy" />
-            </button>
-            <p class="kn-figure-cap" data-kn-fig-cap>
-              <strong>3-Galaxy Restoration Summary:</strong> Recovers compact UV star-forming knots from coarse <code>4.2" GALEX FUV</code> frames with <code>0.07%–0.73%</code> global flux error and quiet forward PSF residuals.
-            </p>
-          </div>
-        </div>
-
-        <div class="outcomes-grid kn-outcomes-strip">
-          <div class="outcome-card">
-            <div class="outcome-kicker">+29.05% Sharpening</div>
-            <p>Sharpened <code>24/24</code> unseen galaxies (<code>3.02×</code> peak intensity) and hit <code>36.17 dB</code> Wald PSNR.</p>
-          </div>
-
-          <div class="outcome-card">
-            <div class="outcome-kicker">0.366% Flux Error</div>
-            <p>Every test galaxy stays within <code>1.16%</code> total flux; outer <code>4"–16"</code> error cut <code>4.7×</code> vs Bicubic.</p>
-          </div>
-
-          <div class="outcome-card">
-            <div class="outcome-kicker">5.27% D4 Uncertainty</div>
-            <p>8-fold rotation check maps pixel-level $\pm 1\sigma$ uncertainty across restored star-forming knots.</p>
-          </div>
-
-          <div class="outcome-card">
-            <div class="outcome-kicker">1.53 MB ONNX INT8</div>
-            <p><code>3.27×</code> smaller quantized CPU deployment running in <code>141.8 ms</code> with <code>0.0001%</code> drift.</p>
-          </div>
-        </div>
-
-        <div class="motivation-prose kn-reflection-card">
-          <div class="story-callout-kicker">Key Takeaway &amp; Honest Limits</div>
-          <p>
-            While simple <code>Bicubic</code> (<code>0.145%</code>) and <code>Richardson–Lucy</code> (<code>0.275%</code>) have slightly lower global averages—and <code>RL</code> edges Wald SSIM (<code>0.949</code> vs <code>0.935</code>)—this <code>24</code>-galaxy audit proved a clear engineering rule: AI sharpening is only trustworthy as a scientific instrument when you embed forward optics and verify conserved brightness.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Real-Time Galaxy Restoration Showcase + Ablation Explorer (#counterfactuals) -->
-    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">04 · Interactive Restoration &amp; Galaxy Lab</span>
-          <h2 class="showcase-h2" id="cf-heading">Watch Real Galaxies Sharpen in Real Time</h2>
-          <p class="showcase-lead">
-            Pick any real galaxy below to watch blurry <code>GALEX</code> UV images sharpen live step by step, then inspect all <code>24</code> unseen galaxies and <code>5</code> benchmark methods.
-          </p>
-        </div>
-
-        <!-- Widget 2: Real-Time Held-Out Galaxy Restoration Player (6 Genuine Galaxies from kinetic_best.pt) -->
-        <div class="kn-sim-card" data-real-sim>
-          <div class="kn-sim-head">
-            <span class="kn-sim-kicker">Interactive Demo (2 of 3) · Live Inference on Held-Out Survey Data</span>
-            <h3>Real-Time GALEX + SDSS Galaxy Restoration Player</h3>
-            <p>Each sample shows an actual unseen galaxy from our test split: compare the sharp optical guide (left), blurry UV telescope input (middle), and live <code>KINETIC</code> restoration (right).</p>
-
-            <div class="kn-btn-group" role="group" aria-label="Select real held-out test galaxy">
-              <button class="kn-pill-btn is-active" type="button" data-real-gal="0" aria-pressed="true">#0 Compact Core</button>
-              <button class="kn-pill-btn" type="button" data-real-gal="4" aria-pressed="false">#4 Extended Spiral</button>
-              <button class="kn-pill-btn" type="button" data-real-gal="9" aria-pressed="false">#9 Starburst</button>
-              <button class="kn-pill-btn" type="button" data-real-gal="13" aria-pressed="false">#13 Faint Clumps</button>
-              <button class="kn-pill-btn" type="button" data-real-gal="18" aria-pressed="false">#18 Knot Ring</button>
-              <button class="kn-pill-btn" type="button" data-real-gal="23" aria-pressed="false">#23 Tilted Disk</button>
-            </div>
-          </div>
-
-          <div class="kn-controls-bar kn-controls-bar--transport">
-            <label class="kn-slider-row">
-              <span class="kn-slider-meta">
-                <span class="kn-slider-label">Scrub Restoration Step (0 Blurry → 12 Crisp)</span>
-                <span class="kn-slider-val" data-real-step-val>Step 0 / 12</span>
-              </span>
-              <input class="kn-range" type="range" min="0" max="12" step="1" value="0" data-real-step />
-            </label>
-
-            <div class="kn-slider-row kn-transport-row" role="group" aria-label="Restoration step playback controls">
-              <button class="kn-pill-btn" type="button" data-real-prev>← Prev</button>
-              <button class="kn-pill-btn kn-pill-btn--action is-active" type="button" data-real-play>Pause</button>
-              <button class="kn-pill-btn" type="button" data-real-next>Next →</button>
-            </div>
-          </div>
-
-          <div class="kn-triptych-grid">
-            <div class="kn-canvas-box">
-              <div class="kn-canvas-header">
-                <span class="kn-canvas-title">SDSS Optical Guide (Sharp)</span>
-                <span class="kn-canvas-stat" data-real-sdss-stat>Test Gal #0</span>
-              </div>
-              <canvas class="kn-canvas" data-real-sdss width="280" height="232" aria-label="Inverted high-resolution SDSS optical reference image of selected galaxy"></canvas>
-            </div>
-
-            <div class="kn-canvas-box">
-              <div class="kn-canvas-header">
-                <span class="kn-canvas-title">Blurry GALEX Input (Before)</span>
-                <span class="kn-canvas-stat">4.2" PSF Blur</span>
-              </div>
-              <canvas class="kn-canvas" data-real-blur width="280" height="232" aria-label="Native blurry GALEX ultraviolet image before restoration"></canvas>
-            </div>
-
-            <div class="kn-canvas-box kn-col--ours">
-              <div class="kn-canvas-header">
-                <span class="kn-canvas-title">Live KINETIC Restoration</span>
-                <span class="kn-canvas-stat-group">
-                  <button class="kn-mini-pill" type="button" data-real-wipe aria-pressed="false" title="Toggle interactive blurry vs restored wipe divider">Split Wipe</button>
-                  <span class="kn-canvas-stat" data-real-kin-stat>Sharpening 0/12</span>
-                </span>
-              </div>
-              <canvas class="kn-canvas" data-real-kin tabindex="0" width="280" height="232" aria-label="Animated KINETIC restored high-resolution ultraviolet image; click or drag to wipe against blurry GALEX input"></canvas>
-            </div>
-          </div>
-
-          <div class="kn-telemetry-strip" aria-label="Selected galaxy photometry measurements">
-            <div class="kn-telemetry-card">
-              <span class="kn-telemetry-k">Total Light Error</span>
-              <span class="kn-telemetry-v" data-real-v-glob>0.39%</span>
-            </div>
-            <div class="kn-telemetry-card">
-              <span class="kn-telemetry-k">Sharpening Gain</span>
-              <span class="kn-telemetry-v" data-real-v-sharp>+47.3%</span>
-            </div>
-            <div class="kn-telemetry-card">
-              <span class="kn-telemetry-k">Brightest Clump Boost</span>
-              <span class="kn-telemetry-v" data-real-v-peak>3.83×</span>
-            </div>
-            <div class="kn-telemetry-card">
-              <span class="kn-telemetry-k">Confidence Band (±1σ)</span>
-              <span class="kn-telemetry-v" data-real-v-unc>±7.2%</span>
-            </div>
-          </div>
-
-          <p class="kn-status-banner" data-real-status aria-live="polite"></p>
-        </div>
-
-        <!-- Widget 3: 5-Way Method Benchmark & 24 Held-Out Test Galaxies -->
-        <div class="kn-sim-card kn-sim-card--spaced" data-eval-sim>
-          <div class="kn-sim-head">
-            <span class="kn-sim-kicker">Interactive Benchmark (3 of 3) · 5 Methods &amp; 24 Unseen Galaxies</span>
-            <h3>5-Way Method Comparison &amp; Galaxy Color Recovery</h3>
-            <p>Switch accuracy metrics below—and click any of the <code>24</code> unseen galaxies on the right to see how coarse blur washed out its colors until <code>KINETIC</code> restored them.</p>
-
-            <div class="kn-btn-group" role="group" aria-label="Select evaluation metric">
-              <button class="kn-pill-btn is-active" type="button" data-eval-metric="outFe" aria-pressed="true">Outer Halo Error</button>
-              <button class="kn-pill-btn" type="button" data-eval-metric="waldPsnr" aria-pressed="false">Focus Clarity (PSNR)</button>
-              <button class="kn-pill-btn" type="button" data-eval-metric="waldRe" aria-pressed="false">Size Accuracy (Rₑ)</button>
-              <button class="kn-pill-btn" type="button" data-eval-metric="sharp" aria-pressed="false">Sharpening Gain</button>
-            </div>
-          </div>
-
-          <div class="kn-compare-grid">
-            <div class="kn-canvas-box">
-              <div class="kn-canvas-header">
-                <span class="kn-canvas-title">5-Method Benchmark (24 Unseen Galaxies)</span>
-                <span class="kn-canvas-stat" data-eval-bar-stat>Tri-Band: 4.87%</span>
-              </div>
-              <canvas class="kn-canvas" data-eval-bars width="460" height="278" aria-label="Horizontal bar chart comparing Bicubic, Richardson-Lucy, No-Guide, SDSS-Only, and Tri-Band KINETIC"></canvas>
-            </div>
-
-            <div class="kn-canvas-box">
-              <div class="kn-canvas-header">
-                <span class="kn-canvas-title">24 Test Galaxies · Radial Color Gradient Δ(FUV − r)</span>
-                <span class="kn-canvas-stat" data-eval-gal-stat>Test Gal #0: Δ(FUV − r) +1.16</span>
-              </div>
-              <canvas class="kn-canvas kn-canvas--interactive" data-eval-galaxies width="460" height="278" aria-label="Interactive scatter comparison of raw blurred vs KINETIC restored radial color gradients across all 24 test galaxies"></canvas>
-            </div>
-          </div>
-
-          <p class="kn-status-banner" data-eval-status aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Timeline Bridge -->
-    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
-      <div class="wrap">
-        <div class="bridge-card">
-          <div class="bridge-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <span class="showcase-eyebrow">05 · Where This Led Next</span>
-          <h2 id="bridge-heading">From UV Galaxy Sharpening to Satellite Fusion</h2>
-          <p>
-            This multi-resolution fusion and brightness-conservation discipline transferred straight into Earth observation in <a href="../radar-hsi/"><code>RADAR-HSI</code></a> (sharpening 360 m ocean spectroscopy with 20 m radar), coordinate alignment in <a href="../vistar/"><code>VISTAR</code></a>, and prior-guided surrogates in <a href="../cell-pinn/"><code>Cell-PINN</code></a>.
-          </p>
-
-          <div class="bridge-actions">
-            <a class="button" href="https://github.com/human1sh/KINETIC" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="wrap footer-row">
-        <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
-      </div>
-    </footer>
-  </main>
-
-  <!-- Native accessible figure lightbox -->
-  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
-    <div class="lightbox-bar">
-      <strong id="lightbox-title">Figure</strong>
-      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Academia &middot; UV Super-Resolution &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
+    <h1 id="nm"></h1>
+    <p class="hero-hook">A model that sharpens an image but alters the flux has broken the measurement.</p>
+    <p class="lead" id="ld"></p>
+    <div class="hero-brief" aria-label="Mission briefing">
+      <div><span>Sensors</span><strong>GALEX FUV (4.2&Prime;) + NUV (5.3&Prime;) + SDSS r (1.3&Prime;)</strong></div>
+      <div><span>Sample</span><strong>193 galaxies &middot; leak-free 145 / 24 / 24 mass-stratified</strong></div>
+      <div><span>Dual-Use</span><strong>UV astrophysics &middot; Thermal/SWIR EO pan-sharpening</strong></div>
     </div>
-    <img id="lightbox-img" src="" alt="" />
-  </dialog>
+    <p class="hero-origin">DST-SERB Research at IIA Bengaluru &middot; 9 interactive chapters &middot; exact D4 equivariance UQ</p>
+    <div class="hero-controls">
+      <div class="tog" role="group" aria-label="Reading level">
+        <span>Read:</span>
+        <button id="bpl" class="on" type="button">Plain English</button>
+        <button id="bte" type="button">Technical</button>
+      </div>
+      <nav class="hero-hooks" aria-label="Jump to section">
+        <a class="prim" href="#story">Interactive story &darr;</a>
+        <a href="#sent-8">Radial explorer &darr;</a>
+        <a href="#gallery-s">Figures &amp; metrics &darr;</a>
+        <a href="#dual-use">Dual-use &amp; team &darr;</a>
+      </nav>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main class="wrap" id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="stage">
+        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+        <svg id="k-svg" viewBox="0 0 600 600" role="img" aria-label="Tri-band galaxy super-resolution and radial flux conservation stage">
+          <defs>
+            <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width=".6"/></pattern>
+            <radialGradient id="fuvBlur" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity=".9"/>
+              <stop offset="45%" stop-color="#7dd3fc" stop-opacity=".42"/>
+              <stop offset="100%" stop-color="#0b0b0e" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="redBulge" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f87171" stop-opacity=".85"/>
+              <stop offset="55%" stop-color="#fbbf24" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#0b0b0e" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#g)"/>
+          <g id="k-galaxy" transform="translate(300,360)"></g>
+          <g id="k-split" opacity="0"></g>
+          <g id="k-profile" opacity="0"></g>
+          <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
+            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
+            <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">GALEX FUV + SDSS r</text>
+            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">FUV: 4.2&Prime; PSF (27&times;27 px)</text>
+            <text x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)">SDSS r: 1.3&Prime; PSF (100&times;100)</text>
+            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">3.2&times; resolution gap</text>
+          </g>
+          <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
+            <rect width="240" height="94" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
+            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">BASELINE FAILURE MODES</text>
+            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Bicubic: 22.88% outskirt FE</text>
+            <text x="14" y="60" font-size="11" fill="#f4f2ec" font-family="var(--mono)">RL 15:   6.33% outskirt FE</text>
+            <text x="14" y="79" font-size="10" fill="#fca5a5" font-family="var(--mono)">PSF wings smear 4&Prime;&ndash;16&Prime; light</text>
+          </g>
+          <g id="leak-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
+            <rect width="240" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(251,191,36,.55)"/>
+            <text x="14" y="22" font-size="10.5" fill="#fbbf24" font-family="var(--mono)" font-weight="600">OPTICAL-ONLY HAZARD</text>
+            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">SDSS-only R_e err: 8.28%</text>
+            <text x="14" y="59" font-size="11" fill="#4ade80" font-family="var(--mono)">+NUV gate R_e err: 4.96%</text>
+            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">Blocks dead red bulges</text>
+          </g>
+        </svg>
+        <div class="qa-overlay" id="qa-overlay" aria-live="polite">
+          <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--box);text-transform:uppercase;margin-bottom:8px;">Tri-Band ONNX CPU Audit (24 Galaxies)</div>
+          <div class="qa-row"><span>PyTorch FP32</span><span>baseline &middot; 0.366% FE</span></div>
+          <div class="qa-row"><span>ONNX FP32 (5.00 MB)</span><span class="qa-pass">PASS &middot; 159.1 ms (0.0000%)</span></div>
+          <div class="qa-row"><span>ONNX INT8 (1.53 MB)</span><span class="qa-pass">PASS &middot; 141.8 ms (0.0001%)</span></div>
+          <div class="qa-stamp">3.27&times; Smaller &middot; +0.02 dB</div>
+        </div>
+        <div id="ro" aria-live="polite"></div>
+      </div>
+
+      <aside class="deck" aria-label="Interactive story chapters">
+        <div class="deck-body" id="steps"></div>
+        <div class="deck-nav">
+          <button type="button" id="btn-prev" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <button type="button" id="btn-next">Next &rarr;</button>
+        </div>
+      </aside>
+    </div>
+    <div class="sentinels" id="sentinels" aria-hidden="true"></div>
+  </div>
+</main>
+
+<section class="block wrap" id="gallery-s">
+  <div class="sec-head">
+    <h2>The results in figures</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#sent-8">&larr; Radial explorer &uarr;</a>
+      <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+    </div>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
+</section>
+
+<section class="block wrap" id="dual-use">
+  <div class="sec-head">
+    <h2>Dual-use &amp; honest limitations</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#gallery-s">&larr; Figures &uarr;</a>
+      <a class="sec-btn" href="#">Top &uarr;</a>
+    </div>
+  </div>
+  <div class="dual-wrap">
+    <div class="dual-box">
+      <h3>Same method, two uses <span class="pill-c">Academia</span><span class="pill-d">EO Transfer</span></h3>
+      <ul>
+        <li><strong style="color:var(--water)">UV Astrophysics:</strong> Resolving outer-disk star formation (`4&Prime;&ndash;16&Prime;`) in `193` GALEX galaxies using `1.3&Prime;` SDSS optical guides without altering total UV photon counts.</li>
+        <li><strong style="color:var(--box)">Earth Observation Pan-Sharpening:</strong> Coarse thermal/SWIR bands guided by sharp `10 m` Sentinel-2 or Cartosat panchromatic bands with MTF-consistent radiometric conservation and `D4` uncertainty.</li>
+      </ul>
+    </div>
+    <div class="dual-box">
+      <h3>What remains open</h3>
+      <ul>
+        <li><strong>Conservation vs. lowest FE:</strong> Bicubic (`0.145%`) and RL (`0.275%`) have lower raw global FE; KINETIC conserves flux within `&lt; 1.16%` across all `24` galaxies while sharpening structure.</li>
+        <li><strong>SSIM edge:</strong> Classical RL scores slightly higher on forward SSIM (`0.638` vs `0.637`) and Wald SSIM (`0.949` vs `0.935`).</li>
+        <li><strong>Sample scope:</strong> Tested on `24` unseen galaxies from a single survey pair (`GALEX + SDSS`), ~`142&ndash;159 ms` CPU per `100&times;100` cutout; UVIT validation is next.</li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="team-subhead">What a team gets from this work</h2>
+  <div class="hire" id="hire"></div>
+  <footer class="cta-row" aria-label="Contact and repository links">
+    <h2 id="ask"></h2>
+    <div class="cta-links" id="links"></div>
+  </footer>
+</section>
+
+<script>
+const PROJECT = {
+  name: 'KINETIC',
+  lead: 'Telescopes see ultraviolet star-forming rings at blurry 4.2″ resolution while optical cameras see sharp 1.3″ structure. KINETIC sharpens UV galaxies 3.2× using optical + near-UV guides without inventing a single photon of light.',
+  stats: [
+    [0.366, 3, '%', 'global flux error', 'All 24 test galaxies < 1.16% ↗', '#sent-5'],
+    [4.866, 3, '%', 'outskirt (4″–16″) FE', '1.3× better than RL · 4.7× vs Bicubic ↗', '#gallery-s'],
+    [36.17, 2, ' dB', 'Wald GT PSNR', '4.96% R_e error (best of all) ↗', '#sent-5'],
+    [5.27, 2, '%', 'mean D4 ±1σ uncertainty', 'Calibrated orbit error bars ↗', '#sent-7'],
+    [141.8, 1, ' ms', 'INT8 CPU inference', '1.53 MB · 0.0001% flux drift ↗', '#sent-6']
+  ],
+  chapters: [
+    { m: 'question', stage: 'Input', stagetech: 'GALEX + SDSS',
+      h: 'The question',
+      plain: 'Ultraviolet light traces young stars, especially in faint outer galaxy disks. But GALEX FUV images are 3.2× blurrier than SDSS optical images — squeezing a 40″ galaxy into just 27×27 coarse pixels.',
+      tech: 'Native GALEX Far-UV (4.2″ FWHM PSF, 1.5″/px) limits a 40″ galaxy to ~9–10 blended radial apertures, whereas SDSS r-band (1.3″ FWHM, 0.396″/px) resolves 100×100 pixels.',
+      points: [
+        ['Dataset', '193 paired galaxies across post-mergers, spirals, dwarfs, and quenched controls.'],
+        ['Hard rule', 'Any sharpening that alters total photon flux breaks physical star-formation measurements.']
+      ],
+      jargon: ['Input: 3.2× PSF gap', 'Because the GALEX PSF spreads central light far into the outskirts, coarse radial photometry mixes core and outer-disk UV light together unless deconvolved.'],
+      team: 'Starts from a physical measurement ceiling, not from an off-the-shelf super-resolution benchmark.' },
+    { m: 'baseline', h: 'First attempt: baselines fail',
+      plain: 'Plain bicubic stretching leaves outer rings smeared by nearly 23%. Classical Richardson–Lucy deconvolution sharpens the core, but still misses outer-disk flux and struggles with noisy UV photon counts.',
+      tech: 'Across 24 unseen test galaxies: Bicubic upsampling suffers 22.879% outskirt (4″–16″) flux error and 59.86% Wald R_e error; 15-iteration Richardson–Lucy drops outskirt FE to 6.332% (5.57% Wald R_e err).',
+      points: [
+        ['Bicubic', '0.145% global FE only because it barely moves pixels — fails completely on structure (30.28 dB Wald PSNR).'],
+        ['RL (15 iter)', 'Strong classical baseline (25.63 dB fwd PSNR), but amplifies Poisson shot noise in faint outskirts.']
+      ],
+      jargon: ['Outskirt 4″–16″ FE', 'Global flux error hides local mistakes. Measuring flux error inside the 4″–16″ annulus tests whether faint outer star-forming rings keep their true brightness.'],
+      team: 'Benchmarks strong classical physics baselines first so every neural gain must earn its keep.' },
+    { m: 'leak', h: 'The optical-guide trap',
+      plain: 'Using a sharp optical photo as a guide has a hidden danger: old, dead galaxy cores glow bright red in optical light while sitting completely dark in UV. A naive optical guide paints fake UV light onto dead cores.',
+      tech: 'Ablating SDSS-Only guidance raised Wald R_e error from 4.96% to 8.28% because red quiescent bulges lack FUV emission. High-SNR GALEX NUV (5.3″ PSF) isolates genuinely UV-active star-forming regions.',
+      points: [
+        ['SDSS-Only risk', 'Sharp optical edges leak non-UV bulge structure into the FUV reconstruction.'],
+        ['Tri-band fix', 'NUV acts as a physical spectral gate; SDSS r supplies 1.3″ spatial boundaries.']
+      ],
+      jargon: ['Cross-band spectral leakage', 'High-resolution guide bands only help when their physics correlates with the target band. Pairing SDSS r with NUV prevents red bulges from hallucinating UV flux.'],
+      team: 'Diagnoses physical failure modes of cross-band guidance instead of blindly concatenating channels.' },
+    { m: 'unroll', snap: 1, stage: 'Unroll', stagetech: '12-step RL + SPADE',
+      h: 'The fix: physics-unrolled Tri-Band',
+      plain: 'Instead of a black-box CNN, KINETIC unrolls 12 steps of classical Richardson–Lucy deconvolution inside the network, pairs it with a SPADE U-Net guided by SDSS r and NUV, and locks total brightness with an exact flux-conservation layer.',
+      tech: '3-stage KineticNet (~1.1M params): (1) 12-step unrolled RL with exact 31×31 Moffat PSF, (2) invertible Luptitude dual-branch U-Net modulated by SPADE [sdr, ∂x, ∂y, nuv_norm], and (3) differentiable radiometric flux-conservation layer.',
+      points: [
+        ['Loss physics', 'Forward Moffat PSF + ↓4× consistency, Poisson KL (shot noise), ∂x/∂y gradients, and 4″–16″ outskirt flux loss.'],
+        ['Flux lock', 'Exact linear physical CPS flux conserved within < 1.16% across all 24 held-out galaxies.']
+      ],
+      jargon: ['Unrolled RL + SPADE', 'Algorithm unrolling embeds known PSF physics directly into network layers, while SPADE injects sharp optical/NUV edges only as spatial modulation — never overwriting conserved photon totals.'],
+      team: 'Combines classical inverse-problem physics with modern conditional modulation.' },
+    { m: 'split', stage: 'Split', stagetech: '145 / 24 / 24',
+      h: 'Testing without leakage',
+      plain: 'Galaxies of different masses look completely different. I split all 193 galaxies by stellar mass into 145 training, 24 validation, and 24 completely unseen test galaxies — plus synthetic Wald-protocol ground truth.',
+      tech: 'Mass-stratified 145/24/24 split verified by unit tests (tests/test_psf_physics.py), evaluated on both real GALEX+SDSS forward-PSF consistency and synthetic Wald-protocol ground truth where exact high-res truth is known.',
+      points: [
+        ['Real + Wald', 'Tests both real-sky photon consistency and synthetic ground-truth PSNR / R_e recovery.'],
+        ['D4-safe aug', 'Dihedral (D4) flips/rotations preserve exact flux during training without distorting PSF symmetry.']
+      ],
+      jargon: ['Wald protocol', 'In multi-resolution imaging, true high-res UV images do not exist at 1.3″. Downsampling known images by 4× with the telescope PSF creates exact synthetic ground truth for rigorous validation.'],
+      team: 'Validates both real observations and synthetic ground truth under strict stratified splits.' },
+    { m: 'done', stage: 'Train', stagetech: '0.366% FE',
+      h: 'The result',
+      plain: 'Tri-band KINETIC achieves 0.366% global flux error, cuts outer-disk flux error to 4.87% (4.7× better than bicubic), and beats every baseline on synthetic sharpness and galaxy size recovery.',
+      tech: 'On 24 held-out galaxies: 0.366% global FE (all 24 < 1.16%), 4.866% outskirt 4″–16″ FE (1.3× vs RL, 4.7× vs Bicubic), +29.05% R_e sharpening (3.02× peak), best Wald PSNR (36.17 dB), and best Wald R_e error (4.96%).',
+      points: [
+        ['vs No-Guide', 'Tri-band improves Wald R_e err from 6.41% → 4.96% and Wald PSNR from 35.75 → 36.17 dB.'],
+        ['vs SDSS-Only', 'Adding NUV cuts Wald R_e error 1.67× (8.28% → 4.96%), proving the spectral gate works.']
+      ],
+      jargon: ['Effective radius (R_e)', 'Half-light radius measures how compact a galaxy appears. Blurring inflates R_e; accurate deconvolution recovers true star-forming compactness without over-sharpening noise.'],
+      team: 'Demonstrates clean ablation wins across No-Guide, SDSS-Only, and Tri-Band.' },
+    { m: 'qa', stage: 'QA gate', stagetech: 'ONNX FP32/INT8',
+      h: 'Audited edge deployment',
+      plain: 'Both FP32 and 3.27× smaller INT8 ONNX models pass the radiometric drift check across all 24 test galaxies — keeping flux drift below 0.0001% on a standard CPU.',
+      tech: '3-input Tri-Band ONNX Runtime CPU audit (100×100 cutouts, all 24 test galaxies): ORT FP32 (5.00 MB) runs in 159.1 ms (0.0000% flux drift); ORT INT8 (1.53 MB, 3.27× smaller) runs in 141.8 ms (7.1 FPS) with 0.0001% flux drift and +0.02 dB PSNR drift.',
+      points: [
+        ['FP32', '159.1 ms · 1.21e-07 max abs diff vs PyTorch (ACCEPTED).'],
+        ['INT8', '141.8 ms · 1.53 MB · 0.0001% flux drift (ACCEPTED).']
+      ],
+      jargon: ['Radiometric drift gate', 'Unlike generic image classifiers, scientific super-resolution exports must prove quantization does not bias total flux or radial surface brightness before deployment.'],
+      team: 'Treats scientific accuracy drift as a hard deployment gate.' },
+    { m: 'uq', stage: 'Output', stagetech: 'D4 ±1σ UQ',
+      h: 'Calibrated uncertainty maps',
+      plain: 'Running the galaxy through all 8 symmetry orientations of a square gives every pixel an exact ±1σ confidence band — turning a single sharpened picture into error-barred science.',
+      tech: 'Exact D4 dihedral-group equivariance uncertainty quantification across all 24 unseen galaxies yields 5.27% mean ±1σ relative pixel uncertainty (range 2.47%–7.21%), bounding radial surface-brightness profiles.',
+      points: [
+        ['Zero extra training', 'D4 orbit variance exploits geometric symmetry at inference time.'],
+        ['Science ready', 'Provides ±1σ bands on radial Σ_SFR and (FUV − r) color profiles.']
+      ],
+      jargon: ['D4 equivariance UQ', 'Averaging predictions across the 8 rotations and reflections of the dihedral group D4 measures directional sensitivity per pixel as calibrated ±1σ uncertainty.'],
+      team: 'Delivers uncertainty-quantified measurements rather than overconfident point estimates.' },
+    { m: 'explore', x: 1, h: 'Explore method trade-offs',
+      plain: 'Compare all 5 evaluated methods across real outskirt flux error, global flux error, Wald PSNR, and R_e recovery — or slide the outer-disk aperture to see how PSF wings affect faint light.',
+      tech: 'Interactive audit of the exact README benchmark table (24 unseen test galaxies) plus illustrative PSF-wing sensitivity across the 4″–16″ outskirt annulus.',
+      jargon: ['Verified benchmark audit', 'All 5 method metrics below are exact values from 4_KINETIC/README.md; the radial curve illustrates PSF-wing recovery across 0″–20″.'],
+      team: 'Makes every ablation and baseline comparison directly inspectable.' }
+  ],
+  charts: [
+    { t: 'Outskirt 4″–16″ flux error (%, lower is better)', k: 'bar', rows: [
+      ['Bicubic upsampling', 22.879, 'dry', '22.88%'],
+      ['Richardson–Lucy (15 iter)', 6.332, 'par', '6.33%'],
+      ['KINETIC (SDSS-Only)', 4.917, 'water', '4.92%'],
+      ['KINETIC (Tri-Band)', 4.866, 'act', '4.87%']
+    ], n: 'Exact test scores (24 galaxies): 4.7× better than Bicubic, 1.3× better than RL.' },
+    { t: 'Wald-protocol R_e size error (%, lower is better)', k: 'bar', rows: [
+      ['Bicubic upsampling', 59.86, 'dry', '59.86%'],
+      ['KINETIC (SDSS-Only)', 8.28, 'par', '8.28%'],
+      ['Richardson–Lucy (15 iter)', 5.57, 'water', '5.57%'],
+      ['KINETIC (Tri-Band)', 4.96, 'act', '4.96%']
+    ], n: 'NUV spectral gate cuts R_e error 1.67× vs SDSS-Only (8.28% → 4.96%).' },
+    { t: 'Wald GT PSNR (dB, higher is better)', k: 'bar', rows: [
+      ['Bicubic', 30.28, 'dry', '30.28'],
+      ['RL (15 iter)', 35.56, 'water', '35.56'],
+      ['KINETIC (Tri-Band)', 36.17, 'act', '36.17']
+    ], n: 'Best synthetic ground-truth PSNR across all 5 evaluated methods.' },
+    { t: 'Mass-stratified galaxy split (193)', k: 'stack', rows: [
+      ['Train', 145, 'water'],
+      ['Validation', 24, 'par'],
+      ['Test', 24, 'act']
+    ], n: 'Leak-free stellar-mass-stratified split; pytest-verified.' },
+    { t: 'Global flux error & conservation (24 test galaxies)', k: 'bar', rows: [
+      ['Bicubic (unsharpened)', 0.145, 'water', '0.145%'],
+      ['RL (15 iter)', 0.275, 'par', '0.275%'],
+      ['KINETIC (Tri-Band)', 0.366, 'act', '0.366%']
+    ], n: 'All 24/24 Tri-Band test galaxies conserve flux within < 1.16% while sharpening.' },
+    { t: 'Tri-Band ONNX CPU compression (100×100)', k: 'stack', rows: [
+      ['INT8 (1.53 MB · 141.8 ms)', 1.53, 'act'],
+      ['FP32 overhead (3.47 MB)', 3.47, 'line']
+    ], n: '3.27× smaller INT8 model with 0.0001% flux drift and +0.02 dB PSNR drift.' }
+  ],
+  hire: [
+    ['Embeds physics in ML', 'Unrolls 12-step Richardson–Lucy + Moffat PSF rather than using unconstrained black-box CNNs.'],
+    ['Catches cross-band traps', 'Proved SDSS-only guides leak red bulges (8.28% R_e err) and solved it with NUV gating (4.96%).'],
+    ['Conserves measurements', '0.366% global flux error with D4 equivariance ±1σ pixel uncertainty maps.'],
+    ['Ships verified edge models', 'Audited 1.53 MB INT8 ONNX at 141.8 ms CPU with 0.0001% radiometric drift.']
+  ],
+  ask: 'Building physics-constrained imaging or EO pipelines? Let’s talk.',
+  links: [
+    ['Email Himanshu', 'mailto:himanshubhisikar@gmail.com', true],
+    ['KINETIC on GitHub ↗', 'https://github.com/human1sh/KINETIC', false],
+    ['All projects', '../../#projects', false]
+  ]
+};
+
+const METHODS = {
+  bicubic: { name: 'Bicubic', outFE: 22.879, globFE: 0.145, psnr: 30.28, reErr: 59.86, sharp: 0.15, col: 'var(--dry)' },
+  rl:      { name: 'RL (15 iter)', outFE: 6.332, globFE: 0.275, psnr: 35.56, reErr: 5.57, sharp: 0.72, col: 'var(--par)' },
+  noguide: { name: 'No-Guide', outFE: 4.481, globFE: 0.383, psnr: 35.75, reErr: 6.41, sharp: 0.82, col: 'var(--water)' },
+  sdss:    { name: 'SDSS-Only', outFE: 4.917, globFE: 0.370, psnr: 36.10, reErr: 8.28, sharp: 0.88, col: 'var(--water)' },
+  tri:     { name: 'Tri-Band', outFE: 4.866, globFE: 0.366, psnr: 36.17, reErr: 4.96, sharp: 1.0, col: 'var(--act)' }
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], P = PROJECT;
+const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+$('#nm').textContent = P.name;
+$('#ld').textContent = P.lead;
+$('#ask').textContent = P.ask;
+$('#stats').innerHTML = P.stats.map(s => `<a class="kpi-item" href="${s[5]}"><b data-to="${s[0]}" data-dec="${s[1]}" data-suf="${s[2]}">0</b><span>${s[3]}</span><small>${s[4]}</small></a>`).join('');
+$('#links').innerHTML = P.links.map(l => `<a class="${l[2] ? 'prim' : ''}" href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l[0]}</a>`).join('');
+$('#hire').innerHTML = P.hire.map(h => `<div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
+
+const SNAP = `<div class="snap-row"><div class="snap-ctrl"><label for="tsl">Unrolled RL + SPADE weight <output id="tout">0%</output></label><input id="tsl" type="range" min="0" max="100" value="0"></div><button id="snap" type="button">Run 12-step unroll</button></div>`;
+const EXP = `<label for="ap">Outskirt annulus radius <output id="apo">10″</output></label><input id="ap" type="range" min="4" max="16" step="1" value="10"><div id="chips" role="group" aria-label="Select method" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:.35rem"><button class="chip" type="button" data-f="bicubic">Bicubic</button><button class="chip" type="button" data-f="rl">RL 15</button><button class="chip" type="button" data-f="sdss">SDSS-Only</button><button class="chip on" type="button" data-f="tri">Tri-Band</button></div><div id="drawer"></div>`;
+$('#steps').innerHTML = P.chapters.map((c, i) => {
+  const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
+  const pts = c.points && c.points.length ? `<ul class="ch-points">${c.points.map(p => `<li><strong>${p[0]}:</strong> ${p[1]}</li>`).join('')}</ul>` : '';
+  const jarg = c.jargon ? `<div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>` : '';
+  return `<div class="step${i === 0 ? ' on' : ''}" id="ch-${i}" data-idx="${i}" data-mode="${c.m}"><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${pts}${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div>`;
+}).join('');
+$('#sentinels').innerHTML = P.chapters.map((_, i) => `<div class="sentinel" id="sent-${i}" data-idx="${i}"></div>`).join('');
+
+const S = { mode: 'question', u: 0, mth: 'tri', ap: 10 };
+let curCh = 0, ran = false;
+
+const stageChapters = P.chapters.map((c, i) => c.stage ? { idx: i, stage: c.stage } : null).filter(Boolean);
+const ps = $('#pipe-strip');
+stageChapters.forEach((sc, k) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pipe-pill' + (k === 0 ? ' on' : '');
+  b.setAttribute('role', 'tab'); b.dataset.ch = sc.idx; b.textContent = sc.stage;
+  b.onclick = () => jumpChapter(sc.idx, true);
+  ps.append(b);
+});
+function syncStagePill(chIdx) {
+  let active = stageChapters[0].idx;
+  stageChapters.forEach(sc => { if (sc.idx <= chIdx) active = sc.idx; });
+  $$('.pipe-pill').forEach(p => p.classList.toggle('on', +p.dataset.ch === active));
+}
+
+function drawStage() {
+  const m = S.mode, kg = $('#k-galaxy'), ks = $('#k-split'), kp = $('#k-profile');
+  const sHud = $('#scene-hud'), bHud = $('#baseline-hud'), lHud = $('#leak-hud'), qaEl = $('#qa-overlay');
+  sHud.setAttribute('opacity', m == 'question' ? '1' : '0');
+  bHud.setAttribute('opacity', m == 'baseline' ? '1' : '0');
+  lHud.setAttribute('opacity', m == 'leak' ? '1' : '0');
+  qaEl.classList.toggle('is-on', m == 'qa');
+
+  kg.innerHTML = ''; ks.innerHTML = ''; kp.innerHTML = '';
+  if (m == 'split') {
+    ks.setAttribute('opacity', '1'); kg.setAttribute('opacity', '0'); kp.setAttribute('opacity', '0');
+    const cols = 14, rows = 14, bw = 34;
+    let idx = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      if (idx >= 193) break;
+      const fill = idx < 145 ? 'var(--water)' : idx < 169 ? 'var(--par)' : 'var(--act)';
+      ks.append(mk('rect', { x: 58 + c * (bw + 2), y: 120 + r * 28, width: bw - 4, height: 22, rx: 3, fill, opacity: .72 }));
+      idx++;
+    }
+    ks.appendChild(mk('text', { x: 58, y: 102, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = '193 galaxies · mass-stratified: 145 train (cyan) / 24 val (gold) / 24 test (green)';
+  } else if (m == 'uq' || m == 'explore') {
+    kp.setAttribute('opacity', '1'); kg.setAttribute('opacity', '0'); ks.setAttribute('opacity', '0');
+    const met = METHODS[S.mth];
+    kp.append(mk('rect', { x: 46, y: 128, width: 508, height: 390, rx: 10, fill: 'rgba(11,11,14,.6)', stroke: 'var(--line)' }));
+    kp.appendChild(mk('text', { x: 66, y: 156, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = m == 'uq' ? 'D4 EQUIVARIANCE RADIAL PROFILE (±1σ = 5.27%)' : `${met.name.toUpperCase()} RADIAL SURFACE BRIGHTNESS`;
+    // Outskirt band highlight 4"-16"
+    const x4 = 66 + (4 / 18) * 468, x16 = 66 + (16 / 18) * 468, xAp = 66 + (S.ap / 18) * 468;
+    kp.append(mk('rect', { x: x4, y: 174, width: x16 - x4, height: 300, fill: 'rgba(212,149,58,.08)', stroke: 'rgba(212,149,58,.25)', 'stroke-dasharray': '4 3' }));
+    if (m == 'explore') {
+      kp.append(mk('line', { x1: xAp, y1: 174, x2: xAp, y2: 474, stroke: 'var(--box)', 'stroke-width': 2 }));
+      kp.appendChild(mk('text', { x: xAp + 6, y: 192, fill: 'var(--box)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `r = ${S.ap}″`;
+    }
+    const pts = [], hi = [], lo = [];
+    for (let i = 0; i <= 36; i++) {
+      const r = i * 0.5, x = 66 + (r / 18) * 468;
+      const baseY = 205 + 240 * (1 - Math.exp(-r / (4.2 + 2.4 * (1 - met.sharp))));
+      const ring = 22 * met.sharp * Math.exp(-Math.pow((r - 8.5) / 2.2, 2));
+      const y = baseY - ring;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      hi.push(`${x.toFixed(1)},${(y - 12).toFixed(1)}`);
+      lo.unshift(`${x.toFixed(1)},${(y + 12).toFixed(1)}`);
+    }
+    if (m == 'uq') kp.append(mk('polygon', { points: hi.concat(lo).join(' '), fill: 'rgba(125,211,252,.22)' }));
+    kp.append(mk('polyline', { points: pts.join(' '), fill: 'none', stroke: m == 'uq' ? 'var(--water)' : met.col, 'stroke-width': 3 }));
+    kp.appendChild(mk('text', { x: 66, y: 496, fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '0″ (core)                              4″–16″ outskirt annulus                              18″';
+  } else {
+    kg.setAttribute('opacity', '1'); ks.setAttribute('opacity', '0'); kp.setAttribute('opacity', '0');
+    const sharp = m == 'done' ? 1 : m == 'unroll' ? S.u : 0;
+    // Outer UV halo
+    kg.append(mk('circle', { cx: 0, cy: 0, r: 168, fill: 'url(#fuvBlur)', opacity: 0.9 - 0.35 * sharp }));
+    // Spiral / star-forming ring revealed as sharp increases
+    [68, 114, 152].forEach((rad, i) => {
+      kg.append(mk('circle', {
+        cx: 0, cy: 0, r: rad, fill: 'none',
+        stroke: i === 1 ? 'var(--box)' : 'var(--water)',
+        'stroke-width': (1.4 + 2.2 * sharp).toFixed(1),
+        'stroke-dasharray': i === 2 ? '6 5' : 'none',
+        opacity: (0.18 + 0.72 * sharp).toFixed(2)
+      }));
+    });
+    // Optical red bulge trap in Ch. 3
+    if (m == 'leak') {
+      kg.append(mk('circle', { cx: 0, cy: 0, r: 58, fill: 'url(#redBulge)' }));
+      kg.appendChild(mk('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'DEAD RED BULGE';
+    } else {
+      kg.append(mk('circle', { cx: 0, cy: 0, r: 18 - 6 * sharp, fill: '#f4f2ec', opacity: .88 }));
+    }
+    // Coarse 27x27 pixel grid overlay on blurry stages
+    if (sharp < 0.7) {
+      const op = ((1 - sharp) * 0.22).toFixed(2);
+      for (let k = -140; k <= 140; k += 28) {
+        kg.append(mk('line', { x1: k, y1: -140, x2: k, y2: 140, stroke: `rgba(255,255,255,${op})` }));
+        kg.append(mk('line', { x1: -140, y1: k, x2: 140, y2: k, stroke: `rgba(255,255,255,${op})` }));
+      }
+    }
+    // Radial aperture rings 4"-16"
+    kg.append(mk('circle', { cx: 0, cy: 0, r: 50, fill: 'none', stroke: 'rgba(255,255,255,.25)', 'stroke-dasharray': '3 3' }));
+    kg.append(mk('circle', { cx: 0, cy: 0, r: 162, fill: 'none', stroke: 'rgba(255,255,255,.25)', 'stroke-dasharray': '3 3' }));
+    kg.appendChild(mk('text', { x: 0, y: 192, 'text-anchor': 'middle', fill: 'var(--mute)', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `PSF sharpening: ${(sharp * 100).toFixed(0)}% · 4″–16″ outskirt annulus`;
+  }
+
+  const ro = $('#ro');
+  if (m == 'question') ro.textContent = 'GALEX FUV (4.2″ PSF) vs SDSS r (1.3″ PSF) · 3.2× resolution gap across 193 galaxies';
+  else if (m == 'baseline') ro.textContent = 'Bicubic outskirt FE 22.88% (59.86% R_e err) · RL 15-iter outskirt FE 6.33% (5.57% R_e err)';
+  else if (m == 'leak') ro.textContent = 'SDSS-Only leaks red bulges (8.28% R_e err) · GALEX NUV gate cuts error 1.67× to 4.96%';
+  else if (m == 'unroll') ro.textContent = `12-step unrolled RL + SPADE: ${(S.u * 100).toFixed(0)}% · Global FE ≈ ${(0.145 + 0.221 * S.u).toFixed(3)}% · Outskirt FE ≈ ${(22.88 - 18.01 * S.u).toFixed(2)}%`;
+  else if (m == 'split') ro.textContent = '193 galaxies: 145 train / 24 val / 24 unseen test (mass-stratified, zero leakage)';
+  else if (m == 'done') ro.textContent = 'Tri-Band result: 0.366% global FE · 4.866% outskirt FE · 36.17 dB Wald PSNR · 4.96% R_e err';
+  else if (m == 'qa') ro.textContent = 'ONNX CPU: FP32 159.1 ms (0.0000% drift) · INT8 141.8 ms (1.53 MB, 0.0001% drift)';
+  else if (m == 'uq') ro.textContent = 'D4 equivariance UQ: mean ±1σ = 5.27% (2.47%–7.21%) across 24 unseen test galaxies';
+  else {
+    const met = METHODS[S.mth];
+    ro.textContent = `${met.name}: Global FE ${met.globFE}% · Outskirt FE ${met.outFE}% · Wald PSNR ${met.psnr} dB · R_e err ${met.reErr}%`;
+  }
+}
+
+function drawDrawer() {
+  const met = METHODS[S.mth];
+  $('#drawer').innerHTML = `<dl><dt>Method</dt><dd>${met.name}</dd><dt>Global FE</dt><dd>${met.globFE}%</dd><dt>Outskirt (4″–16″) FE</dt><dd>${met.outFE}%</dd><dt>Wald PSNR / R_e err</dt><dd>${met.psnr} dB / ${met.reErr}%</dd></dl>`;
+}
+
+function jumpChapter(idx, doScroll) {
+  if (idx < 0 || idx >= P.chapters.length) return;
+  curCh = idx;
+  $$('.step').forEach((x, k) => x.classList.toggle('on', k === idx));
+  $('.deck-body').scrollTop = 0;
+  $('#deck-pos').textContent = (idx + 1) + ' / ' + P.chapters.length;
+  $('#btn-prev').disabled = idx === 0;
+  $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
+  syncStagePill(idx);
+  S.mode = P.chapters[idx].m;
+  if (S.mode == 'unroll' && !ran) { ran = true; S.u = 0; drawStage(); setTimeout(() => $('#snap').click(), 360); }
+  else drawStage();
+  if (doScroll) {
+    const s = document.getElementById('sent-' + idx);
+    if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+
+$('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
+$('#btn-next').onclick = () => {
+  if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
+  else $('#gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+};
+
+$('#gal').innerHTML = P.charts.map(c => {
+  let b = '';
+  if (c.k == 'bar') {
+    const mx = Math.max(...c.rows.map(r => r[1]));
+    b = `<svg viewBox="0 0 336 ${c.rows.length * 38}" role="img" aria-label="${c.t}">` +
+      c.rows.map((r, i) => {
+        const w = Math.max(8, r[1] / mx * 235);
+        return `<text x="0" y="${i * 38 + 13}" font-size="12" fill="rgba(244,242,236,.85)" font-family="var(--sans)">${r[0]}</text>` +
+          `<rect class="bar" y="${i * 38 + 18}" width="${w}" height="14" rx="3" fill="var(--${r[2]})"/>` +
+          `<text x="${w + 8}" y="${i * 38 + 29}" font-size="12" fill="var(--ink)" font-family="var(--mono)">${r[3]}</text>`;
+      }).join('') + '</svg>';
+  } else {
+    b = `<div class="sk">${c.rows.map(r => `<i style="flex:${r[1]};background:var(--${r[2]})"></i>`).join('')}</div>` +
+      `<div class="lg">${c.rows.map(r => `<span><i style="background:var(--${r[2]})"></i>${r[0]} ${r[1]}</span>`).join('')}</div>`;
+  }
+  return `<figure><figcaption>${c.t}</figcaption>${b}<p class="n">${c.n}</p></figure>`;
+}).join('');
+const fio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .3 });
+$$('figure').forEach(f => fio.observe(f));
+
+const lvl = t => { document.body.classList.toggle('tech', t); $('#bte').classList.toggle('on', t); $('#bpl').classList.toggle('on', !t); };
+$('#bpl').onclick = () => lvl(0);
+$('#bte').onclick = () => lvl(1);
+
+$('#tsl').oninput = e => { S.u = e.target.value / 100; $('#tout').textContent = e.target.value + '%'; drawStage(); };
+$('#snap').onclick = () => {
+  if (RM) { S.u = 1; $('#tsl').value = 100; $('#tout').textContent = '100%'; drawStage(); return; }
+  const t0 = performance.now();
+  const anim = now => {
+    const p = Math.min(1, (now - t0) / 850);
+    S.u = 1 - Math.pow(1 - p, 3);
+    $('#tsl').value = Math.round(S.u * 100); $('#tout').textContent = Math.round(S.u * 100) + '%';
+    drawStage();
+    if (p < 1) requestAnimationFrame(anim);
+  };
+  requestAnimationFrame(anim);
+};
+$('#ap').oninput = e => { S.ap = +e.target.value; $('#apo').textContent = e.target.value + '″'; drawStage(); };
+$$('#chips .chip').forEach(c => c.onclick = () => {
+  S.mth = c.dataset.f;
+  $$('#chips .chip').forEach(x => x.classList.toggle('on', x === c));
+  drawDrawer(); drawStage();
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const idx = +e.target.dataset.idx;
+  if (idx !== curCh) jumpChapter(idx, false);
+}), { rootMargin: '-35% 0px -55% 0px' });
+$$('.sentinel').forEach(s => io.observe(s));
+
+drawDrawer(); drawStage();
+
+addEventListener('scroll', () => {
+  const d = document.documentElement, max = Math.max(1, d.scrollHeight - innerHeight);
+  $('#bar').style.width = Math.min(100, scrollY / max * 100) + '%';
+}, { passive: true });
+
+let kpiRan = false;
+const kio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || kpiRan) return;
+  kpiRan = true;
+  $$('#stats b').forEach(el => {
+    const to = +el.dataset.to, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = performance.now();
+    const tick = n => {
+      const p = RM ? 1 : Math.min(1, (n - t0) / 1100);
+      el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  kio.disconnect();
+}), { threshold: .25 });
+kio.observe($('#stats'));
+</script>
 </body>
 </html>
