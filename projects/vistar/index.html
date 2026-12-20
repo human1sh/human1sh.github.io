@@ -410,6 +410,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           <g id="boxes"></g>
           <g id="dots"></g>
           <g id="arrow" opacity="0" pointer-events="none"></g>
+          <g id="v-anim-layer" pointer-events="none"></g>
           <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(346,14)">
             <rect width="236" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
             <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">SCENE OVERVIEW &middot; CARTOSAT-3</text>
@@ -857,6 +858,90 @@ const sHud = $('#scene-hud'), bHud = $('#baseline-hud'), dHud = $('#drift-hud');
 let dryPulsed = false;
 const refBasin = B.reduce((best, b) => (!best || b.rad > best.rad) ? b : best, null);
 
+let vAnimRaf = 0, vAnimT0 = 0;
+const vAnimLayer = document.getElementById('v-anim-layer');
+function stopVistarAnim() {
+  if (vAnimRaf) { cancelAnimationFrame(vAnimRaf); vAnimRaf = 0; }
+  if (vAnimLayer) vAnimLayer.innerHTML = '';
+}
+function runVistarAnim(fn) {
+  stopVistarAnim();
+  if (RM || !vAnimLayer) return;
+  vAnimT0 = performance.now();
+  const loop = now => {
+    fn((now - vAnimT0) * 0.001);
+    vAnimRaf = requestAnimationFrame(loop);
+  };
+  vAnimRaf = requestAnimationFrame(loop);
+}
+function syncVistarAnim(m) {
+  stopVistarAnim();
+  if (RM || !vAnimLayer) return;
+  if (m === 'question') {
+    const line = mk('line', { x1: 20, x2: 580, y1: 120, y2: 120, stroke: '#7dd3fc', 'stroke-width': 2.2, opacity: '0.78' });
+    const band = mk('rect', { x: 20, width: 560, y: 100, height: 22, fill: 'rgba(125,211,252,0.12)' });
+    const lbl = mk('text', { x: 30, y: 115, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 });
+    lbl.textContent = 'CARTOSAT-3 PUSHBROOM SWEEP · 1.1 m';
+    vAnimLayer.append(band, line, lbl);
+    runVistarAnim(t => {
+      const y = 110 + ((t * 115) % 450);
+      line.setAttribute('y1', y.toFixed(1)); line.setAttribute('y2', y.toFixed(1));
+      band.setAttribute('y', (y - 22).toFixed(1));
+      lbl.setAttribute('y', (y - 6).toFixed(1));
+      B.forEach(b => {
+        const d = Math.abs(b.y - y);
+        b.el.style.opacity = d < 28 ? '1' : '0.62';
+      });
+    });
+  } else if (m === 'baseline') {
+    const pts = [...fpLayer.querySelectorAll('rect')].slice(0, 14).map(r => ({
+      x: parseFloat(r.getAttribute('x')) + parseFloat(r.getAttribute('width')) / 2,
+      y: parseFloat(r.getAttribute('y')) + parseFloat(r.getAttribute('height')) / 2
+    }));
+    const rings = pts.map(pt => {
+      const c = mk('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: 5, fill: 'none', stroke: '#f87171', 'stroke-width': 1.8 });
+      vAnimLayer.append(c);
+      return c;
+    });
+    runVistarAnim(t => {
+      rings.forEach((c, i) => {
+        const p = (t * 0.9 + i * 0.17) % 1;
+        c.setAttribute('r', (4 + p * 18).toFixed(1));
+        c.setAttribute('opacity', (1 - p).toFixed(2));
+      });
+    });
+  } else if (m === 'raw') {
+    const lbl = mk('text', { x: 24, y: 572, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    vAnimLayer.append(lbl);
+    runVistarAnim(t => {
+      const f = 0.5 - 0.5 * Math.cos(t * 1.45);
+      const tx = (22 * f).toFixed(1), ty = (-52.8 * f).toFixed(1);
+      bg.setAttribute('transform', `translate(${tx},${ty})`);
+      lbl.textContent = `RPC DRIFT LOOP: ${(Math.hypot(22, 52.8) * f).toFixed(0)} m offset`;
+    });
+  } else if (m === 'split') {
+    const cells = [...kg.querySelectorAll('rect')];
+    runVistarAnim(t => {
+      const active = Math.floor(t * 4) % Math.max(1, cells.length);
+      cells.forEach((c, i) => {
+        c.style.opacity = i === active ? '0.95' : i < active ? '0.68' : '0.32';
+      });
+    });
+  } else if (m === 'done') {
+    const wipe = mk('line', { x1: 40, x2: 40, y1: 105, y2: 565, stroke: '#4ade80', 'stroke-width': 2.2 });
+    const badge = mk('text', { x: 48, y: 122, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 });
+    badge.textContent = 'ALIGNED: 0.3834 AP@50';
+    vAnimLayer.append(wipe, badge);
+    runVistarAnim(t => {
+      const p = 0.5 - 0.5 * Math.cos(t * 0.9);
+      const x = 35 + p * 525;
+      wipe.setAttribute('x1', x.toFixed(1)); wipe.setAttribute('x2', x.toFixed(1));
+      badge.setAttribute('x', (x > 390 ? x - 165 : x + 8).toFixed(1));
+      badge.textContent = p > 0.5 ? 'ALIGNED: 0.3834 AP@50' : 'RAW: 0.1058 AP@50';
+    });
+  }
+}
+
 function drawStage() {
   const m = S.mode, ex = m == 'audit' || m == 'explore';
   const vis = b => {
@@ -926,6 +1011,7 @@ function drawStage() {
     const d = a / w - B.base0;
     ro.textContent = `Fill ${(a / w).toFixed(1)}% (${d >= 0 ? '+' : ''}${d.toFixed(1)} pts) · A ${nA} / P ${nP} / D ${nD}`;
   }
+  syncVistarAnim(m);
 }
 
 function drawPoly(b, col) {
