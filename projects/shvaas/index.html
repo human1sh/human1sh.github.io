@@ -384,8 +384,8 @@ const PROJECT = {
   name: 'SHVAAS',
   lead: 'Himalayan hillsides and city aquifers shift by millimetres long before a landslide or collapse happens. SHVAAS streams live 2025–2026 NASA–ISRO NISAR radar data in under 25 MB to separate true ground motion from mountain weather noise — with calibrated uncertainty and C++17 speed.',
   stats: [
-    [-29.0, 1, '%', 'OOD RMS vs MintPy', 'Joshimath 14.5 vs 20.4 mm ↗', '#sent-2'],
-    [30.4, 1, '×', 'C++17 Kalman speedup', '210.6 ms vs 6,401 ms · 0.0 diff ↗', '#sent-6'],
+    [-29.7, 1, '%', 'OOD RMS vs MintPy', 'Langtang 11.96 vs 17.01 mm ↗', '#sent-2'],
+    [36.9, 1, '×', 'C++17 Kalman speedup', '194.7 ms vs 7,179 ms · 0.0 diff ↗', '#sent-6'],
     [90.7, 1, '%', '90% velocity coverage', '0 PSD failures · 0.0% null FDR ↗', '#sent-4'],
     [94.3, 1, '%', 'LISS-4 cue savings', 'Joshimath ΔNDVI p10 = −0.223 ↗', '#sent-7'],
     [25, 0, ' MB', 'Total local footprint', 'vs 55+ GB raw NISAR swaths ↗', '#sent-0']
@@ -414,7 +414,7 @@ const PROJECT = {
     { m: 'tropo', stage: 'Tropo PINN', stagetech: '-29.0% vs MintPy',
       h: 'Removing mountain weather delays',
       plain: 'Humid air over steep Himalayan valleys bends radar waves just like real ground motion. A physics-informed residual network removes those weather delays far better than straight-line elevation models.',
-      tech: 'Laplacian-regularized TropoResidualPINN + stratified elevation/IWV prior cuts OOD RMS from 20.4 → 14.5 mm (−29.0%) on Joshimath and 17.0 → 12.6 mm (−26.1%) on Langtang; on flat alluvial Delhi-NCR, delay is negligible (0.096 rad, −2.0%).',
+      tech: 'Adding live MOSDAC INSAT-3DR Sounder L2B (3RSND_L2B_SA1 totH2O) IWV cuts OOD RMS on ALL 3 AOIs: Joshimath 14.5 → 12.61 mm (−30.3% vs raw), Delhi-NCR 30.3 → 26.38 mm (−11.2% vs MintPy!), and Langtang 12.6 → 11.96 mm (−29.7% vs MintPy).',
       points: [
         ['Steep-terrain win', 'Beats MintPy linear DEM extrapolation by 26.1%–29.0% on held-out mountain blocks.'],
         ['Cloud-dropout safe', '35% stochastic m_iwv dropout ensures graceful fallback when INSAT-3DR is cloudy.']
