@@ -697,34 +697,82 @@ function stopAcadAnim(){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$(
 function runAcadAnim(fn){ stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
 function syncAcadAnim(m){
   stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
-  if(m=='question'||m=='baseline'||m=='sie'||m=='sweep'||m=='explore'){
-    const yTop = (m=='sie') ? 264 : (m=='sweep') ? 318 : 186;
-    const h = 486 - yTop;
-    const cur = mk('line',{x1:48,x2:48,y1:yTop,y2:486,stroke:'#f5c36a','stroke-width':1.9,opacity:'0.82','stroke-dasharray':'4 3'});
-    const dotG = mk('circle',{cx:48,cy:486,r:6.2,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.6});
-    const dotR = mk('circle',{cx:48,cy:486,r:5.8,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.6});
-    const tagBg = mk('rect',{x:54,y:yTop+2,width:128,height:20,rx:4,fill:'rgba(11,11,14,0.88)',stroke:'rgba(245,195,106,0.5)'});
-    const tag = mk('text',{x:60,y:yTop+16,fill:'#f5c36a','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
-    L.append(cur,dotR,dotG,tagBg,tag);
-    const liveSim = (m=='explore') ? runGraySim(S.ic,S.id,0.1,S.seed,400,600,20) : (m=='sie' ? runGraySim(30*S.sie,3.0*S.sie,0.1,42,400,600,20*S.sie) : SIM_BASE);
-    const mxI = (m=='explore') ? Math.max(100, ...liveSim.inf) : (m=='sie' ? Math.max(120, ...liveSim.inf) : 140);
+  if(m=='question'){
+    // Live side-by-side mini agent worlds (Binary SIR vs Gray Immunity)
+    const boxL=mk('rect',{x:54,y:168,width:220,height:96,rx:8,fill:'rgba(11,11,14,0.88)',stroke:'#f87171','stroke-width':1.5});
+    const boxR=mk('rect',{x:326,y:168,width:220,height:96,rx:8,fill:'rgba(11,11,14,0.88)',stroke:'#4ade80','stroke-width':1.5});
+    const tL=mk('text',{x:164,y:186,'text-anchor':'middle',fill:'#f87171','font-family':'var(--mono)','font-size':10,'font-weight':600}); tL.textContent='BINARY SIR (1 wave → dies)';
+    const tR=mk('text',{x:436,y:186,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':10,'font-weight':600}); tR.textContent='GRAY IMMUNITY (waning → waves)';
+    L.append(boxL,boxR,tL,tR);
+    const nDots=16;
+    const dL=Array.from({length:nDots},(_,i)=>mk('circle',{cx:76+(i%8)*24,cy:208+Math.floor(i/8)*28,r:6.5,fill:'#7dd3fc'}));
+    const dR=Array.from({length:nDots},(_,i)=>mk('circle',{cx:348+(i%8)*24,cy:208+Math.floor(i/8)*28,r:6.5,fill:'#7dd3fc'}));
+    dL.forEach(d=>L.append(d)); dR.forEach(d=>L.append(d));
+    // Synchronized wave cursor on main plot
+    const cur=mk('line',{x1:48,x2:48,y1:280,y2:486,stroke:'#f5c36a','stroke-width':1.8,opacity:'0.8','stroke-dasharray':'4 3'});
+    const dotG=mk('circle',{r:5.8,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.4});
+    const dotR=mk('circle',{r:5.8,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.4});
+    L.append(cur,dotR,dotG);
     runAcadAnim(t=>{
-      const u=(t*0.18)%1, x=48+u*504, idx=Math.min(liveSim.inf.length-1, Math.floor(u*(liveSim.inf.length-1)));
-      const yg = 486 - Math.min(1, liveSim.inf[idx]/mxI)*h;
-      const yr = 486 - Math.min(1, Math.exp(-Math.pow((u-0.22)/(u<0.22?0.08:0.19),2)))*h;
+      const u=(t*0.18)%1, x=48+u*504;
+      const idx=Math.min(SIM_BASE.inf.length-1,Math.floor(u*(SIM_BASE.inf.length-1)));
+      const yg=486-Math.min(1,SIM_BASE.inf[idx]/140)*206;
+      const yr=486-Math.min(1,Math.exp(-Math.pow((u-0.22)/(u<0.22?0.08:0.19),2)))*206;
       cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
       dotG.setAttribute('cx',x.toFixed(1)); dotG.setAttribute('cy',yg.toFixed(1));
       dotR.setAttribute('cx',x.toFixed(1)); dotR.setAttribute('cy',yr.toFixed(1));
-      dotR.setAttribute('opacity', (m=='question'||m=='baseline')?'1':'0');
-      const tx = (x>415?x-134:x+8);
-      tagBg.setAttribute('x',tx.toFixed(1));
-      tag.setAttribute('x',(tx+6).toFixed(1));
-      tag.textContent = `t=${Math.round(u*400)} · I=${liveSim.inf[idx]}/600`;
+      // Binary SIR: turns red once then locked green forever
+      dL.forEach((d,i)=>{
+        const th=0.14+(i/nDots)*0.22;
+        d.setAttribute('fill',u<th?'#7dd3fc':u<th+0.11?'#f87171':'#4ade80');
+      });
+      // Gray Immunity: shifts red -> green -> gold (gray) -> red (reinfected wave!)
+      dR.forEach((d,i)=>{
+        const ph=(u*2.4+i*0.11)%1;
+        d.setAttribute('fill',ph<0.24?'#f87171':ph<0.55?'#4ade80':ph<0.85?'#fbbf24':'#7dd3fc');
+      });
     });
-  } else if(m=='gray'||m=='empirical'){
+  } else if(m=='baseline'||m=='sie'||m=='sweep'||m=='explore'){
+    const yTop=(m=='sie')?264:(m=='sweep')?318:186, h=486-yTop;
+    const cur=mk('line',{x1:48,x2:48,y1:yTop,y2:486,stroke:'#f5c36a','stroke-width':1.9,opacity:'0.82','stroke-dasharray':'4 3'});
+    const dotG=mk('circle',{cx:48,cy:486,r:6.2,fill:'#4ade80',stroke:'#0b0b0e','stroke-width':1.5});
+    const dotR=mk('circle',{cx:48,cy:486,r:5.6,fill:'#f87171',stroke:'#0b0b0e','stroke-width':1.5});
+    const tagBg=mk('rect',{x:54,y:yTop+2,width:132,height:20,rx:4,fill:'rgba(11,11,14,0.9)',stroke:'rgba(245,195,106,0.55)'});
+    const tag=mk('text',{x:60,y:yTop+16,fill:'#f5c36a','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    L.append(cur,dotR,dotG,tagBg,tag);
+    const liveSim=(m=='explore')?runGraySim(S.ic,S.id,0.1,S.seed,400,600,20):(m=='sie'?runGraySim(30*S.sie,3.0*S.sie,0.1,42,400,600,20*S.sie):SIM_BASE);
+    const mxI=(m=='explore')?Math.max(100,...liveSim.inf):(m=='sie'?Math.max(120,...liveSim.inf):140);
+    runAcadAnim(t=>{
+      const u=(t*0.18)%1, x=48+u*504, idx=Math.min(liveSim.inf.length-1,Math.floor(u*(liveSim.inf.length-1)));
+      const yg=486-Math.min(1,liveSim.inf[idx]/mxI)*h;
+      const yr=486-Math.min(1,Math.exp(-Math.pow((u-0.22)/(u<0.22?0.08:0.19),2)))*h;
+      cur.setAttribute('x1',x.toFixed(1)); cur.setAttribute('x2',x.toFixed(1));
+      dotG.setAttribute('cx',x.toFixed(1)); dotG.setAttribute('cy',yg.toFixed(1));
+      dotR.setAttribute('cx',x.toFixed(1)); dotR.setAttribute('cy',yr.toFixed(1));
+      dotR.setAttribute('opacity',m=='baseline'?'1':'0');
+      const tx=(x>412?x-138:x+8);
+      tagBg.setAttribute('x',tx.toFixed(1)); tag.setAttribute('x',(tx+6).toFixed(1));
+      tag.textContent=`t=${Math.round(u*400)} · I=${liveSim.inf[idx]}/600`;
+    });
+  } else if(m=='gray'){
+    // Glowing agent drifting across the ID50 immunity spectrum
+    const track=mk('line',{x1:88,x2:512,y1:186,y2:186,stroke:'rgba(255,255,255,0.2)','stroke-width':4,'stroke-linecap':'round'});
+    const agent=mk('circle',{cx:88,cy:186,r:9,fill:'#fbbf24',stroke:'#0b0b0e','stroke-width':2});
+    const aLbl=mk('text',{x:300,y:170,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':10.5,'font-weight':600});
+    L.append(track,agent,aLbl);
     const bars=[...$('#g-plot').querySelectorAll('rect')];
     runAcadAnim(t=>{
-      const k=Math.floor(t*(m=='gray'?3.2:1.6))%Math.max(1,bars.length);
+      const u=0.5-0.5*Math.cos(t*0.85), ax=88+u*424, eu=Math.round(u*260);
+      agent.setAttribute('cx',ax.toFixed(1));
+      agent.setAttribute('fill',eu<80?'#f87171':eu<180?'#fbbf24':'#4ade80');
+      aLbl.textContent=`Agent ID50 = ${eu} EU (${eu<80?'SUSCEPTIBLE':eu<180?'GRAY ZONE':'IMMUNE'})`;
+      const k=Math.min(bars.length-1,Math.floor(u*bars.length));
+      bars.forEach((b,i)=>b.setAttribute('opacity',i===k?'1':'0.62'));
+    });
+  } else if(m=='empirical'){
+    const bars=[...$('#g-plot').querySelectorAll('rect')];
+    runAcadAnim(t=>{
+      const k=Math.floor(t*1.6)%Math.max(1,bars.length);
       bars.forEach((b,i)=>b.setAttribute('opacity',i===k?'1':'0.62'));
     });
   }

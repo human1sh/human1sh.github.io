@@ -508,25 +508,33 @@ function stopAcadAnim(){ if(aRaf){cancelAnimationFrame(aRaf);aRaf=0;} const L=$(
 function runAcadAnim(fn){ stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return; aT0=performance.now(); const lp=n=>{fn((n-aT0)*0.001); aRaf=requestAnimationFrame(lp);}; aRaf=requestAnimationFrame(lp); }
 function syncAcadAnim(m){
   stopAcadAnim(); const L=$('#acad-anim'); if(RM||!L)return;
-  if(m=='question'||m=='baseline'||m=='wcs'||m=='feedme'){
-    const lock=mk('circle',{cx:285,cy:345,r:48,fill:'none',stroke:m=='baseline'?'#f87171':'#4ade80','stroke-width':2.2});
-    const sweep=mk('line',{x1:160,x2:410,y1:345,y2:345,stroke:'#d4953a','stroke-width':1.6,opacity:'0.6'});
-    L.append(lock,sweep);
+  if(m=='baseline'||m=='wcs'){
+    const cx=285, cy=345;
+    const hL=mk('line',{x1:cx-120,x2:cx+120,y1:cy,y2:cy,stroke:m=='baseline'?'#f87171':'#4ade80','stroke-width':1.4,'stroke-dasharray':'5 4'});
+    const vL=mk('line',{x1:cx,x2:cx,y1:cy-120,y2:cy+120,stroke:m=='baseline'?'#f87171':'#4ade80','stroke-width':1.4,'stroke-dasharray':'5 4'});
+    const ring=mk('circle',{cx,cy,r:36,fill:'none',stroke:m=='baseline'?'#f87171':'#4ade80','stroke-width':2});
+    const tx=mk('text',{x:cx,y:170,'text-anchor':'middle',fill:m=='baseline'?'#f87171':'#4ade80','font-family':'var(--mono)','font-size':11,'font-weight':600});
+    tx.textContent=m=='baseline'?'Unmasked neighbor stars bias Sérsic n & R_e':'WCS astrometric lock isolates target galaxy';
+    L.append(hL,vL,ring,tx);
     runAcadAnim(t=>{
       const p=(t*0.7)%1;
-      lock.setAttribute('r',(32+p*96).toFixed(1));
-      lock.setAttribute('opacity',(1-p).toFixed(2));
-      const y=250+190*(0.5-0.5*Math.cos(t*1.2));
-      sweep.setAttribute('y1',y.toFixed(1)); sweep.setAttribute('y2',y.toFixed(1));
+      ring.setAttribute('r',(28+p*92).toFixed(1)); ring.setAttribute('opacity',(1-p).toFixed(2));
     });
   } else if(m=='fit'||m=='output'){
-    const box=mk('rect',{x:42,y:m=='output'?148:195,width:162,height:162,rx:8,fill:'none',stroke:'#d4953a','stroke-width':2.4});
-    L.append(box);
+    const box=mk('rect',{x:42,y:m=='output'?148:195,width:162,height:162,rx:8,fill:'none',stroke:'#d4953a','stroke-width':2.6});
+    const lbl=mk('text',{x:300,y:445,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':11.5,'font-weight':600});
+    L.append(box,lbl);
+    const names=['1. OBSERVED DATA','2. GALFIT SÉRSIC MODEL','3. RESIDUAL (FLAT NOISE ✓)'];
     runAcadAnim(t=>{
-      const idx=Math.floor(t*1.1)%3;
+      const idx=Math.floor(t*0.9)%3;
       box.setAttribute('x',String(42+idx*176));
       box.setAttribute('stroke',idx===2?'#4ade80':idx===1?'#7dd3fc':'#d4953a');
+      lbl.textContent=names[idx];
     });
+  } else if(m=='mask'||m=='feedme'){
+    const sweep=mk('circle',{cx:285,cy:345,r:105,fill:'none',stroke:'#d4953a','stroke-width':2,'stroke-dasharray':'6 4'});
+    L.append(sweep);
+    runAcadAnim(t=>sweep.setAttribute('stroke-dashoffset',(-t*30).toFixed(1)));
   }
 }
 function drawStage() {
