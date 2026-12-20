@@ -71,24 +71,41 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 header.hero{
-  position:relative;padding:68px 0 22px;border-bottom:1px solid var(--line);overflow:hidden;
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;
   text-align:center;
 }
 header.hero::before{
   content:"";position:absolute;inset:0;z-index:0;
   background:
-    radial-gradient(ellipse at center,rgba(11,11,14,.64) 0%,rgba(11,11,14,.92) 72%,#0b0b0e 100%),
+    radial-gradient(ellipse at center,rgba(11,11,14,.58) 0%,rgba(11,11,14,.90) 72%,#0b0b0e 100%),
     url('../../images/domains/tile-civil-optical.jpg') center/cover no-repeat;
 }
 header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-header.hero .eyebrow{margin-bottom:6px;padding:2px 10px;font-size:10.5px}
-header.hero h1{font-size:clamp(2.05rem,4vw,3rem);margin:0 0 6px;line-height:1.02}
-.lead{font-size:1rem;color:rgba(241,239,233,.86);line-height:1.42;max-width:74ch;margin:0 auto}
+header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11px}
+header.hero h1{font-size:clamp(3.2rem,7.2vw,5.4rem);margin:0 0 8px;line-height:.98}
+.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:500;color:var(--box);line-height:1.25}
+.lead{font-size:1.12rem;color:rgba(241,239,233,.86);line-height:1.52;max-width:64ch;margin:0 auto}
+.hero-brief{
+  width:min(880px,100%);margin:28px auto 0;padding:16px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;text-align:left;
+}
+.hero-brief div span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
+.hero-brief div strong{display:block;font-size:.94rem;font-weight:600;color:var(--ink);line-height:1.35}
+.hero-origin{margin:16px auto 0;font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.hero-scroll{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;
+  font-family:var(--mono);font-size:.76rem;color:var(--mute);text-decoration:none;letter-spacing:.04em;
+  transition:color 160ms;
+}
+.hero-scroll:hover{color:var(--box);text-decoration:none}
+@media(max-width:720px){.hero-brief{grid-template-columns:1fr;text-align:center}}
 .stats{display:flex;flex-wrap:wrap;gap:1.2rem 2.8rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .stats b{font:600 2.15rem var(--serif);display:block;color:var(--box);line-height:1.08}
 .stats span{color:var(--mute);font-size:.9rem;font-family:var(--mono)}
 .hero-controls{
-  margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;
+  margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;
 }
 .tog{margin:0;font-size:.82rem;color:var(--mute);display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
 .tog button{padding:.22rem .72rem;font-size:.8rem;margin:0}
@@ -115,13 +132,40 @@ button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;f
 button:focus-visible,input:focus-visible,a:focus-visible,svg [tabindex]:focus-visible{outline:2px solid var(--box);outline-offset:2px}
 body:not(.tech) .te,body.tech .pl{display:none}
 
-.scrolly{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:2.2rem;padding-top:16px}
+.story-shell{position:relative}
+.story-pin{
+  position:sticky;top:64px;height:calc(100vh - 80px);min-height:460px;z-index:5;
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:1.6rem;padding-top:4px;
+}
 .stage{
-  position:sticky;top:64px;height:calc(100vh - 80px);min-height:420px;align-self:start;
-  display:flex;flex-direction:column;touch-action:pan-y;
+  height:100%;min-height:0;
+  display:flex;flex-direction:column;touch-action:pan-y;position:relative;
   background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;
 }
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
+.deck{
+  height:100%;min-height:0;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--box);
+  border-radius:12px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.35);
+}
+.deck-body{flex:1 1 0;min-height:0;overflow-y:auto;padding:1.25rem 1.45rem;touch-action:pan-y}
+.step{display:none}
+.step.on{display:block;animation:stepFade 260ms ease}
+@keyframes stepFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.deck-nav{
+  flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 1.25rem;border-top:1px solid var(--line);background:rgba(11,11,14,.92);
+}
+.deck-nav button{
+  font-family:var(--mono);font-size:.78rem;padding:.34rem .9rem;margin:0;border-radius:999px;
+  min-width:104px;text-align:center;
+}
+.deck-nav button#btn-next{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600;min-width:118px}
+.deck-nav button#btn-next:hover{filter:brightness(1.08)}
+.deck-nav button:disabled{opacity:.3;cursor:default;pointer-events:none}
+.deck-pos{font-family:var(--mono);font-size:.76rem;color:var(--mute);white-space:nowrap}
+.sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
+.sentinel{height:68vh;scroll-snap-align:start}
 #ro{
   position:absolute;left:12px;right:12px;bottom:12px;z-index:3;
   background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;
@@ -146,8 +190,6 @@ body:not(.tech) .te,body.tech .pl{display:none}
   font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;
   color:var(--dry);background:rgba(248,113,113,.1);text-transform:uppercase;
 }
-.step{min-height:82vh;display:flex;align-items:center;scroll-snap-align:center;touch-action:pan-y}
-.step:first-child{min-height:58vh;align-items:flex-start;padding-top:14px;scroll-snap-align:start}
 header.hero,section.block,footer.cta{scroll-snap-align:start}
 .step>div{
   background:var(--card);border:1px solid var(--line);border-left:4px solid var(--water);
@@ -249,19 +291,20 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
 .hire div{border-top:2px solid var(--box);padding-top:.7rem}
 .hire p{color:var(--mute);font-size:.95rem}
 
-.cta{padding:56px 0 80px;border-top:1px solid var(--line)}
-.cta-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:1rem}
+.cta{padding:44px 0 64px;border-top:1px solid var(--line)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.cta-row h2{margin:0;font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.cta-links{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .cta a{
   display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;
-  border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.92rem;text-decoration:none;
+  border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;
 }
 .cta a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e}
 .cta a:hover{border-color:var(--box)}
 
 @media(max-width:860px){
-  .scrolly{display:block}
-  .stage{top:56px;height:40vh;min-height:260px;z-index:10;margin-bottom:14px}
-  .step{min-height:66vh}
+  .story-pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;gap:10px;height:calc(100vh - 72px);min-height:520px}
+  .deck-body{padding:1rem 1.1rem}
   .wrap{padding:0 16px}
   .dw-top{grid-template-columns:1fr}
 }
@@ -280,7 +323,14 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
   <div class="wrap">
     <div class="eyebrow">Civil &middot; Optical EO &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="nm"></h1>
+    <p class="hero-hook">Before tuning a model, check if the map is lying.</p>
     <p class="lead" id="ld"></p>
+    <div class="hero-brief" aria-label="Mission briefing">
+      <div><span>Sensor</span><strong>ISRO Cartosat-3 MX &middot; 1.1 m, 4-band (B/G/R/NIR)</strong></div>
+      <div><span>Region &amp; Date</span><strong>Vizianagaram, AP &middot; 30 Oct 2020 (~20 &times; 20 km)</strong></div>
+      <div><span>Dual-Use</span><strong>Civil water audit &middot; Defence sub-pixel alignment</strong></div>
+    </div>
+    <p class="hero-origin">Adapted from galaxy-alignment work at IIA &amp; IUCAA &middot; 9 interactive chapters &middot; real 281-basin telemetry</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -289,57 +339,69 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
       </div>
       <nav class="hero-hooks" aria-label="Jump to section">
         <a class="prim" href="#story">Interactive story &darr;</a>
-        <a href="#ch-8">281-basin map &darr;</a>
+        <a href="#sent-8">281-basin map &darr;</a>
         <a href="#gallery-s">Figures &amp; metrics &darr;</a>
         <a href="#dual-use">Dual-use &amp; limits &darr;</a>
       </nav>
     </div>
   </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
 </header>
 
 <main class="wrap" id="story">
-  <div class="scrolly">
-    <div class="stage">
-      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
-      <svg viewBox="0 0 600 600" role="img" aria-label="Map of pond basins, registry boxes and audit status">
-        <defs>
-          <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".6"/></pattern>
-          <radialGradient id="fftGlow" cx="62%" cy="76%" r="48%">
-            <stop offset="0%" stop-color="#f5c36a" stop-opacity="1"/>
-            <stop offset="22%" stop-color="#d4953a" stop-opacity=".85"/>
-            <stop offset="52%" stop-color="#7dd3fc" stop-opacity=".28"/>
-            <stop offset="100%" stop-color="#0b0b0e" stop-opacity="0"/>
-          </radialGradient>
-          <marker id="arrHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0 1 L10 5 L0 9 z" fill="#f87171"/>
-          </marker>
-        </defs>
-        <rect width="600" height="600" fill="url(#g)"/>
-        <g id="blocks"></g>
-        <g id="boxes"></g>
-        <g id="dots"></g>
-        <g id="arrow" opacity="0" pointer-events="none"></g>
-        <g id="fft" opacity="0" pointer-events="none" transform="translate(396,18)">
-          <rect width="186" height="148" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.45)"/>
-          <text x="12" y="20" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">2D FFT CORRELATION</text>
-          <rect x="12" y="28" width="162" height="92" rx="6" fill="#0d1117" stroke="rgba(255,255,255,.08)"/>
-          <rect x="12" y="28" width="162" height="92" rx="6" fill="url(#fftGlow)"/>
-          <line x1="112.4" y1="28" x2="112.4" y2="120" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
-          <line x1="12" y1="97.9" x2="174" y2="97.9" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
-          <circle cx="112.4" cy="97.9" r="5" fill="#fff" stroke="#d4953a" stroke-width="2"/>
-          <text x="12" y="137" font-size="10" fill="#f1efe9" font-family="var(--mono)">Peak: (+20, -48) px  ~57 m</text>
-        </g>
-      </svg>
-      <div class="qa-overlay" id="qa-overlay" aria-live="polite">
-        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--box);text-transform:uppercase;margin-bottom:8px;">ONNX Export Drift Gate (&le; 0.02 AP@50)</div>
-        <div class="qa-row"><span>PyTorch FP32</span><span>0.3834 &middot; 48.05 ms</span></div>
-        <div class="qa-row"><span>ONNX FP32 CPU</span><span class="qa-pass">PASS &middot; 53.51 ms (0.0000)</span></div>
-        <div class="qa-row"><span>ONNX INT8</span><span class="qa-fail">BLOCKED &middot; &minus;0.0227</span></div>
-        <div class="qa-stamp">Blocked &middot; &minus;0.0227 AP@50</div>
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="stage">
+        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+        <svg viewBox="0 0 600 600" role="img" aria-label="Map of pond basins, registry boxes and audit status">
+          <defs>
+            <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".6"/></pattern>
+            <radialGradient id="fftGlow" cx="62%" cy="76%" r="48%">
+              <stop offset="0%" stop-color="#f5c36a" stop-opacity="1"/>
+              <stop offset="22%" stop-color="#d4953a" stop-opacity=".85"/>
+              <stop offset="52%" stop-color="#7dd3fc" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#0b0b0e" stop-opacity="0"/>
+            </radialGradient>
+            <marker id="arrHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#f87171"/>
+            </marker>
+          </defs>
+          <rect width="600" height="600" fill="url(#g)"/>
+          <g id="blocks"></g>
+          <g id="boxes"></g>
+          <g id="dots"></g>
+          <g id="arrow" opacity="0" pointer-events="none"></g>
+          <g id="fft" opacity="0" pointer-events="none" transform="translate(396,18)">
+            <rect width="186" height="148" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.45)"/>
+            <text x="12" y="20" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">2D FFT CORRELATION</text>
+            <rect x="12" y="28" width="162" height="92" rx="6" fill="#0d1117" stroke="rgba(255,255,255,.08)"/>
+            <rect x="12" y="28" width="162" height="92" rx="6" fill="url(#fftGlow)"/>
+            <line x1="112.4" y1="28" x2="112.4" y2="120" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
+            <line x1="12" y1="97.9" x2="174" y2="97.9" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
+            <circle cx="112.4" cy="97.9" r="5" fill="#fff" stroke="#d4953a" stroke-width="2"/>
+            <text x="12" y="137" font-size="10" fill="#f1efe9" font-family="var(--mono)">Peak: (+20, -48) px  ~57 m</text>
+          </g>
+        </svg>
+        <div class="qa-overlay" id="qa-overlay" aria-live="polite">
+          <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--box);text-transform:uppercase;margin-bottom:8px;">ONNX Export Drift Gate (&le; 0.02 AP@50)</div>
+          <div class="qa-row"><span>PyTorch FP32</span><span>0.3834 &middot; 48.05 ms</span></div>
+          <div class="qa-row"><span>ONNX FP32 CPU</span><span class="qa-pass">PASS &middot; 53.51 ms (0.0000)</span></div>
+          <div class="qa-row"><span>ONNX INT8</span><span class="qa-fail">BLOCKED &middot; &minus;0.0227</span></div>
+          <div class="qa-stamp">Blocked &middot; &minus;0.0227 AP@50</div>
+        </div>
+        <div id="ro" aria-live="polite"></div>
       </div>
-      <div id="ro" aria-live="polite"></div>
+
+      <aside class="deck" aria-label="Interactive story chapters">
+        <div class="deck-body" id="steps"></div>
+        <div class="deck-nav">
+          <button type="button" id="btn-prev" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <button type="button" id="btn-next">Next &rarr;</button>
+        </div>
+      </aside>
     </div>
-    <div id="steps"></div>
+    <div class="sentinels" id="sentinels" aria-hidden="true"></div>
   </div>
 </main>
 
@@ -376,9 +438,10 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.55rem 0 0;line-height:1.45}
 </section>
 
 <footer class="wrap cta">
-  <h2 id="ask"></h2>
-  <div class="cta-links" id="links"></div>
-  <p id="note" style="color:var(--mute);font-size:.85rem;margin-top:1.4rem"></p>
+  <div class="cta-row">
+    <h2 id="ask"></h2>
+    <div class="cta-links" id="links"></div>
+  </div>
 </footer>
 
 <script>
@@ -386,11 +449,11 @@ const PROJECT = {
   name: 'VISTAR',
   lead: 'Satellites can check whether village ponds still hold water, but only if the maps line up with the pictures. This project finds a 56 m error in the maps and fixes it, using 1.1 m ISRO Cartosat-3 imagery over Vizianagaram, Andhra Pradesh.',
   stats: [
-    [56, 0, ' m', 'map error fixed', '+20 px E, −48 px N · jump to fix ↗', '#ch-3'],
+    [56, 0, ' m', 'map error fixed', '+20 px E, −48 px N · jump to fix ↗', '#sent-3'],
     [3.6, 1, '×', 'better detection (AP@50)', '0.1058 → 0.3834 · see waterfall ↗', '#gallery-s'],
-    [281, 0, '', 'ponds audited', 'Explore live map ↗', '#ch-8'],
-    [73.4, 1, '%', 'open-water fill', '494.7 of 673.9 ha active ↗', '#ch-7'],
-    [53.51, 2, ' ms', 'speed on a plain CPU', 'ONNX FP32 · INT8 blocked ↗', '#ch-6']
+    [281, 0, '', 'ponds audited', 'Explore live map ↗', '#sent-8'],
+    [73.4, 1, '%', 'open-water fill', '494.7 of 673.9 ha active ↗', '#sent-7'],
+    [53.51, 2, ' ms', 'speed on a plain CPU', 'ONNX FP32 · INT8 blocked ↗', '#sent-6']
   ],
   chapters: [
     { m: 'raw', stage: 'Input', stagetech: 'Cartosat-3 + OSM',
@@ -478,9 +541,7 @@ const PROJECT = {
   ],
   ask: 'Building with satellite or sensor data? Let’s talk.',
   links: [
-    ['Defence twin: RADAR-HSI →', '../radar-hsi/', true],
-    ['DRISHTI →', '../drishti/', false],
-    ['Email Himanshu', 'mailto:himanshubhisikar@gmail.com', false],
+    ['Email Himanshu', 'mailto:himanshubhisikar@gmail.com', true],
     ['VISTAR on GitHub ↗', 'https://github.com/human1sh/VISTAR', false],
     ['All projects', '../../#projects', false]
   ]
@@ -503,19 +564,36 @@ const EXP = `<label for="ndwi">Open-water cutoff, NDWI &ge; <output id="ndo">0.2
 $('#steps').innerHTML = P.chapters.map((c, i) => {
   const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
   const jarg = c.jargon ? `<p class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</p>` : '';
-  const prevBtn = `<button type="button" class="ch-prev" data-go="${i - 1}"${i === 0 ? ' disabled' : ''}>&larr; Prev</button>`;
-  const nextBtn = i < P.chapters.length - 1
-    ? `<button type="button" class="ch-next" data-go="${i + 1}">Next &rarr;</button>`
-    : `<button type="button" class="ch-next" data-go="gal">Figures &darr;</button>`;
-  return `<div class="step" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><div><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p><div class="ch-nav">${prevBtn}${nextBtn}</div></div></div>`;
+  return `<div class="step${i === 0 ? ' on' : ''}" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div>`;
 }).join('');
-$$('.ch-nav button[data-go]').forEach(btn => {
-  btn.onclick = () => {
-    const g = btn.dataset.go;
-    const el = g === 'gal' ? $('#gallery-s') : document.getElementById('ch-' + g);
-    if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: g === 'gal' ? 'start' : 'center' });
-  };
-});
+
+// Build invisible scroll sentinels so vertical scrolling steps through chapters cleanly behind the pinned deck
+$('#sentinels').innerHTML = P.chapters.map((_, i) => `<div class="sentinel" id="sent-${i}" data-idx="${i}"></div>`).join('');
+
+let curCh = 0;
+function jumpChapter(idx, doScroll) {
+  if (idx < 0 || idx >= P.chapters.length) return;
+  curCh = idx;
+  $$('.step').forEach((x, k) => x.classList.toggle('on', k === idx));
+  $('.deck-body').scrollTop = 0;
+  $('#deck-pos').textContent = (idx + 1) + ' / ' + P.chapters.length;
+  $('#btn-prev').disabled = idx === 0;
+  $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
+  syncStagePill(idx);
+  const m = P.chapters[idx].m;
+  if (m == 'snap' && !ran) { ran = true; go('snap'); setTimeout(() => $('#snap').click(), 420); }
+  else go(m);
+  if (doScroll) {
+    const s = document.getElementById('sent-' + idx);
+    if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+
+$('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
+$('#btn-next').onclick = () => {
+  if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
+  else $('#gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+};
 
 // ---- synced pipeline stage pills inside the sticky map stage
 const stageChapters = P.chapters.map((c, i) => c.stage ? { idx: i, stage: c.stage } : null).filter(Boolean);
@@ -524,7 +602,7 @@ stageChapters.forEach((sc, k) => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'pipe-pill' + (k === 0 ? ' on' : '');
   b.setAttribute('role', 'tab'); b.dataset.ch = sc.idx; b.textContent = sc.stage;
-  b.onclick = () => document.getElementById('ch-' + sc.idx).scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+  b.onclick = () => jumpChapter(sc.idx, true);
   ps.append(b);
 });
 ps.addEventListener('keydown', e => {
@@ -646,9 +724,7 @@ function updateChipCounts() {
   });
 }
 
-$('#note').textContent = REAL
-  ? 'All 281 basins, normalized polygon silhouettes, fill percentages, and spectral indices come directly from VISTAR (lakes-data.json, Cartosat-3 scene of 30 Oct 2020).'
-  : 'Fallback mode: basins.js was not found.';
+// Footer note removed per minimal closing row
 
 const ag = $('#arrow'), fg = $('#fft'), qaEl = $('#qa-overlay');
 let dryPulsed = false;
@@ -790,13 +866,10 @@ if (['dry', 'partial', 'active'].includes(location.hash.slice(1))) S.f = locatio
 let ran = false;
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
-  $$('.step').forEach(x => x.classList.toggle('on', x == e.target));
-  syncStagePill(+e.target.dataset.idx);
-  const m = e.target.dataset.mode;
-  if (m == 'snap' && !ran) { ran = true; go('snap'); setTimeout(() => $('#snap').click(), 500); }
-  else go(m);
-}), { rootMargin: '-42% 0px -42% 0px' });
-$$('.step').forEach(s => io.observe(s));
+  const idx = +e.target.dataset.idx;
+  if (idx !== curCh) jumpChapter(idx, false);
+}), { rootMargin: '-35% 0px -55% 0px' });
+$$('.sentinel').forEach(s => io.observe(s));
 
 { let a = 0, w = 0; B.forEach(b => { a += fill(b) * b.w; w += b.w; }); B.base0 = a / w; }
 setT(1); draw();
