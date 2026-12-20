@@ -46,7 +46,9 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;text-align:center}
 header.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%)}
-header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;animation:heroFade 560ms cubic-bezier(.22,1,.36,1) both}
+@keyframes heroFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){header.hero .wrap{animation:none}}
 header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11.5px;background:rgba(11,11,14,.55);backdrop-filter:blur(6px)}
 header.hero h1{font-size:clamp(2.8rem,6.6vw,5rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
 .hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#f5c36a;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
@@ -261,13 +263,13 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 <section class="block wrap" id="gallery-s">
   <div class="sec-head">
     <h2>The results in figures</h2>
-    <div class="sec-nav">
-      <a class="sec-btn" href="#sent-8">&larr; PSF explorer &uarr;</a>
-      <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
-    </div>
   </div>
   <div class="gal" id="gal"></div>
   <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
+  <div class="sec-nav" style="justify-content:flex-end;margin-top:12px">
+    <a class="sec-btn" href="#sent-8">&larr; PSF explorer &uarr;</a>
+    <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+  </div>
 </section>
 
 <section class="block wrap" id="dual-use">

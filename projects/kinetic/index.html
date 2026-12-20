@@ -79,7 +79,9 @@ header.hero::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%);
 }
-header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;animation:heroFade 560ms cubic-bezier(.22,1,.36,1) both}
+@keyframes heroFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){header.hero .wrap{animation:none}}
 header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11.5px;background:rgba(11,11,14,.55);backdrop-filter:blur(6px)}
 header.hero h1{font-size:clamp(3.3rem,7.4vw,5.6rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
 .hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#f5c36a;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
@@ -403,13 +405,13 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 <section class="block wrap" id="gallery-s">
   <div class="sec-head">
     <h2>The results in figures</h2>
-    <div class="sec-nav">
-      <a class="sec-btn" href="#sent-8">&larr; Radial explorer &uarr;</a>
-      <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
-    </div>
   </div>
   <div class="gal" id="gal"></div>
   <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
+  <div class="sec-nav" style="justify-content:flex-end;margin-top:12px">
+    <a class="sec-btn" href="#sent-8">&larr; Radial explorer &uarr;</a>
+    <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+  </div>
 </section>
 
 <section class="block wrap" id="dual-use">
@@ -705,23 +707,55 @@ function drawStage() {
   } else {
     kg.setAttribute('opacity', '1'); ks.setAttribute('opacity', '0'); kp.setAttribute('opacity', '0');
     const sharp = m == 'unroll' ? S.u : m == 'qa' ? 1 : m == 'baseline' ? 0.12 : m == 'leak' ? 0.65 : 0.05;
-    const blurStd = ((1 - sharp) * 10.5).toFixed(2);
+    const blurStd = ((1 - sharp) * 11.5).toFixed(2);
     $('#psfBlurStd').setAttribute('stdDeviation', blurStd);
-    kg.append(mk('image', {
-      href: '../../images/projects/covers/cover-kinetic.jpg',
-      x: -220, y: -220, width: 440, height: 440,
-      preserveAspectRatio: 'xMidYMid slice',
+
+    // Synthetic multi-arm spiral galaxy matching UV/optical morphology
+    const galG = mk('g', {
       'clip-path': 'url(#galClip)',
       filter: blurStd > 0.2 ? 'url(#psfBlur)' : 'none',
-      opacity: (0.85 + 0.15 * sharp).toFixed(2)
-    }));
-    kg.append(mk('circle', { cx: 0, cy: 0, r: 168, fill: 'none', stroke: m == 'baseline' ? 'var(--dry)' : 'rgba(125,211,252,.45)', 'stroke-width': 1.6 }));
+      transform: 'rotate(-24) scale(1, 0.72)'
+    });
+    // Outer UV disk halo + inner bulge glow
+    galG.append(mk('circle', { cx: 0, cy: 0, r: 168, fill: 'url(#fuvBlur)', opacity: (0.62 + 0.25 * sharp).toFixed(2) }));
+    // Two logarithmic spiral arms + secondary spurs
+    [0, Math.PI].forEach(armOffset => {
+      const pts = [];
+      for (let t = 0.25; t <= 3.6; t += 0.12) {
+        const rad = 14 * Math.exp(0.62 * t);
+        if (rad > 164) break;
+        const ang = t + armOffset;
+        pts.push(`${(rad * Math.cos(ang)).toFixed(1)},${(rad * Math.sin(ang)).toFixed(1)}`);
+      }
+      galG.append(mk('polyline', {
+        points: pts.join(' '), fill: 'none', stroke: '#93c5fd',
+        'stroke-width': (14 - 4 * sharp).toFixed(1), 'stroke-linecap': 'round', opacity: (0.38 + 0.34 * sharp).toFixed(2)
+      }));
+      galG.append(mk('polyline', {
+        points: pts.join(' '), fill: 'none', stroke: '#e0f2fe',
+        'stroke-width': (5.5 - 1.5 * sharp).toFixed(1), 'stroke-linecap': 'round', opacity: (0.45 + 0.45 * sharp).toFixed(2)
+      }));
+      // Star-forming UV knots along each spiral arm
+      [0.9, 1.45, 2.05, 2.65, 3.15].forEach((t, k) => {
+        const rad = 14 * Math.exp(0.62 * t), ang = t + armOffset;
+        const kx = rad * Math.cos(ang), ky = rad * Math.sin(ang);
+        galG.append(mk('circle', {
+          cx: kx.toFixed(1), cy: ky.toFixed(1), r: (5.2 - 1.2 * (k % 2)).toFixed(1),
+          fill: k % 2 === 0 ? '#7dd3fc' : '#f4f2ec', opacity: (0.55 + 0.42 * sharp).toFixed(2)
+        }));
+      });
+    });
+    // Warm galactic bulge / core
+    galG.append(mk('circle', { cx: 0, cy: 0, r: 34, fill: m == 'leak' ? 'url(#redBulge)' : '#fde68a', opacity: m == 'leak' ? 0.95 : 0.62 }));
+    galG.append(mk('circle', { cx: 0, cy: 0, r: 14, fill: '#fffbeb', opacity: 0.95 }));
+    kg.append(galG);
+
     if (m == 'leak') {
       kg.append(mk('circle', { cx: 0, cy: 0, r: 62, fill: 'url(#redBulge)' }));
       kg.appendChild(mk('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'DEAD RED BULGE';
     }
     if (sharp < 0.7) {
-      const op = ((1 - sharp) * 0.18).toFixed(2);
+      const op = ((1 - sharp) * 0.16).toFixed(2);
       for (let k = -140; k <= 140; k += 28) {
         kg.append(mk('line', { x1: k, y1: -140, x2: k, y2: 140, stroke: `rgba(255,255,255,${op})` }));
         kg.append(mk('line', { x1: -140, y1: k, x2: 140, y2: k, stroke: `rgba(255,255,255,${op})` }));
