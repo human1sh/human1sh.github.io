@@ -208,7 +208,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
       <div><span>Catalog</span><strong>Gaia DR3 (14&prime; cone) + IRAFStarFinder</strong></div>
       <div><span>Model</span><strong>Two-stage Moffat + Exponential 1D PSF</strong></div>
     </div>
-    <p class="hero-origin">Built late-2022 for UV–DECaLS homogenization &middot; 9 interactive chapters &middot; live PSF curve</p>
+    <p class="hero-origin">Built late-2022 for UV–DECaLS homogenization &middot; 7 interactive chapters &middot; live PSF curve</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -251,7 +251,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
         <div class="deck-body" id="steps"></div>
         <div class="deck-nav">
           <button type="button" id="btn-prev" disabled>&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <span class="deck-pos" id="deck-pos">1 / 7</span>
           <button type="button" id="btn-next">Next &rarr;</button>
         </div>
       </aside>
@@ -267,7 +267,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
   <div class="gal" id="gal"></div>
   <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
   <div class="sec-nav sec-foot">
-    <a class="sec-btn" href="#sent-8">&larr; PSF explorer &uarr;</a>
+    <a class="sec-btn" href="#sent-6">&larr; PSF explorer &uarr;</a>
     <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
   </div>
 </section>
@@ -376,26 +376,6 @@ const PROJECT = {
       ],
       jargon: ['Fractional residual', 'Plotting (Data − Model) / Data across radius reveals subtle core or wing mismatches that look invisible on a raw log-scale flux plot.'],
       team: 'Keeps human scientific judgment in the loop with clear residual diagnostics.' },
-    { m: 'batch', stage: 'CLI/Test', stagetech: 'Auto + pytest',
-      h: 'Batch mode & offline tests',
-      plain: 'When processing large surveys, interactive prompts can be turned off with --non-interactive --auto-accept — while offline pytest unit tests verify band detection and fitting math without needing network calls.',
-      tech: 'Supports headless batch execution via `--non-interactive --auto-accept`, with offline unit tests in `tests/test_psf_pipeline.py` validating filter detection and Moffat + Exponential fitting.',
-      points: [
-        ['Headless ready', 'Runs cleanly inside automated pipelines when manual star picking is not needed.'],
-        ['Tested math', 'Core fitting and filter-parsing logic verified offline with pytest.']
-      ],
-      jargon: ['Offline unit tests', 'Separating numerical fitting tests from live Gaia network queries keeps CI fast, deterministic, and reproducible.'],
-      team: 'Pairs interactive science tooling with headless automation and unit tests.' },
-    { m: 'output', stage: 'Output', stagetech: 'FITS + PNG',
-      h: 'Reproducible PSF artifacts',
-      plain: 'Every accepted star saves three clean files: the FITS star image, a FITS parameter table with all 6 fitted constants and FWHM, and the publication-ready 2-panel profile plot.',
-      tech: 'Writes Star_i-PSF-FIT.fits (image cutout), Star_i-PSF-PAR.fits (FITS table: I_m0, α, β, I_e0, h₀, FWHM), and Star_i-PSF-1DP.png into output/ ready for PSF homogenization.',
-      points: [
-        ['Machine-readable', 'Star_i-PSF-PAR.fits feeds directly into convolution and GALFIT pipelines.'],
-        ['Publication-ready', 'Star_i-PSF-1DP.png documents every accepted star’s fit quality.']
-      ],
-      jargon: ['PSF homogenization', 'Convolving sharper optical images with a target UV PSF (or vice versa) puts both bands on a common resolution before measuring galaxy colors.'],
-      team: 'Outputs clean, downstream-ready FITS tables alongside publication figures.' },
     { m: 'explore', x: 1, h: 'Explore Moffat + Exp PSF',
       plain: 'Tune Moffat slope β, core scale α, and exponential wing h₀ to see how the core and faint UV wings combine on a log-scale radial profile — and watch the FWHM update live.',
       tech: 'Interactive visualizer of Model(r) = I_m0(1 + (r/α)²)^(-β) + I_e0 exp(-r/h₀) showing Moffat core, Exponential tail (r > 6″), and total PSF profile.',

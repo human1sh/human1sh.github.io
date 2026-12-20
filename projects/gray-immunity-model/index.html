@@ -82,7 +82,10 @@ main#story{padding-bottom:72px}
 .stage svg{width:100%;flex:1 1 0;min-height:0;display:block}
 .stage-anim{flex:1 1 0;min-height:0;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 .stage-anim[hidden]{display:none}
-.gi-shield-compare-grid{flex:1 1 0;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.gi-shield-compare-grid{flex:1 1 0;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.gi-shield-col{background:rgba(15,17,26,.92);border:1px solid rgba(125,211,252,.22);border-radius:10px;padding:8px 10px;box-shadow:inset 0 0 24px rgba(125,211,252,.05)}
+.gi-canvas{border:1px solid rgba(255,255,255,.14);border-radius:7px;background:#08090d}
+.gi-canvas-stat{background:rgba(212,149,58,.14);border:1px solid rgba(212,149,58,.4);padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:10.5px;color:#f5c36a;font-weight:600}
 .gi-shield-row{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:stretch}
 .gi-arenas-grid,.gi-charts-grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .gi-shield-col,.gi-canvas-box{min-width:0;min-height:0;overflow:hidden;background:rgba(11,11,14,.74);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
@@ -236,7 +239,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
       <div><span>Model</span><strong>Vectorized individual-based stochastic SIE simulator</strong></div>
       <div><span>Validation</span><strong>OWID empirical wave peaks across 7 countries</strong></div>
     </div>
-    <p class="hero-origin">IISER Pune (Watve, Bhisikar, Kharate, Bajpai) &middot; 9 interactive chapters &middot; live SIE wave explorer</p>
+    <p class="hero-origin">IISER Pune (Watve, Bhisikar, Kharate, Bajpai) &middot; 7 interactive chapters &middot; live SIE wave explorer</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -392,7 +395,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
         <div class="deck-body" id="steps"></div>
         <div class="deck-nav">
           <button type="button" id="btn-prev" disabled>&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <span class="deck-pos" id="deck-pos">1 / 7</span>
           <button type="button" id="btn-next">Next &rarr;</button>
         </div>
       </aside>
@@ -408,7 +411,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
   <div class="gal" id="gal"></div>
   <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
   <div class="sec-nav sec-foot">
-    <a class="sec-btn" href="#sent-8">&larr; Wave simulator &uarr;</a>
+    <a class="sec-btn" href="#sent-6">&larr; Wave simulator &uarr;</a>
     <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
   </div>
 </section>
@@ -497,16 +500,6 @@ const PROJECT = {
       ],
       jargon: ['Small Immunity Effects', 'Subtle, non-sterilizing immune nudges — cross-protection, subclinical boosting, and slow waning — that collectively reshape macroscopic epidemic waves.'],
       team: 'Shows how small, realistic micro-mechanisms generate emergent macro-dynamics.' },
-    { m: 'sweep', stage: 'Sweep', stagetech: 'N=5k–10k',
-      h: 'Parameter sweeps & symmetric slopes',
-      plain: 'Sweeping population sizes and cross-immunity levels from 0 to 1 reveals a striking shift: waves become smaller, repeat naturally, and rise and fall with symmetric slopes — matching real data.',
-      tech: 'Systematic parameter sweeps across population sizes (N = 5,000 and 10,000) and cross-immunity regimes (0.0 → 1.0) in August 2021 established robust multi-wave and symmetric-slope regimes.',
-      points: [
-        ['4 emergent regimes', 'Repeated waves, dwarf peaks, symmetric slopes, and endemic surges without variants.'],
-        ['Reproducible seeds', 'Configured via top-level ModelParameters and RANDOM_SEED for deterministic runs.']
-      ],
-      jargon: ['Symmetric wave slopes', 'Empirical COVID-19 waves frequently show nearly equal rise and decay rates; gray immunity reproduces this naturally through continuous immune shifts.'],
-      team: 'Validates qualitative phase transitions across full parameter sweeps rather than cherry-picking one run.' },
     { m: 'empirical', stage: 'Validate', stagetech: '7 Countries',
       h: 'Empirical validation across 7 countries',
       plain: 'To test whether real-world waves share these signatures, we extracted COVID-19 wave peaks from Our World in Data across 7 diverse countries — India, China, the UK, Spain, Poland, Indonesia, and Ukraine.',
@@ -527,16 +520,6 @@ const PROJECT = {
       ],
       jargon: ['Endemic resurgence', 'A persistent low-level state where gradual immunity decay (I_d) quietly rebuilds susceptibility until stochastic transmission triggers a fresh wave.'],
       team: 'Identifies non-intuitive long-term policy and forecasting implications.' },
-    { m: 'paper', stage: 'Publish', stagetech: 'J. Biosci. 2024',
-      h: 'Peer-reviewed in Journal of Biosciences',
-      plain: 'Formulated in May 2021, preprinted in late 2021, and published in Springer’s Journal of Biosciences in January 2024 — with full open-source simulation code, unit tests, and citation metadata.',
-      tech: 'Published as Watve, Bhisikar, Kharate & Bajpai (2024), Journal of Biosciences 49:10 (DOI: 10.1007/s12038-023-00382-y), packaged with modular src/, tests/, and CITATION.cff.',
-      points: [
-        ['Timeline', 'May 2021 concept → Aug 2021 sweeps → Sep 2021 OWID validation → Jan 2024 publication.'],
-        ['Open science', 'MIT-licensed codebase reproducing wave dynamics and immunity distributions.']
-      ],
-      jargon: ['Peer-reviewed artifact', 'Journal of Biosciences (Indian Academy of Sciences / Springer) Vol. 49, Article 10 (2024).'],
-      team: 'Carries mathematical modeling from initial hypothesis through peer-reviewed publication.' },
     { m: 'explore', x: 1, h: 'Simulate gray-immunity waves',
       plain: 'Adjust cross-immunity (I_c) and immunity decay (I_d), or switch between the 7 validated countries, to see how continuous immunity transforms a single SIR spike into repeated dwarf waves.',
       tech: 'Interactive qualitative explorer of SIE parameters (cross-immunity I_c, decay rate I_d) alongside the 7 OWID-validated country regimes.',

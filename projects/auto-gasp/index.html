@@ -208,7 +208,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
       <div><span>Surveys</span><strong>SDSS (0.396&Prime;/px) &amp; DECaLS optical frames</strong></div>
       <div><span>Dual-Use</span><strong>Galaxy morphology &middot; VISTAR WCS masking lineage</strong></div>
     </div>
-    <p class="hero-origin">Built at IIA / IUCAA (mid-2023) &middot; 9 interactive chapters &middot; live Sérsic explorer</p>
+    <p class="hero-origin">Built at IIA / IUCAA (mid-2023) &middot; 7 interactive chapters &middot; live Sérsic explorer</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -256,7 +256,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
         <div class="deck-body" id="steps"></div>
         <div class="deck-nav">
           <button type="button" id="btn-prev" disabled>&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <span class="deck-pos" id="deck-pos">1 / 7</span>
           <button type="button" id="btn-next">Next &rarr;</button>
         </div>
       </aside>
@@ -272,7 +272,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
   <div class="gal" id="gal"></div>
   <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
   <div class="sec-nav sec-foot">
-    <a class="sec-btn" href="#sent-8">&larr; Sérsic explorer &uarr;</a>
+    <a class="sec-btn" href="#sent-6">&larr; Sérsic explorer &uarr;</a>
     <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
   </div>
 </section>
@@ -380,26 +380,6 @@ const PROJECT = {
       ],
       jargon: ['Double-pass (-o3) cube', 'Running GALFIT with -o3 exports a 3-layer FITS image block (Input, PSF-convolved Model, Data − Model Residual) for quantitative and visual inspection.'],
       team: 'Pairs automated optimization with residual inspection so bad fits never pass silently.' },
-    { m: 'batch', stage: 'Batch', stagetech: 'CLI + pytest',
-      h: 'Single target or full catalog',
-      plain: 'The same command-line tool runs either one galaxy by coordinates or sweeps an entire directory of RD=RA,DEC folders in batch mode — with offline unit tests verifying the Python logic.',
-      tech: 'Supports `python main.py --ra <RA> --dec <DEC>` for single targets or `python main.py --batch` across all RD=* directories (configurable `--pixel_scale`, `--home_dir`), plus `pytest -v` offline tests.',
-      points: [
-        ['Plate-scale aware', 'Converts pixel R_e to arcseconds cleanly using --pixel_scale (default 0.396″/px for SDSS).'],
-        ['Decoupled tests', 'Unit tests verify config, WCS/parsing, and catalog math without requiring GALFIT binaries.']
-      ],
-      jargon: ['Batch RD=RA,DEC convention', 'Encoding sky coordinates in folder names makes batch processing self-describing and idempotent across hundreds of survey cutouts.'],
-      team: 'Ships clean CLI ergonomics and testable Python modules around C/Fortran astronomy tools.' },
-    { m: 'output', stage: 'Output', stagetech: 'galfit_params.txt',
-      h: 'Structured science outputs',
-      plain: 'Every finished galaxy folder holds 10 standardized files: masks, diagnostic PNGs, the 3D fit cube, and a clean text catalog of size, concentration, brightness, and goodness-of-fit.',
-      tech: 'src/post_galfit.py parses fitted Sérsic parameters (n, R_e in arcsec, μ_e, χ²_ν, total flux/luminosity) from galfit.01 headers and logs numeric tuples to galfit_params.txt.',
-      points: [
-        ['10 artifacts', 'sources.cat, S1/S2/S3 FITS, gal-prop.fits, galfit.01, imgblock.fits, 2 PNGs, galfit_params.txt.'],
-        ['Ready for tables', 'Standardized ASCII tuples feed downstream scaling-relation and morphology analyses.']
-      ],
-      jargon: ['Reduced chi-squared (χ²_ν)', 'Noise-weighted goodness-of-fit divided by degrees of freedom; values near 1.0 indicate the model residuals match expected image noise.'],
-      team: 'Produces standardized, audit-ready scientific tables and visual artifacts.' },
     { m: 'explore', x: 1, h: 'Explore 1C Sérsic profiles',
       plain: 'Adjust the Sérsic index n (from n=1 disk to n=4 elliptical) and effective radius R_e to see how galaxy light concentration and 2D isophotes change.',
       tech: 'Interactive 1-component Sérsic surface-brightness profile μ(r) and 2D elliptical isophote visualizer (0.396″/px SDSS scale).',
