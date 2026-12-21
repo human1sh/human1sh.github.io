@@ -399,7 +399,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>What remains open (honest limits)</h3>
       <ul>
-        <li><strong>3-way blind dual-pol xView3-SAR + live GFW v3 (CI green):</strong> Trained on <code>b1844cde847a3942v</code> (<code>1,220</code> chips, zero synthetic labels), epoch 14 selected on <code>590dd08f71056cacv</code> (<code>0.9993</code> hybrid AUC, <code>0.8139</code> ship-vs-rig, <code>80.48%</code> real dark-vessel recall), and tested <strong>100% blind</strong> on <code>2899cfb18883251bt</code> (<code>124</code> AIS ships, <code>30</code> rigs, <code>400</code> ocean bg): <code>Hybrid CFAR+CNN</code> hits <strong><code>1.0000</code> AUC / <code>1.0000</code> F1</strong> vs ocean, and frozen <code>DualPolVesselCNN</code> beats CFAR on ship-vs-rig (<strong><code>0.7051</code></strong> vs <code>0.2062</code>, <code>+0.499</code>). Also validated on <code>SSDD</code> (<code>0.9819</code> / <code>0.8767</code> hard-neg AUC) and live <strong>GFW v3</strong> across 3 Indian theatres.</li>
+        <li><strong>3-way blind dual-pol xView3-SAR + live GFW (CI green):</strong> Trained on <code>b1844cde847a3942v</code> (<code>1,220</code> chips, zero synthetic labels), epoch 14 selected on <code>590dd08f71056cacv</code> (<code>0.9993</code> hybrid AUC, <code>0.8139</code> ship-vs-rig, <code>80.48%</code> real dark-vessel recall), and tested <strong>100% blind</strong> on <code>2899cfb18883251bt</code> (<code>124</code> AIS ships, <code>30</code> rigs, <code>400</code> ocean bg): <code>Hybrid CFAR+CNN</code> hits <strong><code>1.0000</code> AUC / <code>1.0000</code> F1</strong> vs ocean, and frozen <code>DualPolVesselCNN</code> beats CFAR on ship-vs-rig (<strong><code>0.7051</code></strong> vs <code>0.2062</code>, <code>+0.499</code>). Also validated on <code>SSDD</code> (<code>0.9819</code> / <code>0.8767</code> hard-neg AUC) and live <strong>GFW</strong> across 3 Indian theatres.</li>
         <li><strong>PS 82 scope gaps:</strong> Does <em>not</em> yet cover voice transcription, document search, or live EO camera tasking.</li>
         <li><strong>Cross-biome spectral shift:</strong> Zero-shot <code>MaritimeSpectralTransformer</code> drops from <code>91.50%</code> (Mumbai) to <code>33.22%</code> / <code>14.05%</code> on oligotrophic Andaman waters due to NRSC <code>L2C-TSM</code> reporting a <code>2.18 mg/L</code> open-ocean baseline vs masked <code>NaN</code>s on Mumbai.</li>
       </ul>
@@ -445,16 +445,16 @@ const PROJECT = {
       ],
       jargon: ['Why dual-pol beats CFAR', 'Bright offshore rigs and harbor walls trigger pure brightness detectors (CA-CFAR). DualPolVesselCNN uses HH+HV structure and shape context to separate hulls from static metal.'],
       team: 'Eliminates circular rule-labels with a strict 3-scene blind xView3-SAR split plus independent SSDD audit.' },
-    { m: 'ais', stage: 'AIS + GFW v3', stagetech: 'Live 3 Theatres',
+    { m: 'ais', stage: 'AIS + GFW', stagetech: 'Live 3 Theatres',
       h: 'Catching dark vessels & AIS spoofing',
-      plain: 'Moving ships appear shifted sideways in radar images, causing naive ship-to-AIS matching to miss real vessels and cry wolf. Compensating for motion and fusing live Global Fishing Watch v3 events catches dark ships and spoofing.',
-      tech: 'Live Global Fishing Watch v3 ingestion across Bay of Bengal, Arabian Sea, and Andaman/Malacca (180 days: 2026-06-24 → 2026-12-21, 0 API errors) captured 106,048 port visits, 147,631 loitering, 410 STS encounters, and 12 AIS gaps — ingesting 1,416 sampled rows (1,009 unique vessels) into SQLite WAL in 6.05 ms (0.207 ms top-25 VOI query). Note: controlled 99-hull Doppler/spoof sim separately verifies Joseph-form Kalman (0 PSD failures) and Hungarian matching.',
+      plain: 'Moving ships appear shifted sideways in radar images, causing naive ship-to-AIS matching to miss real vessels and cry wolf. Compensating for motion and fusing live Global Fishing Watch events catches dark ships and spoofing.',
+      tech: 'Live Global Fishing Watch ingestion across Bay of Bengal, Arabian Sea, and Andaman/Malacca (180 days: 2026-06-24 → 2026-12-21, 0 API errors) captured 106,048 port visits, 147,631 loitering, 410 STS encounters, and 12 AIS gaps — ingesting 1,416 sampled rows (1,009 unique vessels) into SQLite WAL in 6.05 ms (0.207 ms top-25 VOI query). Note: controlled 99-hull Doppler/spoof sim separately verifies Joseph-form Kalman (0 PSD failures) and Hungarian matching.',
       points: [
         ['Live Indian theatres', 'Bay of Bengal (17.1k port / 17.1k loiter / 5 gaps), Arabian Sea (84.1k / 126.2k / 406 STS / 4 gaps), Andaman (4.8k / 4.4k / 3 gaps).'],
         ['VOI evidence store', 'SQLite WAL ranks top-25 high-risk anomalies in 0.207 ms; aisstream.io flagged deprecated (sunset 2026-12-31).']
       ],
       jargon: ['Azimuth Doppler shift', 'A ship moving radially toward or away from the SAR satellite shifts its apparent azimuth position; inverting this velocity offset aligns radar hulls with AIS tracks.'],
-      team: 'Validates anomaly ranking on real 180-day GFW v3 traffic while clearly separating controlled kinematic simulations.' },
+      team: 'Validates anomaly ranking on real 180-day GFW traffic while clearly separating controlled kinematic simulations.' },
     { m: 'unmix', stage: 'Spectral', stagetech: 'VCA+FCLS vs AE',
       h: 'Unmixing coastal water chemistry',
       plain: 'Each 360 m ocean-color pixel blends chlorophyll, suspended sediment, and open water. Physics-constrained unmixing separates those ingredients and validates against official ISRO ocean products.',
@@ -535,7 +535,7 @@ const PROJECT = {
       ['CFAR · Hard-Neg Clutter', 0.3173, '#f87171', '0.3173'],
       ['CNN · Hard-Neg Clutter', 0.8767, '#d4953a', '0.8767']
     ], n: '232 test images, 546 human boxes · bright harbor/land hard negatives (0.472 vs 0.247).' },
-    { t: '4. Live GFW v3 Indian Theatres (180d)', k: 'stack', total: 254101, rows: [
+    { t: '4. Live GFW Indian Theatres (180d)', k: 'stack', total: 254101, rows: [
       ['Loitering (147,631)', 147631, '#d4953a'],
       ['Port visits (106,048)', 106048, '#7dd3fc'],
       ['STS + AIS gaps (422)', 422, '#f87171']
@@ -774,7 +774,7 @@ function drawStage() {
 
   } else if (m === 'ais') {
     // CH 3: Moving ships: Doppler-shifted SAR hull snapped to AIS, Dark Vessel, Teleporting Spoof
-    drawHud('3 · GFW v3 + SPOOF GATE', '106,048 port · 147,631 loiter', '410 STS · 12 AIS gaps (180d)', 'VOI query: 0.207 ms', '#d4953a');
+    drawHud('3 · GFW + SPOOF GATE', '106,048 port · 147,631 loiter', '410 STS · 12 AIS gaps (180d)', 'VOI query: 0.207 ms', '#d4953a');
     svg.appendChild(mk('rect', { x: 40, y: 135, width: 520, height: 300, rx: 8, fill: '#0c1520', stroke: 'rgba(125,211,252,0.22)' }));
     // Scenario 1: Normal ship + azimuth Doppler shift corrected
     svg.appendChild(mk('text', { x: 58, y: 162, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = '1. MOVING SHIP (Doppler shift Δy corrected)';
@@ -799,7 +799,7 @@ function drawStage() {
     s3Tag.textContent = '✗ SPOOF CAUGHT';
     svg.appendChild(s3Gate); svg.appendChild(s3Line); svg.appendChild(s3Ping); svg.appendChild(s3Tag);
 
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'Live GFW v3 (Bay of Bengal · Arabian Sea · Andaman): 1,416 rows, 1,009 vessels';
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'Live GFW (Bay of Bengal · Arabian Sea · Andaman): 1,416 rows, 1,009 vessels';
     svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'Joseph-form Kalman (0 PSD fails) + SQLite WAL (6.05 ms ingest)';
 
     startAnim(t => {
