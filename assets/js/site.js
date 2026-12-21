@@ -786,13 +786,17 @@
   var h = 0;
   var cx = 0;
   var cy = 0;
-  var NUM = 420;
+  var NUM = 210;
   var stars = [];
 
   function initStar(s, randomZ) {
-    s.x = (Math.random() - 0.5) * 2 * w;
-    s.y = (Math.random() - 0.5) * 2 * h;
-    s.z = randomZ ? Math.random() * w : w;
+    // Uniform directional (angular) and areal density around viewport center
+    var maxR = Math.hypot(w, h) * 0.95;
+    var theta = Math.random() * Math.PI * 2;
+    var rad = Math.sqrt(Math.random()) * maxR;
+    s.x = rad * Math.cos(theta);
+    s.y = rad * Math.sin(theta);
+    s.z = randomZ ? Math.max(1, Math.random() * w) : w;
     var tint = Math.random();
     s.color = tint < 0.14 ? "#f6c478" : tint < 0.28 ? "#bae6fd" : "#f8fafc";
   }

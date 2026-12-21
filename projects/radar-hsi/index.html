@@ -392,7 +392,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>Same engine, two uses <span class="pill-d">Defence</span><span class="pill-c">Civil</span></h3>
       <ul>
-        <li><strong style="color:var(--box)">Maritime ISR — v3.0 (modelled on DISC 14, PS 82):</strong> All-weather EOS-04 SAR + OCM-3 fusion, C++17 CFAR (<code>89.71&times;</code>), Joseph-form Kalman spoof gate, loitering/EEZ anomaly rules, ranked VOI queue with evidence strings, <code>350k</code>-track SQLite WAL store (<code>2.002 s</code> ingest, <code>0.52 ms</code> query), <code>LISS-4 (5.8 m)</code> tip-and-cue (<code>99.04%</code> area savings), and live <strong>Global Fishing Watch v3</strong> validation across 3 Indian naval theatres (<code>106,048</code> port visits, <code>147,631</code> loitering, <code>410</code> STS encounters, <code>12</code> AIS gaps over 180 days).</li>
+        <li><strong style="color:var(--box)">Maritime ISR (modelled on DISC 14, PS 82):</strong> All-weather EOS-04 SAR + OCM-3 fusion, C++17 CFAR (<code>89.71&times;</code>), Joseph-form Kalman spoof gate, loitering/EEZ anomaly rules, ranked VOI queue with evidence strings, <code>350k</code>-track SQLite WAL store (<code>2.002 s</code> ingest, <code>0.52 ms</code> query), <code>LISS-4 (5.8 m)</code> tip-and-cue (<code>99.04%</code> area savings), and live <strong>Global Fishing Watch</strong> validation across 3 Indian naval theatres (<code>106,048</code> port visits, <code>147,631</code> loitering, <code>410</code> STS encounters, <code>12</code> AIS gaps over 180 days).</li>
         <li><strong style="color:var(--water)">Coastal &amp; Pollution EO:</strong> Monsoon-penetrating oil-slick gate (filtering <code>31/42</code> calm-sea lookalikes on Andaman), <code>OCM-3</code> chlorophyll/TSM unmixing (<code>r = 0.777&ndash;0.831</code>), and <code>40%</code> downlink bandwidth compression.</li>
       </ul>
     </div>
@@ -416,7 +416,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <script>
 const PROJECT = {
   name: 'RADAR-HSI',
-  lead: 'v3.0 — Modelled on iDEX DISC 14, PS 82 (Indian Coast Guard). Fuses sovereign ISRO EOS-04 SAR, OCM-3 spectroscopy, C++17 CFAR (89.71×), ranked VOI anomaly triage, and a 350k-track SQLite store.',
+  lead: 'Modelled on iDEX DISC 14, PS 82 (Indian Coast Guard). Fuses sovereign ISRO EOS-04 SAR, OCM-3 spectroscopy, C++17 CFAR (89.71×), ranked VOI anomaly triage, and a 350k-track SQLite store.',
   stats: [
     [350, 0, 'k', 'Tracks in 2.00 s', '174.8k/s · 0.52 ms VOI query ↗', '#sent-7'],
     [89.71, 2, '×', 'C++17 CFAR speedup', '604.5 ms vs 54,233 ms · 100% parity ↗', '#sent-6'],
@@ -565,12 +565,12 @@ const PROJECT = {
   hire: [
     ['Sovereign ISRO stack', 'EOS-04 SAR, EOS-06 OCM-3, and ResourceSat-2A LISS-4 via Bhoonidhi STAC with zero foreign EO dependencies.'],
     ['Deterministic C++17 core', 'Integral-image CFAR (89.71×), exact O(N²M) Hungarian, and native C++17 ONNX Runtime verified by ctest.'],
-    ['Operational ISR rigor (v3.0)', 'PS 82 loitering/EEZ rules, ranked VOI evidence queue, 350k-track SQLite store (2.0 s ingest, 0.52 ms query), live GFW v3 validation (3 Indian theatres), and 99.04% tip-and-cue savings.'],
+    ['Operational ISR rigor', 'PS 82 loitering/EEZ rules, ranked VOI evidence queue, 350k-track SQLite store (2.0 s ingest, 0.52 ms query), live GFW validation (3 Indian theatres), and 99.04% tip-and-cue savings.'],
     ['Honest OOD auditing', 'Documents 91.50% → 33.22% / 14.05% cross-biome shift and calibrates confidence to 3.06% ECE.']
   ],
   ask: 'Need sovereign SAR–optical ISR or C++17 edge pipelines?',
   links: [
-    ['Release v3.0 ↗', 'https://github.com/human1sh/RADAR-HSI/releases/tag/v3.0', true],
+    ['Latest Release ↗', 'https://github.com/human1sh/RADAR-HSI/releases/latest', true],
     ['RADAR-HSI on GitHub ↗', 'https://github.com/human1sh/RADAR-HSI', false],
     ['All projects', '../../#projects', false]
   ]
