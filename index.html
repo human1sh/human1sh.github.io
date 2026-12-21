@@ -23,8 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}var r=document.documentElement;r.setAttribute("data-theme","dark");if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){r.classList.add("is-intro-typing","is-intro-pre");}})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261220f" />
-  <script defer src="assets/js/site.js?v=20261219a"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261221a" />
+  <script defer src="assets/js/site.js?v=20261221a"></script>
   <script defer src="assets/js/projects.js?v=20261219b"></script>
   <script type="application/ld+json">
   {
@@ -81,6 +81,7 @@
   </script>
 </head>
 <body class="no-top-bar">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Top-center previous section dock (hidden on splash) -->
   <nav class="journey-dock journey-dock--top is-hidden" id="journey-top-dock" aria-label="Previous section">
@@ -137,17 +138,25 @@
       </div>
     </section>
 
-    <!-- Hero / About -->
+    <!-- Hero / About (Two-tier editorial Frontmatter + About / Education) -->
     <section class="intro-hero wrap" id="about" aria-labelledby="home-name">
       <div class="about-shell">
-        <h2 id="home-name">Himanshu Abhay <span class="name-last">Bhisikar</span></h2>
+        <div class="frontmatter-block">
+          <span class="ed-kicker">Frontmatter</span>
+          <h2 id="home-name" class="frontmatter-title">I now study the meaning of colors in images.</h2>
+          <p class="frontmatter-prose">I have always been drawn to images&mdash;wondering what each color meant and why it existed. That curiosity led me into astronomy, where I spent four years researching galaxy formation and evolution at India&rsquo;s premier institutes: modeling faint, blurred ultraviolet light, correcting telescope optics, and measuring what a galaxy&rsquo;s spectrum remembers about its past.</p>
+          <p class="frontmatter-prose">After spending time there, I turned the camera around&mdash;<strong>from observing the sky from Earth to observing the Earth from the sky.</strong> Whether the signal is a distant post-merger galaxy, a ship switching off its transponder in monsoon cloud, or a painted target hidden under canopy shadow, the craft is identical: respect the sensor physics, separate signal from noise, and prove every claim on data the model has never seen.</p>
+          <p class="frontmatter-signoff">&mdash; <span class="frontmatter-sig">Himanshu Abhay Bhisikar</span></p>
+        </div>
 
-        <div class="about-split">
+        <hr class="ed-divider" />
+
+        <div class="about-lower-grid">
           <div class="about-story">
-            <p class="about-line"><strong>What I do:</strong> I build physics-grounded satellite and sensor intelligence pipelines that turn raw, noisy data into fast, reliable decisions. By modeling physical distortions directly across fused multi-sensor imagery alongside ground and telemetry streams, my systems deliver actionable intelligence on tight compute budgets, from civil hazards and urban planning to maritime surveillance and contested navigation.</p>
-            <p class="about-line"><strong>Background:</strong> Over 4 years of research experience at India&rsquo;s premier institutes (<a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>, <a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">IIA</a>, <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>). Astronomy is remote sensing of faint, noisy sources; I now point that craft at Earth observation and defence ISR. First-author paper under review at <em>The Astronomical Journal</em>.</p>
-            <p class="about-line"><strong>Now:</strong> Geospatial &amp; EO Consultant to an Indian municipal corporation, building satellite and GIS pipelines on ISRO data for urban planning: solar streetlight siting, property-card registration, and a vacant-land audit for parks and gardens. New to the industry, not new to the craft.</p>
-            <p class="about-line" id="availability"><strong>Looking for:</strong> <strong>Applied/Research Scientist</strong> roles at EO, SAR and defence-tech startups (ISR, maritime awareness, tracking) across India.</p>
+            <span class="ed-kicker ed-kicker--gold">About</span>
+            <p class="about-line"><strong>What I do:</strong> I build physics-grounded satellite and sensor intelligence pipelines that turn raw, noisy multi-sensor data into fast, calibrated decisions&mdash;from civil hazards and urban planning to maritime surveillance, hyperspectral counter-camouflage, and contested navigation.</p>
+            <p class="about-line"><strong>Now:</strong> Geospatial &amp; EO Consultant to an Indian municipal corporation, building satellite and GIS pipelines on ISRO data for solar streetlight siting, property-card registration, and vacant-land audits for parks and gardens. New to the industry, not new to the craft.</p>
+            <p class="about-line" id="availability"><strong>Looking for:</strong> <strong>Applied / Research Scientist</strong> roles at EO, SAR, hyperspectral, and defence-tech startups (ISR, maritime awareness, tracking) across India.</p>
 
             <p class="hero-cta">
               <a class="button" href="#projects">See projects</a>
@@ -156,7 +165,27 @@
             </p>
           </div>
 
-          <aside class="about-stats" aria-label="Core domains">
+          <div class="about-edu-col">
+            <span class="ed-kicker ed-kicker--gold">Education &amp; Research</span>
+            <ul class="edu-mini-list">
+              <li>
+                <div class="edu-mini-title">BS-MS Dual Degree in Physics</div>
+                <div class="edu-mini-meta">IISER Pune &middot; First Class (MS 7.6/10) &middot; 2016&ndash;2022</div>
+                <p class="edu-mini-desc">Statistical mechanics, fluids, optics, nonlinear dynamics, linear algebra, probability, and scientific computing.</p>
+              </li>
+              <li>
+                <div class="edu-mini-title">Master&rsquo;s Thesis &middot; Star-Formation Timescales</div>
+                <div class="edu-mini-meta">IUCAA, Pune &middot; Prof. Kanak Saha &middot; 2021&ndash;2022</div>
+                <p class="edu-mini-desc">Multi-wavelength analysis of NGC 4571 across AstroSat/UVIT, DECaLS, and ALMA; authored <code>create_UVIT_PSF</code>.</p>
+              </li>
+              <li>
+                <div class="edu-mini-title">DST-SERB Project Associate &amp; VSP Fellow</div>
+                <div class="edu-mini-meta">Indian Institute of Astrophysics (IIA) &middot; 2022&ndash;2025</div>
+                <p class="edu-mini-desc">Outer-disk star formation in 28 post-merger galaxies and compact massive galaxy census (first-author, <em>AJ</em> under review).</p>
+              </li>
+            </ul>
+
+            <aside class="about-stats about-stats--compact" aria-label="Core domains">
             <a class="stat-tile" href="projects/vistar/">
               <img class="stat-bg" src="images/domains/tile-civil-optical.jpg" alt="Cartosat-3 inspired dusk satellite view of farmland and ponds with detection overlays" loading="lazy" />
               <span class="stat-badge stat-badge--civil">Civil</span>
@@ -178,6 +207,7 @@
               <div class="stat-label">Resilient PNT</div>
             </a>
           </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -262,7 +292,7 @@
           </div>
           <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="29.47" data-prefix="" data-suffix=" KB" data-dec="2">29.47 KB</span><span class="pj-hero-label">ONNX INT8 dispersion PINN</span><span class="pj-hero-sub">5.0&times; &darr; violations &middot; 0.5062 GRAP-IV F1</span></aside>
         </article>
-        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix</span></span></button><button class="pj-rail-item" type="button" data-slug="shvaas" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-shvaas.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">SHVAAS</span><span class="pj-rail-metric">&minus;29% vs MintPy</span></span></button><button class="pj-rail-item" type="button" data-slug="lumen" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-lumen.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">LUMEN</span><span class="pj-rail-metric">0.151% err</span></span></button><button class="pj-rail-item" type="button" data-slug="trinetra" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-trinetra.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">TRINETRA</span><span class="pj-rail-metric">29.47 KB INT8</span></span></button></div>
+        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix</span></span></button><button class="pj-rail-item" type="button" data-slug="shvaas" data-skills="sense estimate trust edge"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/projects/covers/cover-shvaas.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">SHVAAS</span><span class="pj-rail-metric">&minus;29% vs MintPy</span></span></button><button class="pj-rail-item" type="button" data-slug="lumen" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-lumen.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">LUMEN</span><span class="pj-rail-metric">0.151% err</span></span></button><button class="pj-rail-item" type="button" data-slug="trinetra" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-trinetra.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">TRINETRA</span><span class="pj-rail-metric">29.47 KB INT8</span></span></button></div>
       </div>
       <div class="pj-panel" role="tabpanel" id="pj-panel-defence" aria-labelledby="pj-tab-defence" data-lane="defence" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Maritime ISR and counter-camouflage hyperspectral detection, with CFAR confidence an operator can act on.</p>
@@ -316,7 +346,7 @@
           </div>
           <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="12.1" data-prefix="" data-suffix="&times;" data-dec="1">12.1&times;</span><span class="pj-hero-label">lower 20-seed INS drift</span><span class="pj-hero-sub">AUC 0.9990 &middot; 13.5 m RMSE &middot; 6.7&times; C++17</span></aside>
         </article>
-        <div class="pj-rail" aria-label="Defence projects"><button class="pj-rail-item" type="button" data-slug="radar-hsi" data-skills="sense estimate"><img src="images/domains/tile-defence-maritime.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">RADAR-HSI</span><span class="pj-rail-metric">89.7&times; C++</span></span></button><button class="pj-rail-item" type="button" data-slug="varna" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-varna.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VARNA</span><span class="pj-rail-metric">0.9633 AUC</span></span></button><button class="pj-rail-item" type="button" data-slug="netra" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-netra.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">NETRA</span><span class="pj-rail-metric">24.0 ms C++</span></span></button><button class="pj-rail-item" type="button" data-slug="disha" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-disha.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">DISHA</span><span class="pj-rail-metric">12.1&times; drift &darr;</span></span></button></div>
+        <div class="pj-rail" aria-label="Defence projects"><button class="pj-rail-item" type="button" data-slug="radar-hsi" data-skills="sense estimate"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/domains/tile-defence-maritime.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">RADAR-HSI</span><span class="pj-rail-metric">89.7&times; C++</span></span></button><button class="pj-rail-item" type="button" data-slug="varna" data-skills="sense estimate trust edge"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/projects/covers/cover-varna.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VARNA</span><span class="pj-rail-metric">0.9633 AUC</span></span></button><button class="pj-rail-item" type="button" data-slug="netra" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-netra.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">NETRA</span><span class="pj-rail-metric">24.0 ms C++</span></span></button><button class="pj-rail-item" type="button" data-slug="disha" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-disha.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">DISHA</span><span class="pj-rail-metric">12.1&times; drift &darr;</span></span></button></div>
       </div>
       <div class="pj-panel" role="tabpanel" id="pj-panel-research" aria-labelledby="pj-tab-research" data-lane="research" hidden>
         <div class="pj-panel-head"><p class="pj-intro">Peer-reviewed and under-review work from IIA, IUCAA and IISER Pune.</p>
@@ -480,7 +510,40 @@
       </ul>
     </section>
 
-    <!-- Universal Mathematical Toolkit & Technical Stack -->
+    <!-- Focus & Interest (Asymmetric two-column split) -->
+    <section class="home-section wrap" id="focus" aria-labelledby="focus-heading">
+      <div class="focus-split">
+        <div class="focus-summary">
+          <span class="flanked-kicker">Focus &amp; Interest</span>
+          <h2 id="focus-heading">Where light, physics &amp; decisions meet</h2>
+          <p>My work sits at the boundary between inverse physics and operational software: extracting meaning from faint, distorted, or contested imagery and proving every gain outside the training scene.</p>
+        </div>
+        <div class="focus-list">
+          <div class="focus-item">
+            <h3>All-Weather Spaceborne SAR &amp; Maritime ISR</h3>
+            <p>Fusing C-band synthetic aperture radar (<code>EOS-04</code>, <code>Sentinel-1</code>) with ocean-color spectroscopy and live AIS event streams to spot dark vessels, offshore rigs, and spoofing anomalies through monsoon cloud cover.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Hyperspectral Counter-Camouflage &amp; Sub-Pixel Physics</h3>
+            <p>Separating man-made coatings and water chemistry from natural clutter using narrowband reflectance curves, illumination-invariant matched filters (<code>Norm-ACE</code>, <code>CEM</code>, <code>OSP</code>), and bandwidth-constrained downlink selection.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Honest Calibration &amp; Out-of-Distribution Auditing</h3>
+            <p>Replacing leaky random splits and headline-only accuracy with spatial macro-block holdouts, blind cross-scene tests (<code>xView3-SAR</code>, <code>SSDD</code>, <code>ABU</code>, <code>HYDICE</code>), extreme-value CFAR drift control, and explicit failure boundaries.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Deterministic C++17 &amp; Contested-Link Edge Pipelines</h3>
+            <p>Translating research prototypes into GIL-free C++17 / <code>pybind11</code> kernels and drift-gated <code>ONNX Runtime</code> FP32/INT8 binaries that hit millisecond budgets on plain CPUs&mdash;paired with SAR-to-optical tip-and-cue tasking to cut downlink volume.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Observational Astrophysics &amp; Multi-Band Image Deconvolution</h3>
+            <p>Understanding how stars, dust, and mergers paint galaxies across UV, optical, and sub-millimeter bands&mdash;modeling telescope point-spread functions and conserving total photon flux during super-resolution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Universal Mathematical Toolkit & Tabbed Skills Matrix -->
     <section class="home-section wrap" id="toolkit" aria-labelledby="transfer-heading">
       <div class="home-heading">
         <h2 id="transfer-heading">What I Can Do</h2>
@@ -528,28 +591,65 @@
         </div>
       </div>
 
-      <div class="stack-block" aria-labelledby="stack-heading">
-        <h3 class="stack-heading" id="stack-heading">Technical Stack</h3>
-        <div class="stack-table" style="margin-top: 0;">
-          <div class="stack-row">
-            <div class="stack-label">Languages &amp; Core</div>
-            <div class="stack-items">Python, C/C++17, Bash, SQL, Fortran, R</div>
+      <div class="skills-showcase" id="skills" aria-labelledby="skills-heading">
+        <div class="skills-head">
+          <span class="flanked-kicker">Skills</span>
+          <h3 class="skills-title" id="skills-heading">Core capabilities &amp; technical stack</h3>
+        </div>
+        <div class="skills-tabs" role="tablist" aria-label="Skill categories">
+          <button type="button" class="skills-tab is-active" role="tab" id="sk-tab-eo" aria-selected="true" aria-controls="sk-panel-eo">EO, SAR &amp; HSI</button>
+          <button type="button" class="skills-tab" role="tab" id="sk-tab-ml" aria-selected="false" aria-controls="sk-panel-ml">ML &amp; Physics</button>
+          <button type="button" class="skills-tab" role="tab" id="sk-tab-sys" aria-selected="false" aria-controls="sk-panel-sys">Systems &amp; Astro</button>
+        </div>
+
+        <div class="skills-panel" role="tabpanel" id="sk-panel-eo" aria-labelledby="sk-tab-eo">
+          <div class="skills-grid">
+            <article class="skills-card">
+              <h4>Active Radar &amp; InSAR</h4>
+              <p>End-to-end dual-pol SAR and interferometric processing with <strong>ISRO EOS-04</strong> and <strong>Sentinel-1</strong>: speckle-aware <strong>CA-/OS-CFAR</strong> detection, azimuth Doppler shift compensation, <strong>SBAS / MintPy</strong> deformation stacks, and <strong>INSAT-3DR</strong> tropospheric moisture denoising for cloud-proof monitoring.</p>
+            </article>
+            <article class="skills-card">
+              <h4>Hyperspectral &amp; Optical EO</h4>
+              <p>Multi- and narrowband surface spectroscopy on <strong>AVIRIS-NG</strong>, <strong>EOS-06 OCM-3</strong>, <strong>LISS-4</strong>, <strong>Cartosat-3</strong>, and <strong>Sentinel-2</strong>: continuum removal, <strong>VCA+FCLS</strong> linear unmixing, illumination-invariant <strong>Norm-ACE / CEM / OSP / RX</strong> target detection, and 2D FFT sub-pixel co-registration.</p>
+            </article>
+            <article class="skills-card">
+              <h4>Geospatial &amp; Sovereign Data</h4>
+              <p>Operational pipelines with <strong>GDAL</strong>, <strong>Rasterio</strong>, <strong>GeoPandas</strong>, <strong>CartoDEM 30 m</strong>, <strong>STAC 1.0.0</strong>, <strong>HDF5</strong> HTTP-range streaming, and <strong>QField / GeoJSON / SQLite WAL</strong> vector contracts built directly on <strong>NRSC Bhoonidhi</strong>, <strong>SAC MOSDAC</strong>, and live <strong>Global Fishing Watch</strong> feeds.</p>
+            </article>
           </div>
-          <div class="stack-row">
-            <div class="stack-label">Scientific ML &amp; Vision</div>
-            <div class="stack-items">PyTorch, JAX, TensorFlow, scikit-learn, OpenCV, scikit-image, YOLOv8, U-Net / Attention ResUNet, Transformers, Physics-Informed ML (PINNs), Uncertainty Quantification, Kalman Filtering &amp; Tracking</div>
+        </div>
+
+        <div class="skills-panel" role="tabpanel" id="sk-panel-ml" aria-labelledby="sk-tab-ml" hidden>
+          <div class="skills-grid">
+            <article class="skills-card">
+              <h4>Detection &amp; Inverse Models</h4>
+              <p>Physics-constrained deep learning in <strong>PyTorch</strong>, <strong>JAX</strong>, and <strong>scikit-learn</strong>: compact dual-pol CNNs, <strong>YOLOv8n</strong>, <strong>U-Net / Attention ResUNet</strong>, spectral <strong>Transformers</strong> with differentiable band-selection gates, <strong>PINNs</strong>, and flux-conserving super-resolution cascades.</p>
+            </article>
+            <article class="skills-card">
+              <h4>Calibration &amp; Honest Validation</h4>
+              <p>Evaluation built to catch silent leakage: <strong>spatial macro-block splits</strong>, <strong>blind cross-scene holdouts</strong> (xView3-SAR, SSDD, ABU, HYDICE), stratified <strong>bootstrap 95% CIs</strong>, temperature scaling (ECE), <strong>split conformal prediction</strong>, <strong>BH/FDR</strong> alerting, and permutation sanity checks.</p>
+            </article>
+            <article class="skills-card">
+              <h4>Signal Processing &amp; Tracking</h4>
+              <p>Classical estimation fused cleanly with learned heads: <strong>Joseph-form Kalman / RTS</strong> smoothing, <strong>exact Hungarian</strong> assignment, Mahalanobis spoof gating, <strong>Generalized Pareto (EVT)</strong> CFAR tail calibration, <strong>GNSS / NavIC</strong> canyon PDOP masking, and Ornstein&ndash;Uhlenbeck SDE modeling.</p>
+            </article>
           </div>
-          <div class="stack-row">
-            <div class="stack-label">Scientific Computing &amp; Geospatial</div>
-            <div class="stack-items">NumPy, SciPy, Pandas, GDAL, Rasterio, GeoPandas, Astropy, photutils, SAR, InSAR, STAC, HDF5, Hyperspectral Imaging</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-label">Production &amp; Runtime</div>
-            <div class="stack-items">ONNX Runtime (C++17 / FP32 / INT8), CMake, Docker, FastAPI, GitHub Actions CI, pytest, Git, Linux, Conda, LaTeX</div>
-          </div>
-          <div class="stack-row stack-row--learning">
-            <div class="stack-label">Learning</div>
-            <div class="stack-items">RF and radar signal processing, IMU/visual-inertial navigation, multi-object tracking</div>
+        </div>
+
+        <div class="skills-panel" role="tabpanel" id="sk-panel-sys" aria-labelledby="sk-tab-sys" hidden>
+          <div class="skills-grid">
+            <article class="skills-card">
+              <h4>Edge C++17 &amp; Deployment</h4>
+              <p>Research-to-production acceleration in <strong>C++17</strong>, <strong>pybind11</strong>, and <strong>CMake</strong> with GIL-free batch kernels, integral-image CFAR, exact IEEE-754 parity checks, and drift-gated <strong>ONNX Runtime (FP32 / INT8)</strong> serving behind <strong>FastAPI</strong> and <strong>Docker</strong> on tight CPU and downlink budgets.</p>
+            </article>
+            <article class="skills-card">
+              <h4>Reproducible Engineering</h4>
+              <p>Clean, auditable workflows across <strong>Python</strong>, <strong>Bash</strong>, <strong>SQL</strong>, <strong>Git</strong>, and <strong>Linux</strong>: automated <strong>GitHub Actions CI</strong>, <strong>pytest / ctest</strong> numerical parity suites, <strong>ruff</strong> linting, headless <strong>Matplotlib / D3 / SVG</strong> reporting, and publication-grade <strong>LaTeX</strong> documentation.</p>
+            </article>
+            <article class="skills-card">
+              <h4>Observational Astrophysics</h4>
+              <p>Four years of multi-wavelength research using <strong>Astropy</strong>, <strong>photutils</strong>, <strong>GALFIT</strong>, <strong>Source-Extractor</strong>, and <strong>Gaia DR3</strong> across <strong>AstroSat/UVIT</strong>, <strong>GALEX</strong>, <strong>SDSS</strong>, <strong>DECaLS</strong>, and <strong>ALMA</strong>: empirical Moffat + exponential PSF modeling, 2D S&eacute;rsic photometry, and Bayesian SED fitting.</p>
+            </article>
           </div>
         </div>
       </div>

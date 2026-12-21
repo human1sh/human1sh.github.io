@@ -1064,3 +1064,51 @@
     }
   }, { passive: false });
 })();
+
+/* Scroll-progress bar + tabbed Skills showcase */
+(function () {
+  var bar = document.getElementById("scroll-progress");
+  if (bar) {
+    var updateBar = function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var frac = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + frac.toFixed(4) + ")";
+    };
+    updateBar();
+    window.addEventListener("scroll", updateBar, { passive: true });
+    window.addEventListener("resize", updateBar, { passive: true });
+  }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".skills-tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".skills-panel"));
+  if (!tabs.length) return;
+
+  function activate(idx) {
+    tabs.forEach(function (t, i) {
+      var active = i === idx;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    panels.forEach(function (p, i) {
+      p.hidden = i !== idx;
+    });
+  }
+
+  tabs.forEach(function (tab, idx) {
+    tab.addEventListener("click", function () {
+      activate(idx);
+    });
+    tab.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight") {
+        var next = (idx + 1) % tabs.length;
+        activate(next);
+        tabs[next].focus();
+      } else if (ev.key === "ArrowLeft") {
+        var prev = (idx - 1 + tabs.length) % tabs.length;
+        activate(prev);
+        tabs[prev].focus();
+      }
+    });
+  });
+})();
