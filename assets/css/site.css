@@ -4115,3 +4115,101 @@ body.no-top-bar #contact .home-heading h2 {
     position: static;
   }
 }
+
+/* --- Tight single-viewport rule + enlarged Projects + bottom-center Flagship badge --- */
+.home-section {
+  padding-top: clamp(2.4rem, 4.5vh, 3.6rem);
+  padding-bottom: clamp(2.4rem, 4.5vh, 3.6rem);
+}
+
+#projects .pj-spot {
+  min-height: 360px;
+}
+
+#projects .pj-spot-media img {
+  min-height: 300px;
+  object-fit: cover;
+}
+
+#projects .pj-spot-text {
+  padding: clamp(1.25rem, 2.2vw, 1.9rem);
+}
+
+#projects .pj-rail {
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+#projects .pj-rail-item {
+  position: relative;
+  padding: 10px 20px 28px 10px;
+  min-height: 88px;
+  min-width: 210px;
+  gap: 13px;
+}
+
+#projects .pj-rail-item img {
+  width: 88px;
+  height: 58px;
+  border-radius: 7px;
+}
+
+#projects .pj-rail-name {
+  font-size: 1rem;
+}
+
+#projects .pj-rail-metric {
+  font-size: 0.84rem;
+}
+
+#projects .pj-flagship-badge {
+  top: auto;
+  right: auto;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.6rem;
+  padding: 2px 8px;
+}
+
+.skills-showcase--merged {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.skills-sub {
+  font-size: 0.96rem;
+  color: var(--muted);
+  margin: 0.45rem 0 0;
+}
+
+.cap-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.72rem 1.05rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cap-banner strong {
+  color: var(--ink);
+}
+
+.skills-foot {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 1rem 0 0;
+}
+
+.focus-item {
+  padding: 0.9rem 0;
+}
