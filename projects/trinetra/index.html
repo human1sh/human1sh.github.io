@@ -248,7 +248,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
       <ul>
         <li><strong>Regional air-quality forecasting:</strong> Gives urban air-quality agencies 24–48 h smoke advection lead time paired with honest 90% conformal error bands.</li>
         <li><strong>Multi-wavelength sovereign readiness:</strong> Co-registers EOS-04 C-band SAR with optical imagery and normalizes Resourcesat-2 LISS-III across seasons.</li>
-        <li><strong>Featherweight serving:</strong> FastAPI + Docker wraps the <code>29.47 KB</code> ONNX INT8 model at <code>786.1k samples/s</code> on CPU.</li>
+        <li><strong>Featherweight serving:</strong> FastAPI + Docker wraps the <code>29.47 KB</code> ONNX INT8 model at <code>786.1k samples/s</code> on CPU, returning <code>pm25_ugm3</code>, <code>p10/p90</code> conformal bounds, <code>grap_tier</code>, and <code>dominant_driver</code>.</li>
       </ul>
     </div>
     <div class="dual-box">
@@ -304,8 +304,8 @@ const PROJECT = {
       team: 'Per-cluster parameters automatically discover inland trapping vs coastal ventilation.' },
     { m: 'mono', stage: 'Audit', stagetech: 'Wind Monotonicity', h: 'Cutting wind-dilution violations by 5.0×',
       plain: 'Standard neural networks broke wind physics 16.5% of the time on unseen 2025 air. Adding an exact autograd penalty slashed those impossible predictions down to 3.3% — while achieving the best severe-smog GRAP-IV F1.',
-      tech: 'Hybrid log+linear Huber loss plus λ_mono·E[ReLU(∂PM2.5/∂v_wind)²] (λ=5) cuts Temporal 2025 violations from 16.46% (MLP) to 3.32% (5.0× ↓) and Spatial unseen-station violations from 12.38% to 3.77% (3.3× ↓).',
-      points: [['Temporal 2025 (505.7k h)', 'R² 0.6005 (best 0.6133) · F1 0.5062'], ['Spatial OOD (729.2k h)', 'R² 0.6194 (best 0.6265) · F1 0.4769'], ['Violations drop', '16.46% → 3.32% (5.0× lower)']],
+      tech: 'Hybrid log+linear Huber loss with soft λ_mono=5 cuts Temporal 2025 violations from 16.46% to 3.32% (Spatial 3.77%). TrinetraHardMonoPINN masks wind speed out of the residual MLP so ∂PM2.5/∂v_wind < 0 EVERYWHERE — 0.00% violations guaranteed (Temporal MAE 30.63, Spatial GRAP-IV F1 0.4892 best).',
+      points: [['Hard-Mono PINN', '0.00% wind-dilution violations (guaranteed) · Spatial F1 0.4892 (best)'], ['Cloud-dropout safe', 'Zeroing all 6 satellite features drops F1 by −0.080 (temp) / −0.130 (spatial), proving EO lift + fallback'], ['Adaptive 90% UQ', 'Cuts half-width −60.3% (Chennai ±30.2) to −47.5% (Punjab ±40.0) at 90.3% overall coverage']],
       jargon: ['Autograd penalty', 'Differentiates the network output with respect to wind speed during training to punish rising smog.'],
       team: 'Evaluated across 3 random seeds on strict temporal 2025 & spatial held-out splits.' },
     { m: 'lags', stage: 'Weights', stagetech: 'Learned Fire Lags', h: 'Multi-day smoke beats today’s fire count',
@@ -340,7 +340,7 @@ const PROJECT = {
       team: 'Interactive equation demo using learned Delhi-NCR & Chennai basin constants.' }
   ],
   charts: [
-    { k: 'bar', t: 'Wind-Dilution Violations (Temporal 2025, lower is better)', rows: [['PINN (λ=0)', 18.81, '#f87171', '18.81%'], ['Unconstrained MLP', 16.46, '#fbbf24', '16.46%'], ['HistGBR', 9.03, '#7dd3fc', '9.03%'], ['TRINETRA PINN (λ=5)', 3.32, '#4ade80', '3.32% (5.0× ↓)']], n: '505.7k unseen 2025 hours across 69 CPCB stations (3 seeds).' },
+    { k: 'bar', t: 'Wind-Dilution Violations (Temporal 2025, lower is better)', rows: [['PINN (λ=0)', 18.81, '#f87171', '18.81%'], ['Unconstrained MLP', 16.46, '#fbbf24', '16.46%'], ['HistGBR', 9.03, '#7dd3fc', '9.03%'], ['Soft PINN (λ=5)', 3.32, '#a7f3d0', '3.32%'], ['Hard-Mono PINN', 0.0, '#4ade80', '0.00% (guaranteed)']], n: '505.7k unseen 2025 hours across 69 CPCB stations.' },
     { k: 'bar', t: 'Severe-Episode GRAP-IV F1 (Temporal 2025)', rows: [['SpaceGroundBox', 0.101, '#f87171', '0.1010'], ['Unconstrained MLP', 0.3964, '#fbbf24', '0.3964'], ['HistGBR', 0.4773, '#7dd3fc', '0.4773'], ['TRINETRA PINN (λ=5)', 0.5062, '#4ade80', '0.5062 (best)']], n: 'Severity-weighted loss prioritizes hazardous smog spikes.' },
     { k: 'bar', t: 'Learned Upwind Fire Lag Weights (w_sat ≥ 0)', rows: [['aod_plume_ocm3', 0.94, '#64748b', '0.94'], ['frp_insat (0h)', 1.33, '#7dd3fc', '1.33'], ['burn_area_sar', 1.81, '#fbbf24', '1.81'], ['frp_lag24 (24h)', 2.01, '#f59e0b', '2.01'], ['frp_lag48 (48h)', 2.20, '#4ade80', '2.20 (peak)']], n: 'Multi-day advection lags dominate instantaneous fire counts.' },
     { k: 'stack', t: '2025 Conformal 90% Coverage Across Clusters', rows: [['Delhi-NCR 91.1%', 91.1, '#f59e0b'], ['Punjab 94.0%', 94.0, '#4ade80'], ['Plateau 91.6%', 91.6, '#7dd3fc'], ['MP 91.0%', 91.0, '#fbbf24'], ['Chennai 88.9%', 88.9, '#a78bfa']], n: 'Nominal target is 90% across all 5 distinct Indian regimes.' },
@@ -350,7 +350,7 @@ const PROJECT = {
   stats: [
     [4.68, 2, 'M', 'Hourly CPCB Rows', '83 stations · 2019–2025', '#story'],
     [0.5062, 4, '', 'Best GRAP-IV F1', 'Temporal 2025 OOD', '#gallery-s'],
-    [5.0, 1, '×', 'Fewer Violations', '16.46% → 3.32%', '#gallery-s'],
+    [0.0, 2, '%', 'Hard-Mono Violations', 'WS-masked · guaranteed ↗', '#gallery-s'],
     [29.47, 2, ' KB', 'ONNX INT8 Size', '0.326 ms · 786k/s', '#gallery-s'],
     [91.1, 1, '%', 'Conformal Cov.', 'Target 90% nominal', '#dual-use']
   ],
@@ -449,7 +449,7 @@ function drawStage() {
     });
 
   } else if (m === 'mono') {
-    drawHud('4 · WIND MONOTONICITY', 'MLP: 16.46% violations', 'PINN λ=5: 3.32% (5.0× ↓)', 'GRAP-IV F1: 0.5062', '#4ade80');
+    drawHud('4 · WIND MONOTONICITY', 'MLP: 16.46% violations', 'Soft λ=5: 3.32%', 'Hard-Mono: 0.00% ✓', '#4ade80');
     const ox = 76, oy = 420, w = 448, h = 230;
     svg.appendChild(mk('rect', { x: ox, y: oy - h, width: w, height: h, rx: 6, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
     const mlp = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.5 });
