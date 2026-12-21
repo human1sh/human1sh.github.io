@@ -4369,3 +4369,62 @@ body.no-top-bar #contact .home-heading h2 {
     gap: 4px;
   }
 }
+
+/* --- Exact shivanshmalviya.tech/#focus split polish + 3-column Notes grids everywhere --- */
+@media (min-width: 1024px) {
+  body.no-top-bar #focus {
+    justify-content: center;
+  }
+
+  body.no-top-bar #focus .focus-split {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.35fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  body.no-top-bar #focus .focus-summary {
+    text-align: center;
+    position: sticky;
+    top: 110px;
+  }
+
+  body.no-top-bar #focus .focus-item {
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  body.no-top-bar #focus .focus-item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.no-top-bar #focus .focus-item h3 {
+    font-family: var(--sans);
+    font-size: 1.14rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+  }
+
+  body.no-top-bar #focus .focus-item p {
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  body.no-top-bar #notes .projects-grid,
+  #notes .projects-grid,
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 641px) {
+  .notes-grid,
+  #notes .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
