@@ -368,7 +368,8 @@ const PROJECT = {
     { k: 'bar', t: 'Arunachal CartoDEM Coverage (Monsoon P90)', rows: [['Random Sites', 7.4, '#fbbf24', '7.4%'], ['Highest-Peak', 8.5, '#f87171', '8.5%'], ['NETRA (P90)', 23.8, '#d4953a', '23.8% (2.8×)'], ['NETRA (Clear P50)', 32.3, '#4ade80', '32.3%']], n: 'Steep forested valley (43–1,924 m) under INSAT-3DR monsoon envelope.' },
     { k: 'bar', t: 'Single-Core CPU Latency (ms, lower is better)', rows: [['Python 1000² Radar', 548.4, '#f87171', '548.4 ms'], ['Operational Target', 50.0, '#fbbf24', '50.0 ms'], ['C++17 1000² Radar', 24.03, '#d4953a', '24.03 ms (22.8×)'], ['C++17 1000² EO-IR', 15.56, '#4ade80', '15.56 ms']], n: '200×200 planning grid runs in 0.93 ms (80.3× faster than 74.56 ms Python).' },
     { k: 'stack', t: 'Ladakh Blind-Zone & Redundancy Breakdown', rows: [['Redundant (≥2)', 25.0, '#4ade80'], ['Single-Sensor', 22.5, '#d4953a'], ['Remaining Blind', 52.5, '#334155']], n: '25.0% overlap resilience across 30×30 km rugged terrain.' },
-    { k: 'big', t: 'Python ↔ C++17 Coverage Difference', val: '0.00e+00', sub: 'Max |ΔP_d| = 1.58e-6 (radar) and 5.96e-8 (EO-IR) vs 1e-4 tolerance.', n: 'Standalone ctest suite passes with zero binary mask discrepancy.' },
+    { k: 'big', t: 'Independent GDAL Viewshed Cross-Check', val: '0.976–0.989 IoU', sub: 'F1 0.9877 (Ladakh) / 0.9946 (Arunachal) · 99.6%+ pixel accuracy · GeoJSON export.', n: 'Exact exhaustive C(12,2) check confirms 100.00% global-optimum match on both AOIs.' },
+    { k: 'big', t: 'Python ↔ C++17 Coverage Difference', val: '0.00e+00', sub: 'Max |ΔP_d| = 1.58e-6 (radar) and 5.96e-8 (EO-IR) vs 1e-4 tolerance.', n: 'Standalone ctest + GitHub Actions CI + Dockerfile verified green.' },
     { k: 'big', t: 'Sovereign ISRO Ingestion Ratio', val: '100%', sub: 'CartoDEM 30 m + ResourceSat-2A LISS-3 + EOS-04 SAR + INSAT-3DR HDF5.', n: 'All non-ISRO DEMs removed; live Bhoonidhi & MOSDAC endpoints verified.' }
   ],
   stats: [
