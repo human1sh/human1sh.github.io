@@ -392,14 +392,14 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>Same engine, two uses <span class="pill-d">Defence</span><span class="pill-c">Civil</span></h3>
       <ul>
-        <li><strong style="color:var(--box)">Maritime ISR — v3.0 (modelled on DISC 14, PS 82):</strong> All-weather EOS-04 SAR + OCM-3 fusion, C++17 CFAR (<code>89.71&times;</code>), Joseph-form Kalman spoof gate, loitering/EEZ anomaly rules, ranked VOI queue with evidence strings, <code>350k</code>-track SQLite WAL store (<code>2.002 s</code> ingest, <code>0.52 ms</code> query), and <code>LISS-4 (5.8 m)</code> tip-and-cue (<code>99.04%</code> area savings).</li>
+        <li><strong style="color:var(--box)">Maritime ISR — v3.0 (modelled on DISC 14, PS 82):</strong> All-weather EOS-04 SAR + OCM-3 fusion, C++17 CFAR (<code>89.71&times;</code>), Joseph-form Kalman spoof gate, loitering/EEZ anomaly rules, ranked VOI queue with evidence strings, <code>350k</code>-track SQLite WAL store (<code>2.002 s</code> ingest, <code>0.52 ms</code> query), <code>LISS-4 (5.8 m)</code> tip-and-cue (<code>99.04%</code> area savings), and live <strong>Global Fishing Watch v3</strong> validation across 3 Indian naval theatres (<code>106,048</code> port visits, <code>147,631</code> loitering, <code>410</code> STS encounters, <code>12</code> AIS gaps over 180 days).</li>
         <li><strong style="color:var(--water)">Coastal &amp; Pollution EO:</strong> Monsoon-penetrating oil-slick gate (filtering <code>31/42</code> calm-sea lookalikes on Andaman), <code>OCM-3</code> chlorophyll/TSM unmixing (<code>r = 0.777&ndash;0.831</code>), and <code>40%</code> downlink bandwidth compression.</li>
       </ul>
     </div>
     <div class="dual-box">
       <h3>What remains open (honest limits)</h3>
       <ul>
-        <li><strong>Circular/simulated detection labels:</strong> <code>DualPolVesselCNN</code> (<code>0.9685</code> AUC) reflects agreement with CFAR/brightness rules + synthetic ships, and AIS correlation (<code>1.000</code> F1) is a controlled simulation (<code>Novasar-1_AIS</code> returned <code>HTTP 500</code>). Next step: independent evaluation on <code>xView3-SAR</code> / hand-labelled <code>EOS-04</code>.</li>
+        <li><strong>Circular SAR hull labels (AIS now live):</strong> <code>DualPolVesselCNN</code> (<code>0.9685</code> AUC) still reflects agreement with CFAR/brightness rules + synthetic ships (pending independent evaluation on <code>xView3-SAR</code> / hand-labelled <code>EOS-04</code>). Real AIS behavioral events are now verified live via <strong>GFW v3</strong> (<code>aisstream.io</code> deprecated ahead of its <code>2026-12-31</code> shutdown), while the Doppler-Hungarian <code>1.000</code> F1 score remains a controlled simulation.</li>
         <li><strong>PS 82 scope gaps:</strong> Does <em>not</em> yet cover voice transcription, document search, or live EO camera tasking.</li>
         <li><strong>Cross-biome spectral shift:</strong> Zero-shot <code>MaritimeSpectralTransformer</code> drops from <code>91.50%</code> (Mumbai) to <code>33.22%</code> / <code>14.05%</code> on oligotrophic Andaman waters due to NRSC <code>L2C-TSM</code> reporting a <code>2.18 mg/L</code> open-ocean baseline vs masked <code>NaN</code>s on Mumbai.</li>
       </ul>
@@ -448,7 +448,7 @@ const PROJECT = {
     { m: 'ais', stage: 'AIS + Kalman', stagetech: 'Doppler-Hungarian',
       h: 'Catching dark vessels & AIS spoofing',
       plain: 'Moving ships appear shifted sideways in radar images, causing naive ship-to-AIS matching to miss real vessels and cry wolf. Compensating for motion and tracking kinematics catches both dark ships and fake GPS pings.',
-      tech: 'In a controlled AIS simulation over 99 SAR hulls (azimuth Doppler shifts + 8% spoofed pings), Doppler-Compensated Hungarian lifts F1 from 0.3678 to 1.0000 (expected by construction — real historical AIS pending), paired with Joseph-form Kalman tracking (0 PSD failures), loitering & EEZ boundary-crossing rules, and v3.0 ranked VOI evidence.',
+      tech: 'In a controlled AIS simulation over 99 SAR hulls (azimuth Doppler shifts + 8% spoofed pings), Doppler-Compensated Hungarian lifts F1 from 0.3678 to 1.0000 (expected by construction), paired with Joseph-form Kalman tracking (0 PSD failures). Separately, live Global Fishing Watch v3 ingestion across Bay of Bengal, Arabian Sea, and Andaman/Malacca (180 days) captured 106,048 port visits, 147,631 loitering, 410 STS encounters, and 12 AIS gaps — ingesting 1,416 sampled rows (1,009 vessels) into the SQLite VOI store in 4.62 ms (0.283 ms top-25 query).',
       points: [
         ['0% false-dark rate', 'Naive nearest-neighbor suffers 65.43% false-dark rate; Doppler-Hungarian drops it to 0.00%.'],
         ['STS & spoofing', 'Detects 5 offshore Ship-to-Ship transfer clusters and rejects kinematic GPS teleportation.']
@@ -547,7 +547,7 @@ const PROJECT = {
   hire: [
     ['Sovereign ISRO stack', 'EOS-04 SAR, EOS-06 OCM-3, and ResourceSat-2A LISS-4 via Bhoonidhi STAC with zero foreign EO dependencies.'],
     ['Deterministic C++17 core', 'Integral-image CFAR (89.71×), exact O(N²M) Hungarian, and native C++17 ONNX Runtime verified by ctest.'],
-    ['Operational ISR rigor (v3.0)', 'PS 82 loitering/EEZ rules, ranked VOI evidence queue, 350k-track SQLite store (2.0 s ingest, 0.52 ms query), and 99.04% tip-and-cue savings.'],
+    ['Operational ISR rigor (v3.0)', 'PS 82 loitering/EEZ rules, ranked VOI evidence queue, 350k-track SQLite store (2.0 s ingest, 0.52 ms query), live GFW v3 validation (3 Indian theatres), and 99.04% tip-and-cue savings.'],
     ['Honest OOD auditing', 'Documents 91.50% → 33.22% / 14.05% cross-biome shift and calibrates confidence to 3.06% ECE.']
   ],
   ask: 'Need sovereign SAR–optical ISR or C++17 edge pipelines?',
