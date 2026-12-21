@@ -4428,3 +4428,59 @@ body.no-top-bar #contact .home-heading h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* --- 4-col homepage Notes, larger 3-lane Project tiles, swapped/larger Focus & Interest type --- */
+@media (min-width: 1024px) {
+  body.no-top-bar #notes .projects-grid,
+  #notes .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px;
+  }
+
+  #projects .pj-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px;
+  }
+
+  #projects .pj-tile,
+  #projects .pj-tile-text {
+    min-height: 158px;
+  }
+
+  #projects .pj-tile-title {
+    font-size: 27px;
+  }
+}
+
+/* Swapped + larger typography for Focus & Interest */
+.focus-main-title {
+  font-family: var(--serif);
+  font-size: clamp(2.15rem, 3.6vw, 2.95rem) !important;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ink);
+  margin: 0 0 0.85rem !important;
+}
+
+.focus-sub-kicker {
+  font-size: 0.78rem !important;
+  margin-bottom: 1.15rem !important;
+}
+
+#focus .focus-summary p {
+  font-size: 1.12rem !important;
+  line-height: 1.65;
+}
+
+#focus .focus-item h3,
+body.no-top-bar #focus .focus-item h3 {
+  font-size: 1.32rem !important;
+  margin-bottom: 0.45rem;
+}
+
+#focus .focus-item p,
+body.no-top-bar #focus .focus-item p {
+  font-size: 1.06rem !important;
+  line-height: 1.65;
+}
