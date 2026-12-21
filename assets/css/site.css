@@ -3038,6 +3038,7 @@ body.no-top-bar .intro-text {
 /* ---- One-page fit for Appointments, Toolkit, Notes + Centered Contact ---- */
 @media (min-width: 1024px) {
   body.no-top-bar #appointments,
+  body.no-top-bar #focus,
   body.no-top-bar #toolkit,
   body.no-top-bar #publications,
   body.no-top-bar #notes,
@@ -4305,6 +4306,7 @@ body.no-top-bar #contact .home-heading h2 {
 .home-heading,
 #projects .home-heading,
 #appointments .home-heading,
+#focus .home-heading,
 #toolkit .home-heading,
 #publications .home-heading,
 #notes .home-heading {
