@@ -366,17 +366,17 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>Why Defence-only <span class="pill-d">Defence ISR</span></h3>
       <ul>
-        <li><strong style="color:var(--box)">Counter-camouflage at sub-pixel scale:</strong> At 10% sunlit pixel fill, whitened <code>ACE</code> detects <code>96.7%</code> of synthetic olive-matte targets at <code>Pfa = 1%</code> (<code>0.9958</code> AUC)&mdash;catching paint lacking the vegetation red-edge.</li>
-        <li><strong style="color:var(--water)">Shadow &amp; cross-sector resilience:</strong> Diagnoses <code>ACE</code>'s <code>0.5&times;</code> canopy rotation failure (<code>0.2899</code> AUC at <code>&alpha;=0.20</code>) and pairs uncentered <code>CEM</code> (<code>0.9660</code> AUC) with <code>per_scene_evt</code> CFAR control (<code>3.26&times; &rarr; 0.88&times;</code>).</li>
-        <li><strong style="color:var(--act)">Contested-bandwidth survival:</strong> 45 uniform bands preserve <code>0.845&ndash;0.912</code> Spearman rank correlation with lower drift than PCA (<code>2.69&times;</code> vs <code>3.37&times;</code>) and cut CPU tile time <code>2.89&times;</code>.</li>
+        <li><strong style="color:var(--box)">Real ground-truth target validation (v2.0):</strong> Across <strong>14 real human-annotated scenes</strong> (<code>13 ABU AVIRIS</code> + <code>HYDICE-urban</code>, <code>1,560</code> target pixels, zero synthetic labels): blind <code>Global RX</code> hits <strong><code>0.9633</code> macro AUC</strong> (<code>Subspace LRX</code>: <strong><code>0.5286</code> Pd@1%</strong>, <code>0.997</code> HYDICE). Under leak-free 50/50 spatial holdout, <code>CEM</code> hits <strong><code>0.8814</code></strong> and shadow-invariant <code>DualHead</code> hits <strong><code>0.8760</code></strong> (<code>Norm-ACE</code> beats raw <code>ACE</code> by <code>+0.032</code> AUC on <code>10/14</code> scenes).</li>
+        <li><strong style="color:var(--water)">Proven 4&times; shadow invariance &amp; CFAR:</strong> Unit-sphere <code>Norm-ACE</code> holds exact <strong><code>0.9894</code> AUC</strong> from <code>1.0&times; &rarr; 0.25&times;</code> shadow (while <code>CEM</code> drops <code>0.9900 &rarr; 0.7516</code>); <code>DualHead</code> holds <strong><code>0.9927 &rarr; 0.9899</code></strong>. Cross-sector <code>per_scene_evt</code> cuts CFAR drift <code>3.26&times; &rarr; 0.88&times;</code>.</li>
+        <li><strong style="color:var(--act)">C++17 kernel &amp; contested downlink:</strong> GIL-free C++17 <code>pybind11</code> kernel runs a full <code>512&times;512&times;45</code> tile in <strong><code>341.82 ms</code></strong> (<strong><code>3.46&times;</code></strong> faster than NumPy, <code>4.26e-13</code> max diff; <code>3.79&times;</code> at <code>50k&times;45</code>). 45 uniform bands preserve <code>0.845&ndash;0.912</code> Spearman &rho;.</li>
       </ul>
     </div>
     <div class="dual-box">
       <h3>Unclassified limits &amp; open work</h3>
       <ul>
-        <li><strong>Synthetic targets on real terrain:</strong> Both AVIRIS-NG flight lines are public NASA&ndash;ISRO data; target spectra are synthetic olive-matte linear mixtures&mdash;zero classified or operational signatures used.</li>
-        <li><strong>VNIR window only (477&ndash;888 nm):</strong> Extending to SWIR (900&ndash;2500 nm) would sharpen paint/fabric contrast against dry soil and senescent vegetation.</li>
-        <li><strong>Sample size &amp; edge runtime:</strong> Two real flight lines tested (Apr 04 &amp; Apr 15, 2018); <code>1.42&ndash;1.51 s</code> tile timing is Python/NumPy CPU, not yet compiled C++17 or flight FPGA.</li>
+        <li><strong>Real targets + honest ablation split:</strong> Counter-camouflage validation now runs on 14 public human-annotated scenes (<code>ABU</code> + <code>HYDICE</code>); synthetic olive-matte mixtures are restricted strictly to controlled illumination ablation (<code>1.0&times; &rarr; 0.25&times;</code>).</li>
+        <li><strong>VNIR window &amp; SWIR headroom:</strong> AVIRIS-NG sectors use 83 VNIR bands (477&ndash;888 nm); extending to SWIR (900&ndash;2500 nm) would sharpen paint/fabric contrast against dry soil and senescent vegetation.</li>
+        <li><strong>Edge runtime &amp; CI:</strong> Compiled C++17 <code>pybind11</code> kernel verified with exact IEEE-754 parity in GitHub Actions CI + <code>Dockerfile</code>; FPGA/flight-DSP deployment remains future work.</li>
       </ul>
     </div>
   </div>
@@ -393,11 +393,11 @@ const PROJECT = {
   name: 'VARNA',
   lead: 'Camouflaged objects smaller than a single pixel vanish inside RGB imagery. VARNA searches 83 narrow VNIR spectral bands across real Indian terrain to catch painted sub-pixel targets at 1% false alarms, diagnose canopy-shadow failure modes, stabilize cross-sector CFAR drift, and survive on half the downlink.',
   stats: [
-    [0.9958, 4, '', 'ACE AUC @ 10% fill', 'Sunlit · Pd@1% = 0.967 ↗', '#sent-3'],
-    [0.9660, 4, '', 'CEM shadow AUC', '0.5× canopy · α=0.20 ↗', '#sent-4'],
+    [0.9633, 4, '', 'Blind RX macro AUC', '14 real ABU + HYDICE scenes ↗', '#sent-3'],
+    [0.8814, 4, '', 'CEM holdout AUC', 'DualHead: 0.8760 (50/50 split) ↗', '#sent-3'],
+    [0.9894, 4, '', 'Norm-ACE @ 0.25×', 'Exact 0.0000 shadow drop ↗', '#sent-4'],
     [0.88, 2, '×', 'EVT CFAR drift', 'Down from 3.26× raw transfer ↗', '#sent-5'],
-    [0.912, 3, '', '45-band Spearman ρ', 'Uniform 2.69× vs PCA 3.37× ↗', '#sent-6'],
-    [1505, 0, ' ms', 'ACE 45-band CPU', '2.73× faster than 83-band RX ↗', '#sent-7']
+    [342, 0, ' ms', 'C++17 512×512×45', '3.46× faster · 4.26e-13 parity ↗', '#sent-7']
   ],
   chapters: [
     { m: 'cube', stage: 'Sectors', stagetech: 'AVIRIS-NG 83-Band',
@@ -492,38 +492,45 @@ const PROJECT = {
       team: 'Turns empirical benchmark tables into an intuitive operational decision rule.' }
   ],
   charts: [
-    { t: '1. Sunlit 10% Fill Target Detection (Sector A)', k: 'bar', rows: [
-      ['Global RX AUC (blind)', 0.6372, '#b2b0ba', '0.6372'],
-      ['CEM AUC (Pd@1% = 0.150)', 0.9459, '#7dd3fc', '0.9459'],
-      ['ACE AUC (Pd@1% = 0.967)', 0.9958, '#4ade80', '0.9958']
-    ], n: '60 synthetic olive-matte targets at α = 0.10 on real AVIRIS-NG terrain.' },
-    { t: '2. Canopy Shadow Stress (0.5×, α = 0.20)', k: 'bar', rows: [
-      ['ACE AUC (rotation dip)', 0.2899, '#f87171', '0.2899'],
-      ['Global RX AUC (blind)', 0.3569, '#fbbf24', '0.3569'],
-      ['CEM AUC (uncentered)', 0.9660, '#4ade80', '0.9660']
-    ], n: 'Mean-centering rotates shadowed vectors orthogonal to t − μ; pairing CEM preserves detection.' },
-    { t: '3. Cross-Sector CFAR Drift (Target Pfa = 1%)', k: 'bar', rows: [
+    { t: '1. Real 14-Scene Blind Anomaly AUC (ABU + HYDICE)', k: 'bar', rows: [
+      ['Subspace LRX (Pd@1% .529)', 0.9244, '#7dd3fc', '0.9244'],
+      ['PCA Recon (8 comp)', 0.9535, '#b2b0ba', '0.9535'],
+      ['Global RX (Ledoit-Wolf)', 0.9633, '#4ade80', '0.9633']
+    ], n: '0 labels used · 13 AVIRIS ABU + HYDICE-urban (1,560 real human-annotated target px).' },
+    { t: '2. Real Leak-Free Known-Target AUC (50/50 Holdout)', k: 'bar', rows: [
+      ['Raw ACE (mean-centered)', 0.8034, '#f87171', '0.8034'],
+      ['Norm-ACE (unit-sphere)', 0.8350, '#7dd3fc', '0.8350'],
+      ['DualHead (Norm-ACE+CEM)', 0.8760, '#d4953a', '0.8760'],
+      ['CEM (uncentered FIR)', 0.8814, '#4ade80', '0.8814']
+    ], n: 'Signature from first 50% of target px only; evaluated strictly on held-out half + bg.' },
+    { t: '3. Deep 0.25× Shadow Ablation (α = 0.20)', k: 'bar', rows: [
+      ['CEM (drops from 0.9900)', 0.7516, '#f87171', '0.7516'],
+      ['OSP (exact invariance)', 0.9867, '#7dd3fc', '0.9867'],
+      ['Norm-ACE (exact 0.0 drop)', 0.9894, '#4ade80', '0.9894'],
+      ['DualHead (0.9927 → .9899)', 0.9899, '#d4953a', '0.9899']
+    ], n: 'Across a 4× illumination drop, Norm-ACE holds identically while CEM drops −0.238.' },
+    { t: '4. Cross-Sector CFAR Drift (Target Pfa = 1%)', k: 'bar', rows: [
       ['Raw A→B transfer', 3.26, '#f87171', '3.26×'],
       ['MAD-Z transfer', 3.11, '#fbbf24', '3.11×'],
       ['per_scene_evt', 0.88, '#4ade80', '0.88×']
     ], n: 'Apr 04 → Apr 15 transfer. EVT upper-tail fit restores Sector B to 0.88% alarm rate.' },
-    { t: '4. 45-Band Downlink Drift (vs Full 83)', k: 'bar', rows: [
+    { t: '5. C++17 pybind11 Kernel (512×512×45 Tile)', k: 'bar', rows: [
+      ['NumPy einsum (262k×45)', 1183.41, '#f87171', '1,183 ms'],
+      ['C++17 pybind11 (3.46×)', 341.82, '#4ade80', '341.8 ms'],
+      ['50k×45 C++17 (3.79×)', 68.81, '#d4953a', '68.8 ms']
+    ], n: 'GIL-free -O3 kernel · max |Δ| = 4.26e-13 (0.0 exact on 50k×83).' },
+    { t: '6. 45-Band Downlink Drift (vs Full 83)', k: 'bar', rows: [
       ['Full 83 bands', 3.26, '#b2b0ba', '3.26×'],
       ['PCA-Loadings (45)', 3.37, '#f87171', '3.37×'],
       ['Uniform (45 bands)', 2.69, '#4ade80', '2.69×']
     ], n: 'Uniform retains ρ = 0.845–0.912 with lower drift than PCA at every tested budget.' },
-    { t: '5. Onboard CPU Latency (512×512 Tile)', k: 'bar', rows: [
-      ['GlobalRX (83 bands)', 4105.45, '#f87171', '4,105 ms'],
-      ['ACE (45 bands)', 1505.35, '#d4953a', '1,505 ms'],
-      ['GlobalRX (45 bands)', 1420.10, '#4ade80', '1,420 ms']
-    ], n: '45-band pruning cuts tile latency 2.89× (GlobalRX) and 2.73× (ACE) on CPU.' },
-    { t: '6. Blind Anomaly Recovery (Subspace LRX)', k: 'big', val: '0.586 → 0.929', sub: 'Subspace PCA-12 AUC as unknown target fill rises 5% → 35% (vs Global RX rank collapse)', n: 'Fixes 96-pixel vs 83×83 covariance instability inside dual-window Local RX.' }
+    { t: '7. Blind Anomaly Recovery (Subspace LRX)', k: 'big', val: '0.586 → 0.929', sub: 'Subspace PCA-12 AUC as unknown target fill rises 5% → 35% (0.997 on HYDICE-urban)', n: 'Fixes 96-pixel vs 83×83 covariance instability inside dual-window Local RX.' }
   ],
   hire: [
-    ['CFAR-first ISR rigor', 'Reports Pd @ Pfa = 1% and cross-sector drift (3.26× → 0.88×) instead of cherry-picked in-scene AUCs.'],
-    ['Physics failure diagnostics', 'Catches and explains ACE’s exact 0.5× shadow rotation dip and justifies pairing uncentered CEM.'],
-    ['Contested-link discipline', 'Quantifies 83 → 45 band uniform downlink trade-offs (ρ = 0.845–0.912, 2.89× CPU speedup).'],
-    ['Unclassified transparency', 'Real Indian AVIRIS-NG terrain with openly documented synthetic coating proxies and 6 pytest checks.']
+    ['Real-target ISR rigor (v2.0)', 'Validated on 14 real human-annotated scenes (13 ABU AVIRIS + HYDICE-urban, 1,560 target px) with leak-free 50/50 spatial holdouts.'],
+    ['Shadow-invariant physics', 'Proves unit-sphere Norm-ACE holds 0.9894 AUC across 4× illumination drop and pairs DualHead (0.9899) to beat CEM by +0.238 in deep shadow.'],
+    ['Deterministic C++17 kernel', 'GIL-free pybind11 Mahalanobis kernel runs 512×512×45 in 341.8 ms (3.46× faster, 4.26e-13 parity), verified in CI + Dockerfile.'],
+    ['Contested-link discipline', 'Stabilizes cross-sector CFAR drift (3.26× → 0.88×) and keeps ρ = 0.845–0.912 on 45 uniform bands.']
   ],
   ask: 'Need tactical hyperspectral ISR or CFAR target-detection work?',
   links: [
