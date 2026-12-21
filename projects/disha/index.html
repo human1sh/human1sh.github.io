@@ -20,7 +20,7 @@
   --act:#4ade80;
   --par:#fbbf24;
   --dry:#f87171;
-  --box:#38bdf8;
+  --box:#d4953a;
   --stage:rgba(13,13,19,.86);
   --serif:"STIX Two Text",Georgia,serif;
   --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -52,7 +52,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 .topnav a.back{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
 .topnav a.back:hover{border-color:var(--box);color:var(--box)}
 .topnav a.gh{background:var(--box);color:#0b0b0e;font-weight:600}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--box);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--box);border:1px solid rgba(212,149,58,.4);background:rgba(212,149,58,.08);padding:4px 12px;border-radius:999px;margin-bottom:14px}
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;text-align:center}
@@ -107,7 +107,7 @@ main#story{position:relative;max-width:1180px;margin:0 auto;padding:0 22px 110px
 body.tech .step p.pl{display:none}
 body.tech .step p.te{display:block}
 .ch-points{list-style:none;margin:.55rem 0;padding:0;display:grid;gap:.38rem}
-.ch-points li{font-size:.9rem;line-height:1.38;color:rgba(244,242,236,.88);padding-left:.85rem;border-left:2px solid rgba(56,189,248,.45)}
+.ch-points li{font-size:.9rem;line-height:1.38;color:rgba(244,242,236,.88);padding-left:.85rem;border-left:2px solid rgba(212,149,58,.45)}
 .jargon{margin:.55rem 0;padding:.5rem .8rem;border-radius:8px;border-left:3px solid var(--act);background:rgba(74,222,128,.07);font-size:.85rem}
 .jargon b{color:var(--act);font-family:var(--mono);font-size:.76rem;text-transform:uppercase;display:block;margin-bottom:2px}
 .team{margin-top:auto;padding-top:.55rem;border-top:1px dashed var(--line);font-size:.84rem;color:var(--mute)}
@@ -141,7 +141,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 .lg span{display:inline-flex;align-items:center;gap:.35rem}
 .lg i{display:inline-block;width:.68rem;height:.68rem;border-radius:2px}
 .big{font:600 2.3rem var(--serif);color:var(--box);line-height:1.1;margin:.15rem 0}
-.kpi-band{margin-top:1.1rem;padding:1rem 1.35rem;border-radius:10px;background:linear-gradient(155deg,rgba(56,189,248,.14) 0%,rgba(13,13,19,.9) 65%);border:1px solid rgba(56,189,248,.36);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem 1.2rem}
+.kpi-band{margin-top:1.1rem;padding:1rem 1.35rem;border-radius:10px;background:linear-gradient(155deg,rgba(212,149,58,.14) 0%,rgba(13,13,19,.9) 65%);border:1px solid rgba(212,149,58,.36);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem 1.2rem}
 .kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:6px 8px;margin:-6px -8px}
 .kpi-band .kpi-item b{font:600 clamp(1.5rem,2.3vw,1.95rem) var(--serif);display:block;color:var(--box);line-height:1.06}
 .kpi-band .kpi-item span{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-top:.18rem}
@@ -339,9 +339,9 @@ const PROJECT = {
   ],
   charts: [
     { k: 'bar', t: '20-Seed Monte Carlo RMSE (m, lower is better)', rows: [['Pure INS Drift', 164.0, '#f87171', '164.0 ± 21.8 m'], ['DISHA (RAMP)', 14.1, '#fbbf24', '14.1 ± 2.7 m'], ['DISHA (STEP/JAM)', 13.5, '#4ade80', '13.5 ± 3.2 m (12.1× ↓)']], n: 'Real ISRO CartoDEM 30 m terrain; calibrated P90 σ_h = 8.0 m.' },
-    { k: 'bar', t: 'Closed-Loop Spoof Detection ROC AUC', rows: [['RAMP (9 s lat.)', 0.9703, '#fbbf24', '0.9703'], ['STEP (0 s lat.)', 0.9990, '#38bdf8', '0.9990'], ['JAM (0 s lat.)', 1.0000, '#4ade80', '1.0000']], n: 'Full-timeline FPR drops 0.467 → 0.000 (jam) / 0.080 (step & ramp).' },
-    { k: 'bar', t: 'C++17 TERCOM Latency (360 steps, ms)', rows: [['NumPy N=5,000', 352.25, '#f87171', '352.25 ms'], ['C++17 N=5,000', 167.44, '#38bdf8', '167.44 ms (2.1×)'], ['NumPy N=500', 95.47, '#fbbf24', '95.47 ms'], ['C++17 N=500', 14.17, '#4ade80', '14.17 ms (6.7×)']], n: 'N=2,000 runs at 7.7 kHz (46.87 ms); parity 1.554e-14.' },
-    { k: 'bar', t: 'Steep Canyon Satellite Retention (%)', rows: [['Ladakh GPS', 73.9, '#94a3b8', '73.9%'], ['Ladakh NavIC', 76.0, '#38bdf8', '76.0% (+2.1%)'], ['Arunachal GPS', 74.0, '#94a3b8', '74.0%'], ['Arunachal NavIC', 77.2, '#4ade80', '77.2% (+3.2%)']], n: 'Median PDOP drops −17.6% in both 18.2°–18.3° canyons.' },
+    { k: 'bar', t: 'Closed-Loop Spoof Detection ROC AUC', rows: [['RAMP (9 s lat.)', 0.9703, '#fbbf24', '0.9703'], ['STEP (0 s lat.)', 0.9990, '#d4953a', '0.9990'], ['JAM (0 s lat.)', 1.0000, '#4ade80', '1.0000']], n: 'Full-timeline FPR drops 0.467 → 0.000 (jam) / 0.080 (step & ramp).' },
+    { k: 'bar', t: 'C++17 TERCOM Latency (360 steps, ms)', rows: [['NumPy N=5,000', 352.25, '#f87171', '352.25 ms'], ['C++17 N=5,000', 167.44, '#d4953a', '167.44 ms (2.1×)'], ['NumPy N=500', 95.47, '#fbbf24', '95.47 ms'], ['C++17 N=500', 14.17, '#4ade80', '14.17 ms (6.7×)']], n: 'N=2,000 runs at 7.7 kHz (46.87 ms); parity 1.554e-14.' },
+    { k: 'bar', t: 'Steep Canyon Satellite Retention (%)', rows: [['Ladakh GPS', 73.9, '#94a3b8', '73.9%'], ['Ladakh NavIC', 76.0, '#d4953a', '76.0% (+2.1%)'], ['Arunachal GPS', 74.0, '#94a3b8', '74.0%'], ['Arunachal NavIC', 77.2, '#4ade80', '77.2% (+3.2%)']], n: 'Median PDOP drops −17.6% in both 18.2°–18.3° canyons.' },
     { k: 'big', t: 'Real Indian Airspace Peak', val: '103 Hexes', sub: '2025-11-01 gpsjam.org peak: 1,460 / 129,407 degraded aircraft.', n: 'Up from 64 high-interference hexes on 2025-01-15 baseline.' },
     { k: 'big', t: 'Real RINEX Receiver Integrity', val: '0.0000 FPR', sub: 'IISC (58.0 sats) & IITK (54.0 sats) clean; 1.0000 AUC on −45% jam.', n: '2,880 real epochs each from IGS MGEX DOY 128, 2025.' }
   ],
@@ -371,7 +371,7 @@ function startAnim(fn) {
   const loop = now => { if (animUpdate) animUpdate((now - animT0) * 0.001); if (!RM) animRaf = requestAnimationFrame(loop); };
   fn(0); if (!RM) animRaf = requestAnimationFrame(loop);
 }
-function drawHud(title, l1, l2, l3, stroke = '#38bdf8') {
+function drawHud(title, l1, l2, l3, stroke = '#d4953a') {
   const g = mk('g', { id: 'stage-hud' });
   g.appendChild(mk('rect', { x: 342, y: 14, width: 240, height: 84, rx: 8, fill: 'rgba(11,11,14,0.92)', stroke, 'stroke-width': 1.4 }));
   g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = title;
@@ -408,8 +408,8 @@ function drawStage() {
     });
 
   } else if (m === 'rinex') {
-    drawHud('2 · IGS MGEX RINEX 3.x', 'IISC: 58.0 sats (0.00 FPR)', 'IITK: 54.0 sats (0.00 FPR)', 'BRDM: 31 GPS + 4 NavIC', '#38bdf8');
-    svg.appendChild(mk('rect', { x: 46, y: 155, width: 508, height: 270, rx: 8, fill: '#0c1520', stroke: 'rgba(56,189,248,0.28)' }));
+    drawHud('2 · IGS MGEX RINEX 3.x', 'IISC: 58.0 sats (0.00 FPR)', 'IITK: 54.0 sats (0.00 FPR)', 'BRDM: 31 GPS + 4 NavIC', '#d4953a');
+    svg.appendChild(mk('rect', { x: 46, y: 155, width: 508, height: 270, rx: 8, fill: '#0c1520', stroke: 'rgba(212,149,58,0.28)' }));
     const trace = mk('polyline', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.6 });
     svg.appendChild(trace);
     svg.appendChild(mk('rect', { x: 255, y: 165, width: 110, height: 250, fill: 'rgba(248,113,113,0.12)', stroke: 'rgba(248,113,113,0.4)', 'stroke-dasharray': '4 3' }));
@@ -449,7 +449,7 @@ function drawStage() {
     const trueL = mk('polyline', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 });
     const spfL = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' });
     svg.appendChild(trueL); svg.appendChild(spfL);
-    const dot = mk('circle', { r: 7, fill: '#38bdf8' }); svg.appendChild(dot);
+    const dot = mk('circle', { r: 7, fill: '#d4953a' }); svg.appendChild(dot);
     svg.appendChild(mk('text', { x: 300, y: 460, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Green: Anchored EKF+TERCOM · Red: Spoofed GPS rejected';
     startAnim(t => {
       const pt = [], ps = [];
@@ -466,10 +466,10 @@ function drawStage() {
     });
 
   } else if (m === 'tercom') {
-    drawHud('5 · CARTODEM TERCOM', 'INS Drift: 168.9 m', 'DISHA: 18.4 m (13.5 MC)', 'Geoid: −32 / −44 m', '#38bdf8');
+    drawHud('5 · CARTODEM TERCOM', 'INS Drift: 168.9 m', 'DISHA: 18.4 m (13.5 MC)', 'Geoid: −32 / −44 m', '#d4953a');
     svg.appendChild(mk('path', { d: 'M 40 420 L 120 330 L 200 375 L 285 280 L 365 350 L 455 260 L 560 400', fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.4 }));
     const parts = Array.from({ length: 18 }, (_, i) => {
-      const c = mk('circle', { r: 4.5, fill: '#38bdf8', opacity: 0.75 });
+      const c = mk('circle', { r: 4.5, fill: '#d4953a', opacity: 0.75 });
       svg.appendChild(c); return { c, i };
     });
     const lock = mk('circle', { r: 10, fill: 'none', stroke: '#4ade80', 'stroke-width': 2.2 }); svg.appendChild(lock);
@@ -500,7 +500,7 @@ function drawStage() {
 
   } else if (m === 'cpp') {
     drawHud('7 · C++17 7.7 kHz KERNEL', 'N=500: 14.17 ms (6.7×)', 'N=2,000: 46.87 ms', 'Parity: 1.554e-14', '#4ade80');
-    const rows = [['N=500 NumPy', 95.47, '#f87171'], ['N=500 C++17', 14.17, '#4ade80'], ['N=2,000 NumPy', 141.18, '#fbbf24'], ['N=2,000 C++17', 46.87, '#38bdf8']];
+    const rows = [['N=500 NumPy', 95.47, '#f87171'], ['N=500 C++17', 14.17, '#4ade80'], ['N=2,000 NumPy', 141.18, '#fbbf24'], ['N=2,000 C++17', 46.87, '#d4953a']];
     const bars = rows.map(([lb, ms, c], i) => {
       const y = 180 + i * 64;
       svg.appendChild(mk('text', { x: 64, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = `${lb} — ${ms} ms`;
@@ -514,8 +514,8 @@ function drawStage() {
 
   } else if (m === 'attacks') {
     const a = ATTACKS[atkIdx];
-    drawHud('8 · ATTACK INSPECTOR', `${a.name} · AUC ${a.auc}`, `TPR ${a.tpr} · FPR ${a.fpr}`, `Latency ${a.lat} · P90 ${a.p90}`, '#38bdf8');
-    const bars = [['Pure INS', parseFloat(a.ins), '#f87171', a.ins], ['DISHA (single)', parseFloat(a.disha), '#38bdf8', a.disha], ['DISHA (20-seed)', parseFloat(a.mc), '#4ade80', a.mc]];
+    drawHud('8 · ATTACK INSPECTOR', `${a.name} · AUC ${a.auc}`, `TPR ${a.tpr} · FPR ${a.fpr}`, `Latency ${a.lat} · P90 ${a.p90}`, '#d4953a');
+    const bars = [['Pure INS', parseFloat(a.ins), '#f87171', a.ins], ['DISHA (single)', parseFloat(a.disha), '#d4953a', a.disha], ['DISHA (20-seed)', parseFloat(a.mc), '#4ade80', a.mc]];
     const bEls = bars.map(([lb, v, c, tx], i) => {
       const y = 195 + i * 76;
       svg.appendChild(mk('text', { x: 64, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `${lb} — ${tx}`;

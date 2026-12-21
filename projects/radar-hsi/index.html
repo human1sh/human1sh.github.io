@@ -392,16 +392,16 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>Same engine, two uses <span class="pill-d">Defence</span><span class="pill-c">Civil</span></h3>
       <ul>
-        <li><strong style="color:var(--box)">Maritime ISR (IFC-IOR):</strong> All-weather dark-vessel detection (<code>0.9685</code> AUC), Doppler-Hungarian AIS matching (<code>1.000</code> F1), Joseph-form Kalman spoof catching, <code>5</code> STS clusters, and <code>LISS-4 (5.8 m)</code> tip-and-cue (<code>99.04%</code> area savings).</li>
+        <li><strong style="color:var(--box)">Maritime ISR — v3.0 (modelled on DISC 14, PS 82):</strong> All-weather EOS-04 SAR + OCM-3 fusion, C++17 CFAR (<code>89.71&times;</code>), Joseph-form Kalman spoof gate, loitering/EEZ anomaly rules, ranked VOI queue with evidence strings, <code>350k</code>-track SQLite WAL store (<code>2.002 s</code> ingest, <code>0.52 ms</code> query), and <code>LISS-4 (5.8 m)</code> tip-and-cue (<code>99.04%</code> area savings).</li>
         <li><strong style="color:var(--water)">Coastal &amp; Pollution EO:</strong> Monsoon-penetrating oil-slick gate (filtering <code>31/42</code> calm-sea lookalikes on Andaman), <code>OCM-3</code> chlorophyll/TSM unmixing (<code>r = 0.777&ndash;0.831</code>), and <code>40%</code> downlink bandwidth compression.</li>
       </ul>
     </div>
     <div class="dual-box">
-      <h3>What remains open</h3>
+      <h3>What remains open (honest limits)</h3>
       <ul>
-        <li><strong>AIS &amp; scatterometer feeds:</strong> <code>Novasar-1_AIS</code> returned <code>HTTP 500</code> on Bhoonidhi and <code>EOS-06_SCAT_2B</code> had no <code>Online="Y"</code> granules; the pipeline ingests external AIS CSV/GeoJSON and uses calibrated SAR &sigma;&sup0;<sub>HH</sub> for wind-calm gating.</li>
+        <li><strong>Circular/simulated detection labels:</strong> <code>DualPolVesselCNN</code> (<code>0.9685</code> AUC) reflects agreement with CFAR/brightness rules + synthetic ships, and AIS correlation (<code>1.000</code> F1) is a controlled simulation (<code>Novasar-1_AIS</code> returned <code>HTTP 500</code>). Next step: independent evaluation on <code>xView3-SAR</code> / hand-labelled <code>EOS-04</code>.</li>
+        <li><strong>PS 82 scope gaps:</strong> Does <em>not</em> yet cover voice transcription, document search, or live EO camera tasking.</li>
         <li><strong>Cross-biome spectral shift:</strong> Zero-shot <code>MaritimeSpectralTransformer</code> drops from <code>91.50%</code> (Mumbai) to <code>33.22%</code> / <code>14.05%</code> on oligotrophic Andaman waters due to NRSC <code>L2C-TSM</code> reporting a <code>2.18 mg/L</code> open-ocean baseline vs masked <code>NaN</code>s on Mumbai.</li>
-        <li><strong>Live port execution:</strong> <code>dual_sensor</code> STAC discovery (<code>20/20</code> granules) is verified for Karwar, Kochi, Visakhapatnam, and Chennai; full end-to-end runs are completed on Mumbai and Andaman.</li>
       </ul>
     </div>
   </div>
@@ -416,9 +416,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <script>
 const PROJECT = {
   name: 'RADAR-HSI',
-  lead: 'Optical satellites go blind under monsoon clouds, and ships switch off AIS transponders at sea. RADAR-HSI fuses 100% sovereign ISRO radar, ocean-color spectroscopy, and C++17 edge inference to track dark vessels, AIS spoofing, and oil slicks across any Indian port.',
+  lead: 'v3.0 — Modelled on iDEX DISC 14, PS 82 (Indian Coast Guard). Fuses sovereign ISRO EOS-04 SAR, OCM-3 spectroscopy, C++17 CFAR (89.71×), ranked VOI anomaly triage, and a 350k-track SQLite store.',
   stats: [
-    [0.9685, 4, '', 'SAR vessel ROC-AUC', '100% precision · 99 hulls (Mumbai) ↗', '#sent-1'],
+    [350, 0, 'k', 'Tracks in 2.00 s', '174.8k/s · 0.52 ms VOI query ↗', '#sent-7'],
     [89.71, 2, '×', 'C++17 CFAR speedup', '604.5 ms vs 54,233 ms · 100% parity ↗', '#sent-6'],
     [2764, 0, ' FPS', 'ONNX INT8 on CPU', '0.36 ms · 139.1 KB · 0.00063 ΔF1 ↗', '#sent-6'],
     [99.04, 2, '%', 'LISS-4 area savings', '5.8 m tip-and-cue · 5 STS clusters ↗', '#sent-7'],
@@ -438,7 +438,7 @@ const PROJECT = {
     { m: 'cfar', stage: 'CFAR + CNN', stagetech: 'DualPolVesselCNN',
       h: 'Finding ships in sea clutter',
       plain: 'Ocean waves create bright radar speckles that fool simple brightness thresholds. A two-stage detector first flags radar peaks, then a lightweight neural net filters out waves and wakes.',
-      tech: 'CA-CFAR flagged 171 triggers and OS-CFAR flagged 141 candidates on Mumbai (5040×5328); DualPolVesselCNN (~45K params) verified 99 vessel hulls with 93.98% accuracy, 100.00% precision, 88.64% recall, and 0.9685 ROC-AUC.',
+      tech: 'CA-CFAR flagged 171 triggers and OS-CFAR flagged 141 candidates on Mumbai (5040×5328); DualPolVesselCNN (~45K params) verified 99 hulls (93.98% acc, 0.9685 ROC-AUC) — note: reflects agreement with CFAR/brightness rules + synthetic ships pending independent labels (e.g., xView3-SAR).',
       points: [
         ['Zero false alarms', '100.00% held-out precision ensures patrol aircraft and LISS-4 cues do not chase wave clutter.'],
         ['Fast verification', 'ONNX FP32 DualPolVesselCNN runs in 0.13 ms (7,886 FPS) with 0.00000 F1 drift.']
@@ -448,7 +448,7 @@ const PROJECT = {
     { m: 'ais', stage: 'AIS + Kalman', stagetech: 'Doppler-Hungarian',
       h: 'Catching dark vessels & AIS spoofing',
       plain: 'Moving ships appear shifted sideways in radar images, causing naive ship-to-AIS matching to miss real vessels and cry wolf. Compensating for motion and tracking kinematics catches both dark ships and fake GPS pings.',
-      tech: 'In the 99-hull stress test (with azimuth Doppler shifts + 8% spoofed pings), Doppler-Compensated Hungarian jumps F1 from 0.3678 to 1.0000 (0.0000 false-dark rate), paired with Joseph-form Kalman tracking (0 PSD failures), Mahalanobis spoof gating (1 spoof caught), and 5 STS clusters.',
+      tech: 'In a controlled AIS simulation over 99 SAR hulls (azimuth Doppler shifts + 8% spoofed pings), Doppler-Compensated Hungarian lifts F1 from 0.3678 to 1.0000 (expected by construction — real historical AIS pending), paired with Joseph-form Kalman tracking (0 PSD failures), loitering & EEZ boundary-crossing rules, and v3.0 ranked VOI evidence.',
       points: [
         ['0% false-dark rate', 'Naive nearest-neighbor suffers 65.43% false-dark rate; Doppler-Hungarian drops it to 0.00%.'],
         ['STS & spoofing', 'Detects 5 offshore Ship-to-Ship transfer clusters and rejects kinematic GPS teleportation.']
@@ -517,11 +517,11 @@ const PROJECT = {
       team: 'Diagnoses exact physical product differences behind OOD accuracy drops.' }
   ],
   charts: [
-    { t: '1. SAR Vessel & Doppler-AIS F1 (Mumbai)', k: 'bar', rows: [
-      ['Naive Nearest-Neighbor AIS F1', 0.368, '#f87171', '0.368'],
-      ['DualPolVesselCNN ROC-AUC', 0.9685, '#7dd3fc', '0.9685'],
-      ['Doppler-Hungarian AIS F1', 1.000, '#4ade80', '1.000']
-    ], n: '99 verified SAR hulls · 0.0000 false-dark rate with Doppler-Hungarian.' },
+    { t: '1. Internal Rule-Agreement & Sim AIS Stress Test', k: 'bar', rows: [
+      ['Naive NN AIS F1 (sim)', 0.368, '#f87171', '0.368'],
+      ['DualPolCNN AUC (rule-lbl)', 0.9685, '#7dd3fc', '0.9685*'],
+      ['Doppler-Hung. F1 (sim)', 1.000, '#4ade80', '1.000*']
+    ], n: '*Circular/simulated sanity checks pending independent xView3-SAR / real AIS evaluation.' },
     { t: '2. C++17 Integral-Image CFAR Speedup', k: 'bar', rows: [
       ['Python CFAR (5040×5328)', 54233, '#f87171', '54,233 ms'],
       ['C++17 CFAR (89.71× faster)', 604.5, '#4ade80', '604.5 ms']
@@ -547,12 +547,12 @@ const PROJECT = {
   hire: [
     ['Sovereign ISRO stack', 'EOS-04 SAR, EOS-06 OCM-3, and ResourceSat-2A LISS-4 via Bhoonidhi STAC with zero foreign EO dependencies.'],
     ['Deterministic C++17 core', 'Integral-image CFAR (89.71×), exact O(N²M) Hungarian, and native C++17 ONNX Runtime verified by ctest.'],
-    ['Operational ISR rigor', 'Joseph-form Kalman (0 PSD failures), Mahalanobis spoof gate, STS clustering, and 99.04% tip-and-cue savings.'],
+    ['Operational ISR rigor (v3.0)', 'PS 82 loitering/EEZ rules, ranked VOI evidence queue, 350k-track SQLite store (2.0 s ingest, 0.52 ms query), and 99.04% tip-and-cue savings.'],
     ['Honest OOD auditing', 'Documents 91.50% → 33.22% / 14.05% cross-biome shift and calibrates confidence to 3.06% ECE.']
   ],
   ask: 'Need sovereign SAR–optical ISR or C++17 edge pipelines?',
   links: [
-    ['Email Himanshu', 'mailto:himanshubhisikar@gmail.com', true],
+    ['Release v3.0 ↗', 'https://github.com/human1sh/RADAR-HSI/releases/tag/v3.0', true],
     ['RADAR-HSI on GitHub ↗', 'https://github.com/human1sh/RADAR-HSI', false],
     ['All projects', '../../#projects', false]
   ]
