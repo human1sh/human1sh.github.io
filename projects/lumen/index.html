@@ -285,7 +285,7 @@ const PROJECT = {
     [0.899, 3, '', 'Built-up AUC (OOD)', 'Up from 0.719 baseline ↗', '#sent-5'],
     [0.000013, 6, '%', 'Stage 2 flux error', 'Exact 5×5 block conservation ↗', '#sent-6'],
     [39.13, 2, '×', 'Road / park contrast', '134,223 canopy px protected ↗', '#sent-6'],
-    [30.38, 2, ' ms', 'ONNX FP32 latency', '1.58× vs PyTorch · 0.000% drift ↗', '#sent-8']
+    [30.38, 2, ' ms', 'ONNX FP32 latency', '1,242.6 km²/s · 0.000% drift ↗', '#sent-8']
   ],
   chapters: [
     { m: 'scale', stage: 'Problem', stagetech: '460m → 4.8m', h: 'The 100× resolution gap',
@@ -297,7 +297,7 @@ const PROJECT = {
     { m: 'psf', stage: 'Stage 1', stagetech: '222K Dual-Branch', h: 'Physics-guided 24 m U-Net',
       plain: 'A tiny dual-branch network learns how daytime roads and buildings carry nighttime light, while a forward camera-blur check guarantees the sharpened map sums back to the exact original VIIRS image.',
       tech: '222,158-param DualBranchPhysicsUNet with differentiable Gaussian PSF + AvgPool_16 forward operator, convex SWIR MNDWI water & NDVI vegetation suppression, and imbalance-aware tail weighting.',
-      points: [['Held-out 24 m', '0.34% block flux error · 92.4% water suppression · 12.75× urban contrast.'], ['Wald 4× GT', '26.86 dB PSNR and 0.839 SSIM vs 24.31 dB / 0.718 bicubic.']],
+      points: [['Held-out 24 m', '0.34% flux err · 92.4% water↓ · 12.75× contrast (Pareto: Optical-Index leads raw built-up AUC 0.936).'], ['Wald 4× GT', '26.86 dB PSNR and 0.839 SSIM vs 24.31 dB / 0.718 bicubic and 19.58 dB / 0.539 Optical-Index.']],
       jargon: ['MNDWI water gate', 'Shortwave infrared cleanly separates dark lakes and rivers from built-up concrete, stopping neural nets from spilling glow onto water.'],
       team: 'Pairs lightweight 222K-param architecture with exact forward imaging physics.' },
     { m: 'mask', stage: 'Masks', stagetech: 'Water & Veg↓', h: 'Keeping lakes & parks dark',
@@ -327,7 +327,7 @@ const PROJECT = {
     { m: 'graph', stage: 'Criticality', stagetech: 'NetworkX + QField', h: 'Turning pixels into street priorities',
       plain: 'Raw heatmaps do not tell crews where to install solar streetlights first. NetworkX graph analysis ranks every dark street by traffic flow, junctions, and safety risk for mobile field export.',
       tech: 'Graph-theoretic betweenness centrality + junction degree + road class across 33,873 segments (218 corridors) flags 912 Critical + 5,843 High segments exported to QField GeoPackage.',
-      points: [['6,755 targets', 'Actionable Critical/High street segments ready for field inspection.'], ['Canopy audit', 'Flags 869 corridors with >= 30% avenue tree overhang.']],
+      points: [['6,755 targets', 'Actionable Critical/High segments ready for QField GIS (869 canopy-occluded corridors).'], ['Blackspot validation', 'Non-circular 2025 24 m test (10 blackspots vs 9 controls): 31.6% dimmer median (Cliff’s δ = −0.689, Mann–Whitney p = 0.0064, 20k perm p = 0.0097).']],
       jargon: ['Betweenness centrality', 'Measures which dark road segments carry the most shortest-path city traffic — prioritizing high-impact lighting upgrades.'],
       team: 'Closes the full loop from satellite radiance to field-ready GIS work orders.' },
     { m: 'transfer', snap: 1, stage: 'Transfer', stagetech: 'Unseen Cities', h: 'Interactive check: city transfer',
@@ -338,8 +338,8 @@ const PROJECT = {
       team: 'Proves generalization honestly across multiple distinct Indian cities.' },
     { m: 'onnx', stage: 'Edge ONNX', stagetech: '30.4 ms CPU', h: 'Fast CPU ONNX deployment',
       plain: 'The compact 222K-parameter model exports cleanly to ONNX Runtime on a regular laptop CPU — running 1.58× faster than PyTorch with 0.000% flux drift.',
-      tech: 'Intel i5-1035G1 benchmark (256×256 @ 24 m): PyTorch FP32 48.11 ms (926.6 KB) → ONNX FP32 30.38 ms (1.58×, 883.7 KB, 0.000% flux drift) → INT8 48.98 ms (290.2 KB, 3.2× smaller, 0.028% drift).',
-      points: [['0.000% drift', 'FP32 selected for exact speed + zero radiometric loss.'], ['3.2× smaller', 'Dynamic INT8 shrinks artifact size to 290.2 KB.']],
+      tech: 'Intel i5-1035G1 benchmark (256×256 @ 24 m = 37.75 km²/tile): PyTorch FP32 48.11 ms (926.6 KB) → ONNX FP32 30.38 ms (1.58×, 883.7 KB, 0.000% drift, 32.9 tiles/s = 1,242.6 km²/s; ~227 km² city in 0.18 s). Dynamic INT8 (48.98 ms, 10.63 MAD) excluded.',
+      points: [['1,242.6 km²/s', 'Audits an entire ~227 km² city at 24 m in ~0.18 s on a laptop CPU.'], ['INT8 excluded', 'Dynamic INT8 (48.98 ms, 10.63 MAD) rejected as slower and higher-drift on CPU.']],
       jargon: ['Hardware-honest benchmarking', 'Measuring real CPU latency shows INT8 is smaller but slightly slower on AVX-only i5 CPUs — so FP32 wins on throughput.'],
       team: 'Benchmarks real hardware instead of blindly assuming INT8 is always faster.' }
   ],
@@ -359,10 +359,13 @@ const PROJECT = {
       ['LUMEN Physics U-Net', 26.86, '#4ade80', '26.86 dB']
     ], n: '28 held-out Wald patches · SSIM 0.839 vs 0.718 (bicubic).' },
     { t: '4. ONNX CPU Latency (256×256 @ 24 m)', k: 'bar', rows: [
-      ['ONNX Dynamic INT8 (290 KB)', 48.98, '#fbbf24', '48.98 ms'],
       ['PyTorch FP32 (927 KB)', 48.11, '#7dd3fc', '48.11 ms'],
       ['ONNX FP32 (1.58× faster)', 30.38, '#4ade80', '30.38 ms']
-    ], n: 'Intel i5-1035G1 · FP32 achieves 0.000% relative flux drift.' },
+    ], n: '32.9 tiles/s = 1,242.6 km²/s (0.18 s for ~227 km² city). Dynamic INT8 (48.98 ms, 10.63 MAD) excluded.' },
+    { t: '7. Blackspot vs Control 2025 24 m Radiance', k: 'bar', rows: [
+      ['Well-Lit Controls (n=9, med)', 966.9, '#7dd3fc', '967'],
+      ['Police Blackspots (n=10, med)', 661.6, '#f87171', '662 (−31.6%)']
+    ], n: 'Non-circular test: Cliff’s δ = −0.689, Mann–Whitney p = 0.0064, 20k perm p = 0.0097; 4/10 vs 0/9 darkening (2018–25).' },
     { t: '5. Street Criticality Segments (33,873 total)', k: 'stack', total: 33873, rows: [
       ['Critical', 912, '#f87171'],
       ['High', 5843, '#fbbf24'],
@@ -594,12 +597,11 @@ function drawStage(){
       arcs.forEach(({arc,circ,pct})=>arc.setAttribute('stroke-dashoffset',(circ*(1-ease*pct/100)).toFixed(1)));
     });
   } else {
-    // UNIQUE 9: 3-lane CPU latency race + live model-size compression bar
-    drawHud('9 · ONNX CPU BENCH','FP32: 30.38 ms (1.58×)','PyTorch: 48.11 ms','INT8: 290.2 KB (3.2× smaller)','#4ade80');
+    // UNIQUE 9: 2-lane CPU latency race + unit-economics readout
+    drawHud('9 · ONNX CPU BENCH','FP32: 30.38 ms (1.58×)','1,242.6 km²/s throughput','~227 km² city in 0.18 s','#4ade80');
     const lanes=[
-      {lb:'PyTorch FP32 (927 KB)',ms:48.11,col:'#7dd3fc',y:185},
-      {lb:'ONNX FP32 (884 KB, 1.58×)',ms:30.38,col:'#4ade80',y:255},
-      {lb:'ONNX INT8 (290 KB, 3.2×↓)',ms:48.98,col:'#fbbf24',y:325}
+      {lb:'PyTorch FP32 (927 KB)',ms:48.11,col:'#7dd3fc',y:215},
+      {lb:'ONNX FP32 (884 KB, 1.58×)',ms:30.38,col:'#4ade80',y:295}
     ];
     const racers=lanes.map(ln=>{
       svg.appendChild(mk('text',{x:55,y:ln.y-10,fill:ln.col,'font-family':'var(--mono)','font-size':11.5,'font-weight':600})).textContent=ln.lb;
@@ -610,11 +612,11 @@ function drawStage(){
       return {r,ms:ln.ms};
     });
     svg.appendChild(mk('rect',{x:55,y:398,width:490,height:64,rx:8,fill:'rgba(74,222,128,0.08)',stroke:'#4ade80'}));
-    svg.appendChild(mk('text',{x:300,y:426,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent='SELECTED: ONNX FP32 (30.38 ms · 0.000% flux drift)';
-    svg.appendChild(mk('text',{x:300,y:448,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':10.5})).textContent='INT8 is 3.2× smaller but slower on AVX-only i5-1035G1 CPU';
+    svg.appendChild(mk('text',{x:300,y:426,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent='SHIPPED: ONNX FP32 (30.38 ms · 1,242.6 km²/s · 0.000% drift)';
+    svg.appendChild(mk('text',{x:300,y:448,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':10.5})).textContent='Dynamic INT8 (48.98 ms, 10.63 MAD) excluded on CPU';
     startAnim(t=>{
       const p=(t*0.38)%1;
-      racers.forEach(({r,ms})=>r.setAttribute('width',Math.round(430*Math.min(1,p*(48.98/ms)))));
+      racers.forEach(({r,ms})=>r.setAttribute('width',Math.round(430*Math.min(1,p*(48.11/ms)))));
     });
   }
 }

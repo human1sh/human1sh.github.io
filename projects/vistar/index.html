@@ -499,8 +499,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
       <h3>What remains open</h3>
       <ul>
         <li><strong>Single-date scene (30 Oct 2020):</strong> Multi-temporal monsoon vs. summer generalization has not yet been tested.</li>
-        <li><strong>Sparse labels (<code>AP@50 = 0.3834</code>):</strong> Visually confirmed unmapped village ponds count as false positives against OSM polygons.</li>
-        <li><strong>INT8 blocked:</strong> Quantization dropped <code>&minus;0.0227 AP@50</code> and was auto-rejected; shipped <code>FP32 ONNX</code> at <code>53.51 ms</code> CPU.</li>
+        <li><strong>Sparse labels (<code>AP@50 = 0.3834 [0.259–0.550]</code>):</strong> 4-band spectral audit proves <code>14/18 (77.8%)</code> default and <code>41/50 (82.0%)</code> val-cal unmatched boxes hold ≥25% real open water missing from OSM (adj. precision <code>0.882 / 0.888</code>).</li>
+        <li><strong>INT8 blocked &amp; CPU economics:</strong> Quantization dropped <code>&minus;0.0227 AP@50</code> and was auto-rejected; shipped <code>FP32 ONNX</code> at <code>53.51 ms</code> (<code>555.7 km²/min</code>, 400 km² swath in <code>43.2 s</code>).</li>
       </ul>
     </div>
   </div>
@@ -518,10 +518,10 @@ const PROJECT = {
   lead: 'Satellites can check whether village ponds still hold water, but only if the maps line up with the pictures. This project finds a 56 m error in the maps and fixes it, using 1.1 m ISRO Cartosat-3 imagery over Vizianagaram, Andhra Pradesh.',
   stats: [
     [56, 0, ' m', 'map error fixed', '+20 px E, −48 px N · jump to fix ↗', '#sent-3'],
-    [3.6, 1, '×', 'better detection (AP@50)', '0.1058 → 0.3834 · see waterfall ↗', '#gallery-s'],
-    [281, 0, '', 'ponds audited', 'Explore live map ↗', '#sent-8'],
-    [73.4, 1, '%', 'open-water fill', '494.7 of 673.9 ha active ↗', '#sent-7'],
-    [53.51, 2, ' ms', 'speed on a plain CPU', 'ONNX FP32 · INT8 blocked ↗', '#sent-6']
+    [3.6, 1, '×', 'better detection (AP@50)', '0.106 → 0.383 [0.26–0.55] ↗', '#gallery-s'],
+    [77.8, 1, '%', 'FPs with ≥25% real water', '14/18 unmapped · adj P 0.882 ↗', '#gallery-s'],
+    [73.4, 1, '%', 'open-water fill', '95% CI [69.9–76.8%] · 281 basins ↗', '#sent-7'],
+    [53.51, 2, ' ms', 'speed on a plain CPU', '555.7 km²/min · INT8 blocked ↗', '#sent-6']
   ],
   chapters: [
     { m: 'question', stage: 'Input', stagetech: 'Cartosat-3 + OSM',
@@ -578,8 +578,8 @@ const PROJECT = {
       plain: 'Without changing the AI architecture at all, fixing the map alignment and respecting the satellite’s infrared colours lifted detection quality 3.6× and cut false alarms more than 4× — decisively beating the classical colour rule.',
       tech: 'Keeping YOLOv8n fixed (3.13M params, 5.5 GFLOPs), co-registration alone lifted AP@50 2.4× (0.1058 → 0.2561). Moving to 512 px NIR–Red–Green tiles (35 ep, EO-safe aug) reached 0.3834 AP@50 — 1.62× over NDWI, 2.67× F1 (0.4839), false alarms 207 → 50 (18 at default conf 0.25).',
       points: [
-        ['Attribution', 'Data fix won +0.1503 AP@50 (+142%); EO-safe 512 px training won +0.1273 AP@50 (+50%).'],
-        ['Honest caveat', 'Visual review (tile r04_c23) shows several “false positives” are real village ponds missing from OSM.']
+        ['Attribution', 'Data fix won +0.1503 AP@50 (+142%); EO-safe 512 px training won +0.1273 AP@50 (+50%); 95% tile-bootstrap CI [0.2588–0.5497].'],
+        ['Spectral FP audit', '14/18 (77.8%) default FPs and 41/50 (82.0%) val-cal FPs hold ≥25% real open water — unmapped OSM ponds lifting adj. precision to 0.882 / 0.888.']
       ],
       jargon: ['Train: EO-safe YOLOv8n', 'Standard photo augmentations randomly twist colour hue and saturation — corrupting the physical meaning of near-infrared water reflection. Setting hsv_h=0 and hsv_s=0 keeps spectral physics intact while keeping flips and mosaics.'],
       team: 'Separates what the data fix won from what training won via clean ablations.' },
@@ -588,7 +588,7 @@ const PROJECT = {
       plain: 'District field offices rarely have expensive graphics cards. The final model runs on an ordinary laptop CPU in about a twentieth of a second per patch — and an automated safety check rejects any compressed version that quietly loses accuracy.',
       tech: 'Exported to ONNX Runtime (opset 17) and benchmarked end-to-end (preprocess + forward + NMS) on Intel Core i5-1035G1 CPU across 37 test tiles (5 warmup + 30 timed runs).',
       points: [
-        ['Shipped FP32', '53.51 ms mean (62.71 ms p95, 18.69 FPS, 12.1 MB) with 0.0000 AP@50 drift vs. PyTorch FP32 (48.05 ms).'],
+        ['Shipped FP32', '53.51 ms mean (62.71 ms p95, 18.69 tiles/s = 555.7 km²/min, 12.1 MB) — full 400 km² swath in 43.2 s with 0.0000 AP@50 drift.'],
         ['Blocked INT8', 'Quantization ran slower on CPU (61.56 ms) and lost −0.0227 AP@50, exceeding the 0.02 CI drift gate.']
       ],
       jargon: ['QA gate: ONNX + drift check', 'Exporting a model for CPU speed can silently degrade detections. The automated guardrail evaluates the exported runtime on the full held-out test set and refuses to ship if AP@50 drops more than 0.02.'],
@@ -599,7 +599,7 @@ const PROJECT = {
       tech: 'Intersected calibrated 4-band open-water masks (NDWI ≥ 0.26, NDVI ≤ 0.18, land median NDWI = 0.126) with co-registered exact OSM polygon apertures (cv2.fillPoly): 494.7 of 673.9 ha active (73.4% district utilization).',
       points: [
         ['Size breakdown', 'Small ponds (< 1 ha): 66.8% utilized (8.2% critical). Large tanks (≥ 1 ha): 74.0% utilized (3.8% critical).'],
-        ['Threshold robustness', 'Sweeping NDWI across 0.24–0.28 keeps utilization tight at 73.4% ± 3.0% (14–17 dry ponds).']
+        ['Robustness & CIs', 'NDWI 0.24–0.28 keeps utilization at 73.4% ± 3.0% (14–17 dry); 10k pond-bootstrap 95% CI: [69.9–76.8%].']
       ],
       jargon: ['Output: Polygon-exact audit', 'Bounding boxes include dry banks and trees. Using the snapped polygon outline as an exact aperture measures only true open-water pixels inside each basin, classifying it Active (≥40%), Partial (15–40%), or Dry (<15%).'],
       team: 'Turns calibrated model outputs into an actionable, uncertainty-bounded decision report.' },
@@ -610,7 +610,13 @@ const PROJECT = {
       team: 'Makes the final audit inspectable and transparent instead of asking reviewers to take a summary number on faith.' }
   ],
   charts: [
-    { t: 'How AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: 'Exact scores from 4_VISTAR/README.md (37 held-out tiles, 44 ponds): alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%).' },
+    { t: 'How AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: '37 held-out tiles, 44 ponds: alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%). Final 95% tile-bootstrap CI: [0.2588–0.5497].' },
+    { t: 'Precision: raw OSM vs spectral-audited', k: 'bar', rows: [
+      ['Raw OSM (conf 0.25)', 0.471, 'dry', '0.471'],
+      ['Adj. w/ unmapped (0.25)', 0.882, 'act', '0.882'],
+      ['Raw OSM (val-cal 0.075)', 0.375, 'par', '0.375'],
+      ['Adj. w/ unmapped (0.075)', 0.888, 'water', '0.888']
+    ], n: '14/18 (77.8%) default FPs and 41/50 (82.0%) val-cal FPs hold ≥25% real open water (NDWI ≥ 0.26, NDVI ≤ 0.18).' },
     { t: 'False alarms (lower is better)', k: 'bar', rows: [
       ['Classical colour rule', 207, 'dry', '207'],
       ['VISTAR (val-cal, conf 0.075)', 50, 'act', '50'],
