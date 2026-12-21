@@ -492,33 +492,33 @@
           <div class="stack-row">
             <div class="stack-label">1 &middot; Sense</div>
             <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Every sensor distorts the truth: SAR speckle, cloud, PSF blur, sub-pixel misregistration, photon noise.</div>
-              <div class="stack-line"><strong>Method:</strong> Forward models of the sensor, speckle filtering, PSF homogenisation, 2D FFT registration &mdash; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>, <a class="text-link" href="projects/kinetic/">KINETIC</a>.</div>
-              <div class="stack-line"><strong>Civilian:</strong> Flood, crop and water-asset monitoring through cloud. <strong>Defence:</strong> All-weather maritime and ISR imaging.</div>
+              <div class="stack-line"><strong>Pain point:</strong> Every sensor distorts the truth: SAR speckle, tropospheric moisture, cloud blackout, PSF blur, sub-pixel misregistration, and RF jamming.</div>
+              <div class="stack-line"><strong>Method:</strong> HTTP-range HDF5 streaming (<strong>2,307&times;</strong> egress cut), 2D FFT co-registration (56&nbsp;m RPC fix), InSAR + <code>INSAT-3DR</code> IWV denoising, <code>CartoDEM</code> terrain LOS &amp; GNSS integrity &mdash; <a class="text-link" href="projects/shvaas/">SHVAAS</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>, <a class="text-link" href="projects/netra/">NETRA</a>, <a class="text-link" href="projects/disha/">DISHA</a>.</div>
+              <div class="stack-line"><strong>Civilian:</strong> Ground-subsidence, water-asset, and air-quality sensing through cloud. <strong>Defence:</strong> All-weather SAR, terrain-masked radar siting, and spoofing-resistant PNT.</div>
             </div>
           </div>
           <div class="stack-row">
             <div class="stack-label">2 &middot; Estimate</div>
             <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Targets are faint and sparse, and buried in clutter.</div>
-              <div class="stack-line"><strong>Method:</strong> Detection (YOLOv8n), SAR&ndash;optical fusion, spectral unmixing, flux-conserving inversion, Kalman filtering &mdash; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>, <a class="text-link" href="projects/kinetic/">KINETIC</a>.</div>
-              <div class="stack-line"><strong>Civilian:</strong> Water-body audits, oil-slick detection, urban asset mapping. <strong>Defence:</strong> Dark-vessel detection and target cueing.</div>
+              <div class="stack-line"><strong>Pain point:</strong> Targets and signals are faint, sparse, sub-pixel, and buried in clutter or canopy shadow.</div>
+              <div class="stack-line"><strong>Method:</strong> Dual-pol CNN + CA-CFAR, Joseph-form Kalman/RTS, hyperspectral ACE/CEM unmixing, flux-conserving U-Net cascades, and EO-safe YOLOv8n &mdash; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a>, <a class="text-link" href="projects/varna/">VARNA</a>, <a class="text-link" href="projects/lumen/">LUMEN</a>, <a class="text-link" href="projects/trinetra/">TRINETRA</a>.</div>
+              <div class="stack-line"><strong>Civilian:</strong> Subsidence, street-lighting, pond, and plume-attribution audits. <strong>Defence:</strong> Dark-vessel detection, counter-camouflage ISR, and <code>NavIC</code>/TERCOM tracking.</div>
             </div>
           </div>
           <div class="stack-row">
             <div class="stack-label">3 &middot; Trust</div>
             <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Models that look good on leaky splits fail in the field.</div>
-              <div class="stack-line"><strong>Method:</strong> Spatially blocked and walk-forward validation, honest baselines, calibrated uncertainty (3.5% ECE) &mdash; <a class="text-link" href="projects/drishti/">DRISHTI</a>, <a class="text-link" href="projects/pravaah/">PRAVAAH</a>.</div>
-              <div class="stack-line"><strong>Civilian:</strong> Auditable evidence for planners and regulators. <strong>Defence:</strong> A confidence score an operator can act on.</div>
+              <div class="stack-line"><strong>Pain point:</strong> Models that look good on leaky splits, unlabelled maps, or clean-weather demos fail in the field.</div>
+              <div class="stack-line"><strong>Method:</strong> Spatial macro-block splits, 95% tile-cluster bootstrap CIs, BH/FDR alerting, split conformal UQ (~91% coverage), spectral label-noise audits, and non-circular blackspot permutation tests &mdash; <a class="text-link" href="projects/shvaas/">SHVAAS</a>, <a class="text-link" href="projects/trinetra/">TRINETRA</a>, <a class="text-link" href="projects/vistar/">VISTAR</a>, <a class="text-link" href="projects/lumen/">LUMEN</a>.</div>
+              <div class="stack-line"><strong>Civilian:</strong> Auditable SLAs and field-ready GIS work orders for agencies. <strong>Defence:</strong> Blind cross-scene validation (<code>xView3-SAR</code> / <code>SSDD</code>) and calibrated false-alarm budgets.</div>
             </div>
           </div>
           <div class="stack-row">
             <div class="stack-label">4 &middot; Decide at the edge</div>
             <div class="stack-items">
-              <div class="stack-line"><strong>Pain point:</strong> Decisions have deadlines and hardware has limits.</div>
-              <div class="stack-line"><strong>Method:</strong> INT8 ONNX, C++17 engines, A* risk routing at 31 FPS on CPU &mdash; <a class="text-link" href="projects/drishti/">DRISHTI</a>, <a class="text-link" href="projects/cell-pinn/">CELL-PINN</a>.</div>
-              <div class="stack-line"><strong>Civilian:</strong> Field-deployable analytics. <strong>Defence:</strong> Low-power inference on drones, rovers and ground vehicles.</div>
+              <div class="stack-line"><strong>Pain point:</strong> Decisions have millisecond deadlines, contested downlinks, and strict CPU/memory budgets.</div>
+              <div class="stack-line"><strong>Method:</strong> Native C++17 / <code>pybind11</code> kernels (<strong>34&ndash;149&times;</strong> InSAR, <strong>22.8&times;</strong> viewshed, <strong>89.7&times;</strong> CFAR), drift-gated ONNX FP32/INT8 + FastAPI/Docker, SAR&rarr;<code>LISS-4</code> tip-and-cue (<strong>91%</strong> bandwidth saved), and STAC 1.0.0 contracts &mdash; <a class="text-link" href="projects/shvaas/">SHVAAS</a>, <a class="text-link" href="projects/netra/">NETRA</a>, <a class="text-link" href="projects/disha/">DISHA</a>, <a class="text-link" href="projects/trinetra/">TRINETRA</a>.</div>
+              <div class="stack-line"><strong>Civilian:</strong> Fast CPU city/district sweeps (<code>556&ndash;3,559&nbsp;km&sup2;/s</code>) &amp; QField exports. <strong>Defence:</strong> Contested-bandwidth ISR, automated tasking cues, and GNSS-denied onboard navigation.</div>
             </div>
           </div>
           <div class="stack-row">
