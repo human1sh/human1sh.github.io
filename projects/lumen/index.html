@@ -362,16 +362,16 @@ const PROJECT = {
       ['PyTorch FP32 (927 KB)', 48.11, '#7dd3fc', '48.11 ms'],
       ['ONNX FP32 (1.58× faster)', 30.38, '#4ade80', '30.38 ms']
     ], n: '32.9 tiles/s = 1,242.6 km²/s (0.18 s for ~227 km² city). Dynamic INT8 (48.98 ms, 10.63 MAD) excluded.' },
-    { t: '7. Blackspot vs Control 2025 24 m Radiance', k: 'bar', rows: [
+    { t: '5. Blackspot vs Control 2025 24 m Radiance', k: 'bar', rows: [
       ['Well-Lit Controls (n=9, med)', 966.9, '#7dd3fc', '967'],
       ['Police Blackspots (n=10, med)', 661.6, '#f87171', '662 (−31.6%)']
     ], n: 'Non-circular test: Cliff’s δ = −0.689, Mann–Whitney p = 0.0064, 20k perm p = 0.0097; 4/10 vs 0/9 darkening (2018–25).' },
-    { t: '5. Street Criticality Segments (33,873 total)', k: 'stack', total: 33873, rows: [
+    { t: '6. Street Criticality Segments (33,873 total)', k: 'stack', total: 33873, rows: [
       ['Critical', 912, '#f87171'],
       ['High', 5843, '#fbbf24'],
       ['Standard', 27118, '#7dd3fc']
     ], n: 'NetworkX betweenness + junctions exported to QField mobile GIS.' },
-    { t: '6. Stage 2 Block Flux Error (4.8 m)', k: 'big', val: '0.000013%', sub: 'Exact 5×5 radiance conservation · 39.13× road/non-emit contrast', n: '134,223 canopy-occluded road pixels protected from false suppression.' }
+    { t: '7. Stage 2 Block Flux Error (4.8 m)', k: 'big', val: '0.000013%', sub: 'Exact 5×5 radiance conservation · 39.13× road/non-emit contrast', n: '134,223 canopy-occluded road pixels protected from false suppression.' }
   ],
   hire: [
     ['Radiometric physics', '0.151% zero-shot Stage 1 flux error and 0.000013% Stage 2 block conservation.'],
