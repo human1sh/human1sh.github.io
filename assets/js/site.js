@@ -868,18 +868,6 @@
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
-  window.addEventListener("click", function (ev) {
-    if (reduced || document.documentElement.getAttribute("data-theme") === "light") return;
-    if (ev.target && ev.target.closest && ev.target.closest("a, button, input, select, textarea, summary, canvas")) return;
-    var hue = 36 + Math.random() * 175;
-    stars.push({
-      x: ev.clientX - cx,
-      y: ev.clientY - cy,
-      z: Math.max(240, w * 0.45),
-      user: true,
-      color: "hsl(" + Math.round(hue) + ", 90%, 72%)"
-    });
-  });
   drawFrame();
   if (!reduced) requestAnimationFrame(loop);
 })();

@@ -4213,3 +4213,68 @@ body.no-top-bar #contact .home-heading h2 {
 .focus-item {
   padding: 0.9rem 0;
 }
+
+/* --- Single-line section subtitles + 2x3 domain Capabilities & Stack (~70% viewport) --- */
+@media (min-width: 1024px) {
+  .home-heading {
+    flex-wrap: nowrap;
+  }
+
+  .home-heading h2 {
+    white-space: nowrap;
+  }
+
+  .home-heading p {
+    white-space: nowrap;
+    font-size: 16.5px;
+    text-align: right;
+  }
+}
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  min-height: 54vh;
+  align-content: stretch;
+}
+
+.cap-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.45rem 1.5rem;
+}
+
+.cap-libs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.cap-libs span {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--primary-hi);
+  background: var(--primary-soft);
+  border: 1px solid rgba(208, 143, 57, 0.25);
+  border-radius: 6px;
+  padding: 0.2rem 0.52rem;
+}
+
+@media (max-width: 1023px) {
+  .cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .cap-grid {
+    grid-template-columns: 1fr;
+  }
+}
