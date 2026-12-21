@@ -4322,3 +4322,48 @@ body.no-top-bar #contact .home-heading h2 {
 #publications .citations li:first-child::before {
   top: 3px;
 }
+
+/* --- Main-section Focus & Interest list (matching Appointments & Education rhythm) --- */
+.focus-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.36fr) minmax(0, 1fr);
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.focus-row:first-child {
+  padding-top: 0;
+}
+
+.focus-row:last-child {
+  border-bottom: 0;
+}
+
+.focus-row h3 {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.focus-row p {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .focus-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

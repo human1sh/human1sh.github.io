@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}var r=document.documentElement;r.setAttribute("data-theme","dark");if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){r.classList.add("is-intro-typing","is-intro-pre");}})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261221e" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261221f" />
   <script defer src="assets/js/site.js?v=20261221d"></script>
   <script defer src="assets/js/projects.js?v=20261219b"></script>
   <script type="application/ld+json">
@@ -481,35 +481,32 @@
       </ul>
     </section>
 
-    <!-- Focus & Interest (Asymmetric two-column split) -->
+    <!-- Focus & Interest (main section matching Appointments & Education; zero overlap with Capabilities & Stack) -->
     <section class="home-section wrap" id="focus" aria-labelledby="focus-heading">
-      <div class="focus-split">
-        <div class="focus-summary">
-          <span class="flanked-kicker">Focus &amp; Interest</span>
-          <h2 id="focus-heading">Where light, physics &amp; decisions meet</h2>
-          <p>My work sits at the boundary between inverse physics and operational software: extracting meaning from faint, distorted, or contested imagery and proving every gain outside the training scene.</p>
+      <div class="home-heading">
+        <h2 id="focus-heading">Focus &amp; Interest</h2>
+        <p>The questions behind my work&mdash;observing the sky, then the Earth from the sky.</p>
+      </div>
+      <div class="focus-rows">
+        <div class="focus-row">
+          <h3>What Color Actually Remembers</h3>
+          <p>I have always wondered what each color in an image means and why it exists. Spectral signatures record physical history&mdash;from ancient stellar populations and dust in galaxies to coatings, moisture, and heat on Earth.</p>
         </div>
-        <div class="focus-list">
-          <div class="focus-item">
-            <h3>All-Weather Spaceborne SAR &amp; Maritime ISR</h3>
-            <p>Fusing C-band synthetic aperture radar (<code>EOS-04</code>, <code>Sentinel-1</code>) with ocean-color spectroscopy and live AIS event streams to spot dark vessels, offshore rigs, and spoofing anomalies through monsoon cloud cover.</p>
-          </div>
-          <div class="focus-item">
-            <h3>Hyperspectral Counter-Camouflage &amp; Sub-Pixel Physics</h3>
-            <p>Separating man-made coatings and water chemistry from natural clutter using narrowband reflectance curves, illumination-invariant matched filters (<code>Norm-ACE</code>, <code>CEM</code>, <code>OSP</code>), and bandwidth-constrained downlink selection.</p>
-          </div>
-          <div class="focus-item">
-            <h3>Honest Calibration &amp; Out-of-Distribution Auditing</h3>
-            <p>Replacing leaky random splits and headline-only accuracy with spatial macro-block holdouts, blind cross-scene tests (<code>xView3-SAR</code>, <code>SSDD</code>, <code>ABU</code>, <code>HYDICE</code>), extreme-value CFAR drift control, and explicit failure boundaries.</p>
-          </div>
-          <div class="focus-item">
-            <h3>Deterministic C++17 &amp; Contested-Link Edge Pipelines</h3>
-            <p>Translating research prototypes into GIL-free C++17 / <code>pybind11</code> kernels and drift-gated <code>ONNX Runtime</code> FP32/INT8 binaries that hit millisecond budgets on plain CPUs&mdash;paired with SAR-to-optical tip-and-cue tasking to cut downlink volume.</p>
-          </div>
-          <div class="focus-item">
-            <h3>Observational Astrophysics &amp; Multi-Band Image Deconvolution</h3>
-            <p>Understanding how stars, dust, and mergers paint galaxies across UV, optical, and sub-millimeter bands&mdash;modeling telescope point-spread functions and conserving total photon flux during super-resolution.</p>
-          </div>
+        <div class="focus-row">
+          <h3>Seeing Through Distortion &amp; Noise</h3>
+          <p>Real measurements are never clean: light passes through atmosphere, cloud, optics, and shadow before reaching a sensor. I am drawn to inverse problems that model those distortions rather than wishing them away.</p>
+        </div>
+        <div class="focus-row">
+          <h3>Knowing When a Model Doesn&rsquo;t Know</h3>
+          <p>High-stakes decisions demand epistemic honesty. I care deeply about when an algorithm leaves its reliable regime, how false alarms behave in unfamiliar terrain, and how to state failure boundaries plainly.</p>
+        </div>
+        <div class="focus-row">
+          <h3>Autonomous Spaceborne Systems</h3>
+          <p>Satellites operate under scarce bandwidth, intermittent links, and strict power envelopes. I am interested in turning passive orbital cameras into compact, trustworthy decision-makers on board.</p>
+        </div>
+        <div class="focus-row">
+          <h3>From Scientific Curiosity to Field Utility</h3>
+          <p>Good research turns vague real-world problems into crisp, testable questions whose answers hold up outside the lab&mdash;whether serving public urban planning, disaster response, or sovereign defence.</p>
         </div>
       </div>
     </section>
