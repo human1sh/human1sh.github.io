@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHVAAS: Physics-Informed NISAR InSAR &amp; Dual-Use CCD · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="Live 2025–2026 NASA–ISRO NISAR L-band InSAR subsidence, Himalayan slope instability, BH/FDR Coherence Change Detection, C++17 engine (30.4×), and ISRO LISS-4 tip-and-cue (94.3% savings).">
+<meta name="description" content="Live 2025–2026 NASA–ISRO NISAR L-band InSAR subsidence, MOSDAC INSAT-3DR IWV, C++17 engine (36.9× / 3,559 km²/s), 2,307× egress reduction, and 3/3 ISRO LISS-4 tip-and-cue (91.0% mean savings).">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -292,7 +292,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="hero-brief" aria-label="Mission briefing">
       <div><span>Sensor / Stack</span><strong>NASA&ndash;ISRO NISAR L-band GUNW + CartoDEM 30&nbsp;m + LISS-4 (5.8&nbsp;m)</strong></div>
       <div><span>Live AOIs</span><strong>Joshimath &middot; Delhi-NCR &middot; Langtang/Rasuwa (&lt;25&nbsp;MB local)</strong></div>
-      <div><span>Edge Runtime</span><strong>C++17 Joseph-Kalman (30.4&times;) &middot; ONNX FP32 (0.0001% drift)</strong></div>
+      <div><span>Edge Runtime</span><strong>C++17 Joseph-Kalman (36.9&times;–149.3&times;, 3,559&nbsp;km&sup2;/s) &middot; ONNX FP32</strong></div>
     </div>
     <p class="hero-origin">13 pytest + C++17 ctest verified &middot; Zero-swath-download HTTP Range streaming</p>
     <div class="hero-controls">
@@ -387,7 +387,7 @@ const PROJECT = {
     [-29.7, 1, '%', 'OOD RMS vs MintPy', 'Langtang 11.96 vs 17.01 mm ↗', '#sent-2'],
     [36.9, 1, '×', 'C++17 Kalman speedup', '194.7 ms vs 7,179 ms · 0.0 diff ↗', '#sent-6'],
     [90.7, 1, '%', '90% velocity coverage', '0 PSD failures · 0.0% null FDR ↗', '#sent-4'],
-    [94.3, 1, '%', 'LISS-4 cue savings', 'Joshimath ΔNDVI p10 = −0.223 ↗', '#sent-7'],
+    [91.0, 1, '%', 'mean LISS-4 cue savings', '2,538 km² saved · 3/3 AOIs ↗', '#sent-7'],
     [25, 0, ' MB', 'Total local footprint', 'vs 55+ GB raw NISAR swaths ↗', '#sent-0']
   ],
   chapters: [
@@ -451,10 +451,10 @@ const PROJECT = {
       ],
       jargon: ['Coherence Change Detection', 'Comparing radar texture correlation before and after an event reveals subtle surface disturbance day or night through cloud cover.'],
       team: 'Pairs civil disaster monitoring with dual-use defence surface-disturbance detection.' },
-    { m: 'cpp', stage: 'C++17 + ONNX', stagetech: '30.4× Speedup',
+    { m: 'cpp', stage: 'C++17 + ONNX', stagetech: '3,559 km²/s E2E',
       h: 'Bit-exact C++17 & ONNX Runtime',
       plain: 'Running a Kalman smoother over 94,000 pixels takes seconds in Python. Rewriting the core in C++17 with ONNX Runtime finishes in ~0.2 seconds with zero mathematical difference.',
-      tech: 'Native shvaas_infer C++17 engine hits 30.4× speedup on Joshimath (210.6 ms vs 6,401 ms) and Delhi-NCR (307.7 ms vs 9,359 ms), 24.7× on Langtang (313.0 ms), 0.0 max abs velocity diff, 0 PSD failures, and selects ONNX FP32 (36.6 KB, 0.0001%–0.0004% drift) after holding back INT8 (1.65%–2.30% drift, >1.0% guardrail).',
+      tech: 'Native shvaas_infer C++17 engine hits 36.9× on Joshimath (194.7 ms vs 7,179 ms), 34.2× on Delhi-NCR (222.2 ms vs 7,603 ms), and 149.3× on Langtang (195.0 ms vs 29,117 ms) — mean 3,558.9 km²/s E2E (281.6 ms / 1,000 km²), 0.0 diff, 0 PSD failures, 2,307× egress reduction (55.2 GB → 24.5 MB), and ONNX FP32 (0.00007%–0.00038% drift).',
       points: [
         ['Bit-exact parity', 'vel_max_abs_diff_m_yr = 0.0 and exact BH/FDR alert match verified via ctest.'],
         ['Tiny ONNX model', 'FP32 (36.6 KB, 59–79 ms) selected over INT8 (27.7 KB, 1.65%–2.30% drift rejected).']
@@ -490,7 +490,7 @@ const PROJECT = {
     ], n: 'Held-out 4×4 bedrock macro-blocks · Langtang: 17.0 → 12.6 mm (−26.1%).' },
     { t: '2. C++17 Kalman + RTS Speedup (Joshimath)', k: 'bar', rows: [
       ['Python Joseph-Kalman', 6401, '#f87171', '6,401 ms'],
-      ['C++17 shvaas_infer (30.4×)', 210.6, '#4ade80', '210.6 ms']
+      ['C++17 shvaas_infer (36.9×)', 194.7, '#4ade80', '194.7 ms']
     ], n: '0 PSD failures · 0.0 m/yr max abs diff vs Python · ONNX FP32 59.2 ms.' },
     { t: '3. Dual-Use CCD Disturbance Fraction (%)', k: 'bar', rows: [
       ['Delhi-NCR (Urban)', 6.2, '#7dd3fc', '6.2%'],
@@ -511,7 +511,7 @@ const PROJECT = {
   hire: [
     ['Live NISAR fluency', 'Streams 2025–2026 NASA–ISRO L-band GUNW HDF5s over HTTP Range in under 25 MB with CartoDEM 30 m & LISS-4.'],
     ['Physics + UQ rigor', 'Cuts Himalayan OOD RMS 26–29% vs MintPy with 90.7% empirical coverage, 0 PSD failures, and 0.0% null FDR.'],
-    ['Bit-exact C++17 core', 'Delivers 24.7–30.4× CPU speedup with 0.0 velocity diff and 0.0001%–0.0004% ONNX FP32 drift.'],
+    ['Bit-exact C++17 core', 'Delivers 34.2–149.3× CPU speedup (3,559 km²/s E2E, 281.6 ms/1,000 km²), 2,307× egress cut, and 0.0 diff.'],
     ['Dual-use tasking', 'Turns BH/FDR radar anomalies into 87–94% optical bandwidth savings via sovereign ISRO LISS-4 cues.']
   ],
   ask: 'Need InSAR deformation, CCD, or C++17 EO pipelines?',
@@ -523,9 +523,9 @@ const PROJECT = {
 };
 
 const AOIS = [
-  { id: 'joshimath', name: 'Joshimath (UK)', area: '911.2 km²', rms: '14.5 mm (−29.0%)', ccd: '10.7% (6,661 px)', save: '94.3%', cfar: '30.4×', note: 'Live LISS-4 verified: ΔNDVI p10 = −0.223' },
-  { id: 'delhi', name: 'Delhi-NCR', area: '944.0 km²', rms: '30.3 mm (−2.0%)', ccd: '6.2% (5,289 px)', save: '91.6%', cfar: '30.4×', note: '2 tear epochs auto-dropped · LISS-4 manifest ready' },
-  { id: 'langtang', name: 'Langtang/Rasuwa', area: '934.7 km²', rms: '12.6 mm (−26.1%)', ccd: '23.0% (15,785 px)', save: '87.1%', cfar: '24.7×', note: 'Aug 26 collapse scar · 10 live LISS-4 scenes' }
+  { id: 'joshimath', name: 'Joshimath (UK)', area: '911.2 km²', rms: '12.61 mm (−30.3%)', ccd: '10.7% (6,661 px)', save: '94.3%', cfar: '36.9×', note: 'Live LISS-4 verified: ΔNDVI p10 = −0.223' },
+  { id: 'delhi', name: 'Delhi-NCR', area: '944.0 km²', rms: '26.38 mm (−11.2%)', ccd: '6.2% (5,289 px)', save: '91.6%', cfar: '34.2×', note: 'Live LISS-4 verified: ΔNDVI p10 = −0.016 (2 tear epochs dropped)' },
+  { id: 'langtang', name: 'Langtang/Rasuwa', area: '934.7 km²', rms: '11.96 mm (−29.7%)', ccd: '23.0% (15,785 px)', save: '87.1%', cfar: '149.3×', note: 'Optical cloud/mask blackout · SAR CCD captures 23.0% scar' }
 ];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -676,17 +676,17 @@ function drawStage() {
       bars.forEach((b, i) => b.setAttribute('opacity', i === k ? '1' : '0.68'));
     });
   } else if (m === 'cpp') {
-    drawHud('7 · C++17 & ONNX ENGINE', 'Python: 6,401 ms', 'C++17: 210.6 ms (30.4×)', 'FP32 drift: 0.0001%', '#4ade80');
+    drawHud('7 · C++17 & ONNX ENGINE', 'Python: 7,179 ms', 'C++17: 194.7 ms (36.9×)', 'E2E: 3,570 km²/s', '#4ade80');
     svg.appendChild(mk('rect', { x: 55, y: 168, width: 490, height: 150, rx: 10, fill: 'rgba(74,222,128,0.06)', stroke: '#4ade80', 'stroke-width': 1.5 }));
     svg.appendChild(mk('text', { x: 75, y: 198, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'JOSHIMATH JOSEPH-KALMAN RACE (91,123 PIXELS)';
-    svg.appendChild(mk('text', { x: 75, y: 232, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Python: 6,401 ms';
+    svg.appendChild(mk('text', { x: 75, y: 232, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Python: 7,179 ms';
     const pyBar = mk('rect', { x: 220, y: 218, width: 0, height: 20, rx: 4, fill: '#f87171' });
     svg.append(pyBar);
-    svg.appendChild(mk('text', { x: 75, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'C++17:    210.6 ms';
+    svg.appendChild(mk('text', { x: 75, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'C++17:    194.7 ms';
     const cppBar = mk('rect', { x: 220, y: 260, width: 12, height: 20, rx: 4, fill: '#4ade80' });
     svg.append(cppBar);
-    svg.appendChild(mk('text', { x: 242, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = '30.4× faster (0.0 diff)';
-    svg.appendChild(mk('text', { x: 300, y: 392, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'ONNX FP32: 59.2 ms (Joshimath) · 0.0001%–0.0004% drift';
+    svg.appendChild(mk('text', { x: 242, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = '36.9× faster (0.0 diff)';
+    svg.appendChild(mk('text', { x: 300, y: 392, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'ONNX FP32: 59–61 ms · 2,307× egress cut (55.2 GB → 24.5 MB)';
     svg.appendChild(mk('text', { x: 300, y: 422, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'ctest shvaas_cpp_self_test: 1/1 PASSED · 0 PSD failures';
     startAnim(t => {
       const p = (t * 0.28) % 1;
