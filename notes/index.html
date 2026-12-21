@@ -11,22 +11,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}var r=document.documentElement;r.setAttribute("data-theme","dark");var t=new URLSearchParams(window.location.search).get("track");if(t&&t!=="all"){r.classList.add("is-track-filtered");}})();</script>
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261221l" />
+  <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}var r=document.documentElement;r.setAttribute("data-theme","dark");var t=new URLSearchParams(window.location.search).get("track");if(t&&t!=="all"){r.classList.add("is-track-filtered");r.setAttribute("data-track",t);}})();</script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261221m" />
   <style>
     html.is-track-filtered .project-page-head,
     html.is-track-filtered .filter-bar { display: none !important; }
+    html[data-track="series1"] .note-card:not([data-cats*="series1"]),
+    html[data-track="series2"] .note-card:not([data-cats*="series2"]),
+    html[data-track="series3"] .note-card:not([data-cats*="series3"]),
+    html[data-track="series4"] .note-card:not([data-cats*="series4"]) { display: none !important; }
   </style>
-  <script defer src="../assets/js/site.js?v=20261221l"></script>
+  <script defer src="../assets/js/site.js?v=20261221m"></script>
   <script>
     (function () {
       var r = document.documentElement;
       function syncTrack(track) {
         if (track && track !== "all") {
           r.classList.add("is-track-filtered");
+          r.setAttribute("data-track", track);
           try { sessionStorage.setItem("hb-notes-track", track); } catch (e) {}
         } else {
           r.classList.remove("is-track-filtered");
+          r.removeAttribute("data-track");
           try { sessionStorage.removeItem("hb-notes-track"); } catch (e) {}
         }
       }
@@ -42,6 +48,7 @@
             u.searchParams.set("track", saved);
             window.history.replaceState(null, "", u.pathname + u.search + u.hash);
             r.classList.add("is-track-filtered");
+            r.setAttribute("data-track", saved);
           }
         } catch (e) {}
       }
