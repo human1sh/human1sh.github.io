@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRINETRA: Space-to-Ground EO &amp; Air-Quality PINN · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="4.68M hourly CPCB rows, real NASA FIRMS Thermal IR fires, ERA5 PBLH, and sovereign ISRO INSAT-3DR + Bhoonidhi stacks fused inside a physics-regularized atmospheric dispersion PINN deployed as 29.47 KB ONNX INT8.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;
+  --card:rgba(13,13,19,.88);
+  --ink:#f4f2ec;
+  --mute:#b2b0ba;
+  --line:rgba(255,255,255,.14);
+  --water:#7dd3fc;
+  --act:#4ade80;
+  --par:#fbbf24;
+  --dry:#f87171;
+  --box:#f59e0b;
+  --stage:rgba(13,13,19,.86);
+  --serif:"STIX Two Text",Georgia,serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,11,14,.50) 0%,rgba(11,11,14,.68) 45%,rgba(11,11,14,.78) 100%),
+    url('../../images/projects/covers/cover-trinetra.jpg') center/cover no-repeat;
+  filter:brightness(1.06) saturate(1.1);
+}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
+h3{font-size:1.18rem}
+p{margin:.5em 0;max-width:62ch}
+a{color:var(--box);text-decoration:none}
+code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;border-radius:4px;font-size:.86em;color:var(--ink)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--water),var(--box));z-index:40}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(11,11,14,.84);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:11.5px;padding:5px 13px;border-radius:999px}
+.topnav a.back{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.topnav a.back:hover{border-color:var(--box);color:var(--box)}
+.topnav a.gh{background:var(--box);color:#0b0b0e;font-weight:600}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--box);border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.08);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;text-align:center}
+header.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%)}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(10px);transition:opacity 1050ms cubic-bezier(.22,1,.36,1),transform 1050ms cubic-bezier(.22,1,.36,1)}
+header.hero .wrap.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){header.hero .wrap{opacity:1;transform:none;transition:none}}
+header.hero h1{font-size:clamp(3.3rem,7.4vw,5.6rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#fcd34d;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.lead{font-size:1.15rem;color:rgba(244,242,236,.95);line-height:1.56;max-width:66ch;margin:0 auto;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero-brief{width:min(920px,100%);margin:26px auto 0;padding:16px 20px;border-radius:10px;background:rgba(11,11,14,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;text-align:left}
+.hero-brief div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
+.hero-brief div strong{display:block;font-size:.96rem;font-weight:600;color:var(--ink);line-height:1.35}
+.hero-origin{margin:15px auto 0;font-family:var(--mono);font-size:.82rem;color:rgba(244,242,236,.85)}
+.hero-scroll{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:.76rem;color:var(--mute);text-decoration:none}
+@media(max-width:720px){.hero-brief{grid-template-columns:1fr;text-align:center}}
+.hero-controls{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
+.tog{font-size:.94rem;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.tog button{padding:.42rem 1.05rem;font-size:.92rem;margin:0}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.9rem;border:1px solid var(--line);color:var(--ink)}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+button,.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:999px;padding:.32rem .95rem;margin:.15rem .25rem .15rem 0}
+button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+
+main#story{position:relative;max-width:1180px;margin:0 auto;padding:0 22px 110px}
+.story-shell{position:relative}
+.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.sentinels{position:relative;z-index:1;margin-top:calc(-100vh + 80px);pointer-events:none}
+.sentinel{height:68vh;scroll-margin-top:72px}
+.sentinel:last-child{height:100vh}
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.pipe-strip{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.pipe-pill{font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.02);white-space:nowrap;margin:0;cursor:pointer}
+.pipe-pill.on{border-color:var(--box);color:#0b0b0e;background:var(--box);font-weight:600}
+.stage svg{width:100%;height:100%;flex:1;min-height:0;display:block}
+#ro{font-family:var(--mono);font-size:.8rem;color:var(--mute);padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.deck{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.deck-body{flex:1;min-height:0;overflow-y:auto;padding:1.05rem 1.45rem;scrollbar-width:thin;display:flex;flex-direction:column}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.58rem 1.45rem;border-top:1px solid var(--line);background:rgba(13,13,19,.95);height:60px;flex:0 0 60px}
+.deck-nav button{margin:0;padding:.34rem 1.02rem;font-family:var(--mono);font-size:.82rem}
+.deck-nav button:disabled{opacity:.35;cursor:not-allowed}
+.deck-pos{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.step{display:none;flex-direction:column;min-height:100%;animation:stepIn .35s ease}
+.step.on{display:flex}
+@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step small{font-family:var(--mono);font-size:.76rem;color:var(--box);letter-spacing:.08em;text-transform:uppercase}
+.stage-chip{display:inline-block;align-self:flex-start;margin:.28rem 0 0;font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid rgba(125,211,252,.35);color:var(--water);background:rgba(125,211,252,.07)}
+.step h2{margin:.28rem 0 .45rem;font-size:clamp(1.48rem,2.3vw,1.88rem)}
+.step p{color:rgba(244,242,236,.92);line-height:1.5;font-size:.98rem;margin:.35rem 0}
+.step p.te{display:none}
+body.tech .step p.pl{display:none}
+body.tech .step p.te{display:block}
+.ch-points{list-style:none;margin:.55rem 0;padding:0;display:grid;gap:.38rem}
+.ch-points li{font-size:.9rem;line-height:1.38;color:rgba(244,242,236,.88);padding-left:.85rem;border-left:2px solid rgba(245,158,11,.45)}
+.jargon{margin:.55rem 0;padding:.5rem .8rem;border-radius:8px;border-left:3px solid var(--water);background:rgba(125,211,252,.07);font-size:.85rem}
+.jargon b{color:var(--water);font-family:var(--mono);font-size:.76rem;text-transform:uppercase;display:block;margin-bottom:2px}
+.team{margin-top:auto;padding-top:.55rem;border-top:1px dashed var(--line);font-size:.84rem;color:var(--mute)}
+.team b{color:var(--box);font-family:var(--mono);font-size:.74rem;text-transform:uppercase;margin-right:6px}
+.snap-row{display:flex;align-items:center;gap:12px;margin:.55rem 0 .35rem;flex-wrap:wrap}
+.snap-row label{flex:1 1 210px;font-family:var(--mono);font-size:.84rem;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--box);margin-top:.2rem;cursor:pointer}
+#chips{margin-top:.45rem;display:flex;flex-wrap:wrap;gap:5px 6px}
+.chip{font-family:var(--mono);font-size:.78rem;padding:.24rem .68rem;margin:0}
+#drawer{margin-top:.4rem;font-size:.86rem;color:var(--mute)}
+#drawer b{color:var(--ink)}
+
+section.block{padding:24px 22px 28px;min-height:calc(100vh - 64px);scroll-margin-top:64px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.10);position:relative;max-width:1180px;margin:0 auto}
+#gallery-s{padding-bottom:84px}
+.sec-foot{position:absolute;right:calc(22px + 1.65rem);bottom:24px;margin:0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:.65rem}
+.sec-head h2{font-size:clamp(1.6rem,2.6vw,2.15rem);margin:0}
+.sec-nav{display:inline-flex;flex-wrap:wrap;gap:8px}
+.sec-btn{display:inline-flex;align-items:center;gap:6px;padding:.38rem 1rem;border-radius:999px;font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);background:rgba(11,11,14,.72);color:var(--ink)}
+.sec-btn.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1.25rem;margin-top:.35rem}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.95rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between}
+figcaption{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-bottom:.55rem}
+figure svg{width:100%;height:auto;max-height:122px;display:block}
+figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:anywhere}
+.bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.in .bar,.in .sk{transform:scaleX(1)}
+.sk{display:flex;height:24px;border-radius:5px;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.lg{display:flex;flex-wrap:wrap;gap:.35rem 1.05rem;font-family:var(--mono);font-size:.8rem;margin-top:.55rem}
+.lg span{display:inline-flex;align-items:center;gap:.35rem}
+.lg i{display:inline-block;width:.68rem;height:.68rem;border-radius:2px}
+.big{font:600 2.3rem var(--serif);color:var(--box);line-height:1.1;margin:.15rem 0}
+.kpi-band{margin-top:1.1rem;padding:1rem 1.35rem;border-radius:10px;background:linear-gradient(155deg,rgba(245,158,11,.14) 0%,rgba(13,13,19,.9) 65%);border:1px solid rgba(245,158,11,.36);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem 1.2rem}
+.kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:6px 8px;margin:-6px -8px}
+.kpi-band .kpi-item b{font:600 clamp(1.5rem,2.3vw,1.95rem) var(--serif);display:block;color:var(--box);line-height:1.06}
+.kpi-band .kpi-item span{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-top:.18rem}
+.kpi-band .kpi-item small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mute);margin-top:.12rem}
+@media(max-width:980px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dual-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:.55rem}
+@media(max-width:760px){.dual-wrap{grid-template-columns:1fr}}
+.dual-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem}
+.dual-box h3{font-size:1.14rem;margin:0 0 .35rem}
+.dual-box ul{margin:.35rem 0 0;padding-left:18px;color:rgba(244,242,236,.88);font-size:.93rem;line-height:1.45}
+.pill-c{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--water);border:1px solid rgba(125,211,252,.45);text-transform:uppercase;margin-left:6px}
+.hire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem 1.1rem;margin-top:.95rem}
+@media(max-width:900px){.hire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hire div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem}
+.hire h3{font-size:1rem;color:var(--box);margin:0 0 .25rem}
+.hire p{font-size:.86rem;color:rgba(244,242,236,.86);margin:0;line-height:1.4}
+.cta-row{margin-top:1.15rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
+.cta-row p{margin:0;font-size:.95rem;max-width:60ch}
+.cta-links{display:flex;flex-wrap:wrap;gap:8px}
+.cta-links a{padding:.44rem 1.05rem;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink)}
+.cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+@media(max-width:900px){.story-pin{position:relative;top:0;height:auto;grid-template-columns:1fr}.sentinels{display:none}.stage{min-height:430px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav class="topnav">
+  <a class="back" href="../../#projects">&larr; Portfolio</a>
+  <span style="font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase">Civil 4/4 &middot; Space-to-Ground SciML</span>
+  <a class="gh" href="https://github.com/human1sh/TRINETRA" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Earth Observation &middot; Physics-Regularized Air-Quality PINN</div>
+    <h1>TRINETRA</h1>
+    <div class="hero-hook">Can satellites watch upwind fires and predict city smoke with physical honesty?</div>
+    <p class="lead">A unified space-to-ground SciML system fusing 4.68M real hourly CPCB records across 83 stations, NASA FIRMS Thermal IR fires, hourly ERA5 PBLH, and sovereign ISRO INSAT-3DR + 5-sensor Bhoonidhi stacks — deployed as a 29.47 KB INT8 ONNX model.</p>
+    <div class="hero-brief">
+      <div><span>Ground &amp; Satellite Scale</span><strong>4.68M CPCB Hrs · 83 Stations · 5 Regimes</strong></div>
+      <div><span>Physics Honesty</span><strong>5.0× ↓ Wind Violations · 0.5062 GRAP-IV F1</strong></div>
+      <div><span>Edge Deployment</span><strong>29.47 KB ONNX INT8 · 0.326 ms · ΔR² +0.0004</strong></div>
+    </div>
+    <p class="hero-origin">Integrates &amp; supersedes standalone PRAVAAH &middot; 2019–2025 real observations · FastAPI + Docker ready.</p>
+    <div class="hero-controls">
+      <div class="tog">Read:
+        <button id="m-plain" class="on" type="button">Plain English</button>
+        <button id="m-tech" type="button">Technical</button>
+      </div>
+      <div class="hero-hooks"><a class="prim" href="#story">Interactive story &darr;</a></div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="stage">
+        <div class="pipe-strip" id="pipe"></div>
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="TRINETRA space-to-ground dispersion visualization"></svg>
+        <div id="ro"><span id="ro-left">4.68M CPCB Hrs · FIRMS + ERA5 + ISRO</span><span id="ro-right">5 Indian Regimes</span></div>
+      </div>
+      <div class="deck">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav">
+          <button id="btn-prev" type="button">&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <button id="btn-next" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+    <div class="sentinels" id="sentinels"></div>
+  </div>
+</main>
+
+<section class="block" id="gallery-s">
+  <div class="sec-head">
+    <h2>The results in figures</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#story">&larr; Story &uarr;</a>
+      <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+    </div>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="kpi-band" id="stats"></div>
+  <div class="sec-nav sec-foot">
+    <a class="sec-btn" href="#story">&larr; Interactive story &uarr;</a>
+    <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+  </div>
+</section>
+
+<section class="block" id="dual-use">
+  <div class="sec-head">
+    <h2>Deployment &amp; what remains open</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#gallery-s">&larr; Figures &uarr;</a>
+      <a class="sec-btn" href="../../#projects">All projects</a>
+    </div>
+  </div>
+  <div class="dual-wrap">
+    <div class="dual-box">
+      <h3>Civil EO &amp; Air-Quality Value <span class="pill-c">Civil</span></h3>
+      <ul>
+        <li><strong>Regional air-quality forecasting:</strong> Gives urban air-quality agencies 24–48 h smoke advection lead time paired with honest 90% conformal error bands.</li>
+        <li><strong>Multi-wavelength sovereign readiness:</strong> Co-registers EOS-04 C-band SAR with optical imagery and normalizes Resourcesat-2 LISS-III across seasons.</li>
+        <li><strong>Featherweight serving:</strong> FastAPI + Docker wraps the <code>29.47 KB</code> ONNX INT8 model at <code>786.1k samples/s</code> on CPU.</li>
+      </ul>
+    </div>
+    <div class="dual-box">
+      <h3>What remains open (honest limits)</h3>
+      <ul>
+        <li><strong>No 3D chemical transport grid:</strong> Algebraic box-model backbone captures advection &amp; boundary-layer dilution, not secondary ozone/nitrate photochemistry.</li>
+        <li><strong>Proxy optical AOD gaps:</strong> Monsoon cloud decks mask optical plume AOD, falling back to synoptic fire lag features and SAR burn-scar proxies.</li>
+        <li><strong>Station density skew:</strong> Receptor corridors have dense CPCB monitors while rural upwind fetch zones rely heavily on satellite Thermal IR.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hire" id="hire"></div>
+  <div class="cta-row">
+    <p id="ask"></p>
+    <div class="cta-links" id="links"></div>
+  </div>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+
+const CLUSTERS = [
+  { name: 'Delhi-NCR', role: 'Receptor · IGP', pm: '96.47 µg/m³', cov: '91.06%', oct: '14.35%', apr: '15.57%', pblh: '453 / 933 m', naaqs: '2.41× NAAQS' },
+  { name: 'Punjab-Source', role: 'Upwind Source', pm: '46.09 µg/m³', cov: '94.00%', oct: '17.44%', apr: '18.36%', pblh: '347 / 800 m', naaqs: '1.15× NAAQS' },
+  { name: 'Central Plateau', role: 'Receptor · Urban', pm: '45.38 µg/m³', cov: '91.56%', oct: '7.41%', apr: '17.22%', pblh: '483 / 989 m', naaqs: '1.13× NAAQS' },
+  { name: 'MP-Source', role: 'Upwind Source', pm: '36.67 µg/m³', cov: '90.99%', oct: '9.54%', apr: '19.91%', pblh: '468 / 1091 m', naaqs: '0.92× NAAQS' },
+  { name: 'Chennai', role: 'Coastal Control', pm: '30.88 µg/m³', cov: '88.93%', oct: '1.14%', apr: '8.08%', pblh: '536 / 650 m', naaqs: '0.77× NAAQS' }
+];
+
+const PROJECT = {
+  chapters: [
+    { m: 'fires', stage: 'Fires', stagetech: '2019–2025 FIRMS', h: 'Space sees smoke days before monitors spike',
+      plain: 'When crop residue burns upwind, city sensors stay calm for hours before choking on smoke. TRINETRA tracks real NASA FIRMS Thermal IR fires across upwind fetch boxes with 24 h and 48 h wind transport lags.',
+      tech: 'Aggregates 2019–2025 MODIS C6.1 Thermal IR (3.9/11 µm) detections over upwind fetch sectors into frp_insat, frp_lag24, frp_lag48, burn_area_sar, aod_plume_ocm3, and fuel_mask_opt — drop-in compatible with INSAT-3DR.',
+      points: [['Ground data', '4.68M hourly CPCB rows · 83 stations'], ['Source-to-receptor', 'Punjab→Delhi 6 h peak r = 0.704'], ['Central corridor', 'MP→Plateau 6 h peak r = 0.418']],
+      jargon: ['Advection lag', 'Wind takes 6 to 48 hours to carry smoke plumes from rural fields to downwind cities.'],
+      team: 'Real multi-year space-to-ground coupling across 5 distinct Indian regimes.' },
+    { m: 'isro', stage: 'ISRO Stack', stagetech: '5-Sensor Fusion', h: 'INSAT-3DR, EOS-04 SAR & LISS-III mosaics',
+      plain: 'TRINETRA pulls sovereign ISRO imagery across four wavelengths — from 3.9 µm fire hotspots on INSAT-3DR to C-band SAR and Resourcesat-2 LISS-III radiometric mosaics — aligning SAR and optical scenes cleanly.',
+      tech: 'src/isro_pipeline.py performs oriented-gradient masked NCC (EOS-04 C-band SAR ↔ Optical) and RadNormUNet normalization for Resourcesat-2/2A (AWiFS, LISS-III, LISS-IV) alongside MOSDAC INSAT-3DR L1C HDF5s.',
+      points: [['INSAT-3DR L1C', 'VIS, SWIR, MIR 3.9 µm, TIR1 10.8 µm'], ['Bhoonidhi 5-sensor', 'LISS-III, EOS-04, NISAR, OCM-3, DEM'], ['Seasonal contrast', 'Nov IGP smog vs Apr Central fires']],
+      jargon: ['Oriented-gradient NCC', 'Matches edge structure instead of raw brightness so radar and optical photos align cleanly.'],
+      team: '20 publication-grade figures generated across sovereign & NASA datasets.' },
+    { m: 'pinn', stage: 'PINN', stagetech: 'Box-Model Backbone', h: 'Baking atmospheric physics into the network',
+      plain: 'A black-box neural network can predict that stronger wind makes smog WORSE — physically nonsense. TRINETRA forces predictions through an algebraic box model where higher wind and taller mixing layers always dilute pollution.',
+      tech: 'Per-cluster backbone enforces C_bg,c, mixing velocity v_0,c, ERA5 boundary-layer dilution (β_pblh = 0.345 / km), strictly non-negative w_sat ≥ 0, and bounded residual exp(1.2·tanh(MLP_res(x))).',
+      points: [['Delhi-NCR basin', 'C_bg = 22.95 µg/m³ · v₀ = 0.96 m/s'], ['Chennai coastal', 'C_bg = 15.34 µg/m³ · v₀ = 1.59–2.23'], ['Boundary layer', 'Learned β_pblh = 0.345 / km']],
+      jargon: ['PINN (Physics-Informed NN)', 'Pairs neural flexibility with hard equations so predictions stay physically valid under shift.'],
+      team: 'Per-cluster parameters automatically discover inland trapping vs coastal ventilation.' },
+    { m: 'mono', stage: 'Audit', stagetech: 'Wind Monotonicity', h: 'Cutting wind-dilution violations by 5.0×',
+      plain: 'Standard neural networks broke wind physics 16.5% of the time on unseen 2025 air. Adding an exact autograd penalty slashed those impossible predictions down to 3.3% — while achieving the best severe-smog GRAP-IV F1.',
+      tech: 'Hybrid log+linear Huber loss plus λ_mono·E[ReLU(∂PM2.5/∂v_wind)²] (λ=5) cuts Temporal 2025 violations from 16.46% (MLP) to 3.32% (5.0× ↓) and Spatial unseen-station violations from 12.38% to 3.77% (3.3× ↓).',
+      points: [['Temporal 2025 (505.7k h)', 'R² 0.6005 (best 0.6133) · F1 0.5062'], ['Spatial OOD (729.2k h)', 'R² 0.6194 (best 0.6265) · F1 0.4769'], ['Violations drop', '16.46% → 3.32% (5.0× lower)']],
+      jargon: ['Autograd penalty', 'Differentiates the network output with respect to wind speed during training to punish rising smog.'],
+      team: 'Evaluated across 3 random seeds on strict temporal 2025 & spatial held-out splits.' },
+    { m: 'lags', stage: 'Weights', stagetech: 'Learned Fire Lags', h: 'Multi-day smoke beats today’s fire count',
+      plain: 'Without being told which satellite lag matters most, the PINN assigned its largest weight to fires from 48 hours ago, then 24 hours ago — ahead of instantaneous hotspots. That matches real atmospheric smoke transport.',
+      tech: 'Learned strictly non-negative w_sat ranking across both splits: frp_lag48 (2.20) > frp_lag24 (2.01) > burn_area_sar (1.81) > fuel_mask_opt (1.53) > frp_insat (1.33) > aod_plume_ocm3 (0.94).',
+      points: [['#1 Weight', 'frp_lag48 = 2.20 (2-day smoke)'], ['#2 Weight', 'frp_lag24 = 2.01 (1-day smoke)'], ['#3 Weight', 'burn_area_sar = 1.81 (cloud-proof)']],
+      jargon: ['Synoptic lag', 'Weather-scale wind transit time carrying smoke plumes across state borders over 1–2 days.'],
+      team: 'Non-negative weights prevent spurious negative fire-to-pollution cancellations.' },
+    { m: 'pblh', stage: 'Boundary', stagetech: 'ERA5 PBLH Lid', h: 'Why winter air traps smoke near the ground',
+      plain: 'In October–November, the atmosphere’s mixing “lid” shrinks to just 347–453 m over northern India — trapping smoke right where people breathe. In April–May it rises past 933–1,091 m, letting heat disperse pollutants higher.',
+      tech: 'Hourly ERA5 Planetary Boundary Layer Height (PBLH) directly modulates algebraic denominator (1 + β_pblh·PBLH_km), explaining why identical fire counts produce dramatically higher ground PM2.5 in autumn than spring.',
+      points: [['Punjab Oct–Nov vs Apr–May', '347 m vs 800 m lid height'], ['Delhi-NCR Oct–Nov vs Apr–May', '453 m vs 933 m lid height'], ['MP-Source Oct–Nov vs Apr–May', '468 m vs 1,091 m lid height']],
+      jargon: ['PBLH (Boundary Layer)', 'The height of the lowest air pocket where surface smoke mixes freely before hitting a temperature lid.'],
+      team: 'Separates emission surges from seasonal atmospheric trapping.' },
+    { m: 'onnx', stage: 'Edge', stagetech: '29.47 KB INT8 ONNX', h: 'Tiny quantized model beats FP32 accuracy',
+      plain: 'Compressing TRINETRA to INT8 shrinks the whole model to just 29.47 KB — smaller than a single JPEG icon — running in 0.326 ms on CPU with slightly BETTER 2025 R² than PyTorch FP32.',
+      tech: 'ONNX Runtime (batch=256, opset=17): PyTorch FP32 40.08 KB (0.389 ms, R² 0.6133) → ONNX FP32 41.61 KB (0.273 ms, 1.43×) → ONNX INT8 29.47 KB (0.326 ms, 786.1k/s, R² 0.6137, ΔR² +0.0004).',
+      points: [['ONNX FP32', '41.61 KB · 0.273 ms · 939.2k/s'], ['ONNX INT8', '29.47 KB · 0.326 ms · 786.1k/s'], ['Quantization guardrail', 'PASS (ΔR² +0.0004, ΔMAE +0.006)']],
+      jargon: ['FastAPI + Docker', 'Production /health and /predict endpoints validate 25 input features per call.'],
+      team: 'Ready for low-cost city air-quality stations and edge gateways.' },
+    { m: 'clusters', stage: 'Explore', stagetech: '5-Cluster Attribution', h: 'Counterfactual burning share by Indian regime', snap: true,
+      plain: 'Switch between all 5 real Indian clusters to compare annual PM2.5, 90% conformal uncertainty coverage, and how much of autumn vs spring pollution traces back to upwind burning — with coastal Chennai as the clean control.',
+      tech: 'Zero-out counterfactual upwind burning attribution with 90% Split Conformal Prediction Intervals across 2025 test hours (target 90% nominal coverage).',
+      points: [['Delhi-NCR Oct–Nov', '14.35% share (+10.48 phys µg/m³)'], ['Central Plateau Apr–May', '17.22% share (+6.34 phys µg/m³)'], ['Chennai control Oct–Nov', '1.14% share (+0.36 µg/m³)']],
+      jargon: ['Split conformal UQ', 'Distribution-free prediction bands guaranteeing ~90% real-world coverage without Gaussian assumptions.'],
+      team: 'Select any cluster chip to inspect its seasonal burning attribution.' },
+    { m: 'windsim', stage: 'Lab', stagetech: 'Dispersion Slider', h: 'Live wind-dilution & boundary-layer simulator', x: true,
+      plain: 'Slide wind speed from calm stagnation to brisk ventilation and watch the algebraic box model dilute PM2.5 smoothly — zero impossible upside-down spikes.',
+      tech: 'Interactive evaluation of the TRINETRA box-model backbone showing strictly monotonic ∂PM2.5/∂v_wind < 0 under calm vs windy regimes at Delhi-NCR vs Chennai baseline parameters.',
+      points: [['Calm (1.0 m/s)', 'Smoke accumulates sharply near floor'], ['Moderate (3.5 m/s)', 'Rapid 1/(v+v₀) dilution drop'], ['Brisk (7.0 m/s)', 'Approaches basin floor C_bg']],
+      jargon: ['Strictly monotonic', 'Every increase in wind speed reduces predicted smoke concentration, eliminating black-box reversals.'],
+      team: 'Interactive equation demo using learned Delhi-NCR & Chennai basin constants.' }
+  ],
+  charts: [
+    { k: 'bar', t: 'Wind-Dilution Violations (Temporal 2025, lower is better)', rows: [['PINN (λ=0)', 18.81, '#f87171', '18.81%'], ['Unconstrained MLP', 16.46, '#fbbf24', '16.46%'], ['HistGBR', 9.03, '#7dd3fc', '9.03%'], ['TRINETRA PINN (λ=5)', 3.32, '#4ade80', '3.32% (5.0× ↓)']], n: '505.7k unseen 2025 hours across 69 CPCB stations (3 seeds).' },
+    { k: 'bar', t: 'Severe-Episode GRAP-IV F1 (Temporal 2025)', rows: [['SpaceGroundBox', 0.101, '#f87171', '0.1010'], ['Unconstrained MLP', 0.3964, '#fbbf24', '0.3964'], ['HistGBR', 0.4773, '#7dd3fc', '0.4773'], ['TRINETRA PINN (λ=5)', 0.5062, '#4ade80', '0.5062 (best)']], n: 'Severity-weighted loss prioritizes hazardous smog spikes.' },
+    { k: 'bar', t: 'Learned Upwind Fire Lag Weights (w_sat ≥ 0)', rows: [['aod_plume_ocm3', 0.94, '#64748b', '0.94'], ['frp_insat (0h)', 1.33, '#7dd3fc', '1.33'], ['burn_area_sar', 1.81, '#fbbf24', '1.81'], ['frp_lag24 (24h)', 2.01, '#f59e0b', '2.01'], ['frp_lag48 (48h)', 2.20, '#4ade80', '2.20 (peak)']], n: 'Multi-day advection lags dominate instantaneous fire counts.' },
+    { k: 'stack', t: '2025 Conformal 90% Coverage Across Clusters', rows: [['Delhi-NCR 91.1%', 91.1, '#f59e0b'], ['Punjab 94.0%', 94.0, '#4ade80'], ['Plateau 91.6%', 91.6, '#7dd3fc'], ['MP 91.0%', 91.0, '#fbbf24'], ['Chennai 88.9%', 88.9, '#a78bfa']], n: 'Nominal target is 90% across all 5 distinct Indian regimes.' },
+    { k: 'big', t: 'ONNX INT8 Edge Model Footprint', val: '29.47 KB', sub: '0.326 ms p50 · 786.1k samples/s · Temporal R² 0.6137 (ΔR² +0.0004).', n: 'Quantization guardrail PASSED vs PyTorch FP32 (40.08 KB, R² 0.6133).' },
+    { k: 'big', t: 'Cross-Region Ground Transport Peak', val: 'r = 0.704', sub: 'Punjab → Delhi-NCR 6 h lag (0h r=0.51 → 6h r=0.704, daily 0.759).', n: 'MP → Central Plateau jumps 0h r=0.30 → 6h peak r=0.418 (daily 0.461).' }
+  ],
+  stats: [
+    [4.68, 2, 'M', 'Hourly CPCB Rows', '83 stations · 2019–2025', '#story'],
+    [0.5062, 4, '', 'Best GRAP-IV F1', 'Temporal 2025 OOD', '#gallery-s'],
+    [5.0, 1, '×', 'Fewer Violations', '16.46% → 3.32%', '#gallery-s'],
+    [29.47, 2, ' KB', 'ONNX INT8 Size', '0.326 ms · 786k/s', '#gallery-s'],
+    [91.1, 1, '%', 'Conformal Cov.', 'Target 90% nominal', '#dual-use']
+  ],
+  hire: [
+    ['SciML / PINNs', 'Hard algebraic box-model backbones + exact autograd monotonicity penalties.'],
+    ['EO Fusion', 'FIRMS Thermal IR + ERA5 PBLH + INSAT-3DR + EOS-04 SAR/optical alignment.'],
+    ['Honest UQ', 'Distribution-free 90% split conformal intervals across 5 unseen regimes.'],
+    ['Edge Serving', '29.47 KB INT8 ONNX wrapped in validated FastAPI + Docker container.']
+  ],
+  ask: 'Integrates and supersedes standalone PRAVAAH. Municipal partner identifiers kept anonymized. Full code, 20 figures, Dockerfile, and FastAPI service available on GitHub.',
+  links: [['View GitHub Repo ↗', 'https://github.com/human1sh/TRINETRA', true], ['← All Projects', '../../#projects', false]]
+};
+
+let cur = 0, clIdx = 0, windV = 2.5;
+let animRaf = 0, animT0 = performance.now(), animUpdate = null;
+const svg = $('#stage-svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btnPrev = $('#btn-prev'), btnNext = $('#btn-next');
+function stopAnim() { if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; } animUpdate = null; }
+function startAnim(fn) {
+  stopAnim(); animUpdate = fn; animT0 = performance.now();
+  const loop = now => { if (animUpdate) animUpdate((now - animT0) * 0.001); if (!RM) animRaf = requestAnimationFrame(loop); };
+  fn(0); if (!RM) animRaf = requestAnimationFrame(loop);
+}
+function drawHud(title, l1, l2, l3, stroke = '#f59e0b') {
+  const g = mk('g', { id: 'stage-hud' });
+  g.appendChild(mk('rect', { x: 342, y: 14, width: 240, height: 84, rx: 8, fill: 'rgba(11,11,14,0.92)', stroke, 'stroke-width': 1.4 }));
+  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = title;
+  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = l1;
+  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l2;
+  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l3;
+  svg.appendChild(g);
+}
+function buildPipe() {
+  $('#pipe').innerHTML = PROJECT.chapters.map((c, i) => `<button type="button" class="pipe-pill${i === cur ? ' on' : ''}" data-go="${i}">${i + 1}. ${c.stage}</button>`).join('');
+  $('#pipe').querySelectorAll('[data-go]').forEach(b => b.onclick = () => jumpChapter(+b.dataset.go, true));
+}
+function drawStage() {
+  stopAnim(); svg.innerHTML = '';
+  const m = PROJECT.chapters[cur].m;
+  for (let y = 135; y <= 515; y += 60) svg.appendChild(mk('line', { x1: 28, y1: y, x2: 572, y2: y, stroke: 'rgba(255,255,255,0.045)' }));
+
+  if (m === 'fires') {
+    drawHud('1 · UPWIND SMOKE TRANSPORT', 'FIRMS 3.9/11 µm IR', 'Punjab→Delhi r = 0.704', '24h & 48h synoptic lags', '#f87171');
+    svg.appendChild(mk('rect', { x: 40, y: 150, width: 520, height: 285, rx: 8, fill: '#0c1520', stroke: 'rgba(245,158,11,0.28)' }));
+    const src = [[110, 230], [135, 290], [105, 345]];
+    src.forEach(([x, y]) => {
+      svg.appendChild(mk('circle', { cx: x, cy: y, r: 9, fill: '#f87171', opacity: 0.9 }));
+    });
+    svg.appendChild(mk('text', { x: 120, y: 405, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'UPWIND FIRES (SOURCE)';
+    svg.appendChild(mk('circle', { cx: 455, cy: 295, r: 16, fill: 'rgba(245,158,11,0.25)', stroke: '#f59e0b', 'stroke-width': 2 }));
+    svg.appendChild(mk('text', { x: 455, y: 405, 'text-anchor': 'middle', fill: '#f59e0b', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'RECEPTOR CITY (6–48 h)';
+    const puffs = Array.from({ length: 12 }, (_, i) => {
+      const c = mk('circle', { r: 7 + (i % 3) * 3, fill: '#fbbf24', opacity: 0.5 });
+      svg.appendChild(c); return { c, i };
+    });
+    startAnim(t => {
+      puffs.forEach(({ c, i }) => {
+        const p = (t * 0.42 + i / 12) % 1;
+        const sy = src[i % 3][1];
+        c.setAttribute('cx', (120 + p * 335).toFixed(1));
+        c.setAttribute('cy', (sy + (295 - sy) * p + Math.sin(p * 6 + i) * 14).toFixed(1));
+        c.setAttribute('opacity', (Math.sin(p * Math.PI) * 0.68).toFixed(2));
+      });
+    });
+
+  } else if (m === 'isro') {
+    drawHud('2 · SOVEREIGN 5-SENSOR', 'INSAT-3DR L1C HDF5', 'EOS-04 SAR + LISS-III', 'RadNormUNet mosaic', '#7dd3fc');
+    const layers = [['INSAT-3DR 3.9 µm', '#f87171', 165], ['EOS-04 C-Band SAR', '#7dd3fc', 225], ['NISAR S-Band SAR', '#00e5ff', 285], ['OCM-3 500 m AOD', '#f59e0b', 345], ['CartoDEM 30 m', '#4ade80', 405]];
+    const els = layers.map(([t, c, y]) => {
+      const r = mk('rect', { x: 110, y, width: 380, height: 42, rx: 7, fill: 'rgba(13,13,19,0.9)', stroke: c, 'stroke-width': 1.8 });
+      svg.appendChild(r);
+      svg.appendChild(mk('text', { x: 300, y: y + 26, 'text-anchor': 'middle', fill: c, 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = t;
+      return r;
+    });
+    startAnim(t => {
+      const k = Math.floor(t * 1.8) % els.length;
+      els.forEach((r, i) => r.setAttribute('opacity', i === k ? '1' : '0.45'));
+    });
+
+  } else if (m === 'pinn') {
+    drawHud('3 · BOX-MODEL PINN', 'C_bg + Emission/Vent', 'w_sat ≥ 0 strictly', 'β_pblh = 0.345 / km', '#4ade80');
+    svg.appendChild(mk('rect', { x: 64, y: 175, width: 472, height: 225, rx: 10, fill: '#0c1520', stroke: '#4ade80', 'stroke-width': 1.6 }));
+    const lid = mk('line', { x1: 64, x2: 536, y1: 220, y2: 220, stroke: '#7dd3fc', 'stroke-width': 2.6, 'stroke-dasharray': '7 4' });
+    svg.appendChild(lid);
+    svg.appendChild(mk('text', { x: 300, y: 455, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'PM2.5 = [C_bg + softplus(w·x) / ((v + v₀)(1 + β·PBLH))] · exp(1.2·tanh(res))';
+    const dots = Array.from({ length: 14 }, (_, i) => {
+      const d = mk('circle', { r: 5, fill: i % 2 ? '#f59e0b' : '#fbbf24' });
+      svg.appendChild(d); return { d, i };
+    });
+    startAnim(t => {
+      const ly = 215 + Math.sin(t * 0.9) * 38;
+      lid.setAttribute('y1', ly.toFixed(1)); lid.setAttribute('y2', ly.toFixed(1));
+      dots.forEach(({ d, i }) => {
+        d.setAttribute('cx', (95 + ((i * 31 + t * 55) % 410)).toFixed(1));
+        d.setAttribute('cy', (ly + 18 + ((i * 23) % Math.max(25, 390 - ly - 24))).toFixed(1));
+      });
+    });
+
+  } else if (m === 'mono') {
+    drawHud('4 · WIND MONOTONICITY', 'MLP: 16.46% violations', 'PINN λ=5: 3.32% (5.0× ↓)', 'GRAP-IV F1: 0.5062', '#4ade80');
+    const ox = 76, oy = 420, w = 448, h = 230;
+    svg.appendChild(mk('rect', { x: ox, y: oy - h, width: w, height: h, rx: 6, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
+    const mlp = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.5 });
+    const pin = mk('polyline', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 });
+    svg.appendChild(mlp); svg.appendChild(pin);
+    svg.appendChild(mk('text', { x: ox + w / 2, y: oy + 26, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Wind Speed (0 → 8 m/s) · Green = Monotonic PINN · Red = MLP wobble';
+    startAnim(t => {
+      const pm = [], pp = [];
+      for (let i = 0; i <= 18; i++) {
+        const f = i / 18;
+        const base = 0.85 * Math.exp(-f * 2.1) + 0.1;
+        pm.push(`${(ox + f * w).toFixed(1)},${(oy - Math.min(0.95, Math.max(0.05, base + 0.13 * Math.sin(f * 14 + t * 2))) * h).toFixed(1)}`);
+        pp.push(`${(ox + f * w).toFixed(1)},${(oy - base * h).toFixed(1)}`);
+      }
+      mlp.setAttribute('points', pm.join(' ')); pin.setAttribute('points', pp.join(' '));
+    });
+
+  } else if (m === 'lags') {
+    drawHud('5 · LEARNED FIRE WEIGHTS', 'frp_lag48: 2.20 (#1)', 'frp_lag24: 2.01 (#2)', 'burn_area_sar: 1.81', '#f59e0b');
+    const items = [['frp_lag48', 2.20, '#4ade80'], ['frp_lag24', 2.01, '#f59e0b'], ['burn_area_sar', 1.81, '#fbbf24'], ['fuel_mask_opt', 1.53, '#7dd3fc'], ['frp_insat (0h)', 1.33, '#7dd3fc'], ['aod_plume_ocm3', 0.94, '#94a3b8']];
+    const bars = items.map(([lb, v, c], i) => {
+      const y = 165 + i * 50;
+      svg.appendChild(mk('text', { x: 64, y: y - 6, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = `${lb} — ${v.toFixed(2)}`;
+      const b = mk('rect', { x: 64, y, height: 18, rx: 4, fill: c });
+      svg.appendChild(b); return { b, w: v / 2.2 * 455 };
+    });
+    startAnim(t => {
+      const p = Math.min(1, (t * 0.7) % 1.35);
+      bars.forEach(({ b, w }) => b.setAttribute('width', (w * Math.min(1, p * 1.15)).toFixed(1)));
+    });
+
+  } else if (m === 'pblh') {
+    drawHud('6 · ERA5 BOUNDARY LAYER', 'Oct–Nov: 347–453 m', 'Apr–May: 800–1,091 m', 'Low lid = trapped smog', '#7dd3fc');
+    svg.appendChild(mk('rect', { x: 46, y: 155, width: 240, height: 270, rx: 8, fill: '#121822', stroke: '#f87171' }));
+    svg.appendChild(mk('rect', { x: 314, y: 155, width: 240, height: 270, rx: 8, fill: '#121822', stroke: '#4ade80' }));
+    svg.appendChild(mk('text', { x: 166, y: 182, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'OCT–NOV (453 m LID)';
+    svg.appendChild(mk('text', { x: 434, y: 182, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'APR–MAY (933 m LID)';
+    svg.appendChild(mk('line', { x1: 46, x2: 286, y1: 335, y2: 335, stroke: '#f87171', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+    svg.appendChild(mk('line', { x1: 314, x2: 554, y1: 215, y2: 215, stroke: '#4ade80', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+    const ptsA = Array.from({ length: 12 }, (_, i) => { const c = mk('circle', { r: 5, fill: '#f87171' }); svg.appendChild(c); return { c, i }; });
+    const ptsB = Array.from({ length: 12 }, (_, i) => { const c = mk('circle', { r: 4, fill: '#4ade80' }); svg.appendChild(c); return { c, i }; });
+    startAnim(t => {
+      ptsA.forEach(({ c, i }) => { c.setAttribute('cx', (70 + (i * 19 + t * 20) % 192).toFixed(1)); c.setAttribute('cy', (350 + Math.sin(t * 2 + i) * 28).toFixed(1)); });
+      ptsB.forEach(({ c, i }) => { c.setAttribute('cx', (338 + (i * 19 + t * 28) % 192).toFixed(1)); c.setAttribute('cy', (305 + Math.sin(t * 2.2 + i) * 76).toFixed(1)); });
+    });
+
+  } else if (m === 'onnx') {
+    drawHud('7 · 29.47 KB INT8 ONNX', '0.326 ms p50 · 786k/s', 'R² 0.6137 (+0.0004)', 'FastAPI + Docker ready', '#4ade80');
+    const items = [['PyTorch FP32 — 40.08 KB (0.389 ms)', 40.08, '#7dd3fc'], ['ONNX FP32 — 41.61 KB (0.273 ms)', 41.61, '#f59e0b'], ['ONNX INT8 — 29.47 KB (0.326 ms)', 29.47, '#4ade80']];
+    const bars = items.map(([lb, v, c], i) => {
+      const y = 200 + i * 74;
+      svg.appendChild(mk('text', { x: 64, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = lb;
+      const b = mk('rect', { x: 64, y, height: 24, rx: 5, fill: c }); svg.appendChild(b);
+      return { b, w: v / 42 * 450 };
+    });
+    startAnim(t => {
+      const p = Math.min(1, (t * 0.7) % 1.35);
+      bars.forEach(({ b, w }) => b.setAttribute('width', (w * Math.min(1, p * 1.15)).toFixed(1)));
+    });
+
+  } else if (m === 'clusters') {
+    const cl = CLUSTERS[clIdx];
+    drawHud('8 · CLUSTER ATTRIBUTION', cl.name + ' · ' + cl.pm, `Conformal 90%: ${cl.cov}`, `Oct–Nov: ${cl.oct} · Apr: ${cl.apr}`, '#f59e0b');
+    const bars = [['Oct–Nov (Kharif)', parseFloat(cl.oct), '#f87171', cl.oct], ['Apr–May (Rabi/Forest)', parseFloat(cl.apr), '#f59e0b', cl.apr]];
+    const bEls = bars.map(([lb, v, c, tx], i) => {
+      const y = 215 + i * 86;
+      svg.appendChild(mk('text', { x: 64, y: y - 10, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = `${lb} burning share: ${tx}`;
+      svg.appendChild(mk('rect', { x: 64, y, width: 472, height: 28, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
+      const b = mk('rect', { x: 64, y, width: 0, height: 28, rx: 5, fill: c }); svg.appendChild(b);
+      return { b, w: v / 25 * 472 };
+    });
+    svg.appendChild(mk('text', { x: 300, y: 455, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `${cl.role} · ${cl.naaqs} · PBLH ${cl.pblh}`;
+    $('#ro-right').textContent = `${cl.name} · ${cl.pm}`;
+    startAnim(t => { const s = 1 + 0.02 * Math.sin(t * 2.5); bEls.forEach(({ b, w }) => b.setAttribute('width', Math.min(472, w * s).toFixed(1))); });
+
+  } else if (m === 'windsim') {
+    const dPM = (22.95 + 160 / (windV + 0.96)).toFixed(1);
+    const cPM = (15.34 + 160 / (windV + 1.9)).toFixed(1);
+    drawHud('9 · WIND DILUTION LAB', `Wind speed: ${windV.toFixed(1)} m/s`, `Delhi-NCR: ${dPM} µg/m³`, `Chennai: ${cPM} µg/m³`, '#4ade80');
+    const ox = 76, oy = 420, w = 448, h = 230;
+    svg.appendChild(mk('rect', { x: ox, y: oy - h, width: w, height: h, rx: 6, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
+    const pts = [];
+    for (let i = 0; i <= 20; i++) {
+      const vv = 0.2 + (i / 20) * 7.8;
+      const val = 22.95 + 160 / (vv + 0.96);
+      pts.push(`${(ox + (vv / 8) * w).toFixed(1)},${(oy - Math.min(1, val / 170) * h).toFixed(1)}`);
+    }
+    svg.appendChild(mk('polyline', { points: pts.join(' '), fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 }));
+    const dot = mk('circle', { cx: (ox + (windV / 8) * w).toFixed(1), cy: (oy - Math.min(1, parseFloat(dPM) / 170) * h).toFixed(1), r: 8, fill: '#f59e0b', stroke: '#fff', 'stroke-width': 1.5 });
+    svg.appendChild(dot);
+    $('#ro-right').textContent = `v=${windV.toFixed(1)} m/s · ${dPM} µg/m³`;
+    startAnim(t => dot.setAttribute('r', (7.5 + Math.sin(t * 4) * 1.4).toFixed(1)));
+  }
+}
+
+function renderSteps() {
+  deckBody.innerHTML = PROJECT.chapters.map((ch, i) => {
+    const pts = ch.points ? `<ul class="ch-points">${ch.points.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>` : '';
+    const jarg = ch.jargon ? `<div class="jargon"><b>${ch.jargon[0]}</b>${ch.jargon[1]}</div>` : '';
+    const cCtrl = ch.snap ? `<div id="chips">${CLUSTERS.map((c, ci) => `<button class="chip${ci === clIdx ? ' on' : ''}" type="button" data-c="${ci}">${c.name}</button>`).join('')}</div><div id="drawer"><b>${CLUSTERS[clIdx].name}:</b> ${CLUSTERS[clIdx].pm} · 90% Cov ${CLUSTERS[clIdx].cov} · Oct–Nov ${CLUSTERS[clIdx].oct}</div>` : '';
+    const wCtrl = ch.x ? `<div class="snap-row"><label>Wind speed: <span id="w-val">${windV.toFixed(1)} m/s</span><input id="w-slide" type="range" min="0.5" max="8.0" step="0.1" value="${windV}"></label><button id="w-reset" type="button">Reset 2.5</button></div>` : '';
+    return `<div class="step${i === cur ? ' on' : ''}" id="ch-${i}"><small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${cCtrl}${wCtrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
+  }).join('');
+  deckBody.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { clIdx = +b.dataset.c; renderSteps(); drawStage(); });
+  const sl = $('#w-slide'); if (sl) sl.oninput = () => { windV = +sl.value; $('#w-val').textContent = windV.toFixed(1) + ' m/s'; drawStage(); };
+  const rs = $('#w-reset'); if (rs) rs.onclick = () => { windV = 2.5; renderSteps(); drawStage(); };
+}
+function jumpChapter(idx, doScroll) {
+  if (idx < 0 || idx >= PROJECT.chapters.length) return; cur = idx;
+  $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
+  deckBody.scrollTop = 0; deckPos.textContent = (idx + 1) + ' / ' + PROJECT.chapters.length;
+  btnPrev.disabled = idx === 0; btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Figures ↓';
+  buildPipe(); drawStage();
+  if (doScroll) { const s = document.getElementById('sent-' + idx); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+}
+function buildSentinels() {
+  $('#sentinels').innerHTML = PROJECT.chapters.map((_, i) => `<div class="sentinel" id="sent-${i}" data-idx="${i}"></div>`).join('');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && +e.target.dataset.idx !== cur) jumpChapter(+e.target.dataset.idx, false); }), { rootMargin: '-35% 0px -55% 0px' });
+  $$('.sentinel').forEach(el => io.observe(el));
+}
+function buildGallery() {
+  $('#gal').innerHTML = PROJECT.charts.map(c => {
+    let b = '';
+    if (c.k === 'bar') {
+      const mx = Math.max(...c.rows.map(r => r[1]));
+      b = `<svg viewBox="0 0 360 ${c.rows.length * 38}" role="img" aria-label="${c.t}">` + c.rows.map(([l, v, col, txt], i) => {
+        const w = Math.max(8, Math.round(v / mx * 240));
+        return `<text x="0" y="${i * 38 + 13}" font-size="11.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text><rect class="bar" x="0" y="${i * 38 + 18}" width="${w}" height="14" rx="3" fill="${col}"/><text x="${w + 8}" y="${i * 38 + 29}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
+      }).join('') + `</svg>`;
+    } else if (c.k === 'stack') {
+      b = `<div class="sk">${c.rows.map(([, v, col]) => `<i style="flex:${v};background:${col}"></i>`).join('')}</div><div class="lg">${c.rows.map(([l, v, col]) => `<span><i style="background:${col}"></i>${l}</span>`).join('')}</div>`;
+    } else { b = `<div class="big">${c.val}</div><p style="margin:.2rem 0 0;color:var(--ink);font-size:.9rem">${c.sub}</p>`; }
+    return `<figure><figcaption>${c.t}</figcaption>${b}<p class="n">${c.n}</p></figure>`;
+  }).join('');
+  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.2 });
+  $$('figure').forEach(f => fio.observe(f));
+  $('#stats').innerHTML = PROJECT.stats.map(([to, dec, suf, lbl, sub, href]) => `<a class="kpi-item" href="${href}"><b data-to="${to}" data-dec="${dec}" data-suf="${suf}">0</b><span>${lbl}</span><small>${sub}</small></a>`).join('');
+  let ran = false;
+  const kio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || ran) return; ran = true;
+    $$('#stats b').forEach(el => {
+      const to = +el.dataset.to, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = performance.now();
+      const tick = n => { const p = RM ? 1 : Math.min(1, (n - t0) / 1100); el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    kio.disconnect();
+  }), { threshold: 0.25 });
+  kio.observe($('#stats'));
+}
+function buildFooter() {
+  $('#hire').innerHTML = PROJECT.hire.map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join('');
+  $('#ask').textContent = PROJECT.ask;
+  $('#links').innerHTML = PROJECT.links.map(([t, u, prim]) => `<a href="${u}" class="${prim ? 'prim' : ''}"${u.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${t}</a>`).join('');
+}
+renderSteps(); buildPipe(); buildSentinels(); buildGallery(); buildFooter(); drawStage();
+const setLevel = t => { document.body.classList.toggle('tech', t); $('#m-tech').classList.toggle('on', t); $('#m-plain').classList.toggle('on', !t); };
+$('#m-plain').onclick = () => setLevel(0); $('#m-tech').onclick = () => setLevel(1);
+btnPrev.onclick = () => jumpChapter(cur - 1, true);
+btnNext.onclick = () => { if (cur < PROJECT.chapters.length - 1) jumpChapter(cur + 1, true); else window.scrollTo({ top: $('#gallery-s').offsetTop - 64, behavior: RM ? 'auto' : 'smooth' }); };
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href').slice(1); const el = document.getElementById(id); if (el) { e.preventDefault(); window.scrollTo({ top: el.offsetTop - 64, behavior: RM ? 'auto' : 'smooth' }); } }));
+addEventListener('scroll', () => { const d = document.documentElement; $('#bar').style.width = Math.min(100, scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'; }, { passive: true });
+requestAnimationFrame(() => requestAnimationFrame(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }));
+setTimeout(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }, 120);
+</script>
+</body>
+</html>

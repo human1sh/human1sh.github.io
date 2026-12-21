@@ -1,546 +1,654 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
-  <title>DRISHTI — Project Story · Himanshu Bhisikar</title>
-  <meta name="description" content="Lunar South Pole Photometric Autonomy under Extreme Shadows (Chandrayaan-2 OHRC)" />
-  <meta name="author" content="Himanshu Abhay Bhisikar" />
-  <link rel="canonical" href="https://human1sh.github.io/projects/drishti/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=20261219q" />
-  <link rel="stylesheet" href="../../assets/css/project-showcase.css?v=20261220b" />
-  <link rel="stylesheet" href="./drishti.css?v=20261216b" />
-  <script defer src="../../assets/js/site.js?v=20261219a"></script>
-  <script defer src="../../assets/js/project-showcase.js?v=20261216t"></script>
-  <script defer src="./drishti.js?v=20261216b"></script>
-  <meta property="og:image" content="https://human1sh.github.io/images/projects/drishti.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://human1sh.github.io/images/projects/drishti.webp" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRISHTI: Lunar South Pole Photometric Autonomy · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="100% ISRO Chandrayaan-2 OHRC & TMC-2 lunar rover autonomy: +31.2% crater F1 under 81% shadows, 3.5% ECE, -46% to -68% hazard exposure, and 31.04 FPS ONNX FP32 on CPU.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;
+  --card:rgba(13,13,19,.88);
+  --ink:#f4f2ec;
+  --mute:#b2b0ba;
+  --line:rgba(255,255,255,.14);
+  --water:#7dd3fc;
+  --act:#4ade80;
+  --par:#fbbf24;
+  --dry:#f87171;
+  --box:#d4953a;
+  --stage:rgba(13,13,19,.86);
+  --serif:"STIX Two Text",Georgia,serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,11,14,.50) 0%,rgba(11,11,14,.68) 45%,rgba(11,11,14,.78) 100%),
+    url('../../images/projects/covers/cover-drishti.jpg') center/cover no-repeat;
+  filter:brightness(1.06) saturate(1.08);
+}
+header.hero,main,footer.cta{position:relative;z-index:1}
+section.block{position:relative;z-index:10}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em}
+h3{font-size:1.18rem}
+p{margin:.5em 0;max-width:62ch}
+a{color:var(--box);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;border-radius:4px;font-size:.86em;color:var(--ink)}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--water),var(--box));z-index:40}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:rgba(11,11,14,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:11.5px;padding:5px 13px;border-radius:999px}
+.topnav a.back{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.topnav a.back:hover{border-color:var(--box);color:var(--box)}
+.topnav a.gh{background:var(--box);color:#0b0b0e;font-weight:600}
+.topnav a.gh:hover{filter:brightness(1.08)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--box);border:1px solid rgba(212,149,58,.4);background:rgba(212,149,58,.08);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:88px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;text-align:center}
+header.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(11,11,14,.48) 0%,rgba(11,11,14,.22) 55%,rgba(11,11,14,.42) 100%)}
+header.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(10px);transition:opacity 1050ms cubic-bezier(.22,1,.36,1),transform 1050ms cubic-bezier(.22,1,.36,1)}
+header.hero .wrap.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){header.hero .wrap{opacity:1;transform:none;transition:none}}
+header.hero .eyebrow{margin-bottom:14px;padding:4px 13px;font-size:11.5px;background:rgba(11,11,14,.55);backdrop-filter:blur(6px)}
+header.hero h1{font-size:clamp(3.3rem,7.4vw,5.6rem);margin:0 0 8px;line-height:.98;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.hero-hook{margin:0 0 14px;font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.78rem);font-weight:500;color:#f5c36a;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.lead{font-size:1.15rem;color:rgba(244,242,236,.95);line-height:1.56;max-width:66ch;margin:0 auto;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero-brief{width:min(920px,100%);margin:26px auto 0;padding:16px 20px;border-radius:10px;background:rgba(11,11,14,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;text-align:left}
+.hero-brief div span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--water);margin-bottom:3px}
+.hero-brief div strong{display:block;font-size:.96rem;font-weight:600;color:var(--ink);line-height:1.35}
+.hero-origin{margin:15px auto 0;font-family:var(--mono);font-size:.82rem;color:rgba(244,242,236,.85);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-scroll{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:.76rem;color:var(--mute);text-decoration:none}
+.hero-scroll:hover{color:var(--box);text-decoration:none}
+@media(max-width:720px){.hero-brief{grid-template-columns:1fr;text-align:center}}
+.hero-controls{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
+.tog{margin:0;font-size:.94rem;color:var(--mute);display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.tog button{padding:.42rem 1.05rem;font-size:.92rem;margin:0}
+.hero-hooks{margin:0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.9rem;text-decoration:none;border:1px solid var(--line);background:rgba(11,11,14,.6);color:var(--ink)}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+button,.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:999px;padding:.32rem .95rem;margin:.15rem .25rem .15rem 0;transition:border-color 160ms,background 160ms,color 160ms}
+button:hover,.chip:hover{border-color:var(--box)}
+button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+
+main#story{position:relative;max-width:1180px;margin:0 auto;padding:0 22px 110px}
+.story-shell{position:relative}
+.story-pin{position:sticky;top:64px;height:calc(100vh - 80px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.sentinels{position:relative;z-index:1;margin-top:calc(-100vh + 80px);pointer-events:none}
+.sentinel{height:68vh;scroll-margin-top:72px}
+.sentinel:last-child{height:100vh}
+
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.pipe-strip{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.pipe-pill{font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.02);white-space:nowrap;margin:0;cursor:pointer}
+.pipe-pill.on{border-color:var(--box);color:#0b0b0e;background:var(--box);font-weight:600}
+.stage svg{width:100%;height:100%;flex:1;min-height:0;display:block}
+#ro{font-family:var(--mono);font-size:.8rem;color:var(--mute);padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.deck{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.deck-body{flex:1;min-height:0;overflow-y:auto;padding:1.05rem 1.45rem;scrollbar-width:thin;display:flex;flex-direction:column}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.58rem 1.45rem;border-top:1px solid var(--line);background:rgba(13,13,19,.95);height:60px;flex:0 0 60px}
+.deck-nav button{margin:0;padding:.34rem 1.02rem;font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+.deck-nav button:disabled{opacity:.35;cursor:not-allowed}
+.deck-pos{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+
+.step{display:none;flex-direction:column;min-height:100%;animation:stepIn .35s ease}
+.step.on{display:flex}
+@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step small{font-family:var(--mono);font-size:.76rem;color:var(--box);letter-spacing:.08em;text-transform:uppercase}
+.stage-chip{display:inline-block;align-self:flex-start;margin:.28rem 0 0;font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid rgba(125,211,252,.35);color:var(--water);background:rgba(125,211,252,.07)}
+.step h2{margin:.28rem 0 .45rem;font-size:clamp(1.48rem,2.3vw,1.88rem)}
+.step p{color:rgba(244,242,236,.92);line-height:1.5;font-size:.98rem;margin:.35rem 0}
+.step p.te{display:none}
+body.tech .step p.pl{display:none}
+body.tech .step p.te{display:block}
+.ch-points{list-style:none;margin:.55rem 0;padding:0;display:grid;gap:.38rem}
+.ch-points li{font-size:.9rem;line-height:1.38;color:rgba(244,242,236,.88);padding-left:.85rem;border-left:2px solid rgba(212,149,58,.45)}
+.ch-points li strong{color:var(--ink)}
+.jargon{margin:.55rem 0;padding:.5rem .8rem;border-radius:8px;border-left:3px solid var(--water);background:rgba(125,211,252,.07);font-size:.85rem;line-height:1.38;color:rgba(244,242,236,.88)}
+.jargon b{color:var(--water);font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px}
+.team{margin-top:auto;padding-top:.55rem;border-top:1px dashed var(--line);font-size:.84rem;color:var(--mute)}
+.team b{color:var(--box);font-family:var(--mono);font-size:.74rem;text-transform:uppercase;margin-right:6px}
+
+.snap-row{display:flex;align-items:center;gap:12px;margin:.55rem 0 .35rem;flex-wrap:wrap}
+.snap-row label{flex:1 1 210px;display:block;font-family:var(--mono);font-size:.84rem;color:var(--mute)}
+.snap-row button{margin:0;padding:.34rem .95rem;font-size:.84rem;font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--box);margin-top:.2rem;cursor:pointer}
+#chips{margin-top:.45rem;display:flex;flex-wrap:wrap;gap:5px 6px}
+.chip{font-family:var(--mono);font-size:.78rem;padding:.24rem .68rem;margin:0}
+#drawer{margin-top:.4rem;font-size:.86rem;line-height:1.38;color:var(--mute)}
+#drawer b{color:var(--ink)}
+
+section.block{padding:24px 22px 28px;min-height:calc(100vh - 64px);scroll-margin-top:64px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.10);position:relative;max-width:1180px;margin:0 auto}
+#gallery-s{padding-bottom:84px}
+.sec-foot{position:absolute;right:calc(22px + 1.65rem);bottom:24px;margin:0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:.65rem}
+.sec-head h2{font-size:clamp(1.6rem,2.6vw,2.15rem);margin:0}
+.sec-nav{display:inline-flex;flex-wrap:wrap;gap:8px}
+.sec-btn{display:inline-flex;align-items:center;gap:6px;padding:.38rem 1rem;border-radius:999px;font-family:var(--mono);font-size:.8rem;text-decoration:none;border:1px solid var(--line);background:rgba(11,11,14,.72);color:var(--ink)}
+.sec-btn.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1.25rem;margin-top:.35rem}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.95rem 1.2rem;backdrop-filter:blur(10px);box-shadow:0 12px 28px rgba(0,0,0,.38);display:flex;flex-direction:column;justify-content:space-between}
+figcaption{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-bottom:.55rem;color:var(--ink)}
+figure svg{width:100%;height:auto;max-height:122px;display:block}
+figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;overflow-wrap:anywhere}
+.bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.in .bar,.in .sk{transform:scaleX(1)}
+.sk{display:flex;height:24px;border-radius:5px;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .9s ease}
+.lg{display:flex;flex-wrap:wrap;gap:.35rem 1.05rem;font-family:var(--mono);font-size:.8rem;margin-top:.55rem;color:rgba(244,242,236,.88)}
+.lg span{display:inline-flex;align-items:center;gap:.35rem}
+.lg i{display:inline-block;width:.68rem;height:.68rem;border-radius:2px}
+.big{font:600 2.3rem var(--serif);color:var(--box);line-height:1.1;margin:.15rem 0}
+
+.kpi-band{margin-top:1.1rem;padding:1rem 1.35rem;border-radius:10px;background:linear-gradient(155deg,rgba(212,149,58,.14) 0%,rgba(13,13,19,.9) 65%);border:1px solid rgba(212,149,58,.36);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem 1.2rem}
+.kpi-band a.kpi-item{display:block;text-decoration:none;border-radius:8px;padding:6px 8px;margin:-6px -8px}
+.kpi-band .kpi-item b{font:600 clamp(1.5rem,2.3vw,1.95rem) var(--serif);display:block;color:var(--box);line-height:1.06}
+.kpi-band .kpi-item span{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-top:.18rem}
+.kpi-band .kpi-item small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mute);margin-top:.12rem}
+@media(max-width:980px){.kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dual-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:.55rem}
+@media(max-width:760px){.dual-wrap{grid-template-columns:1fr}}
+.dual-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem}
+.dual-box h3{font-size:1.14rem;margin:0 0 .35rem}
+.dual-box ul{margin:.35rem 0 0;padding-left:18px;color:rgba(244,242,236,.88);font-size:.93rem;line-height:1.45}
+.pill-c{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;color:var(--water);border:1px solid rgba(125,211,252,.45);text-transform:uppercase;margin-left:6px}
+.hire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem 1.1rem;margin-top:.95rem}
+@media(max-width:900px){.hire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hire div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem}
+.hire h3{font-size:1rem;color:var(--box);margin:0 0 .25rem}
+.hire p{font-size:.86rem;color:rgba(244,242,236,.86);margin:0;line-height:1.4}
+.cta-row{margin-top:1.15rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
+.cta-row p{margin:0;font-size:.95rem;max-width:60ch}
+.cta-links{display:flex;flex-wrap:wrap;gap:8px}
+.cta-links a{padding:.44rem 1.05rem;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink)}
+.cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
+@media(max-width:900px){.story-pin{position:relative;top:0;height:auto;grid-template-columns:1fr}.sentinels{display:none}.stage{min-height:430px}}
+</style>
 </head>
-<body class="project-showcase no-top-bar">
-  <!-- Minimal top-center back dock matching current homepage layout -->
-  <nav class="journey-dock journey-dock--top" aria-label="Back navigation">
-    <a class="journey-link" href="../../#projects">
-      <span class="journey-arrow" aria-hidden="true">&larr;</span>
-      <span class="journey-label">All projects</span>
-    </a>
-  </nav>
+<body>
+<div id="bar"></div>
+<nav class="topnav">
+  <a class="back" href="../../#projects">&larr; Portfolio</a>
+  <span style="font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase">Explorations &middot; Lunar Rover Autonomy</span>
+  <a class="gh" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+</nav>
 
-  <main>
-    <!-- 1. Hero Section -->
-    <section class="showcase-hero" id="overview">
-      <div class="wrap">
-        <div class="showcase-hero-center">
-          <div class="showcase-pill">
-            <span class="showcase-pill-dot" aria-hidden="true"></span>
-            <span>Space &amp; Planetary Autonomy · ISRO Chandrayaan-2 OHRC</span>
-          </div>
-
-          <h1 class="showcase-hero-title">
-            DRISHTI
-            <span class="showcase-hero-accent">Can a Lunar Rover See Safely Through 81% Pitch-Black Shadows?</span>
-          </h1>
-
-          <p class="showcase-hero-sub">
-            A 100% Indian lunar data autonomy pipeline built on ISRO's 0.24–0.28 m/px Chandrayaan-2 OHRC orbital strips and TMC-2 elevation maps—pairing lunar reflectance physics with a 64.7K-parameter optical hazard estimator to route polar rovers safely around &gt;15° slopes at 31 FPS on CPU.
-          </p>
-        </div>
-
-        <div class="showcase-kpi-strip" aria-label="DRISHTI benchmark summary">
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">4 OHRC Strips</span>
-            <span class="showcase-kpi-label">CY5 / LUPEX Archive</span>
-            <span class="showcase-kpi-sub">0.24–0.28 m/px · up to 81% shadow</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">+31.2% F1</span>
-            <span class="showcase-kpi-label">Crater Detection</span>
-            <span class="showcase-kpi-sub">1.9× recall · 3.5% ECE · 0.038% FAR</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">-46% to -68%</span>
-            <span class="showcase-kpi-label">Hazard Exposure</span>
-            <span class="showcase-kpi-sub">Max slope ≤ 4.06° (15° hard cap)</span>
-          </div>
-          <div class="showcase-kpi-item">
-            <span class="showcase-kpi-val">31.04 FPS</span>
-            <span class="showcase-kpi-label">425 KB ONNX FP32</span>
-            <span class="showcase-kpi-sub">32.22 ms CPU · 2.82× PyTorch</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Context & Interactive Photometry Primer -->
-    <section class="showcase-band" id="context" aria-labelledby="context-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">01 · Context &amp; Physical Motivation</span>
-          <h2 class="showcase-h2" id="context-heading">Why Raw Brightness Fails at the South Pole</h2>
-          <p class="showcase-lead">
-            After watching Chandrayaan-3's launch and Pragyan's lunar traverse in August 2023 alongside completing ISRO–IIRS's <code>START</code> program, a natural engineering question emerged for heavier polar missions like ISRO–JAXA's LUPEX (Chandrayaan-5): how can an autonomous rover map safe routes using existing 0.25 m/px Chandrayaan-2 OHRC imagery when grazing $88^\circ\text{–}90^\circ$ sunlight turns up to 81% of a frame pitch-black? Applying the same inverse-modeling discipline from my IIT Indore post-starburst galaxy SED work (<code>EAZY</code> / <code>FAST++</code>) and LSST DSFP notebooks, I engineered DRISHTI in 2026 strictly on pre-April 2024 ISRO OHRC data.
-          </p>
-        </div>
-
-        <div class="problem-grid">
-          <div class="problem-points">
-            <div class="problem-point">
-              <h3>Grazing $88^\circ\text{–}90^\circ$ Sunlight</h3>
-              <p>At the Shackleton–de Gerlache Ridge, a 1 m boulder casts a $30\text{–}57\,\text{m}$ shadow. Ordinary computer vision detectors mistake benign flat shadows for steep crater walls.</p>
-            </div>
-            <div class="problem-point">
-              <h3>The Brightness–Slope Illusion</h3>
-              <p>Just as broadband galaxy colors tangle star formation with dust, raw OHRC pixel intensity entangles surface topography with solar incidence—hiding sunlit $20^\circ$ walls in plain sight.</p>
-            </div>
-            <div class="problem-point">
-              <h3>Hard $15^\circ$ Tip-Over Wall</h3>
-              <p>A heavier polar rover cannot gamble on uncalibrated probabilities. Perception must couple physical slopes, calibrated uncertainty ($3.5\%$ ECE), and connected-basin $A^*$ routing.</p>
-            </div>
-          </div>
-
-          <div class="problem-diagram-card drishti-primer-card">
-            <div class="drishti-primer-head">
-              <h3>Interactive Primer · Grazing-Sun Shadow Illusion</h3>
-              <div class="drishti-mode-row" role="group" aria-label="Terrain scenario">
-                <button type="button" class="drishti-chip" data-primer-mode="flat">Flat Shadow</button>
-                <button type="button" class="drishti-chip is-active" data-primer-mode="crater">Crater Rim</button>
-                <button type="button" class="drishti-chip" data-primer-mode="boulder">Boulder Field</button>
-              </div>
-            </div>
-
-            <div class="drishti-canvas-wrap">
-              <canvas id="drishti-primer-canvas" width="560" height="236" aria-label="Interactive comparison of naive brightness detection versus DRISHTI Lommel-Seeliger photometry"></canvas>
-            </div>
-
-            <div class="drishti-slider-row">
-              <label class="drishti-slider-label" for="drishti-inc-slider">Solar Incidence Angle: <strong id="drishti-inc-val">88.4°</strong></label>
-              <input id="drishti-inc-slider" type="range" min="80.0" max="90.0" step="0.1" value="88.4" />
-            </div>
-
-            <div class="drishti-status-strip">
-              <span id="drishti-st-inc">Sun $i = 88.4^\circ$</span>
-              <span id="drishti-st-shadow">Shadow $35.8\,\text{m/m}$</span>
-              <span id="drishti-st-err">Crater Recall: 1.9× (+31.2% F1)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Unified 6-Node Pipeline -->
-    <section class="showcase-band showcase-band--tinted" id="architecture" aria-labelledby="arch-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">02 · End-to-End Architecture</span>
-          <h2 class="showcase-h2" id="arch-heading">From Raw PDS4 Strips to Safe Rover Routes</h2>
-          <p class="showcase-lead">
-            DRISHTI streams gigabyte-scale ISRO OHRC strips via zero-copy <code>np.memmap</code>, inverts lunar reflectance physics, verifies geological power laws, and plans admissible $A^*$ corridors.
-          </p>
-        </div>
-
-        <div class="arch-flow" data-arch-flow>
-          <div class="arch-header-row">
-            <div class="arch-header-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>DRISHTI Lunar Photometry &amp; Autonomy Flow</span>
-            </div>
-            <span class="arch-hint">Click any node (or press ← / →) to inspect stage details</span>
-          </div>
-
-          <div class="arch-diagram-grid" role="tablist" aria-label="DRISHTI pipeline stages">
-            <div class="arch-col-input">
-              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-stage="0" data-detail-title="Zero-Copy ISRO PDS4 Multi-Strip Ingestion" data-detail-badge="src/data/ingest.py · 4 OHRC Strips">
-                <span class="arch-node-kicker">Input</span>
-                <span class="arch-node-title">PDS4 OHRC</span>
-                <span class="arch-node-sub">0.25 m/px memmap</span>
-              </button>
-              <span class="arch-arrow" aria-hidden="true">→</span>
-            </div>
-
-            <div class="arch-encoder-box">
-              <span class="arch-encoder-tag">Selenodesy, Photometric Inversion &amp; Geology Audit</span>
-              <div class="arch-encoder-stages">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="1" data-detail-title="Stage 1: South Polar Stereographic Jacobian Georef" data-detail-badge="src/data/georef.py · IAU:30100">
-                  <span class="arch-node-kicker">Stage 1</span>
-                  <span class="arch-node-title">Polar Georef &amp; $J^{-1}$</span>
-                  <span class="arch-node-sub">Sensor sun vector</span>
-                </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="2" data-detail-title="Stage 2: Lommel–Seeliger &amp; Frankot–Chellappa SfS" data-detail-badge="src/physics/photometry.py · TMC-2">
-                  <span class="arch-node-kicker">Stage 2</span>
-                  <span class="arch-node-title">Photometry + SfS</span>
-                  <span class="arch-node-sub">TMC-2 DEM void fill</span>
-                </button>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="3" data-detail-title="Stage 3: Planetary CSFD &amp; Boulder SFD Verification" data-detail-badge="src/physics/sfd.py · 1.45 km²">
-                  <span class="arch-node-kicker">Stage 3</span>
-                  <span class="arch-node-title">Planetary SFD</span>
-                  <span class="arch-node-sub">6,634 boulders ($\alpha=2.93$)</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="arch-col-output">
-              <span class="arch-arrow" aria-hidden="true">→</span>
-              <div class="arch-output-stack">
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="4" data-detail-title="Stage 4: 64.7K Optical U-Net &amp; ONNX FP32 Edge" data-detail-badge="src/models/hazard_unet.py · 31 FPS">
-                  <span class="arch-node-kicker">Perception</span>
-                  <span class="arch-node-title">64.7K U-Net ONNX</span>
-                  <span class="arch-node-sub">3.5% ECE · 32.2 ms CPU</span>
-                </button>
-                <div class="arch-v-connector" aria-hidden="true"></div>
-                <button class="arch-node" type="button" role="tab" aria-selected="false" data-stage="5" data-detail-title="Stage 5: Connected-Basin A* &amp; Failsafe GeoJSON" data-detail-badge="src/planning/astar.py · ≤ 15° Wall">
-                  <span class="arch-node-kicker">Output</span>
-                  <span class="arch-node-title">Connected $A^*$</span>
-                  <span class="arch-node-sub">-46% to -68% hazard</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="arch-detail-panel" role="tabpanel" aria-live="polite">
-            <div class="arch-detail-top">
-              <div class="arch-detail-title-group">
-                <h3 class="arch-detail-title">Zero-Copy ISRO PDS4 Multi-Strip Ingestion</h3>
-                <span class="arch-detail-badge">src/data/ingest.py · 4 OHRC Strips</span>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="0">
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Parses official ISRO Chandrayaan-2 OHRC PDS4 <code>.xml</code> labels (<code>&lt;isda:solar_incidence&gt;</code>, <code>&lt;isda:sun_azimuth&gt;</code>), skips preview products, enforces the strict <code>&lt; 2024-04-01</code> tenure cutoff, and streams <code>12,000 × 101,074 px</code> strips via <code>np.memmap</code>.</p>
-                  <div class="arch-io-row">
-                    <span>Archive: <code>4 CY5/LUPEX OHRC strips</code></span>
-                    <span>Resolution: <code>0.24–0.28 m/px</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Zero non-ISRO data fallbacks and zero synthetic terrain substitutions</li>
-                    <li>Auto-matches co-registered <code>10 m/px</code> South Polar TMC-2 DTMs by footprint</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="1" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Maps sensor coordinates <code>(Scan, Pixel)</code> to South Polar Stereographic <code>(X, Y)</code> and <code>IAU:30100 (Lat, Lon)</code> via $O(1)$ <code>RegularGridInterpolator</code>, rotating compass solar azimuth into exact sensor-space sun vectors via $J^{-1}$.</p>
-                  <div class="arch-io-row">
-                    <span>Solar Incidence: <code>88.13° – 90.04°</code></span>
-                    <span>Shadow Ratio: <code>30.6 – 57.3 m/m</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Aligns illumination direction directly with the camera scanline frame</li>
-                    <li>Eliminates polar meridian distortion near $-89.45^\circ\text{ S}$</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="2" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Co-registers <code>10 m/px</code> ISRO TMC-2 DTMs onto the OHRC grid and fills Permanently Shadowed Region (PSR) stereo voids using sunlit-regolith $I_0$ Frankot–Chellappa Shape-from-Shading alongside standardized Lommel–Seeliger reflectance normalization.</p>
-                  <div class="arch-io-row">
-                    <span>TMC-2 Coverage: <code>4.0% – 38.7% stereo</code></span>
-                    <span>SfS Mean Slope: <code>2.09° – 6.62°</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Separates true surface slope from grazing-angle shadow darkening</li>
-                    <li>Provides physically grounded multi-cue supervision without hand-traced polygons</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="3" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Audits physical obstacle distributions directly in meters across <code>334</code> tiles (<code>1.4492 km²</code>): <code>6,634</code> boulders follow $N(&gt;D) \propto D^{-2.930}$ ($R^2 = 0.9683$), matching canonical lunar fragmentation, while <code>506</code> craters follow $\alpha = 1.044$ ($R^2 = 0.9904$).</p>
-                  <div class="arch-io-row">
-                    <span>Boulders: <code>6,634 (0.54–3.33 m)</code></span>
-                    <span>Craters: <code>506 (2.42–72.72 m)</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Confirms physical realism of multi-cue pseudo-labels prior to neural training</li>
-                    <li>Explicitly logs <code>10 m/px</code> TMC-2 DTM rollover on sub-10 m craters</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="4" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">A compact <code>64,707</code>-parameter solar-frame U-Net trained on <code>202/66/66</code> splits achieves <code>+31.2%</code> relative crater F1 (<code>1.9×</code> recall) and <code>3.5%</code> Macro ECE. Exported to single-file <code>425.4 KB</code> ONNX FP32 running at <code>31.04 FPS</code> on CPU.</p>
-                  <div class="arch-io-row">
-                    <span>ONNX FP32: <code>32.22 ms (2.82× PyTorch)</code></span>
-                    <span>ONNX INT8: <code>217.8 KB (ΔF1 0.0023)</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Per-class calibrated thresholds keep boulder shadow FAR at <code>0.038%</code></li>
-                    <li>Parity verified to <code>4×10⁻⁶</code> max probability difference vs PyTorch</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-stage-panel" data-stage="5" hidden>
-              <div class="arch-stage-grid">
-                <div>
-                  <p class="arch-stage-summary">Max-pools ONNX hazard maps onto a conservative <code>~4.0 m/cell</code> grid with a hard <code>&gt; 15°</code> tip-over wall, guarantees connected landing-pad-to-science-target reachability via <code>scipy.ndimage.label</code>, and exports one failsafe GeoJSON traverse per orbit.</p>
-                  <div class="arch-io-row">
-                    <span>Hazard Cut: <code>-46.0% to -67.7%</code></span>
-                    <span>Max Slope: <code>1.52°–4.06° ≤ 15°</code></span>
-                  </div>
-                </div>
-                <div class="arch-specs-card">
-                  <div class="arch-specs-label">How It Works</div>
-                  <ul class="arch-specs-list">
-                    <li>Adds only <code>+0.00%</code> to <code>+2.28%</code> detour while saving <code>1.3%–5.4%</code> mechanical energy</li>
-                    <li>Backed by <code>18/18</code> passing unit, photometry, georef, A*, and ONNX tests</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Outcomes & Switchable Evidence -->
-    <section class="showcase-band" id="outcomes" aria-labelledby="outcomes-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">03 · Measured Outcomes &amp; Honest Limits</span>
-          <h2 class="showcase-h2" id="outcomes-heading">Verified Across 4 Pre-April 2024 Orbits</h2>
-          <p class="showcase-lead">
-            Every metric below is audited strictly on 4 real ISRO Chandrayaan-2 OHRC strips over the Shackleton–de Gerlache Ridge (<code>2021-12-28</code> to <code>2023-03-14</code>) and 2 South Polar TMC-2 DTMs, backed by 18 passing unit and physics tests.
-          </p>
-        </div>
-
-        <div class="bench-grid">
-          <!-- Left Card: 5-Axis Capability Radar -->
-          <div class="bench-card" data-radar-chart data-ours-label="DRISHTI U-Net + A*" data-base-label="Classical Solar Baseline">
-            <h3>Capability Comparison: DRISHTI vs. Classical Baseline</h3>
-            <div class="bench-svg-wrap">
-              <svg class="bench-svg" viewBox="0 0 360 280" role="img" aria-label="5-axis comparison of DRISHTI vs Classical Solar Baseline across Crater Recall, Calibration, Hazard Avoidance, Slope Safety, and Edge CPU Speed">
-                <!-- Concentric Pentagons -->
-                <polygon points="180.0,121.2 202.6,137.7 194.0,164.2 166.0,164.2 157.4,137.7" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,97.5 225.2,130.3 207.9,183.4 152.1,183.4 134.8,130.3" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,73.8 247.8,123.0 221.9,202.6 138.1,202.6 112.2,123.0" fill="none" stroke="#26262c" stroke-width="1"/>
-                <polygon points="180.0,50.0 270.4,115.6 235.8,221.9 124.2,221.9 89.6,115.6" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
-
-                <!-- Spokes -->
-                <line x1="180" y1="145" x2="180.0" y2="50.0" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="270.4" y2="115.6" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="235.8" y2="221.9" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="124.2" y2="221.9" stroke="#26262c" stroke-width="1"/>
-                <line x1="180" y1="145" x2="89.6" y2="115.6" stroke="#26262c" stroke-width="1"/>
-
-                <!-- Baseline Polygon -->
-                <polygon points="180.0,101.0 266.8,116.8 203.4,177.3 146.0,191.9 130.3,128.8" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="2"/>
-                <!-- DRISHTI Polygon -->
-                <polygon points="180.0,61.4 267.2,116.6 230.8,215.0 127.0,218.0 93.2,116.8" fill="rgba(208,143,57,0.26)" stroke="#d08f39" stroke-width="2.5"/>
-
-                <!-- Axis Labels -->
-                <text x="180.0" y="30.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Crater Recall</text>
-                <text x="278.0" y="109.0" text-anchor="start" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Calibration</text>
-                <text x="248.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Hazard Cut</text>
-                <text x="112.0" y="242.0" text-anchor="middle" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Slope Safety</text>
-                <text x="82.0" y="109.0" text-anchor="end" fill="#ededef" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ONNX Speed</text>
-
-                <!-- Interactive Metric Vertices -->
-                <circle class="radar-vertex" tabindex="0" cx="180.0" cy="61.4" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Topographic Crater Detection" data-ours="Crater F1 0.2526 (+31.2% rel) &amp; 1.9× Recall (0.2238)" data-base="Classical shadow-pair baseline: F1 0.1925, Recall 0.1176"/>
-                <circle class="radar-vertex" tabindex="0" cx="267.2" cy="116.6" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Probability Calibration" data-ours="Macro ECE 3.53% (0.03529) &amp; 0.038% boulder shadow FAR" data-base="Classical baseline Macro ECE 3.97% (0.03972)"/>
-                <circle class="radar-vertex" tabindex="0" cx="230.8" cy="215.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Rover Hazard Exposure" data-ours="Cuts cumulative hazard exposure 46.0%–67.7% with ≤2.28% detour" data-base="Shortest-path A* cuts directly through shadow &amp; boulder pockets"/>
-                <circle class="radar-vertex" tabindex="0" cx="127.0" cy="218.0" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Slope Safety Margin" data-ours="Max slope 1.52°–4.06° (hard 15° cap), -28.7% to -47.9% mean slope" data-base="Shortest-path A* hits up to 11.07° on 2021-12-28 orbit"/>
-                <circle class="radar-vertex" tabindex="0" cx="93.2" cy="116.8" r="5" fill="#d08f39" stroke="#09090b" stroke-width="1.5" data-metric="Edge CPU Deployment" data-ours="425.4 KB ONNX FP32 runs 31.04 FPS (32.22 ms CPU, 2.82× PyTorch)" data-base="PyTorch FP32 runs 11.01 FPS (90.83 ms CPU)"/>
-              </svg>
-
-              <div class="bench-legend">
-                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--ours"></span>DRISHTI U-Net + A* (Ours)</span>
-                <span class="bench-legend-item"><span class="bench-swatch bench-swatch--base"></span>Classical / Shortest-Path</span>
-              </div>
-              <div class="radar-readout" aria-live="polite">
-                <strong>Hover or click any vertex:</strong> Inspect measured gains across all 4 CY5/LUPEX orbits.
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Card: Switchable Real Diagnostic Figures (Zoomable) -->
-          <div class="bench-card">
-            <h3>Diagnostic Evidence (Click to Zoom)</h3>
-            <div class="drishti-fig-tabs" role="tablist" aria-label="Diagnostic figures">
-              <button type="button" class="drishti-chip is-active" data-fig-tab="route">A* Rover Route</button>
-              <button type="button" class="drishti-chip" data-fig-tab="unet">Baseline vs. U-Net</button>
-              <button type="button" class="drishti-chip" data-fig-tab="onnx">ONNX Edge Latency</button>
-            </div>
-            <button type="button" class="post-figure-plate" id="drishti-outcome-plate" data-title="CY5/LUPEX Traversability Cost Map &amp; A* Safe Rover Route (0.24 m/px OHRC)">
-              <img id="drishti-outcome-img"
-                   src="../../images/projects/drishti.webp"
-                   alt="DRISHTI traversability cost map and A* safe rover route on 0.24 m/px Chandrayaan-2 OHRC" />
-            </button>
-            <p class="benchmark-note" id="drishti-outcome-cap" style="margin-top:0.65rem;">
-              CY5/LUPEX 2023-03-14 strip (0.24 m/px): Hazard-Aware A* cuts hazard exposure by 67.1% (748 m → 246 m) with only +1.7% detour.
-            </p>
-          </div>
-        </div>
-
-        <div class="outcomes-grid">
-          <div class="outcome-card">
-            <div class="outcome-kicker">+31.2% Crater F1</div>
-            <p>U-Net achieves <code>0.2526</code> crater F1 vs <code>0.1925</code> baseline with <code>1.9×</code> crater recall across extreme polar shadows.</p>
-          </div>
-          <div class="outcome-card">
-            <div class="outcome-kicker">3.5% Macro ECE</div>
-            <p>Calibrated hazard probabilities keep boulder shadow false-alarm rate at <code>0.038%</code> across grazing illumination.</p>
-          </div>
-          <div class="outcome-card">
-            <div class="outcome-kicker">Max Slope ≤ 4.06°</div>
-            <p>Cuts hazard exposure <code>46.0%–67.7%</code> and mean slope <code>28.7%–47.9%</code> under a hard <code>15°</code> tip-over cap.</p>
-          </div>
-          <div class="outcome-card">
-            <div class="outcome-kicker">31.04 FPS ONNX</div>
-            <p>Single-file <code>425.4 KB</code> ONNX FP32 runs in <code>32.22 ms</code> on CPU (<code>2.82×</code> PyTorch) with <code>4×10⁻⁶</code> parity.</p>
-          </div>
-        </div>
-
-        <div class="motivation-prose" style="margin-top:1.25rem;">
-          <div class="story-callout-kicker">Honest Limits &amp; Engineering Caveats</div>
-          <p>
-            First, because Stage 1 trains on multi-cue physical pseudo-labels rather than human-traced polygons, the classical DoG baseline slightly edges out the U-Net on boulder F1 (<code>0.6725</code> vs <code>0.6075</code>) since DoG directly mirrors the boulder pseudo-label generator, whereas the U-Net shines on topographic craters (<code>+31.2%</code> F1). Second, the <code>10 m/px</code> TMC-2 DTM introduces a resolution rollover on small craters ($\alpha = 1.044$ vs canonical $\sim 2.0$). Third, under extreme polar shadows, strict <code>24 m × 24 m</code> safe landing zone (SLZ) availability drops to <code>0.004%–3.13%</code>, requiring connected-basin reachability checks before planning.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Interactive Simulation Lab -->
-    <section class="showcase-band showcase-band--tinted" id="counterfactuals" aria-labelledby="cf-heading">
-      <div class="wrap">
-        <div class="showcase-section-head">
-          <span class="showcase-eyebrow">04 · Interactive Telemetry Lab</span>
-          <h2 class="showcase-h2" id="cf-heading">Explore All 4 CY5/LUPEX Rover Traverses</h2>
-          <p class="showcase-lead">
-            Switch between all 4 audited Chandrayaan-2 OHRC orbits to compare shortest-path versus hazard-aware $A^*$ routing, scrub the 2 km rover traverse, and inspect the empirical planetary size-frequency distributions.
-          </p>
-        </div>
-
-        <div class="drishti-lab-grid">
-          <div class="drishti-lab-card">
-            <div class="drishti-lab-head">
-              <h3>CY5/LUPEX Connected-Basin $A^*$ Traverse</h3>
-              <div class="drishti-strip-tabs" role="tablist" aria-label="Audited OHRC orbits">
-                <button type="button" class="drishti-chip" data-orbit-idx="0">2021-12-28</button>
-                <button type="button" class="drishti-chip" data-orbit-idx="1">2022-01-28</button>
-                <button type="button" class="drishti-chip" data-orbit-idx="2">2022-01-29</button>
-                <button type="button" class="drishti-chip is-active" data-orbit-idx="3">2023-03-14</button>
-              </div>
-            </div>
-
-            <div class="drishti-status-strip" style="padding:0.42rem 0.68rem;">
-              <span id="drishti-route-hint">Click any 2 points on the map to run live $A^*$ (1st = Landing Pad, 2nd = Target)</span>
-              <button type="button" class="drishti-chip" id="drishti-btn-reset">Reset Default</button>
-            </div>
-
-            <div class="drishti-canvas-wrap">
-              <canvas id="drishti-rover-canvas" width="640" height="270" style="cursor:crosshair;" aria-label="Interactive 2 km lunar rover A* traverse simulator — click any 2 points to route"></canvas>
-            </div>
-
-            <div class="drishti-transport-row">
-              <div class="drishti-transport-slider">
-                <label class="drishti-slider-label" for="drishti-progress-slider">Traverse: <strong id="drishti-progress-val">100%</strong></label>
-                <input id="drishti-progress-slider" type="range" min="0" max="100" step="1" value="100" />
-              </div>
-              <div class="drishti-transport-btns">
-                <button type="button" class="drishti-btn" id="drishti-btn-prev">← Prev</button>
-                <button type="button" class="drishti-btn is-primary" id="drishti-btn-play">▶ Play</button>
-                <button type="button" class="drishti-btn" id="drishti-btn-next">Next →</button>
-              </div>
-            </div>
-
-            <div class="drishti-telemetry-grid">
-              <div class="drishti-tel-box" id="drishti-tel-len"></div>
-              <div class="drishti-tel-box" id="drishti-tel-haz"></div>
-              <div class="drishti-tel-box" id="drishti-tel-slope"></div>
-              <div class="drishti-tel-box" id="drishti-tel-energy"></div>
-            </div>
-          </div>
-
-          <div class="drishti-lab-card">
-            <div class="drishti-lab-head">
-              <h3>Planetary Geology SFD (1.45 km²)</h3>
-            </div>
-            <p class="benchmark-note" style="margin:0;">
-              Empirical cumulative size-frequency power laws <span style="white-space:nowrap;">$N(&gt;D) \propto D^{-\alpha}$</span> measured across <code>334</code> OHRC tiles—confirming physical obstacle realism before training.
-            </p>
-            <div class="drishti-canvas-wrap">
-              <canvas id="drishti-sfd-canvas" width="420" height="240" aria-label="Log-log cumulative size-frequency distribution of 6,634 boulders and 506 craters"></canvas>
-            </div>
-            <div class="drishti-sfd-legend">
-              <span><i class="drishti-dot" style="background:#38bdf8;"></i>6,634 Boulders ($\alpha = 2.930, R^2 = 0.968$)</span>
-              <span><i class="drishti-dot" style="background:#f59e0b;"></i>506 Craters ($\alpha = 1.044, R^2 = 0.990$)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Closing Bridge -->
-    <section class="showcase-band" id="bridge" aria-labelledby="bridge-heading">
-      <div class="wrap">
-        <div class="bridge-card">
-          <div class="bridge-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <span class="showcase-eyebrow">05 · Where This Led Next</span>
-          <h2 id="bridge-heading">Physics-Guided Autonomy Across Domains</h2>
-          <p>
-            Coupling forward-model physics with calibrated epistemic uncertainty (<code>3.5%</code> ECE) and lightweight ONNX edge deployment carried directly into environmental dispersion modeling in <a href="../pravaah/"><code>PRAVAAH</code></a>, multi-sensor maritime EO pipelines in <a href="../radar-hsi/"><code>RADAR-HSI</code></a>, and battery health modeling in <a href="../cell-pinn/"><code>CELL-PINN</code></a>.
-          </p>
-          <div class="bridge-actions">
-            <a class="button" href="https://github.com/human1sh/DRISHTI" target="_blank" rel="noopener noreferrer">Source Code on GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>© 2026 Himanshu Abhay Bhisikar · All rights reserved.</span>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Planetary Autonomy &middot; ISRO Chandrayaan-2 OHRC &amp; TMC-2</div>
+    <h1>DRISHTI</h1>
+    <div class="hero-hook">Can a lunar rover see safely through 81% pitch-black shadows?</div>
+    <p class="lead">A 100% Indian lunar data autonomy pipeline built on ISRO’s 0.24–0.28 m/px Chandrayaan-2 OHRC strips and TMC-2 DTMs — pairing Lommel–Seeliger reflectance physics with a 64.7K-parameter calibrated hazard estimator running at 31.04 FPS on CPU.</p>
+    <div class="hero-brief">
+      <div><span>Real Lunar Archive</span><strong>4 OHRC Strips · 2 TMC-2 DTMs (pre-Apr 2024)</strong></div>
+      <div><span>Perception &amp; Trust</span><strong>+31.2% Crater F1 · 3.5% ECE · 0.038% FAR</strong></div>
+      <div><span>Safe Edge Routing</span><strong>31.04 FPS CPU · −46% to −68% Hazard</strong></div>
     </div>
-  </footer>
-
-  <!-- Native accessible figure lightbox -->
-  <dialog class="lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
-    <div class="lightbox-bar">
-      <strong id="lightbox-title">Figure</strong>
-      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    <p class="hero-origin">Strictly a lunar rover project (Shackleton–de Gerlache Ridge) · transferable proof for calibrated UGV off-road perception &amp; edge autonomy.</p>
+    <div class="hero-controls">
+      <div class="tog">Read:
+        <button id="m-plain" class="on" type="button">Plain English</button>
+        <button id="m-tech" type="button">Technical</button>
+      </div>
+      <div class="hero-hooks"><a class="prim" href="#story">Interactive story &darr;</a></div>
     </div>
-    <img id="lightbox-img" src="" alt="" />
-  </dialog>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="stage">
+        <div class="pipe-strip" id="pipe"></div>
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="DRISHTI lunar photometry and autonomy visualization"></svg>
+        <div id="ro"><span id="ro-left">Chandrayaan-2 OHRC · 0.25 m/px</span><span id="ro-right">Shackleton–de Gerlache Ridge</span></div>
+      </div>
+      <div class="deck">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav">
+          <button id="btn-prev" type="button">&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <button id="btn-next" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+    <div class="sentinels" id="sentinels"></div>
+  </div>
+</main>
+
+<section class="block" id="gallery-s">
+  <div class="sec-head">
+    <h2>The results in figures</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#story">&larr; Story &uarr;</a>
+      <a class="sec-btn prim" href="#dual-use">Transfer &amp; limits &darr;</a>
+    </div>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="kpi-band" id="stats"></div>
+  <div class="sec-nav sec-foot">
+    <a class="sec-btn" href="#story">&larr; Interactive story &uarr;</a>
+    <a class="sec-btn prim" href="#dual-use">Transfer &amp; limits &darr;</a>
+  </div>
+</section>
+
+<section class="block" id="dual-use">
+  <div class="sec-head">
+    <h2>Transferable proof &amp; honest limits</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#gallery-s">&larr; Figures &uarr;</a>
+      <a class="sec-btn" href="../../#projects">All projects</a>
+    </div>
+  </div>
+  <div class="dual-wrap">
+    <div class="dual-box">
+      <h3>Why DRISHTI matters beyond the Moon <span class="pill-c">Transfer</span></h3>
+      <ul>
+        <li><strong>Lunar rover autonomy (LUPEX / CY5):</strong> Safe traverse planning through extreme 88°–90° grazing shadows on real ISRO OHRC orbital imagery.</li>
+        <li><strong>Off-road UGV &amp; night-shadow perception:</strong> Same Lommel–Seeliger / SfS physics-disentanglement and connected-basin A* pipeline transfers directly to unlit terrestrial UGVs.</li>
+        <li><strong>Edge trust discipline:</strong> 3.5% ECE calibration + 0.038% shadow false-alarm rate + 31.04 FPS single-file 425.4 KB ONNX CPU runtime.</li>
+      </ul>
+    </div>
+    <div class="dual-box">
+      <h3>What remains open (honest limits)</h3>
+      <ul>
+        <li><strong>Strictly lunar data:</strong> Evaluated only on 4 pre-April 2024 Chandrayaan-2 OHRC strips; no terrestrial off-road dataset claim is made here.</li>
+        <li><strong>TMC-2 DTM rollover:</strong> 10 m/px stereo DTMs resolve large ridges (4.0%–38.7% coverage) but smooth out sub-10 m micro-craters.</li>
+        <li><strong>Pseudo-labeled supervision:</strong> Ground truth combines multi-cue photometry &amp; physical SFD audits rather than human-walked rover logs.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hire" id="hire"></div>
+  <div class="cta-row">
+    <p id="ask"></p>
+    <div class="cta-links" id="links"></div>
+  </div>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+
+const ORBITS = [
+  { name: 'Orbit 01 (Dec 2021)', inc: '88.4°', shadow: '35.8 m/m', hazard: '−52%', slope: '2.14°' },
+  { name: 'Orbit 02 (Jan 2022)', inc: '88.1°', shadow: '30.6 m/m', hazard: '−46%', slope: '1.52°' },
+  { name: 'Orbit 03 (Jan 2022)', inc: '89.2°', shadow: '48.2 m/m', hazard: '−61%', slope: '3.28°' },
+  { name: 'Orbit 04 (Mar 2023)', inc: '90.0°', shadow: '57.3 m/m', hazard: '−68%', slope: '4.06°' }
+];
+
+const PROJECT = {
+  chapters: [
+    { m: 'shadow', stage: 'Problem', stagetech: '88°–90° Grazing Sun', h: 'A 1 m boulder casts a 57 m shadow',
+      plain: 'At the lunar south pole, the Sun skims right along the horizon. Up to 81% of a camera frame turns pitch black — making ordinary vision models confuse flat harmless shadows with deadly cliffs.',
+      tech: 'At solar incidence i = 88.13°–90.04° across the Shackleton–de Gerlache Ridge, shadow length ratios reach 30.6–57.3 m/m. Raw intensity entangles topography with solar angle, blinding brightness-only detectors.',
+      points: [['Solar incidence', '88.13° – 90.04° grazing'], ['Shadow fraction', 'Up to 81% pitch-black frame'], ['Shadow ratio', '30.6 – 57.3 m per meter height']],
+      jargon: ['Brightness–slope illusion', 'Dark pixels can be flat shadowed ground or steep walls facing away from the Sun.'],
+      team: 'Exact motivation from pre-April 2024 ISRO Chandrayaan-2 OHRC strips.' },
+    { m: 'ingest', stage: 'Ingest', stagetech: 'Zero-Copy PDS4', h: 'Streaming gigabyte OHRC strips safely',
+      plain: 'Each Chandrayaan-2 strip is huge — up to 12,000 × 101,074 pixels. DRISHTI reads official ISRO XML metadata and memory-maps only the active window straight from disk without crashing RAM.',
+      tech: 'Zero-copy np.memmap ingestion parses official PDS4 .xml labels (<isda:solar_incidence>, <isda:sun_azimuth>), skips preview products, enforces <2024-04-01 cutoff, and matches 10 m/px South Polar TMC-2 DTMs.',
+      points: [['Strip scale', '12,000 × 101,074 px @ 0.25 m/px'], ['DTM pairing', '10 m/px TMC-2 auto-footprint'], ['Data rule', '100% ISRO · zero synthetic fill']],
+      jargon: ['np.memmap', 'Maps huge files on disk as arrays so the CPU reads only the slice currently needed.'],
+      team: '4 real CY5 / LUPEX candidate OHRC strips ingested cleanly.' },
+    { m: 'georef', stage: 'Georef', stagetech: 'Polar J⁻¹ Rotation', h: 'Fixing compass angles near the pole',
+      plain: 'Near the South Pole, lines of longitude squeeze together like slices of a pie. Using raw compass sun angles bends the illumination arrow wrong — so DRISHTI rotates the Sun vector directly into the camera frame.',
+      tech: 'Maps (Scan, Pixel) → South Polar Stereographic (X, Y) → IAU:30100 (Lat, Lon) via O(1) RegularGridInterpolator, transforming compass solar azimuth into exact sensor-frame illumination via inverse Jacobian J⁻¹.',
+      points: [['CRS', 'IAU:30100 South Polar Stereo'], ['Eliminates', 'Meridian convergence at −89.45° S'], ['Lookup cost', 'O(1) RegularGridInterpolator']],
+      jargon: ['Inverse Jacobian J⁻¹', 'A 2×2 local matrix translating map directions into camera pixel row/column directions.'],
+      team: 'Keeps shadow-direction physics aligned with every single orbital scanline.' },
+    { m: 'sfs', stage: 'Physics', stagetech: 'Lommel–Seeliger + SfS', h: 'Recovering hidden slopes inside shadows',
+      plain: 'By modeling how dusty lunar regolith scatters low-angle sunlight, DRISHTI separates surface brightness from actual slope and fills stereo gaps left behind by permanently shadowed regions.',
+      tech: 'Standardized Lommel–Seeliger reflectance normalization feeds Frankot–Chellappa Shape-from-Shading anchored to sunlit-regolith I₀, filling TMC-2 stereo voids (only 4.0%–38.7% raw stereo coverage).',
+      points: [['TMC-2 raw coverage', '4.0% – 38.7% stereo valid'], ['SfS mean slope', '2.09° – 6.62° recovered'], ['Output', 'Multi-cue physical supervision']],
+      jargon: ['Lommel–Seeliger law', 'The classic reflectance law for dark, powdery, airless surfaces like the Moon’s regolith.'],
+      team: 'Turns 81%-shadowed strips into slope-aware training targets.' },
+    { m: 'sfd', stage: 'Audit', stagetech: 'Planetary SFD Laws', h: 'Checking boulders obey real Moon physics',
+      plain: 'Before training any neural network, DRISHTI measures every detected rock and crater in real meters and checks if their counts match decades of lunar geology — proving the labels are physically real.',
+      tech: 'Across 334 tiles (1.4492 km²), 6,634 boulders follow N(>D) ∝ D⁻²·⁹³⁰ (R² = 0.9683), matching canonical lunar fragmentation, and 506 craters follow α = 1.044 (R² = 0.9904).',
+      points: [['Boulders audited', '6,634 (0.54–3.33 m, α=2.930)'], ['Craters audited', '506 (2.42–72.72 m, α=1.044)'], ['Fit quality', 'R² = 0.9683 / 0.9904']],
+      jargon: ['Size-Frequency Distribution', 'Power-law curve telling planetary scientists whether a crater/rock catalog matches natural impacts.'],
+      team: 'Physical sanity gate executed strictly prior to ML training.' },
+    { m: 'unet', stage: 'Model', stagetech: '64.7K Solar U-Net', h: 'Tiny calibrated model beats raw baselines',
+      plain: 'A featherweight 64,707-parameter U-Net learns in the Sun-aligned frame to spot real craters and boulders without panicking at empty shadows — boosting crater recall by 1.9× with near-zero false alarms.',
+      tech: 'Trained on 202/66/66 spatial splits, the 64.7K solar-frame U-Net delivers +31.2% relative crater F1 (1.9× recall), 3.5% Macro ECE calibration, and 0.038% boulder shadow false-alarm rate.',
+      points: [['Parameter count', '64,707 params (compact U-Net)'], ['Crater gain', '+31.2% rel. F1 · 1.9× recall'], ['Calibration', '3.5% ECE · 0.038% shadow FAR']],
+      jargon: ['Expected Calibration Error', 'Measures whether “80% confident” really means right 80% of the time — critical for rover safety.'],
+      team: 'Balanced spatial splits prevent neighboring-tile leakage.' },
+    { m: 'onnx', stage: 'Edge', stagetech: '31.04 FPS ONNX CPU', h: 'Flight-ready 425 KB model at 31 FPS',
+      plain: 'Exported to a single 425 KB ONNX file, DRISHTI runs at 31 frames per second on an ordinary CPU — nearly 3× faster than PyTorch with virtually zero difference in predicted probabilities.',
+      tech: 'Single-file 425.4 KB ONNX FP32 achieves 32.22 ms latency (31.04 FPS, 2.82× PyTorch) with 4×10⁻⁶ max probability parity. INT8 compresses to 217.8 KB with ΔF1 = 0.0023.',
+      points: [['ONNX FP32', '425.4 KB · 32.22 ms · 31.04 FPS'], ['ONNX INT8', '217.8 KB · ΔF1 = 0.0023'], ['Parity', '4×10⁻⁶ max prob diff vs PyTorch']],
+      jargon: ['Zero-drift export', 'Running the exact same hazard predictions outside Python on embedded CPU hardware.'],
+      team: 'Backed by 18/18 passing unit, photometry, georef, A*, and ONNX tests.' },
+    { m: 'astar', stage: 'Route', stagetech: 'Connected A* ≤15°', h: 'Hard tip-over wall cuts hazard up to 68%', snap: true,
+      plain: 'DRISHTI turns hazard maps into a safe driving corridor with a strict 15° slope wall. Across all 4 real orbits, it cuts hazard exposure by 46% to 68% while adding less than 2.3% extra driving distance.',
+      tech: 'Max-pools ONNX probabilities onto a ~4.0 m/cell grid with hard >15° slope barrier, enforces connected landing-pad-to-science reachability via scipy.ndimage.label, and exports GeoJSON traverses.',
+      points: [['Hazard reduction', '−46.0% to −67.7% across 4 orbits'], ['Max route slope', '1.52° – 4.06° (hard 15° wall)'], ['Detour cost', '+0.00% to +2.28% (saves energy)']],
+      jargon: ['Connected-basin guarantee', 'Prevents A* from picking an unreachable science target trapped inside a steep crater rim.'],
+      team: 'Pick an orbit below to inspect its real incidence, shadow, and A* safety gain.' },
+    { m: 'sun', stage: 'Explore', stagetech: 'Sun-Angle Slider', h: 'Interactive grazing-sun shadow simulator', x: true,
+      plain: 'Slide the solar angle from 80° down to 90° and watch a single 1-meter boulder stretch its pitch-black shadow across the terrain — showing why naive brightness detectors break at the poles.',
+      tech: 'Real-time trigonometric shadow ratio L/h = tan(i) coupled with grazing-incidence brightness collapse demonstrates the physical regime covered by DRISHTI’s 4 OHRC orbits (88.1°–90.0°).',
+      points: [['At i = 80.0°', 'Shadow length = 5.7 m / m height'], ['At i = 88.4°', 'Shadow length = 35.8 m / m height'], ['At i = 89.0°', 'Shadow length = 57.3 m / m height']],
+      jargon: ['Grazing regime', 'Above 88°, every single 0.1° drop in Sun elevation multiplies shadow length drastically.'],
+      team: 'Live physics intuition matching the Shackleton–de Gerlache Ridge geometry.' }
+  ],
+  charts: [
+    { k: 'bar', t: 'Hazard Exposure Reduction by Orbit', rows: [['Orbit 02 (88.1°)', 46.0, '#7dd3fc', '−46.0%'], ['Orbit 01 (88.4°)', 52.0, '#d4953a', '−52.0%'], ['Orbit 03 (89.2°)', 61.0, '#fbbf24', '−61.0%'], ['Orbit 04 (90.0°)', 67.7, '#4ade80', '−67.7%']], n: 'Connected-basin A* (~4.0 m/cell) with hard 15° tip-over wall.' },
+    { k: 'bar', t: 'Max Route Slope vs 15° Safety Limit', rows: [['Orbit 02', 1.52, '#4ade80', '1.52°'], ['Orbit 01', 2.14, '#4ade80', '2.14°'], ['Orbit 04', 4.06, '#d4953a', '4.06°'], ['Hard Limit', 15.0, '#f87171', '15.0° wall']], n: 'Every planned traverse stays comfortably below the rover tip-over limit.' },
+    { k: 'bar', t: 'On-CPU Inference Speed (FPS, higher is better)', rows: [['PyTorch FP32', 11.0, '#7dd3fc', '11.0 FPS (90.7 ms)'], ['ONNX FP32', 31.04, '#4ade80', '31.04 FPS (32.2 ms)'], ['ONNX Size', 425.4 / 15, '#d4953a', '425.4 KB single file']], n: '2.82× PyTorch speedup with 4×10⁻⁶ max probability parity.' },
+    { k: 'stack', t: 'Spatial Dataset Split (334 Tiles · 1.45 km²)', rows: [['Train (202)', 202, '#7dd3fc'], ['Val (66)', 66, '#fbbf24'], ['Test (66)', 66, '#4ade80']], n: '6,634 boulders (α=2.930) and 506 craters (α=1.044) verified in meters.' },
+    { k: 'big', t: 'Crater Detection Gain vs Baseline', val: '+31.2% F1', sub: '1.9× crater recall · 3.5% Macro ECE · 0.038% boulder shadow FAR.', n: '64,707-parameter solar-frame U-Net on real Chandrayaan-2 OHRC strips.' },
+    { k: 'big', t: 'Test Suite & Provenance', val: '18 / 18 PASS', sub: 'Unit, photometry, georef, A*, and ONNX parity checks.', n: 'Pre-April 2024 ISRO archive strictly; zero synthetic terrain.' }
+  ],
+  stats: [
+    [31.2, 1, '%', 'Crater F1 Gain', '1.9× recall vs base', '#story'],
+    [3.5, 1, '%', 'Macro ECE', 'Calibrated UQ', '#gallery-s'],
+    [67.7, 1, '%', 'Max Hazard Cut', '46%–68% across 4 orbits', '#gallery-s'],
+    [31.04, 2, ' FPS', 'ONNX FP32 CPU', '32.22 ms · 425 KB', '#gallery-s'],
+    [18, 0, '/18', 'Tests Passing', 'Zero synthetic fill', '#dual-use']
+  ],
+  hire: [
+    ['Photometry', 'Lommel–Seeliger reflectance + Frankot–Chellappa SfS for extreme shadows.'],
+    ['Selenodesy', 'Zero-copy PDS4 memmap + polar stereographic J⁻¹ sun-vector transform.'],
+    ['Calibration', '3.5% ECE + 0.038% FAR verified against physical power-law SFD audits.'],
+    ['Edge Routing', '425 KB ONNX @ 31 FPS feeding hard-constrained connected-basin A*.']
+  ],
+  ask: 'Strictly lunar rover project built on 100% ISRO Chandrayaan-2 OHRC & TMC-2 data — transferable proof for UGV perception, calibration, and edge autonomy.',
+  links: [['View GitHub Repo ↗', 'https://github.com/human1sh/DRISHTI', true], ['← All Projects', '../../#projects', false]]
+};
+
+let cur = 0, orbitIdx = 0, sunInc = 88.4;
+let animRaf = 0, animT0 = performance.now(), animUpdate = null;
+const svg = $('#stage-svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btnPrev = $('#btn-prev'), btnNext = $('#btn-next');
+function stopAnim() { if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; } animUpdate = null; }
+function startAnim(fn) {
+  stopAnim(); animUpdate = fn; animT0 = performance.now();
+  const loop = now => { if (animUpdate) animUpdate((now - animT0) * 0.001); if (!RM) animRaf = requestAnimationFrame(loop); };
+  fn(0); if (!RM) animRaf = requestAnimationFrame(loop);
+}
+function drawHud(title, l1, l2, l3, stroke = '#d4953a') {
+  const g = mk('g', { id: 'stage-hud' });
+  g.appendChild(mk('rect', { x: 342, y: 14, width: 240, height: 84, rx: 8, fill: 'rgba(11,11,14,0.92)', stroke, 'stroke-width': 1.4 }));
+  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = title;
+  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = l1;
+  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l2;
+  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l3;
+  svg.appendChild(g);
+}
+function buildPipe() {
+  $('#pipe').innerHTML = PROJECT.chapters.map((c, i) => `<button type="button" class="pipe-pill${i === cur ? ' on' : ''}" data-go="${i}">${i + 1}. ${c.stage}</button>`).join('');
+  $('#pipe').querySelectorAll('[data-go]').forEach(b => b.onclick = () => jumpChapter(+b.dataset.go, true));
+}
+
+function drawStage() {
+  stopAnim(); svg.innerHTML = '';
+  const m = PROJECT.chapters[cur].m;
+  for (let y = 135; y <= 515; y += 60) svg.appendChild(mk('line', { x1: 28, y1: y, x2: 572, y2: y, stroke: 'rgba(255,255,255,0.045)' }));
+
+  if (m === 'shadow') {
+    drawHud('1 · GRAZING SUN SHADOW', 'Incidence: 88.1°–90.0°', '1 m boulder → 57 m shadow', 'Up to 81% pitch-black', '#f87171');
+    svg.appendChild(mk('rect', { x: 32, y: 380, width: 536, height: 110, rx: 6, fill: '#1a1d24', stroke: 'rgba(255,255,255,0.16)' }));
+    const sh = mk('rect', { x: 165, y: 380, width: 220, height: 18, fill: '#050608' });
+    const ray = mk('line', { stroke: '#fbbf24', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' });
+    svg.appendChild(sh);
+    svg.appendChild(mk('polygon', { points: '125,380 142,320 172,332 168,380', fill: '#9ca3af', stroke: '#f4f2ec', 'stroke-width': 1.2 }));
+    svg.appendChild(ray);
+    const lbl = mk('text', { x: 300, y: 455, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 });
+    svg.appendChild(lbl);
+    startAnim(t => {
+      const f = 0.5 - 0.5 * Math.cos(t * 0.9);
+      const len = 110 + f * 265;
+      sh.setAttribute('width', len.toFixed(1));
+      ray.setAttribute('x1', '50'); ray.setAttribute('y1', (310 - f * 22).toFixed(1));
+      ray.setAttribute('x2', (165 + len).toFixed(1)); ray.setAttribute('y2', '380');
+      lbl.textContent = `Sun i = ${(84 + f * 5.2).toFixed(1)}° → Shadow ratio ${(9.5 + f * 47.8).toFixed(1)} m/m`;
+    });
+
+  } else if (m === 'ingest') {
+    drawHud('2 · ZERO-COPY PDS4', '12k × 101k px OHRC', 'np.memmap streaming', '4 strips · 2 TMC-2 DTMs', '#7dd3fc');
+    svg.appendChild(mk('rect', { x: 110, y: 145, width: 380, height: 300, rx: 8, fill: '#0c1520', stroke: 'rgba(125,211,252,0.3)' }));
+    const win = mk('rect', { x: 122, y: 158, width: 356, height: 64, rx: 5, fill: 'rgba(212,149,58,0.2)', stroke: '#d4953a', 'stroke-width': 2.2 });
+    svg.appendChild(win);
+    const lbl = mk('text', { x: 300, y: 482, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    svg.appendChild(lbl);
+    for (let y = 175; y < 440; y += 34) svg.appendChild(mk('line', { x1: 122, y1: y, x2: 478, y2: y, stroke: 'rgba(255,255,255,0.06)' }));
+    startAnim(t => {
+      const y = 158 + ((t * 68) % 210);
+      win.setAttribute('y', y.toFixed(1));
+      lbl.textContent = `Streaming tile row ${Math.round((y - 158) * 480)} / 101,074 px`;
+    });
+
+  } else if (m === 'georef') {
+    drawHud('3 · POLAR J⁻¹ ROTATION', 'IAU:30100 Stereo', '−89.45° S pole fix', 'O(1) Grid Interpolator', '#4ade80');
+    const cx = 300, cy = 305;
+    [55, 105, 150].forEach(r => svg.appendChild(mk('circle', { cx, cy, r, fill: 'none', stroke: 'rgba(125,211,252,0.22)', 'stroke-dasharray': '4 4' })));
+    for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4;
+      svg.appendChild(mk('line', { x1: cx, y1: cy, x2: cx + Math.cos(a) * 150, y2: cy + Math.sin(a) * 150, stroke: 'rgba(255,255,255,0.12)' }));
+    }
+    const sunArr = mk('line', { x1: cx, y1: cy, stroke: '#fbbf24', 'stroke-width': 3 });
+    const camArr = mk('line', { x1: cx, y1: cy, stroke: '#4ade80', 'stroke-width': 3 });
+    svg.appendChild(sunArr); svg.appendChild(camArr);
+    svg.appendChild(mk('circle', { cx, cy, r: 7, fill: '#f4f2ec' }));
+    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Amber: Compass Sun Azimuth · Green: J⁻¹ Sensor-Frame Vector';
+    startAnim(t => {
+      const a1 = t * 0.6, a2 = a1 + 0.55;
+      sunArr.setAttribute('x2', (cx + Math.cos(a1) * 120).toFixed(1)); sunArr.setAttribute('y2', (cy + Math.sin(a1) * 120).toFixed(1));
+      camArr.setAttribute('x2', (cx + Math.cos(a2) * 120).toFixed(1)); camArr.setAttribute('y2', (cy + Math.sin(a2) * 120).toFixed(1));
+    });
+
+  } else if (m === 'sfs') {
+    drawHud('4 · PHOTOMETRY + SfS', 'Lommel–Seeliger norm', 'Frankot–Chellappa SfS', 'Mean slope: 2.09°–6.62°', '#d4953a');
+    svg.appendChild(mk('rect', { x: 48, y: 158, width: 235, height: 245, rx: 8, fill: '#0b0c10', stroke: '#f87171', 'stroke-width': 1.4 }));
+    svg.appendChild(mk('text', { x: 165, y: 184, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'RAW OHRC (VOID)';
+    svg.appendChild(mk('rect', { x: 317, y: 158, width: 235, height: 245, rx: 8, fill: '#121923', stroke: '#4ade80', 'stroke-width': 1.4 }));
+    svg.appendChild(mk('text', { x: 434, y: 184, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'SfS RECOVERED DEM';
+    const rawC = mk('circle', { cx: 165, cy: 295, r: 58, fill: '#030406', stroke: '#475569' });
+    const sfsWave = mk('path', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.5 });
+    svg.appendChild(rawC); svg.appendChild(sfsWave);
+    svg.appendChild(mk('text', { x: 300, y: 454, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'TMC-2 raw stereo (4%–38.7%) + sunlit I₀ SfS void-fill';
+    startAnim(t => {
+      let d = 'M 338 300 ';
+      for (let i = 0; i <= 16; i++) {
+        const x = 338 + i * 12;
+        const y = 300 - Math.sin(i * 0.45 + t * 2) * 32 - Math.cos(i * 0.8) * 10;
+        d += `L ${x} ${y.toFixed(1)} `;
+      }
+      sfsWave.setAttribute('d', d);
+    });
+
+  } else if (m === 'sfd') {
+    drawHud('5 · PLANETARY SFD AUDIT', '6,634 boulders (α=2.93)', '506 craters (α=1.04)', 'R² = 0.968 / 0.990', '#7dd3fc');
+    const ox = 76, oy = 425, w = 450, h = 240;
+    svg.appendChild(mk('rect', { x: ox, y: oy - h, width: w, height: h, rx: 6, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
+    const bLine = mk('polyline', { fill: 'none', stroke: '#d4953a', 'stroke-width': 2.8 });
+    const cLine = mk('polyline', { fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.8 });
+    svg.appendChild(bLine); svg.appendChild(cLine);
+    const scanDot = mk('circle', { r: 6, fill: '#4ade80' });
+    svg.appendChild(scanDot);
+    svg.appendChild(mk('text', { x: ox + w / 2, y: oy + 26, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'log₁₀ Diameter D (m) — Power-law audit across 1.45 km²';
+    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Amber: Boulders D⁻²·⁹³⁰ · Cyan: Craters D⁻¹·⁰⁴⁴';
+    startAnim(t => {
+      const pb = [], pc = [];
+      for (let i = 0; i <= 14; i++) {
+        const f = i / 14;
+        pb.push(`${(ox + f * w).toFixed(1)},${(oy - (0.92 - f * 0.78) * h).toFixed(1)}`);
+        pc.push(`${(ox + f * w).toFixed(1)},${(oy - (0.76 - f * 0.56) * h).toFixed(1)}`);
+      }
+      bLine.setAttribute('points', pb.join(' ')); cLine.setAttribute('points', pc.join(' '));
+      const p = (t * 0.45) % 1;
+      scanDot.setAttribute('cx', (ox + p * w).toFixed(1));
+      scanDot.setAttribute('cy', (oy - (0.92 - p * 0.78) * h).toFixed(1));
+    });
+
+  } else if (m === 'unet') {
+    drawHud('6 · 64.7K SOLAR U-NET', '+31.2% crater F1', '1.9× recall · 3.5% ECE', '0.038% shadow FAR', '#4ade80');
+    const blocks = [[70, 220, 48, 120, '#7dd3fc'], [150, 250, 48, 90, '#7dd3fc'], [255, 285, 84, 54, '#d4953a'], [380, 250, 48, 90, '#4ade80'], [460, 220, 48, 120, '#4ade80']];
+    const bEls = blocks.map(([x, y, w, h, c]) => {
+      const r = mk('rect', { x, y, width: w, height: h, rx: 6, fill: c, opacity: 0.35, stroke: c, 'stroke-width': 1.8 });
+      svg.appendChild(r); return r;
+    });
+    svg.appendChild(mk('path', { d: 'M 94 220 Q 300 135 484 220', fill: 'none', stroke: '#f5c36a', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }));
+    svg.appendChild(mk('text', { x: 300, y: 162, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'SKIP CONNECTIONS';
+    svg.appendChild(mk('text', { x: 300, y: 465, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '64,707 params · 202 / 66 / 66 spatial splits';
+    startAnim(t => {
+      const idx = Math.floor(t * 2.5) % bEls.length;
+      bEls.forEach((r, i) => r.setAttribute('opacity', i === idx ? '0.92' : '0.32'));
+    });
+
+  } else if (m === 'onnx') {
+    drawHud('7 · ONNX CPU EDGE', 'FP32: 31.04 FPS (32.2 ms)', 'Size: 425.4 KB (2.82×)', 'INT8: 217.8 KB', '#4ade80');
+    const items = [
+      { y: 195, lb: 'PyTorch FP32 — 90.7 ms (11.0 FPS)', w: 380, c: '#f87171' },
+      { y: 275, lb: 'ONNX FP32 — 32.2 ms (31.04 FPS)', w: 135, c: '#4ade80' },
+      { y: 355, lb: 'INT8 Size — 217.8 KB (ΔF1 0.0023)', w: 98, c: '#d4953a' }
+    ];
+    const bars = items.map(it => {
+      svg.appendChild(mk('text', { x: 64, y: it.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = it.lb;
+      svg.appendChild(mk('rect', { x: 64, y: it.y, width: 472, height: 24, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
+      const b = mk('rect', { x: 64, y: it.y, width: 0, height: 24, rx: 5, fill: it.c });
+      svg.appendChild(b); return { b, w: it.w };
+    });
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Max probability parity diff vs PyTorch: 4×10⁻⁶';
+    startAnim(t => {
+      const p = Math.min(1, (t * 0.7) % 1.35);
+      bars.forEach(({ b, w }) => b.setAttribute('width', (w * Math.min(1, p * 1.15)).toFixed(1)));
+    });
+
+  } else if (m === 'astar') {
+    const o = ORBITS[orbitIdx];
+    drawHud('8 · CONNECTED A* ROUTE', o.name, `Hazard: ${o.hazard} · i=${o.inc}`, `Max slope: ${o.slope} ≤ 15°`, '#4ade80');
+    svg.appendChild(mk('rect', { x: 46, y: 148, width: 508, height: 294, rx: 8, fill: '#0c1520', stroke: 'rgba(255,255,255,0.18)' }));
+    [[190, 260, 42], [330, 310, 50], [260, 380, 32]].forEach(([x, y, r]) => {
+      svg.appendChild(mk('circle', { cx: x, cy: y, r, fill: 'rgba(248,113,113,0.22)', stroke: '#f87171', 'stroke-width': 1.4 }));
+      svg.appendChild(mk('text', { x, y: y + 4, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 9.5 })).textContent = '>15°';
+    });
+    const pathPts = [[85, 385], [140, 200], [265, 195], [405, 225], [510, 360]];
+    svg.appendChild(mk('polyline', { points: pathPts.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#4ade80', 'stroke-width': 3, 'stroke-dasharray': '7 4' }));
+    const rover = mk('circle', { r: 8, fill: '#d4953a', stroke: '#f4f2ec', 'stroke-width': 1.5 });
+    svg.appendChild(rover);
+    svg.appendChild(mk('text', { x: 300, y: 482, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = `${o.name}: ${o.hazard} hazard · max slope ${o.slope} (15° hard wall)`;
+    $('#ro-right').textContent = `${o.name} · ${o.hazard}`;
+    startAnim(t => {
+      const f = (t * 0.45) % 1;
+      const seg = Math.min(pathPts.length - 2, Math.floor(f * (pathPts.length - 1)));
+      const lf = f * (pathPts.length - 1) - seg;
+      const x = pathPts[seg][0] + (pathPts[seg + 1][0] - pathPts[seg][0]) * lf;
+      const y = pathPts[seg][1] + (pathPts[seg + 1][1] - pathPts[seg][1]) * lf;
+      rover.setAttribute('cx', x.toFixed(1)); rover.setAttribute('cy', y.toFixed(1));
+    });
+
+  } else if (m === 'sun') {
+    const ratio = Math.tan(Math.min(89.2, sunInc) * Math.PI / 180);
+    drawHud('9 · SUN-ANGLE LAB', `Incidence: ${sunInc.toFixed(1)}°`, `Shadow: ${ratio.toFixed(1)} m/m`, 'OHRC: 88.1°–90.0°', sunInc > 87 ? '#f87171' : '#fbbf24');
+    svg.appendChild(mk('rect', { x: 40, y: 382, width: 520, height: 95, rx: 6, fill: '#1a1d24' }));
+    const shW = Math.min(380, ratio * 6.4);
+    svg.appendChild(mk('rect', { x: 145, y: 382, width: shW, height: 18, fill: '#050608' }));
+    svg.appendChild(mk('polygon', { points: '115,382 128,332 148,342 146,382', fill: '#9ca3af' }));
+    const beam = mk('line', { x1: 42, y1: 315, x2: 145 + shW, y2: 382, stroke: '#fbbf24', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' });
+    svg.appendChild(beam);
+    svg.appendChild(mk('text', { x: 300, y: 456, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = `1 m boulder casts ${ratio.toFixed(1)} m shadow at i = ${sunInc.toFixed(1)}°`;
+    $('#ro-right').textContent = `i=${sunInc.toFixed(1)}° · ${ratio.toFixed(1)} m/m`;
+    startAnim(t => beam.setAttribute('stroke-dashoffset', (-t * 28).toFixed(1)));
+  }
+}
+
+function renderSteps() {
+  deckBody.innerHTML = PROJECT.chapters.map((ch, i) => {
+    const pts = ch.points ? `<ul class="ch-points">${ch.points.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>` : '';
+    const jarg = ch.jargon ? `<div class="jargon"><b>${ch.jargon[0]}</b>${ch.jargon[1]}</div>` : '';
+    const oCtrl = ch.snap ? `<div id="chips">${ORBITS.map((o, oi) => `<button class="chip${oi === orbitIdx ? ' on' : ''}" type="button" data-o="${oi}">${o.name.split(' (')[0]}</button>`).join('')}</div><div id="drawer"><b>${ORBITS[orbitIdx].name}:</b> i=${ORBITS[orbitIdx].inc} · shadow ${ORBITS[orbitIdx].shadow} · hazard ${ORBITS[orbitIdx].hazard} · max slope ${ORBITS[orbitIdx].slope}</div>` : '';
+    const sCtrl = ch.x ? `<div class="snap-row"><label>Solar incidence angle: <span id="i-val">${sunInc.toFixed(1)}°</span><input id="i-slide" type="range" min="80" max="89.2" step="0.1" value="${sunInc}"></label><button id="i-reset" type="button">Reset 88.4°</button></div>` : '';
+    return `<div class="step${i === cur ? ' on' : ''}" id="ch-${i}"><small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${oCtrl}${sCtrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
+  }).join('');
+  deckBody.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { orbitIdx = +b.dataset.o; renderSteps(); drawStage(); });
+  const sl = $('#i-slide'); if (sl) sl.oninput = () => { sunInc = +sl.value; $('#i-val').textContent = sunInc.toFixed(1) + '°'; drawStage(); };
+  const rs = $('#i-reset'); if (rs) rs.onclick = () => { sunInc = 88.4; renderSteps(); drawStage(); };
+}
+
+function jumpChapter(idx, doScroll) {
+  if (idx < 0 || idx >= PROJECT.chapters.length) return;
+  cur = idx;
+  $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
+  deckBody.scrollTop = 0; deckPos.textContent = (idx + 1) + ' / ' + PROJECT.chapters.length;
+  btnPrev.disabled = idx === 0; btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Figures ↓';
+  buildPipe(); drawStage();
+  if (doScroll) { const s = document.getElementById('sent-' + idx); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+}
+function buildSentinels() {
+  $('#sentinels').innerHTML = PROJECT.chapters.map((_, i) => `<div class="sentinel" id="sent-${i}" data-idx="${i}"></div>`).join('');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && +e.target.dataset.idx !== cur) jumpChapter(+e.target.dataset.idx, false); }), { rootMargin: '-35% 0px -55% 0px' });
+  $$('.sentinel').forEach(el => io.observe(el));
+}
+function buildGallery() {
+  $('#gal').innerHTML = PROJECT.charts.map(c => {
+    let b = '';
+    if (c.k === 'bar') {
+      const mx = Math.max(...c.rows.map(r => r[1]));
+      b = `<svg viewBox="0 0 360 ${c.rows.length * 38}" role="img" aria-label="${c.t}">` +
+        c.rows.map(([l, v, col, txt], i) => {
+          const w = Math.max(8, Math.round(v / mx * 240));
+          return `<text x="0" y="${i * 38 + 13}" font-size="11.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text>` +
+            `<rect class="bar" x="0" y="${i * 38 + 18}" width="${w}" height="14" rx="3" fill="${col}"/>` +
+            `<text x="${w + 8}" y="${i * 38 + 29}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
+        }).join('') + `</svg>`;
+    } else if (c.k === 'stack') {
+      b = `<div class="sk">${c.rows.map(([, v, col]) => `<i style="flex:${v};background:${col}"></i>`).join('')}</div>` +
+        `<div class="lg">${c.rows.map(([l, v, col]) => `<span><i style="background:${col}"></i>${l}</span>`).join('')}</div>`;
+    } else {
+      b = `<div class="big">${c.val}</div><p style="margin:.2rem 0 0;color:var(--ink);font-size:.9rem;line-height:1.38">${c.sub}</p>`;
+    }
+    return `<figure><figcaption>${c.t}</figcaption>${b}<p class="n">${c.n}</p></figure>`;
+  }).join('');
+  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.2 });
+  $$('figure').forEach(f => fio.observe(f));
+  $('#stats').innerHTML = PROJECT.stats.map(([to, dec, suf, lbl, sub, href]) => `<a class="kpi-item" href="${href}"><b data-to="${to}" data-dec="${dec}" data-suf="${suf}">0</b><span>${lbl}</span><small>${sub}</small></a>`).join('');
+  let ran = false;
+  const kio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || ran) return; ran = true;
+    $$('#stats b').forEach(el => {
+      const to = +el.dataset.to, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = performance.now();
+      const tick = n => { const p = RM ? 1 : Math.min(1, (n - t0) / 1100); el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    kio.disconnect();
+  }), { threshold: 0.25 });
+  kio.observe($('#stats'));
+}
+function buildFooter() {
+  $('#hire').innerHTML = PROJECT.hire.map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join('');
+  $('#ask').textContent = PROJECT.ask;
+  $('#links').innerHTML = PROJECT.links.map(([t, u, prim]) => `<a href="${u}" class="${prim ? 'prim' : ''}"${u.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${t}</a>`).join('');
+}
+renderSteps(); buildPipe(); buildSentinels(); buildGallery(); buildFooter(); drawStage();
+const setLevel = t => { document.body.classList.toggle('tech', t); $('#m-tech').classList.toggle('on', t); $('#m-plain').classList.toggle('on', !t); };
+$('#m-plain').onclick = () => setLevel(0); $('#m-tech').onclick = () => setLevel(1);
+btnPrev.onclick = () => jumpChapter(cur - 1, true);
+btnNext.onclick = () => { if (cur < PROJECT.chapters.length - 1) jumpChapter(cur + 1, true); else window.scrollTo({ top: $('#gallery-s').offsetTop - 64, behavior: RM ? 'auto' : 'smooth' }); };
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href').slice(1); const el = document.getElementById(id); if (el) { e.preventDefault(); window.scrollTo({ top: el.offsetTop - 64, behavior: RM ? 'auto' : 'smooth' }); } }));
+addEventListener('scroll', () => { const d = document.documentElement; $('#bar').style.width = Math.min(100, scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'; }, { passive: true });
+requestAnimationFrame(() => requestAnimationFrame(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }));
+setTimeout(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }, 120);
+</script>
 </body>
 </html>
