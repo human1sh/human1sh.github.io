@@ -4484,3 +4484,21 @@ body.no-top-bar #focus .focus-item p {
   font-size: 1.06rem !important;
   line-height: 1.65;
 }
+
+/* --- Prevent #projects from ever overlapping #appointments (Where I've worked) --- */
+body.no-top-bar #projects {
+  height: auto !important;
+  min-height: 100vh;
+  padding-bottom: 112px !important;
+  overflow: visible !important;
+  position: relative;
+  z-index: 1;
+}
+
+#projects .pj-spot {
+  min-height: 300px;
+}
+
+#projects .pj-spot-media img {
+  min-height: 260px;
+}
