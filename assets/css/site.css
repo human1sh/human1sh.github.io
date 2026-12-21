@@ -4302,14 +4302,23 @@ body.no-top-bar #contact .home-heading h2 {
   }
 }
 
+.home-heading,
 #projects .home-heading,
 #appointments .home-heading,
 #toolkit .home-heading,
 #publications .home-heading,
 #notes .home-heading {
-  margin-bottom: clamp(40px, 5.6vw, 60px);
+  margin-bottom: clamp(58px, calc(5.6vw + 18px), 78px);
 }
 
 #publications .citations {
   border-top: 0;
+}
+
+#publications .citations li:first-child {
+  padding-top: 0;
+}
+
+#publications .citations li:first-child::before {
+  top: 3px;
 }
