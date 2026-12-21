@@ -797,8 +797,7 @@
     s.x = rad * Math.cos(theta);
     s.y = rad * Math.sin(theta);
     s.z = randomZ ? Math.max(1, Math.random() * w) : w;
-    var tint = Math.random();
-    s.color = tint < 0.14 ? "#f6c478" : tint < 0.28 ? "#bae6fd" : "#f8fafc";
+    s.color = "#ffffff";
   }
 
   function resize() {

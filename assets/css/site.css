@@ -4278,3 +4278,38 @@ body.no-top-bar #contact .home-heading h2 {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Strict margin containment, 2x section-header spacing, clean Publications top --- */
+@media (min-width: 1024px) {
+  .home-heading {
+    flex-wrap: nowrap;
+    gap: 16px 24px;
+    min-width: 0;
+  }
+
+  .home-heading h2 {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .home-heading p {
+    white-space: normal;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font-size: clamp(14.5px, 1.25vw, 16.5px);
+    text-align: right;
+  }
+}
+
+#projects .home-heading,
+#appointments .home-heading,
+#toolkit .home-heading,
+#publications .home-heading,
+#notes .home-heading {
+  margin-bottom: clamp(40px, 5.6vw, 60px);
+}
+
+#publications .citations {
+  border-top: 0;
+}
