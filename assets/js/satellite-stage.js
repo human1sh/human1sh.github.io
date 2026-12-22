@@ -48,7 +48,7 @@
   if (!ctx) return;
 
   const GRID_N = 26;
-  const CYCLE_MS = 3000;
+  const CYCLE_MS = 5000;
   const MORPH_MS = 650;
   const BASE_DEPTH = -0.14;
   const BASE_YAW = Math.PI / 4;
@@ -401,7 +401,6 @@
   let dragStartX = 0;
   let dragStartYaw = 0;
 
-  let swathPhase = 0;
   let scanSweepT = 1;
   let lastTime = performance.now();
   let animTime = 0;
@@ -1066,7 +1065,7 @@
     return { x, y };
   }
 
-  function drawSatelliteAndBeam(project, pal, swathV) {
+  function drawSatelliteAndBeam(project, pal, swathV, uOrb, passT) {
     ctx.save();
     ctx.beginPath();
     for (let s = 0; s <= 40; s++) {
@@ -1080,7 +1079,6 @@
     ctx.stroke();
     ctx.restore();
 
-    const uOrb = 0.5 + 0.24 * Math.sin(animTime * 0.55);
     const sat = getOrbitPoint(uOrb);
     const hoverY = Math.sin(animTime * 2.1) * 3.5;
     const sx = sat.x;
@@ -1128,7 +1126,7 @@
 
     ctx.save();
     ctx.translate(sx, sy);
-    ctx.rotate(-0.18 + Math.cos(animTime * 0.55) * 0.04);
+    ctx.rotate(-0.14 + (passT - 0.5) * 0.14);
 
     const wing = (sign) => {
       const x1 = sign * 11;
@@ -1207,7 +1205,6 @@
 
     if (!prefersReduced) {
       animTime += dt / 1000;
-      swathPhase += dt / 1000;
     }
 
     dragYaw = lerp(dragYaw, targetDragYaw, clamp(dt * 0.012, 0, 1));
@@ -1235,14 +1232,20 @@
       currentHeights[k] = lerp(prevMap[k], currMap[k], easeT);
     }
 
+    const sweepFrac = clamp(cycleElapsed / CYCLE_MS, 0, 1);
     if (progressFill) {
-      const pct = clamp((cycleElapsed / CYCLE_MS) * 100, 0, 100);
-      progressFill.style.width = `${pct.toFixed(2)}%`;
+      progressFill.style.width = `${(sweepFrac * 100).toFixed(2)}%`;
     }
 
     const pal = getPalette();
     const project = makeProjector(yaw);
-    const swathV = prefersReduced ? 0.0 : Math.sin(swathPhase * 0.85) * 0.68;
+    const passT = prefersReduced
+      ? 0.5
+      : currScene % 2 === 0
+        ? sweepFrac
+        : 1 - sweepFrac;
+    const uOrb = prefersReduced ? 0.5 : lerp(0.24, 0.76, passT);
+    const swathV = prefersReduced ? 0.0 : lerp(-0.74, 0.74, passT);
 
     const w0 = sceneWeight(0);
     const w1 = sceneWeight(1);
@@ -1258,7 +1261,7 @@
     drawCityProps(project, pal, w2);
     drawForestProps(project, pal, w3);
 
-    drawSatelliteAndBeam(project, pal, swathV);
+    drawSatelliteAndBeam(project, pal, swathV, uOrb, passT);
 
     window.requestAnimationFrame(frame);
   }

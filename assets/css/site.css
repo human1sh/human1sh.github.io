@@ -4617,12 +4617,12 @@ body.no-top-bar #projects {
 .eo-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(2.4rem, 4.7vw, 3.9rem);
+  font-size: clamp(2.05rem, 3.5vw, 3.15rem);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.028em;
   color: var(--ink);
-  max-width: 14ch;
+  max-width: 24ch;
 }
 
 .eo-accent {
