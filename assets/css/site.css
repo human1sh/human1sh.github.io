@@ -5540,21 +5540,21 @@ body.no-top-bar #projects {
 
 /* Final cascade override: compact 2x4 single-screen fit for Appointments & Education */
 body.no-top-bar #appointments {
-  padding-top: 1.35rem !important;
-  padding-bottom: 4.8rem !important;
+  padding-top: 3.4rem !important;
+  padding-bottom: 4.4rem !important;
 }
 body.no-top-bar #appointments .home-heading {
-  margin-bottom: 0.5rem !important;
+  margin-bottom: 0.45rem !important;
 }
 body.no-top-bar #appointments .timeline {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 6px 14px !important;
+  gap: 5px 14px !important;
   margin: 0 !important;
 }
 body.no-top-bar #appointments .timeline li {
   display: block !important;
-  padding: 7px 12px !important;
+  padding: 6px 12px !important;
   min-width: 0 !important;
 }
 body.no-top-bar #appointments .timeline li > div {
@@ -5659,10 +5659,7 @@ body.no-top-bar #appointments .timeline-links {
   color: rgba(218, 218, 222, 0.86);
 }
 
-/* Smooth anchor clearance under top floating pill */
-#contact, #toolkit, #publications, #notes, #focus {
-  scroll-margin-top: 3.5rem;
-}
-#appointments {
+/* Keep all full-screen home sections aligned with their built-in padding (no stacked scroll-margin-top) */
+#contact, #appointments, #toolkit, #publications, #notes, #focus {
   scroll-margin-top: 0;
 }
