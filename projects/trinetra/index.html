@@ -164,6 +164,13 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 .cta-links a{padding:.44rem 1.05rem;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink)}
 .cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
 @media(max-width:900px){.story-pin{position:relative;top:0;height:auto;grid-template-columns:1fr}.sentinels{display:none}.stage{min-height:430px}}
+
+/* sci-fig-v1 */
+.sci-fig{margin:18px 0 0;padding:16px 18px 14px;border:1px solid rgba(208,143,57,.28);border-radius:10px;background:rgba(14,14,18,.78);overflow-x:auto}
+.sci-fig-svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:var(--mono,ui-monospace,monospace)}
+.sci-fig figcaption{margin:10px auto 0;max-width:860px;font-size:.78rem;line-height:1.5;color:rgba(212,212,216,.9);border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.sci-fig figcaption strong{color:#f7d89c;font-weight:600}
+@media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -226,6 +233,27 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
       </tbody>
     </table>
   </div>
+<figure class="sci-fig" aria-label="TRINETRA physics-constrained architecture and +48 h F1 fix">
+<svg class="sci-fig-svg" viewBox="0 0 820 165" role="img" aria-label="Comparison of HistGBR versus HardMonoPINN and +48 h GRAP-IV classifier F1 recovery">
+  <rect x="0" y="0" width="820" height="165" rx="8" fill="#0d0d11"/>
+  <text x="18" y="24" fill="#f7d89c" font-size="11" font-weight="600">4.68M REAL CPCB HOURS (OOD 2025) · MAE VS. PHYSICS &amp; +48 h CLASSIFIER FIX</text>
+  <!-- Left box: MAE vs physics -->
+  <rect x="18" y="38" width="380" height="110" rx="6" fill="#17171f" stroke="rgba(255,255,255,.12)"/>
+  <text x="32" y="58" fill="#e4e4e7" font-size="10" font-weight="600">Matched OOD 2025 Regression</text>
+  <text x="32" y="82" fill="#4ade80" font-size="9.5" font-weight="600">HistGBR:  MAE 29.99 · R² 0.661 (wins MAE)</text>
+  <text x="32" y="102" fill="#f7d89c" font-size="9.5">PINN:     MAE 31.37 · R² 0.643 (0% violations)</text>
+  <text x="32" y="122" fill="#a1a1aa" font-size="9.5">MLP:      MAE 31.83 · R² 0.655</text>
+  <text x="32" y="139" fill="#7dd3fc" font-size="8.5">+ Split conformal q90: 90.7–93.0% coverage</text>
+  <!-- Right box: +48 h F1 fix -->
+  <rect x="418" y="38" width="384" height="110" rx="6" fill="#17171f" stroke="#d08f39" stroke-width="1"/>
+  <text x="432" y="58" fill="#f7d89c" font-size="10" font-weight="600">+48 h GRAP-IV Alert F1 (n=502,370)</text>
+  <text x="432" y="82" fill="#d4d4d8" font-size="9">MSE HistGBR</text><rect x="530" y="72" width="50" height="13" rx="2" fill="#f87171"/><text x="588" y="82" fill="#f87171" font-size="9">0.101</text>
+  <text x="432" y="104" fill="#d4d4d8" font-size="9">Persistence</text><rect x="530" y="94" width="218" height="13" rx="2" fill="#64748b"/><text x="754" y="104" fill="#a1a1aa" font-size="9">0.436</text>
+  <text x="432" y="126" fill="#d4d4d8" font-size="9">Direct Clf (Platt)</text><rect x="530" y="116" width="228" height="13" rx="2" fill="#4ade80"/><text x="764" y="126" fill="#4ade80" font-size="9" font-weight="600">0.456</text>
+  <text x="432" y="141" fill="#a1a1aa" font-size="8">AR-only F1 0.473 · Full+Platt best PR-AUC 0.460 / Brier 0.0342</text>
+</svg>
+<figcaption><strong>What is shown:</strong> Controlled comparison showing <code>HistGBR</code> leads on raw OOD MAE while <code>HardMonoPINN</code> enforces 0% wind-dilution violations, plus the direct-classifier fix for +48 h GRAP-IV tail collapse. <strong>Provenance:</strong> Real temporal OOD CPCB observations (2019–2025). <strong>Limitation:</strong> Objective mismatch (MSE shrinkage), not missing physics, caused the original +48 h collapse.</figcaption>
+</figure>
 </section>
 
 

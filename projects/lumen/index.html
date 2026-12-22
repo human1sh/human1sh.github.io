@@ -197,6 +197,13 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 .cta-links a{display:inline-flex;align-items:center;padding:7px 15px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.88rem;text-decoration:none}
 .cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e}
 @media(max-width:860px){.story-pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;height:calc(100vh - 72px)}.sec-foot{position:static;margin-top:1rem}#gallery-s{padding-bottom:28px}}
+
+/* sci-fig-v1 */
+.sci-fig{margin:18px 0 0;padding:16px 18px 14px;border:1px solid rgba(208,143,57,.28);border-radius:10px;background:rgba(14,14,18,.78);overflow-x:auto}
+.sci-fig-svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:var(--mono,ui-monospace,monospace)}
+.sci-fig figcaption{margin:10px auto 0;max-width:860px;font-size:.78rem;line-height:1.5;color:rgba(212,212,216,.9);border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.sci-fig figcaption strong{color:#f7d89c;font-weight:600}
+@media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -254,6 +261,28 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       </tbody>
     </table>
   </div>
+<figure class="sci-fig" aria-label="LUMEN radiance-conserving disaggregation cascade">
+<svg class="sci-fig-svg" viewBox="0 0 820 148" role="img" aria-label="Three-stage radiance conservation cascade from 460 m VIIRS to 24 m LISS-3 to 4.8 m LISS-4">
+  <rect x="0" y="0" width="820" height="148" rx="8" fill="#0d0d11"/>
+  <text x="18" y="24" fill="#f7d89c" font-size="11" font-weight="600">RADIANCE-CONSERVING DISAGGREGATION CASCADE · SUM(CHILD PIXELS) = PARENT RADIANCE</text>
+  <rect x="18" y="40" width="224" height="72" rx="6" fill="#17171f" stroke="#d08f39" stroke-width="1.2"/>
+  <text x="130" y="63" text-anchor="middle" fill="#f7d89c" font-size="11" font-weight="600">VIIRS ~460 m</text>
+  <text x="130" y="81" text-anchor="middle" fill="#d4d4d8" font-size="9">Coarse orbital NTL input</text>
+  <text x="130" y="98" text-anchor="middle" fill="#a1a1aa" font-size="8">Independent observed radiance</text>
+  <text x="260" y="80" text-anchor="middle" fill="#f7d89c" font-size="16">→</text>
+  <rect x="278" y="40" width="244" height="72" rx="6" fill="#17171f" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="400" y="63" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="600">STAGE 1 · LISS-3 (24 m)</text>
+  <text x="400" y="81" text-anchor="middle" fill="#d4d4d8" font-size="9">26.86 dB PSNR · 0.34% flux err</text>
+  <text x="400" y="98" text-anchor="middle" fill="#a1a1aa" font-size="8">Wald’s degraded-scale check</text>
+  <text x="540" y="80" text-anchor="middle" fill="#f7d89c" font-size="16">→</text>
+  <rect x="558" y="40" width="244" height="72" rx="6" fill="#17171f" stroke="#f59e0b" stroke-dasharray="4,2" stroke-width="1.2"/>
+  <text x="680" y="63" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="600">STAGE 2 · LISS-4 (4.8 m)</text>
+  <text x="680" y="81" text-anchor="middle" fill="#d4d4d8" font-size="9">0.000013% block flux err</text>
+  <text x="680" y="98" text-anchor="middle" fill="#fbbf24" font-size="8">Proxy output · no 4.8 m NTL GT</text>
+  <text x="18" y="135" fill="#fbbf24" font-size="9" font-weight="600">Key caveat: conserving total block radiance guarantees sum consistency—it does NOT verify true 4.8 m pixel-level brightness.</text>
+</svg>
+<figcaption><strong>What is shown:</strong> Three-scale spatial disaggregation guided by daytime optical structure and road networks (33,873 OSM segments). <strong>Notice:</strong> Total block radiance is conserved cleanly at every stage. <strong>Provenance:</strong> Degraded-scale Wald check &amp; proxy agreement. <strong>Limitation:</strong> No independent orbital 24 m / 4.8 m night-time-light ground truth; field lux validation pending.</figcaption>
+</figure>
 </section>
 
 

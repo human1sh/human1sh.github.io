@@ -280,6 +280,13 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   #gallery-s{padding-bottom:28px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* sci-fig-v1 */
+.sci-fig{margin:18px 0 0;padding:16px 18px 14px;border:1px solid rgba(208,143,57,.28);border-radius:10px;background:rgba(14,14,18,.78);overflow-x:auto}
+.sci-fig-svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:var(--mono,ui-monospace,monospace)}
+.sci-fig figcaption{margin:10px auto 0;max-width:860px;font-size:.78rem;line-height:1.5;color:rgba(212,212,216,.9);border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.sci-fig figcaption strong{color:#f7d89c;font-weight:600}
+@media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -345,6 +352,29 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       </tbody>
     </table>
   </div>
+<figure class="sci-fig" aria-label="VARNA AUC versus Pd@1% comparison and synthetic shadow drop">
+<svg class="sci-fig-svg" viewBox="0 0 820 210" role="img" aria-label="Comparison of ROC AUC and Pd at 1 percent false alarms on 14 real US scenes, plus synthetic Indian shadow attenuation">
+  <rect x="0" y="0" width="820" height="210" rx="8" fill="#0d0d11"/>
+  <text x="18" y="24" fill="#f7d89c" font-size="11" font-weight="600">14 REAL US SCENES (ABU + HYDICE) · ROC AUC (GOLD) VS. Pd @ 1% FALSE ALARMS (CYAN)</text>
+  <!-- Global RX -->
+  <text x="18" y="56" fill="#d4d4d8" font-size="9.5">Global RX (blind)</text>
+  <rect x="165" y="42" width="385" height="11" rx="2" fill="#d08f39"/><text x="558" y="51" fill="#f7d89c" font-size="9">AUC 0.9633</text>
+  <rect x="165" y="55" width="182" height="11" rx="2" fill="#7dd3fc"/><text x="355" y="64" fill="#7dd3fc" font-size="9" font-weight="600">Pd@1% 0.454</text>
+  <!-- CEM full -->
+  <text x="18" y="92" fill="#d4d4d8" font-size="9.5">CEM (full bands)</text>
+  <rect x="165" y="78" width="353" height="11" rx="2" fill="#d08f39"/><text x="526" y="87" fill="#f7d89c" font-size="9">AUC 0.8814</text>
+  <rect x="165" y="91" width="261" height="11" rx="2" fill="#7dd3fc"/><text x="434" y="100" fill="#7dd3fc" font-size="9" font-weight="600">Pd@1% 0.6535</text>
+  <!-- CEM 8x -->
+  <text x="18" y="128" fill="#d4d4d8" font-size="9.5">CEM (8× fewer bands)</text>
+  <rect x="165" y="114" width="365" height="11" rx="2" fill="#4ade80"/><text x="538" y="123" fill="#4ade80" font-size="9" font-weight="600">AUC 0.9117</text>
+  <rect x="165" y="127" width="251" height="11" rx="2" fill="#7dd3fc"/><text x="424" y="136" fill="#7dd3fc" font-size="9">Pd@1% 0.628</text>
+  <!-- Shadow inset -->
+  <rect x="18" y="152" width="784" height="44" rx="6" fill="#17171f" stroke="#f59e0b" stroke-dasharray="4,2" stroke-width="1"/>
+  <text x="32" y="170" fill="#fbbf24" font-size="9.5" font-weight="600">SEPARATE SYNTHETIC EXPERIMENT · INDIAN AVIRIS-NG TERRAIN (0.25× SHADOW, SYNTH. OLIVE-MATTE TARGETS)</text>
+  <text x="32" y="187" fill="#d4d4d8" font-size="9.5">DualHead shadow drop: <tspan fill="#4ade80" font-weight="600">−0.0028</tspan>   ·   CEM shadow drop: <tspan fill="#f87171" font-weight="600">−0.238</tspan>   (DualHead loses to CEM on 11/14 unshadowed scenes)</text>
+</svg>
+<figcaption><strong>What is shown:</strong> Why threshold-free ROC AUC must be paired with detection probability at a 1% false-alarm budget (<code>Pd@1%</code>) across 14 real US target scenes, separated from the Indian synthetic shadow test. <strong>Notice:</strong> Global RX has the highest AUC (0.9633) but lower <code>Pd@1%</code> (0.454) than CEM (0.6535). <strong>Provenance:</strong> External GT for top bars; synthetic targets for bottom box. <strong>Limitation:</strong> Real human-labelled Indian AVIRIS-NG targets are pending.</figcaption>
+</figure>
 </section>
 
 

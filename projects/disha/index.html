@@ -164,6 +164,13 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 .cta-links a{padding:.44rem 1.05rem;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink)}
 .cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
 @media(max-width:900px){.story-pin{position:relative;top:0;height:auto;grid-template-columns:1fr}.sentinels{display:none}.stage{min-height:430px}}
+
+/* sci-fig-v1 */
+.sci-fig{margin:18px 0 0;padding:16px 18px 14px;border:1px solid rgba(208,143,57,.28);border-radius:10px;background:rgba(14,14,18,.78);overflow-x:auto}
+.sci-fig-svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:var(--mono,ui-monospace,monospace)}
+.sci-fig figcaption{margin:10px auto 0;max-width:860px;font-size:.78rem;line-height:1.5;color:rgba(212,212,216,.9);border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.sci-fig figcaption strong{color:#f7d89c;font-weight:600}
+@media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -225,6 +232,28 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
       </tbody>
     </table>
   </div>
+<figure class="sci-fig" aria-label="DISHA spoofing detection regimes separating real replay from simulated flights">
+<svg class="sci-fig-svg" viewBox="0 0 820 155" role="img" aria-label="Three navigation integrity regimes: clean real replay, abrupt step spoof, and slow ramp blind spot">
+  <rect x="0" y="0" width="820" height="155" rx="8" fill="#0d0d11"/>
+  <text x="18" y="24" fill="#f7d89c" font-size="11" font-weight="600">REAL RECORDED comma2k19 REPLAY (10-Hz GNSS + 104-Hz IMU) · THREE REGIMES</text>
+  <rect x="18" y="40" width="248" height="96" rx="6" fill="#17171f" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="32" y="60" fill="#4ade80" font-size="10" font-weight="600">1. CLEAN REAL BASELINE</text>
+  <line x1="32" y1="92" x2="250" y2="92" stroke="#4ade80" stroke-width="2"/>
+  <text x="32" y="114" fill="#d4d4d8" font-size="9">RMSE 1.713 m · FPR 0.000</text>
+  <text x="32" y="128" fill="#a1a1aa" font-size="8">579 episodes · real recorded data</text>
+  <rect x="286" y="40" width="248" height="96" rx="6" fill="#17171f" stroke="#d08f39" stroke-width="1.2"/>
+  <text x="300" y="60" fill="#f7d89c" font-size="10" font-weight="600">2. ABRUPT STEP (20–80 m)</text>
+  <polyline points="300,96 390,96 390,74 518,74" fill="none" stroke="#f7d89c" stroke-width="2"/>
+  <text x="300" y="114" fill="#d4d4d8" font-size="9">4-axis CUSUM: 100% TPR · 0.0 s TTA</text>
+  <text x="300" y="128" fill="#a1a1aa" font-size="8">Real sensor + injected fault</text>
+  <rect x="554" y="40" width="248" height="96" rx="6" fill="#17171f" stroke="#f87171" stroke-dasharray="4,2" stroke-width="1.2"/>
+  <text x="568" y="60" fill="#f87171" font-size="10" font-weight="600">3. SLOW RAMP (0.5–3 m/s)</text>
+  <line x1="568" y1="98" x2="786" y2="74" stroke="#f87171" stroke-width="2"/>
+  <text x="568" y="114" fill="#d4d4d8" font-size="9">CV-only EKF blind spot (0.0% TPR)</text>
+  <text x="568" y="128" fill="#a1a1aa" font-size="8">Needs 3D attitude-calibrated IMU</text>
+</svg>
+<figcaption><strong>What is shown:</strong> Visual separation of the clean real <code>comma2k19</code> baseline from injected step and slow-ramp faults. <strong>Notice:</strong> Abrupt steps are caught immediately (100% TPR), while slow ramps remain a blind spot without 3D attitude calibration (naive 104-Hz <code>acc_x</code> drifted clean RMSE 1.72→3.00 m). <strong>Provenance:</strong> Real recorded data (1) and real + injected faults (2–3); 3D spoofing flights are simulated separately.</figcaption>
+</figure>
 </section>
 
 
