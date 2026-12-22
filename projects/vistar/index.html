@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VISTAR: how can satellites audit ponds when maps shift? · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="56 m RPC geolocation fix on 1.1 m ISRO Cartosat-3 (AP@50 0.106→0.383), 4-state reconciliation (244 verified / 14–41 unmapped), and free 23.5 m ISRO LISS-3 transfer across Vizianagaram & Bengaluru (7,096 bodies ≥0.5 ha).">
+<title>VISTAR v2.0: Free ISRO SAR+Optical Water Audit &amp; Drought Screening · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="100% free ISRO stack (LISS-3 + EOS-04 SAR + CartoDEM 30 m) across Bengaluru, Vizianagaram &amp; Anantapur — real 100% cloud-blackout fusion (0.376 IoU vs 0.000 MNDWI), D8 check-dam siting, relative EAC curves &amp; 56 m Cartosat-3 reference benchmark.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -366,11 +366,11 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
     <p class="hero-hook">Before tuning a model, check if the map is lying.</p>
     <p class="lead" id="ld"></p>
     <div class="hero-brief" aria-label="Mission briefing">
-      <div><span>Sensor</span><strong>ISRO Cartosat-3 MX &middot; 1.1 m, 4-band (B/G/R/NIR)</strong></div>
-      <div><span>Region &amp; Date</span><strong>Vizianagaram, AP &middot; 30 Oct 2020 (~20 &times; 20 km)</strong></div>
-      <div><span>Dual-Use</span><strong>Civil water audit &middot; Defence sub-pixel alignment</strong></div>
+      <div><span>Sensor Stack (v2.0)</span><strong>Free ISRO: LISS-3 + EOS-04 SAR + CartoDEM 30 m</strong></div>
+      <div><span>3 Cities (Dec 2026)</span><strong>Bengaluru &middot; Vizianagaram &middot; Anantapur (+ Cartosat-3 ref)</strong></div>
+      <div><span>Dual-Use</span><strong>Civil drought/water audit &middot; All-weather SAR fusion</strong></div>
     </div>
-    <p class="hero-origin">Adapted from galaxy-alignment work at IIA &amp; IUCAA &middot; 9 interactive chapters &middot; real 281-basin telemetry</p>
+    <p class="hero-origin">Adapted from galaxy-alignment work at IIA &amp; IUCAA &middot; 12 interactive chapters &middot; real 281-basin + 3-city ISRO telemetry</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -458,7 +458,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
         <div class="deck-body" id="steps"></div>
         <div class="deck-nav">
           <button type="button" id="btn-prev" disabled>&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <span class="deck-pos" id="deck-pos">1 / 12</span>
           <button type="button" id="btn-next">Next &rarr;</button>
         </div>
       </aside>
@@ -607,7 +607,37 @@ const PROJECT = {
       plain: 'Slide the water and vegetation cutoffs, filter by condition, click any histogram bar, or select a dot on the map. Every number stays linked live to the real 281 Vizianagaram basins.',
       tech: 'Interactive sensitivity explorer around the default NDWI ≥ 0.26 / NDVI ≤ 0.18 thresholds. Click any dot to inspect its real coordinates, fill area, spectral indices, and normalized polygon silhouette.',
       jargon: ['Sensitivity check', 'Sliders apply a fast linear sensitivity approximation around the real baseline telemetry so you can see which boundary basins flip status first when water-mask cutoffs tighten or relax.'],
-      team: 'Makes the final audit inspectable and transparent instead of asking reviewers to take a summary number on faith.' }
+      team: 'Makes the final audit inspectable and transparent instead of asking reviewers to take a summary number on faith.' },
+    { m: 'fusion', stage: 'SAR+Opt', stagetech: 'EOS-04 + LISS-3',
+      h: 'Seeing through monsoon clouds',
+      plain: 'When thick monsoon clouds cover a district, colour satellites go completely blind. By pairing free optical images with ISRO’s cloud-piercing radar satellite (EOS-04), the compact model keeps spotting lakes even under 100% cloud blackout.',
+      tech: '7-channel FusionUNet ([G, R, NIR, SWIR, HH_dB, HV_dB, m_opt], 51.08 KB ONNX FP32, p50 5.36 ms CPU) trained on real Vizianagaram LISS-3 (2026-12-09) + NRSC-calibrated EOS-04 MRS (2026-12-19, p=0.40 optical dropout), tested zero-shot on Bengaluru (Dec 13–17, 2026).',
+      points: [
+        ['100% cloud blackout', 'FusionUNet holds 0.376 IoU / 0.547 F1 — 2.3× fixed SAR threshold (0.161) and 4.6× Random Forest (0.082), while MNDWI collapses to 0.000.'],
+        ['Clear sky & arid limit', 'MNDWI leads clear sky (0.713 IoU); on sparse arid Anantapur, all methods drop sharply (0.005–0.080), flagging local fine-tuning as the next step.']
+      ],
+      jargon: ['EOS-04 L2B calibration', 'Raw uint16 radar DN values are converted to physically comparable backscatter (dB) using NRSC product.xml constants: σ⁰/γ⁰ = 20·log₁₀(DN) − K_dB.'],
+      team: 'Reports clear-sky, monsoon-blackout, and arid-domain failure modes honestly on 100% real sovereign ISRO data.' },
+    { m: 'siting', stage: 'D8 + EAC', stagetech: 'CartoDEM 30 m',
+      h: 'Where to dig next',
+      plain: 'Auditing existing ponds is only half the job. Using free 30 m elevation maps from CartoDEM, the pipeline traces how rainwater flows downhill to rank the best spots for new check-dams and estimates relative storage curves for existing basins.',
+      tech: 'Iterative Kahn D8 flow direction/accumulation on real CartoDEM 30 m reprojected onto EPSG:32644 produces 20 non-max-suppressed siting candidates (siting_sites.geojson) plus 4 basin relative Elevation–Area–Capacity (EAC) curves.',
+      points: [
+        ['Explicit DEM caveat', 'CartoDEM 30 m carries ±7.5 m vertical RMSE — every EAC curve is flagged as a relative screening index, never survey-grade bathymetry.'],
+        ['Ready for field teams', 'Top candidates balance high upstream catchment area, gentle bund-ready slopes (1–5°), and local valley concavity.']
+      ],
+      jargon: ['D8 flow accumulation', 'Each terrain cell sends water to its steepest lower neighbor among 8 directions. Counting how many upstream cells drain through each spot maps natural valleys where a small bund collects the most runoff.'],
+      team: 'Pairs ML detection with classical physical hydrology and explicit vertical-error guardrails.' },
+    { m: 'cities', stage: '3 Cities', stagetech: 'Drought Audit',
+      h: 'Probing drought-prone cities',
+      plain: 'To test whether the free ISRO stack separates thriving lake networks from stressed districts, I ran the exact same 944 km² window across Bengaluru (famous cascading lakes), Vizianagaram (mid-tier rural tanks), and Anantapur (chronic drought-prone Rayalaseema).',
+      tech: 'Real Dec 9–13, 2026 LISS-3 L2 + CartoDEM 30 m across equal 30.7 × 30.7 km city-centered windows (coastal bodies >5,000 ha excluded). Drought-stress index combines low water area/km² (45%), low pond density/km² (30%), and low mean NDVI (25%).',
+      points: [
+        ['Bengaluru vs Vizianagaram', '3,768 bodies ≥0.5 ha (stress 17.0/100) vs. 1,386 bodies ≥0.5 ha (stress 68.2/100, highest NDVI 0.419).'],
+        ['Anantapur (most stressed)', 'Only 683 bodies ≥0.5 ha (5.5× fewer than Bengaluru, 2× fewer than Vizianagaram) and lowest NDVI (0.253) — stress index 90.8/100.']
+      ],
+      jargon: ['Inland parity filter', 'Coastal scenes like Vizianagaram include the Bay of Bengal; removing connected water components >5,000 ha ensures tanks and lakes are compared apples-to-apples across inland cities.'],
+      team: 'Scales a single-district benchmark to a reusable nationwide screening index on 100% free ISRO data.' }
   ],
   charts: [
     { t: 'How AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: '37 held-out tiles, 44 ponds: alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%). Final 95% tile-bootstrap CI: [0.2588–0.5497].' },
@@ -635,6 +665,17 @@ const PROJECT = {
       ['Holding water', 494.7, 'act'],
       ['Not holding water', 179.2, 'line']
     ], n: '494.7 of 673.9 ha registered: 73.4% district utilization.' },
+    { t: '100% cloud blackout IoU (real EOS-04 + LISS-3)', k: 'bar', rows: [
+      ['FusionUNet (p=0.40 drop)', 0.376, 'act', '0.376'],
+      ['SAR-only threshold', 0.161, 'water', '0.161'],
+      ['Random Forest (SAR+Opt)', 0.082, 'par', '0.082'],
+      ['MNDWI / Otsu (opt-only)', 0.000, 'dry', '0.000']
+    ], n: 'Zero-shot Bengaluru (Dec 13–17, 2026) under total optical cloud blackout: FusionUNet F1 = 0.547 vs. MNDWI 0.000.' },
+    { t: '3-city drought-stress index (0–100, higher = drier)', k: 'bar', rows: [
+      ['Bengaluru (3,768 bodies)', 17.0, 'act', '17.0'],
+      ['Vizianagaram (1,386 bodies)', 68.2, 'par', '68.2'],
+      ['Anantapur (683 bodies)', 90.8, 'dry', '90.8']
+    ], n: 'Equal 30.7 × 30.7 km real LISS-3 + CartoDEM 30 m windows (Dec 9–13, 2026); coastal >5,000 ha excluded.' },
     { t: 'How the tiles were split (251)', k: 'stack', rows: [
       ['Train', 175, 'water'],
       ['Validation', 39, 'par'],
@@ -946,6 +987,125 @@ function syncVistarAnim(m) {
       badge.setAttribute('x', (x > 390 ? x - 165 : x + 8).toFixed(1));
       badge.textContent = p > 0.5 ? 'ALIGNED: 0.3834 AP@50' : 'RAW: 0.1058 AP@50';
     });
+  } else if (m === 'fusion') {
+    // Animated drifting monsoon cloud deck with SAR radar-lock sweep keeping basins visible
+    const cloudGrp = mk('g', { opacity: '0.86' });
+    const puffs = [
+      { cx: 120, cy: 205, rx: 105, ry: 44 }, { cx: 220, cy: 225, rx: 120, ry: 52 },
+      { cx: 180, cy: 295, rx: 95, ry: 40 }, { cx: 310, cy: 360, rx: 130, ry: 48 },
+      { cx: 420, cy: 260, rx: 95, ry: 42 }, { cx: 250, cy: 420, rx: 115, ry: 44 }
+    ].map(p => {
+      const el = mk('ellipse', { cx: p.cx, cy: p.cy, rx: p.rx, ry: p.ry, fill: 'rgba(203,213,225,0.22)', stroke: 'rgba(226,232,240,0.28)', 'stroke-width': 1 });
+      cloudGrp.append(el);
+      return { el, cx: p.cx };
+    });
+    const radar = mk('line', { x1: 20, x2: 20, y1: 115, y2: 565, stroke: '#7dd3fc', 'stroke-width': 2.4, opacity: '0.9' });
+    const hud = mk('g', { transform: 'translate(318,14)' });
+    hud.append(mk('rect', { width: 264, height: 84, rx: 10, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(125,211,252,.5)' }));
+    const ht = (y, txt, fill, sz = 10.5, fw = 400) => {
+      const el = mk('text', { x: 14, y, fill, 'font-family': 'var(--mono)', 'font-size': sz, 'font-weight': fw });
+      el.textContent = txt; hud.append(el); return el;
+    };
+    ht(22, 'EOS-04 SAR + LISS-3 FUSION', '#7dd3fc', 10.5, 600);
+    ht(42, '100% cloud: UNet 0.376 IoU', '#4ade80', 11, 600);
+    ht(59, 'MNDWI 0.000 · SAR-th 0.161', '#f4f2ec', 10.5);
+    ht(75, 'ONNX FP32: 51.1 KB · 5.4 ms', '#b2b0ba', 9.5);
+    vAnimLayer.append(cloudGrp, radar, hud);
+    runVistarAnim(t => {
+      const sx = 30 + ((t * 140) % 540);
+      radar.setAttribute('x1', sx.toFixed(1)); radar.setAttribute('x2', sx.toFixed(1));
+      const drift = Math.sin(t * 0.45) * 48;
+      puffs.forEach((p, i) => p.el.setAttribute('cx', (p.cx + drift * (i % 2 ? 1 : -0.7)).toFixed(1)));
+      B.forEach(b => {
+        const d = Math.abs(b.x - sx);
+        b.el.style.stroke = d < 32 ? '#7dd3fc' : 'none';
+        b.el.setAttribute('stroke-width', '1.8');
+        b.el.style.fill = d < 32 ? 'var(--act)' : 'var(--water)';
+        b.el.style.opacity = d < 32 ? '0.96' : '0.45';
+      });
+    });
+  } else if (m === 'siting') {
+    // Animated D8 valley flow streamlines converging on top check-dam candidates
+    const streams = [
+      'M 90,145 Q 185,205 245,270 T 380,390',
+      'M 495,155 Q 410,210 355,285 T 380,390',
+      'M 135,485 Q 245,455 315,410 T 380,390',
+      'M 520,465 Q 455,445 415,415 T 380,390',
+      'M 290,120 Q 320,210 355,285'
+    ].map(d => {
+      const p = mk('path', { d, fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.0, 'stroke-dasharray': '10 8', opacity: '0.82' });
+      vAnimLayer.append(p);
+      return p;
+    });
+    const sites = [
+      { x: 380, y: 390, lbl: '#1' }, { x: 245, y: 270, lbl: '#2' },
+      { x: 355, y: 285, lbl: '#3' }, { x: 315, y: 410, lbl: '#4' }
+    ].map(s => {
+      const ring = mk('circle', { cx: s.x, cy: s.y, r: 8, fill: 'none', stroke: '#fbbf24', 'stroke-width': 2 });
+      const dot = mk('circle', { cx: s.x, cy: s.y, r: 5, fill: '#fbbf24', stroke: '#0b0b0e', 'stroke-width': 1.4 });
+      const tx = mk('text', { x: s.x + 11, y: s.y - 9, fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 700 });
+      tx.textContent = s.lbl;
+      vAnimLayer.append(ring, dot, tx);
+      return ring;
+    });
+    const hud = mk('g', { transform: 'translate(324,14)' });
+    hud.append(mk('rect', { width: 258, height: 84, rx: 10, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(251,191,36,.5)' }));
+    const ht = (y, txt, fill, sz = 10.5, fw = 400) => {
+      const el = mk('text', { x: 14, y, fill, 'font-family': 'var(--mono)', 'font-size': sz, 'font-weight': fw });
+      el.textContent = txt; hud.append(el); return el;
+    };
+    ht(22, 'CARTODEM 30 m · D8 + EAC', '#fbbf24', 10.5, 600);
+    ht(42, '20 ranked check-dam sites', '#f4f2ec', 11);
+    ht(59, '4 relative basin EAC curves', '#f4f2ec', 10.5);
+    ht(75, 'Caveat: ±7.5 m RMSE proxy only', '#fca5a5', 9.5);
+    vAnimLayer.append(hud);
+    runVistarAnim(t => {
+      const off = (-t * 28).toFixed(1);
+      streams.forEach(p => p.setAttribute('stroke-dashoffset', off));
+      sites.forEach((ring, i) => {
+        const p = (t * 0.8 + i * 0.25) % 1;
+        ring.setAttribute('r', (6 + p * 22).toFixed(1));
+        ring.setAttribute('opacity', (1 - p).toFixed(2));
+      });
+    });
+  } else if (m === 'cities') {
+    // Animated 3-city water-infrastructure & drought-stress dashboard directly on the stage
+    const panel = mk('g');
+    panel.append(mk('rect', { x: 32, y: 120, width: 536, height: 390, rx: 14, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(255,255,255,.16)' }));
+    const title = mk('text', { x: 56, y: 158, fill: '#f4f2ec', 'font-family': 'var(--serif)', 'font-size': 20, 'font-weight': 600 });
+    title.textContent = '3-City Free ISRO Drought Screening (944 km² each)';
+    const sub = mk('text', { x: 56, y: 180, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 });
+    sub.textContent = 'ResourceSat-2A LISS-3 L2 + CartoDEM 30 m · Dec 9–13, 2026';
+    panel.append(title, sub);
+    const data = [
+      { city: 'Bengaluru, KA', tier: 'High Infra · Lakes', bodies: 3768, ndvi: 0.306, stress: 17.0, col: '#4ade80', y: 230 },
+      { city: 'Vizianagaram, AP', tier: 'Mid Infra · Tanks', bodies: 1386, ndvi: 0.419, stress: 68.2, col: '#fbbf24', y: 325 },
+      { city: 'Anantapur, AP', tier: 'Struggling · Drought', bodies: 683, ndvi: 0.253, stress: 90.8, col: '#f87171', y: 420 }
+    ];
+    const bars = data.map(d => {
+      const lbl = mk('text', { x: 56, y: d.y, fill: '#f4f2ec', 'font-family': 'var(--sans)', 'font-size': 15.5, 'font-weight': 600 });
+      lbl.textContent = d.city;
+      const tr = mk('text', { x: 56, y: d.y + 18, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 });
+      tr.textContent = `${d.tier} · ${d.bodies.toLocaleString()} bodies ≥0.5 ha · NDVI ${d.ndvi}`;
+      const track = mk('rect', { x: 56, y: d.y + 28, width: 420, height: 18, rx: 4, fill: 'rgba(255,255,255,.08)' });
+      const bar = mk('rect', { x: 56, y: d.y + 28, width: 0, height: 18, rx: 4, fill: d.col });
+      const val = mk('text', { x: 490, y: d.y + 42, fill: d.col, 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700 });
+      val.textContent = d.stress.toFixed(1);
+      panel.append(lbl, tr, track, bar, val);
+      return { bar, targetW: (d.stress / 100) * 420, val, stress: d.stress };
+    });
+    const note = mk('text', { x: 56, y: 492, fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 9.5 });
+    note.textContent = 'Stress index (0–100): 45% low water/km² + 30% low pond density + 25% low NDVI';
+    panel.append(note);
+    vAnimLayer.append(panel);
+    runVistarAnim(t => {
+      const p = Math.min(1, t / 0.9);
+      const ease = 1 - Math.pow(1 - p, 3);
+      bars.forEach(b => {
+        b.bar.setAttribute('width', (b.targetW * ease).toFixed(1));
+        b.val.textContent = (b.stress * ease).toFixed(1);
+      });
+    });
   }
 }
 
@@ -1012,6 +1172,12 @@ function drawStage() {
     ro.textContent = 'Aligned: AP@50 0.3834 · F1 0.4839 · false alarms 207 → 50 · overlap ×1.32';
   } else if (m == 'split') {
     ro.textContent = 'Whole 5×5 blocks go to train (cyan), validation (gold), or test (green) — zero spatial leakage.';
+  } else if (m == 'fusion') {
+    ro.textContent = '100% cloud blackout (Bengaluru, real EOS-04 + LISS-3): FusionUNet 0.376 IoU / 0.547 F1 vs MNDWI 0.000.';
+  } else if (m == 'siting') {
+    ro.textContent = 'Real CartoDEM 30 m: 20 ranked D8 check-dam sites & 4 relative EAC curves (±7.5 m RMSE proxy caveat).';
+  } else if (m == 'cities') {
+    ro.textContent = 'Drought stress (0–100): Bengaluru 17.0 (3,768) · Vizianagaram 68.2 (1,386) · Anantapur 90.8 (683 bodies ≥0.5 ha).';
   } else {
     let a = 0, w = 0, nA = 0, nP = 0, nD = 0;
     B.forEach(b => { const f = fill(b), st = stat(f); a += f * b.w; w += b.w; if (st === 'active') nA++; else if (st === 'partial') nP++; else nD++; });
