@@ -1,8 +1,18 @@
-/* Single-screen left/right deck mode for all project story chapters.
- * Exact clearance for fixed .topnav (~53 px + 11 px gap = 64 px) so every section finishes inside 100vh.
+/* Single-screen left/right deck mode for all 15 project story chapters.
+ * Disables scroll-snap jitter, clears legacy absolute #ro rules, and enforces symmetric 12x14 framing on every .stage.
  */
 html {
   scroll-padding-top: 0 !important;
+  scroll-snap-type: none !important;
+}
+
+header.hero,
+section.block,
+footer.cta,
+#story,
+#ev-canonical-section,
+#gallery-s {
+  scroll-snap-align: none !important;
 }
 
 .sentinels {
@@ -48,24 +58,27 @@ html {
   padding-top: 0.78rem !important;
 }
 
-/* Center left-hand SVG animation cleanly between #pipe-strip and #ro with zero overlap/overflow */
+/* Symmetric inner framing for EVERY .stage across all 15 project pages (catches all SVG IDs) */
 .stage {
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
   align-items: stretch !important;
+  padding: 12px 14px !important;
   box-sizing: border-box !important;
 }
-.stage #pipe-strip {
+.stage #pipe-strip,
+.stage #pipe {
   width: auto !important;
   align-self: stretch !important;
+  margin: 0 0 8px 0 !important;
+  padding-bottom: 8px !important;
   box-sizing: border-box !important;
   flex-shrink: 0 !important;
-  position: relative;
+  position: relative !important;
   z-index: 2;
 }
-.stage > svg,
-.stage #svg {
+.stage > svg {
   flex: 1 1 0 !important;
   width: 100% !important;
   height: 100% !important;
@@ -78,14 +91,15 @@ html {
   transform: none !important;
 }
 .stage #ro {
+  position: relative !important;
   left: auto !important;
   right: auto !important;
   bottom: auto !important;
   width: auto !important;
   align-self: stretch !important;
+  margin: 8px 0 0 0 !important;
   box-sizing: border-box !important;
   flex-shrink: 0 !important;
-  position: relative !important;
   z-index: 2;
 }
 
