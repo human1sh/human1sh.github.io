@@ -1,5 +1,5 @@
 /* Single-screen left/right deck mode for all project story chapters.
- * Collapses the tall vertical .sentinels spacer so Technical Reference sits right below #story.
+ * Expands #story to fill one full viewport, and keeps #gallery-s (Figures) compact in one screen.
  */
 .sentinels {
   display: none !important;
@@ -10,15 +10,19 @@
 }
 
 .story-shell {
-  min-height: 0 !important;
-  padding-bottom: 1.5rem !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 18px 0 22px !important;
+  box-sizing: border-box !important;
 }
 
 .story-pin {
   position: relative !important;
   top: 0 !important;
-  height: min(760px, calc(100vh - 64px)) !important;
-  min-height: 540px !important;
+  height: calc(100vh - 56px) !important;
+  min-height: 600px !important;
 }
 
 .deck-nav {
@@ -44,9 +48,37 @@
   color: rgba(216, 194, 143, 0.58);
 }
 
+/* Keep Figures section (#gallery-s) crisp and fitted to ~1 viewport */
+#gallery-s {
+  min-height: 100vh;
+  padding: 36px 24px 44px !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#gallery-s .sec-head {
+  margin-bottom: 0.7rem !important;
+}
+#gallery-s .gal {
+  gap: 0.65rem 1rem !important;
+  margin-top: 0.25rem !important;
+}
+#gallery-s .gal figure {
+  margin: 0 !important;
+  padding: 0.6rem 0.75rem !important;
+}
+#gallery-s .gal svg {
+  max-height: 220px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
 @media (max-width: 900px) {
+  .story-shell { min-height: auto !important; }
   .story-pin {
     height: auto !important;
     min-height: 520px !important;
   }
+  #gallery-s { min-height: auto; padding: 24px 16px 32px !important; }
 }

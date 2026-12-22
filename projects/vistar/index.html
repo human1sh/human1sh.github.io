@@ -358,9 +358,9 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 @media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
 <script src="basins.js"></script>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223a" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223a" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261223a"></script>
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223b" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223b" />
+  <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
@@ -797,7 +797,7 @@ function jumpChapter(idx, doScroll) {
   const chMeta = P.chapters[idx] || {};
   $('#deck-pos').textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + P.chapters.length;
   $('#btn-prev').disabled = idx === 0;
-  $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
+  $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Technical ref \u2193';
   syncStagePill(idx);
   const m = P.chapters[idx].m;
   if (m == 'snap' && !ran) { ran = true; go('snap'); setTimeout(() => $('#snap').click(), 420); }
@@ -811,7 +811,7 @@ function jumpChapter(idx, doScroll) {
 $('#btn-prev').onclick = () => jumpChapter(curCh - 1, true);
 $('#btn-next').onclick = () => {
   if (curCh < P.chapters.length - 1) jumpChapter(curCh + 1, true);
-  else $('#gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  else $('#ev-canonical-section').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
 };
 
 // ---- synced pipeline stage pills inside the sticky map stage

@@ -172,9 +172,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 .sci-fig figcaption strong{color:#f7d89c;font-weight:600}
 @media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223a" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223a" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261223a"></script>
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223b" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223b" />
+  <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
 <div id="bar"></div>
@@ -621,7 +621,7 @@ function jumpChapter(idx, doScroll) {
   if (idx < 0 || idx >= PROJECT.chapters.length) return; cur = idx;
   $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
   deckBody.scrollTop = 0; deckPos.textContent = (idx + 1) + ' / ' + PROJECT.chapters.length;
-  btnPrev.disabled = idx === 0; btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Figures ↓';
+  btnPrev.disabled = idx === 0; btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Technical ref ↓';
   buildPipe(); drawStage();
   if (doScroll) { const s = document.getElementById('sent-' + idx); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
 }
@@ -666,7 +666,7 @@ renderSteps(); buildPipe(); buildSentinels(); buildGallery(); buildFooter(); dra
 const setLevel = t => { document.body.classList.toggle('tech', t); $('#m-tech').classList.toggle('on', t); $('#m-plain').classList.toggle('on', !t); };
 $('#m-plain').onclick = () => setLevel(0); $('#m-tech').onclick = () => setLevel(1);
 btnPrev.onclick = () => jumpChapter(cur - 1, true);
-btnNext.onclick = () => { if (cur < PROJECT.chapters.length - 1) jumpChapter(cur + 1, true); else window.scrollTo({ top: $('#gallery-s').offsetTop - 64, behavior: RM ? 'auto' : 'smooth' }); };
+btnNext.onclick = () => { if (cur < PROJECT.chapters.length - 1) jumpChapter(cur + 1, true); else $('#ev-canonical-section').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); };
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href').slice(1); const el = document.getElementById(id); if (el) { e.preventDefault(); window.scrollTo({ top: el.offsetTop - 64, behavior: RM ? 'auto' : 'smooth' }); } }));
 addEventListener('scroll', () => { const d = document.documentElement; $('#bar').style.width = Math.min(100, scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'; }, { passive: true });
 requestAnimationFrame(() => requestAnimationFrame(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }));

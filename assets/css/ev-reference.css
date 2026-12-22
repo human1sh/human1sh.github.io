@@ -1,30 +1,31 @@
-/* Publication-grade Technical Reference (#ev-canonical-section & .sci-fig)
+/* Compact single-screen Technical Reference (#ev-canonical-section & .sci-fig)
  * Scoped strictly to reference elements — never alters project page backdrops.
  */
 .ev-band#ev-canonical-section {
   position: relative;
   z-index: 1;
   max-width: 1120px;
-  margin: 3.5rem auto 4.5rem;
-  padding: 2.1rem 2.3rem 2.2rem;
-  border-radius: 16px;
-  background: rgba(22, 21, 18, 0.88);
-  border: 1px solid rgba(197, 161, 90, 0.24);
+  margin: 1.5rem auto 1.75rem;
+  padding: 1.25rem 1.75rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(22, 21, 18, 0.9);
+  border: 1px solid rgba(197, 161, 90, 0.26);
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(216, 194, 143, 0.18);
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(216, 194, 143, 0.16);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #f4f2ec;
   font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
 }
 
 .ev-band#ev-canonical-section::before {
   content: "TECHNICAL REFERENCE · CANONICAL RESULTS";
   display: block;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.2rem;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -32,29 +33,29 @@
 }
 
 .ev-band#ev-canonical-section h2 {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.2rem;
   font-family: "STIX Two Text", Georgia, serif;
-  font-size: clamp(1.45rem, 2.2vw, 1.82rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-transform: none;
   color: #f4f2ec;
-  line-height: 1.2;
+  line-height: 1.16;
 }
 
 .ev-band#ev-canonical-section .ev-sub {
-  margin: 0 0 1.4rem;
-  padding-bottom: 1.1rem;
-  max-width: 68ch;
-  font-size: 0.98rem;
-  line-height: 1.52;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.65rem;
+  max-width: 78ch;
+  font-size: 0.86rem;
+  line-height: 1.38;
   color: rgba(218, 214, 204, 0.8);
-  border-bottom: 1px solid rgba(197, 161, 90, 0.18);
+  border-bottom: 1px solid rgba(197, 161, 90, 0.16);
 }
 
 .ev-band#ev-canonical-section .ev-scroll {
   overflow-x: auto;
-  border-radius: 10px;
+  border-radius: 9px;
   border: 1px solid rgba(255, 255, 255, 0.07);
   background: rgba(14, 14, 13, 0.56);
 }
@@ -62,29 +63,29 @@
 .ev-band#ev-canonical-section .ev-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
+  line-height: 1.36;
   font-variant-numeric: tabular-nums;
 }
 
 .ev-band#ev-canonical-section .ev-table thead th {
   text-align: left;
-  padding: 12px 16px;
+  padding: 8px 12px;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.69rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #d8c28f;
-  background: rgba(27, 26, 23, 0.85);
+  background: rgba(27, 26, 23, 0.88);
   border-bottom: 1px solid rgba(197, 161, 90, 0.28);
   white-space: nowrap;
 }
 
 .ev-band#ev-canonical-section .ev-table tbody td {
   text-align: left;
-  padding: 14px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   vertical-align: top;
   color: rgba(244, 242, 236, 0.88);
 }
@@ -92,10 +93,6 @@
 .ev-band#ev-canonical-section .ev-table tbody td strong {
   color: #f4f2ec;
   font-weight: 600;
-}
-
-.ev-band#ev-canonical-section .ev-table tbody tr {
-  transition: background 140ms ease;
 }
 
 .ev-band#ev-canonical-section .ev-table tbody tr:hover {
@@ -108,13 +105,13 @@
 
 .ev-band#ev-canonical-section .ev-tag {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 2px 7px;
   border-radius: 999px;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.66rem;
+  font-size: 0.6rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   white-space: nowrap;
   border: 1px solid rgba(197, 161, 90, 0.42);
   color: #d8c28f;
@@ -134,29 +131,30 @@
 }
 
 .ev-band#ev-canonical-section .sci-fig {
-  margin: 1.75rem 0 0;
-  padding: 1.35rem 1.45rem 1.2rem;
-  border-radius: 12px;
+  margin: 0.9rem 0 0;
+  padding: 0.85rem 1rem 0.75rem;
+  border-radius: 10px;
   border: 1px solid rgba(197, 161, 90, 0.18);
   background: rgba(13, 13, 12, 0.78);
   overflow-x: auto;
 }
 
 .ev-band#ev-canonical-section .sci-fig-svg {
-  width: 100%;
-  max-width: 920px;
+  width: auto;
+  max-width: 100%;
+  max-height: 195px;
   height: auto;
   display: block;
   margin: 0 auto;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .ev-band#ev-canonical-section .sci-fig figcaption {
-  margin: 1rem auto 0;
-  padding-top: 0.85rem;
+  margin: 0.55rem auto 0;
+  padding-top: 0.5rem;
   max-width: 920px;
-  font-size: 0.88rem;
-  line-height: 1.58;
+  font-size: 0.78rem;
+  line-height: 1.42;
   color: rgba(218, 214, 204, 0.88);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -166,20 +164,44 @@
   font-weight: 600;
 }
 
+.ev-ref-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 0.85rem;
+}
+
+.ev-ref-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #c5a15a;
+  background: #c5a15a;
+  color: #10100f;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+.ev-ref-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
 @media (max-width: 680px) {
   .ev-band#ev-canonical-section {
-    margin: 2rem 12px 3rem;
-    padding: 1.35rem 1.15rem 1.45rem;
+    margin: 1rem 12px 1.5rem;
+    padding: 1rem 0.95rem;
   }
   .ev-band#ev-canonical-section .ev-table thead th,
   .ev-band#ev-canonical-section .ev-table tbody td {
-    padding: 10px 12px;
-    font-size: 0.84rem;
+    padding: 7px 9px;
+    font-size: 0.78rem;
   }
-  .ev-band#ev-canonical-section .sci-fig {
-    padding: 0.9rem 0.75rem 0.85rem;
-  }
-  .ev-band#ev-canonical-section .sci-fig figcaption {
-    font-size: 0.8rem;
-  }
+  .ev-band#ev-canonical-section .sci-fig-svg { max-height: 155px; }
 }

@@ -288,9 +288,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 .sci-fig figcaption strong{color:#f7d89c;font-weight:600}
 @media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223a" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223a" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261223a"></script>
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223b" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223b" />
+  <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
 
@@ -974,7 +974,7 @@ function jumpChapter(idx, doScroll) {
   const chMeta = PROJECT.chapters[idx] || {};
   deckPos.textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + PROJECT.chapters.length;
   btnPrev.disabled = idx === 0;
-  btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Figures ↓';
+  btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Technical ref ↓';
   buildPipe();
   drawStage();
   if (doScroll) {
@@ -1060,7 +1060,7 @@ $('#m-tech').onclick = () => setLevel(1);
 btnPrev.onclick = () => jumpChapter(cur - 1, true);
 btnNext.onclick = () => {
   if (cur < PROJECT.chapters.length - 1) jumpChapter(cur + 1, true);
-  else window.scrollTo({ top: $('#gallery-s').offsetTop - 64, behavior: RM ? 'auto' : 'smooth' });
+  else $('#ev-canonical-section').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
 };
 
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
