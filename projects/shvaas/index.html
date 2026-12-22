@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHVAAS: Physics-Informed NISAR InSAR &amp; Dual-Use CCD · Himanshu Abhay Bhisikar</title>
+<title>SHVAAS: Physics-Informed InSAR Deformation Monitoring · Himanshu Abhay Bhisikar</title>
 <meta name="description" content="Live 2025–2026 NASA–ISRO NISAR L-band InSAR: −39.3% vs real MintPy 1.6.4 on Langtang (+7.9% Joshimath, +6.9% Delhi), 36.9× C++17 engine, 2,307× egress reduction, and ISRO LISS-4 tip-and-cue (91.0% mean savings).">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,7 +287,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="wrap">
     <div class="eyebrow">Civil &middot; InSAR Deformation &amp; CCD &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="p-name">SHVAAS</h1>
-    <p class="hero-hook">Physics-Guided InSAR Deformation Analysis from Live NISAR L-Band Radar</p>
+    <p class="hero-hook">Physics-Informed Interferometric SAR (InSAR) Deformation Monitoring on Live NISAR Data</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
       <div><span>Sensor / Stack</span><strong>NASA&ndash;ISRO NISAR L-band GUNW + CartoDEM 30&nbsp;m + LISS-4 (5.8&nbsp;m)</strong></div>
@@ -417,10 +417,10 @@ const PROJECT = {
   lead: 'Himalayan hillsides and city aquifers shift by millimetres long before a landslide or collapse happens. SHVAAS streams live 2025–2026 NASA–ISRO NISAR radar data in under 25 MB to separate true ground motion from mountain weather noise — with calibrated uncertainty and C++17 speed.',
   stats: [
     [-39.3, 1, '%', 'vs real MintPy (Langtang)', '13.13 vs 21.62 mm · MintPy wins flat ↗', '#sent-2'],
-    [36.9, 1, '×', 'C++17 Kalman speedup', '194.7 ms vs 7,179 ms · 0.0 diff ↗', '#sent-6'],
     [90.7, 1, '%', '90% velocity coverage', '0 PSD failures · 0.0% null FDR ↗', '#sent-4'],
     [91.0, 1, '%', 'mean LISS-4 cue savings', '2,538 km² saved · 3/3 AOIs ↗', '#sent-7'],
-    [25, 0, ' MB', 'Total local footprint', 'vs 55+ GB raw NISAR swaths ↗', '#sent-0']
+    [36.9, 1, '×', 'C++17 Kalman speedup (eng.)', '194.7 ms vs 7,179 ms · 0.0 diff ↗', '#sent-6'],
+    [25, 0, ' MB', 'Total local footprint (eng.)', 'vs 55+ GB raw NISAR swaths ↗', '#sent-0']
   ],
   chapters: [
     { m: 'ingest', stage: 'Stream', stagetech: 'HTTP Range HDF5',

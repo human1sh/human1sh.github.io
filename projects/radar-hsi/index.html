@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RADAR-HSI: Prototype Space → Air → Sea Maritime Tasking · Himanshu Abhay Bhisikar</title>
+<title>RADAR-HSI: Maritime SAR Intelligence &amp; Multi-Sensor Tasking · Himanshu Abhay Bhisikar</title>
 <meta name="description" content="Unclassified Space → Air → Sea maritime interdiction tasking: ISRO EOS-04 SAR + LISS-4 cue, 5-swath xView3-SAR (8,388.6 km², n=293, F1=0.549, 0.92 FA/100 km²; block-local S1 R=0.816), 4-state AIS, <5 KB (995.7 B mean) CoT packets, and 89.7× C++17 CFAR.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -321,12 +321,12 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="wrap">
     <div class="eyebrow">Defence &middot; Maritime ISR &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="p-name">RADAR-HSI</h1>
-    <p class="hero-hook">Prototype Space &rarr; Air &rarr; Sea Maritime Tasking Workflow &amp; Multi-Sensor Fusion</p>
+    <p class="hero-hook">Maritime Synthetic Aperture Radar (SAR) Intelligence &amp; Prototype Multi-Sensor Tasking</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
-      <div><span>Sovereign Core</span><strong>ISRO EOS-04 SAR (20&nbsp;m) + LISS-4 Cue (5.8&nbsp;m)</strong></div>
-      <div><span>Tasking Packet</span><strong>907&ndash;1,051&nbsp;B (&lt;&nbsp;5&nbsp;KB satcom) + CoT XML</strong></div>
-      <div><span>Edge Runtime</span><strong>C++17 CFAR (89.71&times;) &middot; SQLite WAL Dashboard</strong></div>
+      <div><span>Scientific Core</span><strong>Dual-Pol Clutter Suppression &amp; Cross-Sensor Transfer (EOS-04 + LISS-4)</strong></div>
+      <div><span>Primary Evidence</span><strong>xView3-SAR 5-Swath F1 0.549 (Single-Swath: 0.450) &middot; GFW v3 AIS Triage</strong></div>
+      <div><span>Prototype Runtime</span><strong>C++17 CFAR (89.71&times;) &middot; &lt;5&nbsp;KB Cursor-on-Target (CoT) Tasking Packet</strong></div>
     </div>
     <p class="hero-origin">Modelled on iDEX DISC 14, PS 82 &middot; 40 pytest + C++17 ctest verified &middot; Unclassified public benchmarks + generic envelopes</p>
     <div class="hero-controls">
@@ -449,10 +449,10 @@ const PROJECT = {
   lead: 'Modelled on iDEX DISC 14, PS 82. Fuses ISRO EOS-04 SAR, LISS-4 optical cues, and real Indian AIS anomalies into < 5 KB (942 B mean) calibrated tasking packets that route scout aircraft and hand off confirmed contacts to surface patrol ships.',
   stats: [
     [60.1, 1, '×', 'FA reduction (val swath)', '107.59 → 1.79 FA/100 km² (0 GT bias) ↗', '#sent-1'],
-    [996, 0, ' B', 'Mean tasking packet', '937–1,051 B (< 5,120 B satcom limit) ↗', '#sent-2'],
     [85.7, 1, '%', 'HIGH-conf CFAR recall', '18/21 HIGH · 11/11 (50–100 m hulls) ↗', '#sent-1'],
-    [89.71, 2, '×', 'C++17 CFAR speedup', '604.5 ms vs 54,233 ms · 100% parity ↗', '#sent-6'],
-    [99.04, 2, '%', 'LISS-4 area savings', '5.8 m tip-and-cue · cloud-safe ↗', '#sent-7']
+    [99.04, 2, '%', 'LISS-4 area savings', '5.8 m tip-and-cue · cloud-safe ↗', '#sent-7'],
+    [89.71, 2, '×', 'C++17 CFAR speedup (eng.)', '604.5 ms vs 54,233 ms · 100% parity ↗', '#sent-6'],
+    [996, 0, ' B', 'Mean tasking packet (eng.)', '937–1,051 B (< 5,120 B satcom limit) ↗', '#sent-2']
   ],
   chapters: [
     { m: 'question', stage: 'Sensors', stagetech: 'EOS-04 + LISS-4',

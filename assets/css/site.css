@@ -5005,6 +5005,25 @@ body.no-top-bar #projects {
   margin-right: 0.4rem;
 }
 
+.pj-finding {
+  margin: 0 0 0.5rem;
+  padding-left: 0.55rem;
+  border-left: 2px solid rgba(229, 168, 85, 0.5);
+  font-size: 0.86rem;
+  line-height: 1.44;
+  color: var(--ink);
+}
+
+.pj-finding strong {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f7d89c;
+  margin-right: 0.35rem;
+}
+
 .pj-prov {
   display: inline-flex;
   align-items: center;
