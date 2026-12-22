@@ -749,7 +749,7 @@ $('#steps').innerHTML = P.chapters.map((c, i) => {
   const badge = c.stage ? `<span class="stage-chip">${c.stage} &middot; ${c.stagetech}</span>` : '';
   const pts = c.points && c.points.length ? `<ul class="ch-points">${c.points.map(p => `<li><strong>${p[0]}:</strong> ${p[1]}</li>`).join('')}</ul>` : '';
   const jarg = c.jargon ? `<div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>` : '';
-  return `<div class="step${i === 0 ? ' on' : ''}" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><small>Chapter ${i + 1} of ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${pts}${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div>`;
+  return `<div class="step${i === 0 ? ' on' : ''}" id="ch-${i}" data-idx="${i}" data-mode="${c.m}" data-stage="${c.stage || ''}"><small>${String(i + 1).padStart(2, '0')} &mdash; ${(c.stage || 'Step').toUpperCase()} &middot; ${i + 1} OF ${P.chapters.length}</small>${badge}<h2>${c.h}</h2><p class="pl">${c.plain}</p><p class="te">${c.tech}</p>${pts}${jarg}${c.snap ? SNAP : ''}${c.x ? EXP : ''}<p class="team"><b>What it shows:</b> ${c.team}</p></div>`;
 }).join('');
 
 // Build invisible scroll sentinels so vertical scrolling steps through chapters cleanly behind the pinned deck
@@ -761,7 +761,8 @@ function jumpChapter(idx, doScroll) {
   curCh = idx;
   $$('.step').forEach((x, k) => x.classList.toggle('on', k === idx));
   $('.deck-body').scrollTop = 0;
-  $('#deck-pos').textContent = (idx + 1) + ' / ' + P.chapters.length;
+  const chMeta = P.chapters[idx] || {};
+  $('#deck-pos').textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + P.chapters.length;
   $('#btn-prev').disabled = idx === 0;
   $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
   syncStagePill(idx);

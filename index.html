@@ -606,7 +606,7 @@
         <p>Same physics-first method and stack across civil EO, defence ISR, and astrophysics.</p>
       </div>
 
-      <div class="cap-grid" id="skills">
+      <div class="cap-grid" id="skills" data-tools="collapsed">
         <article class="skills-card cap-card">
           <h4>Active Radar &amp; InSAR</h4>
           <p>Dual-pol SAR, speckle-aware <strong>CA-/OS-CFAR</strong>, Doppler shift compensation, <strong>InSAR</strong> elevation-phase denoising, and <strong>INSAT-3DR</strong> moisture priors on <strong>EOS-04</strong> &amp; <strong>Sentinel-1</strong>.</p>
@@ -638,7 +638,7 @@
           <div class="cap-libs"><span>Astropy</span><span>photutils</span><span>GALFIT</span><span>SExtractor</span><span>Gaia DR3</span><span>LaTeX</span></div>
         </article>
       </div>
-      <p class="skills-foot">Workflow &amp; tooling: <strong>Python</strong>, <strong>Bash</strong>, <strong>SQL / SQLite WAL</strong>, <strong>Linux</strong>, <strong>Git</strong>, <strong>GitHub Actions CI</strong>, <strong>pytest / ctest</strong>, <strong>ruff</strong>, <strong>QField</strong>.</p>
+      <p class="skills-foot"><button type="button" class="cap-toggle-btn" id="cap-toggle-btn" aria-expanded="false" aria-controls="skills" onclick="const g=document.getElementById('skills');const open=g.dataset.tools==='open';g.dataset.tools=open?'collapsed':'open';this.setAttribute('aria-expanded',String(!open));this.textContent=open?'Show tools & libraries +':'Hide tools & libraries −';">Show tools &amp; libraries +</button> &middot; Workflow &amp; tooling: <strong>Python</strong>, <strong>Bash</strong>, <strong>SQL / SQLite WAL</strong>, <strong>Linux</strong>, <strong>Git</strong>, <strong>CI</strong>, <strong>pytest / ctest</strong>, <strong>QField</strong>.</p>
     </section>
 
     <!-- Publications -->

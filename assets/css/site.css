@@ -5024,6 +5024,35 @@ body.no-top-bar #projects {
   margin-right: 0.35rem;
 }
 
+.pj-hero-num,
+.pj-rail-metric {
+  font-variant-numeric: tabular-nums;
+}
+
+#skills[data-tools="collapsed"] .cap-libs {
+  display: none;
+}
+
+.cap-toggle-btn {
+  background: rgba(208, 143, 57, 0.12);
+  border: 1px solid rgba(208, 143, 57, 0.42);
+  color: #f7d89c;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-right: 0.35rem;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.cap-toggle-btn:hover {
+  background: rgba(208, 143, 57, 0.24);
+  border-color: rgba(229, 168, 85, 0.72);
+}
+
 .pj-prov {
   display: inline-flex;
   align-items: center;

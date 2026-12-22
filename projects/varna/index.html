@@ -924,7 +924,7 @@ function renderSteps() {
     const jarg = ch.jargon ? `<div class="jargon"><b>${ch.jargon[0]}</b>${ch.jargon[1]}</div>` : '';
     const bCtrl = ch.snap ? `<div id="chips">${BUDGETS.map((bu, bi) => `<button class="chip${bi === bIdx ? ' on' : ''}" type="button" data-b="${bi}">${bu.label}</button>`).join('')}</div><div id="drawer"><b>${BUDGETS[bIdx].label}:</b> ρ(A/B) ${BUDGETS[bIdx].rhoA}/${BUDGETS[bIdx].rhoB} · Uniform ${BUDGETS[bIdx].driftU} vs PCA ${BUDGETS[bIdx].driftP} · ~${BUDGETS[bIdx].ms} ms</div>` : '';
     const sCtrl = ch.x ? `<div class="snap-row"><label>Canopy shadow (0% sunlit → 100% 0.5×): <span id="sh-val">${Math.round(shadowAmt * 100)}%</span><input id="sh-slide" type="range" min="0" max="1" step="0.05" value="${shadowAmt}"></label><button id="sh-reset" type="button">Reset Sunlit</button></div>` : '';
-    return `<div class="step${i === cur ? ' on' : ''}" id="ch-${i}"><small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${bCtrl}${sCtrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
+    return `<div class="step${i === cur ? ' on' : ''}" id="ch-${i}"><small>${String(i + 1).padStart(2, '0')} &mdash; ${(ch.stage || 'Step').toUpperCase()} &middot; ${i + 1} OF ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${bCtrl}${sCtrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
   }).join('');
 
   deckBody.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { bIdx = +b.dataset.b; renderSteps(); drawStage(); });
@@ -939,7 +939,8 @@ function jumpChapter(idx, doScroll) {
   cur = idx;
   $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
   deckBody.scrollTop = 0;
-  deckPos.textContent = (idx + 1) + ' / ' + PROJECT.chapters.length;
+  const chMeta = PROJECT.chapters[idx] || {};
+  deckPos.textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + PROJECT.chapters.length;
   btnPrev.disabled = idx === 0;
   btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Figures ↓';
   buildPipe();

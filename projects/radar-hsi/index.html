@@ -1041,7 +1041,7 @@ function renderSteps() {
     const jarg = ch.jargon ? `<div class="jargon"><b>${ch.jargon[0]}</b>${ch.jargon[1]}</div>` : '';
     const portCtrl = ch.snap ? `<div id="chips">${PORTS.map((p, pi) => `<button class="chip${pi === portIdx ? ' on' : ''}" type="button" data-p="${pi}">${p.name.split(' / ')[0]}</button>`).join('')}<button class="chip" type="button" id="cue-tog">${cueZoom === 1 ? 'Zoom LISS-4 Cue' : 'Show Full Swath'}</button></div><div id="drawer"><b>${PORTS[portIdx].name}:</b> ${PORTS[portIdx].coast} · ${PORTS[portIdx].epsg} · CFAR ${PORTS[portIdx].cfar} · ${PORTS[portIdx].status}</div>` : '';
     const slideCtrl = '';
-    return `<div class="step${i === cur ? ' on' : ''}" id="ch-${i}"><small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${portCtrl}${slideCtrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
+    return `<div class="step${i === cur ? ' on' : ''}" id="ch-${i}"><small>${String(i + 1).padStart(2, '0')} &mdash; ${(ch.stage || 'Step').toUpperCase()} &middot; ${i + 1} OF ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${portCtrl}${slideCtrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
   }).join('');
 
   deckBody.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { portIdx = +b.dataset.p; renderSteps(); drawStage(); });
@@ -1058,7 +1058,8 @@ function jumpChapter(idx, doScroll) {
   cur = idx;
   $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
   deckBody.scrollTop = 0;
-  deckPos.textContent = (idx + 1) + ' / ' + PROJECT.chapters.length;
+  const chMeta = PROJECT.chapters[idx] || {};
+  deckPos.textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + PROJECT.chapters.length;
   btnPrev.disabled = idx === 0;
   btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Figures ↓';
   buildPipe();
