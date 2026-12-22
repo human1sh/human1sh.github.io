@@ -5664,6 +5664,9 @@ body.no-top-bar #appointments .timeline-links {
 }
 
 /* Smooth anchor clearance under top floating pill */
-#contact, #appointments, #toolkit, #publications, #notes, #focus {
+#contact, #toolkit, #publications, #notes, #focus {
   scroll-margin-top: 3.5rem;
+}
+#appointments {
+  scroll-margin-top: 0;
 }
