@@ -282,7 +282,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
         <li><strong>No classified emitter specs:</strong> Radar RCS and LWIR NETD use published unclassified envelopes rather than restricted operational system parameters.</li>
         <li><strong>100% ISRO sovereign data stack (verified):</strong> Terrain (<code>CartoDEM 30 m</code>), weather (<code>INSAT-3DR</code>), and <strong>slope-masked, shadow-corrected land cover (<code>ResourceSat-2A LISS-3 L2</code>, Dec 2026, <code>100.0%</code> valid overlap)</strong>. Winter shadow-as-water dropped <code>22.7% &rarr; 2.65%</code> (Ladakh) and <code>46.9% &rarr; 0.00%</code> (Arunachal); coverage matches independent <code>ESA WorldCover 10 m</code> within <code>0.03&ndash;0.23 pp</code> (<code>47.14%</code> Ladakh, <code>25.25%</code> Arunachal with <code>4/4</code> sites identical).</li>
         <li><strong>Plain-greedy optimizer ablation:</strong> On both real CartoDEM AOIs, plain submodular greedy matches full NETRA (greedy + 1-swap + SA) with <strong><code>+0.00 pp</code></strong> incremental gain (<code>Ladakh 47.55%</code>, <code>Arunachal 23.84%</code>).</li>
-        <li><strong>Single-frame weather envelopes:</strong> Seasonal P50/P90 visibility &amp; rain rate come from staged INSAT-3DR snapshots (15 Jul 2025), not yet multi-year climatology.</li>
+        <li><strong>5-date monsoon weather sample (nocturnal):</strong> Replaces the single <code>15 Jul 2025</code> snapshot with 5 real <code>MOSDAC INSAT-3DR CMK</code> granules (<code>01&ndash;20 Jul 2025, 23:45 UTC</code>): Ladakh mean <code>18.0%</code> (P50 <code>13.7%</code>, P90 <code>35.0%</code>, range <code>0.1%&ndash;48.4%</code>), Arunachal mean <code>15.5%</code> (P50 <code>2.6%</code>, P90 <code>39.6%</code>, range <code>0.0%&ndash;48.0%</code>). Daytime convective peaks and full seasonal cycles remain unproven.</li>
       </ul>
     </div>
   </div>
@@ -301,8 +301,8 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 
 const AOIS = [
-  { name: 'Ladakh Ridge', elev: '3,151–5,772 m', season: 'Winter P90', peak: '18.9%', rand: '20.0%', netra: '47.5%', p50: '52.4%', drop: '35.3%', redun: '25.0%', mc: '46.2–47.7%', cloud: '88.7%' },
-  { name: 'Arunachal Valley', elev: '43–1,924 m', season: 'Monsoon P90', peak: '8.5%', rand: '7.4%', netra: '23.8%', p50: '32.3%', drop: '16.8%', redun: '19.4%', mc: '21.2–25.4%', cloud: '96.4%' }
+  { name: 'Ladakh Ridge', elev: '3,151–5,772 m', season: 'Winter P90', peak: '18.9%', rand: '20.0%', netra: '47.5%', p50: '52.4%', drop: '35.3%', redun: '25.0%', mc: '46.2–47.7%', cloud: '18.0% mean (5-date)' },
+  { name: 'Arunachal Valley', elev: '43–1,924 m', season: 'Monsoon P90', peak: '8.5%', rand: '7.4%', netra: '23.8%', p50: '32.3%', drop: '16.8%', redun: '19.4%', mc: '21.2–25.4%', cloud: '15.5% mean (5-date)' }
 ];
 
 const PROJECT = {
@@ -348,7 +348,7 @@ const PROJECT = {
     { m: 'isro', stage: 'Sovereign', stagetech: 'ISRO Data Only', h: '100% sovereign Bhoonidhi & INSAT-3DR',
       plain: 'Terrain elevation comes from NRSC Bhoonidhi CartoDEM 30 m and weather from SAC MOSDAC INSAT-3DR HDF5s. Land cover / clutter classes are currently generated from elevation thresholds while real land cover ingestion is planned.',
       tech: 'Authenticated clients in src/netra/isro_ingest.py fetch CartoSat-1_PAN_CartoDEM_30m (2/AOI), ResourceSat-2A_LISS3_L2 (5/AOI), EOS-04_SAR-MRS_L2B (5/AOI), and staged INSAT-3DR CMK (9.63 MB) + HEM (10.62 MB) monsoon granules.',
-      points: [['Bhoonidhi STAC', 'CartoDEM + LISS-3 + EOS-04 online'], ['MOSDAC HDF5', 'INSAT-3DR CMK 9.63 MB & HEM 10.62 MB'], ['AOI cloud mask', 'Ladakh 88.7% · Arunachal 96.4%']],
+      points: [['Bhoonidhi STAC', 'CartoDEM + LISS-3 + EOS-04 online'], ['MOSDAC HDF5', '5× INSAT-3DR CMK (01–20 Jul 2025)'], ['AOI cloud mean', 'Ladakh 18.0% · Arunachal 15.5% (P90: 35–40%)']],
       jargon: ['Sovereign provenance', 'Zero external/foreign DEM fallbacks; credentials isolated strictly in gitignored local .env.'],
       team: 'Verified online ingestion for Indian defence & civil deployment readiness.' },
     { m: 'aoi', stage: 'Explore', stagetech: 'AOI Comparison', h: 'Compare Ladakh ridge vs Arunachal valley', snap: true,
@@ -580,8 +580,8 @@ function drawStage() {
     svg.appendChild(mk('rect', { x: 46, y: 150, width: 508, height: 290, rx: 8, fill: '#0c1520', stroke: 'rgba(255,179,0,0.28)' }));
     const scan = mk('line', { x1: 46, x2: 554, y1: 170, y2: 170, stroke: '#f5c36a', 'stroke-width': 2.2 });
     const nodes = [
-      { x: 185, y: 235, t: 'LADAKH (88.7% cloud)', c: '#d4953a' },
-      { x: 430, y: 315, t: 'ARUNACHAL (96.4% cloud)', c: '#4ade80' }
+      { x: 185, y: 235, t: 'LADAKH (18.0% mean)', c: '#d4953a' },
+      { x: 430, y: 315, t: 'ARUNACHAL (15.5% mean)', c: '#4ade80' }
     ];
     const pings = nodes.map(n => {
       const ring = mk('circle', { cx: n.x, cy: n.y, r: 8, fill: 'none', stroke: n.c, 'stroke-width': 2 });
@@ -591,7 +591,7 @@ function drawStage() {
       return ring;
     });
     svg.appendChild(scan);
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Staged: 3RIMG_L2B_CMK (9.63 MB) & 3RIMG_L2B_HEM (10.62 MB) · 15 Jul 2025';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = '5-date INSAT-3DR CMK (01–20 Jul 2025, 23:45 UTC) · P90: 35.0% / 39.6%';
     startAnim(t => {
       const sy = 158 + ((t * 95) % 274);
       scan.setAttribute('y1', sy.toFixed(1)); scan.setAttribute('y2', sy.toFixed(1));

@@ -417,7 +417,7 @@ const PROJECT = {
       plain: 'Humid air over steep Himalayan valleys bends radar waves just like real ground motion. A physics-informed residual network removes those weather delays far better than straight-line elevation models.',
       tech: 'Adding live MOSDAC INSAT-3DR Sounder L2B (3RSND_L2B_SA1 totH2O) IWV cuts OOD RMS on ALL 3 AOIs: Joshimath 14.5 → 12.61 mm (−30.3% vs raw), Delhi-NCR 30.3 → 26.38 mm (−11.2% vs linear DEM), and Langtang 12.6 → 11.96 mm (−29.7% vs linear DEM).',
       points: [
-        ['Steep-terrain win', 'Beats linear elevation-phase baseline (own function, not MintPy) by 26.1%–29.0% on held-out mountain blocks.'],
+        ['Real MintPy 1.6.4', 'Benchmarked directly (Doin et al., 2009): MintPy beats PINN on Joshimath (14.53 vs 15.68 mm) & Delhi-NCR (29.93 vs 31.99 mm); PINN wins by −39.3% on steep Langtang (13.13 vs 21.62 mm).'],
         ['Cloud-dropout safe', '35% stochastic m_iwv dropout ensures graceful fallback when INSAT-3DR is cloudy.']
       ],
       jargon: ['Stratified delay', 'Lower valleys hold thicker, wetter air than high ridges, delaying radar waves. Linear models overshoot steep terrain; SHVAAS learns smooth nonlinear residuals.'],
