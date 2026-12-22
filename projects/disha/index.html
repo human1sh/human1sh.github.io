@@ -345,7 +345,8 @@ const PROJECT = {
     { k: 'bar', t: 'Steep Canyon Satellite Retention (%)', rows: [['Ladakh GPS', 73.9, '#94a3b8', '73.9%'], ['Ladakh NavIC', 76.0, '#d4953a', '76.0% (+2.1%)'], ['Arunachal GPS', 74.0, '#94a3b8', '74.0%'], ['Arunachal NavIC', 77.2, '#4ade80', '77.2% (+3.2%)']], n: 'Median PDOP drops −17.6% in both 18.2°–18.3° canyons.' },
     { k: 'big', t: 'Stanford Integrity (HAL = 50 m)', val: '0 / 1,080 HMI', sub: '91.1% availability · CEP50 7.46–8.22 m · R95 36.89 m · 0 Misleading Info.', n: 'STEP, RAMP & JAM over real Ladakh CartoDEM 30 m (HPL = 1.48 × P90_r).' },
     { k: 'big', t: 'Real Indian Airspace Peak', val: '103 Hexes', sub: '2025-11-01 gpsjam.org peak: 1,460 / 129,407 degraded aircraft.', n: 'Up from 64 high-interference hexes on 2025-01-15 baseline.' },
-    { k: 'big', t: 'Real RINEX Receiver Integrity', val: '0.0000 FPR', sub: 'IISC (58.0 sats) & IITK (54.0 sats) clean; 1.0000 AUC on injected −45% jam.', n: '2,880 real epochs each from IGS MGEX DOY 128, 2025; jam is a synthetic −45% drop.' }
+    { k: 'big', t: 'Real RINEX Receiver Integrity', val: '0.0000 FPR', sub: 'IISC (58.0 sats) & IITK (54.0 sats) clean; 1.0000 AUC on injected −45% jam.', n: '2,880 real epochs each from IGS MGEX DOY 128, 2025; jam is a synthetic −45% drop.' },
+    { k: 'bar', t: 'Real Vehicle Replay (comma2k19 10 Hz u-blox + 104 Hz IMU)', rows: [['ENU 1 Hz Step 40 m', 0.9622, '#4ade80', 'AUC .962 (TPR .73)'], ['ENU 1 Hz Step 80 m', 0.9867, '#4ade80', 'AUC .987 (TPR .87)'], ['Raw EKF Step 80 m', 0.4720, '#fbbf24', 'TPR .472 (TTA 0 s)'], ['Raw EKF Ramp 0.5–3 m/s', 0.0000, '#f87171', 'TPR .000 (36.4 m drift)']], n: 'Clean replay: 579 GNSS epochs, 6,256 IMU samples, RMSE 1.713 m, FPR 0.000 (MIT license).' }
   ],
   stats: [
     [12.1, 1, '×', 'Lower 20-Seed RMSE', '164.0 → 13.5 m', '#story'],
@@ -446,13 +447,13 @@ function drawStage() {
     });
 
   } else if (m === 'spoof') {
-    drawHud('4 · CLOSED-LOOP EKF (SIM)', 'Old FPR: 0.467', 'Sim jam (−45%): FPR 0.000', 'Step AUC: 0.9990 (0 s)', '#4ade80');
+    drawHud('4 · REAL REPLAY + EKF', 'comma2k19: 1.713 m RMSE', 'Clean FPR: 0.000 (579 ep)', 'Slow ramp: 36.4 m drag', '#fbbf24');
     svg.appendChild(mk('rect', { x: 46, y: 165, width: 508, height: 255, rx: 8, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
     const trueL = mk('polyline', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 });
     const spfL = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' });
     svg.appendChild(trueL); svg.appendChild(spfL);
     const dot = mk('circle', { r: 7, fill: '#d4953a' }); svg.appendChild(dot);
-    svg.appendChild(mk('text', { x: 300, y: 460, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Green: Anchored EKF+TERCOM · Red: Spoofed GPS rejected';
+    svg.appendChild(mk('text', { x: 300, y: 460, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Step attacks caught (0 s TTA) · Slow ramp drags raw EKF to 36.36 m RMSE';
     startAnim(t => {
       const pt = [], ps = [];
       for (let i = 0; i <= 20; i++) {

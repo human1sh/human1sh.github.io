@@ -371,7 +371,13 @@ const PROJECT = {
       ['High', 5843, '#fbbf24'],
       ['Standard', 27118, '#7dd3fc']
     ], n: 'NetworkX betweenness + junctions exported to QField mobile GIS.' },
-    { t: '7. Stage 2 Block Flux Error (4.8 m)', k: 'big', val: '0.000013%', sub: 'Exact 5×5 radiance conservation · 39.13× road/non-emit contrast', n: '134,223 canopy-occluded road pixels protected from false suppression.' }
+    { t: '7. Stage 2 Block Flux Error (4.8 m)', k: 'big', val: '0.000013%', sub: 'Exact 5×5 radiance conservation · 39.13× road/non-emit contrast', n: '134,223 canopy-occluded road pixels protected from false suppression.' },
+    { t: '8. Internal Uncertainty & 8-Yr Variability (2018–25)', k: 'bar', rows: [
+      ['384 m residual p50', 0.181, '#4ade80', '0.181 (n=3,797)'],
+      ['384 m residual p90', 0.876, '#7dd3fc', '0.876'],
+      ['384 m residual p99', 2.371, '#fbbf24', '2.371'],
+      ['8-yr 24 m CV p90', 0.377, '#f87171', '0.377 (3.24% >0.5)']
+    ], n: 'Nodata-masked internal conservation residual + temporal stability; field lux validation script ready.' }
   ],
   hire: [
     ['Radiometric physics', '0.151% zero-shot Stage 1 flux error and 0.000013% Stage 2 block conservation.'],
@@ -436,7 +442,7 @@ function drawStage(){
     });
   } else if(m==='psf'){
     // UNIQUE 2: Forward PSF round-trip conservation check (Sharp -> Gaussian blur -> AvgPool_16 -> Δ=0%)
-    drawHud('2 · PSF ROUND-TRIP','222K DualBranchUNet','PSF ⊛ + AvgPool_16','Stage 1 flux err: 0.34%','#7dd3fc');
+    drawHud('2 · PSF ROUND-TRIP','222K DualBranchUNet','384m res p50/p90: .18/.88','8-yr CV p90: 0.377','#7dd3fc');
     svg.appendChild(mk('rect',{x:42,y:215,width:118,height:118,rx:8,fill:'rgba(74,222,128,0.12)',stroke:'#4ade80','stroke-width':1.6}));
     svg.appendChild(mk('text',{x:101,y:202,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':10.5})).textContent='PRED 24 m';
     svg.appendChild(mk('rect',{x:241,y:215,width:118,height:118,rx:8,fill:'rgba(125,211,252,0.12)',stroke:'#7dd3fc','stroke-width':1.6}));

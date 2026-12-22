@@ -348,7 +348,9 @@ const PROJECT = {
     { k: 'bar', t: 'Learned Upwind Fire Lag Weights (w_sat ≥ 0)', rows: [['aod_plume_ocm3', 0.94, '#64748b', '0.94'], ['frp_insat (0h)', 1.33, '#7dd3fc', '1.33'], ['burn_area_sar', 1.81, '#fbbf24', '1.81'], ['frp_lag24 (24h)', 2.01, '#f59e0b', '2.01'], ['frp_lag48 (48h)', 2.20, '#4ade80', '2.20 (peak)']], n: 'Multi-day advection lags dominate instantaneous fire counts.' },
     { k: 'stack', t: '2025 Conformal 90% Coverage Across Clusters', rows: [['Delhi-NCR 91.1%', 91.1, '#f59e0b'], ['Punjab 94.0%', 94.0, '#4ade80'], ['Plateau 91.6%', 91.6, '#7dd3fc'], ['MP 91.0%', 91.0, '#fbbf24'], ['Chennai 88.9%', 88.9, '#a78bfa']], n: 'Nominal target is 90% across all 5 distinct Indian regimes.' },
     { k: 'big', t: 'ONNX INT8 Edge Model Footprint', val: '29.47 KB', sub: '0.326 ms p50 · 786.1k samples/s · Temporal R² 0.6137 (ΔR² +0.0004).', n: 'Quantization guardrail PASSED vs PyTorch FP32 (40.08 KB, R² 0.6133).' },
-    { k: 'big', t: 'Cross-Region Ground Transport Peak', val: 'r = 0.704', sub: 'Punjab → Delhi-NCR 6 h lag (0h r=0.51 → 6h r=0.704, daily 0.759).', n: 'MP → Central Plateau jumps 0h r=0.30 → 6h peak r=0.418 (daily 0.461).' }
+    { k: 'big', t: 'Cross-Region Ground Transport Peak', val: 'r = 0.704', sub: 'Punjab → Delhi-NCR 6 h lag (0h r=0.51 → 6h r=0.704, daily 0.759).', n: 'MP → Central Plateau jumps 0h r=0.30 → 6h peak r=0.418 (daily 0.461).' },
+    { k: 'bar', t: 'Matched 25-Feature OOD 2025 MAE (lower is better)', rows: [['HistGBR (25-feat, best)', 29.99, '#4ade80', '29.99 (R² 0.661)'], ['TRINETRA PINN (25-feat)', 31.37, '#7dd3fc', '31.37 (R² 0.643)'], ['Unconstrained MLP', 31.83, '#fbbf24', '31.83 (R² 0.655)']], n: 'HistGBR wins MAE; PINN wins wind-dilution guarantee (0.00%) & smoke-day attribution.' },
+    { k: 'bar', t: 'CPCB Station QA Audit (4.68M rows, 83 stations)', rows: [['AT (temp) missing', 46.65, '#f87171', '46.65%'], ['PM2.5 missing global', 15.42, '#fbbf24', '15.42%'], ['6h flatline (>1%: 5 stn)', 4.21, '#7dd3fc', 'max 4.21% (site_5856)']], n: '15 stations have outlier flags · worst missing PM2.5: site_5618 (83.01%).' }
   ],
   stats: [
     [4.68, 2, 'M', 'Hourly CPCB Rows', '83 stations · 2019–2025', '#story'],
@@ -419,8 +421,8 @@ function drawStage() {
     });
 
   } else if (m === 'isro') {
-    drawHud('2 · SOVEREIGN 5-SENSOR', 'INSAT-3DR L1C HDF5', 'EOS-04 SAR + LISS-III', 'RadNormUNet mosaic', '#7dd3fc');
-    const layers = [['INSAT-3DR 3.9 µm', '#f87171', 165], ['EOS-04 C-Band SAR', '#7dd3fc', 225], ['NISAR S-Band SAR', '#00e5ff', 285], ['OCM-3 500 m AOD', '#f59e0b', 345], ['CartoDEM 30 m', '#4ade80', 405]];
+    drawHud('2 · 5-SENSOR + QA AUDIT', '83 CPCB stn (4.68M rows)', 'PM2.5 miss: 15.42%', '5 stn >1% 6h flatlines', '#7dd3fc');
+    const layers = [['INSAT-3DR 3.9 µm IR', '#f87171', 165], ['EOS-04 C-Band SAR', '#7dd3fc', 225], ['NISAR S-Band SAR', '#00e5ff', 285], ['OCM-3 500 m AOD', '#f59e0b', 345], ['CPCB QA Gate (83 stn)', '#4ade80', 405]];
     const els = layers.map(([t, c, y]) => {
       const r = mk('rect', { x: 110, y, width: 380, height: 42, rx: 7, fill: 'rgba(13,13,19,0.9)', stroke: c, 'stroke-width': 1.8 });
       svg.appendChild(r);
@@ -452,7 +454,7 @@ function drawStage() {
     });
 
   } else if (m === 'mono') {
-    drawHud('4 · WIND MONOTONICITY', 'MLP: 16.46% violations', 'Soft λ=5: 3.32%', 'Hard-Mono: 0.00% ✓', '#4ade80');
+    drawHud('4 · MONOTONICITY vs MAE', 'HistGBR MAE: 29.99 (best)', 'PINN MAE: 31.37 (Soft λ=5)', 'Hard-Mono: 0.00% viol. ✓', '#4ade80');
     const ox = 76, oy = 420, w = 448, h = 230;
     svg.appendChild(mk('rect', { x: ox, y: oy - h, width: w, height: h, rx: 6, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
     const mlp = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.5 });

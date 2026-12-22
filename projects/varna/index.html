@@ -524,7 +524,18 @@ const PROJECT = {
       ['PCA-Loadings (45)', 3.37, '#f87171', '3.37×'],
       ['Uniform (45 bands)', 2.69, '#4ade80', '2.69×']
     ], n: 'Uniform retains ρ = 0.845–0.912 with lower drift than PCA at every tested budget.' },
-    { t: '7. Blind Anomaly Recovery (Subspace LRX)', k: 'big', val: '0.586 → 0.929', sub: 'Subspace PCA-12 AUC as unknown target fill rises 5% → 35% (0.997 on HYDICE-urban)', n: 'Fixes 96-pixel vs 83×83 covariance instability inside dual-window Local RX.' }
+    { t: '7. Blind Anomaly Recovery (Subspace LRX)', k: 'big', val: '0.586 → 0.929', sub: 'Subspace PCA-12 AUC as unknown target fill rises 5% → 35% (0.997 on HYDICE-urban)', n: 'Fixes 96-pixel vs 83×83 covariance instability inside dual-window Local RX.' },
+    { t: '8. 14-Scene Band-Cut Ablation (190 → 24 Bands)', k: 'bar', rows: [
+      ['100% (190.3 bands) CEM', 0.8814, '#7dd3fc', '0.8814 (Pd .654)'],
+      ['50% (95.1 bands) CEM', 0.9027, '#38bdf8', '0.9027 (Pd .671)'],
+      ['25% (47.6 bands) CEM', 0.9017, '#fbbf24', '0.9017 (Pd .644)'],
+      ['12.5% (24.1, 8× cut) CEM', 0.9117, '#4ade80', '0.9117 (Pd .628)']
+    ], n: '8× downlink cut preserves CEM AUC across 13 ABU + HYDICE-urban. CPU 512×512×83: CEM p50=473.5 ms, peak RSS 946.6 MB.' },
+    { t: '9. Cross-Sensor Noise Transfer (σ = 0.02, 14 Scenes)', k: 'bar', rows: [
+      ['Global RX (drops −0.106)', 0.8571, '#f87171', '0.8571 (Pd .381)'],
+      ['CEM (50/50 holdout)', 0.8956, '#fbbf24', '0.8956 (Pd .583)'],
+      ['DualHead (robust)', 0.9396, '#4ade80', '0.9396 (Pd .548)']
+    ], n: 'Native: RX 0.9633, CEM 0.8814, DH 0.8760. At σ=0.05: DH 0.9169 vs RX 0.8226.' }
   ],
   hire: [
     ['Real-target ISR rigor', 'Validated on 14 real human-annotated scenes (13 ABU AVIRIS + HYDICE-urban, 1,560 target px) with leak-free 50/50 spatial holdouts.'],
@@ -751,8 +762,8 @@ function drawStage() {
     svg.appendChild(rotVec);
     const angleLbl = mk('text', { x: 46, y: 492, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 });
     svg.appendChild(angleLbl);
-    svg.appendChild(mk('text', { x: 46, y: 516, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'Uncentered CEM ignores μ → holds 0.9660 AUC';
-    drawHud('SHADOW ROTATION', 'Mean-centered ACE dips', 'α=0.20, 0.5×: 0.2899 AUC', 'CEM backup: 0.9660 AUC', '#f87171');
+    svg.appendChild(mk('text', { x: 46, y: 516, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = '14-scene noise_0.02: DualHead 0.9396 AUC vs Global RX 0.8571';
+    drawHud('SHADOW & NOISE GATE', '0.25× shadow: DH 0.9899', 'CEM drops: −0.238 AUC', 'σ=0.02: DH 0.9396 vs RX .857', '#f87171');
     startAnim(t => {
       const f = 0.5 + 0.5 * Math.sin(t * 1.1);
       const ang = -0.65 + f * 1.48; // rotates from aligned toward ~90° orthogonal
@@ -813,8 +824,8 @@ function drawStage() {
     }
     const pulse = mk('circle', { r: 6, fill: '#d4953a', cy: 293 });
     svg.appendChild(pulse);
-    svg.appendChild(mk('text', { x: 46, y: 472, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = 'Uniform sampling avoids Sector A overfitting at 10, 25 & 45 bands';
-    drawHud('BAND-DROP BUDGET', '83 → 45 (−45.8% link)', 'Uniform drift: 2.69×', 'PCA-Loadings drift: 3.37×', '#d4953a');
+    svg.appendChild(mk('text', { x: 46, y: 472, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10.8 })).textContent = '14-scene 8× band cut (190 → 24): CEM 0.8814 → 0.9117 AUC (Pd@1% .628)';
+    drawHud('BAND-DROP BUDGET', '190 → 24 (8× link cut)', 'CEM AUC: 0.881 → 0.912', '512²×83: 473.5 ms (947 MB)', '#d4953a');
     startAnim(t => {
       const idx = Math.floor(t * 9) % uBars.length;
       pulse.setAttribute('cx', 50 + idx * 22);

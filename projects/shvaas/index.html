@@ -484,12 +484,11 @@ const PROJECT = {
       team: 'Replaces arbitrary z-score guesses with principled multiple-testing control.' }
   ],
   charts: [
-    { t: '1. Real MintPy 1.6.4 vs SHVAAS Tropo-PINN (Langtang)', k: 'bar', rows: [
-      ['Real MintPy poly_order=1', 21.62, '#f87171', '21.62 mm'],
-      ['Real MintPy poly_order=2', 20.81, '#fb923c', '20.81 mm'],
-      ['Raw Uncorrected', 15.29, '#fbbf24', '15.29 mm'],
-      ['SHVAAS Tropo-PINN (−39.3%)', 13.13, '#4ade80', '13.13 mm']
-    ], n: 'MintPy wins on Joshimath (14.53 vs 15.68 mm) & Delhi-NCR (29.93 vs 31.99 mm); PINN wins where MintPy overshoots steep relief.' },
+    { t: '1. Real MintPy 1.6.4 vs SHVAAS Tropo-PINN (3 AOIs)', k: 'bar', rows: [
+      ['Langtang: MintPy p1 vs PINN', 21.62, '#4ade80', '−39.3% (PINN wins)'],
+      ['Joshimath: MintPy p1 vs PINN', 15.68, '#fbbf24', '+7.9% (MintPy wins)'],
+      ['Delhi-NCR: MintPy p1 vs PINN', 31.99, '#fbbf24', '+6.9% (MintPy wins)']
+    ], n: 'Regime-dependent policy: use PINN on steep, noisy Langtang (13.13 vs 21.62 mm); fallback to MintPy on Joshimath (14.53 vs 15.68) & Delhi-NCR (29.93 vs 31.99).' },
     { t: '2. C++17 Kalman + RTS Speedup (Joshimath)', k: 'bar', rows: [
       ['Python Joseph-Kalman', 7179, '#f87171', '7,179 ms'],
       ['C++17 shvaas_infer (36.9×)', 194.7, '#4ade80', '194.7 ms']
@@ -525,9 +524,9 @@ const PROJECT = {
 };
 
 const AOIS = [
-  { id: 'joshimath', name: 'Joshimath (UK)', area: '911.2 km²', rms: '12.61 mm (−30.3%)', ccd: '10.7% (6,661 px)', save: '94.3%', cfar: '36.9×', note: 'Live LISS-4 verified: ΔNDVI p10 = −0.223' },
-  { id: 'delhi', name: 'Delhi-NCR', area: '944.0 km²', rms: '26.38 mm (−11.2%)', ccd: '6.2% (5,289 px)', save: '91.6%', cfar: '34.2×', note: 'Live LISS-4 verified: ΔNDVI p10 = −0.016 (2 tear epochs dropped)' },
-  { id: 'langtang', name: 'Langtang/Rasuwa', area: '934.7 km²', rms: '11.96 mm (−29.7%)', ccd: '23.0% (15,785 px)', save: '87.1%', cfar: '149.3×', note: 'Optical cloud/mask blackout · SAR CCD captures 23.0% scar' }
+  { id: 'joshimath', name: 'Joshimath (UK)', area: '911.2 km²', rms: 'MintPy −7.9% vs PINN (+7.9%)', ccd: '10.7% (6,661 px)', save: '94.3%', cfar: '36.9×', note: 'Live LISS-4 verified: ΔNDVI p10 = −0.223 · MintPy fallback' },
+  { id: 'delhi', name: 'Delhi-NCR', area: '944.0 km²', rms: 'MintPy −6.9% vs PINN (+6.9%)', ccd: '6.2% (5,289 px)', save: '91.6%', cfar: '34.2×', note: 'Live LISS-4 verified: ΔNDVI p10 = −0.016 · 2 tear epochs dropped' },
+  { id: 'langtang', name: 'Langtang/Rasuwa', area: '934.7 km²', rms: 'PINN −39.3% vs MintPy p1', ccd: '23.0% (15,785 px)', save: '87.1%', cfar: '149.3×', note: 'Optical cloud blackout · Tropo-PINN wins steep relief' }
 ];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -611,19 +610,35 @@ function drawStage() {
       });
     });
   } else if (m === 'tropo') {
-    drawHud('3 · TROPO-PINN vs MINTPY 1.6.4', 'MintPy p1: 21.62 mm', 'SHVAAS PINN: 13.13 mm', 'Langtang: −39.3% (MintPy wins flat)', '#4ade80');
-    const mtn = 'M 40 410 L 130 330 L 220 220 L 300 285 L 395 190 L 490 310 L 560 410 Z';
-    svg.appendChild(mk('path', { d: mtn, fill: 'rgba(148,163,184,0.16)', stroke: 'rgba(244,242,236,0.35)', 'stroke-width': 1.5 }));
-    const haze = mk('rect', { x: 40, y: 175, width: 520, height: 235, rx: 6, fill: 'rgba(248,113,113,0.14)' });
-    const ray = mk('line', { x1: 220, y1: 120, x2: 220, y2: 220, stroke: '#7dd3fc', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' });
-    const clean = mk('polyline', { points: '60,460 150,458 240,452 330,455 420,450 540,458', fill: 'none', stroke: '#4ade80', 'stroke-width': 3 });
-    svg.append(haze, ray, clean);
-    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = 'Langtang: 21.62 → 13.13 mm (−39.3%) · Joshimath: MintPy 14.53 vs PINN 15.68 mm';
+    drawHud('3 · REGIME POLICY vs MINTPY', 'Langtang: −39.3% (PINN)', 'Joshimath: +7.9% (MintPy)', 'Delhi-NCR: +6.9% (MintPy)', '#4ade80');
+    const aoiRows = [
+      { name: 'Langtang (Steep Relief)', mintpy: 21.62, pinn: 13.13, win: 'PINN −39.3%', col: '#4ade80', y: 176 },
+      { name: 'Joshimath (Active Slope)', mintpy: 14.53, pinn: 15.68, win: 'MintPy fallback', col: '#fbbf24', y: 266 },
+      { name: 'Delhi-NCR (Flat Urban)', mintpy: 29.93, pinn: 31.99, win: 'MintPy fallback', col: '#fbbf24', y: 356 }
+    ];
+    const animBars = aoiRows.map(r => {
+      svg.appendChild(mk('text', { x: 56, y: r.y - 10, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = r.name;
+      svg.appendChild(mk('text', { x: 544, y: r.y - 10, 'text-anchor': 'end', fill: r.col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = r.win;
+      svg.appendChild(mk('rect', { x: 56, y: r.y, width: 380, height: 15, rx: 3, fill: 'rgba(255,255,255,0.06)' }));
+      const bM = mk('rect', { x: 56, y: r.y, width: Math.round(r.mintpy / 34 * 380), height: 15, rx: 3, fill: '#7dd3fc' });
+      svg.appendChild(bM);
+      svg.appendChild(mk('text', { x: 444, y: r.y + 11, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'MintPy ' + r.mintpy;
+      svg.appendChild(mk('rect', { x: 56, y: r.y + 20, width: 380, height: 15, rx: 3, fill: 'rgba(255,255,255,0.05)' }));
+      const bP = mk('rect', { x: 56, y: r.y + 20, width: 0, height: 15, rx: 3, fill: r.col });
+      svg.appendChild(bP);
+      svg.appendChild(mk('text', { x: 444, y: r.y + 31, fill: r.col, 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'PINN ' + r.pinn;
+      return { bP, w: Math.round(r.pinn / 34 * 380), win: r.win.startsWith('PINN') };
+    });
+    const gate = mk('rect', { x: 46, y: 154, width: 508, height: 76, rx: 8, fill: 'none', stroke: '#4ade80', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
+    svg.appendChild(gate);
+    svg.appendChild(mk('text', { x: 300, y: 458, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Real MintPy 1.6.4 (poly_order=1) vs SHVAAS Tropo-PINN (mm RMS)';
+    svg.appendChild(mk('text', { x: 300, y: 482, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'regime_validation_card.json routes each AOI to the winning method';
     startAnim(t => {
-      const f = 0.5 + 0.5 * Math.sin(t * 1.1);
-      haze.setAttribute('opacity', (0.15 + 0.7 * (1 - f)).toFixed(2));
-      const rx = 140 + 260 * (0.5 - 0.5 * Math.cos(t * 0.9));
-      ray.setAttribute('x1', rx.toFixed(1)); ray.setAttribute('x2', rx.toFixed(1));
+      const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1)));
+      animBars.forEach(x => x.bP.setAttribute('width', String(Math.round(x.w * k))));
+      const slot = Math.floor(t * 0.55) % 3;
+      gate.setAttribute('y', String(154 + slot * 90));
+      gate.setAttribute('stroke', slot === 0 ? '#4ade80' : '#fbbf24');
     });
   } else if (m === 'split') {
     drawHud('4 · LEAK-FREE SPLIT', '4×4 spatial macro-blocks', 'Bedrock only (train)', 'Deforming cores excluded', '#7dd3fc');

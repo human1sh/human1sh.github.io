@@ -371,7 +371,8 @@ const PROJECT = {
     { k: 'stack', t: 'Ladakh Blind-Zone & Redundancy Breakdown', rows: [['Redundant (≥2)', 25.0, '#4ade80'], ['Single-Sensor', 22.5, '#d4953a'], ['Remaining Blind', 52.5, '#334155']], n: '25.0% overlap resilience across 30×30 km rugged terrain.' },
     { k: 'big', t: 'Independent GDAL Viewshed Cross-Check', val: '0.976–0.989 IoU', sub: 'F1 0.9877 (Ladakh) / 0.9946 (Arunachal) · 99.6%+ pixel accuracy · GeoJSON export.', n: 'Exact exhaustive C(12,2) check confirms 100.00% global-optimum match on both AOIs.' },
     { k: 'big', t: 'Python ↔ C++17 Coverage Difference', val: '0.00e+00', sub: 'Max |ΔP_d| = 1.58e-6 (radar) and 5.96e-8 (EO-IR) vs 1e-4 tolerance.', n: 'Standalone ctest + GitHub Actions CI + Dockerfile verified green.' },
-    { k: 'big', t: 'Sovereign ISRO Ingestion Ratio', val: '100%', sub: 'CartoDEM 30 m + ResourceSat-2A LISS-3 + EOS-04 SAR + INSAT-3DR HDF5.', n: 'All non-ISRO DEMs removed; live Bhoonidhi & MOSDAC endpoints verified.' }
+    { k: 'big', t: 'Sovereign ISRO Ingestion Ratio', val: '100%', sub: 'CartoDEM 30 m + ResourceSat-2A LISS-3 + EOS-04 SAR + INSAT-3DR HDF5.', n: 'All non-ISRO DEMs removed; live Bhoonidhi & MOSDAC endpoints verified.' },
+    { k: 'bar', t: '4-Regime CartoDEM Validation (Vizag & Jaisalmer added)', rows: [['Vizag Peak (coast)', 41.66, '#fbbf24', '41.66%'], ['Vizag NETRA (monsoon)', 59.71, '#7dd3fc', '59.71% (+1.66 vs grd)'], ['Jaisalmer Peak (desert)', 82.41, '#fbbf24', '82.41%'], ['Jaisalmer NETRA (clear)', 97.90, '#4ade80', '97.90% (+1.00 vs grd)']], n: 'Real ISRO CartoDEM 30 m tiles: P5_PAN_CD_N17_000_E083_000_30m & N27_000_E071_000_30m.' }
   ],
   stats: [
     [47.5, 1, '%', 'Ladakh P90 Cov.', '2.5× peak siting', '#story'],
@@ -506,7 +507,7 @@ function drawStage() {
     });
 
   } else if (m === 'opt') {
-    drawHud('4 · SUBMODULAR + SA', 'Greedy (1−1/e) bound', '1-swap local polish', 'Ladakh: 20.0% → 47.5%', '#4ade80');
+    drawHud('4 · 4-REGIME SUBMODULAR', 'Ladakh 47.5% · Arun. 23.8%', 'Vizag coast: 59.71%', 'Jaisalmer desert: 97.90%', '#4ade80');
     svg.appendChild(mk('rect', { x: 46, y: 148, width: 508, height: 292, rx: 8, fill: '#0c1520', stroke: 'rgba(125,211,252,0.22)' }));
     const pts = [[130, 230], [275, 290], [420, 210], [210, 365], [385, 355], [485, 295]];
     const covEls = pts.map(([x, y], i) => {
