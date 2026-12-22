@@ -221,7 +221,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
         <tr><td><strong>Matched OOD 2025 (Primary)</strong></td><td>4.68M real hourly CPCB records (83 stations, 2019–25)</td><td><span class='ev-tag'>Real External GT</span></td><td>HistGBR MAE 29.99 / R² 0.661 (wins) · PINN 31.37 / 0.643 · MLP 31.83 / 0.655</td></tr>
         <tr><td><strong>Physics & UQ benefit</strong></td><td>HardMonoPINN + split conformal intervals (q90)</td><td><span class='ev-tag'>Real OOD Check</span></td><td>0.00% wind-dilution violations; 90.7–93.0% seasonal coverage; −47.5–60.3% narrower outside Delhi</td></tr>
         <tr><td><strong>Edge &amp; INT8 check</strong></td><td>ONNX INT8 (29.47 KB)</td><td><span class='ev-tag'>Real OOD Check</span></td><td>INT8 passed (+0.006 MAE, GRAP-IV F1 0.502)</td></tr>
-        <tr><td><strong>+48 h collapse diagnostic</strong></td><td>Temporal OOD 2025 (n=502,370, GRAP-IV ≥250 µg/m³)</td><td><span class='ev-tag'>Real OOD Check</span></td><td>HistGBR R² 0.526 beats persistence (0.418), yet F1 0.101 vs 0.436 due to MSE shrinkage (2,251 vs 24,809 pred; −159 µg/m³ severe bias)</td></tr>
+        <tr><td><strong>+48 h collapse diagnostic</strong></td><td>Temporal OOD 2025 (n=502,370, GRAP-IV ≥250 µg/m³)</td><td><span class='ev-tag'>Real OOD Check</span></td><td>MSE HistGBR F1 0.101 vs persistence 0.436 (tail shrinkage: 2,251 vs 24,809 pred; −159 µg/m³ bias)</td></tr>
+        <tr><td><strong>+24 h / +48 h classifier fix</strong></td><td>Direct HistGBC + AR lags (thr tuned on val 2024)</td><td><span class='ev-tag'>Real OOD Fixed</span></td><td>+24 h F1 0.358 → <strong>0.559</strong> (AUC 0.952, beats pers. 0.520) · +48 h F1 0.101 → <strong>0.454</strong> (4.5×, AUC 0.935, beats pers. 0.436)</td></tr>
       </tbody>
     </table>
   </div>
