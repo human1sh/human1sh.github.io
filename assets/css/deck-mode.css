@@ -1,14 +1,8 @@
 /* Single-screen left/right deck mode for all project story chapters.
- * Expands #story to fill one full viewport cleanly with zero top-gap misalignment.
+ * Exact clearance for fixed .topnav (~53 px + 11 px gap = 64 px) so every section finishes inside 100vh.
  */
 html {
   scroll-padding-top: 0 !important;
-}
-
-#story,
-#ev-canonical-section,
-#gallery-s {
-  scroll-margin-top: 0 !important;
 }
 
 .sentinels {
@@ -19,11 +13,23 @@ html {
   overflow: hidden !important;
 }
 
-.story-shell {
+#story {
+  scroll-margin-top: 0 !important;
+  padding-top: 64px !important;
+  padding-bottom: 12px !important;
   min-height: 100vh !important;
+  box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: center !important;
+  justify-content: stretch !important;
+}
+
+.story-shell {
+  flex: 1 1 auto !important;
+  min-height: calc(100vh - 76px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: stretch !important;
   padding: 0 !important;
   box-sizing: border-box !important;
 }
@@ -32,8 +38,10 @@ html {
   position: relative !important;
   top: 0 !important;
   padding-top: 0 !important;
-  height: calc(100vh - 16px) !important;
-  min-height: 600px !important;
+  margin: 0 !important;
+  height: calc(100vh - 76px) !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
 }
 
 .deck-nav {
@@ -51,25 +59,30 @@ html {
 .deck-key-hint {
   display: block;
   text-align: center;
-  margin-top: 6px;
+  margin-top: 5px;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: rgba(216, 194, 143, 0.58);
 }
 
-/* Keep Figures section (#gallery-s) crisp and fitted to ~1 viewport */
+#ev-canonical-section {
+  scroll-margin-top: 64px !important;
+}
+
+/* Keep Figures section (#gallery-s) clearing .topnav and fitted to ~1 viewport */
 #gallery-s {
+  scroll-margin-top: 0 !important;
   min-height: 100vh;
-  padding: 36px 24px 44px !important;
+  padding: 66px 24px 24px !important;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 #gallery-s .sec-head {
-  margin-bottom: 0.7rem !important;
+  margin-bottom: 0.65rem !important;
 }
 #gallery-s .gal {
   gap: 0.65rem 1rem !important;
@@ -77,19 +90,20 @@ html {
 }
 #gallery-s .gal figure {
   margin: 0 !important;
-  padding: 0.6rem 0.75rem !important;
+  padding: 0.55rem 0.7rem !important;
 }
 #gallery-s .gal svg {
-  max-height: 220px !important;
+  max-height: 210px !important;
   width: 100% !important;
   height: auto !important;
 }
 
 @media (max-width: 900px) {
+  #story { padding-top: 60px !important; }
   .story-shell { min-height: auto !important; }
   .story-pin {
     height: auto !important;
     min-height: 520px !important;
   }
-  #gallery-s { min-height: auto; padding: 24px 16px 32px !important; }
+  #gallery-s { min-height: auto; padding: 64px 16px 28px !important; }
 }
