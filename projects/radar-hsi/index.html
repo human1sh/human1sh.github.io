@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RADAR-HSI: Maritime SAR Intelligence &amp; Multi-Sensor Tasking · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="Unclassified Space → Air → Sea maritime interdiction tasking: ISRO EOS-04 SAR + LISS-4 cue, 5-swath xView3-SAR (8,388.6 km², n=293, F1=0.549, 0.92 FA/100 km²; block-local S1 R=0.816), 4-state AIS, <5 KB (995.7 B mean) CoT packets, and 89.7× C++17 CFAR.">
+<meta name="description" content="Prototype maritime SAR intelligence and multi-sensor tasking: ISRO EOS-04 SAR + LISS-4 cue, 5-swath xView3-SAR (8,388.6 km², n=293, F1=0.549, 0.92 FA/100 km²; block-local S1 R=0.816), 4-state AIS, <5 KB (995.7 B mean) CoT packets, and 89.7× C++17 CFAR.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -464,7 +464,7 @@ const PROJECT = {
         ['Zero synthetic data', 'All synthetic generators, target injections, and SSDD clutter benchmarks are deleted from the repo.']
       ],
       jargon: ['Why radar first?', 'C-band SAR penetrates clouds day and night to detect steel hulls; optical LISS-4 is cued only when sky and budget allow.'],
-      team: 'Focuses tightly on the operational Space → Air → Sea interdiction picture with zero scope bloat.' },
+      team: 'Focuses tightly on the prototype maritime multi-sensor tasking loop with zero scope bloat.' },
     { m: 'cfar', stage: 'Swath FA Cut', stagetech: '60.1× / 75.2× ↓',
       h: 'Cutting radar false alarms on unbiased swaths',
       plain: 'Ocean waves and harbor clutter create bright echoes that drown operators. Our proposal-retrained CNN keeps nearly every real vessel CFAR proposes while wiping out over 98% of false alarms.',
@@ -514,7 +514,7 @@ const PROJECT = {
         ['Zero classified specs', 'Generic MPA_LONG_RANGE, MPA_COASTAL, OPV_SURFACE, and FAST_INTERCEPTOR class envelopes only.']
       ],
       jargon: ['Endurance constraint', 'Every candidate waypoint checks fuel-to-target plus loiter plus safe return-to-base reserve before entering the route.'],
-      team: 'Frames interdiction as constrained resource allocation instead of another detector.' },
+      team: 'Frames maritime tasking as constrained resource allocation instead of another detector.' },
     { m: 'cpp', stage: 'C++17 + Store', stagetech: '89.71× Speedup',
       h: 'Compiled C++17 & SQLite WAL core',
       plain: 'Python loops take nearly a minute to scan a radar scene. Our compiled C++17 engine runs identical math under a second, while SQLite WAL remembers 350k tracks and every human click instantaneously.',
@@ -595,7 +595,7 @@ const PROJECT = {
   hire: [
     ['Lean sovereign SAR core', 'ISRO EOS-04 SAR + ResourceSat-2A LISS-4 (5.8 m) cueing, with clear proxy-to-sovereign migration path for Indian AIS, IMD/INCOIS sea-state, and Bhuvan tiles.'],
     ['Deterministic C++17 core', 'Integral-image CFAR (89.71×), exact O(N²M) Hungarian, and SQLite WAL persistence (350k tracks in 2.002 s, 0.52 ms query).'],
-    ['Operational interdiction loop', '< 5 KB (995.7 B mean) JSON + CoT XML tasking packets, time-decayed drift ellipses, 6.45× VOI routing vs lawnmower, and DISMISS_FA retraining export.'],
+    ['Prototype maritime tasking loop', '< 5 KB (995.7 B mean) JSON + CoT XML tasking packets, time-decayed drift ellipses, 6.45× VOI routing vs lawnmower, and DISMISS_FA retraining export.'],
     ['Unbiased statistical rigor', 'Contiguous 8×8 swath evaluation (60.1× / 47.4× FA reduction) with 95% Wilson CIs and explicit REAL vs SIM provenance tags.']
   ],
   ask: 'Need sovereign SAR–optical ISR or C++17 edge pipelines?',
