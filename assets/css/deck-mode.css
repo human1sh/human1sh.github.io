@@ -119,14 +119,14 @@ html {
 #gallery-s {
   scroll-margin-top: 0 !important;
   min-height: 100vh;
-  padding: 62px 22px 18px !important;
+  padding: 56px 22px 12px !important;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 #gallery-s .sec-head {
-  margin-bottom: 0.45rem !important;
+  margin-bottom: 0.35rem !important;
 }
 #gallery-s .sec-head h2 {
   font-size: clamp(1.25rem, 1.8vw, 1.55rem) !important;
@@ -136,20 +136,20 @@ html {
 #gallery-s .gal {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 0.55rem 0.8rem !important;
-  margin-top: 0.25rem !important;
+  gap: 0.45rem 0.75rem !important;
+  margin-top: 0.2rem !important;
 }
 #gallery-s .gal figure {
   margin: 0 !important;
-  padding: 0.4rem 0.6rem !important;
+  padding: 0.38rem 0.58rem !important;
 }
 #gallery-s .gal figcaption {
-  font-size: 0.82rem !important;
-  margin-bottom: 0.2rem !important;
-  line-height: 1.2 !important;
+  font-size: 0.8rem !important;
+  margin-bottom: 0.16rem !important;
+  line-height: 1.18 !important;
 }
 #gallery-s .gal svg {
-  max-height: 76px !important;
+  max-height: 68px !important;
   width: 100% !important;
   height: auto !important;
 }
