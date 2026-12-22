@@ -141,7 +141,7 @@
           </p>
 
           <p class="eo-lead eo-enter eo-enter-3">
-            I&rsquo;m Himanshu Abhay Bhisikar &mdash; building operational Earth Observation and ground-sensor pipelines that sense, estimate, quantify uncertainty, and deploy at the edge across civilian and defence domains.
+            I&rsquo;m Himanshu Abhay Bhisikar &mdash; building operationally oriented Earth Observation and ground-sensor research systems that sense, estimate, quantify uncertainty, and deploy at the edge across civilian and defence domains.
           </p>
 
           <div class="eo-ctas eo-enter eo-enter-4">
@@ -354,12 +354,12 @@
             <div class="pj-spot-text">
               <h3>RADAR-HSI <span class="pj-prov">External SAR GT</span></h3>
               <p class="pj-rq"><strong>Research Q:</strong> How reliably can wide-area dual-pol SAR separate real vessels from coastal clutter under limited Automatic Identification System (AIS) evidence?</p>
-              <p class="pj-line">5-swath xView3-SAR benchmark (8,389&nbsp;km&sup2;, n=293, F1=0.549, 0.92 FA/100&nbsp;km&sup2;) with block-local Constant False Alarm Rate (CFAR) detection, 4-state AIS &amp; GFW triage, LISS-4 cueing, and &lt;5&nbsp;KB prototype tasking packets.</p>
+              <p class="pj-line">5-swath xView3-SAR benchmark (8,389&nbsp;km&sup2;, n=293, F1=0.549, 0.92 FA/100&nbsp;km&sup2;; contiguous single-swath ablation n=132, F1=0.450) with block-local Constant False Alarm Rate (CFAR) detection, 4-state AIS &amp; GFW triage, LISS-4 cueing, and &lt;5&nbsp;KB prototype tasking packets.</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/radar-hsi/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Civil twin: VISTAR &rarr;</button></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.549" data-prefix="F1 " data-suffix="" data-dec="3">F1 0.549</span><span class="pj-hero-label">5-swath xView3-SAR (0.92 FA/100 km&sup2;)</span><span class="pj-hero-sub">block-local S1 R=0.816 &middot; 89.7&times; C++17 &middot; &lt;5 KB CoT</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.549" data-prefix="F1 " data-suffix="" data-dec="3">F1 0.549</span><span class="pj-hero-label">5-swath xView3-SAR (single-swath: 0.450)</span><span class="pj-hero-sub">0.92 FA/100 km&sup2; &middot; S1 R=0.816 &middot; 89.7&times; C++17</span></aside>
         </article>
         <article class="pj-spot" id="pj-varna" data-slug="varna" data-skills="sense estimate trust edge" hidden>
           <div class="pj-spot-left">
@@ -372,7 +372,7 @@
               <div class="pj-spot-actions"><a class="pj-open" href="projects/varna/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Defence-only &middot; AVIRIS-NG</span></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.912" data-prefix="" data-suffix="" data-dec="3">0.912</span><span class="pj-hero-label">CEM AUC at 8&times; fewer bands (24.1)</span><span class="pj-hero-sub">RX 0.963 &middot; DualHead shadow &minus;0.003 &middot; C++17 3.8&times;</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.912" data-prefix="" data-suffix="" data-dec="3">0.912</span><span class="pj-hero-label">CEM AUC at 8&times; fewer bands (Pd@1% 0.628)</span><span class="pj-hero-sub">RX 0.9633 (Pd@1% 0.454) &middot; DH shadow &minus;0.003</span></aside>
         </article>
         <article class="pj-spot" id="pj-netra" data-slug="netra" data-skills="sense estimate trust edge" hidden>
           <div class="pj-spot-left">
@@ -607,7 +607,7 @@
         <article class="skills-card cap-card">
           <h4>Hyperspectral &amp; Optical EO</h4>
           <p>Narrowband spectroscopy, continuum removal, <strong>VCA+FCLS</strong> unmixing, illumination-invariant <strong>Norm-ACE / CEM / OSP / RX</strong>, and 2D FFT sub-pixel co-registration (56&nbsp;m RPC fix).</p>
-          <div class="cap-libs"><span>AVIRIS-NG</span><span>OCM-3</span><span>LISS-4</span><span>Sentinel-2</span><span>GeoPandas</span><span>spectral</span></div>
+          <div class="cap-libs"><span>AVIRIS-NG</span><span>LISS-3</span><span>LISS-4</span><span>Sentinel-2</span><span>GeoPandas</span><span>spectral</span></div>
         </article>
         <article class="skills-card cap-card">
           <h4>ML &amp; Sub-Pixel Detection</h4>
@@ -616,7 +616,7 @@
         </article>
         <article class="skills-card cap-card">
           <h4>Uncertainty &amp; Calibration</h4>
-          <p>Spatial macro-block holdouts, blind cross-scene tests (<strong>xView3-SAR</strong>, <strong>SSDD</strong>, <strong>ABU</strong>, <strong>HYDICE</strong>), <strong>split conformal UQ</strong>, temperature scaling, <strong>bootstrap 95% CIs</strong>, and <strong>EVT CFAR</strong> drift control.</p>
+          <p>Spatial macro-block holdouts, blind cross-scene tests (<strong>xView3-SAR</strong>, <strong>ABU</strong>, <strong>HYDICE</strong>, <strong>comma2k19</strong>), <strong>split conformal UQ</strong>, temperature scaling, <strong>bootstrap 95% CIs</strong>, and <strong>EVT CFAR</strong> drift control.</p>
           <div class="cap-libs"><span>Conformal</span><span>ECE</span><span>BH / FDR</span><span>EVT-GPD</span><span>SHAP</span><span>Permutation</span></div>
         </article>
         <article class="skills-card cap-card">
