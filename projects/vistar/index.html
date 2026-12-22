@@ -35,7 +35,7 @@ HOW TO REUSE FOR ANOTHER PROJECT
   --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
 body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -167,11 +167,8 @@ body:not(.tech) .te,body.tech .pl{display:none}
 .deck-nav button#btn-next:hover{filter:brightness(1.08)}
 .deck-nav button:disabled{opacity:.3;cursor:default;pointer-events:none}
 .deck-pos{font-family:var(--mono);font-size:.86rem;color:var(--mute);white-space:nowrap}
-.sentinels{position:relative;z-index:1;margin-top:calc(-1 * (100vh - 80px));pointer-events:none}
-.sentinel{height:68vh;scroll-snap-align:start}
-.sentinel:last-child{height:calc(100vh - 80px)}
 #ro{
-  position:absolute;left:12px;right:12px;bottom:12px;z-index:3;
+  z-index:3;
   background:rgba(11,11,14,.92);border:1px solid var(--line);border-radius:8px;
   padding:.62rem .95rem;font-family:var(--mono);font-size:.88rem;line-height:1.4;color:var(--ink);
   backdrop-filter:blur(8px);
@@ -193,9 +190,7 @@ body:not(.tech) .te,body.tech .pl{display:none}
   padding:4px 10px;border:2px solid var(--dry);border-radius:6px;
   font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;
   color:var(--dry);background:rgba(248,113,113,.1);text-transform:uppercase;
-}
-header.hero,section.block,footer.cta{scroll-snap-align:start}
-.step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
+}.step small{font-family:var(--mono);font-size:.82rem;color:var(--box);letter-spacing:.06em;text-transform:uppercase}
 .step h2{font-size:clamp(1.65rem,2.4vw,2.1rem);margin:.14em 0 .25em;line-height:1.1}
 .step p{color:rgba(244,242,236,.92);font-size:1.02rem;line-height:1.48;margin:.36em 0}
 .ch-points{margin:.48rem 0 0;padding-left:1.18rem;color:rgba(244,242,236,.88);font-size:.92rem;line-height:1.4}
@@ -350,12 +345,6 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-/* sci-fig-v1 */
-.sci-fig{margin:18px 0 0;padding:16px 18px 14px;border:1px solid rgba(208,143,57,.28);border-radius:10px;background:rgba(14,14,18,.78);overflow-x:auto}
-.sci-fig-svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:var(--mono,ui-monospace,monospace)}
-.sci-fig figcaption{margin:10px auto 0;max-width:860px;font-size:.78rem;line-height:1.5;color:rgba(212,212,216,.9);border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
-.sci-fig figcaption strong{color:#f7d89c;font-weight:600}
-@media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
 <script src="basins.js"></script>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223e" />
@@ -779,8 +768,7 @@ function jumpChapter(idx, doScroll) {
   if (idx < 0 || idx >= P.chapters.length) return;
   curCh = idx;
   $$('.step').forEach((x, k) => x.classList.toggle('on', k === idx));
-  $('.deck-body').scrollTop = 0;
-  const chMeta = P.chapters[idx] || {};
+  $('.deck-body').scrollTop = 0;;
   $('#deck-pos').textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + P.chapters.length;
   $('#btn-prev').disabled = idx === 0;
   $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Technical ref \u2193';

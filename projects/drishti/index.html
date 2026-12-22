@@ -27,7 +27,7 @@
   --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
 body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -86,10 +86,6 @@ button.on,.chip.on{background:var(--box);border-color:var(--box);color:#0b0b0e;f
 main#story{position:relative;max-width:1180px;margin:0 auto;padding:0 22px 110px}
 .story-shell{position:relative}
 .story-pin{position:sticky;top:64px;height:calc(100vh - 80px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.sentinels{position:relative;z-index:1;margin-top:calc(-100vh + 80px);pointer-events:none}
-.sentinel{height:68vh;scroll-margin-top:72px}
-.sentinel:last-child{height:100vh}
-
 .stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .pipe-strip{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid var(--line)}
 .pipe-pill{font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.02);white-space:nowrap;margin:0;cursor:pointer}
@@ -177,7 +173,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
 .cta-links{display:flex;flex-wrap:wrap;gap:8px}
 .cta-links a{padding:.44rem 1.05rem;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink)}
 .cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:600}
-@media(max-width:900px){.story-pin{position:relative;top:0;height:auto;grid-template-columns:1fr}.sentinels{display:none}.stage{min-height:430px}}
+@media(max-width:900px){.story-pin{position:relative;top:0;height:auto;grid-template-columns:1fr}.stage{min-height:430px}}
 </style>
   <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223m" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
@@ -287,8 +283,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const NS = 'http://www.w3.org/2000/svg';
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 
 const ORBITS = [
   { name: 'Orbit 01 (Dec 2021)', inc: '88.4°', shadow: '35.8 m/m', hazard: '−52%', slope: '2.14°' },

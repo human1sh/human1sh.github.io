@@ -27,7 +27,7 @@
   --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
 body{margin:0;background:transparent;color:var(--ink);font:17.5px/1.62 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -123,10 +123,6 @@ main#story{position:relative;max-width:1180px;margin:0 auto;padding:0 22px 110px
   position:sticky;top:64px;height:calc(100vh - 80px);z-index:2;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;
 }
-.sentinels{position:relative;z-index:1;margin-top:calc(-100vh + 80px);pointer-events:none}
-.sentinel{height:68vh;scroll-margin-top:72px}
-.sentinel:last-child{height:100vh}
-
 .stage{
   position:relative;background:var(--stage);border:1px solid var(--line);
   border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;overflow:hidden;
@@ -273,12 +269,6 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-/* sci-fig-v1 */
-.sci-fig{margin:18px 0 0;padding:16px 18px 14px;border:1px solid rgba(208,143,57,.28);border-radius:10px;background:rgba(14,14,18,.78);overflow-x:auto}
-.sci-fig-svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:var(--mono,ui-monospace,monospace)}
-.sci-fig figcaption{margin:10px auto 0;max-width:860px;font-size:.78rem;line-height:1.5;color:rgba(212,212,216,.9);border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
-.sci-fig figcaption strong{color:#f7d89c;font-weight:600}
-@media(max-width:600px){.sci-fig{padding:12px 10px 10px}.sci-fig figcaption{font-size:.74rem}}
 </style>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223e" />
   <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223m" />
@@ -588,8 +578,7 @@ const AOIS = [
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS = 'http://www.w3.org/2000/svg';
-const mk = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const NS = 'http://www.w3.org/2000/svg';) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 
 let cur = 0, aoiIdx = 0, qVal = 0.05, animRaf = 0, animT0 = 0, animUpdate = null;
 const svg = $('#svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btnPrev = $('#btn-prev'), btnNext = $('#btn-next'), pipeStrip = $('#pipe-strip');
@@ -821,8 +810,7 @@ function jumpChapter(idx, doScroll) {
   if (idx < 0 || idx >= PROJECT.chapters.length) return;
   cur = idx;
   $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
-  deckBody.scrollTop = 0;
-  const chMeta = PROJECT.chapters[idx] || {};
+  deckBody.scrollTop = 0;;
   deckPos.textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + PROJECT.chapters.length;
   btnPrev.disabled = idx === 0;
   btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Technical ref ↓';
