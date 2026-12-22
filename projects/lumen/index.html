@@ -211,7 +211,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="wrap">
     <div class="eyebrow">Civil &middot; Urban Nightscape EO &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1>LUMEN</h1>
-    <p class="hero-hook">Sharpening Blurry Night-Time Lights 100&times; Without Losing a Single Photon</p>
+    <p class="hero-hook">Radiance-Conserving Spatial Disaggregation of Night-Time Lights (460&nbsp;m &rarr; 4.8&nbsp;m)</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief">
       <div><span>Cascade</span><strong>VIIRS (460&nbsp;m) &rarr; ISRO LISS-3 (24&nbsp;m) &rarr; ISRO LISS-4 (4.8&nbsp;m)</strong></div>
@@ -279,7 +279,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 
 <script>
 const PROJECT = {
-  lead: 'Public night-time satellite maps are 460 m blurry blobs — far too coarse to see which streets are dark. LUMEN fuses NASA VIIRS Black Marble with sovereign ISRO LISS-3 (24 m) and LISS-4 (5 m) imagery to sharpen city lighting nearly 100× while strictly conserving total light energy.',
+  lead: 'Public night-time satellite maps are ~460 m blurry blobs — far too coarse to distinguish lit corridors from dark streets. LUMEN performs radiance-conserving spatial disaggregation guided by ISRO LISS-3 (24 m) and LISS-4 (5 m) optics (no independent orbital 24 m / 4.8 m NTL ground truth exists; evaluated via Wald’s Protocol and proxy optical indices).',
   stats: [
     [0.151, 3, '%', 'Zero-shot flux error', 'Imbalance-aware multi-city test ↗', '#sent-5'],
     [0.899, 3, '', 'Optical-index AUC (OOD)', 'Agreement w/ indices (not GT) ↗', '#sent-5'],
@@ -288,7 +288,7 @@ const PROJECT = {
     [30.38, 2, ' ms', 'ONNX FP32 latency', '1,242.6 km²/s · 0.000% drift ↗', '#sent-8']
   ],
   chapters: [
-    { m: 'scale', stage: 'Problem', stagetech: '460m → 4.8m', h: 'The 100× resolution gap',
+    { m: 'scale', stage: 'Problem', stagetech: '460m → 4.8m', h: 'The 460 m → 4.8 m disaggregation problem',
       plain: 'VIIRS sees an entire neighborhood as one single glowing pixel. To tell lit highways from dark residential lanes, we need to break each 460 m block into 4.8 m street pixels without inventing fake light.',
       tech: 'Hierarchical 2-stage cascade downscales ~460 m VIIRS Black Marble (area-weighted 384 m UTM) to 24 m via ISRO LISS-3 BOA, then 24 m → 4.8 m via ISRO LISS-4 MX + OSM road geometry.',
       points: [['Physical rule', 'Sharpening without conserving total radiance breaks the satellite measurement.'], ['Sovereign optics', 'Uses ISRO ResourceSat-2A LISS-3 (24 m) and LISS-4 (5 m).']],
