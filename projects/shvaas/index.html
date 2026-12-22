@@ -425,8 +425,8 @@ const PROJECT = {
   ],
   chapters: [
     { m: 'ingest', stage: 'Stream', stagetech: 'HTTP Range HDF5',
-      h: 'Zero-download radar streaming',
-      plain: 'Full NISAR radar scenes weigh over 55 GB — far too heavy for a laptop. SHVAAS reads only the 30×30 km target square directly over the internet, keeping total local data under 25 MB.',
+      h: 'Slicing only the region under study',
+      plain: 'Raw NISAR granules exceed 55 GB. SHVAAS streams only the 30×30 km target square via HTTP Range requests, keeping local storage under 25 MB so the full experiment reproduces on a laptop.',
       tech: 'Remote HTTP Range cropping slices ~30×30 km AOIs out of multi-GB 2025–2026 NISAR L-band GUNW HDF5 granules with an LRU block cache, fused with ISRO CartoDEM 30 m and optional INSAT-3DR IWV.',
       points: [
         ['3 live AOIs', 'Joshimath (91,123 px), Delhi-NCR (94,400 px), and Langtang/Rasuwa (93,467 px).'],
@@ -435,8 +435,8 @@ const PROJECT = {
       jargon: ['HTTP Range streaming', 'Instead of downloading an entire 55+ GB satellite swath, range requests pull only the exact HDF5 chunks intersecting the target bounding box.'],
       team: 'Solves real EO bandwidth bottlenecks before touching a single model layer.' },
     { m: 'qa', stage: 'QA Gate', stagetech: 'Tear & Ramp Filter',
-      h: 'Catching broken radar epochs',
-      plain: 'Early orbital radar products occasionally contain phase-unwrapping tears that look like fake earthquakes. A strict physics gate automatically rejects corrupt dates before they pollute the time series.',
+      h: 'Rejecting phase tears before inference',
+      plain: 'Provisional orbital interferograms can carry unwrapping jumps that masquerade as earthquakes. A physics QA gate drops corrupt epochs automatically before they enter the time series.',
       tech: 'Converts Δφ_unw − Δφ_iono to LOS displacement (λ_L = 0.2384 m), enforces dominant SNAPHU connected component, detrends planar ramps, and drops provisional epochs exceeding σ_φ > 8 rad (2 of 8 Delhi-NCR epochs dropped: 2026-01-28, 2026-09-13).',
       points: [
         ['Automatic guard', 'Prevents 2πk inter-component jumps from masquerading as ground subsidence.'],
@@ -445,8 +445,8 @@ const PROJECT = {
       jargon: ['Unwrapping tears', 'InSAR measures phase modulo 2π. When coherence collapses across rivers or steep slopes, the unwrapper can jump by whole wavelengths unless gated out.'],
       team: 'Treats data quality as a first-class physics constraint, not an afterthought.' },
     { m: 'tropo', stage: 'Tropo PINN', stagetech: '−39.3% vs MintPy (Langtang)',
-      h: 'Removing mountain weather delays',
-      plain: 'Humid air over steep Himalayan valleys bends radar waves just like real ground motion. A physics-informed residual network removes those weather delays far better than straight-line elevation models.',
+      h: 'Separating atmosphere from ground motion',
+      plain: 'Humid mountain air delays radar phase just like subsidence. Compared directly against MintPy across three AOIs, our physics-guided network cuts RMS by 39.3% on steep Langtang—while MintPy wins on Joshimath and Delhi-NCR.',
       tech: 'Adding live MOSDAC INSAT-3DR Sounder L2B (3RSND_L2B_SA1 totH2O) IWV cuts OOD RMS on ALL 3 AOIs: Joshimath 14.5 → 12.61 mm (−30.3% vs raw), Delhi-NCR 30.3 → 26.38 mm (−11.2% vs linear DEM), and Langtang 12.6 → 11.96 mm (−29.7% vs linear DEM).',
       points: [
         ['Real MintPy 1.6.4', 'Benchmarked directly (Doin et al., 2009): MintPy beats PINN on Joshimath (14.53 vs 15.68 mm) & Delhi-NCR (29.93 vs 31.99 mm); PINN wins by −39.3% on steep Langtang (13.13 vs 21.62 mm).'],
@@ -455,8 +455,8 @@ const PROJECT = {
       jargon: ['Stratified delay', 'Lower valleys hold thicker, wetter air than high ridges, delaying radar waves. Linear models overshoot steep terrain; SHVAAS learns smooth nonlinear residuals.'],
       team: 'Proves physics beats black-box extrapolation on steep terrain and stays honest on flat plains.' },
     { m: 'split', stage: 'Split', stagetech: '4×4 Macro-Blocks',
-      h: 'Leak-free bedrock training',
-      plain: 'If a model trains on a sliding landslide, it accidentally learns to erase the real motion we want to detect. SHVAAS trains only on spatially separated blocks of stable bedrock.',
+      h: 'Training on stable rock to preserve motion',
+      plain: 'A denoiser trained on deforming slopes learns to erase real landslides. SHVAAS partitions only stable bedrock into disjoint 4×4 spatial blocks, keeping active deformation cores strictly unseen.',
       tech: 'High-coherence stable bedrock pixels are partitioned into disjoint 4×4 spatial macro-blocks, strictly excluding deforming cores and held-out validation blocks.',
       points: [
         ['Zero leakage', 'Neighboring pixels never leak between train and validation sets.'],
@@ -465,8 +465,8 @@ const PROJECT = {
       jargon: ['Why bedrock-only', 'Atmospheric noise exists everywhere, while true subsidence is localized. Training only on stable rock prevents the denoiser from absorbing real hazards.'],
       team: 'Uses physical domain knowledge to design leak-free scientific validation.' },
     { m: 'kalman', stage: 'Kalman', stagetech: 'O(N) Joseph + RTS',
-      h: 'Calibrated velocity & ±σ uncertainty',
-      plain: 'A single radar snapshot cannot tell a hazard from noise. A per-pixel Kalman filter tracks displacement across all dates, smooths backward in time, and outputs an honest error bar on every pixel.',
+      h: 'Estimating velocity with calibrated error bars',
+      plain: 'A single interferogram cannot separate signal from noise. A per-pixel Joseph-form Kalman filter and RTS smoother tracks motion across epochs and reports calibrated uncertainty at every pixel.',
       tech: 'Vectorized O(N) Joseph-form Kalman filter + RTS smoother tracks [d, v, a_sin, a_cos] with coherence-weighted R_k(γ_k): 0 PSD failures across 278,990 real pixels, 90.7% empirical 90% velocity coverage, and 0.0% null FDR rate.',
       points: [
         ['SPD guaranteed', 'Joseph covariance update prevents numerical negative-variance crashes.'],
@@ -475,8 +475,8 @@ const PROJECT = {
       jargon: ['Joseph-form update', 'Rewriting P = (I−KH)P(I−KH)ᵀ + KRKᵀ guarantees a symmetric positive-definite covariance matrix even under tight floating-point precision.'],
       team: 'Brings textbook estimation theory and strict statistical calibration to real satellite stacks.' },
     { m: 'ccd', stage: 'Dual-Use CCD', stagetech: 'Coherence Drop',
-      h: 'Spotting collapse & disturbance scars',
-      plain: 'When a mountainside collapses completely, radar phase turns scrambled — so SHVAAS also measures surface coherence loss. That catches both landslides and man-made earthworks.',
+      h: 'Detecting collapse when radar phase breaks',
+      plain: 'Catastrophic slope failures scramble phase completely. Coherence Change Detection tracks texture loss instead, capturing both landslide scars and surface earthworks even under cloud cover.',
       tech: 'Per-pixel Median/MAD Coherence Change Detection (Z_CCD) with one-sided BH/FDR (q ≤ 0.05) ranks real disturbance cleanly: Delhi-NCR 6.2% (5,289 px) < Joshimath 10.7% (6,661 px) < Langtang 23.0% (15,785 px collapse scar).',
       points: [
         ['Works in collapse zones', 'Detects Aug 26, 2026 Langtang scar even where interferometric phase decorrelates.'],
@@ -485,8 +485,8 @@ const PROJECT = {
       jargon: ['Coherence Change Detection', 'Comparing radar texture correlation before and after an event reveals subtle surface disturbance day or night through cloud cover.'],
       team: 'Pairs civil disaster monitoring with dual-use defence surface-disturbance detection.' },
     { m: 'cpp', stage: 'C++17 + ONNX', stagetech: '3,559 km²/s E2E',
-      h: 'Bit-exact C++17 & ONNX Runtime',
-      plain: 'Running a Kalman smoother over 94,000 pixels takes seconds in Python. Rewriting the core in C++17 with ONNX Runtime finishes in ~0.2 seconds with zero mathematical difference.',
+      h: 'Exact C++17 runtime parity after validation',
+      plain: 'After the statistical pipeline is verified, a C++17 port with ONNX Runtime FP32 cuts per-AOI inference to ~0.2 s with zero numerical drift (INT8 was rejected for exceeding drift limits).',
       tech: 'Native shvaas_infer C++17 engine hits 36.9× on Joshimath (194.7 ms vs 7,179 ms), 34.2× on Delhi-NCR (222.2 ms vs 7,603 ms), and 149.3× on Langtang (195.0 ms vs 29,117 ms) — mean 3,558.9 km²/s E2E (281.6 ms / 1,000 km²), 0.0 diff, 0 PSD failures, 2,307× egress reduction (55.2 GB → 24.5 MB), and ONNX FP32 (0.00007%–0.00038% drift).',
       points: [
         ['Bit-exact parity', 'vel_max_abs_diff_m_yr = 0.0 and exact BH/FDR alert match verified via ctest.'],
@@ -495,8 +495,8 @@ const PROJECT = {
       jargon: ['Deterministic edge core', 'Identical numerical outputs between Python research code and compiled C++17 mean zero surprise regressions during deployment.'],
       team: 'Turns scientific Python models into fast, deterministic C++17 production binaries.' },
     { m: 'cue', snap: 1, stage: 'Tip-and-Cue', stagetech: 'ISRO LISS-4 5.8m',
-      h: 'Sovereign SAR → LISS-4 tip-and-cue',
-      plain: 'High-resolution optical imagery is expensive to collect everywhere. SHVAAS uses all-weather NISAR radar to pinpoint the top risk zone first, then tasks sharp 5.8 m ISRO LISS-4 imagery only there.',
+      h: 'Focusing optical follow-up where radar shifts',
+      plain: 'All-weather radar flags the highest-risk clusters first so sharp 5.8 m ISRO LISS-4 imagery is tasked only there—saving 91% of optical tasking area on average across all three AOIs.',
       tech: 'Top-1 BH/FDR anomaly clustering saves 94.3% optical tasking area on Joshimath (live LISS-4 ΔNDVI p10 = −0.223), 91.6% on Delhi-NCR, and 87.1% on Langtang (10 live LISS-4 scenes), exported as tasking_cue_manifest.geojson.',
       points: [
         ['Cross-sensor proof', 'Joshimath verified with pre/post ISRO LISS-4 (2026-03-14 → 2026-05-01, 9 days post trigger).'],
@@ -505,8 +505,8 @@ const PROJECT = {
       jargon: ['Tip-and-cue workflow', 'Wide-area radar spots potential hazards through cloud; high-res optical satellites confirm the exact physical damage on a fraction of the swath.'],
       team: 'Demonstrates practical multi-sensor satellite tasking economics.' },
     { m: 'explorer', x: 1, stage: 'FDR Audit', stagetech: 'Calibrated q-Value',
-      h: 'Interactive audit: BH/FDR threshold',
-      plain: 'Slide the False Discovery Rate threshold (q) to see how statistical gating protects decision-makers from crying wolf — holding false alarms at 0.0% on synthetic null tests at q = 0.05.',
+      h: 'Controlling false discoveries across 90k pixels',
+      plain: 'Testing tens of thousands of pixels guarantees spurious spikes unless controlled. Adjust the Benjamini–Hochberg q-value to see how FDR gating holds null-test false alarms at 0.0% at q = 0.05.',
       tech: 'Illustrative q-threshold tradeoff anchored to verified synthetic audit metrics at q = 0.05: 0.0% null FDR alert rate, 100% injected acceleration recall, and 100% precision.',
       points: [
         ['Verified anchor', 'At q = 0.05: 0.0% null false-alarm rate, 100% recall, 100% precision.'],

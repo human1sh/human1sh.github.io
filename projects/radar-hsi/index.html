@@ -457,8 +457,8 @@ const PROJECT = {
   ],
   chapters: [
     { m: 'question', stage: 'Sensors', stagetech: 'EOS-04 + LISS-4',
-      h: 'All-weather Space → Air → Sea sensing',
-      plain: 'Monsoon clouds hide dark ships from cameras for months. RADAR-HSI uses cloud-piercing radar first, then tasks sharp optical cameras only onto top suspects—gracefully degrading to CLOUD_BLOCKED when overcast.',
+      h: 'Seeing through monsoon clouds with radar first',
+      plain: 'A SAR image records microwave backscatter, not a photograph. RADAR-HSI uses cloud-piercing radar to find candidates first, then tasks sharp optical imagery only onto top coordinates—degrading explicitly to CLOUD_BLOCKED when overcast.',
       tech: 'Core sovereign SAR: ISRO EOS-04 Dual-Pol C-Band (MRS L2B, HH/HV, 20 m UTM) paired with ResourceSat-2A LISS-4 (5.8 m) clear-sky tip-and-cue, real GFW v3 Indian AIS anomalies, and INSAT-3DR / INCOIS environment gating.',
       points: [
         ['Lean sovereign core', 'EOS-04 SAR + LISS-4 optical cue via ISRO Bhoonidhi STAC. Legacy EOS-06 OCM-3 (360 m) removed.'],
@@ -467,8 +467,8 @@ const PROJECT = {
       jargon: ['Why radar first?', 'C-band SAR penetrates clouds day and night to detect steel hulls; optical LISS-4 is cued only when sky and budget allow.'],
       team: 'Focuses tightly on the prototype maritime multi-sensor tasking loop with zero scope bloat.' },
     { m: 'cfar', stage: 'Swath FA Cut', stagetech: '60.1× / 75.2× ↓',
-      h: 'Cutting radar false alarms on unbiased swaths',
-      plain: 'Ocean waves and harbor clutter create bright echoes that drown operators. Our proposal-retrained CNN keeps nearly every real vessel CFAR proposes while wiping out over 98% of false alarms.',
+      h: 'Separating vessels from coastal clutter',
+      plain: 'Waves, wakes, and harbor structures produce bright echoes that mimic ships. On an unbiased contiguous swath, a proposal-retrained CNN keeps 92.2% of Stage-1 vessel proposals while rejecting 98.7% of raw false alarms.',
       tech: 'Unbiased contiguous 8×8 swath (1,677.72 km², zero GT-centered tiles, xView3-SAR val 590dd08f71056cacv, n=132 GT): DualPolVesselCNN cuts false alarms 107.59 → 1.79 FA/100 km² (60.1× ↓, P=0.610 [0.499, 0.712], R=0.356, F1=0.450) at thr=0.60, and 1.43 FA/100 km² (75.2× ↓, P=0.662, F1=0.463) at thr=0.75.',
       points: [
         ['CNN retains 92.2%', 'Keeps 47/51 vessels proposed by Stage-1 CFAR while rejecting 98.7% of raw CFAR false alarms (1,805 → 24).'],
@@ -477,8 +477,8 @@ const PROJECT = {
       jargon: ['Why unbiased swaths matter', 'Tile-sampled tests inflate precision. Contiguous 8×8 grids placed strictly by valid-pixel fraction reveal true operational false-alarm rates.'],
       team: 'Evaluates wide-area false-alarm suppression honestly with 95% Wilson confidence intervals.' },
     { m: 'ais', stage: 'AIS + GFW v3', stagetech: 'Live 3 Theatres',
-      h: 'Real Indian AIS behavioral triage',
-      plain: 'To catch sneaky behavior beyond coastal radar, RADAR-HSI ingests real Global Fishing Watch vessel events across Indian waters—ranking dark AIS gaps, at-sea meetings, and offshore loitering by urgency.',
+      h: 'Behavioural context is not pixel ground truth',
+      plain: 'Public Global Fishing Watch events rank suspicious AIS gaps, loitering, and at-sea meetings across Indian waters. They provide behavioural context for prioritising candidates—never independent pixel-level confirmation of a SAR hull.',
       tech: 'Live Global Fishing Watch v3 across Arabian Sea, Bay of Bengal, and Andaman–Malacca (180 days: 0 API errors) retrieved 254,101 events: 106,048 port visits, 147,631 loitering, 410 STS encounters, and 12 AIS gaps. SQLite WAL ingests 1,416 sampled rows in 6.05 ms (0.207 ms top-25 VOI query).',
       points: [
         ['Live Indian theatres', 'Arabian Sea (84.1k port / 126.2k loiter / 406 STS / 4 gaps), Bay of Bengal (17.1k / 17.1k / 5 gaps), Andaman (4.8k / 4.4k / 3 gaps).'],
@@ -487,8 +487,8 @@ const PROJECT = {
       jargon: ['Proxy → sovereign feed', 'Public GFW snapshots validate ranking today; authorized DGLL / IFC-IOR AIS feeds plug straight in during shadow trials.'],
       team: 'Pairs live 180-day maritime traffic with clear provenance separation.' },
     { m: 'unmix', stage: 'Miss Audit', stagetech: 'Land-MAD Root Cause',
-      h: 'Diagnosing every missed ship honestly',
-      plain: 'Instead of hiding 36% recall, we broke down every miss on the 8×8 validation swath—and discovered land pixels inside harbor tiles were blinding tile-wide radar noise estimates on big ships.',
+      h: 'Why harbor land blinded big-ship detection',
+      plain: 'Rather than glossing over 36% recall on the single swath, we audited every miss. Land pixels inside coastal tiles inflated tile-wide noise estimates, masking large ships—motivating a land-masked local ring.',
       tech: 'Stage-1 CFAR recall hits 85.7% (18/21) on HIGH-confidence vessels and 100% (11/11) on 50–100 m hulls, vs 18.8% (12/64) on LOW-confidence labels (52/81 misses). Inspecting all 18 ≥100 m hulls ruled out the 12 px match radius (identical hits with max(12, 0.75·L/10)): 14 missed ships sat inside coastal tiles where land inflated tile-wide median/MAD (e.g. pkVH=+11.2 dB → z=3.28 vs open-ocean 4/4 hits at z=21.4–28.8).',
       points: [
         ['Weak size caveat', '89/132 GT vessels lack vessel_length_m, so treat the size breakdown as indicative rather than conclusive.'],
@@ -497,8 +497,8 @@ const PROJECT = {
       jargon: ['Local sliding CFAR fix', 'Replacing tile-wide median/MAD with a land-masked sliding CFAR ring prevents harbor land pixels from masking 180 m vessels.'],
       team: 'Turns a puzzling recall number into an exact, verifiable root-cause diagnosis.' },
     { m: 'slick', stage: '< 5 KB Packet', stagetech: '995.7 B Mean + CoT',
-      h: 'Tiny target packets for slow satcom links',
-      plain: 'Far offshore, ships and aircraft share narrow-band satellite links where huge files fail. Every contact is packed into a ~1 KB message with a growing drift oval, confidence bounds, and Cursor-on-Target XML.',
+      h: 'Packing uncertainty into ~1 KB messages',
+      plain: 'Offshore links cannot carry full imagery. Each candidate is serialized into a ~1 KB JSON and Cursor-on-Target message carrying a growing drift ellipse and explicit confidence intervals that widen when optical cueing is blocked.',
       tech: 'Schema v1.0 strictly enforces < 5,120 bytes (demo packets: 937–1,051 B, mean 995.7 B — 5.1× below limit). Includes isotropic or heading-constrained time-decayed drift_ellipse, widens p_vessel_ci95 when optical_liss4="CLOUD_BLOCKED", attaches approximate public corridor flags, and exports CoT XML.',
       points: [
         ['Graceful degradation', 'Missing optical or AIS never crashes the pipeline — uncertainty widens explicitly with an evidence string.'],
@@ -507,8 +507,8 @@ const PROJECT = {
       jargon: ['Drift ellipse', 'Without heading, the search bound grows as a circle of radius Δt × speed; with a track prior, it narrows along heading.'],
       team: 'Engineers directly for the real bandwidth bottleneck beyond coastal radar.' },
     { m: 'band', stage: 'Routing Plan', stagetech: 'Space → Air → Sea',
-      h: 'Planning scout routes & sea handoffs',
-      plain: 'Given limited aircraft fuel and patrol-ship speed, our router visits high-value contacts first instead of zig-zagging blindly—then hands confirmed targets to the closest surface patrol ship.',
+      h: 'Routing constrained assets under priors',
+      plain: 'This planning calculation orders demo contacts by expected value within generic aircraft endurance and ship speed limits. It illustrates resource-constrained handoff logic—not a measured operational field gain.',
       tech: 'Uses ONLY unclassified generic envelopes (configs/generic_assets.yaml): greedy + 2-opt MPA routing within 7.25 h usable endurance visits 11 Indian-Ocean demo contacts in 5.26 h (E[targets]=8.37 vs uniform lawnmower 1.298, 6.9% coverage). Sea handoff assigns OPV-WEST-1 (ETA 2.6 h, 86.63 km) on RH-SIM-001 (explicitly simulated).',
       points: [
         ['Planning calculation only', 'Assumes calibrated priors on 28 demo contacts (1 simulated) — NOT a headline field gain.'],
@@ -517,8 +517,8 @@ const PROJECT = {
       jargon: ['Endurance constraint', 'Every candidate waypoint checks fuel-to-target plus loiter plus safe return-to-base reserve before entering the route.'],
       team: 'Frames maritime tasking as constrained resource allocation instead of another detector.' },
     { m: 'cpp', stage: 'C++17 + Store', stagetech: '89.71× Speedup',
-      h: 'Compiled C++17 & SQLite WAL core',
-      plain: 'Python loops take nearly a minute to scan a radar scene. Our compiled C++17 engine runs identical math under a second, while SQLite WAL remembers 350k tracks and every human click instantaneously.',
+      h: 'Making local clutter math fast and exact',
+      plain: 'Once the detector is validated, engineering makes it practical. Compiling integral-image CFAR into C++17 cuts runtime from 54 s to 0.6 s with exact numerical parity, backed by local SQLite WAL track storage.',
       tech: 'C++17 integral-image CFAR runs in 604.5 ms vs 54,233 ms Python (89.71× speedup, 100.0% interior parity, 1e-6 max z-diff); exact Hungarian in 0.189 ms (0.0 cost diff); DualPolVesselCNN ONNX parity 3.7e-9. SQLite WAL ingests 350k tracks in 2.002 s (0.52 ms VOI query) and exports DISMISS_FA verdicts for retraining.',
       points: [
         ['Deterministic parity', 'Verified by C++17 ctest and 26 passing pytest checks with zero synthetic code remaining.'],
@@ -527,8 +527,8 @@ const PROJECT = {
       jargon: ['Integral-image CFAR', 'Prefix-sum tables compute annular background mean and variance in O(1) per pixel regardless of window radius.'],
       team: 'Pairs research rigor with fast, deterministic, edge-ready C++17 and SQLite WAL.' },
     { m: 'ports', snap: 1, stage: 'Tip-and-Cue', stagetech: 'Any Indian Port',
-      h: 'Any-port ISR & LISS-4 tip-and-cue',
-      plain: 'The engine covers 8 curated Indian civil and naval ports across West, East, and Island coasts—plus any coastal city via CLI—tasking sharp 5.8 m LISS-4 cutouts only on top radar suspects.',
+      h: 'Cueing narrow optical swaths onto radar hits',
+      plain: 'Wide-area radar monitors coastlines continuously; high-resolution 5.8 m optical chips are requested only on top-ranked candidates across 8 curated Indian ports—saving 99% of optical collection area.',
       tech: 'Dynamic port resolver (configs/ports.yaml) verified 20/20 Online="Y" dual-sensor granules on Karwar, Kochi, Visakhapatnam, and Chennai. On Mumbai, SAR cues 5 ResourceSat-2A LISS-4 (5.8 m) priority chips—saving 99.04% optical area (99.81% top-1).',
       points: [
         ['Air-gapped map mode', 'Dashboard includes an offline India vector GeoJSON toggle requiring zero external map tiles or internet.'],
@@ -537,8 +537,8 @@ const PROJECT = {
       jargon: ['Tip-and-cue tasking', 'Wide-area radar detects anomalies through clouds first, then cues high-resolution optical satellites only onto top coordinates.'],
       team: 'Runs completely offline on a single laptop for air-gapped defence demonstrations.' },
     { m: 'zeroshot', x: 1, stage: 'EOS-04 Audit', stagetech: 'n=120 Human Chips',
-      h: 'Human-labelled Indian EOS-04 transfer audit',
-      plain: 'We tested our Sentinel-1 models zero-shot on 120 real Indian EOS-04 radar chips labelled by the author. Plain brightness still leads on this peak-selected set, showing why Indian fine-tuning is Milestone 1.',
+      h: 'Measuring the Sentinel-1 to EOS-04 transfer gap',
+      plain: 'Tested zero-shot on 120 author-labelled Mumbai EOS-04 chips, plain brightness still leads on this peak-selected sample. That honest gap—across polarisation and resolution—defines Milestone 1: Indian fine-tuning.',
       tech: 'Mumbai EOS-04 (HH/HV, 20 m, n=120: 47 pos, 73 neg; single annotator second pass on 60 bright HH peaks + 60 background): peak_hh_db hits 0.9244 AUC (brightness selection favors it), zero-shot xview3_old_cnn hits 0.8330 AUC (46/47 = 97.9% recall, F1=0.829), and hard-neg xview3_proposals_cnn drops to 0.7820 AUC / 19.2% recall.',
       points: [
         ['Explicit bias note', '60 bright HH peaks + 60 random background chips inherently favor the plain HH dB brightness baseline.'],

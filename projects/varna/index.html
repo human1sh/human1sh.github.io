@@ -432,8 +432,8 @@ const PROJECT = {
   ],
   chapters: [
     { m: 'cube', stage: 'Sectors', stagetech: 'AVIRIS-NG 83-Band',
-      h: 'Two real Indian flight lines',
-      plain: 'An airborne pod collects 83 narrow color slices between blue-green and near-infrared over central India. Every pixel covers several square meters of patchwork fields, scrub, roads, and trees—plenty of space to hide a small object.',
+      h: 'Two real Indian airborne spectral cubes',
+      plain: 'Two 2018 NASA–ISRO AVIRIS-NG flight lines record 83 narrow bands over patchwork fields, scrub, and roads—supplying real Indian background clutter for cross-scene transfer tests.',
       tech: 'Loads two real NASA–ISRO 2018 AVIRIS-NG VNIR cubes (477.0–887.7 nm, 83 bands after dropping water-vapor/nodata): Sector A (ang20180404t043418, 512×512, 100% valid) and Sector B (ang20180415t052246, rotation=42°, 99.8% valid).',
       points: [
         ['Sector A (Calibration)', 'Apr 04, 2018 — UTM 44N reference sector for baseline & target benchmarks.'],
@@ -442,8 +442,8 @@ const PROJECT = {
       jargon: ['Why hyperspectral over RGB', 'RGB collapses 400+ nm into 3 broad buckets. 83 narrowbands resolve subtle absorption edges that separate living foliage from matte synthetic paint.'],
       team: 'Anchors defence evaluation on real Indian airborne clutter rather than toy synthetic backgrounds.' },
     { m: 'blind', stage: 'Blind LRX', stagetech: 'Subspace PCA-12',
-      h: 'Blind search when the target is unknown',
-      plain: 'Without a signature library, the pod hunts for anything statistically rare inside the tile. A naive sliding window chokes because there are almost as many color bands as neighbor pixels—so projecting onto 12 axes stabilizes the hunt.',
+      h: 'Why naive local covariance collapses',
+      plain: 'Without a known signature, Local RX compares each pixel to its neighbourhood. With 96 annulus pixels and 83 bands, the covariance matrix becomes ill-conditioned; projecting to 12 PCA axes restores stability.',
       tech: 'On Sector A, dual-window Local RX (inner=2, outer=5) has only 96 annulus pixels for an 83×83 covariance (N ≈ b), inflating cross-sector drift to 7.63×. PCA-12 Subspace LRX resolves rank collapse and scales from 0.5858 (α=0.05) to 0.9286 AUC (α=0.35).',
       points: [
         ['Rank collapse caught', '96 background pixels cannot reliably invert an 83×83 covariance matrix.'],
@@ -452,8 +452,8 @@ const PROJECT = {
       jargon: ['Sub-pixel mixing', 'When a target fills fraction α of a pixel, the sensor records x′ = (1 − α)x + αt — mostly background clutter, barely tinted by the target.'],
       team: 'Fixes classical covariance instability analytically before adding model complexity.' },
     { m: 'proxy', stage: 'Signature', stagetech: 'Red-Edge Contrast',
-      h: 'The missing chlorophyll red-edge',
-      plain: 'Living vegetation reflects weakly in green, then leaps sharply in near-infrared (690–755 nm). An olive-matte coating painted to fool human eyes looks dull green—but stays flat right where leaves jump.',
+      h: 'Flat coatings miss the chlorophyll red-edge',
+      plain: 'Live vegetation leaps sharply in near-infrared (690–755 nm), while flat matte paint does not. We implant an unclassified synthetic olive-matte proxy onto real terrain to isolate this physical contrast.',
       tech: 'Synthesizes an unclassified olive-matte VNIR proxy (broad 545 nm bump + flat NIR plateau, no chlorophyll red-edge) implanted linearly onto real AVIRIS-NG background pixels. Zero operational or classified libraries used.',
       points: [
         ['Unclassified proxy', 'Transparently modeled flat coating spectrum for reproducible sub-pixel testing.'],
@@ -462,8 +462,8 @@ const PROJECT = {
       jargon: ['Why keep proxies transparent', 'In unclassified defence portfolios, clearly stated synthetic-on-real-terrain proxies earn far more credibility than hand-waving operational data.'],
       team: 'Models physical reflectance contrast cleanly with explicit unclassified guardrails.' },
     { m: 'ace', stage: 'ACE Sunlit', stagetech: 'Pd@1% = 0.967',
-      h: 'Catching 10% sub-pixel targets at 1% false alarms',
-      plain: 'Armed with the reference signature, the whitened cosine detector (ACE) spots targets occupying just one-tenth of a pixel—catching almost all of them while letting only 1% false alarms through.',
+      h: 'Evaluating detection at 1% false alarms',
+      plain: 'Threshold-free AUC can hide poor low-false-alarm behaviour. On sunlit synthetic implants at 10% pixel fill, whitened cosine ACE reaches Pd@1% = 0.967—versus 0.150 for CEM at the exact same false-alarm budget.',
       tech: 'At sunlit α = 0.10 (60 sub-pixel targets on Sector A 128×128 real clutter), ACE reaches 0.9958 AUC and Pd@1% = 0.967, vs CEM (0.9459 AUC, Pd@1% = 0.150) and blind Global RX (0.6372 AUC). At α = 0.20, ACE reaches 1.0000 AUC / 1.000 Pd@1%.',
       points: [
         ['6.4× Pd jump at 10% fill', 'ACE catches 96.7% of targets vs 15.0% for CEM at fixed Pfa = 1%.'],
@@ -472,8 +472,8 @@ const PROJECT = {
       jargon: ['Adaptive Coherence Estimator', 'ACE computes the squared cosine between the pixel and target vector in Ledoit-Wolf whitened background space, suppressing clutter direction.'],
       team: 'Evaluates tactical detection at the exact false-alarm operating point operators care about.' },
     { m: 'shadow', stage: 'Shadow Trap', stagetech: '0.5× Canopy Audit',
-      h: 'When canopy shadow breaks ACE—and CEM saves it',
-      plain: 'Park the same target under tree canopy cutting its reflected light in half. Mean-centered ACE unexpectedly swings perpendicular and misses at 20% fill—while uncentered CEM stays locked on target.',
+      h: 'How shadow rotates vectors away from ACE',
+      plain: 'Halving illumination rotates darkened target vectors nearly orthogonal to the mean-centered ACE direction—dropping AUC from 1.000 to 0.290 at 20% fill. Uncentered CEM holds 0.966 AUC (synthetic target experiment).',
       tech: 'Under 0.5× shadow scaling at α = 0.20, darkened vectors rotate nearly orthogonal to t − μ, dropping ACE AUC from 1.0000 to 0.2899 (Pd@1% = 0.000). Uncentered FIR matched filter CEM holds 0.9660 AUC (0.9997 at α = 0.35).',
       points: [
         ['Honest failure mode', 'Mean-centering causes geometric rotation under severe shadow attenuation.'],
@@ -482,8 +482,8 @@ const PROJECT = {
       jargon: ['Why report the dip openly', 'Military EO engineers immediately test shadow robustness. Finding the exact rotation mechanism proves physics literacy over cherry-picking.'],
       team: 'Diagnoses detector geometry failure and proposes a concrete dual-filter defence ATR rule.' },
     { m: 'cfar', stage: 'EVT CFAR', stagetech: '3.26× → 0.88×',
-      h: 'Stopping false alarms across new sectors',
-      plain: 'Eleven days later, crossing into Sector B, Sector A’s alarm threshold floods the operator screen with 3× more false alarms. Modeling only the extreme upper tail on the fly restores calm 1% alerts.',
+      h: 'Recalibrating the tail after scene shift',
+      plain: 'Moving 11 days later to Sector B, Sector A’s raw 1% threshold triples false alarms (3.26×). Fitting an Extreme Value tail on the new scene restores alerts to 0.88%—below budget.',
       tech: 'Raw Global RX 1% threshold transfer (177.35) drifts to 3.26% (3.26×) on Sector B; MAD-Z transfer drifts 3.11×. Fitting a Generalized Pareto tail (per_scene_evt) shifts the threshold to 233.26, yielding 0.88% (0.88× drift).',
       points: [
         ['Raw transfer fails', 'Scene shift triples false-alarm load; naive Local RX drifts 7.63×.'],
@@ -492,8 +492,8 @@ const PROJECT = {
       jargon: ['Constant False-Alarm Rate', 'CFAR ensures an alert desk sees a predictable false-alarm budget when the aircraft crosses into new terrain, moisture, or sun angle.'],
       team: 'Treats cross-sector threshold stability as a first-class operational requirement.' },
     { m: 'band', stage: 'Band-Drop', stagetech: '83 → 45 Bands',
-      h: 'Surviving on half the downlink',
-      plain: 'When a tactical radio link is contested, you cannot send all 83 bands back to base. Surprisingly, dropping to 45 evenly spaced bands beats Sector A-fitted PCA selection on every single budget.',
+      h: 'Fewer uniform bands transfer better than PCA',
+      plain: 'When downlink is cut from 83 to 45 bands, evenly spaced bands beat Sector A-fitted PCA on cross-sector drift at every budget tested—proving simple sampling avoids overfitting scene variance.',
       tech: 'At 45 bands (45.8% reduction), Uniform spacing retains Spearman ρ = 0.845 (Sector A) and 0.912 (Sector B) with 2.69× cross-sector drift vs 3.37× for PCA-Loadings. Uniform beats PCA on drift at 10, 25, and 45 bands alike.',
       points: [
         ['Simple beats overfit', 'PCA-Loadings overfits Sector A variance; Uniform spacing transfers cleaner.'],
@@ -502,8 +502,8 @@ const PROJECT = {
       jargon: ['Contested-bandwidth ISR', 'Sensor pods and small satellites face jammed or intermittent links; transmitting fewer bands preserves mission continuity without blind guessing.'],
       team: 'Quantifies the exact rank-vs-drift Pareto curve for tactical downlink planning.' },
     { m: 'latency', snap: 1, stage: 'Edge CPU', stagetech: 'Band Explorer',
-      h: 'Interactive budget: bands, rank & CPU latency',
-      plain: 'Toggle between 83, 45, 25, and 10 bands to inspect how rank correlation, cross-sector drift, and single-core CPU runtime trade off on a 512×512 tile.',
+      h: 'Trading band count against CPU cost',
+      plain: 'Switch between 83, 45, 25, and 10 bands to see how rank correlation, cross-sector drift, and single-core CPU latency scale together on real 512×512 AVIRIS-NG tiles.',
       tech: 'Single-core NumPy/BLAS CPU timings on 512×512 AVIRIS-NG tiles: GlobalRX_Full (83 bands) = 4,105.45 ms (0.064 MP/s), GlobalRX_45Band = 1,420.10 ms (0.185 MP/s, 2.89× speedup), ACE_45Band = 1,505.35 ms (0.174 MP/s).',
       points: [
         ['Real CPU numbers', 'Zero GPU assumptions—measured directly on 512×512 real AVIRIS-NG tiles.'],
@@ -512,8 +512,8 @@ const PROJECT = {
       jargon: ['Latency scales superlinearly', 'Shrinking band count b cuts covariance inversion cost O(b³) and pixel quadratic forms O(b²) simultaneously.'],
       team: 'Pairs spectral pruning with honest, reproducible compute budgets.' },
     { m: 'audit', x: 1, stage: 'Live Audit', stagetech: 'Sunlit ↔ Shadow',
-      h: 'Interactive audit: illumination & detector choice',
-      plain: 'Drag the shadow slider from sunlit (1.0×) to under-canopy (0.5×) to watch ACE, CEM, and Global RX trade places across mixing fractions.',
+      h: 'Switching detectors as illumination drops',
+      plain: 'Slide radiance from sunlit (1.0×) to under-canopy shadow (0.5×) to watch ACE, CEM, and Global RX trade places—illustrating why no single detector wins every lighting regime.',
       tech: 'Interpolates measured Sector A α = 0.20 benchmark points between Sunlit (ACE 1.0000, CEM 0.9985, Global RX 0.9430) and 0.5× Shadow/Canopy (ACE 0.2899, CEM 0.9660, Global RX 0.3569).',
       points: [
         ['Dual-detector rule', 'Keep ACE primary in sunlit sectors; blend CEM alarm head when radiance drops.'],
