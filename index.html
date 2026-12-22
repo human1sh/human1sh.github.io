@@ -25,7 +25,6 @@
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
   <link rel="stylesheet" href="assets/css/site.css?v=20261222e" />
   <script defer src="assets/js/site.js?v=20261221j"></script>
-  <script defer src="assets/js/home-cinematic.js?v=20261223"></script>
   <script defer src="assets/js/mission-worlds.js?v=20261222"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
   <script type="application/ld+json">
@@ -117,7 +116,6 @@
           <ellipse pathLength="1" class="eo-contour e3" cx="1060" cy="445" rx="165" ry="96" transform="rotate(-14 1060 445)" />
         </g>
       </svg>
-      <canvas id="home-cinematic-canvas" class="eo-cinematic-canvas" aria-hidden="true"></canvas>
 
       <div class="eo-splash-inner">
         <!-- Left Copy Column -->
@@ -143,19 +141,23 @@
           </p>
 
           <p class="eo-lead eo-enter eo-enter-3">
-            I&rsquo;m Himanshu Abhay Bhisikar &mdash; building operationally oriented Earth Observation and ground-sensor research systems that sense, estimate, quantify uncertainty, and deploy at the edge across civilian and defence domains.
+            I&rsquo;m Himanshu Abhay Bhisikar, a physicist working across Earth Observation, sensor intelligence and Scientific ML. My work combines physical understanding, signal processing and computational methods to extract reliable information from complex measurements.
           </p>
 
-          <div class="eo-state-bar eo-enter eo-enter-4" aria-label="Home mission view selector">
-            <div class="eo-state-pills" role="group" aria-label="Switch animation state">
-              <button type="button" class="eo-state-btn is-active" data-home-state="0" aria-pressed="true">Opening</button>
-              <button type="button" class="eo-state-btn" data-home-state="1" aria-pressed="false">Civilian</button>
-              <button type="button" class="eo-state-btn" data-home-state="2" aria-pressed="false">Defence</button>
-              <button type="button" class="eo-state-btn eo-state-pause" id="home-state-pause" aria-pressed="false">Pause</button>
+          <div class="eo-domains-plain eo-enter eo-enter-4" aria-label="Application domains">
+            <div class="eo-dom-col">
+              <span class="eo-dom-kicker eo-dom-kicker--civil">Civilian Applications</span>
+              <span class="eo-dom-desc">Earth observation, infrastructure &amp; environmental intelligence.</span>
+              <span class="eo-dom-list"><a href="projects/vistar/">VISTAR</a> &middot; <a href="projects/shvaas/">SHVAAS</a> &middot; <a href="projects/lumen/">LUMEN</a> &middot; <a href="projects/trinetra/">TRINETRA</a></span>
             </div>
-            <p class="eo-state-sub" id="home-state-sub">Physics &middot; Signal processing &middot; Inverse problems &middot; ML</p>
-            <div class="eo-state-chips" id="home-state-projects"></div>
+            <div class="eo-dom-col">
+              <span class="eo-dom-kicker eo-dom-kicker--def">Defence Applications</span>
+              <span class="eo-dom-desc">Maritime surveillance, hyperspectral detection &amp; resilient sensing.</span>
+              <span class="eo-dom-list"><a href="projects/radar-hsi/">RADAR-HSI</a> &middot; <a href="projects/varna/">VARNA</a> &middot; <a href="projects/netra/">NETRA</a> &middot; <a href="projects/disha/">DISHA</a></span>
+            </div>
           </div>
+
+          <p class="eo-foundation-line eo-enter eo-enter-4">Physics &middot; Remote Sensing &middot; Signal Processing &middot; Inverse Problems &middot; Scientific ML</p>
 
           <div class="eo-ctas eo-enter eo-enter-4">
             <a class="eo-btn eo-btn-primary" href="#projects">
@@ -236,8 +238,8 @@
 
         <div class="about-split">
           <div class="about-story">
-            <p class="about-line"><strong>What I do:</strong> I investigate physical measurement and inference problems across satellite imagery and ground sensors. My work spans active municipal Earth observation workflows and unclassified defence research prototypes and simulators&mdash;modeling distortions directly to deliver calibrated, uncertainty-aware estimates on tight compute budgets.</p>
-            <p class="about-line"><strong>Background:</strong> Over 4 years of research experience at India&rsquo;s premier institutes (<a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>, <a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">IIA</a>, <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>). Astronomy is remote sensing of faint, noisy sources; I now point that craft at Earth observation and defence ISR. First-author paper under review at <em>The Astronomical Journal</em>.</p>
+            <p class="about-line"><strong>A physicist&rsquo;s approach to complex measurements:</strong> I&rsquo;m a physicist by training, interested in how we extract reliable information about the physical world from noisy, distorted, or incomplete measurements.</p>
+            <p class="about-line"><strong>From astrophysics to Earth &amp; sensor intelligence:</strong> My research began in astrophysics at <a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>, <a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">IIA</a>, and <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>, working with faint signals, instrumental effects, and incomplete observations. Astronomy is remote sensing of faint, noisy sources; I now point that craft at Earth observation, radar remote sensing, sensor fusion, and Scientific ML. First-author paper under review at <em>The Astronomical Journal</em>.</p>
             <p class="about-now-card"><span class="now-tag">Current Role</span><strong>Geospatial &amp; EO Consultant (Indian Municipal Corporation, client unnamed):</strong> Building operational satellite and GIS workflows on ISRO data for urban planning&mdash;solar streetlight siting, property-card registration, and vacant-land audits for parks and gardens.</p>
             <p class="about-line" id="availability"><strong>Looking for:</strong> <strong>Applied/Research Scientist</strong> roles at Earth Observation (EO), Synthetic Aperture Radar (SAR), and defence-tech startups (ISR, maritime awareness, tracking) across India.</p>
 

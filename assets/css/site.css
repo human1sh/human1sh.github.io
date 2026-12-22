@@ -5372,90 +5372,68 @@ body.no-top-bar #projects {
   .mw-col .mw-steps { grid-template-columns: 1fr; }
 }
 
-/* Single-Screen 3-State Cinematic Backdrop on Home (#splash) */
-.eo-cinematic-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
+/* Quiet plain-text Civilian / Defence summary on Home (#splash) */
+.eo-domains-plain {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0.25rem 0 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.eo-state-bar {
-  margin: 0.25rem 0 0.9rem;
+.eo-dom-col {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
-.eo-state-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-}
-
-.eo-state-btn {
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(229, 168, 85, 0.34);
-  background: rgba(14, 14, 18, 0.72);
-  color: rgba(244, 244, 245, 0.85);
+.eo-dom-kicker {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
-}
-
-.eo-state-btn:hover,
-.eo-state-btn.is-active {
-  border-color: rgba(229, 168, 85, 0.82);
-  background: rgba(208, 143, 57, 0.22);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #f7d89c;
 }
 
-.eo-state-pause {
-  border-color: rgba(255, 255, 255, 0.18);
+.eo-dom-kicker--civil { color: #7dd3fc; }
+
+.eo-dom-desc {
+  font-size: 0.78rem;
+  line-height: 1.38;
   color: var(--mute);
 }
 
-.eo-state-sub {
-  margin: 0;
-  font-size: 0.76rem;
-  color: var(--mute);
+.eo-dom-list {
+  margin-top: 2px;
   font-family: var(--mono);
+  font-size: 0.69rem;
+  color: rgba(244, 244, 245, 0.88);
 }
 
-.eo-state-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-height: 24px;
-}
-
-.eo-state-chip {
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 0.68rem;
+.eo-dom-list a {
+  color: rgba(244, 244, 245, 0.9);
   text-decoration: none;
-  border: 1px solid rgba(229, 168, 85, 0.44);
-  background: rgba(208, 143, 57, 0.12);
+  border-bottom: 1px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.eo-dom-list a:hover {
   color: #f7d89c;
-  transition: background 140ms ease;
+  border-bottom-color: rgba(229, 168, 85, 0.65);
 }
 
-.eo-state-chip--civil {
-  border-color: rgba(125, 211, 252, 0.48);
-  background: rgba(56, 189, 248, 0.12);
-  color: #bae6fd;
+.eo-foundation-line {
+  margin: 0 0 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: rgba(247, 216, 156, 0.82);
 }
 
-.eo-state-chip:hover {
-  background: rgba(229, 168, 85, 0.28);
+@media (max-width: 600px) {
+  .eo-domains-plain { grid-template-columns: 1fr; gap: 10px; }
 }
 
 .pj-prov {
