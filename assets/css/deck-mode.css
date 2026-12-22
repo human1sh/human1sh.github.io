@@ -44,7 +44,7 @@ html {
   box-sizing: border-box !important;
 }
 
-/* Center left-hand SVG animation both horizontally and vertically inside .stage */
+/* Center left-hand SVG animation optically (raised slightly upward) inside .stage */
 .stage {
   display: flex !important;
   flex-direction: column !important;
@@ -53,23 +53,30 @@ html {
 }
 .stage #pipe-strip {
   width: 100%;
+  box-sizing: border-box;
   flex-shrink: 0;
+  position: relative;
+  z-index: 2;
 }
 .stage > svg,
 .stage #svg {
-  flex: 1 1 auto !important;
+  flex: 1 1 0 !important;
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
   min-height: 0 !important;
   max-width: 100% !important;
   max-height: 100% !important;
   margin: auto !important;
   display: block !important;
-  object-fit: contain;
+  align-self: center !important;
+  transform: translateY(-3%);
 }
 .stage #ro {
   width: 100%;
+  box-sizing: border-box;
   flex-shrink: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .deck-nav {
