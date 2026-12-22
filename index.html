@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261223g" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261223h" />
   <script defer src="assets/js/site.js?v=20261223a"></script>
   <script defer src="assets/js/mission-worlds.js?v=20261222"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
@@ -290,10 +290,10 @@
           <p class="mw-ch-lead"><em>Measure &middot; Monitor &middot; Manage</em> &mdash; water, deformation, urban light and air quality.</p>
           <canvas id="civil-canvas" class="mw-canvas" aria-label="Animated visualization cycling through VISTAR water geometry, SHVAAS InSAR fringes, LUMEN urban lights, and TRINETRA plume"></canvas>
           <ol class="mw-steps">
-            <li class="mw-step is-active"><a href="projects/vistar/">VISTAR <span class="mw-tag" title="Featured research">★</span></a><small>56 m RPC correction &middot; 3-city LISS-3 &middot; Real EO</small></li>
-            <li class="mw-step"><a href="projects/shvaas/">SHVAAS <span class="mw-tag" title="Featured research">★</span></a><small>Live NISAR&ndash;MintPy comparison &middot; No GNSS</small></li>
-            <li class="mw-step"><a href="projects/lumen/">LUMEN</a><small>460 &rarr; 4.8 m cascade &middot; Proxy validation</small></li>
-            <li class="mw-step"><a href="projects/trinetra/">TRINETRA</a><small>4.68M CPCB hourly records &middot; HistGBR vs PINN</small></li>
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/vistar/"><span class="mw-step-title">VISTAR <span class="mw-tag" title="Featured research">★</span></span><small>56 m RPC correction &middot; 3-city LISS-3 &middot; Real EO</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/shvaas/"><span class="mw-step-title">SHVAAS <span class="mw-tag" title="Featured research">★</span></span><small>Live NISAR&ndash;MintPy comparison &middot; No GNSS</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/lumen/"><span class="mw-step-title">LUMEN</span><small>460 &rarr; 4.8 m cascade &middot; Proxy validation</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/trinetra/"><span class="mw-step-title">TRINETRA</span><small>4.68M CPCB hourly records &middot; HistGBR vs PINN</small></a></li>
           </ol>
         </div>
         <div class="mw-col mw-col--defence" id="defence-chapter" aria-labelledby="defence-ch-head">
@@ -302,10 +302,10 @@
           <p class="mw-ch-lead"><em>Detect &middot; Interpret &middot; Protect</em> &mdash; maritime SAR, spectral intelligence, terrain and PNT.</p>
           <canvas id="defence-canvas" class="mw-canvas" aria-label="Animated radar cycling through RADAR-HSI maritime targets, VARNA spectral curves, NETRA line-of-sight, and DISHA spoofing"></canvas>
           <ol class="mw-steps">
-            <li class="mw-step is-active"><a href="projects/radar-hsi/">RADAR-HSI <span class="mw-tag" title="Featured research">★</span></a><small>xView3 F1 0.549 &middot; AIS triage &middot; External ground truth</small></li>
-            <li class="mw-step"><a href="projects/varna/">VARNA <span class="mw-tag" title="Featured research">★</span></a><small>14 US scenes &middot; Synthetic Indian-shadow tests</small></li>
-            <li class="mw-step"><a href="projects/netra/">NETRA</a><small>4 CartoDEM regimes &middot; Simulated coverage</small></li>
-            <li class="mw-step"><a href="projects/disha/">DISHA</a><small>Real comma2k19 data &middot; Simulated 3D flights</small></li>
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/radar-hsi/"><span class="mw-step-title">RADAR-HSI <span class="mw-tag" title="Featured research">★</span></span><small>xView3 F1 0.549 &middot; AIS triage &middot; External ground truth</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/varna/"><span class="mw-step-title">VARNA <span class="mw-tag" title="Featured research">★</span></span><small>14 US scenes &middot; Synthetic Indian-shadow tests</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/netra/"><span class="mw-step-title">NETRA</span><small>4 CartoDEM regimes &middot; Simulated coverage</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/disha/"><span class="mw-step-title">DISHA</span><small>Real comma2k19 data &middot; Simulated 3D flights</small></a></li>
           </ol>
         </div>
       </div>
@@ -440,33 +440,45 @@
 
       <div class="cap-grid" id="skills" data-tools="collapsed">
         <article class="skills-card cap-card">
-          <h4>01 &middot; Active Radar &amp; InSAR</h4>
-          <p>Processing and interpreting radar measurements for vessel detection, surface deformation and geophysical inference.<br><strong>Methods:</strong> Dual-polarisation analysis, CA-/OS-CFAR, speckle-aware detection, Doppler compensation, interferometric phase denoising.</p>
+          <span class="cap-idx">01</span>
+          <h4>Active Radar &amp; InSAR</h4>
+          <p class="cap-tagline">Radar processing &middot; Detection &middot; Deformation</p>
+          <p class="cap-methods"><strong>Methods:</strong> Dual-polarisation analysis, CA-/OS-CFAR, speckle-aware detection, Doppler compensation, interferometric phase denoising.</p>
           <div class="cap-libs"><span>GDAL</span><span>Rasterio</span><span>InSAR</span><span>HDF5</span><span>STAC</span><span>Bhoonidhi</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>02 &middot; Hyperspectral &amp; Optical EO</h4>
-          <p>Recovering material and land-surface information from multispectral and hyperspectral imagery under varying illumination and geometry.<br><strong>Methods:</strong> Spectral unmixing, continuum removal, ACE / CEM / RX detection, sub-pixel FFT registration.</p>
+          <span class="cap-idx">02</span>
+          <h4>Hyperspectral &amp; Optical EO</h4>
+          <p class="cap-tagline">Spectral inference &middot; Registration &middot; Material analysis</p>
+          <p class="cap-methods"><strong>Methods:</strong> Spectral unmixing, continuum removal, ACE / CEM / RX detection, sub-pixel FFT registration.</p>
           <div class="cap-libs"><span>AVIRIS-NG</span><span>LISS-3</span><span>LISS-4</span><span>Sentinel-2</span><span>GeoPandas</span><span>spectral</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>03 &middot; Machine Learning &amp; Detection</h4>
-          <p>Developing compact learning models for detection, segmentation, tracking and physics-constrained inference.<br><strong>Methods:</strong> Dual-pol CNNs, U-Net / YOLOv8n, spectral Transformers, PINNs, Kalman filtering and assignment-based tracking.</p>
+          <span class="cap-idx">03</span>
+          <h4>Machine Learning &amp; Detection</h4>
+          <p class="cap-tagline">CNNs &middot; Transformers &middot; PINNs &middot; Tracking</p>
+          <p class="cap-methods"><strong>Methods:</strong> Dual-pol CNNs, U-Net / YOLOv8n, spectral Transformers, PINNs, Kalman filtering and assignment-based tracking.</p>
           <div class="cap-libs"><span>PyTorch</span><span>JAX</span><span>scikit-learn</span><span>OpenCV</span><span>NumPy</span><span>SciPy</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>04 &middot; Uncertainty &amp; Model Evaluation</h4>
-          <p>Evaluating how model performance and reliability change across scenes, geographies, noise conditions and operating regimes.<br><strong>Methods:</strong> Spatial holdouts, cross-scene evaluation, split conformal prediction, calibration, bootstrap CIs and false-alarm analysis.</p>
+          <span class="cap-idx">04</span>
+          <h4>Uncertainty &amp; Evaluation</h4>
+          <p class="cap-tagline">Calibration &middot; OOD &middot; Spatial validation</p>
+          <p class="cap-methods"><strong>Methods:</strong> Spatial holdouts, cross-scene evaluation, split conformal prediction, calibration, bootstrap CIs and false-alarm analysis.</p>
           <div class="cap-libs"><span>Conformal</span><span>ECE</span><span>BH / FDR</span><span>EVT-GPD</span><span>SHAP</span><span>Permutation</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>05 &middot; Scientific Computing &amp; Edge Runtime</h4>
-          <p>Translating research algorithms into efficient, reproducible computational implementations.<br><strong>Methods:</strong> C++17 batch kernels, pybind11 integration, ONNX inference, numerical-parity checks and containerized serving.</p>
+          <span class="cap-idx">05</span>
+          <h4>Scientific Computing</h4>
+          <p class="cap-tagline">C++17 &middot; ONNX &middot; Numerical parity</p>
+          <p class="cap-methods"><strong>Methods:</strong> C++17 batch kernels, pybind11 integration, ONNX inference, numerical-parity checks and containerized serving.</p>
           <div class="cap-libs"><span>C++17</span><span>pybind11</span><span>CMake</span><span>ONNX Runtime</span><span>FastAPI</span><span>Docker</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>06 &middot; Observational Astrophysics</h4>
-          <p>Quantitative analysis of galaxy evolution across UV, optical and submillimetre observations.<br><strong>Methods:</strong> Empirical PSF modelling, neighbor-safe source photometry, 2D S&eacute;rsic fitting and Bayesian SED analysis.</p>
+          <span class="cap-idx">06</span>
+          <h4>Observational Astrophysics</h4>
+          <p class="cap-tagline">Photometry &middot; PSF modelling &middot; SED fitting</p>
+          <p class="cap-methods"><strong>Methods:</strong> Empirical PSF modelling, neighbor-safe source photometry, 2D S&eacute;rsic fitting and Bayesian SED analysis.</p>
           <div class="cap-libs"><span>Astropy</span><span>photutils</span><span>GALFIT</span><span>SExtractor</span><span>Gaia DR3</span><span>LaTeX</span></div>
         </article>
       </div>
