@@ -309,6 +309,36 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
 </header>
 
+<style id="ev-canonical-style">
+.ev-band{max-width:1100px;margin:28px auto 8px;padding:18px 20px;border:1px solid rgba(208,143,57,.28);border-radius:10px;background:rgba(17,17,20,.92);color:#ededef;font-family:"Source Sans 3",system-ui,sans-serif}
+.ev-band h2{margin:0 0 4px;font-size:1.05rem;font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#e5a855}
+.ev-band .ev-sub{margin:0 0 12px;font-size:.88rem;color:#9b9ba5}
+.ev-scroll{overflow-x:auto}
+.ev-table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.45}
+.ev-table th,.ev-table td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+.ev-table th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:#d08f39;white-space:nowrap}
+.ev-table tr:last-child td{border-bottom:none}
+.ev-tag{display:inline-block;padding:2px 7px;border-radius:999px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border:1px solid rgba(208,143,57,.4);color:#f7d89c;background:rgba(208,143,57,.14)}
+.ev-tag--sim{border-color:rgba(224,108,96,.45);color:#f2a89f;background:rgba(224,108,96,.12)}
+.ev-tag--proxy{border-color:rgba(155,155,165,.4);color:#c2c2cc;background:rgba(255,255,255,.06)}
+</style>
+
+<section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
+  <h2>Canonical Evidence Summary</h2>
+  <p class="ev-sub">Leads with real MintPy 1.6.4 comparisons across all 3 live NISAR AOIs and flags missing independent GNSS ground truth.</p>
+  <div class="ev-scroll">
+    <table class="ev-table">
+      <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Live NISAR vs. MintPy</strong></td><td>Langtang / Joshimath / Delhi-NCR (2025–2026 GUNW)</td><td><span class='ev-tag ev-tag--sim'>Real SAR · No GNSS</span></td><td>Langtang −39.3% (13.13 vs 21.62 mm); Joshimath +7.9% (worse); Delhi +6.9% (worse)</td></tr>
+        <tr><td><strong>Signal survival check</strong></td><td>Injected 40 mm deformation ablation</td><td><span class='ev-tag ev-tag--sim'>Synthetic Injection</span></td><td>1-pass denoiser attenuated peak (47.5% Joshimath / 79.3% Langtang); 2-pass mask fixes</td></tr>
+        <tr><td><strong>Tip-and-cue efficiency</strong></td><td>NISAR SAR → ISRO LISS-4 (5.8 m) optical cue</td><td><span class='ev-tag'>Real Imagery</span></td><td>91.0% (top-1) / 76.1% (top-5) optical tasking area saved · 2,307× egress reduction</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
 <main id="story">
   <div class="story-shell">
     <div class="story-pin">

@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261222d" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261222e" />
   <script defer src="assets/js/site.js?v=20261221j"></script>
   <script defer src="assets/js/projects.js?v=20261219b"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
@@ -225,8 +225,8 @@
           <div class="about-story">
             <p class="about-line"><strong>What I do:</strong> I build physics-grounded satellite and sensor intelligence pipelines that turn raw, noisy data into fast, reliable decisions. By modeling physical distortions directly across fused multi-sensor imagery alongside ground and telemetry streams, my systems deliver actionable intelligence on tight compute budgets, from civil hazards and urban planning to maritime surveillance and contested navigation.</p>
             <p class="about-line"><strong>Background:</strong> Over 4 years of research experience at India&rsquo;s premier institutes (<a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>, <a href="https://www.iucaa.in/" target="_blank" rel="noopener noreferrer">IUCAA</a>, <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">IIA</a>, <a href="https://www.iiti.ac.in/" target="_blank" rel="noopener noreferrer">IIT Indore</a>). Astronomy is remote sensing of faint, noisy sources; I now point that craft at Earth observation and defence ISR. First-author paper under review at <em>The Astronomical Journal</em>.</p>
-            <p class="about-line"><strong>Now:</strong> Geospatial &amp; EO Consultant to an Indian municipal corporation, building satellite and GIS pipelines on ISRO data for urban planning: solar streetlight siting, property-card registration, and a vacant-land audit for parks and gardens. New to the industry, not new to the craft.</p>
-            <p class="about-line" id="availability"><strong>Looking for:</strong> <strong>Applied/Research Scientist</strong> roles at EO, SAR and defence-tech startups (ISR, maritime awareness, tracking) across India.</p>
+            <p class="about-now-card"><span class="now-tag">Current Role</span><strong>Geospatial &amp; EO Consultant (Indian Municipal Corporation, client unnamed):</strong> Building operational satellite and GIS pipelines on ISRO data for urban planning&mdash;solar streetlight siting, property-card registration, and vacant-land audits for parks and gardens. New to the industry, not new to the craft.</p>
+            <p class="about-line" id="availability"><strong>Looking for:</strong> <strong>Applied/Research Scientist</strong> roles at Earth Observation (EO), Synthetic Aperture Radar (SAR), and defence-tech startups (ISR, maritime awareness, tracking) across India.</p>
 
             <p class="hero-cta">
               <a class="button" href="#projects">See projects</a>
@@ -265,7 +265,8 @@
     <section class="home-section wrap" id="projects" aria-labelledby="projects-heading">
       <div class="home-heading">
         <h2 id="projects-heading">Projects</h2>
-        <p>Pick a lane. The method is the same; the use is civil or defence.</p>
+        <p>Pick a lane. The scientific method is the same; the application is civil or defence.</p>
+        <p class="pj-tier-note">4 Signature Projects (RADAR-HSI, SHVAAS, VARNA, VISTAR) &middot; 4 Complementary Applied (NETRA, DISHA, TRINETRA, LUMEN) &middot; 6 Research Foundations</p>
       </div>
       <div class="pj-tiles" role="tablist" aria-label="Project lanes">
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-civil" id="pj-tab-civil" data-lane="civil">
@@ -293,8 +294,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/vistar/" aria-label="Open VISTAR case study"><img src="images/domains/tile-civil-optical.jpg" alt="VISTAR result preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>VISTAR</h3>
-              <p class="pj-line">Auditing 281 water basins on 1.1&nbsp;m Cartosat-3 (56&nbsp;m RPC fix, 4-state reconciliation) and scaling to free 23.5&nbsp;m ISRO LISS-3 (Vizianagaram + Bengaluru: 7,096 bodies &ge;0.5&nbsp;ha).</p>
+              <h3>VISTAR <span class="pj-prov">Real EO + Self-Audit</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> Can geometric registration correction and SAR+optical fusion improve satellite-based water-asset reconciliation under cloud blackout?</p>
+              <p class="pj-line">Auditing 281 water basins on 1.1&nbsp;m Cartosat-3 (56&nbsp;m RPC shift fixed, 4-state reconciliation) and scaling to free ISRO LISS-3 + EOS-04 SAR across 3 Indian cities (Bengaluru: 3,768 &middot; Vizianagaram: 1,386 &middot; Anantapur: 683 bodies &ge;0.5&nbsp;ha).</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/vistar/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same method in Defence: RADAR-HSI &rarr;</button></div>
             </div>
@@ -305,8 +307,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/shvaas/" aria-label="Open SHVAAS case study"><img src="images/projects/covers/cover-shvaas.jpg" alt="SHVAAS NISAR InSAR coherence and uncertainty preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>SHVAAS</h3>
-              <p class="pj-line">Millimetre-scale ground deformation &amp; dual-use CCD from live 2025&ndash;2026 NISAR L-band InSAR, Tropo-PINN, C++17 (30.4&times;), and ISRO LISS-4 tip-and-cue. <em>(Unproven: GPS stations.)</em></p>
+              <h3>SHVAAS <span class="pj-prov pj-prov--mix">Real NISAR · No GNSS</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> Does a physics-guided tropospheric PINN reduce Interferometric SAR (InSAR) delay residuals versus MintPy without over-suppressing real deformation?</p>
+              <p class="pj-line">Live 2025&ndash;2026 NISAR L-band InSAR processing across Joshimath, Delhi-NCR, and Langtang/Rasuwa with ISRO LISS-4 tip-and-cue (91% area saved). <em>(Independent GNSS validation pending; MintPy wins on Joshimath &amp; Delhi.)</em></p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/shvaas/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same C++17/cue stack: RADAR-HSI &rarr;</button></div>
             </div>
@@ -317,8 +320,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/lumen/" aria-label="Open LUMEN case study"><img src="images/projects/covers/cover-lumen.jpg" alt="LUMEN result preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>LUMEN</h3>
-              <p class="pj-line">Radiance-conserving spatial disaggregation of 460&nbsp;m VIIRS night-time lights (24&nbsp;m &rarr; 4.8&nbsp;m) guided by ISRO LISS-3 &amp; LISS-4 optics with exact 5&times;5 block flux conservation. <em>(No independent 24&nbsp;m / 4.8&nbsp;m NTL ground truth.)</em></p>
+              <h3>LUMEN <span class="pj-prov pj-prov--proxy">Proxy · No 4.8 m GT</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> Can optical-guided disaggregation sharpen coarse 460&nbsp;m night-time light (NTL) observations while strictly conserving total block radiance?</p>
+              <p class="pj-line">Radiance-conserving spatial disaggregation of 460&nbsp;m VIIRS night-time lights (24&nbsp;m &rarr; 4.8&nbsp;m) guided by ISRO LISS-3 &amp; LISS-4 optics with exact 5&times;5 block flux conservation. <em>(No independent orbital 24&nbsp;m / 4.8&nbsp;m NTL ground truth.)</em></p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/lumen/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Optical twin: VISTAR &rarr;</button></div>
             </div>
@@ -329,8 +333,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/trinetra/" aria-label="Open TRINETRA case study"><img src="images/projects/covers/cover-trinetra.jpg" alt="TRINETRA fire-derived air-quality PINN preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>TRINETRA</h3>
-              <p class="pj-line">4.68M CPCB hours across 83 stations (15.4% missing, 5 flatline QA flags), FIRMS fires, ERA5 PBLH &amp; INSAT-3DR. Matched HistGBR beats PINN on MAE (29.99 vs 31.37); PINN adds 0% violations &amp; 90% conformal UQ.</p>
+              <h3>TRINETRA <span class="pj-prov">Real OOD Stations</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> What does a physics-constrained dispersion PINN trade in raw MAE to enforce physical monotonicity and calibrated conformal uncertainty intervals?</p>
+              <p class="pj-line">4.68M real CPCB station hours (83 stations, 15.4% missing), FIRMS fire lags, ERA5 boundary layer &amp; INSAT-3DR. Matched HistGBR beats PINN on MAE (29.99 vs 31.37); PINN adds 0% wind-dilution violations &amp; 90% conformal UQ.</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/trinetra/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Integrates PRAVAAH &middot; 5 regimes</span></div>
             </div>
@@ -347,8 +352,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/radar-hsi/" aria-label="Open RADAR-HSI case study"><img src="images/domains/tile-defence-maritime.jpg" alt="RADAR-HSI result preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>RADAR-HSI</h3>
-              <p class="pj-line">Modelled on iDEX DISC 14 PS 82: EOS-04 SAR + LISS-4 cue, 5-swath xView3-SAR (8,389&nbsp;km&sup2;, n=293), 4-state AIS &amp; GFW triage, C++17 CFAR (89.7&times;), &lt;5&nbsp;KB CoT packets &amp; DISMISS_FA SQLite WAL dashboard.</p>
+              <h3>RADAR-HSI <span class="pj-prov">External SAR GT</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> How reliably can wide-area dual-pol SAR separate real vessels from coastal clutter under limited Automatic Identification System (AIS) evidence?</p>
+              <p class="pj-line">5-swath xView3-SAR benchmark (8,389&nbsp;km&sup2;, n=293, F1=0.549, 0.92 FA/100&nbsp;km&sup2;) with block-local Constant False Alarm Rate (CFAR) detection, 4-state AIS &amp; GFW triage, LISS-4 cueing, and &lt;5&nbsp;KB prototype tasking packets.</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/radar-hsi/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Civil twin: VISTAR &rarr;</button></div>
             </div>
@@ -359,8 +365,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/varna/" aria-label="Open VARNA case study"><img src="images/projects/covers/cover-varna.jpg" alt="VARNA AVIRIS-NG result preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>VARNA</h3>
-              <p class="pj-line">Real targets on 14 US ABU/HYDICE scenes; synthetic targets on Indian AVIRIS-NG terrain&mdash;8&times; band cut lifts CEM (0.881&rarr;0.912) and DualHead resists noise (0.940 vs RX 0.857).</p>
+              <h3>VARNA <span class="pj-prov pj-prov--mix">Real US + Synth. IN</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> How much hyperspectral band compression and shadow attenuation can target detectors tolerate before covariance conditioning or recall collapses?</p>
+              <p class="pj-line">Real targets on 14 US ABU/HYDICE scenes; synthetic targets on Indian AVIRIS-NG terrain&mdash;8&times; band cut lifts CEM (0.881&rarr;0.912) and DualHead resists shadow/noise (0.940 vs RX 0.857).</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/varna/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Defence-only &middot; AVIRIS-NG</span></div>
             </div>
@@ -371,8 +378,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/netra/" aria-label="Open NETRA case study"><img src="images/projects/covers/cover-netra.jpg" alt="NETRA ISRO CartoDEM 30 m terrain siting preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>NETRA</h3>
-              <p class="pj-line">Siting radar &amp; LWIR EO-IR sensors across 4 real ISRO CartoDEM 30&nbsp;m regimes (Ladakh, Arunachal, coastal Vizag +1.66&nbsp;pp, desert Jaisalmer +1.00&nbsp;pp vs greedy) with INSAT-3DR weather &amp; ESA WorldCover default.</p>
+              <h3>NETRA <span class="pj-prov pj-prov--proxy">Real DEM · Sim. Coverage</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> Do metaheuristic optimizers beat plain greedy placement for terrain-aware radar and EO-IR sensor siting across contrasting geographic regimes?</p>
+              <p class="pj-line">4 real ISRO CartoDEM 30&nbsp;m regimes (Ladakh, Arunachal, coastal Vizag, desert Jaisalmer) with INSAT-3DR weather &amp; ESA WorldCover. Honestly reports plain greedy matches 1-swap/SA on alpine terrain (+0.00&nbsp;pp).</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/netra/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">iDEX DISC-X PS 59 &middot; DSA</span></div>
             </div>
@@ -383,8 +391,9 @@
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/disha/" aria-label="Open DISHA case study"><img src="images/projects/covers/cover-disha.jpg" alt="DISHA gpsjam.org and NavIC spoofing-resistant PNT preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
-              <h3>DISHA</h3>
-              <p class="pj-line">Spoofing-resistant PNT &amp; CartoDEM TERCOM: real comma2k19 raw 10-Hz u-blox GNSS + 104-Hz IMU EKF replay (1.71&nbsp;m RMSE, 0.000 clean FPR, ramp blind spot) + IISC/IITK RINEX &amp; NavIC canyon resilience.</p>
+              <h3>DISHA <span class="pj-prov pj-prov--mix">Real GNSS + Sim. Flight</span></h3>
+              <p class="pj-rq"><strong>Research Q:</strong> Where do Positioning, Navigation &amp; Timing (PNT) integrity monitors succeed on abrupt jumps yet fail silently on slow spoofing ramps?</p>
+              <p class="pj-line">Real comma2k19 raw 10-Hz u-blox GNSS + 104-Hz IMU replay (1.71&nbsp;m RMSE, 0.000 clean FPR, ramp blind spot), real IISC/IITK RINEX sky geometry, and NavIC canyon resilience. <em>(3D spoofing flights simulated.)</em></p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/disha/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">ADB-2025 PDS 36 &amp; 38</span></div>
             </div>
