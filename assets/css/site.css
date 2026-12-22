@@ -1976,11 +1976,34 @@ html[data-theme="dark"] .project-thumb img {
   }
 }
 
-/* Clean deep-space backdrop powered by live 3D radial starfield (#hb-starfield) */
+/* Ambient golden glow backdrop (replaces 3D starfield) */
 body.has-left-rail {
   position: relative;
   background: var(--bg);
   overflow-x: clip;
+}
+
+body.has-left-rail::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(58% 48% at 72% 38%, rgba(229, 168, 85, 0.16) 0%, rgba(208, 143, 57, 0.07) 42%, rgba(9, 9, 11, 0) 74%),
+    radial-gradient(48% 44% at 18% 72%, rgba(208, 143, 57, 0.11) 0%, rgba(168, 108, 36, 0.04) 46%, rgba(9, 9, 11, 0) 76%),
+    radial-gradient(38% 30% at 50% 6%, rgba(247, 216, 156, 0.08) 0%, rgba(9, 9, 11, 0) 70%);
+  filter: blur(18px);
+  animation: hbGoldenGlow 14s ease-in-out infinite alternate;
+}
+
+@keyframes hbGoldenGlow {
+  0% { opacity: 0.85; transform: scale(1) translate3d(0, 0, 0); }
+  100% { opacity: 1; transform: scale(1.04) translate3d(-1.2%, 1.2%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.has-left-rail::before { animation: none; }
 }
 
 body.has-left-rail main,

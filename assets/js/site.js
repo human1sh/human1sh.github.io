@@ -770,8 +770,9 @@
   });
 })();
 
-/* Subtle 3D radial starfield fly-through background (inspired by Leiden/Schouws) */
+/* Starfield removed in favor of CSS ambient golden glow (body.has-left-rail::before). */
 (function () {
+  return;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = document.createElement("canvas");
   canvas.id = "hb-starfield";
