@@ -44,17 +44,19 @@ html {
   box-sizing: border-box !important;
 }
 
-/* Center left-hand SVG animation optically (raised slightly upward) inside .stage */
+/* Center left-hand SVG animation cleanly between #pipe-strip and #ro with zero overlap/overflow */
 .stage {
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  align-items: center !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
 }
 .stage #pipe-strip {
-  width: 100%;
-  box-sizing: border-box;
-  flex-shrink: 0;
+  width: auto !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
   position: relative;
   z-index: 2;
 }
@@ -62,25 +64,28 @@ html {
 .stage #svg {
   flex: 1 1 0 !important;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   min-height: 0 !important;
   max-width: 100% !important;
   max-height: 100% !important;
-  margin: auto !important;
+  margin: 0 auto !important;
   display: block !important;
   align-self: center !important;
-  transform: translateY(-3%);
+  transform: none !important;
 }
 .stage #ro {
-  width: 100%;
-  box-sizing: border-box;
-  flex-shrink: 0;
+  width: auto !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
   position: relative;
   z-index: 2;
 }
 
 .deck-nav {
   position: relative;
+  padding-top: 8px !important;
+  padding-bottom: 6px !important;
 }
 
 .deck-nav button {
@@ -94,7 +99,8 @@ html {
 .deck-key-hint {
   display: block;
   text-align: center;
-  margin-top: 5px;
+  margin: 0 !important;
+  padding: 2px 8px 8px !important;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   font-size: 0.64rem;
   letter-spacing: 0.06em;
