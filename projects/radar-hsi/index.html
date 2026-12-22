@@ -425,141 +425,129 @@ const PROJECT = {
     [99.04, 2, '%', 'LISS-4 area savings', '5.8 m tip-and-cue · cloud-safe ↗', '#sent-7']
   ],
   chapters: [
-    { m: 'question', stage: 'Sensors', stagetech: 'EOS-04 + OCM-3',
-      h: 'The maritime blind spot',
-      plain: 'Monsoon clouds cover Indian waters for months, hiding ships and oil spills from optical cameras. Meanwhile, dark vessels turn off AIS transponders or broadcast fake GPS positions.',
-      tech: 'Fuses ISRO EOS-04 Dual-Pol C-Band SAR (MRS L2B, HH/HV, 20 m UTM) with 10-band EOS-06 OCM-3 spectroscopy (412–710 nm, 360 m) across 3,255.41 km² Mumbai (WNC) and 2,473.84 km² Andaman–Malacca (ANC).',
+    { m: 'question', stage: 'Sensors', stagetech: 'EOS-04 + LISS-4',
+      h: 'All-weather Space → Air → Sea sensing',
+      plain: 'Monsoon clouds hide dark ships from cameras for months. RADAR-HSI uses cloud-piercing radar first, then tasks sharp optical cameras only onto top suspects—gracefully degrading to CLOUD_BLOCKED when overcast.',
+      tech: 'Core sovereign SAR: ISRO EOS-04 Dual-Pol C-Band (MRS L2B, HH/HV, 20 m UTM) paired with ResourceSat-2A LISS-4 (5.8 m) clear-sky tip-and-cue, real GFW v3 Indian AIS anomalies, and INSAT-3DR / INCOIS environment gating.',
       points: [
-        ['100% Sovereign', 'EOS-04 SAR + EOS-06 OCM-3 + ResourceSat-2A LISS-4 (5.8 m) via ISRO Bhoonidhi STAC.'],
-        ['Leak-free split', '5×5 spatial macro-blocks (60% train / 20% val / 20% test) with patch guard-band isolation.']
+        ['Lean sovereign core', 'EOS-04 SAR + LISS-4 optical cue via ISRO Bhoonidhi STAC. Legacy EOS-06 OCM-3 (360 m) removed.'],
+        ['Zero synthetic data', 'All synthetic generators, target injections, and SSDD clutter benchmarks are deleted from the repo.']
       ],
-      jargon: ['Why SAR + HSI together', 'C-band SAR penetrates clouds day and night to spot metal hulls and sea-surface dampening, while 10-band OCM-3 separates real oil slicks from harmless algal blooms.'],
-      team: 'Models the sensor physics first instead of relying on single-modality optical imagery.' },
-    { m: 'cfar', stage: 'CFAR + CNN', stagetech: 'xView3-SAR Blind',
-      h: 'Finding ships in sea clutter & fixed rigs',
-      plain: 'Ocean waves and offshore oil rigs create bright radar echoes that fool simple brightness thresholds. Combining CFAR with a dual-pol neural verifier keeps every real ship while separating rigs and clutter.',
-      tech: '3-way blind xView3-SAR split — trained on b1844cde847a3942v (1,220 real chips, zero synthetic labels), epoch 14 selected on 590dd08f71056cacv (0.8139 ship-vs-rig, 0.9993 hybrid vs ocean, 80.48% real dark-vessel recall), and tested 100% blind on 2899cfb18883251bt (124 AIS ships, 30 rigs, 400 ocean bg): frozen DualPolVesselCNN alone beats CA-CFAR on ship-vs-rig (0.7051 vs 0.2062, +0.499; hybrid 0.6242). On ship-vs-open-water, Hybrid 50/50 hits 1.0000 AUC / 1.0000 F1. On SSDD (232 images, 546 boxes), CNN hits 0.9819 AUC (0.8767 hard-neg bright clutter) vs CA-CFAR 0.6563 (0.3173 hard-neg).',
+      jargon: ['Why radar first?', 'C-band SAR penetrates clouds day and night to detect steel hulls; optical LISS-4 is cued only when sky and budget allow.'],
+      team: 'Focuses tightly on the operational Space → Air → Sea interdiction picture with zero scope bloat.' },
+    { m: 'cfar', stage: 'Swath FA Cut', stagetech: '60.1× / 75.2× ↓',
+      h: 'Cutting radar false alarms on unbiased swaths',
+      plain: 'Ocean waves and harbor clutter create bright echoes that drown operators. Our proposal-retrained CNN keeps nearly every real vessel CFAR proposes while wiping out over 98% of false alarms.',
+      tech: 'Unbiased contiguous 8×8 swath (1,677.72 km², zero GT-centered tiles, xView3-SAR val 590dd08f71056cacv, n=132 GT): DualPolVesselCNN cuts false alarms 107.59 → 1.79 FA/100 km² (60.1× ↓, P=0.610 [0.499, 0.712], R=0.356, F1=0.450) at thr=0.60, and 1.43 FA/100 km² (75.2× ↓, P=0.662, F1=0.463) at thr=0.75.',
       points: [
-        ['Blind ship vs rig 0.7051', 'Frozen DualPolVesselCNN alone scored 0.7051 AUC on 30 real rigs (+0.499 vs CFAR); Hybrid 50/50 hit 1.0000 F1 on the easier ship-vs-open-water split.'],
-        ['Real rig & clutter lift', 'Beats CA-CFAR by +0.499 AUC on xView3-SAR ship-vs-rig and +0.559 AUC on SSDD hard-negative bright clutter.']
+        ['CNN retains 92.2%', 'Keeps 47/51 vessels proposed by Stage-1 CFAR while rejecting 98.7% of raw CFAR false alarms (1,805 → 24).'],
+        ['Hard ship-vs-rig task', 'Chip-level blind test (n=30 rigs): DualPolVesselCNN scores 0.7051 AUC vs CA-CFAR 0.2062 (+0.499).']
       ],
-      jargon: ['Why dual-pol beats CFAR', 'Bright offshore rigs and harbor walls trigger pure brightness detectors (CA-CFAR). DualPolVesselCNN uses HH+HV structure and shape context to separate hulls from static metal.'],
-      team: 'Eliminates circular rule-labels with a strict 3-scene blind xView3-SAR split plus independent SSDD audit.' },
-    { m: 'ais', stage: 'AIS + GFW', stagetech: 'Live 3 Theatres',
-      h: 'Catching dark vessels & AIS spoofing',
-      plain: 'Moving ships appear shifted sideways in radar images, causing naive ship-to-AIS matching to miss real vessels and cry wolf. Compensating for motion and fusing live Global Fishing Watch events catches dark ships and spoofing.',
-      tech: 'Live Global Fishing Watch ingestion across Bay of Bengal, Arabian Sea, and Andaman/Malacca (180 days: 2026-06-24 → 2026-12-21, 0 API errors) captured 106,048 port visits, 147,631 loitering, 410 STS encounters, and 12 AIS gaps — ingesting 1,416 sampled rows (1,009 unique vessels) into SQLite WAL in 6.05 ms (0.207 ms top-25 VOI query). Note: controlled 99-hull Doppler/spoof sim separately verifies Joseph-form Kalman (0 PSD failures) and Hungarian matching.',
+      jargon: ['Why unbiased swaths matter', 'Tile-sampled tests inflate precision. Contiguous 8×8 grids placed strictly by valid-pixel fraction reveal true operational false-alarm rates.'],
+      team: 'Evaluates wide-area false-alarm suppression honestly with 95% Wilson confidence intervals.' },
+    { m: 'ais', stage: 'AIS + GFW v3', stagetech: 'Live 3 Theatres',
+      h: 'Real Indian AIS behavioral triage',
+      plain: 'To catch sneaky behavior beyond coastal radar, RADAR-HSI ingests real Global Fishing Watch vessel events across Indian waters—ranking dark AIS gaps, at-sea meetings, and offshore loitering by urgency.',
+      tech: 'Live Global Fishing Watch v3 across Arabian Sea, Bay of Bengal, and Andaman–Malacca (180 days: 0 API errors) retrieved 254,101 events: 106,048 port visits, 147,631 loitering, 410 STS encounters, and 12 AIS gaps. SQLite WAL ingests 1,416 sampled rows in 6.05 ms (0.207 ms top-25 VOI query).',
       points: [
-        ['Live Indian theatres', 'Bay of Bengal (17.1k port / 17.1k loiter / 5 gaps), Arabian Sea (84.1k / 126.2k / 406 STS / 4 gaps), Andaman (4.8k / 4.4k / 3 gaps).'],
-        ['VOI evidence store', 'SQLite WAL ranks top-25 high-risk anomalies in 0.207 ms; aisstream.io flagged deprecated (sunset 2026-12-31).']
+        ['Live Indian theatres', 'Arabian Sea (84.1k port / 126.2k loiter / 406 STS / 4 gaps), Bay of Bengal (17.1k / 17.1k / 5 gaps), Andaman (4.8k / 4.4k / 3 gaps).'],
+        ['Provenance honesty', 'GFW validates behavioral AIS triage & VOI ranking — never substituted for pixel-level SAR hull labels.']
       ],
-      jargon: ['Azimuth Doppler shift', 'A ship moving radially toward or away from the SAR satellite shifts its apparent azimuth position; inverting this velocity offset aligns radar hulls with AIS tracks.'],
-      team: 'Validates anomaly ranking on real 180-day GFW traffic while clearly separating controlled kinematic simulations.' },
-    { m: 'unmix', stage: 'Spectral', stagetech: 'VCA+FCLS vs AE',
-      h: 'Unmixing coastal water chemistry',
-      plain: 'Each 360 m ocean-color pixel blends chlorophyll, suspended sediment, and open water. Physics-constrained unmixing separates those ingredients and validates against official ISRO ocean products.',
-      tech: 'On held-out Mumbai blocks, VCA+FCLS achieved 0.00016 recon RMSE, 0.1064 rad SAD, and r = 0.777 (R² = 0.604) against official ISRO L2C-CHL. Zero-shot on Andaman, PhysicsUnmixingAE reached SAD = 0.0526 rad and r = 0.831 (ρ = 0.915).',
+      jargon: ['Proxy → sovereign feed', 'Public GFW snapshots validate ranking today; authorized DGLL / IFC-IOR AIS feeds plug straight in during shadow trials.'],
+      team: 'Pairs live 180-day maritime traffic with clear provenance separation.' },
+    { m: 'unmix', stage: 'Miss Audit', stagetech: 'Land-MAD Root Cause',
+      h: 'Diagnosing every missed ship honestly',
+      plain: 'Instead of hiding 36% recall, we broke down every miss on the 8×8 validation swath—and discovered land pixels inside harbor tiles were blinding tile-wide radar noise estimates on big ships.',
+      tech: 'Stage-1 CFAR recall hits 85.7% (18/21) on HIGH-confidence vessels and 100% (11/11) on 50–100 m hulls, vs 18.8% (12/64) on LOW-confidence labels (52/81 misses). Inspecting all 18 ≥100 m hulls ruled out the 12 px match radius (identical hits with max(12, 0.75·L/10)): 14 missed ships sat inside coastal tiles where land inflated tile-wide median/MAD (e.g. pkVH=+11.2 dB → z=3.28 vs open-ocean 4/4 hits at z=21.4–28.8).',
       points: [
-        ['Local destriping', 'Spatially adaptive W=31 destriping + convex-hull continuum removal cleans OCM-3 detector stripes.'],
-        ['ISRO ground truth', 'Directly validated against official NRSC L2C-CHL and L2C-TSM geophysical products.']
+        ['Weak size caveat', '89/132 GT vessels lack vessel_length_m, so treat the size breakdown as indicative rather than conclusive.'],
+        ['Blind swath caveat', 'The centered 8×8 blind swath only captured n=4 of 124 full-scene blind vessels — full-scene blind eval is next.']
       ],
-      jargon: ['ANC + ASC constraints', 'Abundance Non-negativity and Sum-to-One constraints force unmixed water fractions to behave like physical concentrations rather than arbitrary latent weights.'],
-      team: 'Benchmarks classical simplex unmixing (VCA+FCLS) honestly against neural autoencoders.' },
-    { m: 'slick', stage: 'Slick Gate', stagetech: 'Bragg + OCM-3',
-      h: 'Separating oil slicks from calm water',
-      plain: 'Oil slicks look dark on radar because they flatten tiny sea ripples—but calm winds and harmless algae look dark too. A dual-sensor physics gate rejects false lookalikes before raising an alert.',
-      tech: 'OCM-3 spectral anomaly ROC-AUC reaches 0.8731 (ACE), 0.8162 (RX), and 0.7584 (AE) on Mumbai (2 verified alerts). Zero-shot on Andaman (42 SAR dark spots), the Bragg wind-calm gate rejected 31 calm-sea lookalikes, retaining 11 verified slick alerts.',
+      jargon: ['Local sliding CFAR fix', 'Replacing tile-wide median/MAD with a land-masked sliding CFAR ring prevents harbor land pixels from masking 180 m vessels.'],
+      team: 'Turns a puzzling recall number into an exact, verifiable root-cause diagnosis.' },
+    { m: 'slick', stage: '< 5 KB Packet', stagetech: '995.7 B Mean + CoT',
+      h: 'Tiny target packets for slow satcom links',
+      plain: 'Far offshore, ships and aircraft share narrow-band satellite links where huge files fail. Every contact is packed into a ~1 KB message with a growing drift oval, confidence bounds, and Cursor-on-Target XML.',
+      tech: 'Schema v1.0 strictly enforces < 5,120 bytes (demo packets: 937–1,051 B, mean 995.7 B — 5.1× below limit). Includes isotropic or heading-constrained time-decayed drift_ellipse, widens p_vessel_ci95 when optical_liss4="CLOUD_BLOCKED", attaches approximate public corridor flags, and exports CoT XML.',
       points: [
-        ['73.8% false-alert cut', 'Bragg σ⁰_HH wind-calm gate eliminates 31 of 42 lookalikes on Andaman with zero retraining.'],
-        ['GeoJSON alerts', 'Exports georeferenced pollution polygons for coastal patrol and pollution-control desks.']
+        ['Graceful degradation', 'Missing optical or AIS never crashes the pipeline — uncertainty widens explicitly with an evidence string.'],
+        ['Interoperability ready', 'One-click toggle between compact JSON and Cursor-on-Target (CoT) XML inside the live packet inspector.']
       ],
-      jargon: ['Bragg dampening gate', 'C-band radar scatters off centimeter-scale capillary waves. When background wind drops too low, the whole sea turns dark; checking surrounding σ⁰_HH prevents false oil alarms.'],
-      team: 'Combines radar scattering physics with hyperspectral anomaly detection to cut operator fatigue.' },
-    { m: 'band', stage: 'Band Pruning', stagetech: '10 → 6 Bands',
-      h: 'Cutting satellite downlink by 40%',
-      plain: 'Satellites have tight downlink budgets. By learning which ocean-color wavelengths matter most, RADAR-HSI drops 4 of 10 bands without losing accuracy—while beating uniform band spacing by 33 points.',
-      tech: 'MaritimeSpectralTransformer hits 91.50% (all 10 bands), 91.60% (Top-8), and 91.56% (Top-6 learned: 412, 443, 490, 510, 555, 620 nm) vs 58.58% for uniform 6-band spacing. Zero-shot Andaman regime accuracy drops to 33.22% / 14.05%.',
+      jargon: ['Drift ellipse', 'Without heading, the search bound grows as a circle of radius Δt × speed; with a track prior, it narrows along heading.'],
+      team: 'Engineers directly for the real bandwidth bottleneck beyond coastal radar.' },
+    { m: 'band', stage: 'Routing Plan', stagetech: 'Space → Air → Sea',
+      h: 'Planning scout routes & sea handoffs',
+      plain: 'Given limited aircraft fuel and patrol-ship speed, our router visits high-value contacts first instead of zig-zagging blindly—then hands confirmed targets to the closest surface patrol ship.',
+      tech: 'Uses ONLY unclassified generic envelopes (configs/generic_assets.yaml): greedy + 2-opt MPA routing within 7.25 h usable endurance visits 11 Indian-Ocean demo contacts in 5.26 h (E[targets]=8.37 vs uniform lawnmower 1.298, 6.9% coverage). Sea handoff assigns OPV-WEST-1 (ETA 2.6 h, 86.63 km) on RH-SIM-001 (explicitly simulated).',
       points: [
-        ['40% bandwidth cut', 'Learned Top-6 retains 91.56% accuracy (κ = 0.8300) while discarding 4 redundant bands.'],
-        ['Honest OOD audit', 'Reports the Mumbai → Andaman domain shift openly instead of hiding cross-biome failure.']
+        ['Planning calculation only', 'Assumes calibrated priors on 28 demo contacts (1 simulated) — NOT a headline field gain.'],
+        ['Zero classified specs', 'Generic MPA_LONG_RANGE, MPA_COASTAL, OPV_SURFACE, and FAST_INTERCEPTOR class envelopes only.']
       ],
-      jargon: ['Differentiable band gate', 'Gumbel/sigmoid band weights learn end-to-end which wavelengths carry coastal water-mass signal, guiding onboard payload compression.'],
-      team: 'Tests both compression efficiency and out-of-distribution generalization limits.' },
-    { m: 'cpp', stage: 'C++17 + ONNX', stagetech: '89.71× Speedup',
-      h: 'Compiled C++17 & INT8 edge core',
-      plain: 'Python loops take nearly a minute to scan a full radar scene. Rewriting the detector and matcher in C++17 with ONNX Runtime cuts scan time under a second with identical mathematical outputs.',
-      tech: 'Compiled C++17 integral-image CFAR runs in 604.5 ms vs 54,233 ms Python on Mumbai (89.71× speedup, 100.0% interior parity, 1e-6 max z-diff) and 768.0 ms on Andaman (85.10×). C++ Hungarian runs in 0.189 ms (0.0 cost diff); ONNX INT8 hits 2,764 FPS (0.36 ms, 139.1 KB, 0.00063 ΔF1).',
+      jargon: ['Endurance constraint', 'Every candidate waypoint checks fuel-to-target plus loiter plus safe return-to-base reserve before entering the route.'],
+      team: 'Frames interdiction as constrained resource allocation instead of another detector.' },
+    { m: 'cpp', stage: 'C++17 + Store', stagetech: '89.71× Speedup',
+      h: 'Compiled C++17 & SQLite WAL core',
+      plain: 'Python loops take nearly a minute to scan a radar scene. Our compiled C++17 engine runs identical math under a second, while SQLite WAL remembers 350k tracks and every human click instantaneously.',
+      tech: 'C++17 integral-image CFAR runs in 604.5 ms vs 54,233 ms Python (89.71× speedup, 100.0% interior parity, 1e-6 max z-diff); exact Hungarian in 0.189 ms (0.0 cost diff); DualPolVesselCNN ONNX parity 3.7e-9. SQLite WAL ingests 350k tracks in 2.002 s (0.52 ms VOI query) and exports DISMISS_FA verdicts for retraining.',
       points: [
-        ['Exact numerical parity', '100.0% interior trigger match and 0.0 Hungarian cost diff verified via C++17 ctest (ort_enabled=true).'],
-        ['Tiny edge footprint', 'INT8 Transformer (139.1 KB) + DualPolVesselCNN (54.7 KB) run on standard CPU.']
+        ['Deterministic parity', 'Verified by C++17 ctest and 26 passing pytest checks with zero synthetic code remaining.'],
+        ['Gated retraining loop', 'Collect verdicts daily → train Challenger offline in batches → promote only past locked benchmarks.']
       ],
-      jargon: ['Integral-image CFAR', 'Prefix-sum tables compute annular background mean and variance in O(1) per pixel regardless of guard/background window radius.'],
-      team: 'Bridges research Python directly into deterministic, production C++17 and ONNX Runtime.' },
+      jargon: ['Integral-image CFAR', 'Prefix-sum tables compute annular background mean and variance in O(1) per pixel regardless of window radius.'],
+      team: 'Pairs research rigor with fast, deterministic, edge-ready C++17 and SQLite WAL.' },
     { m: 'ports', snap: 1, stage: 'Tip-and-Cue', stagetech: 'Any Indian Port',
       h: 'Any-port ISR & LISS-4 tip-and-cue',
-      plain: 'Instead of two static test scenes, the engine covers 8 curated civil and naval ports across West, East, and Island coasts—plus any coastal city via CLI—and tasks sharp 5.8 m LISS-4 cutouts only on top radar threats.',
-      tech: 'Dynamic port resolver (configs/ports.yaml + Nominatim --city seaward projection) verified 20/20 Online="Y" dual_sensor granules on Karwar, Kochi, Visakhapatnam, and Chennai. On Mumbai, SAR cues 5 ResourceSat-2A LISS-4 (5.8 m) priority chips—saving 99.04% optical area (99.81% top-1).',
+      plain: 'The engine covers 8 curated Indian civil and naval ports across West, East, and Island coasts—plus any coastal city via CLI—tasking sharp 5.8 m LISS-4 cutouts only on top radar suspects.',
+      tech: 'Dynamic port resolver (configs/ports.yaml) verified 20/20 Online="Y" dual-sensor granules on Karwar, Kochi, Visakhapatnam, and Chennai. On Mumbai, SAR cues 5 ResourceSat-2A LISS-4 (5.8 m) priority chips—saving 99.04% optical area (99.81% top-1).',
       points: [
-        ['Sovereign tip-and-cue', 'Wide-swath 20 m SAR cues narrow-swath 5.8 m optical LISS-4, cutting tasking area by 99.04%.'],
-        ['Tactical outputs', 'Generates standalone Leaflet dark-mode tactical_map.html, GeoJSONs, and MARITIME_BRIEF.md per port.']
+        ['Air-gapped map mode', 'Dashboard includes an offline India vector GeoJSON toggle requiring zero external map tiles or internet.'],
+        ['Tactical outputs', 'Generates standalone Leaflet maps, GeoJSONs, and MARITIME_BRIEF.md per port.']
       ],
-      jargon: ['Tip-and-cue tasking', 'Wide-area radar detects anomalies through clouds first, then cues high-resolution optical satellites only onto top-priority coordinates.'],
-      team: 'Turns a static 2-AOI benchmark into an operational, multi-port sovereign ISR engine.' },
-    { m: 'zeroshot', x: 1, stage: 'OOD Audit', stagetech: 'ECE & Biome Shift',
-      h: 'Interactive audit: calibration & biome shift',
-      plain: 'Explore how coastal turbidity changes model confidence when transferring from turbid Mumbai shelf waters to clear Andaman waters—paired with post-hoc temperature scaling that cuts calibration error from 13.95% to 3.06%.',
-      tech: 'TemperatureScaler (T=3.62) reduces ECE from 13.95% to 3.06%; BiomeAdaptiveNormalizer aligns target per-band median/IQR reflectance without labels. Grounded in Mumbai (91.50% / 85.34%) vs Andaman (33.22% / 14.05%) and Bragg rejection (31/42).',
+      jargon: ['Tip-and-cue tasking', 'Wide-area radar detects anomalies through clouds first, then cues high-resolution optical satellites only onto top coordinates.'],
+      team: 'Runs completely offline on a single laptop for air-gapped defence demonstrations.' },
+    { m: 'zeroshot', x: 1, stage: 'EOS-04 Audit', stagetech: 'n=120 Human Chips',
+      h: 'Human-labelled Indian EOS-04 transfer audit',
+      plain: 'We tested our Sentinel-1 models zero-shot on 120 real Indian EOS-04 radar chips labelled by the author. Plain brightness still leads on this peak-selected set, showing why Indian fine-tuning is Milestone 1.',
+      tech: 'Mumbai EOS-04 (HH/HV, 20 m, n=120: 47 pos, 73 neg; single annotator second pass on 60 bright HH peaks + 60 background): peak_hh_db hits 0.9244 AUC (brightness selection favors it), zero-shot xview3_old_cnn hits 0.8330 AUC (46/47 = 97.9% recall, F1=0.829), and hard-neg xview3_proposals_cnn drops to 0.7820 AUC / 19.2% recall.',
       points: [
-        ['Root cause found', 'NRSC L2C-TSM reports 2.18 mg/L open-ocean baseline on Andaman vs masked NaNs on Mumbai.'],
-        ['Calibrated confidence', 'Post-hoc temperature scaling (T=3.62) aligns predicted probabilities with empirical accuracy.']
+        ['Explicit bias note', '60 bright HH peaks + 60 random background chips inherently favor the plain HH dB brightness baseline.'],
+        ['Why iDEX funds Phase 1', 'Quantifies the exact Sentinel-1 VV/VH 10 m → EOS-04 HH/HV 20 m gap for gated fine-tuning.']
       ],
-      jargon: ['Why honest failure audits matter', 'In defence ISR, knowing when a classifier leaves its calibrated regime is as critical as its in-domain AUC.'],
-      team: 'Diagnoses exact physical product differences behind OOD accuracy drops.' }
+      jargon: ['Zero-shot transfer', 'Testing a model directly on a different satellite polarization and resolution without seeing a single training pixel from it.'],
+      team: 'Measures cross-sensor limits transparently rather than claiming foreign benchmarks equal Indian readiness.' }
   ],
   charts: [
-    { t: '1. xView3-SAR Blind Test: Ocean vs Rig AUC', k: 'bar', rows: [
-      ['CFAR · vs Ocean (124/400)', 0.9998, '#7dd3fc', '0.9998'],
-      ['Hybrid · vs Ocean (F1 1.00)', 1.0000, '#4ade80', '1.0000'],
-      ['CFAR · Ship vs Rig (30)', 0.2062, '#f87171', '0.2062'],
-      ['CNN (ep14) · Ship vs Rig', 0.7051, '#d4953a', '0.7051']
-    ], n: 'Untouched 3rd test scene 2899cfb18883251bt (0 retraining, 0/400 ocean FPs).' },
-    { t: '2. xView3-SAR Val: Rig AUC & Dark Recall', k: 'bar', rows: [
-      ['CFAR · Ship vs Rig AUC', 0.3807, '#f87171', '0.3807'],
-      ['CNN · Ship vs Rig AUC', 0.8139, '#d4953a', '0.8139'],
-      ['Hybrid · Dark Recall (251)', 0.8048, '#4ade80', '80.48%'],
-      ['Hybrid · Ocean ROC-AUC', 0.9993, '#7dd3fc', '0.9993']
-    ], n: 'Held-out scene 590dd08f71056cacv · trained on b1844cde847a3942v (1,220 real chips).' },
-    { t: '3. SSDD Independent & Hard-Neg Clutter AUC', k: 'bar', rows: [
-      ['CFAR · Random BG', 0.6563, '#fbbf24', '0.6563'],
-      ['CNN · Random BG', 0.9819, '#4ade80', '0.9819'],
-      ['CFAR · Hard-Neg Clutter', 0.3173, '#f87171', '0.3173'],
-      ['CNN · Hard-Neg Clutter', 0.8767, '#d4953a', '0.8767']
-    ], n: '232 test images, 546 human boxes · bright harbor/land hard negatives (0.472 vs 0.247).' },
-    { t: '4. Live GFW Indian Theatres (180d)', k: 'stack', total: 254101, rows: [
+    { t: '1. Unbiased 8×8 Swath FA / 100 km² (VAL, n=132)', k: 'bar', rows: [
+      ['Raw CFAR (z=5.5)', 107.59, '#f87171', '107.59'],
+      ['OLD CNN (GT chips)', 16.63, '#fbbf24', '16.63'],
+      ['NEW CNN (thr=0.60)', 1.79, '#38bdf8', '1.79 (60.1× ↓)'],
+      ['NEW CNN (thr=0.75)', 1.43, '#4ade80', '1.43 (75.2× ↓)']
+    ], n: 'Contiguous 1,677.72 km² swath, zero GT-centered tiles. CNN keeps 47/51 (92.2%) of CFAR proposals.' },
+    { t: '2. Stage-1 CFAR Recall by Label Confidence', k: 'bar', rows: [
+      ['HIGH (18/21)', 0.857, '#4ade80', '85.7%'],
+      ['MEDIUM (21/47)', 0.447, '#fbbf24', '44.7%'],
+      ['LOW (12/64)', 0.188, '#f87171', '18.8%']
+    ], n: '52 of 81 misses are LOW-confidence labels (48.5% of the GT set).' },
+    { t: '3. Blind Ship vs Fixed Rig AUC (n=30 Rigs)', k: 'bar', rows: [
+      ['CA-CFAR (brightness)', 0.2062, '#f87171', '0.2062'],
+      ['DualPolVesselCNN (ep14)', 0.7051, '#4ade80', '0.7051']
+    ], n: 'Hard chip task on untouched blind scene 2899cfb18883251bt (+0.499 AUC vs CFAR).' },
+    { t: '4. Live GFW v3 Indian Theatres (180 d)', k: 'stack', total: 254101, rows: [
       ['Loitering (147,631)', 147631, '#d4953a'],
       ['Port visits (106,048)', 106048, '#7dd3fc'],
       ['STS + AIS gaps (422)', 422, '#f87171']
-    ], n: 'Arabian Sea, Bay of Bengal & Andaman · 6.05 ms ingest, 0.207 ms top-25 VOI query.' },
+    ], n: 'Arabian Sea, Bay of Bengal & Andaman · validates behavioral triage, not pixel SAR labels.' },
     { t: '5. C++17 Integral-Image CFAR Speedup', k: 'bar', rows: [
       ['Python CFAR (5040×5328)', 54233, '#f87171', '54,233 ms'],
       ['C++17 CFAR (89.71× faster)', 604.5, '#4ade80', '604.5 ms']
     ], n: '100.0% interior trigger parity · max z-diff 1e-6 · 0.0 Hungarian cost diff.' },
-    { t: '6. Downlink Band Compression (10 → 6 Bands)', k: 'waterfall', base: 58.58, bl: 'Top-6 Uniform (58.58%)', rows: [
-      ['All 10', 91.50, '#7dd3fc'],
-      ['Top-8', 91.60, '#4ade80'],
-      ['Top-6 L', 91.56, '#d4953a'],
-      ['Top-6 U', 58.58, '#fbbf24'],
-      ['Top-4 L', 43.45, '#f87171']
-    ], n: 'Learned Top-6 (412–620 nm) cuts downlink 40% while beating uniform by +33 pts.' },
-    { t: '7. ONNX Runtime CPU Edge Throughput', k: 'bar', rows: [
-      ['PyTorch FP32 (Transformer)', 924, '#b2b0ba', '924 FPS'],
-      ['ONNX FP32 (0.53 ms)', 1871, '#7dd3fc', '1,871 FPS'],
-      ['ONNX INT8 (0.36 ms)', 2764, '#d4953a', '2,764 FPS']
-    ], n: '139.1 KB INT8 model · 0.00063 |ΔF1| guardrail pass (DualPolCNN FP32: 7,886 FPS).' },
-    { t: '8. Andaman Zero-Shot Bragg Slick Gate (42 spots)', k: 'stack', total: 42, rows: [
-      ['Calm-sea lookalikes rejected', 31, '#7dd3fc'],
-      ['Verified slick alerts', 11, '#d4953a']
-    ], n: 'Zero-shot σ⁰_HH Bragg gate cuts 73.8% of false dark-spot alerts · RX AUC 0.7394.' },
+    { t: '6. Human Indian EOS-04 Transfer Audit (n=120)', k: 'bar', rows: [
+      ['peak_hh_db (bias fav.)', 0.9244, '#fbbf24', '0.9244 AUC'],
+      ['xview3_old_cnn (0-shot)', 0.8330, '#4ade80', '0.8330 (97.9% R)'],
+      ['xview3_proposals_cnn', 0.7820, '#38bdf8', '0.7820 (19.2% R)']
+    ], n: '47 pos / 73 neg (author-labelled, 60 bright peaks + 60 bg — favors brightness baseline).' },
+    { t: '7. Narrow-Band Satcom Tasking Packet Size', k: 'big', val: '995.7 B mean', sub: 'Range 937–1,051 B across 28 demo contacts (5.1× under 5,120 B limit)', n: 'Includes drift ellipse, degraded-sensor CI widening, corridor flags & CoT XML export.' },
+    { t: '8. SQLite WAL High-Speed Track Store', k: 'big', val: '2.002 s ingest', sub: '350,000 tracks indexed · 0.52 ms top-K VOI query', n: 'Persists contacts, tasks & DISMISS_FA verdicts for gated Challenger retraining.' },
     { t: '9. Sovereign LISS-4 (5.8 m) Tip-and-Cue', k: 'big', val: '99.04% saved', sub: 'Top-1 cue: 99.81% optical area reduction (5 cues, 5 STS clusters)', n: '20 m EOS-04 SAR cues 5.8 m ResourceSat-2A LISS-4 priority chips on Mumbai.' }
   ],
   hire: [
@@ -582,7 +570,7 @@ const PORTS = [
   { id: 'kochi', name: 'Kochi / SNC', coast: 'West · Civil+Mil', epsg: 'EPSG:32643', hulls: '—', cues: 'STAC OK', sts: '—', save: '20/20', cfar: 'Ready', status: 'STAC Dual-Sensor' },
   { id: 'vizag', name: 'Visakhapatnam / ENC', coast: 'East · Naval HQ', epsg: 'EPSG:32644', hulls: '—', cues: 'STAC OK', sts: '—', save: '20/20', cfar: 'Ready', status: 'STAC Dual-Sensor' },
   { id: 'chennai', name: 'Chennai / Kattupalli', coast: 'East · Civil+Mil', epsg: 'EPSG:32644', hulls: '—', cues: 'STAC OK', sts: '—', save: '20/20', cfar: 'Ready', status: 'STAC Dual-Sensor' },
-  { id: 'andaman', name: 'Andaman / ANC', coast: 'Island · Naval', epsg: 'EPSG:32646', hulls: 17, cues: 0, sts: 0, save: '11/42 slick', cfar: '85.10×', status: 'Zero-Shot Verified' }
+  { id: 'andaman', name: 'Andaman / ANC', coast: 'Island · Naval', epsg: 'EPSG:32646', hulls: 17, cues: 0, sts: 0, save: '3 AIS gaps', cfar: '85.10×', status: 'GFW Verified' }
 ];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -667,7 +655,7 @@ function drawStage() {
     // Satellites
     const satOpt = mk('g', { transform: 'translate(130,145)' });
     satOpt.appendChild(mk('rect', { x: -20, y: -10, width: 40, height: 20, rx: 4, fill: '#1e293b', stroke: '#7dd3fc', 'stroke-width': 1.5 }));
-    satOpt.appendChild(mk('text', { x: 0, y: -17, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'OPTICAL (OCM-3 / LISS-4)';
+    satOpt.appendChild(mk('text', { x: 0, y: -17, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'LISS-4 CUE (5.8 m)';
     svg.appendChild(satOpt);
 
     const satSar = mk('g', { transform: 'translate(285,145)' });
@@ -695,7 +683,7 @@ function drawStage() {
     cloudG.appendChild(mk('text', { x: 255, y: 286, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'MONSOON CLOUD DECK';
     svg.appendChild(cloudG);
 
-    svg.appendChild(mk('text', { x: 300, y: 478, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'C-band radar pierces cloud day & night · OCM-3 validates chemistry when clear';
+    svg.appendChild(mk('text', { x: 300, y: 478, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'EOS-04 SAR pierces cloud day & night · LISS-4 cues only clear-sky suspects';
 
     startAnim(t => {
       const dx = Math.sin(t * 0.7) * 18;
@@ -723,7 +711,7 @@ function drawStage() {
 
   } else if (m === 'cfar') {
     // CH 2: Sliding annular CFAR window over noisy SAR sea clutter + CNN rejecting waves
-    drawHud('2 · xView3-SAR + SSDD', 'Ship vs Rig: 0.7051 (CNN, 30 rigs)', 'Ship vs Ocean: 1.0000 F1 (Hybrid)', 'SSDD Hard-Neg: 0.8767 AUC', '#4ade80');
+    drawHud('2 · UNBIASED 8×8 SWATH', 'Raw CFAR: 107.59 FA/100km²', 'CNN (0.60): 1.79 (60.1× ↓)', 'CNN (0.75): 1.43 (75.2× ↓)', '#4ade80');
     svg.appendChild(mk('rect', { x: 45, y: 135, width: 510, height: 310, rx: 8, fill: '#0c1520', stroke: 'rgba(125,211,252,0.28)' }));
     // Synthetic sea clutter dots
     for (let i = 0; i < 65; i++) {
@@ -756,7 +744,7 @@ function drawStage() {
     svg.appendChild(win);
 
     svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '3-way blind xView3-SAR (2899cfb18883251bt): 124/124 ships, 0/400 ocean FPs';
-    svg.appendChild(mk('text', { x: 300, y: 496, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'CNN rig AUC 0.7051 (+0.499 vs CFAR) · SSDD hard-neg 0.8767 (+0.559)';
+    svg.appendChild(mk('text', { x: 300, y: 496, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'CNN retains 47/51 (92.2%) CFAR proposals · cuts 98.7% false alarms';
 
     startAnim(t => {
       const cycle = (t * 0.55) % targets.length;
@@ -825,136 +813,84 @@ function drawStage() {
     });
 
   } else if (m === 'unmix') {
-    // CH 4: Mixed 360m ocean pixel decomposing into 3 weighted endmember spectra (ANC+ASC)
-    drawHud('4 · SPECTRAL UNMIXING', 'VCA+FCLS RMSE: 0.00016', 'Mumbai CHL r: 0.777', 'Andaman AE r: 0.831', '#7dd3fc');
-    // Pixel swatch & 3 physical vials
-    svg.appendChild(mk('rect', { x: 48, y: 148, width: 72, height: 72, rx: 8, fill: '#1e5f74', stroke: '#d4953a', 'stroke-width': 2 }));
-    svg.appendChild(mk('text', { x: 84, y: 189, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = '360 m px';
-    svg.appendChild(mk('text', { x: 84, y: 238, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Mixed Pixel';
-    const vials = [
-      { x: 168, col: '#4ade80', lbl: 'Chlorophyll' },
-      { x: 256, col: '#d4953a', lbl: 'Sediment' },
-      { x: 344, col: '#7dd3fc', lbl: 'Clear Water' }
+    // CH 4: Stage-1 CFAR Miss Breakdown by Confidence + Land-Inflated Harbor Tile
+    drawHud('4 · MISS ROOT CAUSE', 'HIGH conf: 85.7% (18/21)', 'LOW conf: 18.8% (12/64)', 'Harbor land inflates MAD', '#fbbf24');
+    const bars = [
+      { lbl: 'HIGH conf (18/21)', pct: 0.857, col: '#4ade80', y: 170 },
+      { lbl: 'MEDIUM conf (21/47)', pct: 0.447, col: '#fbbf24', y: 222 },
+      { lbl: 'LOW conf (12/64)', pct: 0.188, col: '#f87171', y: 274 },
+      { lbl: '50–100 m hulls (11/11)', pct: 1.000, col: '#38bdf8', y: 342 },
+      { lbl: '≥100 m harbor (2/18*)', pct: 0.111, col: '#f97316', y: 394 }
     ];
-    const vRects = vials.map(v => {
-      svg.appendChild(mk('rect', { x: v.x, y: 148, width: 52, height: 72, rx: 5, fill: 'rgba(255,255,255,0.05)', stroke: v.col, 'stroke-width': 1.4 }));
-      const fill = mk('rect', { x: v.x + 2, y: 218, width: 48, height: 0, rx: 3, fill: v.col, opacity: 0.85 });
-      const pct = mk('text', { x: v.x + 26, y: 141, 'text-anchor': 'middle', fill: v.col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 });
-      svg.appendChild(mk('text', { x: v.x + 26, y: 238, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 9.8 })).textContent = v.lbl;
-      svg.appendChild(fill); svg.appendChild(pct);
-      return { fill, pct };
+    const rects = bars.map(b => {
+      svg.appendChild(mk('text', { x: 60, y: b.y - 6, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = b.lbl;
+      svg.appendChild(mk('rect', { x: 60, y: b.y, width: 420, height: 18, rx: 4, fill: 'rgba(255,255,255,0.06)' }));
+      const r = mk('rect', { x: 60, y: b.y, width: 0, height: 18, rx: 4, fill: b.col });
+      svg.appendChild(r);
+      svg.appendChild(mk('text', { x: 492, y: b.y + 13, fill: b.col, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = (b.pct * 100).toFixed(1) + '%';
+      return { r, w: Math.round(b.pct * 420) };
     });
-    svg.appendChild(mk('text', { x: 472, y: 188, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = 'Σ = 100%';
-    svg.appendChild(mk('text', { x: 472, y: 206, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 9.5 })).textContent = '(ANC + ASC)';
-
-    // Live combined 10-band spectrum plot
-    const bands = [412, 443, 490, 510, 555, 566, 620, 670, 681, 710];
-    const sChl = [0.25, 0.32, 0.48, 0.65, 0.92, 0.96, 0.40, 0.22, 0.55, 0.16];
-    const sSed = [0.35, 0.44, 0.58, 0.66, 0.78, 0.82, 0.88, 0.74, 0.68, 0.42];
-    const sClr = [0.92, 0.86, 0.68, 0.46, 0.26, 0.20, 0.12, 0.08, 0.07, 0.05];
-    const mixLine = mk('polyline', { fill: 'none', stroke: '#f5c36a', 'stroke-width': 3 });
-    svg.appendChild(mk('line', { x1: 55, y1: 430, x2: 545, y2: 430, stroke: 'rgba(255,255,255,0.2)' }));
-    bands.forEach((b, i) => {
-      svg.appendChild(mk('text', { x: 65 + i * 52, y: 450, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = b;
-    });
-    svg.appendChild(mixLine);
-    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '10 OCM-3 Bands (nm) = w₁·Chlorophyll + w₂·Sediment + w₃·Clear Water';
-
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.8 })).textContent = '*14 missed ≥100 m ships sit in land-inflated harbor tiles (z=3.28 at +11.2 dB)';
+    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = '89/132 GT lack vessel_length_m · open-ocean ≥100 m hulls hit 4/4';
     startAnim(t => {
-      const a = 0.25 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.9));
-      const b = 0.22 + 0.24 * (0.5 + 0.5 * Math.sin(t * 0.9 + 2.1));
-      const c = Math.max(0.05, 1 - a - b);
-      const ws = [a, b, c];
-      ws.forEach((w, i) => {
-        const h = Math.round(68 * w);
-        vRects[i].fill.setAttribute('y', String(218 - h));
-        vRects[i].fill.setAttribute('height', String(h));
-        vRects[i].pct.textContent = Math.round(w * 100) + '%';
-      });
-      const pts = bands.map((_, i) => {
-        const yv = a * sChl[i] + b * sSed[i] + c * sClr[i];
-        return `${65 + i * 52},${(422 - yv * 140).toFixed(1)}`;
-      }).join(' ');
-      mixLine.setAttribute('points', pts);
+      const k = Math.min(1, 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * 1.1)));
+      rects.forEach(x => x.r.setAttribute('width', String(Math.round(x.w * Math.max(0.75, k)))));
     });
 
   } else if (m === 'slick') {
-    // CH 5: Physical wave cross-section: Windy sea vs Calm lookalike vs Real Oil Slick
-    drawHud('5 · BRAGG SLICK GATE', 'Andaman: 42 dark spots', '31 calm-sea rejected', '11 verified (ACE 0.8731)', '#fbbf24');
-    const cols = [
-      { x: 40, w: 162, title: 'WINDY SEA', sub: 'Bright SAR backscatter', col: '#7dd3fc', mode: 'wind' },
-      { x: 219, w: 162, title: 'CALM WIND', sub: 'Dark · REJECTED (31)', col: '#fbbf24', mode: 'calm' },
-      { x: 398, w: 162, title: 'OIL SLICK', sub: 'Dark + OCM-3 · ALERT (11)', col: '#f87171', mode: 'oil' }
-    ];
-    const wavePaths = [];
-    const pulses = [];
-    cols.forEach(c => {
-      svg.appendChild(mk('rect', { x: c.x, y: 155, width: c.w, height: 265, rx: 8, fill: 'rgba(12,21,32,0.88)', stroke: c.col, 'stroke-width': 1.5 }));
-      svg.appendChild(mk('text', { x: c.x + c.w / 2, y: 182, 'text-anchor': 'middle', fill: c.col, 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = c.title;
-      svg.appendChild(mk('text', { x: c.x + c.w / 2, y: 400, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 9.8 })).textContent = c.sub;
-      const wp = mk('path', { fill: 'none', stroke: c.mode === 'oil' ? '#d4953a' : '#7dd3fc', 'stroke-width': c.mode === 'oil' ? 4 : 2 });
-      const rp = mk('line', { stroke: c.col, 'stroke-width': 2, 'stroke-dasharray': '4 3' });
-      const ret = mk('line', { stroke: c.mode === 'wind' ? '#4ade80' : '#475569', 'stroke-width': 2 });
-      svg.appendChild(wp); svg.appendChild(rp); svg.appendChild(ret);
-      wavePaths.push({ c, wp }); pulses.push({ c, rp, ret });
+    // CH 5: < 5 KB Tasking Packet + Expanding Time-Decayed Drift Ellipse
+    drawHud('5 · < 5 KB TASKING PACKET', 'Mean: 995.7 B (5.1× under)', 'Range: 937–1,051 B', 'JSON + CoT XML Export', '#4ade80');
+    svg.appendChild(mk('rect', { x: 48, y: 158, width: 252, height: 270, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#38bdf8', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: 174, y: 184, 'text-anchor': 'middle', fill: '#38bdf8', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'RH-SIM-001 · 1,051 B';
+    const lines = ['"priority": "P1_INTERDICT"', '"p_vessel": 0.81 [0.58,0.97]', '"optical_liss4": "CLOUD_BLOCKED"', '"dt_hours": 3.0', '"ais_status": "DARK_GAP_14H"', '"corridor": "ARABIAN_SEA"', '"cot_xml": "ready"'];
+    lines.forEach((ln, i) => {
+      svg.appendChild(mk('text', { x: 64, y: 218 + i * 26, fill: i === 2 ? '#fbbf24' : '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = ln;
     });
-    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'C-band radar reflects off capillary ripples; background σ⁰_HH rejects low-wind calm';
-    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '73.8% false dark-spot alerts cut zero-shot on Andaman';
-
+    const ex = 432, ey = 290;
+    svg.appendChild(mk('rect', { x: 320, y: 158, width: 232, height: 270, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#d4953a', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: ex, y: 184, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'TIME-DECAYED DRIFT';
+    const eOuter = mk('ellipse', { cx: ex, cy: ey, rx: 75, ry: 42, fill: 'rgba(239,68,68,0.08)', stroke: '#ef4444', 'stroke-width': 1.8, 'stroke-dasharray': '5 4', transform: `rotate(25 ${ex} ${ey})` });
+    const eInner = mk('ellipse', { cx: ex, cy: ey, rx: 40, ry: 22, fill: 'rgba(245,158,11,0.12)', stroke: '#fbbf24', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', transform: `rotate(25 ${ex} ${ey})` });
+    svg.appendChild(eOuter); svg.appendChild(eInner);
+    svg.appendChild(mk('circle', { cx: ex, cy: ey, r: 6, fill: '#ef4444' }));
+    const dtTxt = mk('text', { x: ex, y: 404, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    svg.appendChild(dtTxt);
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.8 })).textContent = 'Narrow-band satcom ready · optical cloud blockage widens CI95 automatically';
     startAnim(t => {
-      wavePaths.forEach(({ c, wp }) => {
-        const amp = c.mode === 'wind' ? 11 : c.mode === 'calm' ? 2.2 : 1.0;
-        let d = `M ${c.x + 12} 325 `;
-        for (let i = 0; i <= 14; i++) {
-          const x = c.x + 12 + i * ((c.w - 24) / 14);
-          d += `L ${x.toFixed(1)} ${(325 + Math.sin(i * 1.4 + t * (c.mode === 'wind' ? 4.5 : 1.5)) * amp).toFixed(1)} `;
-        }
-        wp.setAttribute('d', d);
-      });
-      pulses.forEach(({ c, rp, ret }) => {
-        const p = (t * 1.2) % 1;
-        const cx = c.x + c.w / 2;
-        rp.setAttribute('x1', cx - 22); rp.setAttribute('y1', 210);
-        rp.setAttribute('x2', cx - 22 + 22 * p); rp.setAttribute('y2', 210 + 112 * p);
-        ret.setAttribute('x1', cx); ret.setAttribute('y1', 322);
-        ret.setAttribute('x2', cx + 28 * p); ret.setAttribute('y2', 322 - (c.mode === 'wind' ? 102 : 24) * p);
-        ret.setAttribute('opacity', c.mode === 'wind' ? '1' : '0.4');
-      });
+      const s = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.0));
+      eOuter.setAttribute('rx', (28 + 64 * s).toFixed(1));
+      eOuter.setAttribute('ry', (18 + 38 * s).toFixed(1));
+      dtTxt.textContent = 'Δt = ' + (1.0 + 11.0 * s).toFixed(1) + ' h drift bound';
     });
 
   } else if (m === 'band') {
-    // CH 6: 10 wavelength packets flying down from OCM-3; gate closes on 4 redundant bands
-    drawHud('6 · BAND PRUNING GATE', '10 → 6 Learned (-40% BW)', 'Learned: 91.56% acc', 'Uniform: 58.58% acc', '#d4953a');
-    const bNames = [412, 443, 490, 510, 555, 566, 620, 670, 681, 710];
-    const kept = [1, 1, 1, 1, 1, 0, 1, 0, 0, 0];
-    svg.appendChild(mk('rect', { x: 45, y: 155, width: 510, height: 14, rx: 4, fill: 'rgba(212,149,58,0.22)', stroke: '#d4953a' }));
-    svg.appendChild(mk('text', { x: 300, y: 146, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'OCM-3 10-Band Source → Learned Differentiable Gate → Ground Downlink';
-    svg.appendChild(mk('line', { x1: 45, y1: 295, x2: 555, y2: 295, stroke: '#fbbf24', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
-    svg.appendChild(mk('text', { x: 552, y: 286, 'text-anchor': 'end', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'GATE THRESHOLD';
-    const pkts = bNames.map((nm, i) => {
-      const x = 70 + i * 50;
-      const col = kept[i] ? '#4ade80' : '#f87171';
-      svg.appendChild(mk('line', { x1: x, y1: 170, x2: x, y2: kept[i] ? 425 : 295, stroke: col, 'stroke-width': 1.2, opacity: 0.25 }));
-      const pkt = mk('rect', { x: x - 14, y: 180, width: 28, height: 16, rx: 4, fill: col });
-      svg.appendChild(pkt);
-      svg.appendChild(mk('text', { x, y: 444, 'text-anchor': 'middle', fill: kept[i] ? '#4ade80' : '#64748b', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': kept[i] ? 600 : 400 })).textContent = nm;
-      return { pkt, keep: kept[i], i };
+    // CH 6: Space -> Air -> Sea Routing & OPV Handoff (Planning Calc)
+    drawHud('6 · PLANNING ROUTE DEMO', 'SCOUT-LR-1: 5.26 / 7.25 h', 'OPV-WEST-1: ETA 2.6 h', '28 contacts (1 sim)', '#38bdf8');
+    svg.appendChild(mk('rect', { x: 45, y: 150, width: 510, height: 280, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#334155', 'stroke-width': 1.5 }));
+    const pts = [[120, 260], [210, 200], [310, 250], [410, 195], [470, 285], [375, 360], [240, 340], [120, 260]];
+    svg.appendChild(mk('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#38bdf8', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
+    pts.slice(0, -1).forEach(([px, py], i) => {
+      svg.appendChild(mk('circle', { cx: px, cy: py, r: i === 0 ? 8 : 6, fill: i === 0 ? '#1d4ed8' : (i === 4 ? '#ef4444' : '#fbbf24'), stroke: '#fff', 'stroke-width': 1.2 }));
     });
-    svg.appendChild(mk('text', { x: 300, y: 476, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '6 kept bands: 91.56% accuracy (vs 58.58% uniform 6-band baseline)';
-    svg.appendChild(mk('text', { x: 300, y: 498, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = '4 redundant bands blocked at gate → 40% satellite downlink savings';
-
+    svg.appendChild(mk('line', { x1: 420, y1: 390, x2: 470, y2: 292, stroke: '#f97316', 'stroke-width': 2.6, 'stroke-dasharray': '5 3' }));
+    svg.appendChild(mk('circle', { cx: 420, cy: 390, r: 7, fill: '#ea580c', stroke: '#fff', 'stroke-width': 1.4 }));
+    svg.appendChild(mk('text', { x: 350, y: 406, fill: '#f97316', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'OPV-WEST-1 (86.6 km)';
+    const plane = mk('circle', { cx: 120, cy: 260, r: 7, fill: '#4ade80' });
+    svg.appendChild(plane);
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Planning calculation under assumed calibrated priors — NOT a field gain';
+    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Generic unclassified platform envelopes (configs/generic_assets.yaml)';
     startAnim(t => {
-      pkts.forEach(({ pkt, keep, i }) => {
-        const p = (t * 0.65 + i * 0.13) % 1;
-        const maxY = keep ? 406 : 276;
-        pkt.setAttribute('y', (174 + (maxY - 174) * p).toFixed(1));
-        pkt.setAttribute('opacity', keep ? '0.95' : (p > 0.78 ? (1 - (p - 0.78) / 0.22).toFixed(2) : '0.75'));
-      });
+      const seg = (t * 0.7) % (pts.length - 1);
+      const i = Math.floor(seg), f = seg - i;
+      const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f;
+      const y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f;
+      plane.setAttribute('cx', x.toFixed(1));
+      plane.setAttribute('cy', y.toFixed(1));
     });
 
   } else if (m === 'cpp') {
     // CH 7: Side-by-side live Python sliding window vs C++17 O(1) integral-image lookup
-    drawHud('7 · C++17 O(1) CFAR', 'Python: 54,233 ms', 'C++17: 604.5 ms (89.71×)', 'INT8: 2,764 FPS · 0.36 ms', '#4ade80');
+    drawHud('7 · C++17 & SQLITE WAL', 'Python: 54,233 ms', 'C++17: 604.5 ms (89.71×)', '350k tracks · 0.52 ms', '#4ade80');
     svg.appendChild(mk('rect', { x: 45, y: 148, width: 245, height: 225, rx: 8, fill: 'rgba(248,113,113,0.06)', stroke: '#f87171', 'stroke-width': 1.5 }));
     svg.appendChild(mk('text', { x: 167, y: 174, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'PYTHON SLIDING O(R²)';
     svg.appendChild(mk('text', { x: 167, y: 356, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '54,233 ms / scene';
@@ -977,8 +913,8 @@ function drawStage() {
     svg.appendChild(mk('text', { x: 432, y: 266, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '4 lookups = Sum';
 
     svg.appendChild(mk('rect', { x: 45, y: 398, width: 510, height: 84, rx: 8, fill: 'rgba(212,149,58,0.08)', stroke: '#d4953a', 'stroke-width': 1.4 }));
-    svg.appendChild(mk('text', { x: 300, y: 428, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'ONNX INT8: 0.36 ms · 2,764 FPS · 139.1 KB · 0.00063 ΔF1';
-    svg.appendChild(mk('text', { x: 300, y: 456, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '100.0% interior trigger parity · ctest 1/1 PASSED (ort_enabled=true)';
+    svg.appendChild(mk('text', { x: 300, y: 428, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'SQLite WAL: 350k tracks in 2.002 s · 0.52 ms VOI query';
+    svg.appendChild(mk('text', { x: 300, y: 456, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'DualPolVesselCNN ONNX parity 3.7e-9 · 26 pytest PASSED';
 
     startAnim(t => {
       const step = Math.floor(t * 5) % pyCells.length;
@@ -1031,42 +967,25 @@ function drawStage() {
     });
 
   } else if (m === 'zeroshot') {
-    // CH 9: Live Reliability Diagram reacting to biome-shift slider
-    const acc = (91.50 - biomeShift * 58.28).toFixed(2);
-    const ece = (3.06 + biomeShift * 10.89).toFixed(2);
-    drawHud('9 · RELIABILITY DIAGRAM', 'Shift: ' + Math.round(biomeShift * 100) + '% oligotrophic', 'Temp-Scaled ECE: ' + ece + '%', 'Uncalibrated: 13.95% ECE', biomeShift > 0.5 ? '#f87171' : '#4ade80');
-    const ox = 85, oy = 420, size = 250;
-    svg.appendChild(mk('rect', { x: ox, y: oy - size, width: size, height: size, rx: 6, fill: 'rgba(12,21,32,0.85)', stroke: 'rgba(255,255,255,0.18)' }));
-    svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox + size, y2: oy - size, stroke: '#7dd3fc', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
-    svg.appendChild(mk('text', { x: ox + size / 2, y: oy + 24, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Predicted Confidence (0 → 1)';
-    svg.appendChild(mk('text', { x: ox - 18, y: oy - size / 2, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5, transform: `rotate(-90 ${ox - 18} ${oy - size / 2})` })).textContent = 'Empirical Accuracy';
-
-    const uncal = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.6 });
-    const cal = mk('polyline', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 });
-    svg.appendChild(uncal); svg.appendChild(cal);
-
-    // Legend & live biome readout on right
-    svg.appendChild(mk('text', { x: 365, y: 215, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '— Temp-Scaled (T=3.62)';
-    svg.appendChild(mk('text', { x: 365, y: 238, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '— Uncalibrated';
-    svg.appendChild(mk('text', { x: 365, y: 261, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = '-- Perfect Calibration';
-    svg.appendChild(mk('text', { x: 365, y: 310, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Acc: ' + acc + '%';
-    svg.appendChild(mk('text', { x: 365, y: 336, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'ECE: ' + ece + '%';
-    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Illustrative sensitivity grounded in Mumbai (3.06% ECE) vs Andaman TSM offset';
-    $('#ro-right').textContent = 'Biome Shift: ' + Math.round(biomeShift * 100) + '% · Acc: ' + acc + '% · ECE: ' + ece + '%';
-
-    startAnim(t => {
-      const wobble = Math.sin(t * 2.2) * 0.012;
-      const ptsU = [], ptsC = [];
-      for (let i = 0; i <= 10; i++) {
-        const x = i / 10;
-        const yu = Math.max(0.05, Math.min(0.98, x - (0.14 + 0.28 * biomeShift) * Math.sin(x * Math.PI) + wobble));
-        const yc = Math.max(0.05, Math.min(0.98, x - (0.03 + 0.10 * biomeShift) * Math.sin(x * Math.PI)));
-        ptsU.push(`${(ox + x * size).toFixed(1)},${(oy - yu * size).toFixed(1)}`);
-        ptsC.push(`${(ox + x * size).toFixed(1)},${(oy - yc * size).toFixed(1)}`);
-      }
-      uncal.setAttribute('points', ptsU.join(' '));
-      cal.setAttribute('points', ptsC.join(' '));
+    // CH 9: Human-labelled Indian EOS-04 Zero-Shot Transfer Audit (n=120)
+    drawHud('9 · EOS-04 TRANSFER AUDIT', 'n=120 (47 pos, 73 neg)', 'peak_hh_db: 0.9244*', 'old_cnn: 0.8330 (97.9% R)', '#38bdf8');
+    const items = [
+      { lbl: 'peak_hh_db (bias fav.*)', auc: 0.9244, rec: 1.000, col: '#fbbf24', y: 185 },
+      { lbl: 'xview3_old_cnn (0-shot)', auc: 0.8330, rec: 0.979, col: '#4ade80', y: 265 },
+      { lbl: 'xview3_proposals_cnn', auc: 0.7820, rec: 0.192, col: '#38bdf8', y: 345 }
+    ];
+    items.forEach(it => {
+      svg.appendChild(mk('text', { x: 65, y: it.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = it.lbl;
+      svg.appendChild(mk('rect', { x: 65, y: it.y, width: 380, height: 16, rx: 4, fill: 'rgba(255,255,255,0.06)' }));
+      svg.appendChild(mk('rect', { x: 65, y: it.y, width: Math.round(it.auc * 380), height: 16, rx: 4, fill: it.col }));
+      svg.appendChild(mk('text', { x: 455, y: it.y + 12, fill: it.col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = it.auc.toFixed(3) + ' AUC';
+      svg.appendChild(mk('rect', { x: 65, y: it.y + 22, width: 380, height: 12, rx: 3, fill: 'rgba(255,255,255,0.05)' }));
+      svg.appendChild(mk('rect', { x: 65, y: it.y + 22, width: Math.round(it.rec * 380), height: 12, rx: 3, fill: it.col, opacity: 0.55 }));
+      svg.appendChild(mk('text', { x: 455, y: it.y + 32, fill: '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = (it.rec * 100).toFixed(1) + '% Recall';
     });
+    svg.appendChild(mk('text', { x: 300, y: 446, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = '*Author-labelled: 60 bright HH peaks + 60 bg (favors plain HH baseline)';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Justifies Phase-1 Indian EOS-04 fine-tuning via gated Champion–Challenger';
+    $('#ro-right').textContent = 'EOS-04 HH/HV 20 m · n=120 human-labelled';
   }
 }
 
@@ -1075,7 +994,7 @@ function renderSteps() {
     const pts = ch.points ? `<ul class="ch-points">${ch.points.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>` : '';
     const jarg = ch.jargon ? `<div class="jargon"><b>${ch.jargon[0]}</b>${ch.jargon[1]}</div>` : '';
     const portCtrl = ch.snap ? `<div id="chips">${PORTS.map((p, pi) => `<button class="chip${pi === portIdx ? ' on' : ''}" type="button" data-p="${pi}">${p.name.split(' / ')[0]}</button>`).join('')}<button class="chip" type="button" id="cue-tog">${cueZoom === 1 ? 'Zoom LISS-4 Cue' : 'Show Full Swath'}</button></div><div id="drawer"><b>${PORTS[portIdx].name}:</b> ${PORTS[portIdx].coast} · ${PORTS[portIdx].epsg} · CFAR ${PORTS[portIdx].cfar} · ${PORTS[portIdx].status}</div>` : '';
-    const slideCtrl = ch.x ? `<div class="snap-row"><label>Coastal biome shift (0% Mumbai → 100% Andaman): <span id="b-val">${Math.round(biomeShift * 100)}%</span><input id="b-slide" type="range" min="0" max="1" step="0.05" value="${biomeShift}"></label><button id="b-reset" type="button">Reset Mumbai</button></div>` : '';
+    const slideCtrl = '';
     return `<div class="step${i === cur ? ' on' : ''}" id="ch-${i}"><small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small><span class="stage-chip">${ch.stage} &middot; ${ch.stagetech}</span><h2>${ch.h}</h2><p class="pl">${ch.plain}</p><p class="te">${ch.tech}</p>${pts}${portCtrl}${slideCtrl}${jarg}<p class="team"><b>What it shows:</b> ${ch.team}</p></div>`;
   }).join('');
 
