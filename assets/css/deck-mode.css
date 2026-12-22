@@ -1,6 +1,16 @@
 /* Single-screen left/right deck mode for all project story chapters.
- * Expands #story to fill one full viewport, and keeps #gallery-s (Figures) compact in one screen.
+ * Expands #story to fill one full viewport cleanly with zero top-gap misalignment.
  */
+html {
+  scroll-padding-top: 0 !important;
+}
+
+#story,
+#ev-canonical-section,
+#gallery-s {
+  scroll-margin-top: 0 !important;
+}
+
 .sentinels {
   display: none !important;
   height: 0 !important;
@@ -14,14 +24,15 @@
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
-  padding: 18px 0 22px !important;
+  padding: 0 !important;
   box-sizing: border-box !important;
 }
 
 .story-pin {
   position: relative !important;
   top: 0 !important;
-  height: calc(100vh - 56px) !important;
+  padding-top: 0 !important;
+  height: calc(100vh - 16px) !important;
   min-height: 600px !important;
 }
 
