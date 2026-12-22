@@ -1045,7 +1045,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const el = document.getElementById(id);
   if (!el) return;
   e.preventDefault();
-  window.scrollTo({ top: el.offsetTop - 64, behavior: RM ? 'auto' : 'smooth' });
+  window.scrollTo({ top: el.offsetTop, behavior: RM ? 'auto' : 'smooth' });
 }));
 
 addEventListener('scroll', () => {

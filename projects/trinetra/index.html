@@ -654,7 +654,7 @@ const setLevel = t => { document.body.classList.toggle('tech', t); $('#m-tech').
 $('#m-plain').onclick = () => setLevel(0); $('#m-tech').onclick = () => setLevel(1);
 btnPrev.onclick = () => jumpChapter(cur - 1, true);
 btnNext.onclick = () => { if (cur < PROJECT.chapters.length - 1) jumpChapter(cur + 1, true); else $('#ev-canonical-section').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); };
-$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href').slice(1); const el = document.getElementById(id); if (el) { e.preventDefault(); window.scrollTo({ top: el.offsetTop - 64, behavior: RM ? 'auto' : 'smooth' }); } }));
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href').slice(1); const el = document.getElementById(id); if (el) { e.preventDefault(); window.scrollTo({ top: el.offsetTop, behavior: RM ? 'auto' : 'smooth' }); } }));
 addEventListener('scroll', () => { const d = document.documentElement; $('#bar').style.width = Math.min(100, scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'; }, { passive: true });
 requestAnimationFrame(() => requestAnimationFrame(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }));
 setTimeout(() => { const w = $('header.hero .wrap'); if (w) w.classList.add('is-in'); }, 120);
