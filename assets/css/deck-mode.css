@@ -55,7 +55,15 @@ footer.cta,
 }
 
 .deck-body {
-  padding-top: 0.78rem !important;
+  padding-top: 0.72rem !important;
+}
+.deck-body .step.on {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.deck-body .step.on > small:first-child {
+  margin-top: 0 !important;
+  line-height: 1.2 !important;
 }
 
 /* Symmetric inner framing for EVERY .stage across all 15 project pages (catches all SVG IDs) */
