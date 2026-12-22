@@ -59,6 +59,10 @@
     { id: 1, label: "02 · Mountains — CartoDEM Viewshed" },
     { id: 2, label: "03 · City — Nightlight Grid" },
     { id: 3, label: "04 · Forest — VNIR Canopy" },
+    { id: 4, label: "05 · Basin — Optical Water Audit" },
+    { id: 5, label: "06 · Plume — Dispersion & Stations" },
+    { id: 6, label: "07 · Canyon — NavIC Trajectory" },
+    { id: 7, label: "08 · Ocean — Offshore Rig SAR" },
   ];
 
   function createRng(seed) {
@@ -262,11 +266,49 @@
     return clamp(roll - 0.115 * pondMask, 0.01, 0.22);
   }
 
+  function basinHeight(u, v) {
+    const riverU = 0.12 * Math.sin(v * 2.4 + 0.4) - 0.08 * v;
+    const dist = Math.abs(u - riverU);
+    const channel = -0.075 * Math.exp(-(dist * dist) / 0.032);
+    const terrace =
+      0.045 * smoothstep(0.16, 0.65, dist) +
+      0.025 * Math.sin(u * 3.2) * Math.cos(v * 2.8);
+    return clamp(0.1 + channel + terrace, 0.01, 0.19);
+  }
+
+  function plumeHeight(u, v) {
+    return 0.035 + 0.015 * Math.sin(u * 2.5) * Math.cos(v * 2.2);
+  }
+
+  function canyonHeight(u, v) {
+    const centerU = 0.14 * Math.sin(v * 2.2);
+    const dist = Math.abs(u - centerU);
+    const wall = smoothstep(0.18, 0.52, dist);
+    const crag =
+      0.04 * Math.sin(u * 8 + v * 6) + 0.025 * Math.cos(v * 9 - u * 4);
+    return clamp(0.03 + wall * 0.36 + wall * crag, 0.02, 0.44);
+  }
+
+  function oceanWaveOffset(u, v, t) {
+    return (
+      0.042 * Math.sin(u * 4.6 + v * 2.1 + t * 1.4) +
+      0.022 * Math.cos(v * 6.2 - t * 1.1)
+    );
+  }
+
+  function oceanBaseHeight() {
+    return 0.068;
+  }
+
   const heightFns = [
     coastlineHeight,
     mountainHeight,
     cityHeight,
     forestHeight,
+    basinHeight,
+    plumeHeight,
+    canyonHeight,
+    oceanBaseHeight,
   ];
 
   const heightmaps = heightFns.map((fn) => {
@@ -282,7 +324,8 @@
   });
 
   function sampleHeight(sceneId, u, v) {
-    return heightFns[sceneId](u, v);
+    const base = heightFns[sceneId](u, v);
+    return sceneId === 7 ? base + oceanWaveOffset(u, v, animTime) : base;
   }
 
   function sampleBlendedHeight(u, v) {
@@ -567,14 +610,14 @@
     return 0;
   }
 
-  function cellColor(h, slopeX, slopeY, pal, u, v, w0, w1, w2, w3, t) {
+  function cellColor(h, slopeX, slopeY, pal, u, v, ws, t) {
     const lightDir = clamp(0.52 - slopeX * 2.1 - slopeY * 1.4, 0, 1);
 
     let r = 0;
     let g = 0;
     let b = 0;
 
-    if (w0 > 0.001) {
+    if (ws[0] > 0.001) {
       let c;
       if (h < 0.014) {
         const wave = 0.5 + 0.5 * Math.sin(u * 10 + v * 7 + t * 2.1);
@@ -582,42 +625,64 @@
       } else {
         c = mixRgb(pal.landLow, pal.landHigh, clamp(h * 5.2, 0, 1));
       }
-      r += c[0] * w0;
-      g += c[1] * w0;
-      b += c[2] * w0;
+      r += c[0] * ws[0]; g += c[1] * ws[0]; b += c[2] * ws[0];
     }
 
-    if (w1 > 0.001) {
+    if (ws[1] > 0.001) {
       const k = clamp(h / 0.46, 0, 1);
       const c =
         k < 0.55
           ? mixRgb(pal.mtnLow, pal.mtnMid, k / 0.55)
           : mixRgb(pal.mtnMid, pal.mtnHigh, (k - 0.55) / 0.45);
-      r += c[0] * w1;
-      g += c[1] * w1;
-      b += c[2] * w1;
+      r += c[0] * ws[1]; g += c[1] * ws[1]; b += c[2] * ws[1];
     }
 
-    if (w2 > 0.001) {
+    if (ws[2] > 0.001) {
       const c =
         u > 0.32 && v < -0.25
           ? mixRgb(pal.cityBase, pal.forestLow, 0.72)
           : pal.cityBase;
-      r += c[0] * w2;
-      g += c[1] * w2;
-      b += c[2] * w2;
+      r += c[0] * ws[2]; g += c[1] * ws[2]; b += c[2] * ws[2];
     }
 
-    if (w3 > 0.001) {
+    if (ws[3] > 0.001) {
       const pond = gauss(u, v, 0.14, 0.12, 0.25, 0.2);
       const base = mixRgb(pal.forestLow, pal.forestHigh, clamp(h * 4.5, 0, 1));
       const c =
         pond > 0.34
           ? mixRgb(base, pal.pond, smoothstep(0.34, 0.62, pond))
           : base;
-      r += c[0] * w3;
-      g += c[1] * w3;
-      b += c[2] * w3;
+      r += c[0] * ws[3]; g += c[1] * ws[3]; b += c[2] * ws[3];
+    }
+
+    if (ws[4] > 0.001) {
+      const riverU = 0.12 * Math.sin(v * 2.4 + 0.4) - 0.08 * v;
+      const dist = Math.abs(u - riverU);
+      let c;
+      if (dist < 0.14) {
+        c = mixRgb(pal.seaLow, pal.pond, 0.65);
+      } else {
+        const plot = (Math.floor((u + 1.2) * 3.5) + Math.floor((v + 1.2) * 3.5)) % 2;
+        const base = plot === 0 ? pal.landLow : pal.forestLow;
+        c = mixRgb(base, pal.landHigh, clamp(h * 3.2, 0, 1));
+      }
+      r += c[0] * ws[4]; g += c[1] * ws[4]; b += c[2] * ws[4];
+    }
+
+    if (ws[5] > 0.001) {
+      const plot = (Math.floor((u + 1.2) * 3) + Math.floor((v + 1.2) * 3)) % 2;
+      const c = plot === 0 ? pal.landLow : pal.cityBase;
+      r += c[0] * ws[5]; g += c[1] * ws[5]; b += c[2] * ws[5];
+    }
+
+    if (ws[6] > 0.001) {
+      const c = mixRgb(pal.mtnLow, pal.mtnHigh, clamp(h / 0.42, 0, 1));
+      r += c[0] * ws[6]; g += c[1] * ws[6]; b += c[2] * ws[6];
+    }
+
+    if (ws[7] > 0.001) {
+      const c = mixRgb(pal.seaLow, pal.seaHigh, clamp((h - 0.015) * 9.5, 0, 1));
+      r += c[0] * ws[7]; g += c[1] * ws[7]; b += c[2] * ws[7];
     }
 
     const shade = lerp(0.76, 1.18, lightDir);
@@ -628,7 +693,7 @@
     ];
   }
 
-  function drawTerrainAndSkirts(project, pal, w0, w1, w2, w3, swathV) {
+  function drawTerrainAndSkirts(project, pal, ws, swathV) {
     const pts = new Array(GRID_N * GRID_N);
     for (let i = 0; i < GRID_N; i++) {
       const u = gridCoord(i);
@@ -652,8 +717,8 @@
     }
     cells.sort((a, b) => a.depth - b.depth);
 
-    const contourBand = w1 * 0.85 + w3 * 0.4;
-    const coastLineStrength = w0;
+    const contourBand = ws[1] * 0.85 + ws[3] * 0.4 + ws[6] * 0.78;
+    const coastLineStrength = ws[0];
 
     for (let c = 0; c < cells.length; c++) {
       const cell = cells[c];
@@ -668,7 +733,7 @@
       const u = gridCoord(i + 0.5);
       const v = gridCoord(j + 0.5);
 
-      let rgb = cellColor(hAvg, sx, sy, pal, u, v, w0, w1, w2, w3, animTime);
+      let rgb = cellColor(hAvg, sx, sy, pal, u, v, ws, animTime);
 
       const inSwath = Math.exp(-Math.pow((v - swathV) / 0.14, 2));
       if (inSwath > 0.05) {
@@ -1056,6 +1121,210 @@
   }
 
   /* ------------------------------------------------------------------------
+     New Scenes: Basin (4), Plume (5), Canyon (6), Ocean (7)
+     ------------------------------------------------------------------------ */
+  const basinPonds = [
+    { u: -0.58, v: -0.46, r: 0.16, active: true },
+    { u: -0.52, v: 0.18, r: 0.13, active: true },
+    { u: -0.48, v: 0.62, r: 0.11, active: false },
+    { u: 0.56, v: -0.54, r: 0.14, active: true },
+    { u: 0.46, v: 0.08, r: 0.17, active: true },
+    { u: 0.62, v: 0.58, r: 0.12, active: false },
+    { u: 0.34, v: -0.26, r: 0.09, active: true },
+  ];
+
+  function drawBasinProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    basinPonds.forEach((pd, i) => {
+      const h = sampleBlendedHeight(pd.u, pd.v) + 0.008;
+      const pts = [];
+      for (let k = 0; k < 12; k++) {
+        const ang = (k / 12) * Math.PI * 2;
+        const rr = pd.r * (0.86 + 0.14 * Math.sin(ang * 3 + i));
+        pts.push(project(pd.u + Math.cos(ang) * rr, pd.v + Math.sin(ang) * rr, h));
+      }
+      ctx.beginPath();
+      pts.forEach((pt, idxP) => (idxP === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+      ctx.closePath();
+      if (pd.active) {
+        ctx.fillStyle = rgba(pal.pond, alpha * 0.92);
+        ctx.fill();
+        ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92);
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([]);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = rgba([56, 36, 32], alpha * 0.72);
+        ctx.fill();
+        ctx.strokeStyle = rgba(pal.unmatched, alpha * 0.9);
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    });
+  }
+
+  const plumeFires = [
+    { u: -0.62, v: -0.52 },
+    { u: -0.34, v: -0.62 },
+    { u: -0.68, v: -0.18 },
+  ];
+  const plumeStations = [
+    { u: 0.12, v: -0.25 },
+    { u: 0.48, v: -0.1 },
+    { u: 0.18, v: 0.38 },
+    { u: 0.6, v: 0.46 },
+    { u: -0.24, v: 0.56 },
+  ];
+
+  function drawPlumeProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    plumeFires.forEach((f, fi) => {
+      for (let k = 0; k < 10; k++) {
+        const drift = (animTime * 0.22 + k * 0.1 + fi * 0.13) % 1;
+        const pu = f.u + drift * 1.15;
+        const pv = f.v + drift * 0.85 + Math.sin(drift * 6 + fi) * 0.06;
+        if (pu > 0.96 || pv > 0.96) continue;
+        const p = project(pu, pv, sampleBlendedHeight(pu, pv) + 0.04 + drift * 0.16);
+        const r = 10 + drift * 22;
+        const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
+        g.addColorStop(0, rgba(pal.champagne, alpha * 0.22 * (1 - drift)));
+        g.addColorStop(1, rgba(pal.champagne, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const fp = project(f.u, f.v, sampleBlendedHeight(f.u, f.v) + 0.015);
+      const pulse = 1 + 0.28 * Math.sin(animTime * 5 + fi);
+      ctx.beginPath();
+      ctx.arc(fp.x, fp.y, 5 * pulse * alpha, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(pal.unmatched, alpha * 0.34);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(fp.x, fp.y, 2.4 * alpha, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(pal.champagne, alpha * 0.96);
+      ctx.fill();
+    });
+
+    plumeStations.forEach((st, si) => {
+      const hb = sampleBlendedHeight(st.u, st.v);
+      const base = project(st.u, st.v, hb);
+      const top = project(st.u, st.v, hb + 0.11 * alpha);
+      const ringR = (10 + 4 * Math.sin(animTime * 2.2 + si)) * alpha;
+      ctx.beginPath();
+      ctx.ellipse(base.x, base.y, ringR, ringR * 0.5, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(pal.accent, alpha * 0.45);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(base.x, base.y);
+      ctx.lineTo(top.x, top.y);
+      ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(top.x, top.y, 2.4 * alpha, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(pal.champagne, alpha);
+      ctx.fill();
+    });
+  }
+
+  function drawCanyonProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    ctx.beginPath();
+    for (let k = 0; k <= 28; k++) {
+      const v = lerp(-0.92, 0.92, k / 28);
+      const u = 0.14 * Math.sin(v * 2.2);
+      const p = project(u, v, sampleBlendedHeight(u, v) + 0.015);
+      if (k === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const vt = (animTime * 0.22) % 1;
+    const vv = lerp(-0.85, 0.85, vt);
+    const vu = 0.14 * Math.sin(vv * 2.2);
+    const vp = project(vu, vv, sampleBlendedHeight(vu, vv) + 0.022);
+    [project(-0.55, -0.5, 0.85), project(0.58, 0.3, 0.82)].forEach((sp) => {
+      ctx.beginPath();
+      ctx.setLineDash([3, 4]);
+      ctx.moveTo(vp.x, vp.y);
+      ctx.lineTo(sp.x, sp.y);
+      ctx.strokeStyle = rgba(pal.champagne, alpha * 0.42);
+      ctx.lineWidth = 0.95;
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(vp.x, vp.y, 6 * alpha, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(pal.accent, alpha * 0.28);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(vp.x, vp.y, 2.8 * alpha, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(pal.champagne, alpha);
+    ctx.fill();
+  }
+
+  function drawOceanProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    const ru = 0.08;
+    const rv = -0.05;
+    const rh = sampleBlendedHeight(ru, rv);
+    const legOffsets = [[-0.08, -0.08], [0.08, -0.08], [0.08, 0.08], [-0.08, 0.08]];
+    ctx.strokeStyle = rgba(pal.accent, alpha * 0.78);
+    ctx.lineWidth = 1.25;
+    legOffsets.forEach(([du, dv]) => {
+      const b = project(ru + du, rv + dv, rh);
+      const top = project(ru + du, rv + dv, rh + 0.12 * alpha);
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(top.x, top.y);
+      ctx.stroke();
+    });
+    const deck = [
+      project(ru - 0.11, rv - 0.11, rh + 0.12 * alpha),
+      project(ru + 0.11, rv - 0.11, rh + 0.12 * alpha),
+      project(ru + 0.11, rv + 0.11, rh + 0.12 * alpha),
+      project(ru - 0.11, rv + 0.11, rh + 0.12 * alpha),
+    ];
+    drawPoly(deck, rgba(pal.satBodyLeft, alpha * 0.92), rgba(pal.champagne, alpha * 0.92), 1);
+
+    // Bright SAR double-bounce cross signature
+    const c = project(ru, rv, rh + 0.14 * alpha);
+    ctx.strokeStyle = rgba(pal.champagne, alpha * (0.52 + 0.25 * Math.sin(animTime * 3)));
+    ctx.lineWidth = 1.15;
+    ctx.beginPath();
+    ctx.moveTo(c.x - 18 * alpha, c.y);
+    ctx.lineTo(c.x + 18 * alpha, c.y);
+    ctx.moveTo(c.x, c.y - 18 * alpha);
+    ctx.lineTo(c.x, c.y + 18 * alpha);
+    ctx.stroke();
+
+    // Moving ship with V-wake streak
+    const sv = lerp(-0.85, 0.85, (animTime * 0.14) % 1);
+    const su = 0.54;
+    const sp = project(su, sv, sampleBlendedHeight(su, sv) + 0.015);
+    const wv = Math.max(-0.95, sv - 0.36);
+    const w1 = project(su - 0.16, wv, sampleBlendedHeight(su - 0.16, wv) + 0.008);
+    const w2 = project(su + 0.16, wv, sampleBlendedHeight(su + 0.16, wv) + 0.008);
+    ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.38);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(w1.x, w1.y);
+    ctx.lineTo(sp.x, sp.y);
+    ctx.lineTo(w2.x, w2.y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(sp.x, sp.y, 2.5 * alpha, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(pal.champagne, alpha);
+    ctx.fill();
+  }
+
+  /* ------------------------------------------------------------------------
      Orbiting Satellite & Volumetric Swath Beam
      ------------------------------------------------------------------------ */
   function getOrbitPoint(uOrb) {
@@ -1228,8 +1497,15 @@
     const easeT = easeInOutCubic(morphProgress);
     const prevMap = heightmaps[prevScene];
     const currMap = heightmaps[currScene];
-    for (let k = 0; k < currentHeights.length; k++) {
-      currentHeights[k] = lerp(prevMap[k], currMap[k], easeT);
+    const ws = SCENES.map((s) => sceneWeight(s.id));
+    const oceanW = ws[7];
+    for (let i = 0; i < GRID_N; i++) {
+      const u = gridCoord(i);
+      for (let j = 0; j < GRID_N; j++) {
+        const k = idx(i, j);
+        const wave = oceanW > 0.001 ? oceanWaveOffset(u, gridCoord(j), animTime) * oceanW : 0;
+        currentHeights[k] = lerp(prevMap[k], currMap[k], easeT) + wave;
+      }
     }
 
     const sweepFrac = clamp(cycleElapsed / CYCLE_MS, 0, 1);
@@ -1247,19 +1523,18 @@
     const uOrb = prefersReduced ? 0.5 : lerp(0.24, 0.76, passT);
     const swathV = prefersReduced ? 0.0 : lerp(-0.74, 0.74, passT);
 
-    const w0 = sceneWeight(0);
-    const w1 = sceneWeight(1);
-    const w2 = sceneWeight(2);
-    const w3 = sceneWeight(3);
-
     ctx.clearRect(0, 0, width, height);
     drawGroundShadow(pal);
-    drawTerrainAndSkirts(project, pal, w0, w1, w2, w3, swathV);
+    drawTerrainAndSkirts(project, pal, ws, swathV);
 
-    drawCoastlineProps(project, pal, w0);
-    drawMountainProps(project, pal, w1);
-    drawCityProps(project, pal, w2);
-    drawForestProps(project, pal, w3);
+    drawCoastlineProps(project, pal, ws[0]);
+    drawMountainProps(project, pal, ws[1]);
+    drawCityProps(project, pal, ws[2]);
+    drawForestProps(project, pal, ws[3]);
+    drawBasinProps(project, pal, ws[4]);
+    drawPlumeProps(project, pal, ws[5]);
+    drawCanyonProps(project, pal, ws[6]);
+    drawOceanProps(project, pal, ws[7]);
 
     drawSatelliteAndBeam(project, pal, swathV, uOrb, passT);
 

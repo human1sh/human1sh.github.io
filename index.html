@@ -23,10 +23,10 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261222b" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261222c" />
   <script defer src="assets/js/site.js?v=20261221j"></script>
   <script defer src="assets/js/projects.js?v=20261219b"></script>
-  <script defer src="assets/js/satellite-stage.js?v=20261222b"></script>
+  <script defer src="assets/js/satellite-stage.js?v=20261222c"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -190,19 +190,25 @@
             <div class="stage-progress-fill" id="stage-progress-fill"></div>
           </div>
           <figcaption class="stage-caption">
-            <span class="stage-caption-left">
-              <span class="stage-live-dot" aria-hidden="true"></span>
-              <span id="stage-scene-label">01 · Coastline — Dual-Pol SAR</span>
-            </span>
+            <div class="stage-caption-row">
+              <span class="stage-caption-left">
+                <span class="stage-live-dot" aria-hidden="true"></span>
+                <span id="stage-scene-label">01 · Coastline — Dual-Pol SAR</span>
+              </span>
+              <button type="button" class="stage-ctrl-icon" id="stage-play-toggle" aria-pressed="false" aria-label="Pause scene cycling" title="Pause / Resume">
+                <svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5L7 4.5z"/></svg>
+              </button>
+            </div>
             <div class="stage-controls" role="group" aria-label="Ground imaging scenes">
               <button type="button" class="stage-ctrl-btn" data-scene="0" aria-pressed="true">Coastline</button>
               <button type="button" class="stage-ctrl-btn" data-scene="1" aria-pressed="false">Mountains</button>
               <button type="button" class="stage-ctrl-btn" data-scene="2" aria-pressed="false">City</button>
               <button type="button" class="stage-ctrl-btn" data-scene="3" aria-pressed="false">Forest</button>
-              <button type="button" class="stage-ctrl-icon" id="stage-play-toggle" aria-pressed="false" aria-label="Pause scene cycling" title="Pause / Resume">
-                <svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-                <svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5L7 4.5z"/></svg>
-              </button>
+              <button type="button" class="stage-ctrl-btn" data-scene="4" aria-pressed="false">Basin</button>
+              <button type="button" class="stage-ctrl-btn" data-scene="5" aria-pressed="false">Plume</button>
+              <button type="button" class="stage-ctrl-btn" data-scene="6" aria-pressed="false">Canyon</button>
+              <button type="button" class="stage-ctrl-btn" data-scene="7" aria-pressed="false">Ocean</button>
             </div>
           </figcaption>
         </figure>
