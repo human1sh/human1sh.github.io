@@ -255,7 +255,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
       <h3>What remains open (honest limits)</h3>
       <ul>
         <li><strong>No 3D chemical transport grid:</strong> Algebraic box-model backbone captures advection &amp; boundary-layer dilution, not secondary ozone/nitrate photochemistry.</li>
-        <li><strong>Proxy optical AOD gaps:</strong> All 6 fire features derive from NASA FIRMS active fire counts/FRP (high collinearity, <code>r = 0.84&ndash;0.95</code>). On Temporal OOD 2025 (<code>200k / 100k</code>), pruning to 3 fire features improves <code>HGB</code> (<code>MAE 40.19 &rarr; 39.81</code>, <code>R² 0.4446 &rarr; 0.4629</code>), while a compact <code>MLP (Huber)</code> scores best on <code>met+PBLH</code> alone (<code>38.73 / 0.4828</code>)&mdash;showing most skill comes from meteorology + PBLH. Zero wind violations are a built-in structural constraint.</li>
+        <li><strong>Proxy optical AOD gaps &amp; seasonal fire split:</strong> All 6 fire features derive from NASA FIRMS counts/FRP (high collinearity, <code>r = 0.84&ndash;0.95</code>). On Temporal OOD 2025 (<code>200k / 100k</code>), pooled error is driven by <code>met+PBLH</code>, hiding a stark seasonal split: <strong>post-monsoon <em>parali</em></strong> drops sharply with 3 fire features (<code>HGB 65.13 &rarr; 53.07</code>, <code>&minus;12.06 &mu;g/m&sup3;</code>; <code>MLP 66.64 &rarr; 61.93</code>), while <strong>winter</strong> worsens (<code>HGB 66.10 &rarr; 72.18</code>). Zero wind violations are a built-in structural constraint.</li>
         <li><strong>Station density skew:</strong> Receptor corridors have dense CPCB monitors while rural upwind fetch zones rely heavily on satellite Thermal IR.</li>
       </ul>
     </div>
