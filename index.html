@@ -264,9 +264,61 @@
     <!-- Categorized Applied Systems (5) + Separate Academia Projects (4) -->
     <section class="home-section wrap" id="projects" aria-labelledby="projects-heading">
       <div class="home-heading">
-        <h2 id="projects-heading">Projects</h2>
-        <p>Pick a lane. The scientific method is the same; the application is civil or defence.</p>
+        <h2 id="projects-heading">One foundation. Two mission worlds.</h2>
+        <p>Same physics-first measurement toolkit applied to two distinct operational environments.</p>
         <p class="pj-tier-note">4 Signature Projects (RADAR-HSI, SHVAAS, VARNA, VISTAR) &middot; 4 Complementary Applied (NETRA, DISHA, TRINETRA, LUMEN) &middot; 6 Research Foundations</p>
+      </div>
+      <div class="mission-worlds" aria-label="Mission environments branching from one scientific foundation">
+        <div class="mw-root">
+          <span class="mw-eyebrow">Shared Foundation</span>
+          <strong>Remote sensing &middot; Signal processing &middot; Physical modelling &middot; Machine learning</strong>
+        </div>
+        <div class="mw-branches" aria-hidden="true"><span></span><span></span></div>
+        <div class="mw-grid">
+          <button type="button" class="mw-card mw-card--civil" onclick="document.getElementById('pj-tab-civil')?.click();document.querySelector('.pj-stage')?.scrollIntoView({behavior:'smooth',block:'start'});">
+            <svg class="mw-viz" viewBox="0 0 180 78" role="presentation" aria-hidden="true">
+              <rect x="0" y="0" width="180" height="78" rx="6" fill="#0d0f14"/>
+              <path d="M8 58 Q45 34 86 50 T172 30" fill="none" stroke="rgba(125,211,252,.45)" stroke-width="1.3"/>
+              <path d="M8 44 Q52 18 96 36 T172 18" fill="none" stroke="rgba(229,168,85,.5)" stroke-width="1.2"/>
+              <path d="M8 68 Q60 52 110 64 T172 48" fill="none" stroke="rgba(125,211,252,.28)" stroke-width="1.1"/>
+              <rect class="mw-scanline" x="0" y="0" width="22" height="78" fill="url(#mwScanGrad)"/>
+              <defs><linearGradient id="mwScanGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgba(125,211,252,0)"/><stop offset="50%" stop-color="rgba(125,211,252,.28)"/><stop offset="100%" stop-color="rgba(125,211,252,0)"/></linearGradient></defs>
+              <circle cx="58" cy="40" r="2.6" fill="#7dd3fc"/>
+              <circle cx="128" cy="30" r="2.6" fill="#e5a855"/>
+            </svg>
+            <span class="mw-meta">
+              <span class="mw-num">01 &middot; Civilian Applications</span>
+              <span class="mw-title">Measure, monitor, manage.</span>
+              <span class="mw-sub">Understanding our changing world: water, deformation, urban light &amp; air quality.</span>
+              <span class="mw-list">VISTAR &middot; SHVAAS &middot; LUMEN &middot; TRINETRA &rarr;</span>
+            </span>
+          </button>
+          <button type="button" class="mw-card mw-card--defence" onclick="document.getElementById('pj-tab-defence')?.click();document.querySelector('.pj-stage')?.scrollIntoView({behavior:'smooth',block:'start'});">
+            <svg class="mw-viz" viewBox="0 0 180 78" role="presentation" aria-hidden="true">
+              <rect x="0" y="0" width="180" height="78" rx="6" fill="#0d0d11"/>
+              <g transform="translate(90,39)">
+                <circle r="31" fill="none" stroke="rgba(229,168,85,.28)" stroke-width="1"/>
+                <circle r="20" fill="none" stroke="rgba(229,168,85,.22)" stroke-width="1"/>
+                <circle r="9" fill="none" stroke="rgba(229,168,85,.22)" stroke-width="1"/>
+                <line x1="-34" y1="0" x2="34" y2="0" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+                <line x1="0" y1="-34" x2="0" y2="34" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+                <g class="mw-radar-arm">
+                  <path d="M0 0 L0 -31 A31 31 0 0 1 22 -22 Z" fill="rgba(229,168,85,.28)"/>
+                  <line x1="0" y1="0" x2="0" y2="-31" stroke="#f7d89c" stroke-width="1.3"/>
+                </g>
+                <circle class="mw-blip" cx="14" cy="-12" r="2.6" fill="#4ade80"/>
+                <circle class="mw-blip mw-blip--d" cx="-18" cy="9" r="2.3" fill="#f7d89c"/>
+              </g>
+            </svg>
+            <span class="mw-meta">
+              <span class="mw-num">02 &middot; Defence &amp; Security</span>
+              <span class="mw-title">Detect, interpret, protect.</span>
+              <span class="mw-sub">Sensing in complex environments: maritime SAR, spectral targets, siting &amp; PNT.</span>
+              <span class="mw-list">RADAR-HSI &middot; VARNA &middot; NETRA &middot; DISHA &rarr;</span>
+            </span>
+          </button>
+        </div>
+        <p class="mw-note">Grouped by <strong>primary application</strong>; underlying methods are dual-use (e.g., <em>NETRA</em> siting, <em>SHVAAS</em> coherence change &amp; <em>VISTAR</em> SAR+optical fusion transfer across both).</p>
       </div>
       <div class="pj-tiles" role="tablist" aria-label="Project lanes">
         <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-civil" id="pj-tab-civil" data-lane="civil">
