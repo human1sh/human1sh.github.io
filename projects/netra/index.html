@@ -280,7 +280,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
       <h3>What remains open (honest limits)</h3>
       <ul>
         <li><strong>No classified emitter specs:</strong> Radar RCS and LWIR NETD use published unclassified envelopes rather than restricted operational system parameters.</li>
-        <li><strong>Generated land cover proxy:</strong> Terrain elevation (<code>CartoDEM 30 m</code>) and weather (<code>INSAT-3DR</code>) are real ISRO data; land cover/clutter classes are currently generated from elevation thresholds in <code>src/netra/dem.py</code>.</li>
+        <li><strong>Generated land cover proxy (with real LISS-3 L2 staged):</strong> Terrain elevation (<code>CartoDEM 30 m</code>) and weather (<code>INSAT-3DR</code>) are real ISRO data; two real <code>ResourceSat-2A LISS-3 L2</code> scenes (Dec 2026) are downloaded &amp; analyzed, with optional <code>--landcover-tif</code> ingestion in <code>main.py</code>. Elevation-threshold clutter remains default until illumination-calibrated reflectance removes winter shadow-as-water misclassification.</li>
         <li><strong>Plain-greedy optimizer ablation:</strong> On both real CartoDEM AOIs, plain submodular greedy matches full NETRA (greedy + 1-swap + SA) with <strong><code>+0.00 pp</code></strong> incremental gain (<code>Ladakh 47.55%</code>, <code>Arunachal 23.84%</code>).</li>
         <li><strong>Single-frame weather envelopes:</strong> Seasonal P50/P90 visibility &amp; rain rate come from staged INSAT-3DR snapshots (15 Jul 2025), not yet multi-year climatology.</li>
       </ul>
