@@ -5473,6 +5473,11 @@ body.no-top-bar #projects {
   margin-top: 0.4rem;
 }
 
+#publications .citations {
+  list-style: none;
+  padding-left: 0;
+}
+
 .pj-prov {
   display: inline-flex;
   align-items: center;
