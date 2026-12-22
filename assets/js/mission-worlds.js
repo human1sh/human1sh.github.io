@@ -1,6 +1,6 @@
-/* Single-screen HiDPI Canvas visualisations reflecting REAL methods & canonical
- * results for each of the 8 Civil & Defence projects. Nothing decorative/fake.
- * Auto-cycles every 5.0 s; hover/focus any project row to lock its visual.
+/* Single-screen HiDPI Canvas animations for Civil & Defence mission worlds.
+ * Pure representative visual situations (NO figures, NO charts, NO metric dumps).
+ * Auto-cycles every 5.0 s; hover/focus any project row to lock its animation.
  */
 (function () {
   'use strict';
@@ -28,304 +28,311 @@
 
   function bgBase(ctx, w, h, tint) {
     ctx.clearRect(0, 0, w, h);
-    const g = ctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.48, 12, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
     g.addColorStop(0, tint);
     g.addColorStop(1, '#0e0e0d');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
   }
 
-  function header(ctx, w, text, sub, color) {
-    ctx.fillStyle = 'rgba(16, 16, 15, 0.88)';
-    ctx.fillRect(8, 8, w - 16, 20);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 0.9;
-    ctx.strokeRect(8, 8, w - 16, 20);
-    ctx.fillStyle = color;
+  function pill(ctx, text, color) {
     ctx.font = '600 9.5px ui-monospace, SFMono-Regular, monospace';
-    ctx.fillText(text, 15, 21.5);
-    if (sub) {
-      ctx.fillStyle = 'rgba(218, 218, 222, 0.72)';
-      ctx.textAlign = 'right';
-      ctx.fillText(sub, w - 15, 21.5);
-      ctx.textAlign = 'left';
-    }
-  }
-
-  function hbar(ctx, x, y, maxW, h, frac, color, label, valText) {
-    ctx.fillStyle = 'rgba(218, 218, 222, 0.86)';
-    ctx.font = '500 9.5px ui-monospace, SFMono-Regular, monospace';
-    ctx.fillText(label, x, y + h - 2);
-    const bx = x + 102;
-    const bw = Math.max(30, maxW - 102 - 66);
-    ctx.fillStyle = 'rgba(255,255,255,0.06)';
-    ctx.fillRect(bx, y + 1, bw, h - 2);
+    const tw = ctx.measureText(text).width;
+    ctx.fillStyle = 'rgba(16, 16, 15, 0.84)';
+    ctx.fillRect(10, 10, tw + 16, 20);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(10, 10, tw + 16, 20);
     ctx.fillStyle = color;
-    ctx.fillRect(bx, y + 1, Math.max(2, bw * Math.min(1, Math.max(0, frac))), h - 2);
-    ctx.fillStyle = color;
-    ctx.fillText(valText, bx + bw + 6, y + h - 2);
+    ctx.fillText(text, 18, 23.5);
   }
 
   function drawCivil(ctx, w, h, stage, t) {
-    bgBase(ctx, w, h, '#121820');
-    const padX = 14;
-    const innerW = w - padX * 2;
+    bgBase(ctx, w, h, '#111820');
+
+    // Subtle coordinate grid
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.06)';
+    ctx.lineWidth = 1;
+    const step = Math.max(28, w / 14);
+    for (let x = 0; x < w; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 0; y < h; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
 
     if (stage === 0) {
-      // VISTAR: Real 56 m RPC shift (+22 E, -53 N m) -> 2D FFT fix -> AP@50 jump
-      header(ctx, w, 'VISTAR · 56 m RPC FIX', '37 TEST TILES · 44 PONDS', '#7dd3fc');
-      const align = reduced ? 1 : (0.5 - 0.5 * Math.cos(Math.min(1, ((t % CYCLE_SEC) / 3.2)) * Math.PI));
-      const sx = 22 * (1 - align) * 0.7;
-      const sy = -53 * (1 - align) * 0.36;
-
-      // Left schematic: true vs unaligned polygons
-      const lx = w * 0.25, ly = h * 0.59;
-      ctx.strokeStyle = 'rgba(125,211,252,0.14)';
-      ctx.lineWidth = 0.8;
-      for (let gx = -56; gx <= 56; gx += 28) {
-        ctx.beginPath(); ctx.moveTo(lx + gx, ly - 44); ctx.lineTo(lx + gx, ly + 44); ctx.stroke();
-      }
-      const ponds = [[-22, -12, 22, 13], [16, 12, 20, 11], [-18, 22, 13, 8]];
-      ponds.forEach(([ox, oy, rx, ry]) => {
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
-        ctx.strokeStyle = '#7dd3fc';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.ellipse(lx + ox, ly + oy, rx, ry, 0.2, 0, Math.PI * 2);
+      // VISTAR: Pond auditing — drifted map outlines snapping onto true water bodies
+      const phase = reduced ? 1 : (0.5 - 0.5 * Math.cos(Math.min(1, ((t % CYCLE_SEC) / 3.2)) * Math.PI));
+      const dx = 22 * (1 - phase);
+      const dy = -14 * (1 - phase);
+      const ponds = [
+        [0.24, 0.50, 0.095, 0.14, 0.25],
+        [0.50, 0.42, 0.125, 0.17, -0.18],
+        [0.74, 0.60, 0.105, 0.14, 0.35],
+        [0.39, 0.74, 0.075, 0.10, -0.3]
+      ];
+      ponds.forEach(([px, py, rx, ry, rot]) => {
+        const cx = w * px, cy = h * py;
+        // True water body
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, w * rx, h * ry, rot, 0, Math.PI * 2);
         ctx.fill(); ctx.stroke();
-        ctx.setLineDash([3, 2]);
-        ctx.strokeStyle = align > 0.9 ? 'rgba(74,222,128,0.85)' : 'rgba(248,113,113,0.85)';
-        ctx.beginPath(); ctx.ellipse(lx + ox + sx, ly + oy + sy, rx, ry, 0.2, 0, Math.PI * 2);
-        ctx.stroke(); ctx.setLineDash([]);
+        // Audit outline snapping into registration
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = phase > 0.92 ? 'rgba(74, 222, 128, 0.9)' : 'rgba(248, 113, 113, 0.8)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(cx + dx, cy + dy, w * rx, h * ry, rot, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
       });
-      ctx.fillStyle = '#d8c28f';
-      ctx.font = '600 9px ui-monospace, monospace';
-      ctx.fillText(align > 0.9 ? 'FFT aligned (0 m)' : '+22 E, −53 N m offset', lx - 54, h - 12);
-
-      // Right: real AP@50 progression
-      const rx = w * 0.48, rw = w - rx - 14;
-      ctx.fillStyle = 'rgba(218,218,222,0.68)';
-      ctx.font = '600 9px ui-monospace, monospace';
-      ctx.fillText('AP@50 PROGRESSION (REAL EO)', rx, 52);
-      hbar(ctx, rx, 64, rw, 15, 0.1058 / 0.45, '#f87171', 'Unaligned YOLO', '0.1058');
-      hbar(ctx, rx, 86, rw, 15, 0.2360 / 0.45, '#9ca3af', 'NDWI baseline', '0.2360');
-      hbar(ctx, rx, 108, rw, 15, 0.2561 / 0.45, '#fbbf24', '+56 m RPC fix', '0.2561');
-      hbar(ctx, rx, 130, rw, 15, 0.3834 / 0.45, '#4ade80', 'EO-safe 512 px', '0.3834');
+      // Soft satellite scan sweep
+      const scanY = ((t * 38) % (h + 30)) - 15;
+      const sg = ctx.createLinearGradient(0, scanY - 12, 0, scanY + 12);
+      sg.addColorStop(0, 'rgba(125,211,252,0)');
+      sg.addColorStop(0.5, 'rgba(125,211,252,0.2)');
+      sg.addColorStop(1, 'rgba(125,211,252,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, scanY - 12, w, 24);
+      pill(ctx, 'VISTAR · Pond auditing', '#7dd3fc');
     } else if (stage === 1) {
-      // SHVAAS: Real 3-AOI NISAR vs MintPy 1.6.4 RMS comparison
-      header(ctx, w, 'SHVAAS · NISAR vs MINTPY 1.6.4', 'REAL SAR · NO GNSS', '#7dd3fc');
-      const by = 46;
-      const maxMm = 34;
-      const rows = [
-        ['Langtang (steep)', 21.62, 13.13, '−39.3%', '#4ade80'],
-        ['Joshimath (slope)', 14.53, 15.68, '+7.9%', '#f87171'],
-        ['Delhi-NCR (flat)', 29.93, 31.99, '+6.9%', '#f87171']
-      ];
-      const barX = padX + 114;
-      const barMax = w - barX - 66;
-      rows.forEach(([name, mp, pinn, delta, dCol], idx) => {
-        const y = by + idx * 38;
-        ctx.fillStyle = 'rgba(228,228,231,0.9)';
-        ctx.font = '600 9.5px ui-monospace, monospace';
-        ctx.fillText(name, padX, y + 18);
-        // MintPy bar
-        ctx.fillStyle = 'rgba(156,163,175,0.65)';
-        ctx.fillRect(barX, y + 4, barMax * (mp / maxMm), 9);
-        // PINN bar
-        ctx.fillStyle = dCol;
-        ctx.fillRect(barX, y + 16, barMax * (pinn / maxMm), 9);
-        ctx.font = '600 9.5px ui-monospace, monospace';
-        ctx.fillText(delta, barX + barMax + 8, y + 20);
-      });
-      ctx.fillStyle = 'rgba(156,163,175,0.85)';
-      ctx.font = '500 9px ui-monospace, monospace';
-      ctx.fillText('■ MintPy RMS (mm)   ', padX, h - 13);
-      ctx.fillStyle = '#4ade80';
-      ctx.fillText('■ PINN wins steep   ', padX + 112, h - 13);
-      ctx.fillStyle = '#f87171';
-      ctx.fillText('■ MintPy wins (+7–8%)', padX + 228, h - 13);
+      // SHVAAS: InSAR interferometric phase fringes over deforming slope
+      const cx = w * 0.52, cy = h * 0.54;
+      for (let r = 1; r <= 8; r++) {
+        const rad = r * Math.min(w, h) * 0.068 + Math.sin(t * 1.3 + r * 0.7) * 3;
+        const hue = 188 + (r % 4) * 26;
+        ctx.strokeStyle = `hsla(${hue}, 80%, 64%, ${0.86 - r * 0.07})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rad * 1.45, rad * 0.9, -0.22, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      // Subtle atmospheric drift veil
+      const vx = ((t * 28) % (w + 180)) - 90;
+      const vg = ctx.createRadialGradient(vx, h * 0.45, 8, vx, h * 0.45, 110);
+      vg.addColorStop(0, 'rgba(216, 194, 143, 0.14)');
+      vg.addColorStop(1, 'rgba(216, 194, 143, 0)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, w, h);
+      pill(ctx, 'SHVAAS · Ground deformation fringes', '#7dd3fc');
     } else if (stage === 2) {
-      // LUMEN: Radiance-conserving 460 m -> 24 m -> 4.8 m cascade
-      header(ctx, w, 'LUMEN · FLUX-CONSERVING CASCADE', 'PROXY · NO 4.8 m GT', '#d8c28f');
-      const boxes = [
-        { x: w * 0.08, s: 76, res: 'VIIRS 460 m', sub: '1 px input', cells: 1 },
-        { x: w * 0.40, s: 76, res: 'LISS-3 24 m', sub: '0.34% err', cells: 4 },
-        { x: w * 0.72, s: 76, res: 'LISS-4 4.8 m', sub: '39.1× road', cells: 8 }
-      ];
-      const by = h * 0.34;
-      boxes.forEach((b, bi) => {
-        ctx.strokeStyle = bi === 2 ? '#d8c28f' : '#7dd3fc';
-        ctx.lineWidth = 1.3;
-        ctx.strokeRect(b.x, by, b.s, b.s);
-        const cs = b.s / b.cells;
-        for (let r = 0; r < b.cells; r++) {
-          for (let c = 0; c < b.cells; c++) {
-            const road = bi === 2 ? ((r === 3 || r === 4 || c === 3) ? 0.85 : 0.1) : bi === 1 ? ((r + c === 3 || c === 1) ? 0.65 : 0.18) : 0.42;
-            const pulse = bi === 2 ? 0.92 + 0.08 * Math.sin(t * 2 + r) : 1;
-            ctx.fillStyle = `rgba(216,194,143,${(road * pulse).toFixed(2)})`;
-            ctx.fillRect(b.x + c * cs + 0.6, by + r * cs + 0.6, cs - 1.2, cs - 1.2);
-          }
-        }
-        ctx.fillStyle = '#f4f4f5';
-        ctx.font = '600 9.5px ui-monospace, monospace';
-        ctx.fillText(b.res, b.x, by + b.s + 14);
-        ctx.fillStyle = 'rgba(216,194,143,0.82)';
-        ctx.font = '500 8.5px ui-monospace, monospace';
-        ctx.fillText(b.sub, b.x, by + b.s + 26);
-        if (bi < 2) {
-          ctx.fillStyle = '#d8c28f';
-          ctx.font = '600 14px ui-monospace, monospace';
-          ctx.fillText('→', b.x + b.s + 16, by + b.s / 2 + 5);
-        }
-      });
-      ctx.fillStyle = 'rgba(218,218,222,0.75)';
-      ctx.font = '500 8.8px ui-monospace, monospace';
-      ctx.fillText('Block flux conserved: 0.000013% err · 6,755 QField road segments', padX, h - 10);
-    } else {
-      // TRINETRA: Matched 25-feature OOD 2025 (HistGBR wins MAE; Hard-Mono PINN 0% violations)
-      header(ctx, w, 'TRINETRA · 4.68M CPCB RECORDS', 'OOD 2025 · REAL GT', '#7dd3fc');
-      ctx.fillStyle = 'rgba(218,218,222,0.72)';
-      ctx.font = '600 9px ui-monospace, monospace';
-      ctx.fillText('MATCHED MAE (µg/m³, LOWER IS BETTER)', padX, 46);
-      hbar(ctx, padX, 54, innerW, 13, 29.99 / 36, '#4ade80', 'HistGBR (best)', '29.99');
-      hbar(ctx, padX, 71, innerW, 13, 31.37 / 36, '#7dd3fc', 'PINN (λ=5)', '31.37');
-      hbar(ctx, padX, 88, innerW, 13, 31.83 / 36, '#fbbf24', 'Unconstr. MLP', '31.83');
+      // LUMEN: Coarse glow resolving into urban night-time streetlamp network
+      const cx = w * 0.5, cy = h * 0.54;
+      const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(w, h) * 0.48);
+      glow.addColorStop(0, 'rgba(216, 194, 143, 0.18)');
+      glow.addColorStop(1, 'rgba(216, 194, 143, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = 'rgba(218,218,222,0.72)';
-      ctx.font = '600 9px ui-monospace, monospace';
-      ctx.fillText('WIND-DILUTION VIOLATIONS (LOWER IS BETTER)', padX, 118);
-      hbar(ctx, padX, 124, innerW, 13, 9.03 / 20, '#fbbf24', 'HistGBR', '9.03%');
-      hbar(ctx, padX, 141, innerW, 13, 0.02, '#4ade80', 'Hard-Mono PINN', '0.00%');
+      // Street arteries
+      ctx.strokeStyle = 'rgba(197, 161, 90, 0.45)';
+      ctx.lineWidth = 1.4;
+      const roads = [
+        [0.08, 0.34, 0.92, 0.38],
+        [0.06, 0.56, 0.94, 0.52],
+        [0.10, 0.76, 0.90, 0.70],
+        [0.26, 0.18, 0.32, 0.88],
+        [0.54, 0.16, 0.50, 0.90],
+        [0.78, 0.22, 0.74, 0.86]
+      ];
+      roads.forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath(); ctx.moveTo(w * x1, h * y1); ctx.lineTo(w * x2, h * y2); ctx.stroke();
+      });
+      // Pulsing streetlight nodes along corridors
+      for (let i = 0; i < 18; i++) {
+        const [x1, y1, x2, y2] = roads[i % roads.length];
+        const u = 0.16 + ((i * 0.29) % 0.68);
+        const px = w * (x1 + (x2 - x1) * u);
+        const py = h * (y1 + (y2 - y1) * u);
+        const r = 7 + 4 * (0.5 + 0.5 * Math.sin(t * 2.1 + i));
+        const lg = ctx.createRadialGradient(px, py, 0, px, py, r * 2.2);
+        lg.addColorStop(0, 'rgba(247, 216, 156, 0.95)');
+        lg.addColorStop(1, 'rgba(197, 161, 90, 0)');
+        ctx.fillStyle = lg;
+        ctx.beginPath(); ctx.arc(px, py, r * 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+      pill(ctx, 'LUMEN · Urban night-lighting', '#d8c28f');
+    } else {
+      // TRINETRA: Drifting air-quality plume across ground monitoring stations
+      for (let i = 0; i < 9; i++) {
+        const drift = ((t * 16 + i * 52) % (w + 140)) - 70;
+        const py = h * (0.50 + Math.sin(i * 0.9 + t * 0.7) * 0.13);
+        const rad = 28 + (i % 4) * 16;
+        const g = ctx.createRadialGradient(drift, py, 0, drift, py, rad);
+        g.addColorStop(0, 'rgba(216, 194, 143, 0.26)');
+        g.addColorStop(1, 'rgba(216, 194, 143, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(drift, py, rad, 0, Math.PI * 2); ctx.fill();
+      }
+      // Ground stations
+      [[0.22, 0.62], [0.42, 0.44], [0.60, 0.58], [0.78, 0.40], [0.52, 0.74]].forEach(([sx, sy], i) => {
+        const px = w * sx, py = h * sy;
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(74, 222, 128, 0.5)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(px, py, 9 + Math.sin(t * 2.4 + i) * 3.5, 0, Math.PI * 2); ctx.stroke();
+      });
+      pill(ctx, 'TRINETRA · Smoke plume & stations', '#7dd3fc');
     }
   }
 
   function drawDefence(ctx, w, h, stage, t) {
     bgBase(ctx, w, h, '#17140f');
-    const padX = 14;
-    const innerW = w - padX * 2;
+    const cx = w * 0.5, cy = h * 0.54;
+    const maxR = Math.min(w, h) * 0.42;
 
     if (stage === 0) {
-      // RADAR-HSI: Local CA-CFAR cell/guard window on xView3 5-swath sea clutter + AIS triage
-      header(ctx, w, 'RADAR-HSI · xVIEW3 CFAR + AIS', '5 SWATHS · F1 0.549', '#d8c28f');
-      const cx = w * 0.28, cy = h * 0.57;
-      // Outer reference ring, guard ring, bright CUT target
-      ctx.strokeStyle = 'rgba(197,161,90,0.45)';
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(cx - 46, cy - 36, 92, 72);
-      ctx.strokeStyle = 'rgba(248,113,113,0.7)';
-      ctx.setLineDash([3, 2]);
-      ctx.strokeRect(cx - 22, cy - 18, 44, 36);
-      ctx.setLineDash([]);
-      const pulse = 5 + Math.sin(t * 2.5) * 1.4;
-      ctx.fillStyle = '#4ade80';
-      ctx.beginPath(); ctx.arc(cx, cy, pulse, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(218,218,222,0.78)';
-      ctx.font = '500 8.5px ui-monospace, monospace';
-      ctx.fillText('CUT · Ref. clutter', cx - 44, h - 12);
-
-      // Right: real benchmark numbers
-      const rx = w * 0.50, rw = w - rx - 14;
-      ctx.fillStyle = 'rgba(218,218,222,0.72)';
-      ctx.font = '600 9px ui-monospace, monospace';
-      ctx.fillText('EXTERNAL GT BENCHMARK (xVIEW3)', rx, 52);
-      hbar(ctx, rx, 66, rw, 15, 0.549, '#4ade80', '5-swath F1', '0.549');
-      hbar(ctx, rx, 89, rw, 15, 0.450, '#d8c28f', '1-swath F1', '0.450');
-      ctx.fillStyle = 'rgba(218,218,222,0.75)';
-      ctx.font = '500 9px ui-monospace, monospace';
-      ctx.fillText('n = 293 vessels · 8,389 km²', rx, 126);
-      ctx.fillText('0.92 FA/100 km² · AIS triage', rx, 142);
-    } else if (stage === 1) {
-      // VARNA: 14 US real scenes (AUC vs Pd@1%) + synthetic shadow drop
-      header(ctx, w, 'VARNA · 14 REAL US SCENES', 'AUC vs Pd@1% FA', '#d8c28f');
-      hbar(ctx, padX, 44, innerW, 13, 0.454, '#7dd3fc', 'Global RX Pd@1%', '0.454 (AUC .96)');
-      hbar(ctx, padX, 63, innerW, 13, 0.6535, '#4ade80', 'CEM Pd@1% (full)', '0.654 (AUC .88)');
-      hbar(ctx, padX, 82, innerW, 13, 0.9117, '#d8c28f', 'CEM 8× band cut', '0.912 AUC');
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-      ctx.beginPath(); ctx.moveTo(padX, 108); ctx.lineTo(w - padX, 108); ctx.stroke();
-      ctx.fillStyle = 'rgba(216,194,143,0.85)';
-      ctx.font = '600 9px ui-monospace, monospace';
-      ctx.fillText('SYNTHETIC INDIAN SHADOW DROP (1.0× → 0.25×)', padX, 124);
-      hbar(ctx, padX, 131, innerW, 12, 0.238 / 0.28, '#f87171', 'CEM drop', '−0.238 AUC');
-      hbar(ctx, padX, 147, innerW, 12, 0.008, '#4ade80', 'DualHead drop', '−0.003 AUC');
-    } else if (stage === 2) {
-      // NETRA: CartoDEM 30 m crest shadow vs shoulder siting + 4-regime coverage
-      header(ctx, w, 'NETRA · CartoDEM 30 m SITING', 'SIM. COVERAGE · 4 REGIMES', '#d8c28f');
-      // Ridge cross-section
-      const gx = padX, gw = w * 0.46, gy = h - 22;
-      ctx.fillStyle = 'rgba(197,161,90,0.15)';
-      ctx.strokeStyle = '#c5a15a';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(gx, gy);
-      ctx.lineTo(gx + gw * 0.22, gy - 68);
-      ctx.lineTo(gx + gw * 0.36, gy - 48);
-      ctx.lineTo(gx + gw * 0.56, gy - 84);
-      ctx.lineTo(gx + gw * 0.78, gy - 36);
-      ctx.lineTo(gx + gw, gy - 54);
-      ctx.lineTo(gx + gw, gy);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      // Peak dead zone vs shoulder LOS ray
-      const sx = gx + gw * 0.56, sy = gy - 86;
-      ctx.strokeStyle = 'rgba(74,222,128,0.65)';
-      ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(gx + gw * 0.96, gy - 58); ctx.stroke();
-      ctx.strokeStyle = 'rgba(248,113,113,0.65)';
-      ctx.setLineDash([3, 2]);
-      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(gx + gw * 0.78, gy - 12); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(sx, sy, 3.8, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(248,113,113,0.85)';
-      ctx.font = '500 8.5px ui-monospace, monospace';
-      ctx.fillText('Dead-zone trap', gx + 4, h - 8);
-
-      const rx = w * 0.52, rw = w - rx - 14;
-      hbar(ctx, rx, 50, rw, 14, 0.979, '#4ade80', 'Jaisalmer', '97.9%');
-      hbar(ctx, rx, 72, rw, 14, 0.597, '#7dd3fc', 'Vizag coast', '59.7%');
-      hbar(ctx, rx, 94, rw, 14, 0.475, '#d8c28f', 'Ladakh', '47.5%');
-      hbar(ctx, rx, 116, rw, 14, 0.238, '#fbbf24', 'Arunachal', '23.8%');
-      ctx.fillStyle = 'rgba(218,218,222,0.72)';
-      ctx.font = '500 8.5px ui-monospace, monospace';
-      ctx.fillText('Alpine greedy tie: +0.00 pp', rx, h - 10);
-    } else {
-      // DISHA: Real comma2k19 replay -> Clean vs Step spoof vs Slow ramp blind spot
-      header(ctx, w, 'DISHA · comma2k19 REPLAY', '10-Hz GNSS + 104-Hz IMU', '#d8c28f');
-      const gx = padX, gw = innerW, gy = h - 38, gh = h - 82;
-      // Axis baseline
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      // RADAR-HSI: Classic rotating maritime radar sweep & vessel blips
+      ctx.strokeStyle = 'rgba(197, 161, 90, 0.24)';
       ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
-      // CUSUM threshold dashed line
-      const thY = gy - gh * 0.46;
-      ctx.strokeStyle = 'rgba(216,194,143,0.55)';
-      ctx.setLineDash([4, 3]);
-      ctx.beginPath(); ctx.moveTo(gx, thY); ctx.lineTo(gx + gw, thY); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#d8c28f';
-      ctx.font = '500 8.5px ui-monospace, monospace';
-      ctx.fillText('4-axis CUSUM gate', gx + gw - 98, thY - 4);
+      [0.32, 0.64, 1.0].forEach(f => {
+        ctx.beginPath(); ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2); ctx.stroke();
+      });
+      ctx.beginPath(); ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR); ctx.stroke();
 
-      // Clean (green flat)
-      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(gx, gy - 8); ctx.lineTo(gx + gw * 0.34, gy - 9); ctx.stroke();
-      // Step spoof (red jump -> 100% TPR, 0.0 s TTA)
-      ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2;
+      const angle = (t * 1.05) % (Math.PI * 2);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, maxR, -0.5, 0); ctx.closePath();
+      ctx.fillStyle = 'rgba(197, 161, 90, 0.24)'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(maxR, 0);
+      ctx.strokeStyle = '#d8c28f'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.restore();
+
+      // Vessel blips inside subtle CFAR guard rings (green = AIS match, red = dark vessel)
+      [[0.34, 0.38, true], [0.64, 0.42, true], [0.58, 0.72, false], [0.39, 0.67, true], [0.70, 0.64, false]].forEach(([bx, by, matched], i) => {
+        const px = w * bx, py = h * by;
+        const pulse = 0.55 + 0.45 * Math.sin(t * 3 + i * 1.4);
+        ctx.strokeStyle = matched ? `rgba(74, 222, 128, ${0.42 * pulse})` : `rgba(248, 113, 113, ${0.55 * pulse})`;
+        ctx.setLineDash([3, 2]);
+        ctx.beginPath(); ctx.arc(px, py, 12 + pulse * 3, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = matched ? '#4ade80' : '#f87171';
+        ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+      });
+      pill(ctx, 'RADAR-HSI · Maritime radar sweep', '#d8c28f');
+    } else if (stage === 1) {
+      // VARNA: Spectral reflectance curves with sweeping wavelength probe & shadow veil
+      const gx = w * 0.10, gw = w * 0.80, gy = h * 0.82, gh = h * 0.48;
+      // Moving shadow band
+      const sx = gx + ((t * 42) % (gw * 0.85));
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+      ctx.fillRect(sx, gy - gh - 12, gw * 0.18, gh + 18);
+
+      // Background clutter spectrum
+      ctx.strokeStyle = 'rgba(216, 194, 143, 0.78)';
+      ctx.setLineDash([5, 3]);
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(gx + gw * 0.34, gy - 9);
-      ctx.lineTo(gx + gw * 0.42, gy - 9);
-      ctx.lineTo(gx + gw * 0.42, gy - gh * 0.86);
-      ctx.lineTo(gx + gw * 0.68, gy - gh * 0.86);
-      ctx.stroke();
-      // Slow ramp (amber creep below gate)
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.setLineDash([4, 2]);
-      ctx.beginPath();
-      ctx.moveTo(gx + gw * 0.68, gy - 10);
-      ctx.lineTo(gx + gw, gy - gh * 0.41);
+      for (let i = 0; i <= 48; i++) {
+        const u = i / 48;
+        const x = gx + u * gw;
+        const y = gy - (0.28 + 0.08 * Math.sin(u * 9 + t * 0.6)) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
       ctx.stroke(); ctx.setLineDash([]);
 
-      ctx.font = '600 8.8px ui-monospace, monospace';
-      ctx.fillStyle = '#4ade80'; ctx.fillText('Clean: 1.71 m', gx, h - 18);
-      ctx.fillStyle = '#f87171'; ctx.fillText('Step: 100% TPR', gx + gw * 0.36, h - 18);
-      ctx.fillStyle = '#fbbf24'; ctx.fillText('Ramp: blind spot', gx + gw * 0.70, h - 18);
+      // Target spectral signature
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const u = i / 48;
+        const step = u < 0.42 ? 0.18 : 0.18 + 0.70 / (1 + Math.exp(-(u - 0.50) * 18));
+        const x = gx + u * gw;
+        const y = gy - (step + 0.03 * Math.sin(u * 14)) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Scanning wavelength probe line
+      const px = gx + ((t * 58) % gw);
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(px, gy - gh - 10); ctx.lineTo(px, gy + 4); ctx.stroke();
+      pill(ctx, 'VARNA · Spectral signature under shadow', '#d8c28f');
+    } else if (stage === 2) {
+      // NETRA: Mountain ridge line-of-sight rays vs occluded shadow zones
+      const gy = h - 10;
+      // Terrain silhouette
+      ctx.fillStyle = 'rgba(197, 161, 90, 0.16)';
+      ctx.strokeStyle = '#c5a15a';
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(w * 0.18, h * 0.54);
+      ctx.lineTo(w * 0.34, h * 0.72);
+      ctx.lineTo(w * 0.50, h * 0.42);
+      ctx.lineTo(w * 0.68, h * 0.70);
+      ctx.lineTo(w * 0.84, h * 0.50);
+      ctx.lineTo(w, h * 0.64);
+      ctx.lineTo(w, gy);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Sensor on ridge shoulder
+      const sx = w * 0.50, sy = h * 0.40;
+      const pulse = 0.5 + 0.5 * Math.sin(t * 2.8);
+      // Visible sightlines
+      ctx.strokeStyle = `rgba(74, 222, 128, ${0.42 + 0.25 * pulse})`;
+      ctx.lineWidth = 1.4;
+      [[0.08, 0.50], [0.24, 0.46], [0.76, 0.44], [0.92, 0.52]].forEach(([rx, ry]) => {
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(w * rx, h * ry); ctx.stroke();
+      });
+      // Blocked valley dead-zones
+      ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+      ctx.setLineDash([4, 3]);
+      [[0.34, 0.80], [0.68, 0.80]].forEach(([rx, ry]) => {
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(w * rx, h * ry); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.45)';
+      ctx.beginPath(); ctx.arc(sx, sy, 11 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+      pill(ctx, 'NETRA · Ridge line-of-sight & blind zones', '#d8c28f');
+    } else {
+      // DISHA: True trajectory vs diverging spoofed GNSS track
+      const u = (t % CYCLE_SEC) / CYCLE_SEC;
+      // True track (green solid)
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.85)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.08, h * 0.66);
+      ctx.bezierCurveTo(w * 0.34, h * 0.62, w * 0.62, h * 0.60, w * 0.92, h * 0.56);
+      ctx.stroke();
+
+      // Diverging spoofed track (amber/red dashed)
+      ctx.strokeStyle = 'rgba(248, 113, 113, 0.88)';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.34, h * 0.63);
+      ctx.bezierCurveTo(w * 0.54, h * 0.56, w * 0.72, h * 0.42, w * 0.90, h * 0.30);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Moving vehicle marker on true track & phantom spoofed marker
+      const tx = w * (0.08 + u * 0.84);
+      const ty = h * (0.66 - u * 0.10);
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath(); ctx.arc(tx, ty, 4.5, 0, Math.PI * 2); ctx.fill();
+      if (u > 0.31) {
+        const s = (u - 0.31) / 0.69;
+        const fx = w * (0.34 + s * 0.56);
+        const fy = h * (0.63 - s * 0.33);
+        ctx.fillStyle = '#f87171';
+        ctx.beginPath(); ctx.arc(fx, fy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+        ctx.beginPath(); ctx.arc(fx, fy, 10 + Math.sin(t * 4) * 3, 0, Math.PI * 2); ctx.stroke();
+      }
+      pill(ctx, 'DISHA · GNSS spoofing drift', '#d8c28f');
     }
   }
 
