@@ -433,7 +433,8 @@ const CITIES = [
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS = 'http://www.w3.org/2000/svg';) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 let cur = 0, cityIdx = 1, animRaf = 0, animT0 = 0, animUpdate = null;
 const svg = $('#svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btnPrev = $('#btn-prev'), btnNext = $('#btn-next'), pipeStrip = $('#pipe-strip');
 function stopAnim(){ if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;} animUpdate=null; }

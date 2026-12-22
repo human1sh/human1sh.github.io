@@ -643,7 +643,8 @@ const PORTS = [
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS = 'http://www.w3.org/2000/svg';) {
+const NS = 'http://www.w3.org/2000/svg';
+function mk(tag, attrs = {}) {
   const el = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   return el;
@@ -1081,7 +1082,8 @@ function jumpChapter(idx, doScroll) {
   if (idx < 0 || idx >= PROJECT.chapters.length) return;
   cur = idx;
   $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
-  deckBody.scrollTop = 0;;
+  deckBody.scrollTop = 0;
+  const chMeta = PROJECT.chapters[idx] || {};
   deckPos.textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + PROJECT.chapters.length;
   btnPrev.disabled = idx === 0;
   btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Technical ref ↓';

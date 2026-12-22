@@ -326,7 +326,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const NS = 'http://www.w3.org/2000/svg';
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 
 const AOIS = [
   { name: 'Ladakh Ridge', elev: '3,151–5,772 m', season: 'Winter P90', peak: '18.9%', rand: '20.0%', netra: '47.5%', p50: '52.4%', drop: '35.3%', redun: '25.0%', mc: '46.2–47.7%', cloud: '18.0% mean (5-date)' },

@@ -313,7 +313,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const NS = 'http://www.w3.org/2000/svg';
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 
 const CLUSTERS = [
   { name: 'Delhi-NCR', role: 'Receptor · IGP', pm: '96.47 µg/m³', cov: '91.06%', oct: '14.35%', apr: '15.57%', pblh: '453 / 933 m', naaqs: '2.41× NAAQS' },

@@ -578,7 +578,8 @@ const AOIS = [
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS = 'http://www.w3.org/2000/svg';) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 
 let cur = 0, aoiIdx = 0, qVal = 0.05, animRaf = 0, animT0 = 0, animUpdate = null;
 const svg = $('#svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btnPrev = $('#btn-prev'), btnNext = $('#btn-next'), pipeStrip = $('#pipe-strip');
@@ -810,7 +811,8 @@ function jumpChapter(idx, doScroll) {
   if (idx < 0 || idx >= PROJECT.chapters.length) return;
   cur = idx;
   $$('.step').forEach((el, k) => el.classList.toggle('on', k === idx));
-  deckBody.scrollTop = 0;;
+  deckBody.scrollTop = 0;
+  const chMeta = PROJECT.chapters[idx] || {};
   deckPos.textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + PROJECT.chapters.length;
   btnPrev.disabled = idx === 0;
   btnNext.textContent = idx < PROJECT.chapters.length - 1 ? 'Next →' : 'Technical ref ↓';

@@ -768,7 +768,8 @@ function jumpChapter(idx, doScroll) {
   if (idx < 0 || idx >= P.chapters.length) return;
   curCh = idx;
   $$('.step').forEach((x, k) => x.classList.toggle('on', k === idx));
-  $('.deck-body').scrollTop = 0;;
+  $('.deck-body').scrollTop = 0;
+  const chMeta = P.chapters[idx] || {};
   $('#deck-pos').textContent = String(idx + 1).padStart(2, '0') + ' — ' + String(chMeta.stage || 'Step').toUpperCase() + ' | ' + (idx + 1) + ' OF ' + P.chapters.length;
   $('#btn-prev').disabled = idx === 0;
   $('#btn-next').textContent = idx < P.chapters.length - 1 ? 'Next \u2192' : 'Technical ref \u2193';
