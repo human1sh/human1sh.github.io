@@ -32,7 +32,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Interactive Satellite Ground-Imaging Canvas Stage
+     2. Interactive Satellite Ground-Imaging Canvas Stage (9 Curated Scenes)
      ------------------------------------------------------------------------ */
   const canvas = document.getElementById("satellite-stage-canvas");
   const slot = document.getElementById("stage-canvas-slot");
@@ -56,13 +56,14 @@
 
   const SCENES = [
     { id: 0, label: "01 · Coastline — Dual-Pol SAR" },
-    { id: 1, label: "02 · Mountains — CartoDEM Viewshed" },
-    { id: 2, label: "03 · City — Nightlight Grid" },
-    { id: 3, label: "04 · Forest — VNIR Canopy" },
-    { id: 4, label: "05 · Basin — Optical Water Audit" },
-    { id: 5, label: "06 · Plume — Dispersion & Stations" },
-    { id: 6, label: "07 · Canyon — NavIC Trajectory" },
-    { id: 7, label: "08 · Ocean — Offshore Rig SAR" },
+    { id: 1, label: "02 · Forest — VNIR Canopy" },
+    { id: 2, label: "03 · Plume — Dispersion & Stations" },
+    { id: 3, label: "04 · Ocean — Offshore Rig SAR" },
+    { id: 4, label: "05 · Dunes — Desert Sensor Siting" },
+    { id: 5, label: "06 · Glacier — Retreat & Ice Velocity" },
+    { id: 6, label: "07 · Solar — Array & Fault Audit" },
+    { id: 7, label: "08 · Landslide — InSAR Tip-and-Cue" },
+    { id: 8, label: "09 · Jamming — Ridge & Blind-Spot" },
   ];
 
   function createRng(seed) {
@@ -122,6 +123,10 @@
     accentBright: hexToRgb("#e5a855"),
     champagne: hexToRgb("#f7d89c"),
     unmatched: hexToRgb("#e06c60"),
+    teal: hexToRgb("#3a8a8e"),
+    indigo: hexToRgb("#46507d"),
+    iceDark: hexToRgb("#3a4c56"),
+    iceLight: hexToRgb("#9bb3bd"),
     shadow: hexToRgb("#040406"),
     skirtLeft: hexToRgb("#141315"),
     skirtRight: hexToRgb("#0d0c0e"),
@@ -133,14 +138,10 @@
     landLow: hexToRgb("#1a1816"),
     landHigh: hexToRgb("#332e27"),
     mtnLow: hexToRgb("#151417"),
-    mtnMid: hexToRgb("#292522"),
     mtnHigh: hexToRgb("#4c4236"),
     cityBase: hexToRgb("#111114"),
-    bldgTop: hexToRgb("#2d2925"),
-    bldgLeft: hexToRgb("#1e1c1a"),
-    bldgRight: hexToRgb("#141312"),
-    cityRoad: hexToRgb("#d08f39"),
-    cityGold: hexToRgb("#f3c877"),
+    duneLow: hexToRgb("#1d1712"),
+    duneHigh: hexToRgb("#4f3b26"),
     forestLow: hexToRgb("#141813"),
     forestHigh: hexToRgb("#242b20"),
     pond: hexToRgb("#101e23"),
@@ -161,6 +162,10 @@
     accentBright: hexToRgb("#c7761f"),
     champagne: hexToRgb("#e5a855"),
     unmatched: hexToRgb("#b83d32"),
+    teal: hexToRgb("#2f7377"),
+    indigo: hexToRgb("#4a5378"),
+    iceDark: hexToRgb("#8da3ad"),
+    iceLight: hexToRgb("#dce7ec"),
     shadow: hexToRgb("#221e1a"),
     skirtLeft: hexToRgb("#c7c1b8"),
     skirtRight: hexToRgb("#aba59c"),
@@ -172,14 +177,10 @@
     landLow: hexToRgb("#cec7ba"),
     landHigh: hexToRgb("#b5ac9d"),
     mtnLow: hexToRgb("#ccc6bc"),
-    mtnMid: hexToRgb("#b5aea2"),
     mtnHigh: hexToRgb("#ede8df"),
     cityBase: hexToRgb("#dbd6ce"),
-    bldgTop: hexToRgb("#f4f1ec"),
-    bldgLeft: hexToRgb("#cac4ba"),
-    bldgRight: hexToRgb("#ada79d"),
-    cityRoad: hexToRgb("#a75f14"),
-    cityGold: hexToRgb("#c7761f"),
+    duneLow: hexToRgb("#d6c6b2"),
+    duneHigh: hexToRgb("#b89c78"),
     forestLow: hexToRgb("#c6ccb9"),
     forestHigh: hexToRgb("#aeb89e"),
     pond: hexToRgb("#a2bdc2"),
@@ -216,6 +217,7 @@
     return Math.exp(-(du * du + dv * dv));
   }
 
+  // 0: Coastline
   function coastlineHeight(u, v) {
     const curve =
       -0.12 +
@@ -231,30 +233,7 @@
     return mask * (0.065 + Math.max(0, hill));
   }
 
-  function mountainHeight(u, v) {
-    const ridgeA =
-      0.44 * gauss(u, v, -0.42, -0.18, 0.44, 0.58) +
-      0.34 * gauss(u, v, -0.18, -0.62, 0.38, 0.36);
-    const ridgeB =
-      0.48 * gauss(u, v, 0.44, 0.16, 0.46, 0.56) +
-      0.31 * gauss(u, v, 0.12, 0.62, 0.42, 0.34);
-    const ridgeC = 0.24 * gauss(u, v, -0.58, 0.52, 0.34, 0.32);
-    const canyon = Math.exp(-Math.pow((u * 0.72 - v * 0.69) / 0.24, 2));
-    const detail =
-      0.032 * Math.sin(u * 6.5 + v * 3.1) +
-      0.022 * Math.cos(v * 7.2 - u * 4.2) +
-      0.012 * Math.sin(u * 11 + v * 9);
-    const raw =
-      (ridgeA + ridgeB + ridgeC) * (1 - 0.56 * canyon) + detail * 0.8 + 0.04;
-    return clamp(raw, 0.02, 0.5);
-  }
-
-  function cityHeight(u, v) {
-    const subtlePad = 0.018 + 0.008 * Math.sin(u * 1.9) * Math.cos(v * 1.7);
-    const parkDip = -0.012 * gauss(u, v, 0.52, -0.44, 0.28, 0.25);
-    return Math.max(0.006, subtlePad + parkDip);
-  }
-
+  // 1: Forest
   function forestHeight(u, v) {
     const roll =
       0.095 +
@@ -266,49 +245,80 @@
     return clamp(roll - 0.115 * pondMask, 0.01, 0.22);
   }
 
-  function basinHeight(u, v) {
-    const riverU = 0.12 * Math.sin(v * 2.4 + 0.4) - 0.08 * v;
-    const dist = Math.abs(u - riverU);
-    const channel = -0.075 * Math.exp(-(dist * dist) / 0.032);
-    const terrace =
-      0.045 * smoothstep(0.16, 0.65, dist) +
-      0.025 * Math.sin(u * 3.2) * Math.cos(v * 2.8);
-    return clamp(0.1 + channel + terrace, 0.01, 0.19);
-  }
-
+  // 2: Plume
   function plumeHeight(u, v) {
     return 0.035 + 0.015 * Math.sin(u * 2.5) * Math.cos(v * 2.2);
   }
 
-  function canyonHeight(u, v) {
-    const centerU = 0.14 * Math.sin(v * 2.2);
-    const dist = Math.abs(u - centerU);
-    const wall = smoothstep(0.18, 0.52, dist);
-    const crag =
-      0.04 * Math.sin(u * 8 + v * 6) + 0.025 * Math.cos(v * 9 - u * 4);
-    return clamp(0.03 + wall * 0.36 + wall * crag, 0.02, 0.44);
-  }
-
+  // 3: Ocean (base + dynamic wave offset)
   function oceanWaveOffset(u, v, t) {
     return (
       0.042 * Math.sin(u * 4.6 + v * 2.1 + t * 1.4) +
       0.022 * Math.cos(v * 6.2 - t * 1.1)
     );
   }
-
   function oceanBaseHeight() {
     return 0.068;
   }
 
+  // 4: Dunes
+  function dunesHeight(u, v) {
+    const d1 = 0.14 * Math.sin(u * 4.4 + v * 2.2 + 0.4);
+    const d2 = 0.08 * Math.cos(u * 2.8 - v * 3.5);
+    const ridge = 0.11 * Math.abs(Math.sin(u * 2.6 + v * 1.4));
+    return clamp(0.11 + d1 * 0.55 + d2 * 0.45 + ridge, 0.02, 0.32);
+  }
+
+  // 5: Glacier
+  function glacierHeight(u, v) {
+    const center = 0.08 * Math.sin(v * 2.1);
+    const dist = Math.abs(u - center);
+    const valleyWall = smoothstep(0.24, 0.72, dist) * 0.34;
+    const glacier =
+      dist < 0.34 && v < 0.42
+        ? (0.42 - v) * 0.14 * (1 - Math.pow(dist / 0.34, 2))
+        : 0;
+    const crag =
+      0.024 * Math.sin(u * 9 + v * 6) * smoothstep(0.28, 0.65, dist);
+    return clamp(0.05 + valleyWall + glacier + crag, 0.02, 0.46);
+  }
+
+  // 6: Solar
+  function solarHeight() {
+    return 0.025;
+  }
+
+  // 7: Landslide (Mountain Slope + InSAR Slip Zone)
+  function landslideHeight(u, v) {
+    return clamp(
+      0.06 +
+        (1 - (u + 1) * 0.5) * 0.34 +
+        0.03 * Math.sin(v * 5.2 + u * 2.1) -
+        0.08 * gauss(u, v, 0.08, 0.06, 0.28, 0.26),
+      0.02,
+      0.44
+    );
+  }
+
+  // 8: Jamming (Arid Ridge + Blind-Spot)
+  function jammingHeight(u, v) {
+    return clamp(
+      0.03 + smoothstep(-0.32, -0.78, u) * 0.34 + 0.02 * Math.sin(v * 5),
+      0.02,
+      0.4
+    );
+  }
+
   const heightFns = [
     coastlineHeight,
-    mountainHeight,
-    cityHeight,
     forestHeight,
-    basinHeight,
     plumeHeight,
-    canyonHeight,
     oceanBaseHeight,
+    dunesHeight,
+    glacierHeight,
+    solarHeight,
+    landslideHeight,
+    jammingHeight,
   ];
 
   const heightmaps = heightFns.map((fn) => {
@@ -325,7 +335,7 @@
 
   function sampleHeight(sceneId, u, v) {
     const base = heightFns[sceneId](u, v);
-    return sceneId === 7 ? base + oceanWaveOffset(u, v, animTime) : base;
+    return sceneId === 3 ? base + oceanWaveOffset(u, v, animTime) : base;
   }
 
   function sampleBlendedHeight(u, v) {
@@ -337,7 +347,7 @@
   /* ------------------------------------------------------------------------
      Scene Prop Data (deterministic)
      ------------------------------------------------------------------------ */
-  // Scene 0: SAR Vessels (5 AIS-matched gold + 2 unmatched coral)
+  // Coastline vessels (5 gold AIS-matched + 2 coral unmatched)
   const vessels = [
     { u: -0.45, v: 0.42, du: 0.12, dv: -0.05, matched: true },
     { u: -0.08, v: 0.24, du: 0.09, dv: 0.09, matched: true },
@@ -361,44 +371,7 @@
     return list;
   })();
 
-  // Scene 1: Ridge Radar / EO-IR Beacons
-  const beacons = [
-    { u: -0.42, v: -0.18, yawStart: -0.55, yawEnd: 0.85, range: 0.88 },
-    { u: 0.44, v: 0.16, yawStart: 2.35, yawEnd: 3.72, range: 0.88 },
-  ];
-
-  // Scene 2: City Buildings & Generic Road Grid
-  const buildings = (() => {
-    const rng = createRng(424242);
-    const slots = [-0.72, -0.44, -0.14, 0.16, 0.44, 0.72];
-    const list = [];
-    for (let xi = 0; xi < slots.length; xi++) {
-      for (let yi = 0; yi < slots.length; yi++) {
-        const u = slots[xi] + (rng() - 0.5) * 0.05;
-        const v = slots[yi] + (rng() - 0.5) * 0.05;
-        if (u > 0.32 && v < -0.25) continue;
-        if (Math.abs(u - 0.02) < 0.06 && Math.abs(v) < 0.9) continue;
-        const distCenter = Math.hypot(u * 0.95, v * 0.95);
-        const h =
-          clamp(0.32 - distCenter * 0.24, 0.06, 0.32) * (0.52 + rng() * 0.72);
-        const w = 0.075 + rng() * 0.048;
-        const d = 0.075 + rng() * 0.048;
-        const gold = rng() > 0.48;
-        list.push({
-          u,
-          v,
-          w,
-          d,
-          h,
-          gold,
-          floors: Math.max(2, Math.round(h * 18)),
-        });
-      }
-    }
-    return list;
-  })();
-
-  // Scene 3: Forest Trees & Spectral Anomalies
+  // Forest trees & spectral anomalies
   const trees = (() => {
     const rng = createRng(919191);
     const list = [];
@@ -423,6 +396,20 @@
   const forestAnomalies = [
     { u: -0.46, v: -0.34 },
     { u: -0.22, v: -0.52 },
+  ];
+
+  // Plume fires & ground monitoring stations
+  const plumeFires = [
+    { u: -0.62, v: -0.52 },
+    { u: -0.34, v: -0.62 },
+    { u: -0.68, v: -0.18 },
+  ];
+  const plumeStations = [
+    { u: 0.12, v: -0.25 },
+    { u: 0.48, v: -0.1 },
+    { u: 0.18, v: 0.38 },
+    { u: 0.6, v: 0.46 },
+    { u: -0.24, v: 0.56 },
   ];
 
   /* ------------------------------------------------------------------------
@@ -543,7 +530,7 @@
   syncUi();
 
   /* ------------------------------------------------------------------------
-     Isometric Projection
+     Isometric Projection & Helpers
      ------------------------------------------------------------------------ */
   function makeProjector(yaw) {
     const cosY = Math.cos(yaw);
@@ -612,11 +599,11 @@
 
   function cellColor(h, slopeX, slopeY, pal, u, v, ws, t) {
     const lightDir = clamp(0.52 - slopeX * 2.1 - slopeY * 1.4, 0, 1);
-
     let r = 0;
     let g = 0;
     let b = 0;
 
+    // 0: Coastline
     if (ws[0] > 0.001) {
       let c;
       if (h < 0.014) {
@@ -628,61 +615,86 @@
       r += c[0] * ws[0]; g += c[1] * ws[0]; b += c[2] * ws[0];
     }
 
+    // 1: Forest
     if (ws[1] > 0.001) {
-      const k = clamp(h / 0.46, 0, 1);
-      const c =
-        k < 0.55
-          ? mixRgb(pal.mtnLow, pal.mtnMid, k / 0.55)
-          : mixRgb(pal.mtnMid, pal.mtnHigh, (k - 0.55) / 0.45);
-      r += c[0] * ws[1]; g += c[1] * ws[1]; b += c[2] * ws[1];
-    }
-
-    if (ws[2] > 0.001) {
-      const c =
-        u > 0.32 && v < -0.25
-          ? mixRgb(pal.cityBase, pal.forestLow, 0.72)
-          : pal.cityBase;
-      r += c[0] * ws[2]; g += c[1] * ws[2]; b += c[2] * ws[2];
-    }
-
-    if (ws[3] > 0.001) {
       const pond = gauss(u, v, 0.14, 0.12, 0.25, 0.2);
       const base = mixRgb(pal.forestLow, pal.forestHigh, clamp(h * 4.5, 0, 1));
       const c =
         pond > 0.34
           ? mixRgb(base, pal.pond, smoothstep(0.34, 0.62, pond))
           : base;
+      r += c[0] * ws[1]; g += c[1] * ws[1]; b += c[2] * ws[1];
+    }
+
+    // 2: Plume
+    if (ws[2] > 0.001) {
+      const plot = (Math.floor((u + 1.2) * 3) + Math.floor((v + 1.2) * 3)) % 2;
+      const c = plot === 0 ? pal.landLow : pal.cityBase;
+      r += c[0] * ws[2]; g += c[1] * ws[2]; b += c[2] * ws[2];
+    }
+
+    // 3: Ocean
+    if (ws[3] > 0.001) {
+      const c = mixRgb(pal.seaLow, pal.seaHigh, clamp((h - 0.015) * 9.5, 0, 1));
       r += c[0] * ws[3]; g += c[1] * ws[3]; b += c[2] * ws[3];
     }
 
+    // 4: Dunes
     if (ws[4] > 0.001) {
-      const riverU = 0.12 * Math.sin(v * 2.4 + 0.4) - 0.08 * v;
-      const dist = Math.abs(u - riverU);
-      let c;
-      if (dist < 0.14) {
-        c = mixRgb(pal.seaLow, pal.pond, 0.65);
-      } else {
-        const plot = (Math.floor((u + 1.2) * 3.5) + Math.floor((v + 1.2) * 3.5)) % 2;
-        const base = plot === 0 ? pal.landLow : pal.forestLow;
-        c = mixRgb(base, pal.landHigh, clamp(h * 3.2, 0, 1));
-      }
+      const c = mixRgb(pal.duneLow, pal.duneHigh, clamp(h * 3.3, 0, 1));
       r += c[0] * ws[4]; g += c[1] * ws[4]; b += c[2] * ws[4];
     }
 
+    // 5: Glacier
     if (ws[5] > 0.001) {
-      const plot = (Math.floor((u + 1.2) * 3) + Math.floor((v + 1.2) * 3)) % 2;
-      const c = plot === 0 ? pal.landLow : pal.cityBase;
+      const center = 0.08 * Math.sin(v * 2.1);
+      const dist = Math.abs(u - center);
+      let c;
+      if (v > 0.38 && dist < 0.28) {
+        c = pal.pond;
+      } else if (dist < 0.31 && v <= 0.42) {
+        c = mixRgb(pal.iceDark, pal.iceLight, clamp((0.42 - v) * 0.75 + 0.18, 0, 0.85));
+      } else {
+        c = mixRgb(pal.mtnLow, pal.mtnHigh, clamp(h * 2.2, 0, 1));
+      }
       r += c[0] * ws[5]; g += c[1] * ws[5]; b += c[2] * ws[5];
     }
 
+    // 6: Solar
     if (ws[6] > 0.001) {
-      const c = mixRgb(pal.mtnLow, pal.mtnHigh, clamp(h / 0.42, 0, 1));
+      const c = mixRgb(
+        pal.cityBase,
+        pal.landLow,
+        0.5 + 0.3 * Math.sin(u * 2 + v * 2)
+      );
       r += c[0] * ws[6]; g += c[1] * ws[6]; b += c[2] * ws[6];
     }
 
+    // 7: Landslide (InSAR fringes)
     if (ws[7] > 0.001) {
-      const c = mixRgb(pal.seaLow, pal.seaHigh, clamp((h - 0.015) * 9.5, 0, 1));
+      const rad = Math.hypot(u - 0.08, v - 0.06);
+      let c;
+      if (rad < 0.52) {
+        const f =
+          (((rad * 15) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) /
+          (Math.PI * 2);
+        const fringe =
+          f < 0.33
+            ? mixRgb(pal.indigo, pal.teal, f / 0.33)
+            : f < 0.66
+              ? mixRgb(pal.teal, pal.accent, (f - 0.33) / 0.33)
+              : mixRgb(pal.accent, pal.champagne, (f - 0.66) / 0.34);
+        c = mixRgb(pal.mtnLow, fringe, 0.72 * (1 - rad / 0.58));
+      } else {
+        c = mixRgb(pal.mtnLow, pal.mtnHigh, clamp(h / 0.4, 0, 1));
+      }
       r += c[0] * ws[7]; g += c[1] * ws[7]; b += c[2] * ws[7];
+    }
+
+    // 8: Jamming (Arid Ridge)
+    if (ws[8] > 0.001) {
+      const c = mixRgb(pal.duneLow, pal.duneHigh, clamp(h * 3, 0, 1));
+      r += c[0] * ws[8]; g += c[1] * ws[8]; b += c[2] * ws[8];
     }
 
     const shade = lerp(0.76, 1.18, lightDir);
@@ -717,12 +729,16 @@
     }
     cells.sort((a, b) => a.depth - b.depth);
 
-    const contourBand = ws[1] * 0.85 + ws[3] * 0.4 + ws[6] * 0.78;
+    const contourBand =
+      ws[1] * 0.4 +
+      ws[4] * 0.8 +
+      ws[5] * 0.65 +
+      ws[7] * 0.72 +
+      ws[8] * 0.75;
     const coastLineStrength = ws[0];
 
     for (let c = 0; c < cells.length; c++) {
-      const cell = cells[c];
-      const { i, j, p00, p10, p11, p01 } = cell;
+      const { i, j, p00, p10, p11, p01 } = cells[c];
       const h00 = currentHeights[idx(i, j)];
       const h10 = currentHeights[idx(i + 1, j)];
       const h11 = currentHeights[idx(i + 1, j + 1)];
@@ -751,10 +767,9 @@
       let stroke = rgba(rgb, 0.9);
       let lw = 0.6;
 
-      if (contourBand > 0.05 && hAvg > 0.03) {
-        const step = 0.065;
-        const frac = Math.abs((hAvg % step) - step * 0.5);
-        if (frac < 0.0085) {
+      if (contourBand > 0.05 && hAvg > 0.035) {
+        const step = 0.06;
+        if (Math.abs((hAvg % step) - step * 0.5) < 0.0085) {
           stroke = rgba(pal.accent, 0.36 * contourBand);
           lw = 0.95;
         }
@@ -782,8 +797,7 @@
 
     const scoredEdges = edges.map((e) => {
       const [mi, mj] = e.fn(Math.floor(GRID_N / 2));
-      const p = project(gridCoord(mi), gridCoord(mj), 0);
-      return { ...e, depth: p.depth };
+      return { ...e, depth: project(gridCoord(mi), gridCoord(mj), 0).depth };
     });
     scoredEdges.sort((a, b) => a.depth - b.depth);
     const frontEdges = scoredEdges.slice(2);
@@ -794,10 +808,8 @@
       for (let k = 0; k < GRID_N - 1; k++) {
         const [i0, j0] = edge.fn(k);
         const [i1, j1] = edge.fn(k + 1);
-        const u0 = gridCoord(i0);
-        const v0 = gridCoord(j0);
-        const u1 = gridCoord(i1);
-        const v1 = gridCoord(j1);
+        const u0 = gridCoord(i0), v0 = gridCoord(j0);
+        const u1 = gridCoord(i1), v1 = gridCoord(j1);
         const top0 = project(u0, v0, currentHeights[idx(i0, j0)]);
         const top1 = project(u1, v1, currentHeights[idx(i1, j1)]);
         const bot1 = project(u1, v1, BASE_DEPTH);
@@ -826,9 +838,9 @@
   /* ------------------------------------------------------------------------
      Scene Overlays
      ------------------------------------------------------------------------ */
+  // 0: Coastline
   function drawCoastlineProps(project, pal, alpha) {
     if (alpha <= 0.02) return;
-
     for (let k = 0; k < seaSpeckles.length; k++) {
       const sp = seaSpeckles[k];
       const shimmer =
@@ -861,18 +873,10 @@
       ctx.lineWidth = 1.25;
       const c = r * 0.48;
       ctx.beginPath();
-      ctx.moveTo(p.x - r, p.y - r + c);
-      ctx.lineTo(p.x - r, p.y - r);
-      ctx.lineTo(p.x - r + c, p.y - r);
-      ctx.moveTo(p.x + r - c, p.y - r);
-      ctx.lineTo(p.x + r, p.y - r);
-      ctx.lineTo(p.x + r, p.y - r + c);
-      ctx.moveTo(p.x - r, p.y + r - c);
-      ctx.lineTo(p.x - r, p.y + r);
-      ctx.lineTo(p.x - r + c, p.y + r);
-      ctx.moveTo(p.x + r - c, p.y + r);
-      ctx.lineTo(p.x + r, p.y + r);
-      ctx.lineTo(p.x + r, p.y + r - c);
+      ctx.moveTo(p.x - r, p.y - r + c); ctx.lineTo(p.x - r, p.y - r); ctx.lineTo(p.x - r + c, p.y - r);
+      ctx.moveTo(p.x + r - c, p.y - r); ctx.lineTo(p.x + r, p.y - r); ctx.lineTo(p.x + r, p.y - r + c);
+      ctx.moveTo(p.x - r, p.y + r - c); ctx.lineTo(p.x - r, p.y + r); ctx.lineTo(p.x - r + c, p.y + r);
+      ctx.moveTo(p.x + r - c, p.y + r); ctx.lineTo(p.x + r, p.y + r); ctx.lineTo(p.x + r, p.y + r - c);
       ctx.stroke();
 
       ctx.beginPath();
@@ -882,167 +886,9 @@
     });
   }
 
-  function drawMountainProps(project, pal, alpha) {
-    if (alpha <= 0.02) return;
-
-    ctx.save();
-    const b0 = beacons[0];
-    const b1 = beacons[1];
-    const h0 = sampleBlendedHeight(b0.u, b0.v) + 0.05;
-    const h1 = sampleBlendedHeight(b1.u, b1.v) + 0.05;
-    const p0 = project(b0.u, b0.v, h0);
-    const p1 = project(b1.u, b1.v, h1);
-    const mid = project(
-      (b0.u + b1.u) * 0.5,
-      (b0.v + b1.v) * 0.5,
-      Math.max(h0, h1) + 0.28
-    );
-    ctx.beginPath();
-    ctx.moveTo(p0.x, p0.y);
-    ctx.quadraticCurveTo(mid.x, mid.y, p1.x, p1.y);
-    ctx.setLineDash([4, 5]);
-    ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.45);
-    ctx.lineWidth = 1.1;
-    ctx.stroke();
-    ctx.restore();
-
-    beacons.forEach((b, bIdx) => {
-      const hBase = sampleBlendedHeight(b.u, b.v);
-      const top = project(b.u, b.v, hBase + 0.05 * alpha);
-      const base = project(b.u, b.v, hBase);
-
-      const steps = 10;
-      const fanPts = [top];
-      const wobble = 0.06 * Math.sin(animTime * 1.4 + bIdx * 2);
-      for (let s = 0; s <= steps; s++) {
-        const ang = lerp(b.yawStart + wobble, b.yawEnd + wobble, s / steps);
-        const fu = clamp(b.u + Math.cos(ang) * b.range, -0.96, 0.96);
-        const fv = clamp(b.v + Math.sin(ang) * b.range, -0.96, 0.96);
-        const fh = sampleBlendedHeight(fu, fv) + 0.015;
-        fanPts.push(project(fu, fv, fh));
-      }
-
-      const grad = ctx.createRadialGradient(top.x, top.y, 4, top.x, top.y, 130);
-      grad.addColorStop(0, rgba(pal.accent, alpha * 0.34));
-      grad.addColorStop(1, rgba(pal.accent, 0.02));
-      drawPoly(fanPts, grad, rgba(pal.accentBright, alpha * 0.3), 0.9);
-
-      ctx.beginPath();
-      ctx.moveTo(base.x, base.y);
-      ctx.lineTo(top.x, top.y);
-      ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.9);
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      const pulse = 1 + 0.35 * Math.sin(animTime * 4 + bIdx * 1.8);
-      ctx.beginPath();
-      ctx.arc(top.x, top.y, 5.2 * pulse * alpha, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(pal.accent, alpha * 0.24);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(top.x, top.y, 2.6 * alpha, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(pal.champagne, alpha);
-      ctx.fill();
-    });
-  }
-
-  function drawCityProps(project, pal, alpha) {
-    if (alpha <= 0.02) return;
-
-    const roadCoords = [-0.58, -0.29, 0.02, 0.3, 0.58];
-    ctx.save();
-    roadCoords.forEach((rc, rIdx) => {
-      const a1 = project(rc, -0.94, 0.022);
-      const a2 = project(rc, 0.94, 0.022);
-      const isMain = rIdx === 2;
-      ctx.beginPath();
-      ctx.moveTo(a1.x, a1.y);
-      ctx.lineTo(a2.x, a2.y);
-      ctx.strokeStyle = rgba(
-        isMain ? pal.cityGold : pal.cityRoad,
-        alpha * (isMain ? 0.68 : 0.34)
-      );
-      ctx.lineWidth = isMain ? 1.8 : 1.0;
-      ctx.stroke();
-
-      const b1 = project(-0.94, rc, 0.022);
-      const b2 = project(0.94, rc, 0.022);
-      ctx.beginPath();
-      ctx.moveTo(b1.x, b1.y);
-      ctx.lineTo(b2.x, b2.y);
-      ctx.strokeStyle = rgba(
-        rIdx === 2 ? pal.cityGold : pal.cityRoad,
-        alpha * (rIdx === 2 ? 0.58 : 0.3)
-      );
-      ctx.lineWidth = rIdx === 2 ? 1.6 : 1.0;
-      ctx.stroke();
-    });
-    ctx.restore();
-
-    const sorted = buildings
-      .map((b) => ({ ...b, depth: project(b.u, b.v, 0).depth }))
-      .sort((a, b) => a.depth - b.depth);
-
-    sorted.forEach((b) => {
-      const baseH = sampleBlendedHeight(b.u, b.v);
-      const topH = baseH + b.h * alpha;
-      const hw = b.w * 0.5;
-      const hd = b.d * 0.5;
-
-      const b00 = project(b.u - hw, b.v - hd, baseH);
-      const b10 = project(b.u + hw, b.v - hd, baseH);
-      const b11 = project(b.u + hw, b.v + hd, baseH);
-      const b01 = project(b.u - hw, b.v + hd, baseH);
-
-      const t00 = project(b.u - hw, b.v - hd, topH);
-      const t10 = project(b.u + hw, b.v - hd, topH);
-      const t11 = project(b.u + hw, b.v + hd, topH);
-      const t01 = project(b.u - hw, b.v + hd, topH);
-
-      const edgeCol = rgba(pal.accent, alpha * 0.25);
-
-      drawPoly(
-        [b01, b11, t11, t01],
-        rgba(pal.bldgLeft, alpha * 0.96),
-        edgeCol,
-        0.7
-      );
-      drawPoly(
-        [b11, b10, t10, t11],
-        rgba(pal.bldgRight, alpha * 0.96),
-        edgeCol,
-        0.7
-      );
-      drawPoly(
-        [t00, t10, t11, t01],
-        rgba(pal.bldgTop, alpha * 0.98),
-        rgba(pal.accentBright, alpha * 0.36),
-        0.75
-      );
-
-      if (alpha > 0.35 && b.h > 0.1) {
-        const winCol = b.gold ? pal.cityGold : pal.cityRoad;
-        const maxFloors = Math.min(b.floors, 4);
-        for (let f = 1; f < maxFloors; f++) {
-          const frac = f / maxFloors;
-          const fh = lerp(baseH, topH, frac * 0.85);
-          const w0 = project(b.u - hw * 0.55, b.v + hd, fh);
-          const w1 = project(b.u + hw * 0.55, b.v + hd, fh);
-          ctx.beginPath();
-          ctx.moveTo(w0.x, w0.y);
-          ctx.lineTo(w1.x, w1.y);
-          ctx.strokeStyle = rgba(winCol, alpha * 0.42);
-          ctx.lineWidth = 1.05;
-          ctx.stroke();
-        }
-      }
-    });
-  }
-
+  // 1: Forest
   function drawForestProps(project, pal, alpha) {
     if (alpha <= 0.02) return;
-
     const sorted = trees
       .map((t) => ({ ...t, depth: project(t.u, t.v, 0).depth }))
       .sort((a, b) => a.depth - b.depth);
@@ -1053,131 +899,32 @@
       const midTop = project(tr.u, tr.v, hBase + tr.h * 0.62 * alpha);
       const apex = project(tr.u, tr.v, hBase + tr.h * alpha);
       const rPx = tr.r * Math.min(width * 0.33, height * 0.42);
-
       const lowerCol = mixRgb(pal.treeDark, pal.treeMid, tr.shade * 0.65);
       const upperCol = mixRgb(pal.treeMid, pal.treeLight, 0.35 + tr.shade * 0.55);
 
-      drawPoly(
-        [
-          { x: base.x - rPx, y: base.y - rPx * 0.25 },
-          { x: base.x, y: base.y + rPx * 0.2 },
-          midTop,
-        ],
-        rgba(upperCol, alpha * 0.94),
-        null
-      );
-      drawPoly(
-        [
-          { x: base.x, y: base.y + rPx * 0.2 },
-          { x: base.x + rPx, y: base.y - rPx * 0.25 },
-          midTop,
-        ],
-        rgba(lowerCol, alpha * 0.96),
-        null
-      );
-
+      drawPoly([{ x: base.x - rPx, y: base.y - rPx * 0.25 }, { x: base.x, y: base.y + rPx * 0.2 }, midTop], rgba(upperCol, alpha * 0.94), null);
+      drawPoly([{ x: base.x, y: base.y + rPx * 0.2 }, { x: base.x + rPx, y: base.y - rPx * 0.25 }, midTop], rgba(lowerCol, alpha * 0.96), null);
       const rUp = rPx * 0.72;
-      drawPoly(
-        [
-          { x: midTop.x - rUp, y: midTop.y + rUp * 0.4 },
-          { x: midTop.x, y: midTop.y + rUp * 0.68 },
-          apex,
-        ],
-        rgba(pal.treeLight, alpha * 0.92),
-        null
-      );
-      drawPoly(
-        [
-          { x: midTop.x, y: midTop.y + rUp * 0.68 },
-          { x: midTop.x + rUp, y: midTop.y + rUp * 0.4 },
-          apex,
-        ],
-        rgba(pal.treeMid, alpha * 0.94),
-        null
-      );
+      drawPoly([{ x: midTop.x - rUp, y: midTop.y + rUp * 0.4 }, { x: midTop.x, y: midTop.y + rUp * 0.68 }, apex], rgba(pal.treeLight, alpha * 0.92), null);
+      drawPoly([{ x: midTop.x, y: midTop.y + rUp * 0.68 }, { x: midTop.x + rUp, y: midTop.y + rUp * 0.4 }, apex], rgba(pal.treeMid, alpha * 0.94), null);
     });
 
-    // Two crisp gold spectral-anomaly crosshairs inside shadowed hillside
     forestAnomalies.forEach((an, idxA) => {
-      const h = sampleBlendedHeight(an.u, an.v) + 0.085;
-      const p = project(an.u, an.v, h);
-      const pulse = 1 + 0.18 * Math.sin(animTime * 3.8 + idxA * 1.7);
-      const r = 8 * alpha * pulse;
-
+      const p = project(an.u, an.v, sampleBlendedHeight(an.u, an.v) + 0.085);
+      const r = 8 * alpha * (1 + 0.18 * Math.sin(animTime * 3.8 + idxA * 1.7));
       ctx.strokeStyle = rgba(pal.champagne, alpha * 0.95);
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.arc(p.x, p.y, r * 0.65, 0, Math.PI * 2);
-      ctx.moveTo(p.x - r, p.y);
-      ctx.lineTo(p.x - r * 0.4, p.y);
-      ctx.moveTo(p.x + r * 0.4, p.y);
-      ctx.lineTo(p.x + r, p.y);
-      ctx.moveTo(p.x, p.y - r);
-      ctx.lineTo(p.x, p.y - r * 0.4);
-      ctx.moveTo(p.x, p.y + r * 0.4);
-      ctx.lineTo(p.x, p.y + r);
+      ctx.moveTo(p.x - r, p.y); ctx.lineTo(p.x - r * 0.4, p.y);
+      ctx.moveTo(p.x + r * 0.4, p.y); ctx.lineTo(p.x + r, p.y);
+      ctx.moveTo(p.x, p.y - r); ctx.lineTo(p.x, p.y - r * 0.4);
+      ctx.moveTo(p.x, p.y + r * 0.4); ctx.lineTo(p.x, p.y + r);
       ctx.stroke();
     });
   }
 
-  /* ------------------------------------------------------------------------
-     New Scenes: Basin (4), Plume (5), Canyon (6), Ocean (7)
-     ------------------------------------------------------------------------ */
-  const basinPonds = [
-    { u: -0.58, v: -0.46, r: 0.16, active: true },
-    { u: -0.52, v: 0.18, r: 0.13, active: true },
-    { u: -0.48, v: 0.62, r: 0.11, active: false },
-    { u: 0.56, v: -0.54, r: 0.14, active: true },
-    { u: 0.46, v: 0.08, r: 0.17, active: true },
-    { u: 0.62, v: 0.58, r: 0.12, active: false },
-    { u: 0.34, v: -0.26, r: 0.09, active: true },
-  ];
-
-  function drawBasinProps(project, pal, alpha) {
-    if (alpha <= 0.02) return;
-    basinPonds.forEach((pd, i) => {
-      const h = sampleBlendedHeight(pd.u, pd.v) + 0.008;
-      const pts = [];
-      for (let k = 0; k < 12; k++) {
-        const ang = (k / 12) * Math.PI * 2;
-        const rr = pd.r * (0.86 + 0.14 * Math.sin(ang * 3 + i));
-        pts.push(project(pd.u + Math.cos(ang) * rr, pd.v + Math.sin(ang) * rr, h));
-      }
-      ctx.beginPath();
-      pts.forEach((pt, idxP) => (idxP === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
-      ctx.closePath();
-      if (pd.active) {
-        ctx.fillStyle = rgba(pal.pond, alpha * 0.92);
-        ctx.fill();
-        ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92);
-        ctx.lineWidth = 1.3;
-        ctx.setLineDash([]);
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = rgba([56, 36, 32], alpha * 0.72);
-        ctx.fill();
-        ctx.strokeStyle = rgba(pal.unmatched, alpha * 0.9);
-        ctx.lineWidth = 1.25;
-        ctx.setLineDash([4, 3]);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-    });
-  }
-
-  const plumeFires = [
-    { u: -0.62, v: -0.52 },
-    { u: -0.34, v: -0.62 },
-    { u: -0.68, v: -0.18 },
-  ];
-  const plumeStations = [
-    { u: 0.12, v: -0.25 },
-    { u: 0.48, v: -0.1 },
-    { u: 0.18, v: 0.38 },
-    { u: 0.6, v: 0.46 },
-    { u: -0.24, v: 0.56 },
-  ];
-
+  // 2: Plume
   function drawPlumeProps(project, pal, alpha) {
     if (alpha <= 0.02) return;
     plumeFires.forEach((f, fi) => {
@@ -1192,20 +939,13 @@
         g.addColorStop(0, rgba(pal.champagne, alpha * 0.22 * (1 - drift)));
         g.addColorStop(1, rgba(pal.champagne, 0));
         ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
       }
       const fp = project(f.u, f.v, sampleBlendedHeight(f.u, f.v) + 0.015);
-      const pulse = 1 + 0.28 * Math.sin(animTime * 5 + fi);
-      ctx.beginPath();
-      ctx.arc(fp.x, fp.y, 5 * pulse * alpha, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(pal.unmatched, alpha * 0.34);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(fp.x, fp.y, 2.4 * alpha, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(pal.champagne, alpha * 0.96);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(fp.x, fp.y, 5 * alpha * (1 + 0.28 * Math.sin(animTime * 5 + fi)), 0, Math.PI * 2);
+      ctx.fillStyle = rgba(pal.unmatched, alpha * 0.34); ctx.fill();
+      ctx.beginPath(); ctx.arc(fp.x, fp.y, 2.4 * alpha, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(pal.champagne, alpha * 0.96); ctx.fill();
     });
 
     plumeStations.forEach((st, si) => {
@@ -1213,98 +953,46 @@
       const base = project(st.u, st.v, hb);
       const top = project(st.u, st.v, hb + 0.11 * alpha);
       const ringR = (10 + 4 * Math.sin(animTime * 2.2 + si)) * alpha;
-      ctx.beginPath();
-      ctx.ellipse(base.x, base.y, ringR, ringR * 0.5, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = rgba(pal.accent, alpha * 0.45);
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(base.x, base.y);
-      ctx.lineTo(top.x, top.y);
-      ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92);
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(top.x, top.y, 2.4 * alpha, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(pal.champagne, alpha);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(base.x, base.y, ringR, ringR * 0.5, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(pal.accent, alpha * 0.45); ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y);
+      ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(top.x, top.y, 2.4 * alpha, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(pal.champagne, alpha); ctx.fill();
     });
   }
 
-  function drawCanyonProps(project, pal, alpha) {
-    if (alpha <= 0.02) return;
-    ctx.beginPath();
-    for (let k = 0; k <= 28; k++) {
-      const v = lerp(-0.92, 0.92, k / 28);
-      const u = 0.14 * Math.sin(v * 2.2);
-      const p = project(u, v, sampleBlendedHeight(u, v) + 0.015);
-      if (k === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    }
-    ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92);
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    const vt = (animTime * 0.22) % 1;
-    const vv = lerp(-0.85, 0.85, vt);
-    const vu = 0.14 * Math.sin(vv * 2.2);
-    const vp = project(vu, vv, sampleBlendedHeight(vu, vv) + 0.022);
-    [project(-0.55, -0.5, 0.85), project(0.58, 0.3, 0.82)].forEach((sp) => {
-      ctx.beginPath();
-      ctx.setLineDash([3, 4]);
-      ctx.moveTo(vp.x, vp.y);
-      ctx.lineTo(sp.x, sp.y);
-      ctx.strokeStyle = rgba(pal.champagne, alpha * 0.42);
-      ctx.lineWidth = 0.95;
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.arc(vp.x, vp.y, 6 * alpha, 0, Math.PI * 2);
-    ctx.fillStyle = rgba(pal.accent, alpha * 0.28);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(vp.x, vp.y, 2.8 * alpha, 0, Math.PI * 2);
-    ctx.fillStyle = rgba(pal.champagne, alpha);
-    ctx.fill();
-  }
-
+  // 3: Ocean
   function drawOceanProps(project, pal, alpha) {
     if (alpha <= 0.02) return;
-    const ru = 0.08;
-    const rv = -0.05;
+    const ru = 0.08, rv = -0.05;
     const rh = sampleBlendedHeight(ru, rv);
-    const legOffsets = [[-0.08, -0.08], [0.08, -0.08], [0.08, 0.08], [-0.08, 0.08]];
     ctx.strokeStyle = rgba(pal.accent, alpha * 0.78);
     ctx.lineWidth = 1.25;
-    legOffsets.forEach(([du, dv]) => {
+    [[-0.08, -0.08], [0.08, -0.08], [0.08, 0.08], [-0.08, 0.08]].forEach(([du, dv]) => {
       const b = project(ru + du, rv + dv, rh);
       const top = project(ru + du, rv + dv, rh + 0.12 * alpha);
-      ctx.beginPath();
-      ctx.moveTo(b.x, b.y);
-      ctx.lineTo(top.x, top.y);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(top.x, top.y); ctx.stroke();
     });
-    const deck = [
-      project(ru - 0.11, rv - 0.11, rh + 0.12 * alpha),
-      project(ru + 0.11, rv - 0.11, rh + 0.12 * alpha),
-      project(ru + 0.11, rv + 0.11, rh + 0.12 * alpha),
-      project(ru - 0.11, rv + 0.11, rh + 0.12 * alpha),
-    ];
-    drawPoly(deck, rgba(pal.satBodyLeft, alpha * 0.92), rgba(pal.champagne, alpha * 0.92), 1);
-
-    // Bright SAR double-bounce cross signature
+    drawPoly(
+      [
+        project(ru - 0.11, rv - 0.11, rh + 0.12 * alpha),
+        project(ru + 0.11, rv - 0.11, rh + 0.12 * alpha),
+        project(ru + 0.11, rv + 0.11, rh + 0.12 * alpha),
+        project(ru - 0.11, rv + 0.11, rh + 0.12 * alpha),
+      ],
+      rgba(pal.satBodyLeft, alpha * 0.92),
+      rgba(pal.champagne, alpha * 0.92),
+      1
+    );
     const c = project(ru, rv, rh + 0.14 * alpha);
     ctx.strokeStyle = rgba(pal.champagne, alpha * (0.52 + 0.25 * Math.sin(animTime * 3)));
     ctx.lineWidth = 1.15;
     ctx.beginPath();
-    ctx.moveTo(c.x - 18 * alpha, c.y);
-    ctx.lineTo(c.x + 18 * alpha, c.y);
-    ctx.moveTo(c.x, c.y - 18 * alpha);
-    ctx.lineTo(c.x, c.y + 18 * alpha);
+    ctx.moveTo(c.x - 18 * alpha, c.y); ctx.lineTo(c.x + 18 * alpha, c.y);
+    ctx.moveTo(c.x, c.y - 18 * alpha); ctx.lineTo(c.x, c.y + 18 * alpha);
     ctx.stroke();
 
-    // Moving ship with V-wake streak
     const sv = lerp(-0.85, 0.85, (animTime * 0.14) % 1);
     const su = 0.54;
     const sp = project(su, sv, sampleBlendedHeight(su, sv) + 0.015);
@@ -1313,15 +1001,151 @@
     const w2 = project(su + 0.16, wv, sampleBlendedHeight(su + 0.16, wv) + 0.008);
     ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.38);
     ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(w1.x, w1.y);
-    ctx.lineTo(sp.x, sp.y);
-    ctx.lineTo(w2.x, w2.y);
+    ctx.beginPath(); ctx.moveTo(w1.x, w1.y); ctx.lineTo(sp.x, sp.y); ctx.lineTo(w2.x, w2.y); ctx.stroke();
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.5 * alpha, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(pal.champagne, alpha); ctx.fill();
+  }
+
+  // 4: Dunes
+  function drawDunesProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    const su = -0.2, sv = 0.1;
+    const hb = sampleBlendedHeight(su, sv);
+    const base = project(su, sv, hb);
+    const top = project(su, sv, hb + 0.09 * alpha);
+    const sweepA = animTime * 1.1;
+    const pts = [top];
+    for (let k = 0; k <= 12; k++) {
+      const ang = sweepA + (k / 12) * 1.15;
+      const fu = clamp(su + Math.cos(ang) * 0.82, -0.96, 0.96);
+      const fv = clamp(sv + Math.sin(ang) * 0.82, -0.96, 0.96);
+      pts.push(project(fu, fv, sampleBlendedHeight(fu, fv) + 0.01));
+    }
+    drawPoly(pts, rgba(pal.accent, alpha * 0.22), rgba(pal.accentBright, alpha * 0.58), 1);
+    ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y);
+    ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.95); ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(top.x, top.y, 2.8 * alpha, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(pal.champagne, alpha); ctx.fill();
+  }
+
+  // 5: Glacier
+  function drawGlacierProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    [-0.65, -0.4, -0.15, 0.1, 0.28].forEach((vv) => {
+      ctx.beginPath();
+      for (let k = -4; k <= 4; k++) {
+        const u = 0.08 * Math.sin(vv * 2.1) + k * 0.055;
+        const v2 = vv + 0.035 * (1 - (k * k) / 16);
+        const p = project(u, v2, sampleBlendedHeight(u, v2) + 0.008);
+        if (k === -4) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = rgba([20, 32, 38], alpha * 0.55);
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    });
+    [-0.5, -0.12, 0.18].forEach((vv, i) => {
+      const slide = ((animTime * 0.18 + i * 0.33) % 1) * 0.1;
+      const u = 0.08 * Math.sin(vv * 2.1) + (i - 1) * 0.1;
+      const p0 = project(u, vv - 0.06 + slide, sampleBlendedHeight(u, vv) + 0.02);
+      const p1 = project(u, vv + 0.08 + slide, sampleBlendedHeight(u, vv + 0.08) + 0.02);
+      ctx.strokeStyle = rgba(pal.accentBright, alpha * 0.92);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(p1.x, p1.y, 2 * alpha, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(pal.champagne, alpha); ctx.fill();
+    });
+  }
+
+  // 6: Solar
+  function drawSolarProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    const rows = [-0.66, -0.38, -0.1, 0.18, 0.46, 0.72];
+    const cols = [-0.62, -0.16, 0.3, 0.66];
+    rows.forEach((rv, ri) => {
+      cols.forEach((cu, ci) => {
+        const fault = ri === 3 && ci === 2;
+        const hw = 0.16, hd = 0.068;
+        const glint = 0.5 + 0.5 * Math.sin(animTime * 2.2 - ri * 0.5 - ci * 0.3);
+        const pts = [
+          project(cu - hw, rv - hd, 0.03),
+          project(cu + hw, rv - hd, 0.03),
+          project(cu + hw, rv + hd, 0.075 * alpha),
+          project(cu - hw, rv + hd, 0.075 * alpha),
+        ];
+        drawPoly(
+          pts,
+          fault
+            ? rgba([86, 40, 34], alpha * 0.92)
+            : rgba(mixRgb(hexToRgb("#141d26"), pal.accent, 0.16 * glint), alpha * 0.96),
+          fault ? rgba(pal.unmatched, alpha * 0.95) : rgba(pal.accent, alpha * (0.42 + 0.25 * glint)),
+          fault ? 1.4 : 0.85
+        );
+        if (fault) {
+          const c = project(cu, rv, 0.085);
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, (10 + 2 * Math.sin(animTime * 5)) * alpha, 0, Math.PI * 2);
+          ctx.strokeStyle = rgba(pal.unmatched, alpha * 0.92);
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      });
+    });
+  }
+
+  // 7: Landslide (InSAR Slip Zone + Tip-and-Cue Box)
+  function drawLandslideProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    const c = project(0.08, 0.06, sampleBlendedHeight(0.08, 0.06) + 0.02);
+    const s = (18 + 3 * Math.sin(animTime * 3.2)) * alpha;
+    ctx.fillStyle = rgba(pal.accent, alpha * 0.14);
+    ctx.fillRect(c.x - s, c.y - s * 0.72, s * 2, s * 1.44);
+    ctx.strokeStyle = rgba(pal.champagne, alpha * 0.92);
+    ctx.lineWidth = 1.3;
+    ctx.strokeRect(c.x - s, c.y - s * 0.72, s * 2, s * 1.44);
+  }
+
+  // 8: Jamming (Arid Ridge + Sensor Fan + Jamming Dome + Rerouted Track)
+  function drawJammingProps(project, pal, alpha) {
+    if (alpha <= 0.02) return;
+    const s = project(-0.55, -0.1, sampleBlendedHeight(-0.55, -0.1) + 0.07 * alpha);
+    const fan = [s];
+    for (let k = 0; k <= 8; k++) {
+      const a = lerp(-0.6, 0.65, k / 8);
+      const fu = clamp(-0.55 + Math.cos(a) * 1.2, -0.95, 0.95);
+      const fv = clamp(-0.1 + Math.sin(a) * 1.1, -0.95, 0.95);
+      fan.push(project(fu, fv, sampleBlendedHeight(fu, fv) + 0.01));
+    }
+    drawPoly(fan, rgba(pal.accent, alpha * 0.18), rgba(pal.accentBright, alpha * 0.38), 0.9);
+    ctx.beginPath(); ctx.arc(s.x, s.y, 2.8 * alpha, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(pal.champagne, alpha); ctx.fill();
+
+    // Coral jamming dome
+    const jc = project(0.28, -0.05, sampleBlendedHeight(0.28, -0.05) + 0.02);
+    const jr = (28 + 4 * Math.sin(animTime * 3.2)) * alpha;
+    const jg = ctx.createRadialGradient(jc.x, jc.y, 2, jc.x, jc.y, jr);
+    jg.addColorStop(0, rgba(pal.unmatched, alpha * 0.34));
+    jg.addColorStop(1, rgba(pal.unmatched, alpha * 0.02));
+    ctx.fillStyle = jg;
+    ctx.beginPath(); ctx.arc(jc.x, jc.y, jr, 0, Math.PI * 2); ctx.fill();
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = rgba(pal.unmatched, alpha * 0.85);
     ctx.stroke();
+    ctx.restore();
+
+    // Rerouted ground track curving around jamming dome
     ctx.beginPath();
-    ctx.arc(sp.x, sp.y, 2.5 * alpha, 0, Math.PI * 2);
-    ctx.fillStyle = rgba(pal.champagne, alpha);
-    ctx.fill();
+    for (let k = 0; k <= 20; k++) {
+      const v = lerp(-0.85, 0.85, k / 20);
+      const u = clamp(0.27 + 0.42 * Math.sin(((v + 0.85) / 1.7) * Math.PI), -0.9, 0.9);
+      const p = project(u, v, sampleBlendedHeight(u, v) + 0.015);
+      if (k === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = rgba(pal.champagne, alpha * 0.9);
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
   }
 
   /* ------------------------------------------------------------------------
@@ -1407,7 +1231,6 @@
         { x: x1, y: 6 },
       ];
       drawPoly(pts, rgba(pal.satPanel, 0.96), pal.satPanelEdge, 1.0);
-
       ctx.strokeStyle = rgba(pal.accent, 0.38);
       ctx.lineWidth = 0.7;
       for (let c = 1; c <= 3; c++) {
@@ -1428,28 +1251,13 @@
     ctx.strokeStyle = rgba(pal.satBodyLeft, 0.9);
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(-12, 0.5);
-    ctx.lineTo(-7, 0.5);
-    ctx.moveTo(7, 0.5);
-    ctx.lineTo(12, 0.5);
+    ctx.moveTo(-12, 0.5); ctx.lineTo(-7, 0.5);
+    ctx.moveTo(7, 0.5); ctx.lineTo(12, 0.5);
     ctx.stroke();
 
-    drawPoly(
-      [{ x: 0, y: -11 }, { x: 10, y: -5 }, { x: 0, y: 0 }, { x: -10, y: -5 }],
-      rgba(pal.satBodyTop, 1),
-      rgba(pal.accent, 0.4),
-      0.8
-    );
-    drawPoly(
-      [{ x: -10, y: -5 }, { x: 0, y: 0 }, { x: 0, y: 11 }, { x: -10, y: 5 }],
-      rgba(pal.satBodyLeft, 1),
-      null
-    );
-    drawPoly(
-      [{ x: 10, y: -5 }, { x: 0, y: 0 }, { x: 0, y: 11 }, { x: 10, y: 5 }],
-      rgba(pal.satBodyRight, 1),
-      null
-    );
+    drawPoly([{ x: 0, y: -11 }, { x: 10, y: -5 }, { x: 0, y: 0 }, { x: -10, y: -5 }], rgba(pal.satBodyTop, 1), rgba(pal.accent, 0.4), 0.8);
+    drawPoly([{ x: -10, y: -5 }, { x: 0, y: 0 }, { x: 0, y: 11 }, { x: -10, y: 5 }], rgba(pal.satBodyLeft, 1), null);
+    drawPoly([{ x: 10, y: -5 }, { x: 0, y: 0 }, { x: 0, y: 11 }, { x: 10, y: 5 }], rgba(pal.satBodyRight, 1), null);
 
     ctx.beginPath();
     ctx.ellipse(0, 11, 4.5, 2.2, 0, 0, Math.PI * 2);
@@ -1498,12 +1306,15 @@
     const prevMap = heightmaps[prevScene];
     const currMap = heightmaps[currScene];
     const ws = SCENES.map((s) => sceneWeight(s.id));
-    const oceanW = ws[7];
+    const oceanW = ws[3];
     for (let i = 0; i < GRID_N; i++) {
       const u = gridCoord(i);
       for (let j = 0; j < GRID_N; j++) {
         const k = idx(i, j);
-        const wave = oceanW > 0.001 ? oceanWaveOffset(u, gridCoord(j), animTime) * oceanW : 0;
+        const wave =
+          oceanW > 0.001
+            ? oceanWaveOffset(u, gridCoord(j), animTime) * oceanW
+            : 0;
         currentHeights[k] = lerp(prevMap[k], currMap[k], easeT) + wave;
       }
     }
@@ -1528,13 +1339,14 @@
     drawTerrainAndSkirts(project, pal, ws, swathV);
 
     drawCoastlineProps(project, pal, ws[0]);
-    drawMountainProps(project, pal, ws[1]);
-    drawCityProps(project, pal, ws[2]);
-    drawForestProps(project, pal, ws[3]);
-    drawBasinProps(project, pal, ws[4]);
-    drawPlumeProps(project, pal, ws[5]);
-    drawCanyonProps(project, pal, ws[6]);
-    drawOceanProps(project, pal, ws[7]);
+    drawForestProps(project, pal, ws[1]);
+    drawPlumeProps(project, pal, ws[2]);
+    drawOceanProps(project, pal, ws[3]);
+    drawDunesProps(project, pal, ws[4]);
+    drawGlacierProps(project, pal, ws[5]);
+    drawSolarProps(project, pal, ws[6]);
+    drawLandslideProps(project, pal, ws[7]);
+    drawJammingProps(project, pal, ws[8]);
 
     drawSatelliteAndBeam(project, pal, swathV, uOrb, passT);
 
