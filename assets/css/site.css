@@ -5199,16 +5199,18 @@ body.no-top-bar #projects {
 
 /* Full-screen Scroll-Driven Mission Chapters — Single-Screen Side-by-Side */
 .mw-showcase {
-  min-height: calc(100vh - 1rem);
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 1.6rem 0 1.4rem;
+  justify-content: space-between;
+  padding: 1.2rem 0 1rem;
+  box-sizing: border-box;
 }
 
 .mw-head {
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
 }
 
 .mw-head h2 {
@@ -5225,6 +5227,8 @@ body.no-top-bar #projects {
 }
 
 .mw-pair {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
@@ -5234,6 +5238,7 @@ body.no-top-bar #projects {
 .mw-col {
   display: flex;
   flex-direction: column;
+  min-height: 0;
   padding: 14px 16px;
   border-radius: 14px;
   background: rgba(14, 14, 18, 0.82);
@@ -5259,11 +5264,14 @@ body.no-top-bar #projects {
   margin: 0 0 0.65rem;
   font-size: 0.8rem;
   color: var(--mute);
+  flex-shrink: 0;
 }
 
 .mw-col .mw-canvas {
   width: 100%;
-  height: clamp(185px, 27vh, 240px);
+  flex: 1;
+  min-height: 260px;
+  height: auto;
   display: block;
   border-radius: 10px;
   border: 1px solid rgba(208, 143, 57, 0.28);
