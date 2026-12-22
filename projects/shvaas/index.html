@@ -331,6 +331,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
       <tbody>
         <tr><td><strong>Live NISAR vs. MintPy</strong></td><td>Langtang / Joshimath / Delhi-NCR (2025–2026 GUNW)</td><td><span class='ev-tag ev-tag--sim'>Real SAR · No GNSS</span></td><td>Langtang −39.3% (13.13 vs 21.62 mm); Joshimath +7.9% (worse); Delhi +6.9% (worse)</td></tr>
+        <tr><td><strong>Published-rate envelope</strong></td><td>Joshimath &amp; Delhi-NCR (outputs/published_rate_comparison.json)</td><td><span class='ev-tag ev-tag--proxy'>Literature Envelope</span></td><td>Joshimath p5/p95 [−127.3, +25.0] mm/yr (consistent w/ [−89, +94] PSInSAR); Kapashera −15.7±9.4 mm/yr</td></tr>
         <tr><td><strong>Signal survival check</strong></td><td>Injected 40 mm deformation ablation</td><td><span class='ev-tag ev-tag--sim'>Synthetic Injection</span></td><td>1-pass denoiser attenuated peak (47.5% Joshimath / 79.3% Langtang); 2-pass mask fixes</td></tr>
         <tr><td><strong>Tip-and-cue efficiency</strong></td><td>NISAR SAR → ISRO LISS-4 (5.8 m) optical cue</td><td><span class='ev-tag'>Real Imagery</span></td><td>91.0% (top-1) / 76.1% (top-5) optical tasking area saved · 2,307× egress reduction</td></tr>
       </tbody>
