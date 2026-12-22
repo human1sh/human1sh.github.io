@@ -282,7 +282,7 @@ const PROJECT = {
   lead: 'Public night-time satellite maps are 460 m blurry blobs — far too coarse to see which streets are dark. LUMEN fuses NASA VIIRS Black Marble with sovereign ISRO LISS-3 (24 m) and LISS-4 (5 m) imagery to sharpen city lighting nearly 100× while strictly conserving total light energy.',
   stats: [
     [0.151, 3, '%', 'Zero-shot flux error', 'Imbalance-aware multi-city test ↗', '#sent-5'],
-    [0.899, 3, '', 'Built-up AUC (OOD)', 'Up from 0.719 baseline ↗', '#sent-5'],
+    [0.899, 3, '', 'Optical-index AUC (OOD)', 'Agreement w/ indices (not GT) ↗', '#sent-5'],
     [0.000013, 6, '%', 'Stage 2 flux error', 'Exact 5×5 block conservation ↗', '#sent-6'],
     [39.13, 2, '×', 'Road / park contrast', '134,223 canopy px protected ↗', '#sent-6'],
     [30.38, 2, ' ms', 'ONNX FP32 latency', '1,242.6 km²/s · 0.000% drift ↗', '#sent-8']
@@ -313,7 +313,7 @@ const PROJECT = {
       jargon: ['Spatial macro-blocks', 'Holding out whole 12 km districts prevents neighboring bright pixels from leaking easy answers into the test set.'],
       team: 'Enforces strict spatial hygiene across multi-city EO benchmarks.' },
     { m: 'ood', stage: 'Zero-Shot', stagetech: '0.719 → 0.899 AUC', h: 'Imbalance-aware multi-city leap',
-      plain: 'A model trained on one dense city under-predicts dim suburban corridors elsewhere. Balancing the training tail jumped unseen-city built-up detection from 0.719 to 0.899 AUC.',
+      plain: 'A model trained on one dense city under-predicts dim suburban corridors elsewhere. Balancing the training tail lifted agreement with optical built-up indices (not independent ground-truth accuracy) from 0.719 to 0.899 AUC.',
       tech: 'Multi-city fine-tuning with WeightedRandomSampler + w_tail_imbalance cut zero-shot flux error from 0.285% → 0.151% and boosted built-up AUC from 0.719 → 0.899 (94.45% water suppression).',
       points: [['0.151% error', 'Nearly halves zero-shot radiance error on an unseen Indian city.'], ['0.899 AUC', '+0.180 gain over the single-city baseline.']],
       jargon: ['Tail imbalance', 'Bright city cores dominate MSE loss. Re-weighting dim outer lanes lets the model see secondary streets accurately.'],
@@ -526,7 +526,7 @@ function drawStage(){
         b.setAttribute('y',(oy-h).toFixed(1)); b.setAttribute('height',h.toFixed(1));
         b.setAttribute('fill',i<5?(f>0.5?'#4ade80':'#fbbf24'):'#7dd3fc');
       });
-      badge.textContent=`Zero-shot Built-up AUC: ${(0.719+(0.899-0.719)*f).toFixed(3)} · Flux err: ${(0.285-(0.285-0.151)*f).toFixed(3)}%`;
+      badge.textContent=`Optical-index AUC: ${(0.719+(0.899-0.719)*f).toFixed(3)} · Flux err: ${(0.285-(0.285-0.151)*f).toFixed(3)}%`;
     });
   } else if(m==='stage2'){
     // UNIQUE 6: Swaying avenue tree canopies over lit road protected by Canopy Occlusion Guard

@@ -399,7 +399,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>What remains open (honest limits)</h3>
       <ul>
-        <li><strong>3-way blind dual-pol xView3-SAR + live GFW (CI green):</strong> Trained on <code>b1844cde847a3942v</code> (<code>1,220</code> chips, zero synthetic labels), epoch 14 selected on <code>590dd08f71056cacv</code> (<code>0.9993</code> hybrid AUC, <code>0.8139</code> ship-vs-rig, <code>80.48%</code> real dark-vessel recall), and tested <strong>100% blind</strong> on <code>2899cfb18883251bt</code> (<code>124</code> AIS ships, <code>30</code> rigs, <code>400</code> ocean bg): <code>Hybrid CFAR+CNN</code> hits <strong><code>1.0000</code> AUC / <code>1.0000</code> F1</strong> vs ocean, and frozen <code>DualPolVesselCNN</code> beats CFAR on ship-vs-rig (<strong><code>0.7051</code></strong> vs <code>0.2062</code>, <code>+0.499</code>). Also validated on <code>SSDD</code> (<code>0.9819</code> / <code>0.8767</code> hard-neg AUC) and live <strong>GFW</strong> across 3 Indian theatres.</li>
+        <li><strong>3-way blind dual-pol xView3-SAR + live GFW (CI green):</strong> Trained on <code>b1844cde847a3942v</code> (<code>1,220</code> chips, zero synthetic labels), epoch 14 selected on <code>590dd08f71056cacv</code> (<code>0.8139</code> ship-vs-rig, <code>0.9993</code> hybrid vs ocean, <code>80.48%</code> real dark-vessel recall), and tested <strong>100% blind</strong> on <code>2899cfb18883251bt</code> (<code>124</code> AIS ships, <code>30</code> rigs, <code>400</code> ocean bg): frozen <code>DualPolVesselCNN</code> alone beats CFAR on the hard ship-vs-rig task (<strong><code>0.7051</code></strong> vs <code>0.2062</code>, <code>+0.499</code>; hybrid drops to <code>0.6242</code>). On the easier ship-vs-open-water task, <code>Hybrid CFAR+CNN</code> hits <code>1.0000</code> AUC / <code>1.0000</code> F1. Also validated on <code>SSDD</code> (<code>0.9819</code> / <code>0.8767</code> hard-neg AUC) and live <strong>GFW</strong> across 3 Indian theatres.</li>
         <li><strong>PS 82 scope gaps:</strong> Does <em>not</em> yet cover voice transcription, document search, or live EO camera tasking.</li>
         <li><strong>Cross-biome spectral shift:</strong> Zero-shot <code>MaritimeSpectralTransformer</code> drops from <code>91.50%</code> (Mumbai) to <code>33.22%</code> / <code>14.05%</code> on oligotrophic Andaman waters due to NRSC <code>L2C-TSM</code> reporting a <code>2.18 mg/L</code> open-ocean baseline vs masked <code>NaN</code>s on Mumbai.</li>
       </ul>
@@ -438,9 +438,9 @@ const PROJECT = {
     { m: 'cfar', stage: 'CFAR + CNN', stagetech: 'xView3-SAR Blind',
       h: 'Finding ships in sea clutter & fixed rigs',
       plain: 'Ocean waves and offshore oil rigs create bright radar echoes that fool simple brightness thresholds. Combining CFAR with a dual-pol neural verifier keeps every real ship while separating rigs and clutter.',
-      tech: '3-way blind xView3-SAR split — trained on b1844cde847a3942v (1,220 real chips, zero synthetic labels), epoch 14 selected on 590dd08f71056cacv (0.9993 hybrid AUC, 0.8139 ship-vs-rig, 80.48% real dark-vessel recall), and tested 100% blind on 2899cfb18883251bt (124 AIS ships, 30 rigs, 400 ocean bg): Hybrid 50/50 hits 1.0000 AUC / 1.0000 F1 vs ocean, and frozen DualPolVesselCNN beats CA-CFAR on ship-vs-rig (0.7051 vs 0.2062, +0.499). On SSDD (232 images, 546 boxes), CNN hits 0.9819 AUC (0.8767 hard-neg bright clutter) vs CA-CFAR 0.6563 (0.3173 hard-neg).',
+      tech: '3-way blind xView3-SAR split — trained on b1844cde847a3942v (1,220 real chips, zero synthetic labels), epoch 14 selected on 590dd08f71056cacv (0.8139 ship-vs-rig, 0.9993 hybrid vs ocean, 80.48% real dark-vessel recall), and tested 100% blind on 2899cfb18883251bt (124 AIS ships, 30 rigs, 400 ocean bg): frozen DualPolVesselCNN alone beats CA-CFAR on ship-vs-rig (0.7051 vs 0.2062, +0.499; hybrid 0.6242). On ship-vs-open-water, Hybrid 50/50 hits 1.0000 AUC / 1.0000 F1. On SSDD (232 images, 546 boxes), CNN hits 0.9819 AUC (0.8767 hard-neg bright clutter) vs CA-CFAR 0.6563 (0.3173 hard-neg).',
       points: [
-        ['Blind test 1.0000 F1', 'Hybrid CFAR+CNN scored 124/124 ships with 0/400 ocean false positives on untouched scene 2899cfb18883251bt.'],
+        ['Blind ship vs rig 0.7051', 'Frozen DualPolVesselCNN alone scored 0.7051 AUC on 30 real rigs (+0.499 vs CFAR); Hybrid 50/50 hit 1.0000 F1 on the easier ship-vs-open-water split.'],
         ['Real rig & clutter lift', 'Beats CA-CFAR by +0.499 AUC on xView3-SAR ship-vs-rig and +0.559 AUC on SSDD hard-negative bright clutter.']
       ],
       jargon: ['Why dual-pol beats CFAR', 'Bright offshore rigs and harbor walls trigger pure brightness detectors (CA-CFAR). DualPolVesselCNN uses HH+HV structure and shape context to separate hulls from static metal.'],
@@ -723,7 +723,7 @@ function drawStage() {
 
   } else if (m === 'cfar') {
     // CH 2: Sliding annular CFAR window over noisy SAR sea clutter + CNN rejecting waves
-    drawHud('2 · xView3-SAR + SSDD', 'Blind Ocean: 1.0000 F1', 'Ship vs Rig: 0.7051 vs 0.2062', 'SSDD Hard-Neg: 0.8767 AUC', '#4ade80');
+    drawHud('2 · xView3-SAR + SSDD', 'Ship vs Rig: 0.7051 (CNN, 30 rigs)', 'Ship vs Ocean: 1.0000 F1 (Hybrid)', 'SSDD Hard-Neg: 0.8767 AUC', '#4ade80');
     svg.appendChild(mk('rect', { x: 45, y: 135, width: 510, height: 310, rx: 8, fill: '#0c1520', stroke: 'rgba(125,211,252,0.28)' }));
     // Synthetic sea clutter dots
     for (let i = 0; i < 65; i++) {

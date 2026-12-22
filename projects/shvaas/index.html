@@ -358,7 +358,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>Same engine, two uses <span class="pill-c">Civil</span><span class="pill-d">Defence</span></h3>
       <ul>
-        <li><strong style="color:var(--water)">Civil Hazard &amp; Infrastructure:</strong> Himalayan slope instability (<code>Joshimath -29.0%</code> vs MintPy), urban subsidence (<code>Delhi-NCR</code>), collapse mapping (<code>Langtang 23.0%</code>), and <code>LISS-4 (5.8 m)</code> cueing (<code>94.3%</code> savings).</li>
+        <li><strong style="color:var(--water)">Civil Hazard &amp; Infrastructure:</strong> Himalayan slope instability (<code>Joshimath -29.0%</code> vs linear elevation-phase baseline), urban subsidence (<code>Delhi-NCR</code>), collapse mapping (<code>Langtang 23.0%</code>), and <code>LISS-4 (5.8 m)</code> cueing (<code>94.3%</code> savings).</li>
         <li><strong style="color:var(--box)">All-Weather ISR Disturbance (CCD):</strong> Median/MAD BH/FDR Coherence Change Detection flags excavation, earthworks, convoy tracks, and structural tampering even when phase unwrapping decorrelates.</li>
       </ul>
     </div>
@@ -384,7 +384,7 @@ const PROJECT = {
   name: 'SHVAAS',
   lead: 'Himalayan hillsides and city aquifers shift by millimetres long before a landslide or collapse happens. SHVAAS streams live 2025–2026 NASA–ISRO NISAR radar data in under 25 MB to separate true ground motion from mountain weather noise — with calibrated uncertainty and C++17 speed.',
   stats: [
-    [-29.7, 1, '%', 'OOD RMS vs MintPy', 'Langtang 11.96 vs 17.01 mm ↗', '#sent-2'],
+    [-29.7, 1, '%', 'OOD RMS vs lin. DEM', 'Langtang 11.96 vs 17.01 mm ↗', '#sent-2'],
     [36.9, 1, '×', 'C++17 Kalman speedup', '194.7 ms vs 7,179 ms · 0.0 diff ↗', '#sent-6'],
     [90.7, 1, '%', '90% velocity coverage', '0 PSD failures · 0.0% null FDR ↗', '#sent-4'],
     [91.0, 1, '%', 'mean LISS-4 cue savings', '2,538 km² saved · 3/3 AOIs ↗', '#sent-7'],
@@ -411,12 +411,12 @@ const PROJECT = {
       ],
       jargon: ['Unwrapping tears', 'InSAR measures phase modulo 2π. When coherence collapses across rivers or steep slopes, the unwrapper can jump by whole wavelengths unless gated out.'],
       team: 'Treats data quality as a first-class physics constraint, not an afterthought.' },
-    { m: 'tropo', stage: 'Tropo PINN', stagetech: '-29.0% vs MintPy',
+    { m: 'tropo', stage: 'Tropo PINN', stagetech: '-29.0% vs linear DEM',
       h: 'Removing mountain weather delays',
       plain: 'Humid air over steep Himalayan valleys bends radar waves just like real ground motion. A physics-informed residual network removes those weather delays far better than straight-line elevation models.',
-      tech: 'Adding live MOSDAC INSAT-3DR Sounder L2B (3RSND_L2B_SA1 totH2O) IWV cuts OOD RMS on ALL 3 AOIs: Joshimath 14.5 → 12.61 mm (−30.3% vs raw), Delhi-NCR 30.3 → 26.38 mm (−11.2% vs MintPy!), and Langtang 12.6 → 11.96 mm (−29.7% vs MintPy).',
+      tech: 'Adding live MOSDAC INSAT-3DR Sounder L2B (3RSND_L2B_SA1 totH2O) IWV cuts OOD RMS on ALL 3 AOIs: Joshimath 14.5 → 12.61 mm (−30.3% vs raw), Delhi-NCR 30.3 → 26.38 mm (−11.2% vs linear DEM), and Langtang 12.6 → 11.96 mm (−29.7% vs linear DEM).',
       points: [
-        ['Steep-terrain win', 'Beats MintPy linear DEM extrapolation by 26.1%–29.0% on held-out mountain blocks.'],
+        ['Steep-terrain win', 'Beats linear elevation-phase baseline (own function, not MintPy) by 26.1%–29.0% on held-out mountain blocks.'],
         ['Cloud-dropout safe', '35% stochastic m_iwv dropout ensures graceful fallback when INSAT-3DR is cloudy.']
       ],
       jargon: ['Stratified delay', 'Lower valleys hold thicker, wetter air than high ridges, delaying radar waves. Linear models overshoot steep terrain; SHVAAS learns smooth nonlinear residuals.'],
@@ -483,8 +483,8 @@ const PROJECT = {
       team: 'Replaces arbitrary z-score guesses with principled multiple-testing control.' }
   ],
   charts: [
-    { t: '1. Tropo-PINN OOD RMS vs MintPy (Joshimath)', k: 'bar', rows: [
-      ['MintPy Linear DEM', 20.4, '#f87171', '20.4 mm'],
+    { t: '1. Tropo-PINN OOD RMS vs Linear DEM Baseline (Joshimath)', k: 'bar', rows: [
+      ['Linear Elevation-Phase', 20.4, '#f87171', '20.4 mm'],
       ['Raw Uncorrected', 16.9, '#fbbf24', '16.9 mm'],
       ['SHVAAS Tropo-PINN (−29.0%)', 14.5, '#4ade80', '14.5 mm']
     ], n: 'Held-out 4×4 bedrock macro-blocks · Langtang: 17.0 → 12.6 mm (−26.1%).' },
@@ -510,7 +510,7 @@ const PROJECT = {
   ],
   hire: [
     ['Live NISAR fluency', 'Streams 2025–2026 NASA–ISRO L-band GUNW HDF5s over HTTP Range in under 25 MB with CartoDEM 30 m & LISS-4.'],
-    ['Physics + UQ rigor', 'Cuts Himalayan OOD RMS 26–29% vs MintPy with 90.7% empirical coverage, 0 PSD failures, and 0.0% null FDR.'],
+    ['Physics + UQ rigor', 'Cuts Himalayan OOD RMS 26–29% vs linear elevation-phase baseline with 90.7% empirical coverage, 0 PSD failures, and 0.0% null FDR.'],
     ['Bit-exact C++17 core', 'Delivers 34.2–149.3× CPU speedup (3,559 km²/s E2E, 281.6 ms/1,000 km²), 2,307× egress cut, and 0.0 diff.'],
     ['Dual-use tasking', 'Turns BH/FDR radar anomalies into 87–94% optical bandwidth savings via sovereign ISRO LISS-4 cues.']
   ],
@@ -609,7 +609,7 @@ function drawStage() {
       });
     });
   } else if (m === 'tropo') {
-    drawHud('3 · TROPO-PINN DENOISING', 'MintPy linear: 20.4 mm', 'SHVAAS PINN: 14.5 mm', 'Joshimath: −29.0% OOD RMS', '#4ade80');
+    drawHud('3 · TROPO-PINN DENOISING', 'Linear DEM: 20.4 mm', 'SHVAAS PINN: 14.5 mm', 'Joshimath: −29.0% OOD RMS', '#4ade80');
     const mtn = 'M 40 410 L 130 330 L 220 220 L 300 285 L 395 190 L 490 310 L 560 410 Z';
     svg.appendChild(mk('path', { d: mtn, fill: 'rgba(148,163,184,0.16)', stroke: 'rgba(244,242,236,0.35)', 'stroke-width': 1.5 }));
     const haze = mk('rect', { x: 40, y: 175, width: 520, height: 235, rx: 6, fill: 'rgba(248,113,113,0.14)' });

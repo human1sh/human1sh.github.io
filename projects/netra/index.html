@@ -280,7 +280,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
       <h3>What remains open (honest limits)</h3>
       <ul>
         <li><strong>No classified emitter specs:</strong> Radar RCS and LWIR NETD use published unclassified envelopes rather than restricted operational system parameters.</li>
-        <li><strong>Static foliage clutter proxy:</strong> Arunachal canopy clutter relies on ResourceSat-2A LISS-3 landcover priors rather than live LiDAR canopy height models.</li>
+        <li><strong>Generated land cover proxy:</strong> Terrain elevation (<code>CartoDEM 30 m</code>) and weather (<code>INSAT-3DR</code>) are real ISRO data; land cover/clutter classes are currently generated from elevation thresholds in <code>src/netra/dem.py</code>.</li>
         <li><strong>Single-frame weather envelopes:</strong> Seasonal P50/P90 visibility &amp; rain rate come from staged INSAT-3DR snapshots (15 Jul 2025), not yet multi-year climatology.</li>
       </ul>
     </div>
@@ -345,7 +345,7 @@ const PROJECT = {
       jargon: ['pybind11 parity', 'Python reference and compiled C++17 kernel checked element-wise against a 1e-4 numerical tolerance.'],
       team: 'Meets <50 ms single-core CPU target with >2× operational headroom.' },
     { m: 'isro', stage: 'Sovereign', stagetech: 'ISRO Data Only', h: '100% sovereign Bhoonidhi & INSAT-3DR',
-      plain: 'Every foreign elevation map was stripped out. NETRA connects directly to NRSC Bhoonidhi for CartoDEM 30 m, LISS-3 landcover, and EOS-04 SAR clutter, plus SAC MOSDAC for live INSAT-3DR cloud & rain HDF5s.',
+      plain: 'Terrain elevation comes from NRSC Bhoonidhi CartoDEM 30 m and weather from SAC MOSDAC INSAT-3DR HDF5s. Land cover / clutter classes are currently generated from elevation thresholds while real land cover ingestion is planned.',
       tech: 'Authenticated clients in src/netra/isro_ingest.py fetch CartoSat-1_PAN_CartoDEM_30m (2/AOI), ResourceSat-2A_LISS3_L2 (5/AOI), EOS-04_SAR-MRS_L2B (5/AOI), and staged INSAT-3DR CMK (9.63 MB) + HEM (10.62 MB) monsoon granules.',
       points: [['Bhoonidhi STAC', 'CartoDEM + LISS-3 + EOS-04 online'], ['MOSDAC HDF5', 'INSAT-3DR CMK 9.63 MB & HEM 10.62 MB'], ['AOI cloud mask', 'Ladakh 88.7% · Arunachal 96.4%']],
       jargon: ['Sovereign provenance', 'Zero external/foreign DEM fallbacks; credentials isolated strictly in gitignored local .env.'],
