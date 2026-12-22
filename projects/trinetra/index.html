@@ -222,7 +222,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
         <tr><td><strong>Physics & UQ benefit</strong></td><td>HardMonoPINN + split conformal intervals (q90)</td><td><span class='ev-tag'>Real OOD Check</span></td><td>0.00% wind-dilution violations; 90.7–93.0% seasonal coverage; −47.5–60.3% narrower outside Delhi</td></tr>
         <tr><td><strong>Edge &amp; INT8 check</strong></td><td>ONNX INT8 (29.47 KB)</td><td><span class='ev-tag'>Real OOD Check</span></td><td>INT8 passed (+0.006 MAE, GRAP-IV F1 0.502)</td></tr>
         <tr><td><strong>+48 h collapse diagnostic</strong></td><td>Temporal OOD 2025 (n=502,370, GRAP-IV ≥250 µg/m³)</td><td><span class='ev-tag'>Real OOD Check</span></td><td>MSE HistGBR F1 0.101 vs persistence 0.436 (tail shrinkage: 2,251 vs 24,809 pred; −159 µg/m³ bias)</td></tr>
-        <tr><td><strong>+24 h / +48 h classifier fix</strong></td><td>Direct HistGBC + AR lags (thr tuned on val 2024)</td><td><span class='ev-tag'>Real OOD Fixed</span></td><td>+24 h F1 0.358 → <strong>0.559</strong> (AUC 0.952, beats pers. 0.520) · +48 h F1 0.101 → <strong>0.454</strong> (4.5×, AUC 0.935, beats pers. 0.436)</td></tr>
+        <tr><td><strong>+24 h / +48 h classifier fix</strong></td><td>Direct HistGBC + AR lags (thr tuned on val 2024)</td><td><span class='ev-tag'>Real OOD Fixed</span></td><td>+24 h F1 <strong>0.559</strong> (AUC 0.952) · +48 h F1 <strong>0.473</strong> AR-only / <strong>0.456</strong> Full+Platt (<strong>best PR-AUC 0.460, AUC 0.937, Brier 0.0342</strong>) · Met+Fire-only alone: F1 <strong>0.424</strong> (proves MSE loss caused collapse)</td></tr>
       </tbody>
     </table>
   </div>
