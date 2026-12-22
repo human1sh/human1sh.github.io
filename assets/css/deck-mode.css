@@ -44,6 +44,34 @@ html {
   box-sizing: border-box !important;
 }
 
+/* Center left-hand SVG animation both horizontally and vertically inside .stage */
+.stage {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+.stage #pipe-strip {
+  width: 100%;
+  flex-shrink: 0;
+}
+.stage > svg,
+.stage #svg {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: auto !important;
+  display: block !important;
+  object-fit: contain;
+}
+.stage #ro {
+  width: 100%;
+  flex-shrink: 0;
+}
+
 .deck-nav {
   position: relative;
 }
