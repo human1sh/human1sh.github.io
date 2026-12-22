@@ -5459,6 +5459,20 @@ body.no-top-bar #projects {
   .eo-domains-plain { grid-template-columns: 1fr; gap: 10px; }
 }
 
+.pub-group-label {
+  margin: 1.4rem 0 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f7d89c;
+}
+
+.pub-group-label:first-of-type {
+  margin-top: 0.4rem;
+}
+
 .pj-prov {
   display: inline-flex;
   align-items: center;

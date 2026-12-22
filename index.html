@@ -401,28 +401,28 @@
         <div class="focus-summary">
           <h2 id="focus-heading" class="focus-main-title">Focus &amp; Interest</h2>
           <span class="flanked-kicker focus-sub-kicker">Where light, physics &amp; decisions meet</span>
-          <p>The questions behind my work&mdash;turning the camera from observing the sky from Earth to observing the Earth from the sky, while proving every claim outside the training scene.</p>
+          <p>From observing the universe through telescopes to observing our planet through satellites, my interests centre on understanding what measurements reveal, what distorts them, and whether our conclusions hold beyond the data used to build a model.</p>
         </div>
         <div class="focus-list">
           <div class="focus-item">
             <h3>What Color Actually Remembers</h3>
-            <p>I have always wondered what each color in an image means and why it exists. Spectral signatures record physical history&mdash;from ancient stellar populations and dust in galaxies to coatings, moisture, and heat on Earth.</p>
+            <p>Every wavelength carries information about the physical processes that produced or modified the signal. From stellar populations and interstellar dust to surface materials, moisture and temperature, I am interested in what spectral measurements reveal about the physical world.</p>
           </div>
           <div class="focus-item">
             <h3>Seeing Through Distortion &amp; Noise</h3>
-            <p>Real measurements are never clean: light passes through atmosphere, cloud, optics, and shadow before reaching a sensor. I am drawn to inverse problems that model those distortions rather than wishing them away.</p>
+            <p>Measurements are shaped by atmosphere, illumination, optics, geometry and sensor noise before they reach us. I am drawn to inverse problems that model these effects explicitly&mdash;recovering meaningful physical information rather than simply treating distortions as noise to remove.</p>
           </div>
           <div class="focus-item">
             <h3>Knowing When a Model Doesn&rsquo;t Know</h3>
-            <p>High-stakes decisions demand epistemic honesty. I care deeply about when an algorithm leaves its reliable regime, how false alarms behave in unfamiliar terrain, and how to state failure boundaries plainly.</p>
+            <p>A model&rsquo;s accuracy on familiar data says little about its reliability in unfamiliar conditions. I am interested in uncertainty estimation, out-of-distribution behaviour, false-alarm control and stating the boundaries beyond which an inference should not be trusted.</p>
           </div>
           <div class="focus-item">
             <h3>Autonomous Spaceborne Systems</h3>
-            <p>Satellites operate under scarce bandwidth, intermittent links, and strict power envelopes. I am interested in turning passive orbital cameras into compact, trustworthy decision-makers on board.</p>
+            <p>Satellites operate under constrained power, bandwidth and communication windows. As a research direction, I am interested in onboard inference, compact scientific models and autonomous sensing systems that can prioritise observations without relying entirely on ground processing.</p>
           </div>
           <div class="focus-item">
             <h3>From Scientific Curiosity to Field Utility</h3>
-            <p>Good research turns vague real-world problems into crisp, testable questions whose answers hold up outside the lab&mdash;whether serving public urban planning, disaster response, or sovereign defence.</p>
+            <p>I enjoy turning loosely defined real-world problems into precise, testable scientific questions. Useful research goes beyond a promising metric: its assumptions, failure modes and practical limits should be understood, whether for public infrastructure, environmental monitoring or defence sensing.</p>
           </div>
         </div>
       </div>
@@ -437,33 +437,33 @@
 
       <div class="cap-grid" id="skills" data-tools="collapsed">
         <article class="skills-card cap-card">
-          <h4>Active Radar &amp; InSAR</h4>
-          <p>Dual-pol SAR, speckle-aware <strong>CA-/OS-CFAR</strong>, Doppler shift compensation, <strong>InSAR</strong> elevation-phase denoising, and <strong>INSAT-3DR</strong> moisture priors on <strong>EOS-04</strong> &amp; <strong>Sentinel-1</strong>.</p>
+          <h4>01 &middot; Active Radar &amp; InSAR</h4>
+          <p>Processing and interpreting radar measurements for vessel detection, surface deformation and geophysical inference.<br><strong>Methods:</strong> Dual-pol analysis, CA-/OS-CFAR, speckle-aware detection, Doppler compensation, interferometric phase denoising.</p>
           <div class="cap-libs"><span>GDAL</span><span>Rasterio</span><span>InSAR</span><span>HDF5</span><span>STAC</span><span>Bhoonidhi</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>Hyperspectral &amp; Optical EO</h4>
-          <p>Narrowband spectroscopy, continuum removal, <strong>VCA+FCLS</strong> unmixing, illumination-invariant <strong>Norm-ACE / CEM / OSP / RX</strong>, and 2D FFT sub-pixel co-registration (56&nbsp;m RPC fix).</p>
+          <h4>02 &middot; Hyperspectral &amp; Optical EO</h4>
+          <p>Recovering material and land-surface information from multispectral and hyperspectral imagery under varying illumination and geometry.<br><strong>Methods:</strong> Spectral unmixing, continuum removal, illumination-robust ACE / CEM / RX detection, sub-pixel FFT registration.</p>
           <div class="cap-libs"><span>AVIRIS-NG</span><span>LISS-3</span><span>LISS-4</span><span>Sentinel-2</span><span>GeoPandas</span><span>spectral</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>ML &amp; Sub-Pixel Detection</h4>
-          <p>Compact dual-pol CNNs, <strong>YOLOv8n</strong>, <strong>U-Net / ResUNet</strong>, spectral <strong>Transformers</strong> with band gates, <strong>PINNs</strong>, flux-conserving cascades, and <strong>Joseph-form Kalman / Hungarian</strong> tracking.</p>
+          <h4>03 &middot; Machine Learning &amp; Detection</h4>
+          <p>Developing compact learning models for detection, segmentation, tracking and physics-constrained inference.<br><strong>Methods:</strong> Dual-pol CNNs, U-Net / YOLOv8n, spectral Transformers, PINNs, Kalman filtering and assignment-based tracking.</p>
           <div class="cap-libs"><span>PyTorch</span><span>JAX</span><span>scikit-learn</span><span>OpenCV</span><span>NumPy</span><span>SciPy</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>Uncertainty &amp; Calibration</h4>
-          <p>Spatial macro-block holdouts, blind cross-scene tests (<strong>xView3-SAR</strong>, <strong>ABU</strong>, <strong>HYDICE</strong>, <strong>comma2k19</strong>), <strong>split conformal UQ</strong>, temperature scaling, <strong>bootstrap 95% CIs</strong>, and <strong>EVT CFAR</strong> drift control.</p>
+          <h4>04 &middot; Uncertainty &amp; Model Evaluation</h4>
+          <p>Testing whether model performance holds across changes in scene, geography, noise and operating regime.<br><strong>Methods:</strong> Spatial holdouts, cross-scene evaluation, split conformal prediction, calibration, bootstrap CIs and false-alarm analysis.</p>
           <div class="cap-libs"><span>Conformal</span><span>ECE</span><span>BH / FDR</span><span>EVT-GPD</span><span>SHAP</span><span>Permutation</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>C++17 &amp; Edge Runtime</h4>
-          <p>GIL-free batch kernels, integral-image CFAR, exact IEEE-754 parity, drift-gated <strong>FP32 / INT8</strong> inference, SAR&rarr;optical tip-and-cue tasking, and reproducible containerized serving.</p>
+          <h4>05 &middot; Scientific Computing &amp; Edge Runtime</h4>
+          <p>Translating research algorithms into efficient, reproducible computational implementations.<br><strong>Methods:</strong> C++17 batch kernels, pybind11 integration, ONNX inference, numerical-parity checks and containerized serving.</p>
           <div class="cap-libs"><span>C++17</span><span>pybind11</span><span>CMake</span><span>ONNX Runtime</span><span>FastAPI</span><span>Docker</span></div>
         </article>
         <article class="skills-card cap-card">
-          <h4>Observational Astrophysics</h4>
-          <p>Multi-wavelength galaxy evolution across UV, optical, and sub-mm bands: empirical <strong>Moffat+Exp PSF</strong> modeling, neighbor-safe 2D <strong>S&eacute;rsic</strong> photometry, and Bayesian SED fitting.</p>
+          <h4>06 &middot; Observational Astrophysics</h4>
+          <p>Quantitative analysis of galaxy evolution across UV, optical and submillimetre observations.<br><strong>Methods:</strong> Empirical PSF modelling, neighbor-safe source photometry, 2D S&eacute;rsic fitting and Bayesian SED analysis.</p>
           <div class="cap-libs"><span>Astropy</span><span>photutils</span><span>GALFIT</span><span>SExtractor</span><span>Gaia DR3</span><span>LaTeX</span></div>
         </article>
       </div>
@@ -473,10 +473,25 @@
     <!-- Publications -->
     <section class="home-section wrap" id="publications" aria-labelledby="papers-heading">
       <div class="home-heading">
-        <h2 id="papers-heading">Publications</h2>
+        <h2 id="papers-heading">Selected Publications &amp; Manuscripts</h2>
         <p><a class="text-link" href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar profile ↗</a></p>
       </div>
 
+      <h3 class="pub-group-label">Peer-reviewed publications</h3>
+      <ol class="citations">
+        <li>
+          <p class="citation-title"><a href="https://doi.org/10.1007/s12038-023-00382-y" target="_blank" rel="noopener noreferrer">Epidemiology: Gray immunity model gives qualitatively different predictions</a></p>
+          <p class="citation-authors">Milind Watve, <strong>Himanshu Bhisikar</strong>, et al.</p>
+          <p class="citation-venue">
+            <cite>Journal of Biosciences</cite>, Vol. 49, Article 10 (2024) ·
+            <span class="pub-badge">Published</span> ·
+            <a href="https://doi.org/10.1007/s12038-023-00382-y" target="_blank" rel="noopener noreferrer">DOI ↗</a> ·
+            <a href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+          </p>
+        </li>
+      </ol>
+
+      <h3 class="pub-group-label">Manuscripts &amp; ongoing research</h3>
       <ol class="citations">
         <li>
           <p class="citation-title">A search for compact massive and passive galaxies in the local universe</p>
@@ -484,18 +499,9 @@
           <p class="citation-venue"><cite>The Astronomical Journal</cite> · <span class="pub-badge">First-author &middot; under review</span></p>
         </li>
         <li>
-          <p class="citation-title">Epidemiology: Gray immunity model gives qualitatively different predictions</p>
-          <p class="citation-authors">Milind Watve, <strong>Himanshu Bhisikar</strong>, et al.</p>
-          <p class="citation-venue">
-            <cite>Journal of Biosciences</cite>, Vol. 49, Article 10 (2024) ·
-            <a href="https://doi.org/10.1007/s12038-023-00382-y" target="_blank" rel="noopener noreferrer">DOI ↗</a> ·
-            <a href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Code ↗</a>
-          </p>
-        </li>
-        <li>
           <p class="citation-title">Deciphering the young star-forming regions in NGC 4571: A UVIT-DECaLS-ALMA study</p>
           <p class="citation-authors"><strong>H. A. Bhisikar</strong>, Kanak Saha, Chayan Mondal</p>
-          <p class="citation-venue">Manuscript in preparation · MS Thesis extension (<a href="http://dr.iiserpune.ac.in:8080/xmlui/bitstream/handle/123456789/6923/Himanshu_A_Bhisikar_Thesis.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener noreferrer">Thesis PDF ↗</a>)</p>
+          <p class="citation-venue"><span class="pub-badge">In preparation</span> · MS Thesis extension (<a href="http://dr.iiserpune.ac.in:8080/xmlui/bitstream/handle/123456789/6923/Himanshu_A_Bhisikar_Thesis.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener noreferrer">Thesis PDF ↗</a>)</p>
         </li>
       </ol>
     </section>
@@ -603,10 +609,10 @@
       </div>
       <div class="connect-split">
         <div class="connect-pitch">
-          <p>Have noisy sensor data, a model that fails in the field, or a prototype that needs hardening? Let&rsquo;s scope a full-time seat or a 1&ndash;4 week pilot.</p>
+          <p>I&rsquo;m interested in working with research teams and technology groups tackling challenging problems in Earth observation, radar remote sensing, sensor intelligence and Scientific ML. Open to <strong>Applied Scientist</strong> and <strong>Research Scientist</strong> opportunities, as well as focused technical collaborations.</p>
           <p class="hero-cta">
-            <button class="button" id="copy-email" type="button" data-copy="himanshubhisikar@gmail.com">Copy email</button>
-            <a class="button button-outline" href="assets/Himanshu_Bhisikar_CV.pdf?v=20261222" target="_blank" rel="noopener noreferrer">Download CV</a>
+            <a class="button" href="assets/Himanshu_Bhisikar_CV.pdf?v=20261222" target="_blank" rel="noopener noreferrer">Download CV</a>
+            <button class="button button-outline" id="copy-email" type="button" data-copy="himanshubhisikar@gmail.com">Copy email</button>
           </p>
           <ul class="contact-links" aria-label="Contact &amp; profiles">
             <li><a href="mailto:himanshubhisikar@gmail.com">himanshubhisikar@gmail.com</a></li>
@@ -617,10 +623,10 @@
           </ul>
         </div>
       </div>
-      <div class="pilot-grid" aria-label="Short pilot engagements">
-        <div class="pilot-card"><h3>Data &amp; Model Audit</h3><p class="pilot-time">1&ndash;2 weeks</p><p>Leakage, OOD and calibration review of an existing ML pipeline. You get a written report and reproducible tests.</p></div>
-        <div class="pilot-card"><h3>Sensor-Data Prototype</h3><p class="pilot-time">2&ndash;4 weeks</p><p>Baseline vs. physics-constrained model on your SAR, optical or EO/IR data, with benchmarks and code.</p></div>
-        <div class="pilot-card"><h3>Edge Inference Hardening</h3><p class="pilot-time">2&ndash;3 weeks</p><p>Port a model to ONNX/C++17 with numerical-parity checks, a container, and a latency report.</p></div>
+      <div class="pilot-grid" aria-label="Collaboration areas">
+        <div class="pilot-card"><h3>Research &amp; Model Evaluation</h3><p>Investigating data quality, leakage, out-of-distribution behaviour, calibration and failure modes. Deliverables include reproducible evaluation protocols, diagnostics and technical reports.</p></div>
+        <div class="pilot-card"><h3>Physics-Guided Method Development</h3><p>Developing and evaluating methods for SAR, optical, hyperspectral and other sensor measurements, with physical constraints, strong baselines and transparent comparisons.</p></div>
+        <div class="pilot-card"><h3>Scientific Computing &amp; Edge Implementation</h3><p>Translating computational methods into efficient, reproducible implementations using C++17, ONNX Runtime and containerized workflows, with numerical-parity and performance testing.</p></div>
       </div>
     </section>
   </main>
