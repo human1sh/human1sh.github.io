@@ -752,6 +752,51 @@ html[data-theme="dark"] .filter-btn.is-active {
   gap: 0.3rem 0.55rem;
 }
 
+/* Compact 2-column (4+4) single-screen desktop fit for Appointments & Education */
+body.no-top-bar #appointments {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+body.no-top-bar #appointments .home-heading {
+  margin-bottom: 0.85rem;
+}
+body.no-top-bar #appointments .timeline li {
+  padding: 11px 14px;
+}
+body.no-top-bar #appointments .timeline-date {
+  display: inline;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-bottom: 0;
+}
+body.no-top-bar #appointments .timeline-date::after {
+  content: " · ";
+  color: var(--muted);
+}
+body.no-top-bar #appointments .timeline-title {
+  display: inline;
+  font-size: 15px;
+  line-height: 1.25;
+}
+body.no-top-bar #appointments .timeline-org {
+  margin-top: 2px;
+  font-size: 12.2px;
+}
+body.no-top-bar #appointments .timeline-desc {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+body.no-top-bar #appointments .timeline-links {
+  margin-top: 3px;
+  font-size: 11px;
+}
+@media (max-width: 900px) {
+  body.no-top-bar #appointments .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ============================================================
    PUBLICATIONS (ANTONIO'S CITATIONS LIST)
    ============================================================ */
@@ -3122,8 +3167,8 @@ body.no-top-bar .intro-text {
   }
   body.no-top-bar #appointments .timeline {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
     margin: 0;
   }
   body.no-top-bar #appointments .timeline li {
