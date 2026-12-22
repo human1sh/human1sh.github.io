@@ -548,7 +548,7 @@ const PROJECT = {
     { m: 'slick', stage: '< 5 KB Packet', stagetech: '995.7 B Mean + CoT',
       h: 'Packing uncertainty into ~1 KB messages',
       plain: 'Offshore links cannot carry full imagery. Each candidate is serialized into a ~1 KB JSON and Cursor-on-Target message carrying a growing drift ellipse and explicit confidence intervals that widen when optical cueing is blocked.',
-      tech: 'Schema v1.0 strictly enforces < 5,120 bytes (demo packets: 937–1,051 B, mean 995.7 B — 5.1× below limit). Includes isotropic or heading-constrained time-decayed drift_ellipse, widens p_vessel_ci95 when optical_liss4="CLOUD_BLOCKED", attaches approximate public corridor flags, and exports CoT XML.',
+      tech: 'The schema strictly enforces < 5,120 bytes (demo packets: 937–1,051 B, mean 995.7 B — 5.1× below limit). Includes isotropic or heading-constrained time-decayed drift_ellipse, widens p_vessel_ci95 when optical_liss4="CLOUD_BLOCKED", attaches approximate public corridor flags, and exports CoT XML.',
       points: [
         ['Graceful degradation', 'Missing optical or AIS never crashes the pipeline — uncertainty widens explicitly with an evidence string.'],
         ['Interoperability ready', 'One-click toggle between compact JSON and Cursor-on-Target (CoT) XML inside the live packet inspector.']
