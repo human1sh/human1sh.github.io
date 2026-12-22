@@ -1999,14 +1999,14 @@ html[data-theme="dark"] .project-thumb img {
   }
 }
 
-/* Midnight graphite + champagne gold ambient backdrop (quiet center, subtle grain & faint edge contours) */
-body.has-left-rail {
+/* Midnight graphite + champagne gold ambient backdrop applied across ALL pages */
+body {
   position: relative;
   background: #10100F;
   overflow-x: clip;
 }
 
-body.has-left-rail::before {
+body::before {
   content: "";
   position: fixed;
   inset: -12%;
@@ -2020,7 +2020,7 @@ body.has-left-rail::before {
   animation: hbGoldenGlow 16s ease-in-out infinite alternate;
 }
 
-body.has-left-rail::after {
+body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -2034,13 +2034,20 @@ body.has-left-rail::after {
   mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 1) 100%);
 }
 
+main,
+.site-footer,
+header {
+  position: relative;
+  z-index: 1;
+}
+
 @keyframes hbGoldenGlow {
   0% { opacity: 0.85; transform: scale(1) translate3d(0, 0, 0); }
   100% { opacity: 1; transform: scale(1.04) translate3d(-1.2%, 1.2%, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.has-left-rail::before { animation: none; }
+  body::before { animation: none; }
 }
 
 body.has-left-rail main,
