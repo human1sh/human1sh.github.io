@@ -255,6 +255,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
       <h3>What remains open (honest limits)</h3>
       <ul>
         <li><strong>Simulated flight IMU atop real terrain:</strong> Dynamic MEMS-IMU flight tracks use calibrated noise models atop real ISRO CartoDEM 30 m terrain (classified live-spoof flight logs are not public).</li>
+        <li><strong>Weak/gradual attack sweep &amp; CUSUM upgrade (held-out Arunachal, 10 seeds):</strong> Instantaneous NIS gate alone misses weak steps (<code>&le; 40 m</code>) and lets <code>2.0 m/s</code> ramps drag RMSE to <code>241.4 m</code> (<code>AUC 0.385</code>). Adding sliding-window <code>CUSUM</code> (<code>22 m</code>, <code>w=16</code>) lifts <code>2.0 m/s</code> ramp to <strong><code>AUC 0.969</code> / <code>TPR 0.980</code> / <code>RMSE 81.3 m</code></strong> (<code>3.0&times; &darr;</code>), at the cost of higher clean FPR (<code>0.285&ndash;0.460</code>).</li>
         <li><strong>Barometric altimeter assumption:</strong> TERCOM elevation matching assumes bounded vertical drift during extended spoof-hold intervals.</li>
         <li><strong>4 NavIC broadcast sats in BRDM:</strong> Current ephemeris set parsed 31 GPS + 4 NavIC (IRNSS) satellites from DOY 128, 2025.</li>
       </ul>

@@ -255,7 +255,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
       <h3>What remains open (honest limits)</h3>
       <ul>
         <li><strong>No 3D chemical transport grid:</strong> Algebraic box-model backbone captures advection &amp; boundary-layer dilution, not secondary ozone/nitrate photochemistry.</li>
-        <li><strong>Proxy optical AOD gaps:</strong> Monsoon cloud decks mask optical plume AOD, falling back to synoptic fire lag features and SAR burn-scar proxies.</li>
+        <li><strong>Proxy optical AOD gaps:</strong> All 6 fire features derive from NASA FIRMS active fire counts/FRP (high collinearity, <code>r = 0.84&ndash;0.95</code>). On Temporal OOD 2025 (<code>200k / 100k</code>), pruning to 3 fire features improves <code>HistGradientBoosting</code> (<code>MAE 40.19 &rarr; 39.81</code>, <code>R² 0.4446 &rarr; 0.4629</code>); zero wind violations are a built-in structural constraint.</li>
         <li><strong>Station density skew:</strong> Receptor corridors have dense CPCB monitors while rural upwind fetch zones rely heavily on satellite Thermal IR.</li>
       </ul>
     </div>

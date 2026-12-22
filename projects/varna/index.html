@@ -374,7 +374,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>Unclassified limits &amp; open work</h3>
       <ul>
-        <li><strong>Real targets + honest ablation split:</strong> Counter-camouflage validation now runs on 14 public human-annotated scenes (<code>ABU</code> + <code>HYDICE</code>); synthetic olive-matte mixtures are restricted strictly to controlled illumination ablation (<code>1.0&times; &rarr; 0.25&times;</code>).</li>
+        <li><strong>Real targets + honest ablation split:</strong> Counter-camouflage validation runs on 14 public US human-annotated scenes (<code>ABU</code> + <code>HYDICE</code>) with verified zero target-spectrum leakage (disjoint 50/50 split). On unshadowed scenes <code>CEM</code> beats <code>DualHead</code> on <code>11/14</code> scenes (worst <code>DualHead</code> drop: <code>abu-airport-1</code>, <code>&minus;0.082</code> AUC, <code>Pd@1% 0.556 &rarr; 0.069</code>); synthetic olive-matte mixtures are restricted to shadow ablation (<code>1.0&times; &rarr; 0.25&times;</code>).</li>
         <li><strong>VNIR window &amp; SWIR headroom:</strong> AVIRIS-NG sectors use 83 VNIR bands (477&ndash;888 nm); extending to SWIR (900&ndash;2500 nm) would sharpen paint/fabric contrast against dry soil and senescent vegetation.</li>
         <li><strong>Edge runtime &amp; CI:</strong> Compiled C++17 <code>pybind11</code> kernel verified with exact IEEE-754 parity in GitHub Actions CI + <code>Dockerfile</code>; FPGA/flight-DSP deployment remains future work.</li>
       </ul>
