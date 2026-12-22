@@ -385,8 +385,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
         <button id="bte" type="button">Technical</button>
       </div>
       <nav class="hero-hooks" aria-label="Jump to section">
-        <a class="prim" href="#story">Interactive story &darr;</a>
-        <a href="#ev-canonical-section">Evidence table &darr;</a>
+        <a class="prim" href="#story">Explore the experiment &darr;</a>
+        <a href="#ev-canonical-section">Technical reference &darr;</a>
       </nav>
     </div>
   </div>
@@ -406,48 +406,6 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 .ev-tag--sim{border-color:rgba(224,108,96,.45);color:#f2a89f;background:rgba(224,108,96,.12)}
 .ev-tag--proxy{border-color:rgba(155,155,165,.4);color:#c2c2cc;background:rgba(255,255,255,.06)}
 </style>
-
-<section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
-  <h2>Canonical Evidence Summary</h2>
-  <p class="ev-sub">Separates the Cartosat-3 geometric-correction benchmark (281 basins) from the newer free-ISRO 3-city LISS-3 + EOS-04 SAR fusion experiment.</p>
-  <div class="ev-scroll">
-    <table class="ev-table">
-      <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Cartosat-3 1.1 m ref.</strong></td><td>Vizianagaram (37 test tiles, 44 GT ponds; 281 basins)</td><td><span class='ev-tag'>Real EO + Self-Audit</span></td><td>56 m RPC fix: AP@50 0.1058 → 0.3834 (CI [0.259–0.550]); 244 active / 14–41 unmapped</td></tr>
-        <tr><td><strong>Area-binned &amp; overlap NMS</strong></td><td>37 held-out Cartosat-3 tiles (IoU=0.50, conf=0.25)</td><td><span class='ev-tag'>Real EO Held-Out</span></td><td>Drop &lt;2.5k m²: P 0.471→<strong>0.552</strong>, F1 0.438 · Native 640: F1 <strong>0.456</strong> · Multi-scale overlap+NMS: <strong>R 0.500 (+13.6 pp), F1 0.468</strong>, large ponds 12/36→<strong>16/36 (44.4%)</strong></td></tr>
-        <tr><td><strong>Bi-temporal LISS-3 (5-day)</strong></td><td>Vizianagaram 2026-12-09 → 12-14 (102,400 px, 24 m)</td><td><span class='ev-tag ev-tag--proxy'>Short-Window Change</span></td><td>5,447 ha water-affected: permanent 1,776 · mapped-state gain 3,501 · drying 69 · seasonal-label 101 (<em>change in mapped classification state over 5 days, not necessarily newly created physical water or monsoon seasonality</em>)</td></tr>
-        <tr><td><strong>Cloud-blackout fusion</strong></td><td>LISS-3 + EOS-04 MRS, zero-shot Bengaluru (Dec 2026)</td><td><span class='ev-tag'>Real EO (zero-shot)</span></td><td>7-ch FusionUNet IoU 0.376 / F1 0.547 vs. MNDWI 0.000</td></tr>
-        <tr><td><strong>3-city drought scaling</strong></td><td>944 km² windows: Bengaluru / Vizianagaram / Anantapur</td><td><span class='ev-tag ev-tag--proxy'>Coverage · No 3-city GT</span></td><td>3,768 / 1,386 / 683 bodies ≥0.5 ha · stress 17.0 / 68.2 / 90.8 (<em>inference coverage; monsoon-vs-summer &amp; 3-city GT pending</em>)</td></tr>
-      </tbody>
-    </table>
-  </div>
-<figure class="sci-fig" aria-label="VISTAR 56 m registration shift and AP@50 progression">
-<svg class="sci-fig-svg" viewBox="0 0 820 190" role="img" aria-label="Cartosat-3 56 m RPC registration vector and AP@50 improvement waterfall">
-  <rect x="0" y="0" width="820" height="190" rx="8" fill="#0d0d11"/>
-  <text x="18" y="24" fill="#f7d89c" font-size="11" font-weight="600">BEFORE / AFTER 2D FFT REGISTRATION · CARTOSAT-3 1.1 m (37 HELD-OUT TEST TILES)</text>
-  <!-- Schematic registration box -->
-  <rect x="18" y="38" width="230" height="132" rx="6" fill="#17171f" stroke="rgba(255,255,255,.12)"/>
-  <ellipse cx="145" cy="96" rx="46" ry="26" fill="rgba(56,189,248,.18)" stroke="#7dd3fc" stroke-width="1.5"/>
-  <text x="145" y="100" text-anchor="middle" fill="#7dd3fc" font-size="9">True pond (SAR/NDWI)</text>
-  <ellipse cx="105" cy="126" rx="46" ry="26" fill="none" stroke="#f87171" stroke-dasharray="4,2" stroke-width="1.5"/>
-  <text x="92" y="158" text-anchor="middle" fill="#f87171" font-size="8.5">Unaligned OSM polygon</text>
-  <line x1="105" y1="126" x2="145" y2="96" stroke="#f7d89c" stroke-width="2"/>
-  <text x="132" y="60" text-anchor="middle" fill="#f7d89c" font-size="9.5" font-weight="600">56 m RPC shift fixed (+22 E, −53 N m)</text>
-  <!-- AP@50 bars -->
-  <text x="275" y="54" fill="#e4e4e7" font-size="10" font-weight="600">DETECTION PROGRESSION (FIXED YOLOv8n · AP@50)</text>
-  <text x="275" y="84" fill="#d4d4d8" font-size="9.5">1. Unaligned raw (416 px)</text>
-  <rect x="465" y="72" width="85" height="16" rx="3" fill="#f87171"/><text x="558" y="84" fill="#f87171" font-size="10" font-weight="600">0.106</text>
-  <text x="275" y="114" fill="#d4d4d8" font-size="9.5">2. + 2D FFT alignment only</text>
-  <rect x="465" y="102" width="205" height="16" rx="3" fill="#d08f39"/><text x="678" y="114" fill="#f7d89c" font-size="10" font-weight="600">0.256 (2.4×)</text>
-  <text x="275" y="144" fill="#d4d4d8" font-size="9.5">3. + EO-safe 512 px NIR–R–G</text>
-  <rect x="465" y="132" width="307" height="16" rx="3" fill="#4ade80"/><text x="778" y="144" fill="#4ade80" font-size="9.5" font-weight="600">0.383</text>
-  <text x="275" y="168" fill="#a1a1aa" font-size="8.5">95% CI [0.259–0.550] · Overlap NMS lifts recall 0.364 → 0.500 (F1 0.468) · INT8 blocked</text>
-</svg>
-<figcaption><strong>What is shown:</strong> Schematic of the uniform ~56 m RPC displacement recovered by 2D FFT cross-correlation and the resulting AP@50 attribution on 37 held-out Cartosat-3 tiles (44 ponds). <strong>Notice:</strong> Fixing geometry alone drove +0.150 AP@50 (+142%) before any training change. <strong>Provenance:</strong> Real EO + self-audit. <strong>Limitation:</strong> 3-city LISS-3 scaling is inference coverage (3-city GT &amp; seasonal checks pending).</figcaption>
-</figure>
-</section>
-
 
 <main class="wrap" id="story">
   <div class="story-shell">
@@ -530,6 +488,47 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
     <div class="sentinels" id="sentinels" aria-hidden="true"></div>
   </div>
 </main>
+
+<section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
+  <h2>Canonical Evidence Summary</h2>
+  <p class="ev-sub">Separates the Cartosat-3 geometric-correction benchmark (281 basins) from the newer free-ISRO 3-city LISS-3 + EOS-04 SAR fusion experiment.</p>
+  <div class="ev-scroll">
+    <table class="ev-table">
+      <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cartosat-3 1.1 m ref.</strong></td><td>Vizianagaram (37 test tiles, 44 GT ponds; 281 basins)</td><td><span class='ev-tag'>Real EO + Self-Audit</span></td><td>56 m RPC fix: AP@50 0.1058 → 0.3834 (CI [0.259–0.550]); 244 active / 14–41 unmapped</td></tr>
+        <tr><td><strong>Area-binned &amp; overlap NMS</strong></td><td>37 held-out Cartosat-3 tiles (IoU=0.50, conf=0.25)</td><td><span class='ev-tag'>Real EO Held-Out</span></td><td>Drop &lt;2.5k m²: P 0.471→<strong>0.552</strong>, F1 0.438 · Native 640: F1 <strong>0.456</strong> · Multi-scale overlap+NMS: <strong>R 0.500 (+13.6 pp), F1 0.468</strong>, large ponds 12/36→<strong>16/36 (44.4%)</strong></td></tr>
+        <tr><td><strong>Bi-temporal LISS-3 (5-day)</strong></td><td>Vizianagaram 2026-12-09 → 12-14 (102,400 px, 24 m)</td><td><span class='ev-tag ev-tag--proxy'>Short-Window Change</span></td><td>5,447 ha water-affected: permanent 1,776 · mapped-state gain 3,501 · drying 69 · seasonal-label 101 (<em>change in mapped classification state over 5 days, not necessarily newly created physical water or monsoon seasonality</em>)</td></tr>
+        <tr><td><strong>Cloud-blackout fusion</strong></td><td>LISS-3 + EOS-04 MRS, zero-shot Bengaluru (Dec 2026)</td><td><span class='ev-tag'>Real EO (zero-shot)</span></td><td>7-ch FusionUNet IoU 0.376 / F1 0.547 vs. MNDWI 0.000</td></tr>
+        <tr><td><strong>3-city drought scaling</strong></td><td>944 km² windows: Bengaluru / Vizianagaram / Anantapur</td><td><span class='ev-tag ev-tag--proxy'>Coverage · No 3-city GT</span></td><td>3,768 / 1,386 / 683 bodies ≥0.5 ha · stress 17.0 / 68.2 / 90.8 (<em>inference coverage; monsoon-vs-summer &amp; 3-city GT pending</em>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+<figure class="sci-fig" aria-label="VISTAR 56 m registration shift and AP@50 progression">
+<svg class="sci-fig-svg" viewBox="0 0 820 190" role="img" aria-label="Cartosat-3 56 m RPC registration vector and AP@50 improvement waterfall">
+  <rect x="0" y="0" width="820" height="190" rx="8" fill="#0d0d11"/>
+  <text x="18" y="24" fill="#f7d89c" font-size="11" font-weight="600">BEFORE / AFTER 2D FFT REGISTRATION · CARTOSAT-3 1.1 m (37 HELD-OUT TEST TILES)</text>
+  <!-- Schematic registration box -->
+  <rect x="18" y="38" width="230" height="132" rx="6" fill="#17171f" stroke="rgba(255,255,255,.12)"/>
+  <ellipse cx="145" cy="96" rx="46" ry="26" fill="rgba(56,189,248,.18)" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="145" y="100" text-anchor="middle" fill="#7dd3fc" font-size="9">True pond (SAR/NDWI)</text>
+  <ellipse cx="105" cy="126" rx="46" ry="26" fill="none" stroke="#f87171" stroke-dasharray="4,2" stroke-width="1.5"/>
+  <text x="92" y="158" text-anchor="middle" fill="#f87171" font-size="8.5">Unaligned OSM polygon</text>
+  <line x1="105" y1="126" x2="145" y2="96" stroke="#f7d89c" stroke-width="2"/>
+  <text x="132" y="60" text-anchor="middle" fill="#f7d89c" font-size="9.5" font-weight="600">56 m RPC shift fixed (+22 E, −53 N m)</text>
+  <!-- AP@50 bars -->
+  <text x="275" y="54" fill="#e4e4e7" font-size="10" font-weight="600">DETECTION PROGRESSION (FIXED YOLOv8n · AP@50)</text>
+  <text x="275" y="84" fill="#d4d4d8" font-size="9.5">1. Unaligned raw (416 px)</text>
+  <rect x="465" y="72" width="85" height="16" rx="3" fill="#f87171"/><text x="558" y="84" fill="#f87171" font-size="10" font-weight="600">0.106</text>
+  <text x="275" y="114" fill="#d4d4d8" font-size="9.5">2. + 2D FFT alignment only</text>
+  <rect x="465" y="102" width="205" height="16" rx="3" fill="#d08f39"/><text x="678" y="114" fill="#f7d89c" font-size="10" font-weight="600">0.256 (2.4×)</text>
+  <text x="275" y="144" fill="#d4d4d8" font-size="9.5">3. + EO-safe 512 px NIR–R–G</text>
+  <rect x="465" y="132" width="307" height="16" rx="3" fill="#4ade80"/><text x="778" y="144" fill="#4ade80" font-size="9.5" font-weight="600">0.383</text>
+  <text x="275" y="168" fill="#a1a1aa" font-size="8.5">95% CI [0.259–0.550] · Overlap NMS lifts recall 0.364 → 0.500 (F1 0.468) · INT8 blocked</text>
+</svg>
+<figcaption><strong>What is shown:</strong> Schematic of the uniform ~56 m RPC displacement recovered by 2D FFT cross-correlation and the resulting AP@50 attribution on 37 held-out Cartosat-3 tiles (44 ponds). <strong>Notice:</strong> Fixing geometry alone drove +0.150 AP@50 (+142%) before any training change. <strong>Provenance:</strong> Real EO + self-audit. <strong>Limitation:</strong> 3-city LISS-3 scaling is inference coverage (3-city GT &amp; seasonal checks pending).</figcaption>
+</figure>
+</section>
 
 <section class="block wrap" id="gallery-s">
   <div class="sec-head">

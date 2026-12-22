@@ -343,8 +343,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
         <button id="m-tech" type="button">Technical</button>
       </div>
       <nav class="hero-hooks" aria-label="Jump to section">
-        <a class="prim" href="#story">Interactive story &darr;</a>
-        <a href="#ev-canonical-section">Evidence table &darr;</a>
+        <a class="prim" href="#story">Explore the experiment &darr;</a>
+        <a href="#ev-canonical-section">Technical reference &darr;</a>
       </nav>
     </div>
   </div>
@@ -364,6 +364,31 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 .ev-tag--sim{border-color:rgba(224,108,96,.45);color:#f2a89f;background:rgba(224,108,96,.12)}
 .ev-tag--proxy{border-color:rgba(155,155,165,.4);color:#c2c2cc;background:rgba(255,255,255,.06)}
 </style>
+
+<main id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="stage">
+        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+        <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive RADAR-HSI maritime ISR visualization"></svg>
+        <div id="ro" aria-live="polite">
+          <span id="ro-left">ISRO EOS-04 SAR (20 m) + LISS-4 Cue (5.8 m)</span>
+          <span id="ro-right">40 pytest passed &middot; &lt; 5 KB tasking packets</span>
+        </div>
+      </div>
+
+      <aside class="deck" aria-label="Interactive story chapters">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav">
+          <button id="btn-prev" type="button" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 9</span>
+          <button id="btn-next" type="button">Next &rarr;</button>
+        </div>
+      </aside>
+    </div>
+    <div class="sentinels" id="sentinels" aria-hidden="true"></div>
+  </div>
+</main>
 
 <section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
   <h2>Canonical Evidence Summary</h2>
@@ -419,32 +444,6 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <figcaption><strong>What is shown:</strong> Separation of the real <code>xView3-SAR</code> detection stages (solid) from AIS behavioural triage and prototype tasking (dashed), plus pooled vs. single-swath F1. <strong>Notice:</strong> Local rings raise single-swath F1 (0.450 → 0.565) at a higher false-alarm rate (1.79 → 3.93 FA/100 km²). <strong>Provenance:</strong> External GT for F1 bars; proxy/prototype for stages 4–5. <strong>Limitation:</strong> Indian EOS-04 transfer audit is author-labelled (n=120).</figcaption>
 </figure>
 </section>
-
-
-<main id="story">
-  <div class="story-shell">
-    <div class="story-pin">
-      <div class="stage">
-        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
-        <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive RADAR-HSI maritime ISR visualization"></svg>
-        <div id="ro" aria-live="polite">
-          <span id="ro-left">ISRO EOS-04 SAR (20 m) + LISS-4 Cue (5.8 m)</span>
-          <span id="ro-right">40 pytest passed &middot; &lt; 5 KB tasking packets</span>
-        </div>
-      </div>
-
-      <aside class="deck" aria-label="Interactive story chapters">
-        <div class="deck-body" id="deck-body"></div>
-        <div class="deck-nav">
-          <button id="btn-prev" type="button" disabled>&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 9</span>
-          <button id="btn-next" type="button">Next &rarr;</button>
-        </div>
-      </aside>
-    </div>
-    <div class="sentinels" id="sentinels" aria-hidden="true"></div>
-  </div>
-</main>
 
 <section class="block" id="gallery-s">
   <div class="sec-head">
