@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DISHA: Spoofing-Resistant PNT &amp; TERCOM Tracking · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="50/50 Space-Segment × Ground-IMU spoofing-resistant PNT using real gpsjam.org, IGS MGEX RINEX (IISC/IITK), ISRO CartoDEM 30 m canyon masking, closed-loop EKF+TERCOM (0.9990 AUC), and 6.7× C++17 pybind11 kernel.">
+<meta name="description" content="50/50 Space-Segment × Ground-IMU spoofing-resistant PNT: real comma2k19 raw 10-Hz u-blox GNSS + 104-Hz IMU EKF replay (1.71 m RMSE, 0.000 clean FPR), real gpsjam.org, IGS MGEX RINEX (IISC/IITK), ISRO CartoDEM 30 m, and 6.7× C++17 kernel.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,7 +179,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
     <div class="eyebrow">Defence PNT &middot; NavIC + Closed-Loop EKF &amp; CartoDEM TERCOM</div>
     <h1>DISHA</h1>
     <div class="hero-hook">How do you navigate a Himalayan canyon when GPS is jammed or spoofed?</div>
-    <p class="lead">A 50/50 space-segment &amp; ground-IMU spoofing-resistant PNT engine built atop real Indian <code>gpsjam.org</code> interference, real IGS MGEX RINEX streams (<code>IISC</code>/<code>IITK</code>), and ISRO <code>CartoDEM 30 m</code> terrain — cutting 20-seed drift 12.1&times; (164.0 &rarr; 13.5 m).</p>
+    <p class="lead">A 50/50 space-segment &amp; ground-IMU spoofing-resistant PNT engine validated on real <code>comma2k19</code> raw 10-Hz <code>u-blox</code> GNSS + 104-Hz IMU (<code>1.71 m</code> EKF RMSE, <code>0.000</code> clean FPR; slow ramps silently absorbed), plus real <code>gpsjam.org</code>, <code>IISC</code>/<code>IITK</code> RINEX, and ISRO <code>CartoDEM 30 m</code>. <em>(3D flights simulated.)</em></p>
     <div class="hero-brief">
       <div><span>Real Indian Backbone</span><strong>gpsjam.org · IISC/IITK RINEX · CartoDEM 30 m</strong></div>
       <div><span>Closed-Loop Spoof Gate (Simulated)</span><strong>AUC 0.9990 (Step) · 1.0000 (Jam, −45% drop) · FPR 0.000</strong></div>

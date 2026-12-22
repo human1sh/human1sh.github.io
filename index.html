@@ -216,12 +216,12 @@
             <a class="pj-spot-media" href="projects/vistar/" aria-label="Open VISTAR case study"><img src="images/domains/tile-civil-optical.jpg" alt="VISTAR result preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
               <h3>VISTAR</h3>
-              <p class="pj-line">Auditing 281 urban water bodies on 1.1&nbsp;m ISRO Cartosat-3 imagery by fixing a 56&nbsp;m geolocation drift via 2D FFT and YOLOv8n.</p>
+              <p class="pj-line">Auditing 281 water basins on 1.1&nbsp;m Cartosat-3 (56&nbsp;m RPC fix, 4-state reconciliation) and scaling to free 23.5&nbsp;m ISRO LISS-3 (Vizianagaram + Bengaluru: 7,096 bodies &ge;0.5&nbsp;ha).</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/vistar/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same method in Defence: RADAR-HSI &rarr;</button></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="56" data-prefix="" data-suffix="&nbsp;m" data-dec="0">56&nbsp;m</span><span class="pj-hero-label">geolocation error found and fixed</span><span class="pj-hero-sub">AP@50 0.106 &rarr; 0.383 on 1.1&nbsp;m Cartosat-3</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="56" data-prefix="" data-suffix="&nbsp;m" data-dec="0">56&nbsp;m</span><span class="pj-hero-label">geolocation error found and fixed</span><span class="pj-hero-sub">AP@50 0.106 &rarr; 0.383 &middot; 244 verified / 14&ndash;41 unmapped</span></aside>
         </article>
         <article class="pj-spot" id="pj-shvaas" data-slug="shvaas" data-skills="sense estimate trust edge" hidden>
           <div class="pj-spot-left">
@@ -233,7 +233,7 @@
               <div class="pj-spot-actions"><a class="pj-open" href="projects/shvaas/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same C++17/cue stack: RADAR-HSI &rarr;</button></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="39.3" data-prefix="&minus;" data-suffix="%" data-dec="1">&minus;39.3%</span><span class="pj-hero-label">OOD RMS vs real MintPy (Langtang)</span><span class="pj-hero-sub">INSAT-3DR IWV &middot; 36.9&times; C++17 &middot; 94.3% cue savings</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="39.3" data-prefix="&minus;" data-suffix="%" data-dec="1">&minus;39.3%</span><span class="pj-hero-label">OOD RMS vs real MintPy (Langtang)</span><span class="pj-hero-sub">+7.9% Joshimath / +6.9% Delhi &middot; 36.9&times; C++17 &middot; 91% cue saved</span></aside>
         </article>
         <article class="pj-spot" id="pj-lumen" data-slug="lumen" data-skills="sense estimate trust edge" hidden>
           <div class="pj-spot-left">
@@ -245,19 +245,19 @@
               <div class="pj-spot-actions"><a class="pj-open" href="projects/lumen/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Optical twin: VISTAR &rarr;</button></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.151" data-prefix="" data-suffix="%" data-dec="3">0.151%</span><span class="pj-hero-label">zero-shot flux error</span><span class="pj-hero-sub">0.899 optical-index AUC &middot; 39.13&times; road contrast</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.151" data-prefix="" data-suffix="%" data-dec="3">0.151%</span><span class="pj-hero-label">zero-shot flux error</span><span class="pj-hero-sub">0.899 optical-index agree. &middot; 3.24% high-vol (8-yr CV)</span></aside>
         </article>
         <article class="pj-spot" id="pj-trinetra" data-slug="trinetra" data-skills="sense estimate trust edge" hidden>
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/trinetra/" aria-label="Open TRINETRA case study"><img src="images/projects/covers/cover-trinetra.jpg" alt="TRINETRA fire-derived air-quality PINN preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
               <h3>TRINETRA</h3>
-              <p class="pj-line">Space-to-ground EO &amp; atmospheric dispersion PINN coupling 4.68M CPCB hours, FIRMS fires, ERA5 PBLH, and sovereign ISRO INSAT-3DR stacks in a 29.47 KB INT8 ONNX model. <em>(Unproven: real satellite AOD.)</em></p>
+              <p class="pj-line">4.68M CPCB hours across 83 stations (15.4% missing, 5 flatline QA flags), FIRMS fires, ERA5 PBLH &amp; INSAT-3DR. Matched HistGBR beats PINN on MAE (29.99 vs 31.37); PINN adds 0% violations &amp; 90% conformal UQ.</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/trinetra/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Integrates PRAVAAH &middot; 5 regimes</span></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="29.47" data-prefix="" data-suffix=" KB" data-dec="2">29.47 KB</span><span class="pj-hero-label">ONNX INT8 dispersion PINN</span><span class="pj-hero-sub">5.0&times; &darr; violations &middot; 0.5062 GRAP-IV F1</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="29.47" data-prefix="" data-suffix=" KB" data-dec="2">29.47 KB</span><span class="pj-hero-label">ONNX INT8 dispersion PINN</span><span class="pj-hero-sub">0% violations &middot; GRAP-IV F1 0.502 &middot; q90 &plusmn;31&ndash;124</span></aside>
         </article>
         <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix</span></span></button><button class="pj-rail-item" type="button" data-slug="shvaas" data-skills="sense estimate trust edge"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/projects/covers/cover-shvaas.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">SHVAAS</span><span class="pj-rail-metric">&minus;39% (Langtang)</span></span></button><button class="pj-rail-item" type="button" data-slug="lumen" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-lumen.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">LUMEN</span><span class="pj-rail-metric">0.151% err</span></span></button><button class="pj-rail-item" type="button" data-slug="trinetra" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-trinetra.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">TRINETRA</span><span class="pj-rail-metric">29.47 KB INT8</span></span></button></div>
       </div>
@@ -270,31 +270,31 @@
             <a class="pj-spot-media" href="projects/radar-hsi/" aria-label="Open RADAR-HSI case study"><img src="images/domains/tile-defence-maritime.jpg" alt="RADAR-HSI result preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
               <h3>RADAR-HSI</h3>
-              <p class="pj-line">Modelled on iDEX DISC 14 PS 82: EOS-04 SAR + LISS-4 tip-and-cue, C++17 CFAR (89.71&times;), &lt; 5 KB tasking packets, real GFW triage, and an air-gapped SQLite WAL dashboard.</p>
+              <p class="pj-line">Modelled on iDEX DISC 14 PS 82: EOS-04 SAR + LISS-4 cue, 5-swath xView3-SAR (8,389&nbsp;km&sup2;, n=293), 4-state AIS &amp; GFW triage, C++17 CFAR (89.7&times;), &lt;5&nbsp;KB CoT packets &amp; DISMISS_FA SQLite WAL dashboard.</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/radar-hsi/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Civil twin: VISTAR &rarr;</button></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="89.71" data-prefix="" data-suffix="&times;" data-dec="2">89.71&times;</span><span class="pj-hero-label">C++17 CFAR speedup</span><span class="pj-hero-sub">350k tracks in 2.0 s &middot; 0.52 ms VOI query</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.549" data-prefix="F1 " data-suffix="" data-dec="3">F1 0.549</span><span class="pj-hero-label">5-swath xView3-SAR (0.92 FA/100 km&sup2;)</span><span class="pj-hero-sub">block-local S1 R=0.816 &middot; 89.7&times; C++17 &middot; &lt;5 KB CoT</span></aside>
         </article>
         <article class="pj-spot" id="pj-varna" data-slug="varna" data-skills="sense estimate trust edge" hidden>
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/varna/" aria-label="Open VARNA case study"><img src="images/projects/covers/cover-varna.jpg" alt="VARNA AVIRIS-NG result preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
               <h3>VARNA</h3>
-              <p class="pj-line">Real targets on 14 US ABU/HYDICE scenes; synthetic targets on Indian AVIRIS-NG terrain&mdash;at 1% false alarms, under canopy shadow, and on half the downlink.</p>
+              <p class="pj-line">Real targets on 14 US ABU/HYDICE scenes; synthetic targets on Indian AVIRIS-NG terrain&mdash;8&times; band cut lifts CEM (0.881&rarr;0.912) and DualHead resists noise (0.940 vs RX 0.857).</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/varna/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Defence-only &middot; AVIRIS-NG</span></div>
             </div>
           </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.9958" data-prefix="" data-suffix="" data-dec="4">0.9958</span><span class="pj-hero-label">ACE AUC at 10% sub-pixel fill</span><span class="pj-hero-sub">Pd@1% 0.967 &middot; EVT 0.88&times; &middot; 45-band link</span></aside>
+          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.912" data-prefix="" data-suffix="" data-dec="3">0.912</span><span class="pj-hero-label">CEM AUC at 8&times; fewer bands (24.1)</span><span class="pj-hero-sub">RX 0.963 &middot; DualHead shadow &minus;0.003 &middot; C++17 3.8&times;</span></aside>
         </article>
         <article class="pj-spot" id="pj-netra" data-slug="netra" data-skills="sense estimate trust edge" hidden>
           <div class="pj-spot-left">
             <a class="pj-spot-media" href="projects/netra/" aria-label="Open NETRA case study"><img src="images/projects/covers/cover-netra.jpg" alt="NETRA ISRO CartoDEM 30 m terrain siting preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
               <h3>NETRA</h3>
-              <p class="pj-line">Siting radar &amp; LWIR EO-IR sensors across real Himalayan terrain (100% ISRO: CartoDEM 30&nbsp;m, INSAT-3DR &amp; LISS-3&nbsp;L2) to cut blind zones under winter and monsoon weather. <em>(Unproven: multi-year weather.)</em></p>
+              <p class="pj-line">Siting radar &amp; LWIR EO-IR sensors across 4 real ISRO CartoDEM 30&nbsp;m regimes (Ladakh, Arunachal, coastal Vizag +1.66&nbsp;pp, desert Jaisalmer +1.00&nbsp;pp vs greedy) with INSAT-3DR weather &amp; ESA WorldCover default.</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/netra/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">iDEX DISC-X PS 59 &middot; DSA</span></div>
             </div>
@@ -306,7 +306,7 @@
             <a class="pj-spot-media" href="projects/disha/" aria-label="Open DISHA case study"><img src="images/projects/covers/cover-disha.jpg" alt="DISHA gpsjam.org and NavIC spoofing-resistant PNT preview" loading="lazy" /><span class="pj-status">Built</span></a>
             <div class="pj-spot-text">
               <h3>DISHA</h3>
-              <p class="pj-line">Spoofing-resistant PNT &amp; CartoDEM TERCOM tracking: real Indian gpsjam.org, IISC/IITK RINEX streams, NavIC canyon resilience, and a 7.7 kHz C++17 particle filter.</p>
+              <p class="pj-line">Spoofing-resistant PNT &amp; CartoDEM TERCOM: real comma2k19 raw 10-Hz u-blox GNSS + 104-Hz IMU EKF replay (1.71&nbsp;m RMSE, 0.000 clean FPR, ramp blind spot) + IISC/IITK RINEX &amp; NavIC canyon resilience.</p>
               <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
               <div class="pj-spot-actions"><a class="pj-open" href="projects/disha/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">ADB-2025 PDS 36 &amp; 38</span></div>
             </div>
