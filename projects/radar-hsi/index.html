@@ -321,7 +321,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="wrap">
     <div class="eyebrow">Defence &middot; Maritime ISR &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="p-name">RADAR-HSI</h1>
-    <p class="hero-hook">Maritime Synthetic Aperture Radar (SAR) Intelligence &amp; Prototype Multi-Sensor Tasking</p>
+    <p class="hero-hook">Finding vessels in the clutter of the sea.</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
       <div><span>Scientific Core</span><strong>Dual-Pol Clutter Suppression &amp; Cross-Sensor Transfer (EOS-04 + LISS-4)</strong></div>
@@ -337,6 +337,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       </div>
       <nav class="hero-hooks" aria-label="Jump to section">
         <a class="prim" href="#story">Interactive story &darr;</a>
+        <a href="#ev-canonical-section">Evidence table &darr;</a>
       </nav>
     </div>
   </div>
@@ -446,7 +447,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <script>
 const PROJECT = {
   name: 'RADAR-HSI',
-  lead: 'Modelled on iDEX DISC 14, PS 82. Fuses ISRO EOS-04 SAR, LISS-4 optical cues, and real Indian AIS anomalies into < 5 KB (942 B mean) calibrated tasking packets that route scout aircraft and hand off confirmed contacts to surface patrol ships.',
+  lead: 'Ships are hard to separate from coastlines, waves, and radar clutter. RADAR-HSI investigates how dual-polarisation SAR, local false-alarm control, and supporting AIS evidence can be combined into a compact prototype maritime surveillance workflow.',
   stats: [
     [60.1, 1, '×', 'FA reduction (val swath)', '107.59 → 1.79 FA/100 km² (0 GT bias) ↗', '#sent-1'],
     [85.7, 1, '%', 'HIGH-conf CFAR recall', '18/21 HIGH · 11/11 (50–100 m hulls) ↗', '#sent-1'],

@@ -287,7 +287,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="wrap">
     <div class="eyebrow">Civil &middot; InSAR Deformation &amp; CCD &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="p-name">SHVAAS</h1>
-    <p class="hero-hook">Physics-Informed Interferometric SAR (InSAR) Deformation Monitoring on Live NISAR Data</p>
+    <p class="hero-hook">Can we remove atmospheric delay without removing ground motion?</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
       <div><span>Sensor / Stack</span><strong>NASA&ndash;ISRO NISAR L-band GUNW + CartoDEM 30&nbsp;m + LISS-4 (5.8&nbsp;m)</strong></div>
@@ -303,6 +303,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       </div>
       <nav class="hero-hooks" aria-label="Jump to section">
         <a class="prim" href="#story">Interactive story &darr;</a>
+        <a href="#ev-canonical-section">Evidence table &darr;</a>
       </nav>
     </div>
   </div>
@@ -414,7 +415,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <script>
 const PROJECT = {
   name: 'SHVAAS',
-  lead: 'Himalayan hillsides and city aquifers shift by millimetres long before a landslide or collapse happens. SHVAAS streams live 2025–2026 NASA–ISRO NISAR radar data in under 25 MB to separate true ground motion from mountain weather noise — with calibrated uncertainty and C++17 speed.',
+  lead: 'Interferometric SAR reveals subtle surface deformation, but the measured phase mixes ground motion with atmospheric and topographic delay. SHVAAS tests physics-guided tropospheric correction on live 2025–2026 NISAR data—and checks whether real deformation actually survives the correction.',
   stats: [
     [-39.3, 1, '%', 'vs real MintPy (Langtang)', '13.13 vs 21.62 mm · MintPy wins flat ↗', '#sent-2'],
     [90.7, 1, '%', '90% velocity coverage', '0 PSD failures · 0.0% null FDR ↗', '#sent-4'],

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VARNA: Hyperspectral Target Detection Under Shadow &amp; Spectral Shift · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="Real targets on 14 public US ABU/HYDICE scenes; synthetic targets on Indian AVIRIS-NG terrain — 8× band cut lifts CEM AUC 0.881→0.912, DualHead resists noise (0.940 vs RX 0.857) & shadow (−0.003), C++17 3.8×.">
+<meta name="description" content="Real targets on 14 public US ABU/HYDICE scenes (RX AUC 0.9633, Pd@1% 0.454; CEM 0.8814→0.9117 at 8× band cut); under noise σ=0.02, DualHead holds 0.940 vs RX 0.857; synthetic targets on Indian AVIRIS-NG terrain test shadow robustness (−0.003).">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,9 +293,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Defence &middot; Tactical Hyperspectral ISR &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
+    <div class="eyebrow">Defence &middot; Hyperspectral Imaging &middot; Target Detection</div>
     <h1 id="p-name">VARNA</h1>
-    <p class="hero-hook">Real targets validated on 14 public US <code>ABU</code>/<code>HYDICE</code> scenes; synthetic targets tested on Indian <code>AVIRIS-NG</code> terrain&mdash;at 1% false alarms, under canopy shadow, and on half the downlink.</p>
+    <p class="hero-hook">How little spectral information can a detector survive on?</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
       <div><span>Airborne Sensor</span><strong>NASA&ndash;ISRO AVIRIS-NG &middot; 83 VNIR Bands (477&ndash;888&nbsp;nm)</strong></div>
@@ -311,6 +311,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       </div>
       <nav class="hero-hooks" aria-label="Jump to section">
         <a class="prim" href="#story">Interactive story &darr;</a>
+        <a href="#ev-canonical-section">Evidence table &darr;</a>
       </nav>
     </div>
   </div>
