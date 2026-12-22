@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RADAR-HSI: Sovereign Maritime ISR &amp; Coastal Spectroscopy · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="100% sovereign ISRO EOS-04 SAR + EOS-06 OCM-3 + ResourceSat-2A LISS-4 maritime ISR engine: 0.9685 SAR AUC, 89.71× C++17 CFAR speedup, 2,764 FPS ONNX INT8, and 99.04% tip-and-cue savings.">
+<title>RADAR-HSI: Space → Air → Sea Interdiction Tasking · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Unclassified Space → Air → Sea maritime interdiction tasking: ISRO EOS-04 SAR + LISS-4 cue, 60.1× unbiased false-alarm reduction on xView3-SAR, < 5 KB (942 B mean) satcom packets, and 6.45× VOI routing gain vs blind lawnmower.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -321,14 +321,14 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="wrap">
     <div class="eyebrow">Defence &middot; Maritime ISR &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="p-name">RADAR-HSI</h1>
-    <p class="hero-hook">All-Weather Sovereign Maritime ISR &amp; Coastal Spectroscopy</p>
+    <p class="hero-hook">Space &rarr; Air &rarr; Sea Interdiction Tasking &amp; Multi-Sensor Fusion</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
-      <div><span>Sensor / Stack</span><strong>ISRO EOS-04 SAR (20&nbsp;m) + OCM-3 (360&nbsp;m) + LISS-4 (5.8&nbsp;m)</strong></div>
-      <div><span>Ports / Scope</span><strong>8 Civil &amp; Naval Ports + Any <code>--city</code> (5,729&nbsp;km&sup2; verified)</strong></div>
-      <div><span>Edge Runtime</span><strong>C++17 CFAR (89.71&times;) &middot; ONNX INT8 (2,764&nbsp;FPS)</strong></div>
+      <div><span>Sovereign Core</span><strong>ISRO EOS-04 SAR (20&nbsp;m) + LISS-4 Cue (5.8&nbsp;m)</strong></div>
+      <div><span>Tasking Packet</span><strong>907&ndash;1,051&nbsp;B (&lt;&nbsp;5&nbsp;KB satcom) + CoT XML</strong></div>
+      <div><span>Edge Runtime</span><strong>C++17 CFAR (89.71&times;) &middot; SQLite WAL Dashboard</strong></div>
     </div>
-    <p class="hero-origin">Sovereign ISRO Engine &middot; 26 pytest + C++17 ctest verified &middot; Zero foreign EO dependencies</p>
+    <p class="hero-origin">Modelled on iDEX DISC 14, PS 82 &middot; 40 pytest + C++17 ctest verified &middot; Unclassified public benchmarks + generic envelopes</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -350,8 +350,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
         <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
         <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive RADAR-HSI maritime ISR visualization"></svg>
         <div id="ro" aria-live="polite">
-          <span id="ro-left">ISRO EOS-04 SAR (20 m) + EOS-06 OCM-3 (360 m)</span>
-          <span id="ro-right">Sovereign ISRO Engine &middot; 26 pytest passed</span>
+          <span id="ro-left">ISRO EOS-04 SAR (20 m) + LISS-4 Cue (5.8 m)</span>
+          <span id="ro-right">40 pytest passed &middot; &lt; 5 KB tasking packets</span>
         </div>
       </div>
 
@@ -392,17 +392,16 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>Same engine, two uses <span class="pill-d">Defence</span><span class="pill-c">Civil</span></h3>
       <ul>
-        <li><strong style="color:var(--box)">Maritime ISR (modelled on DISC 14, PS 82):</strong> All-weather EOS-04 SAR + OCM-3 fusion, C++17 CFAR (<code>89.71&times;</code>), Joseph-form Kalman spoof gate, loitering/EEZ anomaly rules, ranked VOI queue with evidence strings, <code>350k</code>-track SQLite WAL store (<code>2.002 s</code> ingest, <code>0.52 ms</code> query), <code>LISS-4 (5.8 m)</code> tip-and-cue (<code>99.04%</code> area savings), and live <strong>Global Fishing Watch</strong> validation across 3 Indian naval theatres (<code>106,048</code> port visits, <code>147,631</code> loitering, <code>410</code> STS encounters, <code>12</code> AIS gaps over 180 days).</li>
-        <li><strong style="color:var(--water)">Coastal &amp; Pollution EO:</strong> Monsoon-penetrating oil-slick gate (filtering <code>31/42</code> calm-sea lookalikes on Andaman), <code>OCM-3</code> chlorophyll/TSM unmixing (<code>r = 0.777&ndash;0.831</code>), and <code>40%</code> downlink bandwidth compression.</li>
+        <li><strong style="color:var(--box)">Space &rarr; Air &rarr; Sea Interdiction Tasking (modelled on DISC 14, PS 82):</strong> All-weather <code>EOS-04</code> SAR core + <code>LISS-4 (5.8 m)</code> clear-sky optical cue (<code>99.04%</code> area saved, gracefully degrades to <code>CLOUD_BLOCKED</code>), <code>C++17</code> CFAR (<code>89.71&times;</code>), <code>&lt; 5 KB</code> (<code>907&ndash;1,051 B</code>) calibrated tasking packets with time-decayed drift ellipses &amp; CoT XML export, endurance-constrained MPA routing (<code>6.45&times;</code> vs blind lawnmower under calibrated priors), <code>OPV</code> sea handoff, and live <strong>Global Fishing Watch v3</strong> triage across 3 Indian theatres (<code>106,048</code> port visits, <code>147,631</code> loitering, <code>410</code> STS encounters, <code>12</code> AIS gaps over 180 d).</li>
+        <li><strong style="color:var(--water)">Human-in-the-Loop Edge Dashboard:</strong> Single-screen FastAPI + Leaflet + SQLite WAL operator UI (<code>350k</code>-track stress test: <code>2.002 s</code> ingest, <code>0.52 ms</code> query). <code>DISMISS_FA</code> verdicts export directly back into hard-negative CNN retraining.</li>
       </ul>
     </div>
     <div class="dual-box">
       <h3>What remains open (honest limits)</h3>
       <ul>
-        <li><strong>3-way blind dual-pol xView3-SAR + live GFW (CI green):</strong> Trained on <code>b1844cde847a3942v</code> (<code>1,220</code> chips, zero synthetic labels), epoch 14 selected on <code>590dd08f71056cacv</code> (<code>0.8139</code> ship-vs-rig, <code>0.9993</code> hybrid vs ocean, <code>80.48%</code> real dark-vessel recall), and tested <strong>100% blind</strong> on <code>2899cfb18883251bt</code> (<code>124</code> AIS ships, <code>30</code> rigs, <code>400</code> ocean bg): frozen <code>DualPolVesselCNN</code> alone beats CFAR on the hard ship-vs-rig task (<strong><code>0.7051</code></strong> vs <code>0.2062</code>, <code>+0.499</code>; hybrid drops to <code>0.6242</code>). On the easier ship-vs-open-water task, <code>Hybrid CFAR+CNN</code> hits <code>1.0000</code> AUC / <code>1.0000</code> F1. Also validated on <code>SSDD</code> (<code>0.9819</code> / <code>0.8767</code> hard-neg AUC) and live <strong>GFW</strong> across 3 Indian theatres.</li>
-        <li><strong>Tile-sampled xView3-SAR detection &amp; proposal retraining (<code>1,258.3 km²</code> / scene; vessel/rig-biased tiles):</strong> Mining <code>2,968</code> real CFAR proposals (<code>151</code> vessels, <code>2,817</code> hard neg) on train scene <code>b1844cde847a3942v</code> raised <strong>val precision</strong> <code>0.167 &rarr; 0.383 &rarr; <strong>0.646</strong></code> (<code>[0.525, 0.751]</code>, <code>1.83 FA/100 km²</code>, <code>12.8&times; &darr;</code> vs CFAR; <code>F1=0.404</code>). On the small <strong>blind test</strong> (<code>2899cfb18883251bt</code>, <code>30</code> GT), <code>NEW CNN</code> (<code>22/30</code>, <code>F1=0.620</code>; R 95% CI <code>[0.56, 0.86]</code>, P <code>[0.39, 0.68]</code>) vs <code>OLD CNN</code> (<code>18/30</code>, <code>F1=0.554</code>) is only <strong>+4 detections</strong> with overlapping CIs&mdash;not yet statistically conclusive.</li>
-        <li><strong>PS 82 scope gaps:</strong> Does <em>not</em> yet cover voice transcription, document search, or live EO camera tasking.</li>
-        <li><strong>Cross-biome spectral shift:</strong> Zero-shot <code>MaritimeSpectralTransformer</code> drops from <code>91.50%</code> (Mumbai) to <code>33.22%</code> / <code>14.05%</code> on oligotrophic Andaman waters due to NRSC <code>L2C-TSM</code> reporting a <code>2.18 mg/L</code> open-ocean baseline vs masked <code>NaN</code>s on Mumbai.</li>
+        <li><strong>Unbiased contiguous-swath xView3-SAR (8&times;8 = 1,677.72 km&sup2;, zero GT-centered tiles):</strong> Retrained <code>DualPolVesselCNN</code> on mined CFAR proposals + hard negatives cuts false alarms <strong><code>60.1&times;</code></strong> at default <code>thr=0.60</code> (<code>107.59 &rarr; 1.79 FA/100 km&sup2;</code>, <code>P=0.610 [0.499, 0.712]</code>, <code>R=0.356</code>, <code>F1=0.450</code>, <code>n=132</code>) and <strong><code>75.2&times;</code></strong> at <code>thr=0.75</code> (<code>1.43 FA/100 km&sup2;</code>, <code>P=0.662</code>, <code>F1=0.463</code>). Sparse blind swath <code>2899cfb18883251bt</code> (<code>n=4</code> GT): <code>45.00 &rarr; 0.78 FA/100 km&sup2;</code> (<code>57.7&times; &darr;</code>, wide recall CI <code>[0.510, 1.000]</code>). CNN retains <code>47/51</code> (<code>92.2%</code>) of Stage-1 CFAR proposals&mdash;the recall ceiling is Stage-1 VH CFAR, not the CNN.</li>
+        <li><strong>Human-labelled Indian EOS-04 transfer audit (<code>n=120</code>: <code>47</code> pos, <code>73</code> neg):</strong> Zero-shot <code>xview3_old_cnn</code> hits <code>0.8330</code> AUC (<code>46/47 = 97.9%</code> recall, <code>F1=0.829</code>) on Mumbai <code>HH/HV 20 m</code> chips, while hard-neg-tuned <code>xview3_proposals_cnn</code> drops to <code>0.7820</code> AUC / <code>19.2%</code> recall (<code>peak_hh_db</code> baseline <code>0.9244</code> AUC; peak/bg-sampled check, not unbiased scene F1). Motivates gated Champion&ndash;Challenger fine-tuning on Indian <code>EOS-04</code> data.</li>
+        <li><strong>Scope &amp; sovereignty honesty:</strong> GFW v3 validates real Indian AIS behavioral triage, <em>not</em> pixel-level SAR hull labels. Corridor polygons and platform envelopes are approximate unclassified proxies. Legacy <code>EOS-06 OCM-3</code> (360 m ocean colour) and <code>SSDD</code> chip benchmarks are removed from the interdiction pitch so the stack stays hyper-focused.</li>
       </ul>
     </div>
   </div>
@@ -417,13 +416,13 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <script>
 const PROJECT = {
   name: 'RADAR-HSI',
-  lead: 'Modelled on iDEX DISC 14, PS 82 (Indian Coast Guard). Fuses sovereign ISRO EOS-04 SAR, OCM-3 spectroscopy, C++17 CFAR (89.71×), ranked VOI anomaly triage, and a 350k-track SQLite store.',
+  lead: 'Modelled on iDEX DISC 14, PS 82. Fuses ISRO EOS-04 SAR, LISS-4 optical cues, and real Indian AIS anomalies into < 5 KB (942 B mean) calibrated tasking packets that route scout aircraft and hand off confirmed contacts to surface patrol ships.',
   stats: [
-    [350, 0, 'k', 'Tracks in 2.00 s', '174.8k/s · 0.52 ms VOI query ↗', '#sent-7'],
+    [60.1, 1, '×', 'FA reduction (val swath)', '107.59 → 1.79 FA/100 km² (0 GT bias) ↗', '#sent-1'],
+    [942, 0, ' B', 'Mean tasking packet', '907–1,051 B (< 5,120 B satcom limit) ↗', '#sent-2'],
+    [6.45, 2, '×', 'VOI vs lawnmower', 'SCOUT-LR-1 · 5.26 / 7.25 h budget ↗', '#sent-2'],
     [89.71, 2, '×', 'C++17 CFAR speedup', '604.5 ms vs 54,233 ms · 100% parity ↗', '#sent-6'],
-    [2764, 0, ' FPS', 'ONNX INT8 on CPU', '0.36 ms · 139.1 KB · 0.00063 ΔF1 ↗', '#sent-6'],
-    [99.04, 2, '%', 'LISS-4 area savings', '5.8 m tip-and-cue · 5 STS clusters ↗', '#sent-7'],
-    [3.06, 2, '%', 'Calibrated ECE', 'Temp scaling T=3.62 (13.95% → 3.06%) ↗', '#sent-8']
+    [99.04, 2, '%', 'LISS-4 area savings', '5.8 m tip-and-cue · cloud-safe ↗', '#sent-7']
   ],
   chapters: [
     { m: 'question', stage: 'Sensors', stagetech: 'EOS-04 + OCM-3',
@@ -564,10 +563,10 @@ const PROJECT = {
     { t: '9. Sovereign LISS-4 (5.8 m) Tip-and-Cue', k: 'big', val: '99.04% saved', sub: 'Top-1 cue: 99.81% optical area reduction (5 cues, 5 STS clusters)', n: '20 m EOS-04 SAR cues 5.8 m ResourceSat-2A LISS-4 priority chips on Mumbai.' }
   ],
   hire: [
-    ['Sovereign ISRO stack', 'EOS-04 SAR, EOS-06 OCM-3, and ResourceSat-2A LISS-4 via Bhoonidhi STAC with zero foreign EO dependencies.'],
-    ['Deterministic C++17 core', 'Integral-image CFAR (89.71×), exact O(N²M) Hungarian, and native C++17 ONNX Runtime verified by ctest.'],
-    ['Operational ISR rigor', 'PS 82 loitering/EEZ rules, ranked VOI evidence queue, 350k-track SQLite store (2.0 s ingest, 0.52 ms query), live GFW validation (3 Indian theatres), and 99.04% tip-and-cue savings.'],
-    ['Honest OOD auditing', 'Documents 91.50% → 33.22% / 14.05% cross-biome shift and calibrates confidence to 3.06% ECE.']
+    ['Lean sovereign SAR core', 'ISRO EOS-04 SAR + ResourceSat-2A LISS-4 (5.8 m) cueing, with clear proxy-to-sovereign migration path for Indian AIS, IMD/INCOIS sea-state, and Bhuvan tiles.'],
+    ['Deterministic C++17 core', 'Integral-image CFAR (89.71×), exact O(N²M) Hungarian, and SQLite WAL persistence (350k tracks in 2.002 s, 0.52 ms query).'],
+    ['Operational interdiction loop', '< 5 KB (942 B mean) JSON + CoT XML tasking packets, time-decayed drift ellipses, 6.45× VOI routing vs lawnmower, and DISMISS_FA retraining export.'],
+    ['Unbiased statistical rigor', 'Contiguous 8×8 swath evaluation (60.1× / 47.4× FA reduction) with 95% Wilson CIs and explicit REAL vs SIM provenance tags.']
   ],
   ask: 'Need sovereign SAR–optical ISR or C++17 edge pipelines?',
   links: [
