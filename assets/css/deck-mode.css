@@ -1,0 +1,52 @@
+/* Single-screen left/right deck mode for all project story chapters.
+ * Collapses the tall vertical .sentinels spacer so Technical Reference sits right below #story.
+ */
+.sentinels {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.story-shell {
+  min-height: 0 !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.story-pin {
+  position: relative !important;
+  top: 0 !important;
+  height: min(760px, calc(100vh - 64px)) !important;
+  min-height: 540px !important;
+}
+
+.deck-nav {
+  position: relative;
+}
+
+.deck-nav button {
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.deck-nav button:not(:disabled):hover {
+  border-color: #c5a15a !important;
+}
+
+.deck-key-hint {
+  display: block;
+  text-align: center;
+  margin-top: 6px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(216, 194, 143, 0.58);
+}
+
+@media (max-width: 900px) {
+  .story-pin {
+    height: auto !important;
+    min-height: 520px !important;
+  }
+}

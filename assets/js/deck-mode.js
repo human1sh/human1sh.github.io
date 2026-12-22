@@ -1,0 +1,56 @@
+/* Keyboard (← / →) and touch-swipe navigation for single-screen project decks. */
+(function () {
+  'use strict';
+
+  function init() {
+    var prev = document.getElementById('btn-prev');
+    var next = document.getElementById('btn-next');
+    var story = document.getElementById('story');
+    var nav = document.querySelector('.deck-nav');
+    if (!prev || !next || !story) return;
+
+    if (nav && !document.querySelector('.deck-key-hint')) {
+      var hint = document.createElement('span');
+      hint.className = 'deck-key-hint';
+      hint.textContent = 'Use ← / → keys, swipe, or stage tabs above';
+      nav.parentNode.insertBefore(hint, nav.nextSibling);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      var r = story.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 80) return;
+      if (e.key === 'ArrowLeft' && !prev.disabled) {
+        e.preventDefault();
+        prev.click();
+      } else if (e.key === 'ArrowRight' && !next.disabled) {
+        e.preventDefault();
+        next.click();
+      }
+    });
+
+    var sx = 0, sy = 0;
+    story.addEventListener('touchstart', function (e) {
+      if (!e.touches || !e.touches.length) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    story.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && !next.disabled) next.click();
+        else if (dx > 0 && !prev.disabled) prev.click();
+      }
+    }, { passive: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
