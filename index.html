@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261223e" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261223f" />
   <script defer src="assets/js/site.js?v=20261223a"></script>
   <script defer src="assets/js/mission-worlds.js?v=20261222"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
@@ -279,38 +279,40 @@
     <!-- Single-Screen Mission Worlds Showcase (replaces old tabbed Projects section) -->
     <section class="mw-showcase wrap" id="projects" aria-labelledby="projects-heading">
       <div class="mw-head">
-        <span class="mw-eyebrow">Shared Foundation &middot; Remote sensing &middot; Signal processing &middot; Physical modelling &middot; ML</span>
+        <span class="mw-eyebrow">Shared foundation &middot; Remote sensing &middot; Signal processing &middot; Physical modelling &middot; ML</span>
         <h2 id="projects-heading">One foundation. Two mission worlds.</h2>
-        <p>Hover any project to lock its visual; click to open the interactive case study.</p>
+        <p>Select a project to preview its visual. Open it to explore the interactive case study.</p>
       </div>
       <div class="mw-pair">
         <div class="mw-col mw-col--civil" id="civil-chapter" aria-labelledby="civil-ch-head">
           <span class="mw-ch-eyebrow">01 &middot; Civilian Applications</span>
           <h3 id="civil-ch-head">Understanding our changing world.</h3>
-          <p class="mw-ch-lead"><em>Measure, monitor, manage</em> &mdash; water, deformation, urban light &amp; air quality.</p>
+          <p class="mw-ch-lead"><em>Measure &middot; Monitor &middot; Manage</em> &mdash; water, deformation, urban light and air quality.</p>
           <canvas id="civil-canvas" class="mw-canvas" aria-label="Animated visualization cycling through VISTAR water geometry, SHVAAS InSAR fringes, LUMEN urban lights, and TRINETRA plume"></canvas>
           <ol class="mw-steps">
-            <li class="mw-step is-active"><a href="projects/vistar/">VISTAR <span class="mw-tag">★</span></a><small>56 m RPC fix · 3-city LISS-3 (Real EO)</small></li>
-            <li class="mw-step"><a href="projects/shvaas/">SHVAAS <span class="mw-tag">★</span></a><small>Live NISAR vs MintPy (No GNSS)</small></li>
-            <li class="mw-step"><a href="projects/lumen/">LUMEN</a><small>460→4.8 m cascade (Proxy only)</small></li>
-            <li class="mw-step"><a href="projects/trinetra/">TRINETRA</a><small>4.68M CPCB hrs · HistGBR vs PINN</small></li>
+            <li class="mw-step is-active"><a href="projects/vistar/">VISTAR <span class="mw-tag" title="Featured research">★</span></a><small>56 m RPC correction &middot; 3-city LISS-3 &middot; Real EO</small></li>
+            <li class="mw-step"><a href="projects/shvaas/">SHVAAS <span class="mw-tag" title="Featured research">★</span></a><small>Live NISAR&ndash;MintPy comparison &middot; No GNSS</small></li>
+            <li class="mw-step"><a href="projects/lumen/">LUMEN</a><small>460 &rarr; 4.8 m cascade &middot; Proxy validation</small></li>
+            <li class="mw-step"><a href="projects/trinetra/">TRINETRA</a><small>4.68M CPCB hourly records &middot; HistGBR vs PINN</small></li>
           </ol>
         </div>
         <div class="mw-col mw-col--defence" id="defence-chapter" aria-labelledby="defence-ch-head">
           <span class="mw-ch-eyebrow">02 &middot; Defence &amp; Security</span>
           <h3 id="defence-ch-head">Seeing what matters in complex environments.</h3>
-          <p class="mw-ch-lead"><em>Detect, interpret, protect</em> &mdash; maritime SAR, spectra, terrain &amp; PNT.</p>
+          <p class="mw-ch-lead"><em>Detect &middot; Interpret &middot; Protect</em> &mdash; maritime SAR, spectral intelligence, terrain and PNT.</p>
           <canvas id="defence-canvas" class="mw-canvas" aria-label="Animated radar cycling through RADAR-HSI maritime targets, VARNA spectral curves, NETRA line-of-sight, and DISHA spoofing"></canvas>
           <ol class="mw-steps">
-            <li class="mw-step is-active"><a href="projects/radar-hsi/">RADAR-HSI <span class="mw-tag">★</span></a><small>xView3 F1 0.549 · AIS triage (Ext. GT)</small></li>
-            <li class="mw-step"><a href="projects/varna/">VARNA <span class="mw-tag">★</span></a><small>14 US scenes · synth. IN shadow</small></li>
-            <li class="mw-step"><a href="projects/netra/">NETRA</a><small>4 CartoDEM regimes (Sim. coverage)</small></li>
-            <li class="mw-step"><a href="projects/disha/">DISHA</a><small>Real comma2k19 + sim. 3D flights</small></li>
+            <li class="mw-step is-active"><a href="projects/radar-hsi/">RADAR-HSI <span class="mw-tag" title="Featured research">★</span></a><small>xView3 F1 0.549 &middot; AIS triage &middot; External ground truth</small></li>
+            <li class="mw-step"><a href="projects/varna/">VARNA <span class="mw-tag" title="Featured research">★</span></a><small>14 US scenes &middot; Synthetic Indian-shadow tests</small></li>
+            <li class="mw-step"><a href="projects/netra/">NETRA</a><small>4 CartoDEM regimes &middot; Simulated coverage</small></li>
+            <li class="mw-step"><a href="projects/disha/">DISHA</a><small>Real comma2k19 data &middot; Simulated 3D flights</small></li>
           </ol>
         </div>
       </div>
       <div class="mw-foundations" aria-label="Supporting research foundations">
-        <strong>Foundations</strong>
+        <span class="mw-star-legend"><strong>★</strong> Featured research</span>
+        <span class="mw-sep" aria-hidden="true">&middot;</span>
+        <strong>Research Foundations</strong>
         <a href="projects/cell-pinn/">CELL-PINN</a>
         <a href="projects/drishti/">DRISHTI</a>
         <a href="projects/kinetic/">KINETIC</a>
