@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RADAR-HSI: Space → Air → Sea Interdiction Tasking · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="Unclassified Space → Air → Sea maritime interdiction tasking: ISRO EOS-04 SAR + LISS-4 cue, 60.1× unbiased false-alarm reduction on xView3-SAR, < 5 KB (942 B mean) satcom packets, and 6.45× VOI routing gain vs blind lawnmower.">
+<meta name="description" content="Unclassified Space → Air → Sea maritime interdiction tasking: ISRO EOS-04 SAR + LISS-4 cue, 60.1× unbiased false-alarm reduction on xView3-SAR (107.59 → 1.79 FA/100 km²), and < 5 KB (995.7 B mean) satcom packets.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -399,9 +399,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="dual-box">
       <h3>What remains open (honest limits)</h3>
       <ul>
-        <li><strong>Unbiased contiguous-swath xView3-SAR (8&times;8 = 1,677.72 km&sup2;, zero GT-centered tiles):</strong> Retrained <code>DualPolVesselCNN</code> on mined CFAR proposals + hard negatives cuts false alarms <strong><code>60.1&times;</code></strong> at default <code>thr=0.60</code> (<code>107.59 &rarr; 1.79 FA/100 km&sup2;</code>, <code>P=0.610 [0.499, 0.712]</code>, <code>R=0.356</code>, <code>F1=0.450</code>, <code>n=132</code>) and <strong><code>75.2&times;</code></strong> at <code>thr=0.75</code> (<code>1.43 FA/100 km&sup2;</code>, <code>P=0.662</code>, <code>F1=0.463</code>). Sparse blind swath <code>2899cfb18883251bt</code> (<code>n=4</code> GT): <code>45.00 &rarr; 0.78 FA/100 km&sup2;</code> (<code>57.7&times; &darr;</code>, wide recall CI <code>[0.510, 1.000]</code>). CNN retains <code>47/51</code> (<code>92.2%</code>) of Stage-1 CFAR proposals&mdash;the recall ceiling is Stage-1 VH CFAR, not the CNN.</li>
-        <li><strong>Human-labelled Indian EOS-04 transfer audit (<code>n=120</code>: <code>47</code> pos, <code>73</code> neg):</strong> Zero-shot <code>xview3_old_cnn</code> hits <code>0.8330</code> AUC (<code>46/47 = 97.9%</code> recall, <code>F1=0.829</code>) on Mumbai <code>HH/HV 20 m</code> chips, while hard-neg-tuned <code>xview3_proposals_cnn</code> drops to <code>0.7820</code> AUC / <code>19.2%</code> recall (<code>peak_hh_db</code> baseline <code>0.9244</code> AUC; peak/bg-sampled check, not unbiased scene F1). Motivates gated Champion&ndash;Challenger fine-tuning on Indian <code>EOS-04</code> data.</li>
-        <li><strong>Scope &amp; sovereignty honesty:</strong> GFW v3 validates real Indian AIS behavioral triage, <em>not</em> pixel-level SAR hull labels. Corridor polygons and platform envelopes are approximate unclassified proxies. Legacy <code>EOS-06 OCM-3</code> (360 m ocean colour) and <code>SSDD</code> chip benchmarks are removed from the interdiction pitch so the stack stays hyper-focused.</li>
+        <li><strong>Unbiased contiguous-swath xView3-SAR (8&times;8 = 1,677.72 km&sup2;, zero GT-centered tiles):</strong> Retrained <code>DualPolVesselCNN</code> cuts false alarms <strong><code>60.1&times;</code></strong> at <code>thr=0.60</code> (<code>107.59 &rarr; 1.79 FA/100 km&sup2;</code>, <code>P=0.610 [0.499, 0.712]</code>, <code>R=0.356</code>, <code>F1=0.450</code>, <code>n=132</code>) and <strong><code>75.2&times;</code></strong> at <code>thr=0.75</code> (<code>1.43 FA/100 km&sup2;</code>, <code>P=0.662</code>, <code>F1=0.463</code>). Stage-1 CFAR recall reaches <strong><code>85.7%</code></strong> on <code>HIGH</code>-confidence vessels and <strong><code>100%</code></strong> on <code>50&ndash;100 m</code> hulls, vs <code>18.8%</code> on <code>LOW</code>-confidence labels (<code>52/81</code> misses) and <code>11.1%</code> on <code>&ge;100 m</code> hulls (<code>12 px</code> match radius). The sparse blind swath only holds <code>n=4</code> of <code>124</code> full-scene vessels&mdash;too small for blind recall claims.</li>
+        <li><strong>Human-labelled Indian EOS-04 transfer audit (<code>n=120</code>: <code>47</code> pos, <code>73</code> neg):</strong> Labelled by the project author (single annotator, second pass after reviewing SAR morphology) on <code>60</code> bright HH peaks + <code>60</code> random background&mdash;brightness selection favors plain <code>peak_hh_db</code> (<code>0.9244</code> AUC). Zero-shot <code>xview3_old_cnn</code> hits <code>0.8330</code> AUC (<code>46/47 = 97.9%</code> recall, <code>F1=0.829</code>), while hard-neg-tuned <code>xview3_proposals_cnn</code> drops to <code>0.7820</code> AUC / <code>19.2%</code> recall.</li>
+        <li><strong>Scope &amp; sovereignty honesty:</strong> GFW v3 validates real Indian AIS behavioral triage, <em>not</em> pixel-level SAR hull labels. The routing vs lawnmower comparison (<code>28</code> demo contacts, <code>1</code> simulated) is a planning calculation under assumed calibrated priors, not a measured field gain. Legacy <code>EOS-06 OCM-3</code>, <code>SSDD</code>, and synthetic generators are removed.</li>
       </ul>
     </div>
   </div>
@@ -419,8 +419,8 @@ const PROJECT = {
   lead: 'Modelled on iDEX DISC 14, PS 82. Fuses ISRO EOS-04 SAR, LISS-4 optical cues, and real Indian AIS anomalies into < 5 KB (942 B mean) calibrated tasking packets that route scout aircraft and hand off confirmed contacts to surface patrol ships.',
   stats: [
     [60.1, 1, '×', 'FA reduction (val swath)', '107.59 → 1.79 FA/100 km² (0 GT bias) ↗', '#sent-1'],
-    [942, 0, ' B', 'Mean tasking packet', '907–1,051 B (< 5,120 B satcom limit) ↗', '#sent-2'],
-    [6.45, 2, '×', 'VOI vs lawnmower', 'SCOUT-LR-1 · 5.26 / 7.25 h budget ↗', '#sent-2'],
+    [996, 0, ' B', 'Mean tasking packet', '937–1,051 B (< 5,120 B satcom limit) ↗', '#sent-2'],
+    [85.7, 1, '%', 'HIGH-conf CFAR recall', '18/21 HIGH · 11/11 (50–100 m hulls) ↗', '#sent-1'],
     [89.71, 2, '×', 'C++17 CFAR speedup', '604.5 ms vs 54,233 ms · 100% parity ↗', '#sent-6'],
     [99.04, 2, '%', 'LISS-4 area savings', '5.8 m tip-and-cue · cloud-safe ↗', '#sent-7']
   ],
