@@ -182,7 +182,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
     <p class="lead">A 50/50 space-segment &amp; ground-IMU spoofing-resistant PNT engine built atop real Indian <code>gpsjam.org</code> interference, real IGS MGEX RINEX streams (<code>IISC</code>/<code>IITK</code>), and ISRO <code>CartoDEM 30 m</code> terrain — cutting 20-seed drift 12.1&times; (164.0 &rarr; 13.5 m).</p>
     <div class="hero-brief">
       <div><span>Real Indian Backbone</span><strong>gpsjam.org · IISC/IITK RINEX · CartoDEM 30 m</strong></div>
-      <div><span>Closed-Loop Spoof Gate</span><strong>AUC 0.9990 (Step) · 1.0000 (Jam) · FPR 0.000</strong></div>
+      <div><span>Closed-Loop Spoof Gate (Simulated)</span><strong>AUC 0.9990 (Step) · 1.0000 (Jam, −45% drop) · FPR 0.000</strong></div>
       <div><span>C++17 TERCOM Kernel</span><strong>6.7× @ N=500 · 7.7 kHz @ N=2,000</strong></div>
     </div>
     <p class="hero-origin">Aligned with Indian Army ADB-2025 PDS 36 (Spoofing-Resistant PNT) &amp; PDS 38 (GNSS-Independent PNT).</p>
@@ -339,12 +339,12 @@ const PROJECT = {
   ],
   charts: [
     { k: 'bar', t: '20-Seed Monte Carlo RMSE (m, lower is better)', rows: [['Pure INS Drift', 164.0, '#f87171', '164.0 ± 21.8 m'], ['DISHA (RAMP)', 14.1, '#fbbf24', '14.1 ± 2.7 m'], ['DISHA (STEP/JAM)', 13.5, '#4ade80', '13.5 ± 3.2 m (12.1× ↓)']], n: 'Real ISRO CartoDEM 30 m terrain; calibrated P90 σ_h = 8.0 m.' },
-    { k: 'bar', t: 'Closed-Loop Spoof Detection ROC AUC', rows: [['RAMP (9 s lat.)', 0.9703, '#fbbf24', '0.9703'], ['STEP (0 s lat.)', 0.9990, '#d4953a', '0.9990'], ['JAM (0 s lat.)', 1.0000, '#4ade80', '1.0000']], n: 'Full-timeline FPR drops 0.467 → 0.000 (jam) / 0.080 (step & ramp).' },
+    { k: 'bar', t: 'Closed-Loop Spoof Detection ROC AUC (Simulated Attacks)', rows: [['RAMP (9 s lat.)', 0.9703, '#fbbf24', '0.9703'], ['STEP (0 s lat.)', 0.9990, '#d4953a', '0.9990'], ['JAM (−45% drop)', 1.0000, '#4ade80', '1.0000']], n: 'Full-timeline FPR drops 0.467 → 0.000 (jam) / 0.080 (step & ramp). Simulated strong attacks only; gradual/weak attack curves pending.' },
     { k: 'bar', t: 'C++17 TERCOM Latency (360 steps, ms)', rows: [['NumPy N=5,000', 352.25, '#f87171', '352.25 ms'], ['C++17 N=5,000', 167.44, '#d4953a', '167.44 ms (2.1×)'], ['NumPy N=500', 95.47, '#fbbf24', '95.47 ms'], ['C++17 N=500', 14.17, '#4ade80', '14.17 ms (6.7×)']], n: 'N=2,000 runs at 7.7 kHz (46.87 ms); parity 1.554e-14.' },
     { k: 'bar', t: 'Steep Canyon Satellite Retention (%)', rows: [['Ladakh GPS', 73.9, '#94a3b8', '73.9%'], ['Ladakh NavIC', 76.0, '#d4953a', '76.0% (+2.1%)'], ['Arunachal GPS', 74.0, '#94a3b8', '74.0%'], ['Arunachal NavIC', 77.2, '#4ade80', '77.2% (+3.2%)']], n: 'Median PDOP drops −17.6% in both 18.2°–18.3° canyons.' },
     { k: 'big', t: 'Stanford Integrity (HAL = 50 m)', val: '0 / 1,080 HMI', sub: '91.1% availability · CEP50 7.46–8.22 m · R95 36.89 m · 0 Misleading Info.', n: 'STEP, RAMP & JAM over real Ladakh CartoDEM 30 m (HPL = 1.48 × P90_r).' },
     { k: 'big', t: 'Real Indian Airspace Peak', val: '103 Hexes', sub: '2025-11-01 gpsjam.org peak: 1,460 / 129,407 degraded aircraft.', n: 'Up from 64 high-interference hexes on 2025-01-15 baseline.' },
-    { k: 'big', t: 'Real RINEX Receiver Integrity', val: '0.0000 FPR', sub: 'IISC (58.0 sats) & IITK (54.0 sats) clean; 1.0000 AUC on −45% jam.', n: '2,880 real epochs each from IGS MGEX DOY 128, 2025.' }
+    { k: 'big', t: 'Real RINEX Receiver Integrity', val: '0.0000 FPR', sub: 'IISC (58.0 sats) & IITK (54.0 sats) clean; 1.0000 AUC on injected −45% jam.', n: '2,880 real epochs each from IGS MGEX DOY 128, 2025; jam is a synthetic −45% drop.' }
   ],
   stats: [
     [12.1, 1, '×', 'Lower 20-Seed RMSE', '164.0 → 13.5 m', '#story'],
@@ -445,7 +445,7 @@ function drawStage() {
     });
 
   } else if (m === 'spoof') {
-    drawHud('4 · CLOSED-LOOP EKF', 'Old FPR: 0.467', 'New FPR: 0.000 (jam)', 'Step AUC: 0.9990 (0 s)', '#4ade80');
+    drawHud('4 · CLOSED-LOOP EKF (SIM)', 'Old FPR: 0.467', 'Sim jam (−45%): FPR 0.000', 'Step AUC: 0.9990 (0 s)', '#4ade80');
     svg.appendChild(mk('rect', { x: 46, y: 165, width: 508, height: 255, rx: 8, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
     const trueL = mk('polyline', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 });
     const spfL = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' });
