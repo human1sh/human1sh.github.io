@@ -262,330 +262,47 @@
       </div>
     </section>
 
-    <div class="mw-chapters" aria-label="Scroll-driven Civilian and Defence mission chapters">
-      <!-- 01 · CIVILIAN CHAPTER -->
-      <section class="mw-chapter mw-chapter--civil wrap" id="civil-chapter" aria-labelledby="civil-ch-head">
-        <div class="mw-ch-copy">
-          <span class="mw-ch-eyebrow">01 &middot; Civilian Applications</span>
-          <h2 id="civil-ch-head">Understanding our changing world.</h2>
-          <p class="mw-ch-lead">Earth observation, infrastructure, deformation monitoring, and environmental inference &mdash; <em>measure, monitor, manage.</em></p>
-          <ol class="mw-steps">
-            <li class="mw-step is-active"><a href="projects/vistar/"><strong>VISTAR</strong> &mdash; Water &amp; Geometry <span class="mw-tag">★ Flagship</span></a><small>56 m RPC registration fix, 3-city LISS-3 &amp; EOS-04 SAR fusion.</small></li>
-            <li class="mw-step"><a href="projects/shvaas/"><strong>SHVAAS</strong> &mdash; Deformation &amp; Phase <span class="mw-tag">★ Flagship</span></a><small>Live NISAR L-band InSAR vs MintPy (Langtang −39.3%; no GNSS yet).</small></li>
-            <li class="mw-step"><a href="projects/lumen/"><strong>LUMEN</strong> &mdash; Night-Time Radiance</a><small>Radiance-conserving 460 m → 4.8 m cascade (proxy, no 4.8 m GT).</small></li>
-            <li class="mw-step"><a href="projects/trinetra/"><strong>TRINETRA</strong> &mdash; Dispersion &amp; Stations</a><small>4.68M CPCB hrs; HistGBR vs PINN + +48 h alert F1 recovery.</small></li>
-          </ol>
-        </div>
-        <div class="mw-ch-stage">
-          <canvas id="civil-canvas" class="mw-canvas" aria-label="Scroll-driven animation transitioning through water polygons, InSAR fringes, urban lights, and atmospheric plume"></canvas>
-        </div>
-      </section>
-
-      <!-- TRANSITION BRIDGE -->
-      <div class="mw-transition wrap" id="mission-transition" aria-label="Transition from civilian to defence missions">
-        <div class="mw-tr-line" aria-hidden="true"></div>
-        <p class="mw-tr-pill"><strong>One scientific foundation. Different missions.</strong> Remote sensing &middot; Signal processing &middot; Physical modelling &middot; ML</p>
-        <div class="mw-tr-line" aria-hidden="true"></div>
-      </div>
-
-      <!-- 02 · DEFENCE CHAPTER -->
-      <section class="mw-chapter mw-chapter--defence wrap" id="defence-chapter" aria-labelledby="defence-ch-head">
-        <div class="mw-ch-stage">
-          <canvas id="defence-canvas" class="mw-canvas" aria-label="Scroll-driven radar animation transitioning through maritime targets, spectral signatures, terrain line-of-sight, and navigation spoofing"></canvas>
-        </div>
-        <div class="mw-ch-copy">
-          <span class="mw-ch-eyebrow">02 &middot; Defence &amp; Security</span>
-          <h2 id="defence-ch-head">Seeing what matters in complex environments.</h2>
-          <p class="mw-ch-lead">Maritime surveillance, hyperspectral target detection, terrain siting, and resilient PNT &mdash; <em>detect, interpret, protect.</em></p>
-          <ol class="mw-steps">
-            <li class="mw-step is-active"><a href="projects/radar-hsi/"><strong>RADAR-HSI</strong> &mdash; Maritime SAR &amp; AIS <span class="mw-tag">★ Flagship</span></a><small>5-swath xView3-SAR F1 0.549, GFW v3 triage &amp; prototype tasking.</small></li>
-            <li class="mw-step"><a href="projects/varna/"><strong>VARNA</strong> &mdash; Spectral Targets <span class="mw-tag">★ Flagship</span></a><small>14 US ABU/HYDICE scenes (8× band cut); synth. IN shadow test.</small></li>
-            <li class="mw-step"><a href="projects/netra/"><strong>NETRA</strong> &mdash; Terrain Line-of-Sight</a><small>4 real CartoDEM regimes; greedy matches SA in alpine terrain.</small></li>
-            <li class="mw-step"><a href="projects/disha/"><strong>DISHA</strong> &mdash; Spoofing &amp; PNT</a><small>Real comma2k19 GNSS/IMU replay + simulated 3D flights.</small></li>
-          </ol>
-        </div>
-      </section>
-    </div>
-
-    <!-- Categorized Applied Systems (5) + Separate Academia Projects (4) -->
-    <section class="home-section wrap" id="projects" aria-labelledby="projects-heading">
-      <div class="home-heading">
+    <!-- Single-Screen Mission Worlds Showcase (replaces old tabbed Projects section) -->
+    <section class="mw-showcase wrap" id="projects" aria-labelledby="projects-heading">
+      <div class="mw-head">
+        <span class="mw-eyebrow">Shared Foundation &middot; Remote sensing &middot; Signal processing &middot; Physical modelling &middot; ML</span>
         <h2 id="projects-heading">One foundation. Two mission worlds.</h2>
-        <p>Same physics-first measurement toolkit applied to two distinct operational environments.</p>
-        <p class="pj-tier-note">4 Signature Projects (RADAR-HSI, SHVAAS, VARNA, VISTAR) &middot; 4 Complementary Applied (NETRA, DISHA, TRINETRA, LUMEN) &middot; 6 Research Foundations</p>
+        <p>Hover any project to lock its visual; click to open the interactive case study.</p>
       </div>
-      <div class="mission-worlds" aria-label="Mission environments branching from one scientific foundation">
-        <div class="mw-root">
-          <span class="mw-eyebrow">Shared Foundation</span>
-          <strong>Remote sensing &middot; Signal processing &middot; Physical modelling &middot; Machine learning</strong>
+      <div class="mw-pair">
+        <div class="mw-col mw-col--civil" id="civil-chapter" aria-labelledby="civil-ch-head">
+          <span class="mw-ch-eyebrow">01 &middot; Civilian Applications</span>
+          <h3 id="civil-ch-head">Understanding our changing world.</h3>
+          <p class="mw-ch-lead"><em>Measure, monitor, manage</em> &mdash; water, deformation, urban light &amp; air quality.</p>
+          <canvas id="civil-canvas" class="mw-canvas" aria-label="Animated visualization cycling through VISTAR water geometry, SHVAAS InSAR fringes, LUMEN urban lights, and TRINETRA plume"></canvas>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a href="projects/vistar/">VISTAR <span class="mw-tag">★</span></a><small>56 m RPC fix · 3-city LISS-3 (Real EO)</small></li>
+            <li class="mw-step"><a href="projects/shvaas/">SHVAAS <span class="mw-tag">★</span></a><small>Live NISAR vs MintPy (No GNSS)</small></li>
+            <li class="mw-step"><a href="projects/lumen/">LUMEN</a><small>460→4.8 m cascade (Proxy only)</small></li>
+            <li class="mw-step"><a href="projects/trinetra/">TRINETRA</a><small>4.68M CPCB hrs · HistGBR vs PINN</small></li>
+          </ol>
         </div>
-        <div class="mw-branches" aria-hidden="true"><span></span><span></span></div>
-        <div class="mw-grid">
-          <button type="button" class="mw-card mw-card--civil" onclick="document.getElementById('pj-tab-civil')?.click();document.querySelector('.pj-stage')?.scrollIntoView({behavior:'smooth',block:'start'});">
-            <svg class="mw-viz" viewBox="0 0 180 78" role="presentation" aria-hidden="true">
-              <rect x="0" y="0" width="180" height="78" rx="6" fill="#0d0f14"/>
-              <path d="M8 58 Q45 34 86 50 T172 30" fill="none" stroke="rgba(125,211,252,.45)" stroke-width="1.3"/>
-              <path d="M8 44 Q52 18 96 36 T172 18" fill="none" stroke="rgba(229,168,85,.5)" stroke-width="1.2"/>
-              <path d="M8 68 Q60 52 110 64 T172 48" fill="none" stroke="rgba(125,211,252,.28)" stroke-width="1.1"/>
-              <rect class="mw-scanline" x="0" y="0" width="22" height="78" fill="url(#mwScanGrad)"/>
-              <defs><linearGradient id="mwScanGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgba(125,211,252,0)"/><stop offset="50%" stop-color="rgba(125,211,252,.28)"/><stop offset="100%" stop-color="rgba(125,211,252,0)"/></linearGradient></defs>
-              <circle cx="58" cy="40" r="2.6" fill="#7dd3fc"/>
-              <circle cx="128" cy="30" r="2.6" fill="#e5a855"/>
-            </svg>
-            <span class="mw-meta">
-              <span class="mw-num">01 &middot; Civilian Applications</span>
-              <span class="mw-title">Measure, monitor, manage.</span>
-              <span class="mw-sub">Understanding our changing world: water, deformation, urban light &amp; air quality.</span>
-              <span class="mw-list">VISTAR &middot; SHVAAS &middot; LUMEN &middot; TRINETRA &rarr;</span>
-            </span>
-          </button>
-          <button type="button" class="mw-card mw-card--defence" onclick="document.getElementById('pj-tab-defence')?.click();document.querySelector('.pj-stage')?.scrollIntoView({behavior:'smooth',block:'start'});">
-            <svg class="mw-viz" viewBox="0 0 180 78" role="presentation" aria-hidden="true">
-              <rect x="0" y="0" width="180" height="78" rx="6" fill="#0d0d11"/>
-              <g transform="translate(90,39)">
-                <circle r="31" fill="none" stroke="rgba(229,168,85,.28)" stroke-width="1"/>
-                <circle r="20" fill="none" stroke="rgba(229,168,85,.22)" stroke-width="1"/>
-                <circle r="9" fill="none" stroke="rgba(229,168,85,.22)" stroke-width="1"/>
-                <line x1="-34" y1="0" x2="34" y2="0" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-                <line x1="0" y1="-34" x2="0" y2="34" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-                <g class="mw-radar-arm">
-                  <path d="M0 0 L0 -31 A31 31 0 0 1 22 -22 Z" fill="rgba(229,168,85,.28)"/>
-                  <line x1="0" y1="0" x2="0" y2="-31" stroke="#f7d89c" stroke-width="1.3"/>
-                </g>
-                <circle class="mw-blip" cx="14" cy="-12" r="2.6" fill="#4ade80"/>
-                <circle class="mw-blip mw-blip--d" cx="-18" cy="9" r="2.3" fill="#f7d89c"/>
-              </g>
-            </svg>
-            <span class="mw-meta">
-              <span class="mw-num">02 &middot; Defence &amp; Security</span>
-              <span class="mw-title">Detect, interpret, protect.</span>
-              <span class="mw-sub">Sensing in complex environments: maritime SAR, spectral targets, siting &amp; PNT.</span>
-              <span class="mw-list">RADAR-HSI &middot; VARNA &middot; NETRA &middot; DISHA &rarr;</span>
-            </span>
-          </button>
+        <div class="mw-col mw-col--defence" id="defence-chapter" aria-labelledby="defence-ch-head">
+          <span class="mw-ch-eyebrow">02 &middot; Defence &amp; Security</span>
+          <h3 id="defence-ch-head">Seeing what matters in complex environments.</h3>
+          <p class="mw-ch-lead"><em>Detect, interpret, protect</em> &mdash; maritime SAR, spectra, terrain &amp; PNT.</p>
+          <canvas id="defence-canvas" class="mw-canvas" aria-label="Animated radar cycling through RADAR-HSI maritime targets, VARNA spectral curves, NETRA line-of-sight, and DISHA spoofing"></canvas>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a href="projects/radar-hsi/">RADAR-HSI <span class="mw-tag">★</span></a><small>xView3 F1 0.549 · AIS triage (Ext. GT)</small></li>
+            <li class="mw-step"><a href="projects/varna/">VARNA <span class="mw-tag">★</span></a><small>14 US scenes · synth. IN shadow</small></li>
+            <li class="mw-step"><a href="projects/netra/">NETRA</a><small>4 CartoDEM regimes (Sim. coverage)</small></li>
+            <li class="mw-step"><a href="projects/disha/">DISHA</a><small>Real comma2k19 + sim. 3D flights</small></li>
+          </ol>
         </div>
-        <p class="mw-note">Grouped by <strong>primary application</strong>; underlying methods are dual-use (e.g., <em>NETRA</em> siting, <em>SHVAAS</em> coherence change &amp; <em>VISTAR</em> SAR+optical fusion transfer across both).</p>
       </div>
-      <div class="pj-tiles" role="tablist" aria-label="Project lanes">
-        <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-civil" id="pj-tab-civil" data-lane="civil">
-          <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><img src="images/projects/covers/cover-shvaas.jpg" alt="" loading="lazy" /><img src="images/projects/covers/cover-lumen.jpg" alt="" loading="lazy" /></span>
-          <span class="pj-tile-text"><span class="pj-tile-title">Civil</span><span class="pj-tile-promise">Water, land and hazards from orbit</span><span class="pj-tile-count">4 projects</span></span>
-        </button>
-        <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-defence" id="pj-tab-defence" data-lane="defence">
-          <span class="pj-collage" aria-hidden="true"><img src="images/domains/tile-defence-maritime.jpg" alt="" loading="lazy" /><img src="images/projects/covers/cover-varna.jpg" alt="" loading="lazy" /><img src="images/projects/covers/cover-netra.jpg" alt="" loading="lazy" /></span>
-          <span class="pj-tile-text"><span class="pj-tile-title">Defence</span><span class="pj-tile-promise">Ships, terrain and targets, with calibrated confidence</span><span class="pj-tile-count">4 projects</span></span>
-        </button>
-        <button class="pj-tile pj-tile--big" type="button" role="tab" aria-selected="false" aria-controls="pj-panel-research" id="pj-tab-research" data-lane="research">
-          <span class="pj-collage" aria-hidden="true"><img src="images/projects/covers/cover-kinetic.jpg" alt="" loading="lazy" /><img src="images/domains/tile-defence-edge.jpg" alt="" loading="lazy" /><img src="images/projects/covers/cover-cell-pinn.jpg" alt="" loading="lazy" /></span>
-          <span class="pj-tile-text"><span class="pj-tile-title">Research &amp; R&amp;D</span><span class="pj-tile-promise">Astrophysics, lunar autonomy &amp; physics-constrained ML</span><span class="pj-tile-count">6 projects</span></span>
-        </button>
-        </div>
-      <div class="pj-skillbar" role="group" aria-label="Highlight by skill"><span class="pj-skillbar-label">Highlight a skill</span>
-        <button type="button" class="pj-skillchip" data-skill="sense">Sense</button><button type="button" class="pj-skillchip" data-skill="estimate">Estimate</button><button type="button" class="pj-skillchip" data-skill="trust">Trust</button><button type="button" class="pj-skillchip" data-skill="edge">Edge</button>
-      </div>
-      <div class="pj-stage">
-      <div class="pj-panel" role="tabpanel" id="pj-panel-civil" aria-labelledby="pj-tab-civil" data-lane="civil" hidden>
-        <div class="pj-panel-head"><p class="pj-intro">Public-interest Earth observation: optical water audits and live NISAR InSAR hazard monitoring.</p>
-          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
-        </div>
-        <article class="pj-spot" id="pj-vistar" data-slug="vistar" data-skills="sense estimate" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/vistar/" aria-label="Open VISTAR case study"><img src="images/domains/tile-civil-optical.jpg" alt="VISTAR result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>VISTAR <span class="pj-prov">Real EO + Self-Audit</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> Can geometric registration correction and SAR+optical fusion improve satellite-based water-asset reconciliation under cloud blackout?</p>
-              <p class="pj-finding"><strong>Finding:</strong> Fixing a 56&nbsp;m RPC shift lifts AP@50 3.6&times;; multi-scale overlap NMS raises recall 0.364&rarr;0.500 (<em>3-city LISS-3 is coverage, not yet 3-city GT</em>).</p>
-              <p class="pj-line">Auditing 281 water basins on 1.1&nbsp;m Cartosat-3 (4-state reconciliation) and scaling to free ISRO LISS-3 + EOS-04 SAR across 3 Indian cities (Bengaluru: 3,768 &middot; Vizianagaram: 1,386 &middot; Anantapur: 683 bodies &ge;0.5&nbsp;ha).</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/vistar/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same method in Defence: RADAR-HSI &rarr;</button></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="56" data-prefix="" data-suffix="&nbsp;m" data-dec="0">56&nbsp;m</span><span class="pj-hero-label">RPC shift fixed (Real EO &middot; Self-Audit)</span><span class="pj-hero-sub">AP@50 0.106 &rarr; 0.383 &middot; R 0.500 w/ overlap NMS</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-shvaas" data-slug="shvaas" data-skills="sense estimate trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/shvaas/" aria-label="Open SHVAAS case study"><img src="images/projects/covers/cover-shvaas.jpg" alt="SHVAAS NISAR InSAR coherence and uncertainty preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>SHVAAS <span class="pj-prov pj-prov--mix">Real NISAR · No GNSS</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> Does a physics-guided tropospheric PINN reduce Interferometric SAR (InSAR) delay residuals versus MintPy without over-suppressing real deformation?</p>
-              <p class="pj-finding"><strong>Finding:</strong> Cuts OOD RMS by 39.3% on Langtang, but MintPy wins on Joshimath (+7.9%) and Delhi (+6.9%); 2-pass masking fixes peak attenuation (<em>no GNSS yet</em>).</p>
-              <p class="pj-line">Live 2025&ndash;2026 NISAR L-band InSAR across Joshimath, Delhi-NCR, and Langtang/Rasuwa with published-rate envelope checks and LISS-4 optical tip-and-cue (91% area saved).</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/shvaas/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="radar-hsi">Same C++17/cue stack: RADAR-HSI &rarr;</button></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="39.3" data-prefix="&minus;" data-suffix="%" data-dec="1">&minus;39.3%</span><span class="pj-hero-label">OOD RMS vs MintPy (Real NISAR &middot; No GNSS)</span><span class="pj-hero-sub">+7.9% Joshimath / +6.9% Delhi &middot; 91% cue saved</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-lumen" data-slug="lumen" data-skills="sense estimate trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/lumen/" aria-label="Open LUMEN case study"><img src="images/projects/covers/cover-lumen.jpg" alt="LUMEN result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>LUMEN <span class="pj-prov pj-prov--proxy">Proxy · No 4.8 m GT</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> Can optical-guided disaggregation sharpen coarse 460&nbsp;m night-time light (NTL) observations while strictly conserving total block radiance?</p>
-              <p class="pj-finding"><strong>Finding:</strong> Achieves 0.151% zero-shot flux error and 0.899 optical-index agreement (<em>proxy only&mdash;no orbital 24&nbsp;m / 4.8&nbsp;m NTL ground truth</em>).</p>
-              <p class="pj-line">Radiance-conserving spatial disaggregation of 460&nbsp;m VIIRS night-time lights (24&nbsp;m &rarr; 4.8&nbsp;m) guided by ISRO LISS-3 &amp; LISS-4 optics with exact 5&times;5 block flux conservation.</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/lumen/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Optical twin: VISTAR &rarr;</button></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.151" data-prefix="" data-suffix="%" data-dec="3">0.151%</span><span class="pj-hero-label">flux error (Proxy &middot; No 4.8 m GT)</span><span class="pj-hero-sub">0.899 optical-index agree. &middot; 3.24% high-vol</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-trinetra" data-slug="trinetra" data-skills="sense estimate trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/trinetra/" aria-label="Open TRINETRA case study"><img src="images/projects/covers/cover-trinetra.jpg" alt="TRINETRA fire-derived air-quality PINN preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>TRINETRA <span class="pj-prov">Real OOD Stations</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> What does a physics-constrained dispersion PINN trade in raw MAE to enforce physical monotonicity and calibrated conformal uncertainty intervals?</p>
-              <p class="pj-finding"><strong>Finding:</strong> Matched HistGBR beats PINN on MAE (29.99 vs 31.37), while PINN enforces 0% wind-dilution violations; direct classifier fixes +48&nbsp;h collapse (F1 0.101&rarr;0.456/0.473).</p>
-              <p class="pj-line">4.68M real CPCB station hours (83 stations, 15.4% missing), FIRMS fire lags, ERA5 boundary layer &amp; INSAT-3DR with split conformal uncertainty intervals.</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/trinetra/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Integrates PRAVAAH &middot; 5 regimes</span></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="29.47" data-prefix="" data-suffix=" KB" data-dec="2">29.47 KB</span><span class="pj-hero-label">ONNX INT8 PINN (Real OOD · Eng.)</span><span class="pj-hero-sub">0% violations &middot; +48 h F1 0.456 / 0.473</span></aside>
-        </article>
-        <div class="pj-rail" aria-label="Civil projects"><button class="pj-rail-item" type="button" data-slug="vistar" data-skills="sense estimate"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/domains/tile-civil-optical.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VISTAR</span><span class="pj-rail-metric">56 m fix (Real EO)</span></span></button><button class="pj-rail-item" type="button" data-slug="shvaas" data-skills="sense estimate trust edge"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/projects/covers/cover-shvaas.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">SHVAAS</span><span class="pj-rail-metric">&minus;39% (No GNSS)</span></span></button><button class="pj-rail-item" type="button" data-slug="lumen" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-lumen.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">LUMEN</span><span class="pj-rail-metric">0.151% (Proxy)</span></span></button><button class="pj-rail-item" type="button" data-slug="trinetra" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-trinetra.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">TRINETRA</span><span class="pj-rail-metric">0% viol. (OOD)</span></span></button></div>
-      </div>
-      <div class="pj-panel" role="tabpanel" id="pj-panel-defence" aria-labelledby="pj-tab-defence" data-lane="defence" hidden>
-        <div class="pj-panel-head"><p class="pj-intro">Prototype Space &rarr; Air &rarr; Sea maritime tasking workflow with dual-pol SAR false-alarm suppression an operator can act on.</p>
-          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
-        </div>
-        <article class="pj-spot" id="pj-radar-hsi" data-slug="radar-hsi" data-skills="sense estimate" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/radar-hsi/" aria-label="Open RADAR-HSI case study"><img src="images/domains/tile-defence-maritime.jpg" alt="RADAR-HSI result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>RADAR-HSI <span class="pj-prov">External SAR GT</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> How reliably can wide-area dual-pol SAR separate real vessels from coastal clutter under limited Automatic Identification System (AIS) evidence?</p>
-              <p class="pj-finding"><strong>Finding:</strong> Achieves F1 0.549 (0.92 FA/100&nbsp;km&sup2;) on 5-swath xView3-SAR vs 0.450 on contiguous single swath; exposes the xView3&rarr;EOS-04 transfer gap (120-px single-annotator audit).</p>
-              <p class="pj-line">Dual-pol clutter suppression, block-local Constant False Alarm Rate (CFAR) detection, Global Fishing Watch (GFW v3) AIS triage, and LISS-4 optical cueing in a prototype tasking workflow.</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/radar-hsi/">Open case study &rarr;</a><button class="pj-chip" type="button" data-jump="vistar">Civil twin: VISTAR &rarr;</button></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.549" data-prefix="F1 " data-suffix="" data-dec="3">F1 0.549</span><span class="pj-hero-label">5-swath xView3-SAR (External GT)</span><span class="pj-hero-sub">single-swath: 0.450 &middot; 0.92 FA/100 km&sup2; &middot; S1 R=0.816</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-varna" data-slug="varna" data-skills="sense estimate trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/varna/" aria-label="Open VARNA case study"><img src="images/projects/covers/cover-varna.jpg" alt="VARNA AVIRIS-NG result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>VARNA <span class="pj-prov pj-prov--mix">Real US + Synth. IN</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> How much hyperspectral band compression and shadow attenuation can target detectors tolerate before covariance conditioning or recall collapses?</p>
-              <p class="pj-finding"><strong>Finding:</strong> 8&times; band cut lifts CEM AUC 0.881&rarr;0.912 (better covariance), while CEM beats DualHead on 11/14 unshadowed scenes; DualHead holds under synthetic shadow (&minus;0.003 vs &minus;0.238).</p>
-              <p class="pj-line">Real targets on 14 US ABU/HYDICE scenes (1,560 px) plus synthetic olive-matte targets on Indian AVIRIS-NG terrain (real Indian labels pending).</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/varna/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Defence-only &middot; AVIRIS-NG</span></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.912" data-prefix="" data-suffix="" data-dec="3">0.912</span><span class="pj-hero-label">CEM AUC, 8&times; cut (Ext. GT &middot; Pd@1% 0.628)</span><span class="pj-hero-sub">RX 0.9633 (Pd@1% 0.454) &middot; IN shadow: synth.</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-netra" data-slug="netra" data-skills="sense estimate trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/netra/" aria-label="Open NETRA case study"><img src="images/projects/covers/cover-netra.jpg" alt="NETRA ISRO CartoDEM 30 m terrain siting preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>NETRA <span class="pj-prov pj-prov--proxy">Real DEM · Sim. Coverage</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> Do metaheuristic optimizers beat plain greedy placement for terrain-aware radar and EO-IR sensor siting across contrasting geographic regimes?</p>
-              <p class="pj-finding"><strong>Finding:</strong> Plain greedy matches 1-swap/simulated annealing in alpine terrain (+0.00&nbsp;pp), with small gains only on coastal (+1.66&nbsp;pp) and desert (+1.00&nbsp;pp) regimes.</p>
-              <p class="pj-line">4 real ISRO CartoDEM 30&nbsp;m regimes (Ladakh, Arunachal, coastal Vizag, desert Jaisalmer) with INSAT-3DR weather &amp; ESA WorldCover using published unclassified sensor envelopes.</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/netra/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">iDEX DISC-X PS 59 &middot; DSA</span></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="24.0" data-prefix="" data-suffix=" ms" data-dec="1">24.0 ms</span><span class="pj-hero-label">1000&times;1000 site eval (Eng. Benchmark)</span><span class="pj-hero-sub">Real DEM / Sim. coverage &middot; 47.5% Ladakh</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-disha" data-slug="disha" data-skills="sense estimate trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/disha/" aria-label="Open DISHA case study"><img src="images/projects/covers/cover-disha.jpg" alt="DISHA gpsjam.org and NavIC spoofing-resistant PNT preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>DISHA <span class="pj-prov pj-prov--mix">Real GNSS + Sim. Flight</span></h3>
-              <p class="pj-rq"><strong>Research Q:</strong> Where do Positioning, Navigation &amp; Timing (PNT) integrity monitors succeed on abrupt jumps yet fail silently on slow spoofing ramps?</p>
-              <p class="pj-finding"><strong>Finding:</strong> 4-axis vector CUSUM hits 100% TPR on 20&ndash;80&nbsp;m steps (0.0&nbsp;s TTA, real comma2k19), while slow ramps stay undetected without 3D attitude-calibrated IMU.</p>
-              <p class="pj-line">Real comma2k19 raw 10-Hz u-blox GNSS + 104-Hz IMU replay (1.71&nbsp;m RMSE, 0.000 clean FPR) plus real IISC/IITK RINEX sky geometry (3D spoofing flights simulated).</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/disha/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">ADB-2025 PDS 36 &amp; 38</span></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="12.1" data-prefix="" data-suffix="&times;" data-dec="1">12.1&times;</span><span class="pj-hero-label">lower INS drift (Simulated Flight)</span><span class="pj-hero-sub">Real comma2k19 clean: 1.71 m RMSE &middot; sim. AUC 0.9990</span></aside>
-        </article>
-        <div class="pj-rail" aria-label="Defence projects"><button class="pj-rail-item" type="button" data-slug="radar-hsi" data-skills="sense estimate"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/domains/tile-defence-maritime.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">RADAR-HSI</span><span class="pj-rail-metric">F1 0.549 (GT)</span></span></button><button class="pj-rail-item" type="button" data-slug="varna" data-skills="sense estimate trust edge"><span class="pj-flagship-badge" aria-label="Flagship project">&#9733; Flagship</span><img src="images/projects/covers/cover-varna.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">VARNA</span><span class="pj-rail-metric">RX 0.96 / Pd 0.45</span></span></button><button class="pj-rail-item" type="button" data-slug="netra" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-netra.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">NETRA</span><span class="pj-rail-metric">24 ms (Eng.)</span></span></button><button class="pj-rail-item" type="button" data-slug="disha" data-skills="sense estimate trust edge"><img src="images/projects/covers/cover-disha.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">DISHA</span><span class="pj-rail-metric">12.1&times; (Sim.)</span></span></button></div>
-      </div>
-      <div class="pj-panel" role="tabpanel" id="pj-panel-research" aria-labelledby="pj-tab-research" data-lane="research" hidden>
-        <div class="pj-panel-head"><p class="pj-intro">1 published paper (<em>Journal of Biosciences</em>, 2024), 1 under review (<em>The Astronomical Journal</em>), and unpublished research pipelines from IIA, IUCAA and IISER Pune.</p>
-          <div class="pj-nav"><span class="pj-count" aria-live="polite"></span><button type="button" class="pj-arrow" data-dir="-1" aria-label="Previous project">&larr;</button><button type="button" class="pj-arrow" data-dir="1" aria-label="Next project">&rarr;</button></div>
-        </div>
-        <article class="pj-spot" id="pj-cell-pinn" data-slug="cell-pinn" data-skills="trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/cell-pinn/" aria-label="Open CELL-PINN case study"><img src="images/projects/covers/cover-cell-pinn.jpg" alt="CELL-PINN result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>CELL-PINN</h3>
-              <p class="pj-line">Forecasting Li-ion battery End-of-Life ~4&times; closer than trees with zero unphysical healing, shipped in a 0.101&nbsp;ms C++17 ONNX engine.</p>
-              <div class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/cell-pinn/">Open case study &rarr;</a></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="4" data-prefix="~" data-suffix="&times;" data-dec="0">~4&times;</span><span class="pj-hero-label">lower end-of-life error than trees</span><span class="pj-hero-sub">0.101&nbsp;ms C++17 ONNX engine</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-drishti" data-slug="drishti" data-skills="trust edge" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/drishti/" aria-label="Open DRISHTI case study"><img src="images/domains/tile-defence-edge.jpg" alt="DRISHTI result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>DRISHTI</h3>
-              <p class="pj-line">Helping lunar South Pole rovers see safely through 81% pitch-black shadows using Chandrayaan-2 OHRC photometry and live A* routing.</p>
-              <div class="pj-skills"><span class="pj-skill">Trust</span><span class="pj-skill">Edge</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/drishti/">Open case study &rarr;</a><span class="pj-chip pj-chip--static">Also: off-road UGV perception</span></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="31" data-prefix="" data-suffix="&nbsp;FPS" data-dec="0">31&nbsp;FPS</span><span class="pj-hero-label">hazard perception on a CPU</span><span class="pj-hero-sub">3.5% ECE &middot; +31.2% crater F1</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-kinetic" data-slug="kinetic" data-skills="sense trust" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/kinetic/" aria-label="Open KINETIC case study"><img src="images/projects/covers/cover-kinetic.jpg" alt="KINETIC result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>KINETIC</h3>
-              <p class="pj-line">Sharpening blurry 4.2&Prime; GALEX UV galaxies 3.2&times; using sharp SDSS optical guides without inventing a single photon of light.</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Trust</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/kinetic/">Open case study &rarr;</a></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="0.366" data-prefix="" data-suffix="%" data-dec="3">0.366%</span><span class="pj-hero-label">flux error in UV super-resolution</span><span class="pj-hero-sub">3.2&times; sharper GALEX galaxies</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-auto-gasp" data-slug="auto-gasp" data-skills="sense estimate" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/auto-gasp/" aria-label="Open AUTO-GASP case study"><img src="images/projects/covers/cover-auto-gasp.jpg" alt="AUTO-GASP result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>AUTO-GASP</h3>
-              <p class="pj-line">Automating 2D S&eacute;rsic galaxy surface photometry with neighbor-safe WCS masking and PSF-convolved GALFIT decomposition.</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span><span class="pj-skill">Estimate</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/auto-gasp/">Open case study &rarr;</a></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num">2D S&eacute;rsic</span><span class="pj-hero-label">automated galaxy photometry</span><span class="pj-hero-sub">neighbor-safe WCS masking + GALFIT</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-create-uvit-psf" data-slug="create-uvit-psf" data-skills="sense" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/create-uvit-psf/" aria-label="Open create_UVIT_PSF case study"><img src="images/projects/covers/cover-uvit-psf.jpg" alt="create_UVIT_PSF result preview" loading="lazy" /><span class="pj-status">Built</span></a>
-            <div class="pj-spot-text">
-              <h3>create_UVIT_PSF</h3>
-              <p class="pj-line">Modeling AstroSat/UVIT telescope optics with two-stage Moffat + exponential PSFs for bias-free multi-band galaxy colors.</p>
-              <div class="pj-skills"><span class="pj-skill">Sense</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/create-uvit-psf/">Open case study &rarr;</a></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num">2-stage PSF</span><span class="pj-hero-label">empirical model for AstroSat/UVIT</span><span class="pj-hero-sub">Moffat + exponential, Gaia DR3 stars</span></aside>
-        </article>
-        <article class="pj-spot" id="pj-gray-immunity-model" data-slug="gray-immunity-model" data-skills="estimate trust" hidden>
-          <div class="pj-spot-left">
-            <a class="pj-spot-media" href="projects/gray-immunity-model/" aria-label="Open Gray-Immunity-model case study"><img src="images/projects/covers/cover-gray-immunity.jpg" alt="Gray-Immunity-model result preview" loading="lazy" /><span class="pj-status">Published</span></a>
-            <div class="pj-spot-text">
-              <h3>Gray-Immunity-model</h3>
-              <p class="pj-line">Replacing binary SIR immunity with continuous waning and cross-immunity across 7 countries, published in <em>Journal of Biosciences</em> (2024).</p>
-              <div class="pj-skills"><span class="pj-skill">Estimate</span><span class="pj-skill">Trust</span></div>
-              <div class="pj-spot-actions"><a class="pj-open" href="projects/gray-immunity-model/">Open case study &rarr;</a></div>
-            </div>
-          </div>
-          <aside class="pj-spot-metric" aria-label="Headline result"><span class="pj-hero-num" data-count="7" data-prefix="" data-suffix="" data-dec="0">7</span><span class="pj-hero-label">countries validated</span><span class="pj-hero-sub">Journal of Biosciences (2024)</span></aside>
-        </article>
-        <div class="pj-rail" aria-label="Research and R&amp;D projects"><button class="pj-rail-item" type="button" data-slug="cell-pinn" data-skills="trust edge"><img src="images/projects/covers/cover-cell-pinn.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">CELL-PINN</span><span class="pj-rail-metric">0.101 ms C++17</span></span></button><button class="pj-rail-item" type="button" data-slug="drishti" data-skills="trust edge"><img src="images/domains/tile-defence-edge.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">DRISHTI</span><span class="pj-rail-metric">31 FPS CPU</span></span></button><button class="pj-rail-item" type="button" data-slug="kinetic" data-skills="sense trust"><img src="images/projects/covers/cover-kinetic.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">KINETIC</span><span class="pj-rail-metric">0.366% flux err</span></span></button><button class="pj-rail-item" type="button" data-slug="auto-gasp" data-skills="sense estimate"><img src="images/projects/covers/cover-auto-gasp.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">AUTO-GASP</span><span class="pj-rail-metric">2D S&eacute;rsic</span></span></button><button class="pj-rail-item" type="button" data-slug="create-uvit-psf" data-skills="sense"><img src="images/projects/covers/cover-uvit-psf.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">create_UVIT_PSF</span><span class="pj-rail-metric">2-stage PSF</span></span></button><button class="pj-rail-item" type="button" data-slug="gray-immunity-model" data-skills="estimate trust"><img src="images/projects/covers/cover-gray-immunity.jpg" alt="" loading="lazy" /><span class="pj-rail-meta"><span class="pj-rail-name">Gray-Immunity-model</span><span class="pj-rail-metric">J. Biosci. 2024</span></span></button></div>
-      </div>
+      <div class="mw-foundations" aria-label="Supporting research foundations">
+        <strong>Foundations</strong>
+        <a href="projects/cell-pinn/">CELL-PINN</a>
+        <a href="projects/drishti/">DRISHTI</a>
+        <a href="projects/kinetic/">KINETIC</a>
+        <a href="projects/auto-gasp/">AUTO-GASP</a>
+        <a href="projects/create-uvit-psf/">create_UVIT_PSF</a>
+        <a href="projects/gray-immunity-model/">Gray-Immunity-model</a>
       </div>
     </section>
 
