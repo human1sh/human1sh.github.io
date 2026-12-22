@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/css/site.css?v=20261222e" />
   <script defer src="assets/js/site.js?v=20261221j"></script>
   <script defer src="assets/js/projects.js?v=20261219b"></script>
+  <script defer src="assets/js/mission-worlds.js?v=20261222"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
   <script type="application/ld+json">
   {
@@ -260,6 +261,51 @@
         </div>
       </div>
     </section>
+
+    <div class="mw-chapters" aria-label="Scroll-driven Civilian and Defence mission chapters">
+      <!-- 01 · CIVILIAN CHAPTER -->
+      <section class="mw-chapter mw-chapter--civil wrap" id="civil-chapter" aria-labelledby="civil-ch-head">
+        <div class="mw-ch-copy">
+          <span class="mw-ch-eyebrow">01 &middot; Civilian Applications</span>
+          <h2 id="civil-ch-head">Understanding our changing world.</h2>
+          <p class="mw-ch-lead">Earth observation, infrastructure, deformation monitoring, and environmental inference &mdash; <em>measure, monitor, manage.</em></p>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a href="projects/vistar/"><strong>VISTAR</strong> &mdash; Water &amp; Geometry <span class="mw-tag">★ Flagship</span></a><small>56 m RPC registration fix, 3-city LISS-3 &amp; EOS-04 SAR fusion.</small></li>
+            <li class="mw-step"><a href="projects/shvaas/"><strong>SHVAAS</strong> &mdash; Deformation &amp; Phase <span class="mw-tag">★ Flagship</span></a><small>Live NISAR L-band InSAR vs MintPy (Langtang −39.3%; no GNSS yet).</small></li>
+            <li class="mw-step"><a href="projects/lumen/"><strong>LUMEN</strong> &mdash; Night-Time Radiance</a><small>Radiance-conserving 460 m → 4.8 m cascade (proxy, no 4.8 m GT).</small></li>
+            <li class="mw-step"><a href="projects/trinetra/"><strong>TRINETRA</strong> &mdash; Dispersion &amp; Stations</a><small>4.68M CPCB hrs; HistGBR vs PINN + +48 h alert F1 recovery.</small></li>
+          </ol>
+        </div>
+        <div class="mw-ch-stage">
+          <canvas id="civil-canvas" class="mw-canvas" aria-label="Scroll-driven animation transitioning through water polygons, InSAR fringes, urban lights, and atmospheric plume"></canvas>
+        </div>
+      </section>
+
+      <!-- TRANSITION BRIDGE -->
+      <div class="mw-transition wrap" id="mission-transition" aria-label="Transition from civilian to defence missions">
+        <div class="mw-tr-line" aria-hidden="true"></div>
+        <p class="mw-tr-pill"><strong>One scientific foundation. Different missions.</strong> Remote sensing &middot; Signal processing &middot; Physical modelling &middot; ML</p>
+        <div class="mw-tr-line" aria-hidden="true"></div>
+      </div>
+
+      <!-- 02 · DEFENCE CHAPTER -->
+      <section class="mw-chapter mw-chapter--defence wrap" id="defence-chapter" aria-labelledby="defence-ch-head">
+        <div class="mw-ch-stage">
+          <canvas id="defence-canvas" class="mw-canvas" aria-label="Scroll-driven radar animation transitioning through maritime targets, spectral signatures, terrain line-of-sight, and navigation spoofing"></canvas>
+        </div>
+        <div class="mw-ch-copy">
+          <span class="mw-ch-eyebrow">02 &middot; Defence &amp; Security</span>
+          <h2 id="defence-ch-head">Seeing what matters in complex environments.</h2>
+          <p class="mw-ch-lead">Maritime surveillance, hyperspectral target detection, terrain siting, and resilient PNT &mdash; <em>detect, interpret, protect.</em></p>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a href="projects/radar-hsi/"><strong>RADAR-HSI</strong> &mdash; Maritime SAR &amp; AIS <span class="mw-tag">★ Flagship</span></a><small>5-swath xView3-SAR F1 0.549, GFW v3 triage &amp; prototype tasking.</small></li>
+            <li class="mw-step"><a href="projects/varna/"><strong>VARNA</strong> &mdash; Spectral Targets <span class="mw-tag">★ Flagship</span></a><small>14 US ABU/HYDICE scenes (8× band cut); synth. IN shadow test.</small></li>
+            <li class="mw-step"><a href="projects/netra/"><strong>NETRA</strong> &mdash; Terrain Line-of-Sight</a><small>4 real CartoDEM regimes; greedy matches SA in alpine terrain.</small></li>
+            <li class="mw-step"><a href="projects/disha/"><strong>DISHA</strong> &mdash; Spoofing &amp; PNT</a><small>Real comma2k19 GNSS/IMU replay + simulated 3D flights.</small></li>
+          </ol>
+        </div>
+      </section>
+    </div>
 
     <!-- Categorized Applied Systems (5) + Separate Academia Projects (4) -->
     <section class="home-section wrap" id="projects" aria-labelledby="projects-heading">
