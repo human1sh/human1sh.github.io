@@ -7,7 +7,7 @@
   max-width: 1120px;
   min-height: calc(100vh - 76px);
   margin: 0 auto 12px;
-  padding: 1.4rem 1.85rem 1.15rem;
+  padding: 1rem 1.55rem 0.9rem;
   display: flex;
   flex-direction: column;
   border-radius: 14px;
@@ -36,22 +36,22 @@
 }
 
 .ev-band#ev-canonical-section h2 {
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.15rem;
   font-family: "STIX Two Text", Georgia, serif;
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.42rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-transform: none;
   color: #f4f2ec;
-  line-height: 1.16;
+  line-height: 1.14;
 }
 
 .ev-band#ev-canonical-section .ev-sub {
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.65rem;
-  max-width: 78ch;
-  font-size: 0.86rem;
-  line-height: 1.38;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.45rem;
+  max-width: 82ch;
+  font-size: 0.8rem;
+  line-height: 1.32;
   color: rgba(218, 214, 204, 0.8);
   border-bottom: 1px solid rgba(197, 161, 90, 0.16);
 }
@@ -66,16 +66,16 @@
 .ev-band#ev-canonical-section .ev-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
-  line-height: 1.36;
+  font-size: 0.77rem;
+  line-height: 1.28;
   font-variant-numeric: tabular-nums;
 }
 
 .ev-band#ev-canonical-section .ev-table thead th {
   text-align: left;
-  padding: 8px 12px;
+  padding: 6px 10px;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -87,7 +87,7 @@
 
 .ev-band#ev-canonical-section .ev-table tbody td {
   text-align: left;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   vertical-align: top;
   color: rgba(244, 242, 236, 0.88);
@@ -138,8 +138,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: 1rem 0 0;
-  padding: 1rem 1.25rem 0.9rem;
+  margin: 0.6rem 0 0;
+  padding: 0.55rem 0.85rem 0.5rem;
   border-radius: 10px;
   border: 1px solid rgba(197, 161, 90, 0.18);
   background: rgba(13, 13, 12, 0.78);
@@ -149,7 +149,7 @@
 .ev-band#ev-canonical-section .sci-fig-svg {
   width: auto;
   max-width: 100%;
-  max-height: 290px;
+  max-height: 175px;
   height: auto;
   display: block;
   margin: 0 auto;
@@ -157,11 +157,11 @@
 }
 
 .ev-band#ev-canonical-section .sci-fig figcaption {
-  margin: 0.75rem auto 0;
-  padding-top: 0.6rem;
+  margin: 0.4rem auto 0;
+  padding-top: 0.35rem;
   max-width: 920px;
-  font-size: 0.82rem;
-  line-height: 1.48;
+  font-size: 0.72rem;
+  line-height: 1.32;
   color: rgba(218, 214, 204, 0.88);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -176,7 +176,7 @@
   justify-content: flex-end;
   gap: 10px;
   margin-top: auto;
-  padding-top: 0.9rem;
+  padding-top: 0.5rem;
 }
 
 .ev-ref-btn {

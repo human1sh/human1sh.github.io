@@ -74,11 +74,14 @@ html {
   transform: none !important;
 }
 .stage #ro {
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
   width: auto !important;
   align-self: stretch !important;
   box-sizing: border-box !important;
   flex-shrink: 0 !important;
-  position: relative;
+  position: relative !important;
   z-index: 2;
 }
 
@@ -138,28 +141,28 @@ html {
 }
 #gallery-s .gal figure {
   margin: 0 !important;
-  padding: 0.5rem 0.7rem !important;
+  padding: 0.4rem 0.6rem !important;
 }
 #gallery-s .gal figcaption {
-  font-size: 0.86rem !important;
-  margin-bottom: 0.25rem !important;
-  line-height: 1.22 !important;
+  font-size: 0.82rem !important;
+  margin-bottom: 0.2rem !important;
+  line-height: 1.2 !important;
 }
 #gallery-s .gal svg {
-  max-height: 92px !important;
+  max-height: 76px !important;
   width: 100% !important;
   height: auto !important;
 }
 #gallery-s .gal .n,
 #gallery-s .gal .lg {
-  font-size: 0.7rem !important;
-  line-height: 1.25 !important;
-  margin-top: 0.22rem !important;
+  font-size: 0.68rem !important;
+  line-height: 1.22 !important;
+  margin-top: 0.18rem !important;
 }
 #gallery-s .kpi-band {
-  margin-top: 0.6rem !important;
-  padding: 0.55rem 0.9rem !important;
-  gap: 0.4rem 0.85rem !important;
+  margin-top: 0.45rem !important;
+  padding: 0.4rem 0.75rem !important;
+  gap: 0.3rem 0.75rem !important;
 }
 #gallery-s .kpi-band .kpi-item b,
 #gallery-s .kpi-band .kpi-item strong {
