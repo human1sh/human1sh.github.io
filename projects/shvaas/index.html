@@ -385,7 +385,7 @@ const PROJECT = {
   name: 'SHVAAS',
   lead: 'Himalayan hillsides and city aquifers shift by millimetres long before a landslide or collapse happens. SHVAAS streams live 2025–2026 NASA–ISRO NISAR radar data in under 25 MB to separate true ground motion from mountain weather noise — with calibrated uncertainty and C++17 speed.',
   stats: [
-    [-29.7, 1, '%', 'OOD RMS vs lin. DEM', 'Langtang 11.96 vs 17.01 mm ↗', '#sent-2'],
+    [-39.3, 1, '%', 'vs real MintPy (Langtang)', '13.13 vs 21.62 mm · MintPy wins flat ↗', '#sent-2'],
     [36.9, 1, '×', 'C++17 Kalman speedup', '194.7 ms vs 7,179 ms · 0.0 diff ↗', '#sent-6'],
     [90.7, 1, '%', '90% velocity coverage', '0 PSD failures · 0.0% null FDR ↗', '#sent-4'],
     [91.0, 1, '%', 'mean LISS-4 cue savings', '2,538 km² saved · 3/3 AOIs ↗', '#sent-7'],
@@ -412,7 +412,7 @@ const PROJECT = {
       ],
       jargon: ['Unwrapping tears', 'InSAR measures phase modulo 2π. When coherence collapses across rivers or steep slopes, the unwrapper can jump by whole wavelengths unless gated out.'],
       team: 'Treats data quality as a first-class physics constraint, not an afterthought.' },
-    { m: 'tropo', stage: 'Tropo PINN', stagetech: '-29.0% vs linear DEM',
+    { m: 'tropo', stage: 'Tropo PINN', stagetech: '−39.3% vs MintPy (Langtang)',
       h: 'Removing mountain weather delays',
       plain: 'Humid air over steep Himalayan valleys bends radar waves just like real ground motion. A physics-informed residual network removes those weather delays far better than straight-line elevation models.',
       tech: 'Adding live MOSDAC INSAT-3DR Sounder L2B (3RSND_L2B_SA1 totH2O) IWV cuts OOD RMS on ALL 3 AOIs: Joshimath 14.5 → 12.61 mm (−30.3% vs raw), Delhi-NCR 30.3 → 26.38 mm (−11.2% vs linear DEM), and Langtang 12.6 → 11.96 mm (−29.7% vs linear DEM).',
@@ -484,11 +484,12 @@ const PROJECT = {
       team: 'Replaces arbitrary z-score guesses with principled multiple-testing control.' }
   ],
   charts: [
-    { t: '1. Tropo-PINN OOD RMS vs Linear DEM Baseline (Joshimath)', k: 'bar', rows: [
-      ['Linear Elevation-Phase', 20.4, '#f87171', '20.4 mm'],
-      ['Raw Uncorrected', 16.9, '#fbbf24', '16.9 mm'],
-      ['SHVAAS Tropo-PINN (−29.0%)', 14.5, '#4ade80', '14.5 mm']
-    ], n: 'Held-out 4×4 bedrock macro-blocks · Langtang: 17.0 → 12.6 mm (−26.1%).' },
+    { t: '1. Real MintPy 1.6.4 vs SHVAAS Tropo-PINN (Langtang)', k: 'bar', rows: [
+      ['Real MintPy poly_order=1', 21.62, '#f87171', '21.62 mm'],
+      ['Real MintPy poly_order=2', 20.81, '#fb923c', '20.81 mm'],
+      ['Raw Uncorrected', 15.29, '#fbbf24', '15.29 mm'],
+      ['SHVAAS Tropo-PINN (−39.3%)', 13.13, '#4ade80', '13.13 mm']
+    ], n: 'MintPy wins on Joshimath (14.53 vs 15.68 mm) & Delhi-NCR (29.93 vs 31.99 mm); PINN wins where MintPy overshoots steep relief.' },
     { t: '2. C++17 Kalman + RTS Speedup (Joshimath)', k: 'bar', rows: [
       ['Python Joseph-Kalman', 7179, '#f87171', '7,179 ms'],
       ['C++17 shvaas_infer (36.9×)', 194.7, '#4ade80', '194.7 ms']
@@ -610,14 +611,14 @@ function drawStage() {
       });
     });
   } else if (m === 'tropo') {
-    drawHud('3 · TROPO-PINN DENOISING', 'Linear DEM: 20.4 mm', 'SHVAAS PINN: 14.5 mm', 'Joshimath: −29.0% OOD RMS', '#4ade80');
+    drawHud('3 · TROPO-PINN vs MINTPY 1.6.4', 'MintPy p1: 21.62 mm', 'SHVAAS PINN: 13.13 mm', 'Langtang: −39.3% (MintPy wins flat)', '#4ade80');
     const mtn = 'M 40 410 L 130 330 L 220 220 L 300 285 L 395 190 L 490 310 L 560 410 Z';
     svg.appendChild(mk('path', { d: mtn, fill: 'rgba(148,163,184,0.16)', stroke: 'rgba(244,242,236,0.35)', 'stroke-width': 1.5 }));
     const haze = mk('rect', { x: 40, y: 175, width: 520, height: 235, rx: 6, fill: 'rgba(248,113,113,0.14)' });
     const ray = mk('line', { x1: 220, y1: 120, x2: 220, y2: 220, stroke: '#7dd3fc', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' });
     const clean = mk('polyline', { points: '60,460 150,458 240,452 330,455 420,450 540,458', fill: 'none', stroke: '#4ade80', 'stroke-width': 3 });
     svg.append(haze, ray, clean);
-    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = 'Langtang: 17.0 → 12.6 mm (−26.1%) · Joshimath: 20.4 → 14.5 mm (−29.0%)';
+    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = 'Langtang: 21.62 → 13.13 mm (−39.3%) · Joshimath: MintPy 14.53 vs PINN 15.68 mm';
     startAnim(t => {
       const f = 0.5 + 0.5 * Math.sin(t * 1.1);
       haze.setAttribute('opacity', (0.15 + 0.7 * (1 - f)).toFixed(2));
