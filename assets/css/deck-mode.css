@@ -66,34 +66,34 @@ footer.cta,
   line-height: 1.2 !important;
   font-size: 0.82rem !important;
 }
-/* 2c: Increase RHS chapter font sizes until convergence (maximum readable size, zero overflow) */
+/* 2c: RHS chapter text — 1.5x line spacing & +2pt font bump */
 .deck-body .step h2,
 .deck-body .step h3 {
-  font-size: clamp(1.54rem, 2.3vw, 1.98rem) !important;
-  line-height: 1.15 !important;
+  font-size: clamp(1.68rem, 2.45vw, 2.14rem) !important;
+  line-height: 1.25 !important;
 }
 .deck-body .step .stage-chip {
-  font-size: 0.84rem !important;
+  font-size: 0.92rem !important;
 }
 .deck-body .step .pl {
-  font-size: 1.12rem !important;
-  line-height: 1.38 !important;
+  font-size: 1.28rem !important;
+  line-height: 1.58 !important;
 }
 .deck-body .step .te {
-  font-size: 0.96rem !important;
-  line-height: 1.36 !important;
+  font-size: 1.12rem !important;
+  line-height: 1.56 !important;
 }
 .deck-body .step .ch-points li {
-  font-size: 0.94rem !important;
-  line-height: 1.34 !important;
+  font-size: 1.10rem !important;
+  line-height: 1.55 !important;
 }
 .deck-body .step .jargon {
-  font-size: 0.92rem !important;
-  line-height: 1.34 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.55 !important;
 }
 .deck-body .step .team {
-  font-size: 0.92rem !important;
-  line-height: 1.32 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.52 !important;
   margin-top: 0.35rem !important;
 }
 .deck-body .step p.pl,
@@ -105,6 +105,35 @@ footer.cta,
   padding: 0.42rem 0.65rem !important;
   margin-top: 0.35rem !important;
 }
+.deck-body .step .ch-points {
+  margin: 0.25rem 0 !important;
+}
+.deck-body .step .ch-points li {
+  margin-bottom: 0.2rem !important;
+}
+/* Tighter rhythm solely on chapters carrying an extra interactive slider widget (e.g., VISTAR ch 3) */
+.deck-body .step:has(.snap-row) h2 {
+  font-size: clamp(1.38rem, 2.0vw, 1.66rem) !important;
+  line-height: 1.15 !important;
+}
+.deck-body .step:has(.snap-row) .pl {
+  font-size: 1.06rem !important;
+  line-height: 1.38 !important;
+}
+.deck-body .step:has(.snap-row) .ch-points li {
+  font-size: 0.94rem !important;
+  line-height: 1.32 !important;
+}
+.deck-body .step:has(.snap-row) .jargon,
+.deck-body .step:has(.snap-row) .team {
+  font-size: 0.92rem !important;
+  line-height: 1.32 !important;
+  padding: 0.3rem 0.55rem !important;
+  margin-top: 0.22rem !important;
+}
+.deck-body .step:has(.snap-row) .snap-row {
+  margin: 0.22rem 0 !important;
+}
 /* Increase LHS pipeline pills & stage animation text proportionately */
 .stage #pipe-strip .pipe-pill,
 .stage #pipe .pipe-pill {
@@ -112,8 +141,13 @@ footer.cta,
   padding: 5px 10px !important;
 }
 
-/* 2a: Unify Technical ref, Figures & Dual-use CTA buttons to exact portfolio gold (#c5a15a) */
+/* 2a: Unify Technical ref, Figures, Explore & Dual-use CTA buttons to exact portfolio gold (#c5a15a) */
+.hero-hooks a,
+.hero-hooks a.prim,
 .sec-btn.prim,
+.sec-btn[href="#gallery-s"],
+.sec-btn[href="#dual-use"],
+.sec-btn[href="#ev-canonical-section"],
 .ev-ref-btn,
 a.sec-btn.prim,
 button.sec-btn.prim {
@@ -122,10 +156,23 @@ button.sec-btn.prim {
   color: #10100f !important;
   font-weight: 700 !important;
 }
+.hero-hooks a:hover,
+.hero-hooks a.prim:hover,
 .sec-btn.prim:hover,
+.sec-btn[href="#gallery-s"]:hover,
+.sec-btn[href="#dual-use"]:hover,
+.sec-btn[href="#ev-canonical-section"]:hover,
 .ev-ref-btn:hover {
   filter: brightness(1.08) !important;
   color: #10100f !important;
+}
+.sec-btn {
+  border-color: rgba(197, 161, 90, 0.55) !important;
+  color: #d8c28f !important;
+}
+.sec-btn:hover {
+  border-color: #c5a15a !important;
+  color: #f4f2ec !important;
 }
 
 /* Symmetric inner framing for EVERY .stage across all 15 project pages (catches all SVG IDs) */

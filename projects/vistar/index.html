@@ -347,8 +347,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 
 </style>
 <script src="basins.js"></script>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223k" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223z" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224a" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224a" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -1188,6 +1188,12 @@ function drawStage() {
     return (S.f == 'all' || S.f == stat(f)) && (S.bin < 0 || Math.min(9, Math.floor(f / 10)) == S.bin);
   };
   B.forEach(b => {
+    if (m == 'cities' || m == 'results') {
+      b.el.style.opacity = 0;
+      b.el.style.stroke = 'none';
+      b.el.setAttribute('tabindex', -1);
+      return;
+    }
     const on = m != 'explore' || vis(b);
     if (m == 'baseline') {
       b.el.style.fill = 'var(--water)';
