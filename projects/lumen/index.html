@@ -197,7 +197,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 </style>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
   <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224l" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224l"></script>
+  <script defer src="../../assets/js/deck-mode.js?v=20261224m"></script>
 </head>
 <body>
 
@@ -453,13 +453,13 @@ const svg = $('#svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btn
 function stopAnim(){ if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;} animUpdate=null; }
 function startAnim(fn){ stopAnim(); animUpdate=fn; animT0=performance.now(); const lp=n=>{if(animUpdate)animUpdate((n-animT0)*0.001); if(!RM)animRaf=requestAnimationFrame(lp);}; fn(0); if(!RM)animRaf=requestAnimationFrame(lp); }
 function buildPipe(){ pipeStrip.innerHTML=''; PROJECT.chapters.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pipe-pill'+(i===cur?' on':''); b.textContent=(i+1)+'. '+c.stage; b.onclick=()=>jumpChapter(i,true); pipeStrip.appendChild(b); }); }
-function drawHud(title,l1,l2,l3,stroke="#7dd3fc"){
+function drawHud(title, l1, l2, l3, stroke="#7dd3fc") {
   const g = mk("g", { id: "stage-hud" });
-  g.appendChild(mk("rect", { x: 24, y: 12, width: 552, height: 100, rx: 10, fill: "rgba(11,11,14,0.94)", stroke: stroke, "stroke-width": 1.4 }));
-  g.appendChild(mk("text", { x: 300, y: 35, "text-anchor": "middle", fill: stroke, "font-family": "var(--mono)", "font-size": 16, "font-weight": 700 })).textContent = title;
-  g.appendChild(mk("text", { x: 300, y: 56, "text-anchor": "middle", fill: "#f4f2ec", "font-family": "var(--mono)", "font-size": 15.5 })).textContent = l1;
-  g.appendChild(mk("text", { x: 300, y: 76, "text-anchor": "middle", fill: "#cfcbc0", "font-family": "var(--mono)", "font-size": 15 })).textContent = l2;
-  g.appendChild(mk("text", { x: 300, y: 96, "text-anchor": "middle", fill: "#cfcbc0", "font-family": "var(--mono)", "font-size": 15 })).textContent = l3;
+  g.appendChild(mk("rect", { x: 24, y: 12, width: 552, height: 136, rx: 10, fill: "rgba(11,11,14,0.94)", stroke: stroke, "stroke-width": 1.4 }));
+  g.appendChild(mk("text", { x: 300, y: 38, "text-anchor": "middle", fill: stroke, "font-family": "var(--mono)", "font-size": 16, "font-weight": 700 })).textContent = title;
+  g.appendChild(mk("text", { x: 300, y: 66, "text-anchor": "middle", fill: "#f4f2ec", "font-family": "var(--mono)", "font-size": 15.5 })).textContent = l1;
+  g.appendChild(mk("text", { x: 300, y: 94, "text-anchor": "middle", fill: "#cfcbc0", "font-family": "var(--mono)", "font-size": 15 })).textContent = l2;
+  g.appendChild(mk("text", { x: 300, y: 122, "text-anchor": "middle", fill: "#cfcbc0", "font-family": "var(--mono)", "font-size": 15 })).textContent = l3;
   svg.appendChild(g);
 }
 

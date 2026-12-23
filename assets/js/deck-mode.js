@@ -68,26 +68,72 @@
       evSec.appendChild(actions);
     }
 
-    // Dynamically lock LHS #stage-hud legend title vertically beside RHS h2 on ANY viewport size
+    // Dynamically lock LHS #stage-hud / .hud-sync legend title beside RHS h2 on ANY viewport size
+    // AND wrap wide bottom SVG caption lines strictly inside the 552px HUD box width at matching font size.
     var stageSvg = document.querySelector('.stage > svg');
     var deckBody = document.querySelector('.deck-body');
     var alignBusy = false;
-    function alignStageHud() {
-      if (alignBusy || !stageSvg || !deckBody) return;
-      if (window.innerWidth <= 900) return;
-      var hud = stageSvg.querySelector('#stage-hud');
+    function wrapBottomSvgCaptions() {
+      if (!stageSvg) return;
+      var texts = stageSvg.querySelectorAll('text');
+      for (var i = 0; i < texts.length; i++) {
+        var el = texts[i];
+        if (el.closest('#stage-hud, .hud-sync')) continue;
+        if (el.dataset.wrapped === '1') continue;
+        var y = parseFloat(el.getAttribute('y') || '0');
+        var anchor = el.getAttribute('text-anchor');
+        if (y < 420 || anchor !== 'middle') continue;
+        var raw = (el.textContent || '').trim();
+        if (!raw) continue;
+        el.setAttribute('font-size', '15');
+        if (raw.length <= 54) { el.dataset.wrapped = '1'; continue; }
+        var words = raw.split(/\s+/);
+        var lines = [];
+        var line = '';
+        for (var w = 0; w < words.length; w++) {
+          var cand = line ? (line + ' ' + words[w]) : words[w];
+          if (cand.length > 54 && line) { lines.push(line); line = words[w]; }
+          else { line = cand; }
+        }
+        if (line) lines.push(line);
+        if (lines.length <= 1) { el.dataset.wrapped = '1'; continue; }
+        var x = el.getAttribute('x') || '300';
+        el.textContent = '';
+        for (var k = 0; k < lines.length; k++) {
+          var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+          ts.setAttribute('x', x);
+          if (k > 0) ts.setAttribute('dy', '21');
+          ts.textContent = lines[k];
+          el.appendChild(ts);
+        }
+        el.dataset.wrapped = '1';
+      }
+    }
+    function alignOneHud(hud, h, scaleY) {
       var hudText = hud ? hud.querySelector('text') : null;
-      var h = deckBody.querySelector('.step.on h2, .step.on h3');
       if (!hud || !hudText || !h) return;
-      var ctm = stageSvg.getScreenCTM();
-      var scaleY = (ctm && ctm.d) ? ctm.d : 1;
       var cur = parseFloat(hud.dataset.hudTy || '0') || 0;
       var dyPx = h.getBoundingClientRect().top - hudText.getBoundingClientRect().top;
       if (Math.abs(dyPx) < 1) return;
       var next = cur + dyPx / scaleY;
-      alignBusy = true;
       hud.dataset.hudTy = next.toFixed(2);
       hud.setAttribute('transform', 'translate(0, ' + next.toFixed(2) + ')');
+    }
+    function alignStageHud() {
+      if (alignBusy || !stageSvg || !deckBody) return;
+      if (window.innerWidth <= 900) return;
+      var h = deckBody.querySelector('.step.on h2, .step.on h3');
+      if (!h) return;
+      var ctm = stageSvg.getScreenCTM();
+      var scaleY = (ctm && ctm.d) ? ctm.d : 1;
+      var huds = stageSvg.querySelectorAll('#stage-hud, .hud-sync');
+      alignBusy = true;
+      for (var i = 0; i < huds.length; i++) {
+        var op = parseFloat(getComputedStyle(huds[i]).opacity || '1');
+        if (op < 0.05) continue;
+        alignOneHud(huds[i], h, scaleY);
+      }
+      wrapBottomSvgCaptions();
       alignBusy = false;
     }
     if (stageSvg && deckBody) {
@@ -95,6 +141,12 @@
         if (!alignBusy) requestAnimationFrame(alignStageHud);
       });
       mo.observe(stageSvg, { childList: true });
+      var staticHuds = stageSvg.querySelectorAll('.hud-sync');
+      for (var s = 0; s < staticHuds.length; s++) {
+        mo.observe(staticHuds[s], { attributes: true, attributeFilter: ['opacity'] });
+      }
+      var vLayer = stageSvg.querySelector('#v-anim-layer');
+      if (vLayer) mo.observe(vLayer, { childList: true });
       mo.observe(deckBody, { attributes: true, subtree: true, attributeFilter: ['class'] });
       window.addEventListener('resize', function () { requestAnimationFrame(alignStageHud); });
       setTimeout(alignStageHud, 60);

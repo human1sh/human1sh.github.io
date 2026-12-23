@@ -349,7 +349,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 <script src="basins.js"></script>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
   <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224l" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224l"></script>
+  <script defer src="../../assets/js/deck-mode.js?v=20261224m"></script>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
@@ -412,27 +412,26 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           <g id="dots"></g>
           <g id="arrow" opacity="0" pointer-events="none"></g>
           <g id="v-anim-layer" pointer-events="none"></g>
-          <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(274,14)">
-            <rect width="312" height="94" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
-            <text x="14" y="24" font-size="11.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">SCENE OVERVIEW &middot; CARTOSAT-3</text>
-            <text x="14" y="46" font-size="12.5" fill="#f4f2ec" font-family="var(--mono)">281 basins &middot; 673.9 ha mapped</text>
-            <text x="14" y="65" font-size="11.5" fill="#b2b0ba" font-family="var(--mono)">18,767 &times; 18,340 px &middot; 1.1 m GSD</text>
-            <text x="14" y="83" font-size="11" fill="#b2b0ba" font-family="var(--mono)">30 Oct 2020 &middot; 74.3% valid swath</text>
+          <g id="scene-hud" class="hud-sync" opacity="0" pointer-events="none">
+            <rect x="24" y="12" width="552" height="136" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(125,211,252,.55)" stroke-width="1.4"/>
+            <text x="300" y="38" text-anchor="middle" font-size="16" fill="#7dd3fc" font-family="var(--mono)" font-weight="700">SCENE OVERVIEW &middot; CARTOSAT-3</text>
+            <text x="300" y="66" text-anchor="middle" font-size="15.5" fill="#f4f2ec" font-family="var(--mono)">281 basins &middot; 673.9 ha mapped</text>
+            <text x="300" y="94" text-anchor="middle" font-size="15" fill="#cfcbc0" font-family="var(--mono)">18,767 &times; 18,340 px &middot; 1.1 m GSD</text>
+            <text x="300" y="122" text-anchor="middle" font-size="15" fill="#cfcbc0" font-family="var(--mono)">30 Oct 2020 &middot; 74.3% valid swath</text>
           </g>
-          <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
-            <rect width="240" height="96" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
-            <text x="14" y="22" font-size="13.5" fill="#f87171" font-family="var(--mono)" font-weight="600">BASELINE FAILURE MODES</text>
-            <text x="14" y="42" font-size="14" fill="#f4f2ec" font-family="var(--mono)">NDWI rule: 0.236 AP &middot; 207 FP</text>
-            <text x="14" y="60" font-size="14" fill="#f4f2ec" font-family="var(--mono)">Raw YOLO:  0.106 AP &middot; 48 FN</text>
-            <line x1="14" y1="70" x2="226" y2="70" stroke="rgba(255,255,255,.12)"/>
-            <text x="14" y="86" font-size="12.5" fill="#b2b0ba" font-family="var(--mono)">&#9675; Illustrative shadow / soil FPs</text>
+          <g id="baseline-hud" class="hud-sync" opacity="0" pointer-events="none">
+            <rect x="24" y="12" width="552" height="136" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.55)" stroke-width="1.4"/>
+            <text x="300" y="38" text-anchor="middle" font-size="16" fill="#f87171" font-family="var(--mono)" font-weight="700">BASELINE FAILURE MODES</text>
+            <text x="300" y="66" text-anchor="middle" font-size="15.5" fill="#f4f2ec" font-family="var(--mono)">NDWI rule: 0.236 AP &middot; 207 FP</text>
+            <text x="300" y="94" text-anchor="middle" font-size="15" fill="#cfcbc0" font-family="var(--mono)">Raw YOLO: 0.106 AP &middot; 48 FN</text>
+            <text x="300" y="122" text-anchor="middle" font-size="15" fill="#cfcbc0" font-family="var(--mono)">&#9675; Illustrative shadow / soil FPs</text>
           </g>
-          <g id="drift-hud" opacity="0" pointer-events="none" transform="translate(348,14)">
-            <rect width="234" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.55)"/>
-            <text x="14" y="22" font-size="13.5" fill="#f87171" font-family="var(--mono)" font-weight="600">RPC DRIFT DETECTED</text>
-            <text x="14" y="42" font-size="14.5" fill="#f4f2ec" font-family="var(--mono)">dx +20 px E (+22.0 m)</text>
-            <text x="14" y="59" font-size="14.5" fill="#f4f2ec" font-family="var(--mono)">dy &minus;48 px N (&minus;52.8 m)</text>
-            <text x="14" y="75" font-size="13" fill="#fca5a5" font-family="var(--mono)">Uniform &plusmn;2 px across 4 quadrants</text>
+          <g id="drift-hud" class="hud-sync" opacity="0" pointer-events="none">
+            <rect x="24" y="12" width="552" height="136" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.55)" stroke-width="1.4"/>
+            <text x="300" y="38" text-anchor="middle" font-size="16" fill="#f87171" font-family="var(--mono)" font-weight="700">RPC DRIFT DETECTED</text>
+            <text x="300" y="66" text-anchor="middle" font-size="15.5" fill="#f4f2ec" font-family="var(--mono)">dx +20 px E (+22.0 m)</text>
+            <text x="300" y="94" text-anchor="middle" font-size="15" fill="#cfcbc0" font-family="var(--mono)">dy &minus;48 px N (&minus;52.8 m)</text>
+            <text x="300" y="122" text-anchor="middle" font-size="15" fill="#fca5a5" font-family="var(--mono)">Uniform &plusmn;2 px across 4 quadrants</text>
           </g>
           <g id="fft" opacity="0" pointer-events="none" transform="translate(396,18)">
             <rect width="186" height="148" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.45)"/>
@@ -1041,16 +1040,16 @@ function syncVistarAnim(m) {
       return { el, cx: p.cx };
     });
     const radar = mk('line', { x1: 20, x2: 20, y1: 115, y2: 565, stroke: '#7dd3fc', 'stroke-width': 2.4, opacity: '0.9' });
-    const hud = mk('g', { transform: 'translate(318,14)' });
-    hud.append(mk('rect', { width: 264, height: 84, rx: 10, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(125,211,252,.5)' }));
-    const ht = (y, txt, fill, sz = 10.5, fw = 400) => {
-      const el = mk('text', { x: 14, y, fill, 'font-family': 'var(--mono)', 'font-size': sz, 'font-weight': fw });
+    const hud = mk('g', { class: 'hud-sync' });
+    hud.append(mk('rect', { x: 24, y: 12, width: 552, height: 136, rx: 10, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(125,211,252,.55)', 'stroke-width': 1.4 }));
+    const ht = (y, txt, fill, sz = 15, fw = 400) => {
+      const el = mk('text', { x: 300, y, 'text-anchor': 'middle', fill, 'font-family': 'var(--mono)', 'font-size': sz, 'font-weight': fw });
       el.textContent = txt; hud.append(el); return el;
     };
-    ht(22, 'EOS-04 SAR + LISS-3 FUSION', '#7dd3fc', 10.5, 600);
-    ht(42, '100% cloud: UNet 0.376 IoU', '#4ade80', 11, 600);
-    ht(59, 'MNDWI 0.000 · SAR-th 0.161', '#f4f2ec', 10.5);
-    ht(75, 'ONNX FP32: 51.1 KB · 5.4 ms', '#b2b0ba', 9.5);
+    ht(38, 'EOS-04 SAR + LISS-3 FUSION', '#7dd3fc', 16, 700);
+    ht(66, '100% cloud: UNet 0.376 IoU', '#4ade80', 15.5, 600);
+    ht(94, 'MNDWI 0.000 · SAR-th 0.161', '#cfcbc0', 15);
+    ht(122, 'ONNX FP32: 51.1 KB · 5.4 ms', '#cfcbc0', 15);
     vAnimLayer.append(cloudGrp, radar, hud);
     runVistarAnim(t => {
       const sx = 30 + ((t * 140) % 540);
@@ -1089,16 +1088,16 @@ function syncVistarAnim(m) {
       vAnimLayer.append(ring, dot, tx);
       return ring;
     });
-    const hud = mk('g', { transform: 'translate(324,14)' });
-    hud.append(mk('rect', { width: 258, height: 84, rx: 10, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(251,191,36,.5)' }));
-    const ht = (y, txt, fill, sz = 10.5, fw = 400) => {
-      const el = mk('text', { x: 14, y, fill, 'font-family': 'var(--mono)', 'font-size': sz, 'font-weight': fw });
+    const hud = mk('g', { class: 'hud-sync' });
+    hud.append(mk('rect', { x: 24, y: 12, width: 552, height: 136, rx: 10, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(251,191,36,.55)', 'stroke-width': 1.4 }));
+    const ht = (y, txt, fill, sz = 15, fw = 400) => {
+      const el = mk('text', { x: 300, y, 'text-anchor': 'middle', fill, 'font-family': 'var(--mono)', 'font-size': sz, 'font-weight': fw });
       el.textContent = txt; hud.append(el); return el;
     };
-    ht(22, 'CARTODEM 30 m · D8 + EAC', '#fbbf24', 10.5, 600);
-    ht(42, '20 ranked check-dam sites', '#f4f2ec', 11);
-    ht(59, '4 relative basin EAC curves', '#f4f2ec', 10.5);
-    ht(75, 'Caveat: ±7.5 m RMSE proxy only', '#fca5a5', 9.5);
+    ht(38, 'CARTODEM 30 m · D8 + EAC', '#fbbf24', 16, 700);
+    ht(66, '20 ranked check-dam sites', '#f4f2ec', 15.5);
+    ht(94, '4 relative basin EAC curves', '#cfcbc0', 15);
+    ht(122, 'Caveat: ±7.5 m RMSE proxy only', '#fca5a5', 15);
     vAnimLayer.append(hud);
     runVistarAnim(t => {
       const off = (-t * 28).toFixed(1);
