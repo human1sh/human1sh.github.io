@@ -141,7 +141,7 @@ footer.cta,
   padding: 5px 10px !important;
 }
 
-/* 2a: Unify Technical ref, Figures, Explore & Dual-use CTA buttons to exact portfolio gold (#c5a15a) */
+/* 2a: Unify all main project CTA buttons to exact Plain English gold (#d4953a) */
 .hero-hooks a,
 .hero-hooks a.prim,
 .sec-btn.prim,
@@ -150,10 +150,15 @@ footer.cta,
 .sec-btn[href="#ev-canonical-section"],
 .ev-ref-btn,
 a.sec-btn.prim,
-button.sec-btn.prim {
-  background: #c5a15a !important;
-  border-color: #c5a15a !important;
-  color: #10100f !important;
+button.sec-btn.prim,
+.tog button.on,
+.pipe-pill.on,
+.deck-nav button#btn-next,
+.topnav a.gh,
+.cta-links a.prim {
+  background: #d4953a !important;
+  border-color: #d4953a !important;
+  color: #0b0b0e !important;
   font-weight: 700 !important;
 }
 .hero-hooks a:hover,
@@ -162,16 +167,21 @@ button.sec-btn.prim {
 .sec-btn[href="#gallery-s"]:hover,
 .sec-btn[href="#dual-use"]:hover,
 .sec-btn[href="#ev-canonical-section"]:hover,
-.ev-ref-btn:hover {
+.ev-ref-btn:hover,
+.tog button.on:hover,
+.pipe-pill.on:hover,
+.deck-nav button#btn-next:hover,
+.topnav a.gh:hover,
+.cta-links a.prim:hover {
   filter: brightness(1.08) !important;
-  color: #10100f !important;
+  color: #0b0b0e !important;
 }
 .sec-btn {
-  border-color: rgba(197, 161, 90, 0.55) !important;
-  color: #d8c28f !important;
+  border-color: rgba(212, 149, 58, 0.55) !important;
+  color: #d4953a !important;
 }
 .sec-btn:hover {
-  border-color: #c5a15a !important;
+  border-color: #d4953a !important;
   color: #f4f2ec !important;
 }
 
