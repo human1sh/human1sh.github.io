@@ -59,7 +59,7 @@ footer.cta,
   column-gap: 1.25rem !important;
 }
 
-/* Full-width single horizontal row of pipeline chapter pills above LHS + RHS */
+/* Full-width single horizontal row of pipeline chapter pills above LHS + RHS — fits within screen width, no scroll */
 .story-pin > .pipe-strip,
 .story-pin > #pipe-strip,
 .story-pin > #pipe {
@@ -68,16 +68,16 @@ footer.cta,
   flex-wrap: nowrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 7px !important;
-  padding: 7px 12px !important;
+  gap: clamp(3px, 0.42vw, 6px) !important;
+  padding: 6px 10px !important;
   margin: 0 !important;
   width: 100% !important;
+  max-width: 100% !important;
   box-sizing: border-box !important;
   background: rgba(11, 11, 14, 0.78) !important;
   border: 1px solid rgba(212, 149, 58, 0.28) !important;
   border-radius: 10px !important;
-  overflow-x: auto !important;
-  scrollbar-width: none !important;
+  overflow: hidden !important;
   position: relative !important;
   z-index: 3 !important;
 }
@@ -86,14 +86,20 @@ footer.cta,
 .story-pin > #pipe-strip .pipe-pill,
 .story-pin > #pipe .pipe-pill {
   white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  font-size: 0.80rem !important;
-  padding: 5px 12px !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: clamp(0.66rem, 0.80vw, 0.78rem) !important;
+  padding: 5px clamp(6px, 0.72vw, 11px) !important;
   border-radius: 999px !important;
 }
 
 .deck-body {
-  padding-top: 0.55rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 0.75rem 0.25rem !important;
   min-height: 0 !important;
   overflow-y: auto !important;
 }
@@ -105,8 +111,8 @@ footer.cta,
 .deck-body .step > small:first-child {
   display: block !important;
   text-align: center !important;
-  margin: 0 auto 0.22rem !important;
-  line-height: 1.18 !important;
+  margin: 0 auto 0.36rem !important;
+  line-height: 1.2 !important;
   font-size: 1.38rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.05em !important;
@@ -114,59 +120,59 @@ footer.cta,
 }
 .deck-body .step .stage-chip {
   display: table !important;
-  margin: 0 auto 0.42rem !important;
+  margin: 0 auto 0.62rem !important;
   text-align: center !important;
-  font-size: 1.16rem !important;
+  font-size: 1.14rem !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
-  padding: 4px 14px !important;
+  padding: 5px 15px !important;
   border-radius: 999px !important;
   border: 1px solid rgba(212, 149, 58, 0.45) !important;
   background: rgba(212, 149, 58, 0.12) !important;
   color: #f4f2ec !important;
 }
-/* Uniform proportional scaling across ALL chapters — NO shrinking on chapter 9 or slider chapters */
+/* Uniform proportional scaling & generous vertical breathing room across ALL chapters */
 .deck-body .step h2,
 .deck-body .step h3 {
-  font-size: clamp(1.36rem, 1.95vw, 1.68rem) !important;
-  line-height: 1.22 !important;
+  font-size: clamp(1.38rem, 1.98vw, 1.70rem) !important;
+  line-height: 1.26 !important;
   text-align: center !important;
-  margin: 0.18rem 0 0.36rem !important;
+  margin: 0.28rem 0 0.58rem !important;
 }
 .deck-body .step .pl {
-  font-size: 1.10rem !important;
-  line-height: 1.48 !important;
+  font-size: 1.12rem !important;
+  line-height: 1.66 !important;
 }
 .deck-body .step .te {
-  font-size: 0.98rem !important;
-  line-height: 1.46 !important;
+  font-size: 1.00rem !important;
+  line-height: 1.64 !important;
 }
 .deck-body .step .ch-points {
-  margin: 0.28rem 0 !important;
+  margin: 0.62rem 0 !important;
 }
 .deck-body .step .ch-points li {
-  font-size: 0.96rem !important;
-  line-height: 1.44 !important;
-  margin-bottom: 0.2rem !important;
+  font-size: 0.98rem !important;
+  line-height: 1.62 !important;
+  margin-bottom: 0.46rem !important;
 }
 .deck-body .step .jargon {
-  font-size: 0.94rem !important;
-  line-height: 1.42 !important;
-  padding: 0.38rem 0.62rem !important;
-  margin-top: 0.28rem !important;
+  font-size: 0.96rem !important;
+  line-height: 1.58 !important;
+  padding: 0.56rem 0.78rem !important;
+  margin-top: 0.58rem !important;
 }
 .deck-body .step .team {
-  font-size: 0.94rem !important;
-  line-height: 1.40 !important;
-  margin-top: 0.28rem !important;
+  font-size: 0.96rem !important;
+  line-height: 1.56 !important;
+  margin-top: 0.56rem !important;
 }
 .deck-body .step p.pl,
 .deck-body .step p.te {
-  margin-top: 0.24rem !important;
-  margin-bottom: 0.24rem !important;
+  margin-top: 0.44rem !important;
+  margin-bottom: 0.44rem !important;
 }
 .deck-body .step .snap-row {
-  margin: 0.26rem 0 !important;
+  margin: 0.52rem 0 !important;
 }
 
 /* 2a: Unify all main project CTA buttons to exact Plain English gold (#d4953a) */
@@ -331,15 +337,16 @@ button.sec-btn.prim,
   gap: 0.48rem 0.7rem !important;
 }
 
-/* Uniform figure cards, titles, body text, stat numbers & notes */
+/* Uniform figure cards, titles, body text, stat numbers & notes — no dead gap between title/SVG/note */
 #gallery-s .gal figure {
   margin: 0 !important;
-  padding: 0.58rem 0.76rem !important;
+  padding: 0.56rem 0.74rem !important;
   height: 100% !important;
   min-height: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
+  justify-content: center !important;
+  gap: 0.34rem !important;
   min-width: 0 !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
@@ -348,18 +355,18 @@ button.sec-btn.prim,
   font-size: 1.12rem !important;
   font-weight: 600 !important;
   line-height: 1.18 !important;
-  margin: 0 0 0.24rem !important;
+  margin: 0 !important;
   flex-shrink: 0 !important;
   white-space: normal !important;
 }
 #gallery-s .gal figure svg {
-  flex: 1 1 0 !important;
+  flex: 1 1 auto !important;
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
   min-height: 0 !important;
-  max-height: none !important;
+  max-height: 100% !important;
   max-width: 100% !important;
-  margin: auto 0 !important;
+  margin: 0 !important;
   display: block !important;
 }
 #gallery-s .gal figure svg text {
