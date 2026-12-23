@@ -109,22 +109,24 @@ footer.cta,
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
-/* Centered, largest chapter marker + stage chip uniformly across ALL chapters (incl. ch 9) */
+/* Centered, single-line chapter marker + stage chip + title with doubled spacing across ALL chapters */
 .deck-body .step > small:first-child {
   display: block !important;
   text-align: center !important;
-  margin: 0 auto 0.36rem !important;
+  white-space: nowrap !important;
+  margin: 0 auto 0.9rem !important;
   line-height: 1.2 !important;
-  font-size: 1.38rem !important;
+  font-size: clamp(1.05rem, 1.55vw, 1.38rem) !important;
   font-weight: 700 !important;
   letter-spacing: 0.05em !important;
   color: #d4953a !important;
 }
 .deck-body .step .stage-chip {
   display: table !important;
-  margin: 0 auto 0.62rem !important;
+  margin: 0 auto 1.15rem !important;
   text-align: center !important;
-  font-size: 1.14rem !important;
+  white-space: nowrap !important;
+  font-size: clamp(0.88rem, 1.2vw, 1.12rem) !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
   padding: 5px 15px !important;
@@ -136,10 +138,13 @@ footer.cta,
 /* Uniform proportional scaling & generous vertical breathing room across ALL chapters */
 .deck-body .step h2,
 .deck-body .step h3 {
-  font-size: clamp(1.38rem, 1.98vw, 1.70rem) !important;
-  line-height: 1.26 !important;
+  font-size: clamp(0.98rem, 1.40vw, 1.32rem) !important;
+  line-height: 1.24 !important;
   text-align: center !important;
-  margin: 0.28rem 0 0.58rem !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  margin: 0.35rem 0 1.15rem !important;
 }
 .deck-body .step .pl {
   font-size: 1.12rem !important;
