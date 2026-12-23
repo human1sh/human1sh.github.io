@@ -164,8 +164,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 
 </style>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224o" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224n"></script>
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224p" />
+  <script defer src="../../assets/js/deck-mode.js?v=20261224p"></script>
 </head>
 <body>
 <div id="bar"></div>
@@ -616,7 +616,7 @@ function drawStage() {
     const trigDot = mk('circle', { r: 7, fill: '#fbbf24' });
     const trigLbl = mk('text', { fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 });
     svg.append(cusumPath, trigDot, trigLbl);
-    svg.appendChild(mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 13.2 })).textContent = `4-axis vector CUSUM S_k on ${a.name} profile · 20-seed RMSE ${a.mc}`;
+    svg.appendChild(mk('text', { x: 300, y: 454, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 13.2 })).textContent = `4-axis vector CUSUM S_k on ${a.name} profile · 20-seed RMSE ${a.mc}`;
     $('#ro-right').textContent = `${a.name} · AUC ${a.auc} · ${a.mc}`;
     startAnim(t => {
       const p = (t * 0.42) % 1;

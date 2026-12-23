@@ -215,8 +215,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224o" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224n"></script>
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224p" />
+  <script defer src="../../assets/js/deck-mode.js?v=20261224p"></script>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
@@ -837,7 +837,7 @@ function drawStage() {
   };
 
   if (m == 'question' || m == 'baseline') {
-    pg.appendChild(mk('text', { x: 48, y: 146, fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent = m == 'question' ? 'BINARY SIR (RED) VS MULTI-WAVE REALITY (GREEN)' : 'ASYMMETRIC SIR FAILURE (MISSES DWARF PEAKS)';
+    pg.appendChild(mk('text', { x: 300, y: 142, 'text-anchor': 'middle', fill: 'var(--water)', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 })).textContent = m == 'question' ? 'BINARY SIR (RED) VS MULTI-WAVE REALITY (GREEN)' : 'ASYMMETRIC SIR FAILURE (MISSES DWARF PEAKS)';
     const sirPts = [];
     for (let i = 0; i <= 60; i++) {
       const tt = i / 60, x = 48 + tt * 504;

@@ -75,18 +75,31 @@
     var alignBusy = false;
     function wrapBottomSvgCaptions() {
       if (!stageSvg) return;
-      var texts = stageSvg.querySelectorAll('text');
-      for (var i = 0; i < texts.length; i++) {
-        var el = texts[i];
+      var texts = [];
+      var all = stageSvg.querySelectorAll('text');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
         if (el.closest('#stage-hud, .hud-sync')) continue;
-        if (el.dataset.wrapped === '1') continue;
         var y = parseFloat(el.getAttribute('y') || '0');
-        var anchor = el.getAttribute('text-anchor');
-        if (y < 420 || anchor !== 'middle') continue;
-        var raw = (el.textContent || '').trim();
+        if (y >= 420 && el.getAttribute('text-anchor') === 'middle') {
+          texts.push({ el: el, y: y });
+        }
+      }
+      // Sort top-to-bottom so wrapped multi-line captions push lower siblings down cleanly
+      texts.sort(function (a, b) { return a.y - b.y; });
+      var pushDown = 0;
+      for (var j = 0; j < texts.length; j++) {
+        var item = texts[j];
+        var tEl = item.el;
+        if (pushDown > 0 && tEl.dataset.pushed !== '1') {
+          tEl.setAttribute('y', String((item.y + pushDown).toFixed(1)));
+          tEl.dataset.pushed = '1';
+        }
+        if (tEl.dataset.wrapped === '1') continue;
+        var raw = (tEl.textContent || '').trim();
         if (!raw) continue;
-        el.setAttribute('font-size', '15');
-        if (raw.length <= 54) { el.dataset.wrapped = '1'; continue; }
+        tEl.setAttribute('font-size', '14.5');
+        if (raw.length <= 54) { tEl.dataset.wrapped = '1'; continue; }
         var words = raw.split(/\s+/);
         var lines = [];
         var line = '';
@@ -96,17 +109,18 @@
           else { line = cand; }
         }
         if (line) lines.push(line);
-        if (lines.length <= 1) { el.dataset.wrapped = '1'; continue; }
-        var x = el.getAttribute('x') || '300';
-        el.textContent = '';
+        if (lines.length <= 1) { tEl.dataset.wrapped = '1'; continue; }
+        var x = tEl.getAttribute('x') || '300';
+        tEl.textContent = '';
         for (var k = 0; k < lines.length; k++) {
           var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
           ts.setAttribute('x', x);
-          if (k > 0) ts.setAttribute('dy', '21');
+          if (k > 0) ts.setAttribute('dy', '20');
           ts.textContent = lines[k];
-          el.appendChild(ts);
+          tEl.appendChild(ts);
         }
-        el.dataset.wrapped = '1';
+        pushDown += (lines.length - 1) * 22;
+        tEl.dataset.wrapped = '1';
       }
     }
     function alignOneHud(hud, h, scaleY) {

@@ -305,8 +305,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 
 </style>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224o" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224n"></script>
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224p" />
+  <script defer src="../../assets/js/deck-mode.js?v=20261224p"></script>
 </head>
 <body>
 
@@ -975,11 +975,11 @@ function drawStage() {
   } else if (m === 'slick') {
     // CH 5: < 5 KB Tasking Packet + Expanding Time-Decayed Drift Ellipse
     drawHud('5 · < 5 KB TASKING PACKET', 'Mean: 995.7 B (5.1× under)', 'Range: 937–1,051 B', 'JSON + CoT XML Export', '#4ade80');
-    svg.appendChild(mk('rect', { x: 48, y: 158, width: 252, height: 270, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#38bdf8', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 174, y: 184, 'text-anchor': 'middle', fill: '#38bdf8', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = 'RH-SIM-001 · 1,051 B';
+    svg.appendChild(mk('rect', { x: 32, y: 158, width: 274, height: 270, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#38bdf8', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: 169, y: 184, 'text-anchor': 'middle', fill: '#38bdf8', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'RH-SIM-001 · 1,051 B';
     const lines = ['"priority": "P1_INTERDICT"', '"p_vessel": 0.81 [0.58,0.97]', '"optical_liss4": "CLOUD_BLOCKED"', '"dt_hours": 3.0', '"ais_status": "DARK_GAP_14H"', '"corridor": "ARABIAN_SEA"', '"cot_xml": "ready"'];
     lines.forEach((ln, i) => {
-      svg.appendChild(mk('text', { x: 64, y: 218 + i * 26, fill: i === 2 ? '#fbbf24' : '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = ln;
+      svg.appendChild(mk('text', { x: 48, y: 218 + i * 26, fill: i === 2 ? '#fbbf24' : '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 11.4 })).textContent = ln;
     });
     const ex = 432, ey = 290;
     svg.appendChild(mk('rect', { x: 320, y: 158, width: 232, height: 270, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#d4953a', 'stroke-width': 1.5 }));
@@ -1113,8 +1113,8 @@ function drawStage() {
     const chipDot = mk('circle', { cx: 112, cy: 236, r: 10, fill: '#fbbf24' });
     const chipLbl = mk('text', { x: 112, y: 312, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.8, 'font-weight': 600 });
     svg.appendChild(chipBox); svg.appendChild(chipDot); svg.appendChild(chipLbl);
-    svg.appendChild(mk('text', { x: 112, y: 342, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 11.8 })).textContent = 'Pol shift: VV/VH → HH/HV';
-    svg.appendChild(mk('text', { x: 112, y: 358, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 11.8 })).textContent = 'Res shift: 10 m → 20 m';
+    svg.appendChild(mk('text', { x: 112, y: 342, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Pol: VV/VH → HH/HV';
+    svg.appendChild(mk('text', { x: 112, y: 358, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Res: 10 m → 20 m';
 
     // Three detector gates
     const gates = [

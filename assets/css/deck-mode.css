@@ -15,6 +15,11 @@ footer.cta,
   scroll-snap-align: none !important;
 }
 
+/* Brighten bespoke project cover backgrounds globally across all 15 projects */
+body::before {
+  filter: brightness(1.38) saturate(1.14) !important;
+}
+
 .sentinels {
   display: none !important;
   height: 0 !important;

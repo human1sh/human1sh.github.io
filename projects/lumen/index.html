@@ -196,8 +196,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 
 </style>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224o" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224n"></script>
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224p" />
+  <script defer src="../../assets/js/deck-mode.js?v=20261224p"></script>
 </head>
 <body>
 
@@ -515,7 +515,7 @@ function drawStage(){
     const l1=mk('line',{x1:160,y1:274,x2:241,y2:274,stroke:'#7dd3fc','stroke-width':2,'stroke-dasharray':'5 4'});
     const l2=mk('line',{x1:359,y1:274,x2:440,y2:274,stroke:'#fbbf24','stroke-width':2,'stroke-dasharray':'5 4'});
     svg.append(l1,l2);
-    svg.appendChild(mk('rect',{x:140,y:375,width:320,height:54,rx:8,fill:'rgba(74,222,128,0.1)',stroke:'#4ade80'}));
+    svg.appendChild(mk('rect',{x:44,y:375,width:512,height:54,rx:8,fill:'rgba(74,222,128,0.1)',stroke:'#4ade80'}));
     svg.appendChild(mk('text',{x:300,y:407,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':15.5,'font-weight':600})).textContent='∑(Pred) − ∑(VIIRS) = 0.34% · Wald 26.86 dB';
     startAnim(t=>{
       const u=(t*0.55)%1;
