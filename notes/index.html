@@ -45,6 +45,17 @@
     .track-back-btn { display: inline-flex; align-items: center; gap: 6px; padding: .42rem .95rem; border-radius: 999px; border: 1px solid rgba(212,149,58,.55); background: rgba(212,149,58,.12); color: #f4f2ec; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .78rem; cursor: pointer; }
     .track-back-btn:hover { background: #d4953a; color: #0b0b0e; font-weight: 700; }
     .track-hero-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); }
+    .notes-carousel-controls { display: none; align-items: center; justify-content: flex-end; gap: .6rem; margin-bottom: .75rem; }
+    .notes-carousel-controls.is-visible { display: flex; }
+    .nc-btn { padding: .36rem .9rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,16,20,.85); color: #f4f2ec; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .78rem; cursor: pointer; }
+    .nc-btn:hover { border-color: #d4953a; background: #d4953a; color: #0b0b0e; font-weight: 700; }
+    .nc-pos { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .76rem; color: #b2b0ba; }
+    .notes-grid.is-carousel { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.1rem; padding-bottom: .65rem; scrollbar-color: rgba(212,149,58,.55) transparent; scrollbar-width: thin; }
+    .notes-grid.is-carousel .note-card { flex: 0 0 calc((100% - 2.2rem) / 3); min-width: 300px; scroll-snap-align: start; }
+    .notes-grid .note-card { padding: 1.05rem 1.15rem !important; }
+    .notes-grid .note-card h3 { font-size: 1.08rem !important; line-height: 1.3 !important; margin: .45rem 0 .45rem !important; }
+    .notes-grid .note-card p { font-size: .92rem !important; line-height: 1.48 !important; margin: 0 0 .65rem !important; }
+    @media (max-width: 960px) { .notes-grid.is-carousel .note-card { flex: 0 0 82%; } }
     @media (max-width: 860px) { .notes-stage-grid, .track-hero-card { grid-template-columns: 1fr; } }
   </style>
   <script defer src="../assets/js/site.js?v=20261221m"></script>
@@ -129,9 +140,8 @@
           <h2>From photons to constrained inference.</h2>
           <canvas id="notes-canvas-a" class="notes-canvas" aria-label="Live animation cycling through PSF profiles, sky noise, and Bayesian priors"></canvas>
           <ol class="notes-steps" id="notes-steps-a">
-            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series1"><strong>PSF &amp; Source Extraction</strong><small>Moffat + Exp &middot; 3&sigma; sky</small></button></li>
-            <li class="notes-step"><button type="button" data-idx="1" data-filter-jump="series1"><strong>2D S&eacute;rsic &amp; IFU Cubes</strong><small>GALFIT &middot; ALMA</small></button></li>
-            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series2"><strong>Bayesian Priors &amp; SciML</strong><small>Posteriors &middot; Equivariance</small></button></li>
+            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series1"><strong>Track 1 &middot; Imaging &amp; Inverse Physics</strong><small>6 Essays &middot; PSF, S&eacute;rsic, SED</small></button></li>
+            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series2"><strong>Track 2 &middot; Scientific ML &amp; Bayes</strong><small>3 Modules &middot; Priors &amp; D4</small></button></li>
           </ol>
         </div>
         <div class="notes-col notes-col--b">
@@ -139,9 +149,8 @@
           <h2>Dynamics, uncertainty &amp; spatial structure.</h2>
           <canvas id="notes-canvas-b" class="notes-canvas" aria-label="Live animation cycling through Kalman tracking, Voronoi meshes, and NURBS curves"></canvas>
           <ol class="notes-steps" id="notes-steps-b">
-            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series3"><strong>It&ocirc; SDEs &amp; Kalman Filter</strong><small>OU drift &middot; OOD splits</small></button></li>
-            <li class="notes-step"><button type="button" data-idx="1" data-filter-jump="series4"><strong>Convex Hull &amp; Voronoi</strong><small>Plane sweep &middot; Delaunay</small></button></li>
-            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series4"><strong>B&eacute;zier &amp; NURBS Splines</strong><small>C&sup2; trajectories</small></button></li>
+            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series3"><strong>Track 3 &middot; Time Series &amp; Kalman</strong><small>2 Modules &middot; SDEs &amp; OOD</small></button></li>
+            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series4"><strong>Track 4 &middot; Geometry &amp; Splines</strong><small>3 Modules &middot; Voronoi &amp; NURBS</small></button></li>
           </ol>
         </div>
       </div>
@@ -156,7 +165,13 @@
         <button class="filter-btn" type="button" data-filter="series4">Computational Geometry &amp; Splines (3)</button>
       </div>
 
-      <div class="notes-grid">
+      <div class="notes-carousel-controls" id="nc-controls" aria-label="Scroll note cards">
+        <span class="nc-pos" id="nc-pos">Scroll sideways →</span>
+        <button type="button" class="nc-btn" id="nc-prev">&larr; Prev</button>
+        <button type="button" class="nc-btn" id="nc-next">Next &rarr;</button>
+      </div>
+
+      <div class="notes-grid" id="notes-grid">
 
         <!-- SERIES I: COMPLETE (6/6) -->
         <article class="note-card" data-cats="series1">
@@ -166,9 +181,7 @@
               <span class="note-meta">UV / Optical Detectors · ~12 min</span>
             </div>
             <h3><a href="photons-sky-source-extraction/">Photons to Catalogs: Sky Background, Detector Noise &amp; Source Extraction</a></h3>
-            <p>
-              Why raw telescope images cannot be thresholded blindly: photon Poisson vs. CCD readout noise across AstroSat UVIT and SDSS bands, iterative 3σ sky clipping, PSF-matched <code>DETECT_MINAREA</code> segmentation, and Gaia/2MASS star exclusion.
-            </p>
+            <p>Poisson vs. readout noise, 3σ sky clipping, and Gaia-cleaned source extraction.</p>
             <div class="tag-row">
               <span class="tag">AstroSat UVIT</span><span class="tag">SDSS</span><span class="tag">SExtractor</span><span class="tag">Noise Budget</span>
             </div>
@@ -185,9 +198,7 @@
               <span class="note-meta">Optics &amp; Fourier Kernels · ~14 min</span>
             </div>
             <h3><a href="psf-modeling-homogenization/">Seeing Through Optics: Point Spread Functions &amp; Cross-Instrument Homogenization</a></h3>
-            <p>
-              Deriving Gaussian vs. Moffat + Exponential UV halo models from Gaia DR3 field stars, diagnosing aperture color bias across instruments, and constructing regularized Fourier convolution kernels for resolution matching.
-            </p>
+            <p>Moffat + exp UV halo models from Gaia DR3 stars and regularized FFT PSF matching.</p>
             <div class="tag-row">
               <span class="tag">Moffat PSF</span><span class="tag">create_UVIT_PSF</span><span class="tag">FFT Kernels</span><span class="tag">Photometry</span>
             </div>
@@ -204,9 +215,7 @@
               <span class="note-meta">Calibration &amp; Dust · ~11 min</span>
             </div>
             <h3><a href="dust-extinction-magnitudes-profiles/">Dust Extinction, AB Magnitudes &amp; Radial Surface Brightness Profiles</a></h3>
-            <p>
-              Connecting photon count rates to AB magnitudes, Fitzpatrick vs. Calzetti attenuation curves (<em>R</em><sub>V</sub>), distance modulus cancellation inside star clusters, and de-projected elliptical annulus surface brightness &amp; SFR profiles.
-            </p>
+            <p>AB magnitudes, Fitzpatrick/Calzetti dust laws, and elliptical surface-brightness profiles.</p>
             <div class="tag-row">
               <span class="tag">AB System</span><span class="tag">Extinction Laws</span><span class="tag">Isophotes</span><span class="tag">SFR Density</span>
             </div>
@@ -223,9 +232,7 @@
               <span class="note-meta">2D Forward Models · ~13 min</span>
             </div>
             <h3><a href="galfit-2d-sersic-decomposition/">Modeling Galaxy Shapes in 2D: Sérsic Profiles &amp; PSF-Convolved Fitting with GALFIT</a></h3>
-            <p>
-              Why 1D radial curves wash out bars and companions: forward 2D analytical fitting across the Sérsic family (<em>n</em> = 0.5 Gaussian, <em>n</em> = 1 Disk, <em>n</em> = 4 Bulge), noise-weighted χ²<sub>ν</sub> maps, and reading residual diagnostics cleanly.
-            </p>
+            <p>PSF-convolved 2D Sérsic fitting, χ²<sub>ν</sub> maps, and reading residual diagnostics.</p>
             <div class="tag-row">
               <span class="tag">GALFIT</span><span class="tag">Sérsic Profile</span><span class="tag">AUTO-GASP</span><span class="tag">Residuals</span>
             </div>
@@ -242,9 +249,7 @@
               <span class="note-meta">Inverse Problems · ~14 min</span>
             </div>
             <h3><a href="sed-vs-full-spectral-fitting/">Broadband SED Fitting vs. Full Spectral Fitting (Starburst99, CIGALE &amp; FIREFLY)</a></h3>
-            <p>
-              Why 7 broadband filters hit the age–metallicity–dust degeneracy, how resolved absorption lines break it, High-Pass Filter dust isolation, and using BIC penalties (χ² + <em>k</em> ln <em>n</em>) to avoid overfitting SSP star-formation histories.
-            </p>
+            <p>Breaking age–metallicity–dust degeneracy with full spectral fitting and BIC.</p>
             <div class="tag-row">
               <span class="tag">SED Fitting</span><span class="tag">FIREFLY</span><span class="tag">SSP Grids</span><span class="tag">Hyperspectral</span>
             </div>
@@ -261,9 +266,7 @@
               <span class="note-meta">3D Datacubes · ~14 min</span>
             </div>
             <h3><a href="integral-field-spectroscopy-interferometry/">The Third Dimension: Integral Field Spectroscopy (MaNGA) &amp; Radio Visibility Cubes (ALMA)</a></h3>
-            <p>
-              Stepping from 2D frames into 3D (<em>x</em>, <em>y</em>, λ) IFU spaxel cubes, adaptive Voronoi SNR tessellation, Fourier (<em>u</em>, <em>v</em>) visibility interferometry with ALMA CO(2–1), strict vs. broad moment-0 masking, and the direct link to orbital SAR.
-            </p>
+            <p>3D IFU spaxel cubes, Voronoi SNR binning, ALMA (<em>u</em>, <em>v</em>) cubes, and links to SAR.</p>
             <div class="tag-row">
               <span class="tag">IFU / MaNGA</span><span class="tag">ALMA CO</span><span class="tag">Fourier (u,v)</span><span class="tag">SAR / HSI</span>
             </div>
@@ -281,9 +284,7 @@
               <span class="note-meta">Survey ML &amp; Calibration · ~13 min</span>
             </div>
             <h3><a href="statistical-traps-star-galaxy-ml/">Why Ordinary Least Squares Fails Astronomical Data &amp; Calibrated Star–Galaxy Separation</a></h3>
-            <p>
-              Heteroscedastic χ² weighting, errors-in-variables, SDSS morphological features beyond the <code>0.145</code> cut, bright-star/faint-galaxy selection bias, hidden QSO classes, and ROC thresholding at fixed FPR.
-            </p>
+            <p>Heteroscedastic χ² weighting, selection bias, and ROC thresholding at fixed FPR.</p>
             <div class="tag-row">
               <span class="tag">LSSTC-DSFP S01/S07</span><span class="tag">WLS / χ²</span><span class="tag">Random Forest</span><span class="tag">ROC / FPR</span>
             </div>
@@ -300,9 +301,7 @@
               <span class="note-meta">Deep Vision &amp; Uncertainty · ~11 min</span>
             </div>
             <h3><a href="deep-vision-equivariance-low-snr-imaging/">Deep Vision, Rotational Symmetry &amp; Uncertainty for Low-SNR Imaging</a></h3>
-            <p>
-              MS-level guide to scientific computer vision: flux-conserving losses for PSF sharpening, 8-fold D4 rotational symmetry with free pixel-level uncertainty maps in PyTorch, and temperature-scaled probability calibration (ECE).
-            </p>
+            <p>Flux-conserving losses, D4 symmetry with uncertainty maps, and ECE calibration.</p>
             <div class="tag-row">
               <span class="tag">Flux-Conserving Loss</span><span class="tag">D4 Symmetry</span><span class="tag">ECE Calibration</span><span class="tag">PyTorch</span>
             </div>
@@ -319,9 +318,7 @@
               <span class="note-meta">Bayesian &amp; Physics-ML · ~12 min</span>
             </div>
             <h3><a href="bayesian-priors-physics-constrained-surrogates/">Bayesian Priors &amp; Physics-Constrained Neural Surrogates</a></h3>
-            <p>
-              MS-level bridge from Bayesian SED posteriors to Scientific ML: why single χ² point estimates hide physical degeneracies, multiplicative prior × residual hybrids, and enforcing physical derivatives with <code>torch.autograd.grad</code>.
-            </p>
+            <p>From Bayesian SED posteriors to hybrid PINNs using <code>autograd.grad</code> penalties.</p>
             <div class="tag-row">
               <span class="tag">Bayesian Posteriors</span><span class="tag">Hybrid PINNs</span><span class="tag">Autograd Penalty</span><span class="tag">OOD Extrapolation</span>
             </div>
@@ -339,9 +336,7 @@
               <span class="note-meta">LSST/ZTF Light Curves &amp; OOD · ~11 min</span>
             </div>
             <h3><a href="non-stationary-time-series-leakage-free-validation/">Non-Stationary Astro Time Series, Leakage-Free Validation &amp; Signal Extraction</a></h3>
-            <p>
-              Why random k-fold splits lie on red-noise LSST/ZTF light curves and market series: purged walk-forward splits, Lomb–Scargle False Alarm Probability to Deflated Sharpe Ratio, and exogenous systematics detrending.
-            </p>
+            <p>Purged walk-forward splits, Lomb–Scargle FAP, and systematics detrending.</p>
             <div class="tag-row">
               <span class="tag">LSST / ZTF</span><span class="tag">Walk-Forward OOD</span><span class="tag">FAP / DSR</span>
             </div>
@@ -358,9 +353,7 @@
               <span class="note-meta">AGN DRW, SDEs &amp; Kalman · ~12 min</span>
             </div>
             <h3><a href="stochastic-processes-statistical-mechanics-to-quant-kalman/">Stochastic Processes: AGN Damped Random Walks, Black–Scholes &amp; Kalman Filtering</a></h3>
-            <p>
-              Unifying SDSS/LSST quasar Damped Random Walk (Ornstein–Uhlenbeck) light curves and Fokker–Planck statistical mechanics with Itô's lemma, Black–Scholes diffusion, and O(N) Joseph-form Kalman state estimation.
-            </p>
+            <p>AGN damped random walks, Ornstein–Uhlenbeck SDEs, and O(N) Joseph Kalman filters.</p>
             <div class="tag-row">
               <span class="tag">AGN DRW / OU</span><span class="tag">Itô / Black–Scholes</span><span class="tag">Kalman O(N)</span><span class="tag">StatMech</span>
             </div>
@@ -378,9 +371,7 @@
               <span class="note-meta">Hulls &amp; Sweep · ~12 min</span>
             </div>
             <h3><a href="convex-hulls-plane-sweep-spatial-indexing/">Convex Hulls, Plane Sweep &amp; Spatial Indexing</a></h3>
-            <p>
-              Orientation predicates, <em>O</em>(<em>n</em> log <em>n</em>) monotone-chain convex hulls, output-sensitive Bentley–Ottmann plane sweep, and AABB / interval-tree culling for geospatial tiles and obstacle avoidance.
-            </p>
+            <p>Monotone-chain convex hulls, Bentley–Ottmann plane sweep, and AABB indexing.</p>
             <div class="tag-row">
               <span class="tag">Convex Hull</span>
               <span class="tag">Plane Sweep</span>
@@ -399,9 +390,7 @@
               <span class="note-meta">Voronoi &amp; Delaunay · ~13 min</span>
             </div>
             <h3><a href="voronoi-delaunay-spatial-tessellation/">Voronoi Diagrams, Delaunay Triangulations &amp; Catalog Binning</a></h3>
-            <p>
-              Empty-circle Voronoi–Delaunay duality, max-min angle meshes for DEM slope stability, maximum-clearance robotics corridors, and adaptive Voronoi SNR binning.
-            </p>
+            <p>Voronoi–Delaunay duality, max-min angle DEM meshes, and SNR binning.</p>
             <div class="tag-row">
               <span class="tag">Voronoi</span>
               <span class="tag">Delaunay</span>
@@ -420,9 +409,7 @@
               <span class="note-meta">Splines &amp; NURBS · ~12 min</span>
             </div>
             <h3><a href="nurbs-splines-trajectory-smoothing/">Bézier Curves, B-Splines &amp; NURBS Trajectory Smoothing</a></h3>
-            <p>
-              Bernstein convex-hull guarantees, Cox–de Boor B-spline recursion, rational NURBS weights, and <em>C</em><sup>2</sup> curvature-bounded smoothing for rover paths and Manim vector graphics.
-            </p>
+            <p>Bernstein hulls, Cox–de Boor recursion, and <em>C</em><sup>2</sup> curvature-bounded paths.</p>
             <div class="tag-row">
               <span class="tag">Bézier</span>
               <span class="tag">B-Splines</span>
@@ -465,27 +452,29 @@
       }
 
       function setActive(list, i) { list.forEach(function (el, k) { el.classList.toggle("is-active", k === i); }); }
-      stepsA.forEach(function (li, i) {
-        li.querySelector("button").addEventListener("mouseenter", function () { modeA = i; lockA = true; setActive(stepsA, i); });
-        li.querySelector("button").addEventListener("click", function () {
-          modeA = i; lockA = true; setActive(stepsA, i);
-          var f = this.getAttribute("data-filter-jump");
+      stepsA.forEach(function (li) {
+        var btn = li.querySelector("button");
+        btn.addEventListener("mouseenter", function () { modeA = Number(btn.getAttribute("data-idx")); lockA = true; setActive(stepsA, stepsA.indexOf(li)); });
+        btn.addEventListener("click", function () {
+          modeA = Number(btn.getAttribute("data-idx")); lockA = true; setActive(stepsA, stepsA.indexOf(li));
+          var f = btn.getAttribute("data-filter-jump");
           var fb = document.querySelector('.filter-btn[data-filter="' + f + '"]');
           if (fb) fb.click();
         });
       });
-      stepsB.forEach(function (li, i) {
-        li.querySelector("button").addEventListener("mouseenter", function () { modeB = i; lockB = true; setActive(stepsB, i); });
-        li.querySelector("button").addEventListener("click", function () {
-          modeB = i; lockB = true; setActive(stepsB, i);
-          var f = this.getAttribute("data-filter-jump");
+      stepsB.forEach(function (li) {
+        var btn = li.querySelector("button");
+        btn.addEventListener("mouseenter", function () { modeB = Number(btn.getAttribute("data-idx")); lockB = true; setActive(stepsB, stepsB.indexOf(li)); });
+        btn.addEventListener("click", function () {
+          modeB = Number(btn.getAttribute("data-idx")); lockB = true; setActive(stepsB, stepsB.indexOf(li));
+          var f = btn.getAttribute("data-filter-jump");
           var fb = document.querySelector('.filter-btn[data-filter="' + f + '"]');
           if (fb) fb.click();
         });
       });
       setInterval(function () {
-        if (!lockA) { modeA = (modeA + 1) % 3; setActive(stepsA, modeA); }
-        if (!lockB) { modeB = (modeB + 1) % 3; setActive(stepsB, modeB); }
+        if (!lockA) { modeA = (modeA === 0 ? 2 : 0); setActive(stepsA, modeA === 0 ? 0 : 1); }
+        if (!lockB) { modeB = (modeB === 0 ? 2 : 0); setActive(stepsB, modeB === 0 ? 0 : 1); }
       }, 4200);
 
       var t0 = performance.now();
@@ -741,6 +730,34 @@
         requestAnimationFrame(render);
       }
       requestAnimationFrame(render);
+    })();
+  </script>
+  <script>
+    (function () {
+      var grid = document.getElementById("notes-grid");
+      var ctrl = document.getElementById("nc-controls");
+      var prev = document.getElementById("nc-prev");
+      var next = document.getElementById("nc-next");
+      var pos = document.getElementById("nc-pos");
+      if (!grid || !ctrl || !prev || !next || !pos) return;
+      function updateCarousel() {
+        var visible = Array.from(grid.querySelectorAll(".note-card")).filter(function (el) {
+          return getComputedStyle(el).display !== "none";
+        }).length;
+        var useCarousel = visible > 3;
+        grid.classList.toggle("is-carousel", useCarousel);
+        ctrl.classList.toggle("is-visible", useCarousel);
+        if (useCarousel) { pos.textContent = visible + " guides · scroll sideways →"; grid.scrollLeft = 0; }
+      }
+      prev.addEventListener("click", function () { grid.scrollBy({ left: -Math.max(320, grid.clientWidth * 0.68), behavior: "smooth" }); });
+      next.addEventListener("click", function () { grid.scrollBy({ left: Math.max(320, grid.clientWidth * 0.68), behavior: "smooth" }); });
+      document.addEventListener("click", function (ev) {
+        if (ev.target.closest && ev.target.closest(".filter-btn, .track-back-btn, [data-filter-jump]")) {
+          setTimeout(updateCarousel, 40);
+        }
+      });
+      window.addEventListener("pageshow", function () { setTimeout(updateCarousel, 40); });
+      updateCarousel();
     })();
   </script>
 </body>

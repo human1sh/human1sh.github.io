@@ -537,9 +537,8 @@
           <h3>From photons to constrained inference.</h3>
           <canvas id="home-notes-a" class="notes-canvas" aria-label="Animated preview of PSF profiles, 2D Sersic isophotes, and Bayesian priors"></canvas>
           <ol class="notes-steps" id="home-notes-steps-a">
-            <li class="notes-step is-active"><a href="notes/?track=series1" data-idx="0"><strong>Astronomical Imaging &amp; Inverse Physics</strong><small>6 Essays &middot; PSF &amp; Photons</small></a></li>
-            <li class="notes-step"><a href="notes/?track=series1" data-idx="1"><strong>2D S&eacute;rsic, GALFIT &amp; IFU Cubes</strong><small>Morphology &amp; ALMA</small></a></li>
-            <li class="notes-step"><a href="notes/?track=series2" data-idx="2"><strong>Scientific ML &amp; Bayesian Surrogates</strong><small>3 Modules &middot; Priors &amp; D4</small></a></li>
+            <li class="notes-step is-active"><a href="notes/?track=series1" data-idx="0"><strong>Track 1 &middot; Imaging &amp; Inverse Physics</strong><small>6 Essays &middot; PSF, S&eacute;rsic, SED</small></a></li>
+            <li class="notes-step"><a href="notes/?track=series2" data-idx="2"><strong>Track 2 &middot; Scientific ML &amp; Bayes</strong><small>3 Modules &middot; Priors &amp; D4</small></a></li>
           </ol>
         </div>
         <div class="notes-col notes-col--b">
@@ -547,9 +546,8 @@
           <h3>Dynamics, uncertainty &amp; spatial structure.</h3>
           <canvas id="home-notes-b" class="notes-canvas" aria-label="Animated preview of Kalman filtering, spatial meshes, and NURBS curves"></canvas>
           <ol class="notes-steps" id="home-notes-steps-b">
-            <li class="notes-step is-active"><a href="notes/?track=series3" data-idx="0"><strong>Time Series, SDEs &amp; Kalman Filtering</strong><small>2 Modules &middot; Walk-Forward OOD</small></a></li>
-            <li class="notes-step"><a href="notes/?track=series4" data-idx="1"><strong>Convex Hull &amp; Voronoi&ndash;Delaunay</strong><small>3 Modules &middot; Spatial</small></a></li>
-            <li class="notes-step"><a href="notes/?track=series4" data-idx="2"><strong>B&eacute;zier &amp; NURBS Splines</strong><small>C&sup2; Trajectories</small></a></li>
+            <li class="notes-step is-active"><a href="notes/?track=series3" data-idx="0"><strong>Track 3 &middot; Time Series &amp; Kalman</strong><small>2 Modules &middot; SDEs &amp; OOD</small></a></li>
+            <li class="notes-step"><a href="notes/?track=series4" data-idx="2"><strong>Track 4 &middot; Geometry &amp; Splines</strong><small>3 Modules &middot; Voronoi &amp; NURBS</small></a></li>
           </ol>
         </div>
       </div>
@@ -653,11 +651,11 @@
         return [w, h];
       }
       function setActive(list, i) { list.forEach(function (el, k) { el.classList.toggle("is-active", k === i); }); }
-      stepsA.forEach(function (li, i) { li.querySelector("a").addEventListener("mouseenter", function () { modeA = i; lockA = true; setActive(stepsA, i); }); });
-      stepsB.forEach(function (li, i) { li.querySelector("a").addEventListener("mouseenter", function () { modeB = i; lockB = true; setActive(stepsB, i); }); });
+      stepsA.forEach(function (li) { var a = li.querySelector("a"); a.addEventListener("mouseenter", function () { modeA = Number(a.getAttribute("data-idx")); lockA = true; setActive(stepsA, stepsA.indexOf(li)); }); });
+      stepsB.forEach(function (li) { var a = li.querySelector("a"); a.addEventListener("mouseenter", function () { modeB = Number(a.getAttribute("data-idx")); lockB = true; setActive(stepsB, stepsB.indexOf(li)); }); });
       setInterval(function () {
-        if (!lockA) { modeA = (modeA + 1) % 3; setActive(stepsA, modeA); }
-        if (!lockB) { modeB = (modeB + 1) % 3; setActive(stepsB, modeB); }
+        if (!lockA) { modeA = (modeA === 0 ? 2 : 0); setActive(stepsA, modeA === 0 ? 0 : 1); }
+        if (!lockB) { modeB = (modeB === 0 ? 2 : 0); setActive(stepsB, modeB === 0 ? 0 : 1); }
       }, 4200);
       var t0 = performance.now();
       function draw(now) {
