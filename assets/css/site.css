@@ -3098,7 +3098,8 @@ body.no-top-bar .intro-text {
   body.no-top-bar #toolkit,
   body.no-top-bar #publications,
   body.no-top-bar #notes,
-  body.no-top-bar #contact {
+  body.no-top-bar #contact,
+  body.no-top-bar #more-about {
     box-sizing: border-box;
     min-height: 100vh;
     display: flex;
@@ -3106,6 +3107,9 @@ body.no-top-bar .intro-text {
     justify-content: flex-start;
     padding-top: 78px;
     padding-bottom: 95px;
+  }
+  body.no-top-bar #more-about {
+    justify-content: center;
   }
 
   /* Projects ("Problems I've Solved"): 78px top padding (~19px clearance below top dock) */
