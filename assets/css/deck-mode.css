@@ -68,7 +68,7 @@ footer.cta,
   flex-wrap: nowrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: clamp(3px, 0.35vw, 6px) !important;
+  gap: clamp(2px, 0.26vw, 4px) !important;
   padding: 6px 8px !important;
   margin: 0 !important;
   width: 100% !important;
@@ -90,9 +90,9 @@ footer.cta,
   min-width: 0 !important;
   overflow: visible !important;
   text-overflow: clip !important;
-  letter-spacing: -0.015em !important;
-  font-size: clamp(0.56rem, 0.64vw, 0.74rem) !important;
-  padding: 5px clamp(4px, 0.42vw, 9px) !important;
+  letter-spacing: -0.02em !important;
+  font-size: clamp(0.55rem, 0.60vw, 0.65rem) !important;
+  padding: 4px clamp(4px, 0.34vw, 6.5px) !important;
   border-radius: 999px !important;
 }
 
