@@ -304,8 +304,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224b" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224b" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224c" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224c" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -347,8 +347,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <main id="story">
   <div class="story-shell">
     <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
       <div class="stage">
-        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+        
         <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive RADAR-HSI maritime ISR visualization"></svg>
         <div id="ro" aria-live="polite">
           <span id="ro-left">ISRO EOS-04 SAR (20 m) + LISS-4 Cue (5.8 m)</span>
@@ -689,10 +690,10 @@ function buildPipe() {
 function drawHud(title, l1, l2, l3, stroke = '#d4953a') {
   const g = mk('g', { id: 'stage-hud' });
   g.appendChild(mk('rect', { x: 342, y: 14, width: 240, height: 84, rx: 8, fill: 'rgba(11,11,14,0.92)', stroke, 'stroke-width': 1.4 }));
-  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = title;
-  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = l1;
-  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l2;
-  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l3;
+  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = title;
+  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = l1;
+  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = l2;
+  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = l3;
   svg.appendChild(g);
 }
 
@@ -737,23 +738,23 @@ function drawStage() {
     shipG.appendChild(mk('polygon', { points: '175,405 186,390 250,390 262,405', fill: '#f4f2ec', opacity: 0.9 }));
     shipG.appendChild(mk('rect', { x: 222, y: 376, width: 18, height: 14, fill: '#b2b0ba' }));
     svg.appendChild(shipG);
-    svg.appendChild(mk('text', { x: 218, y: 432, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Dark Vessel (AIS off)';
-    svg.appendChild(mk('text', { x: 395, y: 432, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Surface Oil Slick';
+    svg.appendChild(mk('text', { x: 218, y: 432, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = 'Dark Vessel (AIS off)';
+    svg.appendChild(mk('text', { x: 395, y: 432, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = 'Surface Oil Slick';
 
     // Satellites
     const satOpt = mk('g', { transform: 'translate(130,145)' });
     satOpt.appendChild(mk('rect', { x: -20, y: -10, width: 40, height: 20, rx: 4, fill: '#1e293b', stroke: '#7dd3fc', 'stroke-width': 1.5 }));
-    satOpt.appendChild(mk('text', { x: 0, y: -17, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'LISS-4 CUE (5.8 m)';
+    satOpt.appendChild(mk('text', { x: 0, y: -17, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'LISS-4 CUE (5.8 m)';
     svg.appendChild(satOpt);
 
     const satSar = mk('g', { transform: 'translate(285,145)' });
     satSar.appendChild(mk('rect', { x: -22, y: -10, width: 44, height: 20, rx: 4, fill: '#1e293b', stroke: '#d4953a', 'stroke-width': 1.6 }));
-    satSar.appendChild(mk('text', { x: 0, y: -17, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'EOS-04 SAR (20 m)';
+    satSar.appendChild(mk('text', { x: 0, y: -17, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'EOS-04 SAR (20 m)';
     svg.appendChild(satSar);
 
     // Optical ray blocked at cloud
     const optRay = mk('line', { x1: 130, y1: 157, x2: 185, y2: 262, stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' });
-    const optBlock = mk('text', { x: 185, y: 248, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const optBlock = mk('text', { x: 185, y: 248, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     optBlock.textContent = '✗ BLOCKED';
     svg.appendChild(optRay); svg.appendChild(optBlock);
 
@@ -768,10 +769,10 @@ function drawStage() {
     [[110, 282, 42], [158, 274, 52], [218, 280, 48], [278, 276, 44], [340, 284, 38], [405, 278, 42]].forEach(([cx, cy, r]) => {
       cloudG.appendChild(mk('circle', { cx, cy, r, fill: 'rgba(148,163,184,0.38)', stroke: 'rgba(203,213,225,0.28)' }));
     });
-    cloudG.appendChild(mk('text', { x: 255, y: 286, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'MONSOON CLOUD DECK';
+    cloudG.appendChild(mk('text', { x: 255, y: 286, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = 'MONSOON CLOUD DECK';
     svg.appendChild(cloudG);
 
-    svg.appendChild(mk('text', { x: 300, y: 478, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'EOS-04 SAR pierces cloud day & night · LISS-4 cues only clear-sky suspects';
+    svg.appendChild(mk('text', { x: 300, y: 478, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = 'EOS-04 SAR pierces cloud day & night · LISS-4 cues only clear-sky suspects';
 
     startAnim(t => {
       const dx = Math.sin(t * 0.7) * 18;
@@ -817,7 +818,7 @@ function drawStage() {
       const g = mk('g');
       g.appendChild(mk('circle', { cx: tg.x, cy: tg.y, r: tg.kind === 'ship' ? 9 : 6, fill: tg.kind === 'ship' ? '#f4f2ec' : '#7dd3fc', opacity: 0.92 }));
       const box = mk('rect', { x: tg.x - 20, y: tg.y - 20, width: 40, height: 40, rx: 5, fill: 'none', stroke: tg.kind === 'ship' ? '#4ade80' : '#f87171', 'stroke-width': 2, opacity: 0 });
-      const tx = mk('text', { x: tg.x, y: tg.y + 34, 'text-anchor': 'middle', fill: tg.kind === 'ship' ? '#4ade80' : '#f87171', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600, opacity: 0 });
+      const tx = mk('text', { x: tg.x, y: tg.y + 34, 'text-anchor': 'middle', fill: tg.kind === 'ship' ? '#4ade80' : '#f87171', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600, opacity: 0 });
       tx.textContent = tg.lbl;
       g.appendChild(box); g.appendChild(tx); svg.appendChild(g);
       return { tg, box, tx };
@@ -828,11 +829,11 @@ function drawStage() {
     win.appendChild(mk('rect', { x: -34, y: -34, width: 68, height: 68, rx: 4, fill: 'rgba(212,149,58,0.10)', stroke: '#d4953a', 'stroke-width': 1.8 }));
     win.appendChild(mk('rect', { x: -16, y: -16, width: 32, height: 32, fill: '#0c1520', stroke: '#7dd3fc', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }));
     win.appendChild(mk('rect', { x: -4, y: -4, width: 8, height: 8, fill: '#fbbf24' }));
-    win.appendChild(mk('text', { x: 0, y: -40, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 9.5 })).textContent = 'CFAR WINDOW (CUT)';
+    win.appendChild(mk('text', { x: 0, y: -40, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 12.5 })).textContent = 'CFAR WINDOW (CUT)';
     svg.appendChild(win);
 
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '3-way blind xView3-SAR (2899cfb18883251bt): 124/124 ships, 0/400 ocean FPs';
-    svg.appendChild(mk('text', { x: 300, y: 496, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'CNN retains 47/51 (92.2%) CFAR proposals · cuts 98.7% false alarms';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = '3-way blind xView3-SAR (2899cfb18883251bt): 124/124 ships, 0/400 ocean FPs';
+    svg.appendChild(mk('text', { x: 300, y: 496, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = 'CNN retains 47/51 (92.2%) CFAR proposals · cuts 98.7% false alarms';
 
     startAnim(t => {
       const cycle = (t * 0.55) % targets.length;
@@ -853,7 +854,7 @@ function drawStage() {
     drawHud('3 · 4-STATE AIS + SPOOF', 'MATCHED · UNMATCHED_SAR', 'AIS_ONLY · AMBIGUOUS', 'Linear interp · dup filter', '#d4953a');
     svg.appendChild(mk('rect', { x: 40, y: 135, width: 520, height: 300, rx: 8, fill: '#0c1520', stroke: 'rgba(125,211,252,0.22)' }));
     // Scenario 1: MATCHED_AIS + azimuth Doppler shift corrected
-    svg.appendChild(mk('text', { x: 58, y: 162, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = '1. MATCHED_AIS (Doppler Δy + Gaussian likelihood)';
+    svg.appendChild(mk('text', { x: 58, y: 162, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.2, 'font-weight': 600 })).textContent = '1. MATCHED_AIS (Doppler Δy + Gaussian likelihood)';
     svg.appendChild(mk('line', { x1: 70, y1: 196, x2: 520, y2: 196, stroke: 'rgba(125,211,252,0.2)', 'stroke-dasharray': '4 4' }));
     const s1Ais = mk('circle', { r: 7, fill: '#7dd3fc' });
     const s1Sar = mk('circle', { r: 7, fill: '#4ade80' });
@@ -861,22 +862,22 @@ function drawStage() {
     svg.appendChild(s1Vec); svg.appendChild(s1Ais); svg.appendChild(s1Sar);
 
     // Scenario 2: UNMATCHED_SAR_NO_AIS (dark vessel candidate)
-    svg.appendChild(mk('text', { x: 58, y: 266, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = '2. UNMATCHED_SAR_NO_AIS (dark vessel candidate)';
+    svg.appendChild(mk('text', { x: 58, y: 266, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13.2, 'font-weight': 600 })).textContent = '2. UNMATCHED_SAR_NO_AIS (dark vessel candidate)';
     const s2Ring = mk('circle', { cy: 298, r: 10, fill: 'none', stroke: '#f87171', 'stroke-width': 2 });
     const s2Hull = mk('rect', { width: 16, height: 10, rx: 2, fill: '#f4f2ec' });
     svg.appendChild(s2Ring); svg.appendChild(s2Hull);
 
     // Scenario 3: AMBIGUOUS_REVIEW & AIS_ONLY_NO_SAR / Spoof gate
-    svg.appendChild(mk('text', { x: 58, y: 356, fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = '3. AMBIGUOUS_REVIEW / SPOOF GATE (stale+dup filtered)';
+    svg.appendChild(mk('text', { x: 58, y: 356, fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 13.2, 'font-weight': 600 })).textContent = '3. AMBIGUOUS_REVIEW / SPOOF GATE (stale+dup filtered)';
     const s3Line = mk('line', { x1: 140, y1: 392, x2: 430, y2: 392, stroke: '#f87171', 'stroke-width': 2, 'stroke-dasharray': '6 4' });
     const s3Ping = mk('polygon', { fill: '#fbbf24' });
     const s3Gate = mk('circle', { cx: 140, cy: 392, r: 22, fill: 'rgba(125,211,252,0.12)', stroke: '#7dd3fc', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' });
-    const s3Tag = mk('text', { x: 430, y: 372, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 });
+    const s3Tag = mk('text', { x: 430, y: 372, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 });
     s3Tag.textContent = '✗ SPOOF CAUGHT';
     svg.appendChild(s3Gate); svg.appendChild(s3Line); svg.appendChild(s3Ping); svg.appendChild(s3Tag);
 
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.8 })).textContent = '4 states: MATCHED_AIS · UNMATCHED_SAR_NO_AIS · AIS_ONLY_NO_SAR · AMBIGUOUS_REVIEW';
-    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.8, 'font-weight': 600 })).textContent = 'GFW v3 (1,416 rows, 1,009 vessels) · Joseph Kalman + SQLite WAL (6.05 ms)';
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.8 })).textContent = '4 states: MATCHED_AIS · UNMATCHED_SAR_NO_AIS · AIS_ONLY_NO_SAR · AMBIGUOUS_REVIEW';
+    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.8, 'font-weight': 600 })).textContent = 'GFW v3 (1,416 rows, 1,009 vessels) · Joseph Kalman + SQLite WAL (6.05 ms)';
 
     startAnim(t => {
       const x1 = 100 + ((t * 75) % 380);
@@ -906,7 +907,7 @@ function drawStage() {
     svg.appendChild(mk('rect', { x: 38, y: 132, width: 524, height: 312, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
     // Left: harbor quay + water tiles (6x5 grid)
     const gx = 56, gy = 166, cw = 52, ch = 44;
-    svg.appendChild(mk('text', { x: gx, y: 154, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'HARBOR 64×64 BLOCKS (VH LAND MASK + p80 TRIM)';
+    svg.appendChild(mk('text', { x: gx, y: 154, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'HARBOR 64×64 BLOCKS (VH LAND MASK + p80 TRIM)';
     const landCells = new Set(['0,0','0,1','1,0','1,1','2,0','0,2','0,3','0,4','1,4']);
     const cellRects = [];
     for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
@@ -914,7 +915,7 @@ function drawStage() {
       const cr = mk('rect', { x: gx + c * cw, y: gy + r * ch, width: cw - 3, height: ch - 3, rx: 4, fill: isLand ? 'rgba(248,113,113,0.42)' : 'rgba(56,189,248,0.08)', stroke: isLand ? 'rgba(248,113,113,0.6)' : 'rgba(125,211,252,0.18)', 'stroke-width': 1 });
       svg.appendChild(cr);
       if (isLand) {
-        svg.appendChild(mk('text', { x: gx + c * cw + 24, y: gy + r * ch + 24, 'text-anchor': 'middle', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 8.2 })).textContent = 'QUAY';
+        svg.appendChild(mk('text', { x: gx + c * cw + 24, y: gy + r * ch + 24, 'text-anchor': 'middle', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 11.2 })).textContent = 'QUAY';
       }
       cellRects.push({ cr, r, c, isLand });
     }
@@ -922,7 +923,7 @@ function drawStage() {
     const hullX = gx + 2 * cw + 24, hullY = gy + 1 * ch + 21;
     const hull = mk('rect', { x: hullX - 15, y: hullY - 5, width: 30, height: 10, rx: 3, fill: '#f4f2ec' });
     const hullRing = mk('rect', { x: hullX - 24, y: hullY - 19, width: 48, height: 38, rx: 5, fill: 'none', stroke: '#4ade80', 'stroke-width': 2.2, opacity: 0 });
-    const hullLbl = mk('text', { x: hullX, y: hullY + 30, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 9.2, 'font-weight': 600, opacity: 0 });
+    const hullLbl = mk('text', { x: hullX, y: hullY + 30, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12.2, 'font-weight': 600, opacity: 0 });
     hullLbl.textContent = '120 m ✓';
     svg.appendChild(hull); svg.appendChild(hullRing); svg.appendChild(hullLbl);
     const sweep = mk('line', { x1: gx, y1: gy - 4, x2: gx, y2: gy + 5 * ch, stroke: '#c5a15a', 'stroke-width': 2.4 });
@@ -931,19 +932,19 @@ function drawStage() {
     // Right panel: live threshold drop meter (tile_mad vs p80 block_local_mad)
     const rx = 386;
     svg.appendChild(mk('rect', { x: rx, y: 166, width: 160, height: 217, rx: 8, fill: 'rgba(15,23,42,0.78)', stroke: 'rgba(197,161,90,0.28)' }));
-    svg.appendChild(mk('text', { x: rx + 80, y: 186, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 9.5, 'font-weight': 600 })).textContent = 'MEDIAN / THR (dB)';
+    svg.appendChild(mk('text', { x: rx + 80, y: 186, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 })).textContent = 'MEDIAN / THR (dB)';
     svg.appendChild(mk('rect', { x: rx + 26, y: 204, width: 108, height: 146, rx: 4, fill: 'rgba(255,255,255,0.04)' }));
     const shipSig = mk('line', { x1: rx + 26, y1: 274, x2: rx + 134, y2: 274, stroke: '#4ade80', 'stroke-width': 2, 'stroke-dasharray': '4 3' });
     svg.appendChild(shipSig);
-    svg.appendChild(mk('text', { x: rx + 80, y: 268, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 8.2 })).textContent = 'SHIP ECHO';
+    svg.appendChild(mk('text', { x: rx + 80, y: 268, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.2 })).textContent = 'SHIP ECHO';
     const thrLine = mk('line', { x1: rx + 20, y1: 222, x2: rx + 140, y2: 222, stroke: '#f87171', 'stroke-width': 2.6 });
-    const thrLbl = mk('text', { x: rx + 80, y: 215, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 8.5, 'font-weight': 600 });
+    const thrLbl = mk('text', { x: rx + 80, y: 215, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 });
     svg.appendChild(thrLine); svg.appendChild(thrLbl);
-    const stateTxt = mk('text', { x: rx + 80, y: 368, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 9.5, 'font-weight': 600 });
+    const stateTxt = mk('text', { x: rx + 80, y: 368, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 });
     svg.appendChild(stateTxt);
 
-    svg.appendChild(mk('text', { x: 300, y: 470, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Step 1: Bright quay inflates tile median → Step 2: VH mask cuts land → Step 3: p80 trim drops thr';
-    svg.appendChild(mk('text', { x: 300, y: 494, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.4, 'font-weight': 600 })).textContent = 'Zero CNN retraining · label-free VH backscatter mask (full bars in Ch 10)';
+    svg.appendChild(mk('text', { x: 300, y: 470, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.6 })).textContent = 'Step 1: Bright quay inflates tile median → Step 2: VH mask cuts land → Step 3: p80 trim drops thr';
+    svg.appendChild(mk('text', { x: 300, y: 494, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.4, 'font-weight': 600 })).textContent = 'Zero CNN retraining · label-free VH backscatter mask (full bars in Ch 10)';
 
     startAnim(t => {
       const p = (t * 0.34) % 1;
@@ -975,21 +976,21 @@ function drawStage() {
     // CH 5: < 5 KB Tasking Packet + Expanding Time-Decayed Drift Ellipse
     drawHud('5 · < 5 KB TASKING PACKET', 'Mean: 995.7 B (5.1× under)', 'Range: 937–1,051 B', 'JSON + CoT XML Export', '#4ade80');
     svg.appendChild(mk('rect', { x: 48, y: 158, width: 252, height: 270, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#38bdf8', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 174, y: 184, 'text-anchor': 'middle', fill: '#38bdf8', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'RH-SIM-001 · 1,051 B';
+    svg.appendChild(mk('text', { x: 174, y: 184, 'text-anchor': 'middle', fill: '#38bdf8', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = 'RH-SIM-001 · 1,051 B';
     const lines = ['"priority": "P1_INTERDICT"', '"p_vessel": 0.81 [0.58,0.97]', '"optical_liss4": "CLOUD_BLOCKED"', '"dt_hours": 3.0', '"ais_status": "DARK_GAP_14H"', '"corridor": "ARABIAN_SEA"', '"cot_xml": "ready"'];
     lines.forEach((ln, i) => {
-      svg.appendChild(mk('text', { x: 64, y: 218 + i * 26, fill: i === 2 ? '#fbbf24' : '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = ln;
+      svg.appendChild(mk('text', { x: 64, y: 218 + i * 26, fill: i === 2 ? '#fbbf24' : '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = ln;
     });
     const ex = 432, ey = 290;
     svg.appendChild(mk('rect', { x: 320, y: 158, width: 232, height: 270, rx: 10, fill: 'rgba(12,21,32,0.9)', stroke: '#d4953a', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: ex, y: 184, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'TIME-DECAYED DRIFT';
+    svg.appendChild(mk('text', { x: ex, y: 184, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = 'TIME-DECAYED DRIFT';
     const eOuter = mk('ellipse', { cx: ex, cy: ey, rx: 75, ry: 42, fill: 'rgba(239,68,68,0.08)', stroke: '#ef4444', 'stroke-width': 1.8, 'stroke-dasharray': '5 4', transform: `rotate(25 ${ex} ${ey})` });
     const eInner = mk('ellipse', { cx: ex, cy: ey, rx: 40, ry: 22, fill: 'rgba(245,158,11,0.12)', stroke: '#fbbf24', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', transform: `rotate(25 ${ex} ${ey})` });
     svg.appendChild(eOuter); svg.appendChild(eInner);
     svg.appendChild(mk('circle', { cx: ex, cy: ey, r: 6, fill: '#ef4444' }));
-    const dtTxt = mk('text', { x: ex, y: 404, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const dtTxt = mk('text', { x: ex, y: 404, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     svg.appendChild(dtTxt);
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.8 })).textContent = 'Narrow-band satcom ready · optical cloud blockage widens CI95 automatically';
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.8 })).textContent = 'Narrow-band satcom ready · optical cloud blockage widens CI95 automatically';
     startAnim(t => {
       const s = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.0));
       eOuter.setAttribute('rx', (28 + 64 * s).toFixed(1));
@@ -1008,11 +1009,11 @@ function drawStage() {
     });
     svg.appendChild(mk('line', { x1: 420, y1: 390, x2: 470, y2: 292, stroke: '#f97316', 'stroke-width': 2.6, 'stroke-dasharray': '5 3' }));
     svg.appendChild(mk('circle', { cx: 420, cy: 390, r: 7, fill: '#ea580c', stroke: '#fff', 'stroke-width': 1.4 }));
-    svg.appendChild(mk('text', { x: 350, y: 406, fill: '#f97316', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'OPV-WEST-1 (86.6 km)';
+    svg.appendChild(mk('text', { x: 350, y: 406, fill: '#f97316', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'OPV-WEST-1 (86.6 km)';
     const plane = mk('circle', { cx: 120, cy: 260, r: 7, fill: '#4ade80' });
     svg.appendChild(plane);
-    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Planning calculation under assumed calibrated priors — NOT a field gain';
-    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Generic unclassified platform envelopes (configs/generic_assets.yaml)';
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 13.6 })).textContent = 'Planning calculation under assumed calibrated priors — NOT a field gain';
+    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.2 })).textContent = 'Generic unclassified platform envelopes (configs/generic_assets.yaml)';
     startAnim(t => {
       const seg = (t * 0.7) % (pts.length - 1);
       const i = Math.floor(seg), f = seg - i;
@@ -1026,8 +1027,8 @@ function drawStage() {
     // CH 7: Side-by-side live Python sliding window vs C++17 O(1) integral-image lookup
     drawHud('7 · C++17 & SQLITE WAL', 'Python: 54,233 ms', 'C++17: 604.5 ms (89.71×)', '350k tracks · 0.52 ms', '#4ade80');
     svg.appendChild(mk('rect', { x: 45, y: 148, width: 245, height: 225, rx: 8, fill: 'rgba(248,113,113,0.06)', stroke: '#f87171', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 167, y: 174, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'PYTHON SLIDING O(R²)';
-    svg.appendChild(mk('text', { x: 167, y: 356, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '54,233 ms / scene';
+    svg.appendChild(mk('text', { x: 167, y: 174, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = 'PYTHON SLIDING O(R²)';
+    svg.appendChild(mk('text', { x: 167, y: 356, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = '54,233 ms / scene';
     const pyCells = [];
     for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
       const cell = mk('rect', { x: 82 + c * 28, y: 192 + r * 24, width: 24, height: 20, rx: 3, fill: 'rgba(255,255,255,0.05)' });
@@ -1035,20 +1036,20 @@ function drawStage() {
     }
 
     svg.appendChild(mk('rect', { x: 310, y: 148, width: 245, height: 225, rx: 8, fill: 'rgba(74,222,128,0.06)', stroke: '#4ade80', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 432, y: 174, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = 'C++17 INTEGRAL IMAGE O(1)';
-    svg.appendChild(mk('text', { x: 432, y: 356, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '604.5 ms (89.71× faster)';
+    svg.appendChild(mk('text', { x: 432, y: 174, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = 'C++17 INTEGRAL IMAGE O(1)';
+    svg.appendChild(mk('text', { x: 432, y: 356, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = '604.5 ms (89.71× faster)';
     svg.appendChild(mk('rect', { x: 365, y: 202, width: 134, height: 118, rx: 4, fill: 'rgba(74,222,128,0.14)', stroke: '#4ade80', 'stroke-width': 1.8 }));
     const corners = [[365, 202, '+A'], [499, 202, '-B'], [365, 320, '-C'], [499, 320, '+D']].map(([cx, cy, lb]) => {
       const dot = mk('circle', { cx, cy, r: 7, fill: '#f5c36a' });
       svg.appendChild(dot);
-      svg.appendChild(mk('text', { x: cx + (cx < 400 ? -20 : 12), y: cy + 4, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = lb;
+      svg.appendChild(mk('text', { x: cx + (cx < 400 ? -20 : 12), y: cy + 4, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = lb;
       return dot;
     });
-    svg.appendChild(mk('text', { x: 432, y: 266, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '4 lookups = Sum';
+    svg.appendChild(mk('text', { x: 432, y: 266, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = '4 lookups = Sum';
 
     svg.appendChild(mk('rect', { x: 45, y: 398, width: 510, height: 84, rx: 8, fill: 'rgba(212,149,58,0.08)', stroke: '#d4953a', 'stroke-width': 1.4 }));
-    svg.appendChild(mk('text', { x: 300, y: 428, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'SQLite WAL: 350k tracks in 2.002 s · 0.52 ms VOI query';
-    svg.appendChild(mk('text', { x: 300, y: 456, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'DualPolVesselCNN ONNX parity 3.7e-9 · 29 pytest PASSED';
+    svg.appendChild(mk('text', { x: 300, y: 428, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent = 'SQLite WAL: 350k tracks in 2.002 s · 0.52 ms VOI query';
+    svg.appendChild(mk('text', { x: 300, y: 456, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = 'DualPolVesselCNN ONNX parity 3.7e-9 · 29 pytest PASSED';
 
     startAnim(t => {
       const scanPos = (t * 4.5) % pyCells.length;
@@ -1086,7 +1087,7 @@ function drawStage() {
     svg.appendChild(mk('circle', { cx: 460, cy: 230, r: 5, fill: '#f87171' }));
     const cueBox = mk('rect', { fill: 'rgba(212,149,58,0.2)', stroke: '#d4953a', 'stroke-width': 2, rx: 4 });
     svg.appendChild(cueBox);
-    const cueLbl = mk('text', { x: 460, y: 325, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const cueLbl = mk('text', { x: 460, y: 325, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     svg.appendChild(cueLbl);
     $('#ro-right').textContent = p.name + ' · CFAR: ' + p.cfar + ' · Cues/Save: ' + p.save;
 
@@ -1107,13 +1108,13 @@ function drawStage() {
     drawHud('9 · EOS-04 CHIP SCANNER', 'S1 VV/VH 10m → EOS-04 20m', 'n=120 human-labelled', 'Gated fine-tune ready', '#38bdf8');
     svg.appendChild(mk('rect', { x: 38, y: 138, width: 524, height: 294, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
     // Left: incoming chip stream
-    svg.appendChild(mk('text', { x: 112, y: 164, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'EOS-04 HH/HV CHIPS';
+    svg.appendChild(mk('text', { x: 112, y: 164, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = 'EOS-04 HH/HV CHIPS';
     const chipBox = mk('rect', { x: 60, y: 184, width: 104, height: 104, rx: 8, fill: '#111c2b', stroke: '#d4953a', 'stroke-width': 2 });
     const chipDot = mk('circle', { cx: 112, cy: 236, r: 10, fill: '#fbbf24' });
-    const chipLbl = mk('text', { x: 112, y: 312, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 9.8, 'font-weight': 600 });
+    const chipLbl = mk('text', { x: 112, y: 312, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.8, 'font-weight': 600 });
     svg.appendChild(chipBox); svg.appendChild(chipDot); svg.appendChild(chipLbl);
-    svg.appendChild(mk('text', { x: 112, y: 342, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 8.8 })).textContent = 'Pol shift: VV/VH → HH/HV';
-    svg.appendChild(mk('text', { x: 112, y: 358, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 8.8 })).textContent = 'Res shift: 10 m → 20 m';
+    svg.appendChild(mk('text', { x: 112, y: 342, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 11.8 })).textContent = 'Pol shift: VV/VH → HH/HV';
+    svg.appendChild(mk('text', { x: 112, y: 358, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 11.8 })).textContent = 'Res shift: 10 m → 20 m';
 
     // Three detector gates
     const gates = [
@@ -1130,14 +1131,14 @@ function drawStage() {
       svg.appendChild(mk('line', { x1: 164, y1: 236, x2: 248, y2: g.y + 22, stroke: 'rgba(197,161,90,0.35)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
       const box = mk('rect', { x: 248, y: g.y, width: 186, height: 46, rx: 6, fill: 'rgba(15,23,42,0.85)', stroke: g.col, 'stroke-width': 1.5 });
       svg.appendChild(box);
-      svg.appendChild(mk('text', { x: 260, y: g.y + 20, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 9.4, 'font-weight': 600 })).textContent = g.lbl;
-      const badge = mk('text', { x: 486, y: g.y + 28, 'text-anchor': 'middle', fill: g.col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 });
+      svg.appendChild(mk('text', { x: 260, y: g.y + 20, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.4, 'font-weight': 600 })).textContent = g.lbl;
+      const badge = mk('text', { x: 486, y: g.y + 28, 'text-anchor': 'middle', fill: g.col, 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 });
       svg.appendChild(badge);
       return badge;
     });
 
-    svg.appendChild(mk('text', { x: 300, y: 464, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.4 })).textContent = 'Each model reacts differently to polarization + brightness shift';
-    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.1 })).textContent = 'Exact AUC & recall bars shown in Ch 11 (Benchmarks)';
+    svg.appendChild(mk('text', { x: 300, y: 464, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 13.4 })).textContent = 'Each model reacts differently to polarization + brightness shift';
+    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.1 })).textContent = 'Exact AUC & recall bars shown in Ch 11 (Benchmarks)';
     $('#ro-right').textContent = 'EOS-04 HH/HV 20 m · n=120 chip transfer scanner';
 
     startAnim(t => {
@@ -1172,15 +1173,15 @@ function drawStage() {
     const rings = nodes.map(n => {
       const box = mk('rect', { x: n.x - 62, y: n.y - 36, width: 124, height: 72, rx: 8, fill: 'rgba(15,23,42,0.9)', stroke: n.col, 'stroke-width': 1.8 });
       svg.appendChild(box);
-      svg.appendChild(mk('text', { x: n.x, y: n.y - 4, 'text-anchor': 'middle', fill: n.col, 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = n.lbl;
-      svg.appendChild(mk('text', { x: n.x, y: n.y + 18, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 8.8 })).textContent = n.sub;
+      svg.appendChild(mk('text', { x: n.x, y: n.y - 4, 'text-anchor': 'middle', fill: n.col, 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = n.lbl;
+      svg.appendChild(mk('text', { x: n.x, y: n.y + 18, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 11.8 })).textContent = n.sub;
       return box;
     });
     const dot = mk('circle', { r: 8, fill: '#4ade80' });
     const fbDot = mk('circle', { r: 6, fill: '#d4953a' });
     svg.append(dot, fbDot);
-    svg.appendChild(mk('text', { x: 300, y: 386, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'PASS → atomic ONNX swap · FAIL → keep Champion safely';
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Continuous feedback loop improves EOS-04 precision without silent regressions';
+    svg.appendChild(mk('text', { x: 300, y: 386, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = 'PASS → atomic ONNX swap · FAIL → keep Champion safely';
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.2 })).textContent = 'Continuous feedback loop improves EOS-04 precision without silent regressions';
     startAnim(t => {
       const p = (t * 0.42) % 1;
       dot.setAttribute('cx', (112 + p * 376).toFixed(1));
@@ -1206,15 +1207,15 @@ function drawStage() {
       { lbl: 'EOS-04 Recall: old_cnn vs proposals_cnn', val: 0.979, base: 0.192, txt: '97.9% vs 19.2%', col: '#fbbf24', y: 426 }
     ];
     const animBars = bars.map(b => {
-      svg.appendChild(mk('text', { x: 48, y: b.y - 7, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = b.lbl;
+      svg.appendChild(mk('text', { x: 48, y: b.y - 7, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = b.lbl;
       svg.appendChild(mk('rect', { x: 48, y: b.y, width: 375, height: 15, rx: 3, fill: 'rgba(255,255,255,0.06)' }));
       svg.appendChild(mk('rect', { x: 48, y: b.y, width: Math.round(b.base * 375), height: 15, rx: 3, fill: 'rgba(216,194,143,0.28)' }));
       const rb = mk('rect', { x: 48, y: b.y + 18, width: 0, height: 12, rx: 3, fill: b.col });
       svg.appendChild(rb);
-      svg.appendChild(mk('text', { x: 434, y: b.y + 13, fill: b.col, 'font-family': 'var(--mono)', 'font-size': 9.8, 'font-weight': 600 })).textContent = b.txt;
+      svg.appendChild(mk('text', { x: 434, y: b.y + 13, fill: b.col, 'font-family': 'var(--mono)', 'font-size': 12.8, 'font-weight': 600 })).textContent = b.txt;
       return { rb, w: Math.round(b.val * 375) };
     });
-    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 9.8 })).textContent = '*60 bright HH peaks + 60 bg (author-labelled) · scroll ↓ for Technical ref & Figures';
+    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 12.8 })).textContent = '*60 bright HH peaks + 60 bg (author-labelled) · scroll ↓ for Technical ref & Figures';
     startAnim(t => {
       const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
       animBars.forEach(x => x.rb.setAttribute('width', String(Math.round(x.w * k))));
@@ -1279,19 +1280,19 @@ function buildGallery() {
       b = `<svg viewBox="0 0 360 ${c.rows.length * 38}" role="img" aria-label="${c.t}">` +
         c.rows.map(([l, v, col, txt], i) => {
           const w = Math.max(8, Math.round(v / mx * 240));
-          return `<text x="0" y="${i * 38 + 13}" font-size="11.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text>` +
+          return `<text x="0" y="${i * 38 + 13}" font-size="14.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text>` +
                  `<rect class="bar" x="0" y="${i * 38 + 18}" width="${w}" height="14" rx="3" fill="${col}"/>` +
-                 `<text x="${w + 8}" y="${i * 38 + 29}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
+                 `<text x="${w + 8}" y="${i * 38 + 29}" font-size="14.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
         }).join('') + `</svg>`;
     } else if (c.k === 'waterfall') {
       b = `<svg viewBox="0 0 420 104" role="img" aria-label="${c.t}">` +
         `<line x1="0" y1="42" x2="420" y2="42" stroke="#fbbf24" stroke-dasharray="4 3" stroke-width="1"/>` +
-        `<text x="416" y="14" text-anchor="end" fill="#fbbf24" font-family="var(--mono)" font-size="10">${c.bl}</text>` +
+        `<text x="416" y="14" text-anchor="end" fill="#fbbf24" font-family="var(--mono)" font-size="13">${c.bl}</text>` +
         c.rows.map(([l, v, col], i) => {
           const x = 14 + i * 80, bh = Math.round(62 * v / 100), y = 84 - bh;
           return `<rect x="${x}" y="${y}" width="48" height="${bh}" rx="3" fill="${col}"/>` +
-                 `<text x="${x + 24}" y="${y - 4}" text-anchor="middle" fill="${col}" font-family="var(--mono)" font-size="10.5" font-weight="600">${v}%</text>` +
-                 `<text x="${x + 24}" y="99" text-anchor="middle" fill="#b2b0ba" font-family="var(--mono)" font-size="10">${l}</text>`;
+                 `<text x="${x + 24}" y="${y - 4}" text-anchor="middle" fill="${col}" font-family="var(--mono)" font-size="13.5" font-weight="600">${v}%</text>` +
+                 `<text x="${x + 24}" y="99" text-anchor="middle" fill="#b2b0ba" font-family="var(--mono)" font-size="13">${l}</text>`;
         }).join('') + `</svg>`;
     } else if (c.k === 'stack') {
       b = `<div class="sk">${c.rows.map(([, v, col]) => `<i style="flex:${v};background:${col}"></i>`).join('')}</div>` +

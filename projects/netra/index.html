@@ -186,8 +186,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
 }
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224b" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224b" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224c" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224c" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -224,8 +224,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
 <main id="story">
   <div class="story-shell">
     <div class="story-pin">
+      <div class="pipe-strip" id="pipe"></div>
       <div class="stage">
-        <div class="pipe-strip" id="pipe"></div>
+        
         <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="NETRA interactive physics visualization"></svg>
         <div id="ro"><span id="ro-left">ISRO CartoDEM 30 m &middot; 4/3-Earth</span><span id="ro-right">Ladakh &amp; Arunachal</span></div>
       </div>
@@ -445,10 +446,10 @@ function startAnim(fn) {
 function drawHud(title, l1, l2, l3, stroke = '#d4953a') {
   const g = mk('g', { id: 'stage-hud' });
   g.appendChild(mk('rect', { x: 342, y: 14, width: 240, height: 84, rx: 8, fill: 'rgba(11,11,14,0.92)', stroke, 'stroke-width': 1.4 }));
-  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = title;
-  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = l1;
-  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l2;
-  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l3;
+  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = title;
+  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = l1;
+  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = l2;
+  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = l3;
   svg.appendChild(g);
 }
 function buildPipe() {
@@ -469,18 +470,18 @@ function drawStage() {
     svg.appendChild(mk('path', { d: ridge, fill: '#151c28', stroke: '#7dd3fc', 'stroke-width': 1.6 }));
     // Shadow wedge behind peak
     svg.appendChild(mk('polygon', { points: '210,230 265,255 480,460 340,385', fill: 'rgba(248,113,113,0.18)', stroke: 'rgba(248,113,113,0.45)', 'stroke-dasharray': '4 3' }));
-    svg.appendChild(mk('text', { x: 355, y: 340, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'BLIND DEAD ZONE';
+    svg.appendChild(mk('text', { x: 355, y: 340, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'BLIND DEAD ZONE';
     // Peak vs flanking sensors
     svg.appendChild(mk('circle', { cx: 210, cy: 224, r: 7, fill: '#f87171' }));
-    svg.appendChild(mk('text', { x: 210, y: 208, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'NAIVE PEAK';
+    svg.appendChild(mk('text', { x: 210, y: 208, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = 'NAIVE PEAK';
     svg.appendChild(mk('circle', { cx: 120, cy: 344, r: 7, fill: '#d4953a' }));
-    svg.appendChild(mk('text', { x: 112, y: 326, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'NETRA FLANK';
+    svg.appendChild(mk('text', { x: 112, y: 326, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = 'NETRA FLANK';
     const peakRay = mk('line', { x1: 210, y1: 224, x2: 520, y2: 335, stroke: '#f87171', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' });
     const flankRay = mk('line', { x1: 120, y1: 344, x2: 430, y2: 408, stroke: '#d4953a', 'stroke-width': 2.2 });
     const target = mk('circle', { cy: 404, r: 6, fill: '#4ade80' });
-    const tgtLbl = mk('text', { y: 426, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 9.5, 'font-weight': 600 });
+    const tgtLbl = mk('text', { y: 426, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 });
     svg.appendChild(peakRay); svg.appendChild(flankRay); svg.appendChild(target); svg.appendChild(tgtLbl);
-    svg.appendChild(mk('text', { x: 300, y: 528, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Crest shoulders shadow slopes below · Flanking sites illuminate the valley';
+    svg.appendChild(mk('text', { x: 300, y: 528, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = 'Crest shoulders shadow slopes below · Flanking sites illuminate the valley';
     startAnim(t => {
       const f = 0.5 + 0.5 * Math.sin(t * 1.15);
       const tx = 345 + f * 115, ty = 386 + f * 24;
@@ -507,9 +508,9 @@ function drawStage() {
     const pulse = mk('circle', { r: 6, fill: '#4ade80' });
     const arc = mk('circle', { cx: 89, cy: 360, r: 10, fill: 'none', stroke: '#d4953a', 'stroke-width': 1.6 });
     svg.appendChild(refr); svg.appendChild(pulse); svg.appendChild(arc);
-    svg.appendChild(mk('text', { x: 350, y: 274, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Straight Geometric LOS';
-    svg.appendChild(mk('text', { x: 360, y: 360, fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'Refracted 4/3-Earth Radar';
-    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Atmospheric refraction extends radar horizon beyond optical line-of-sight';
+    svg.appendChild(mk('text', { x: 350, y: 274, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = 'Straight Geometric LOS';
+    svg.appendChild(mk('text', { x: 360, y: 360, fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = 'Refracted 4/3-Earth Radar';
+    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = 'Atmospheric refraction extends radar horizon beyond optical line-of-sight';
     startAnim(t => {
       const p = (t * 0.55) % 1;
       const x = (1 - p) * (1 - p) * 89 + 2 * (1 - p) * p * 320 + p * p * 535;
@@ -523,18 +524,18 @@ function drawStage() {
     drawHud('3 · RADAR ↔ LWIR FUSION', 'Clear: Both active (52.4%)', 'Monsoon: Radar leads', 'LWIR: 0.40× vis ext.', '#f5c36a');
     svg.appendChild(mk('rect', { x: 42, y: 155, width: 245, height: 270, rx: 8, fill: 'rgba(212,149,58,0.06)', stroke: '#d4953a', 'stroke-width': 1.5 }));
     svg.appendChild(mk('rect', { x: 313, y: 155, width: 245, height: 270, rx: 8, fill: 'rgba(255,179,0,0.06)', stroke: '#f5c36a', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 164, y: 184, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = 'X-BAND RADAR';
-    svg.appendChild(mk('text', { x: 435, y: 184, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 })).textContent = 'LWIR EO-IR (8–12 µm)';
+    svg.appendChild(mk('text', { x: 164, y: 184, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 })).textContent = 'X-BAND RADAR';
+    svg.appendChild(mk('text', { x: 435, y: 184, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 })).textContent = 'LWIR EO-IR (8–12 µm)';
     const rBar = mk('rect', { x: 68, y: 240, height: 28, rx: 5, fill: '#d4953a' });
     const lBar = mk('rect', { x: 339, y: 240, height: 28, rx: 5, fill: '#f5c36a' });
-    const rTxt = mk('text', { x: 164, y: 300, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 });
-    const lTxt = mk('text', { x: 435, y: 300, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 });
-    const wBadge = mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 });
+    const rTxt = mk('text', { x: 164, y: 300, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 });
+    const lTxt = mk('text', { x: 435, y: 300, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 });
+    const wBadge = mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 });
     svg.appendChild(mk('rect', { x: 68, y: 240, width: 192, height: 28, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
     svg.appendChild(mk('rect', { x: 339, y: 240, width: 192, height: 28, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
     svg.appendChild(rBar); svg.appendChild(lBar); svg.appendChild(rTxt); svg.appendChild(lTxt); svg.appendChild(wBadge);
-    svg.appendChild(mk('text', { x: 164, y: 365, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Penetrates fog/cloud · ITU-R P.838';
-    svg.appendChild(mk('text', { x: 435, y: 365, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'High-res passive · Glare masked';
+    svg.appendChild(mk('text', { x: 164, y: 365, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = 'Penetrates fog/cloud · ITU-R P.838';
+    svg.appendChild(mk('text', { x: 435, y: 365, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = 'High-res passive · Glare masked';
     startAnim(t => {
       const fog = 0.5 - 0.5 * Math.cos(t * 0.9);
       const rp = 0.94 - fog * 0.14;
@@ -557,9 +558,9 @@ function drawStage() {
       svg.appendChild(c); svg.appendChild(d);
       return { c, d, i };
     });
-    const statLbl = mk('text', { x: 300, y: 474, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 600 });
+    const statLbl = mk('text', { x: 300, y: 474, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 600 });
     svg.appendChild(statLbl);
-    svg.appendChild(mk('text', { x: 300, y: 498, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Each greedy step selects the site adding maximum uncovered terrain';
+    svg.appendChild(mk('text', { x: 300, y: 498, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = 'Each greedy step selects the site adding maximum uncovered terrain';
     startAnim(t => {
       const f = (t * 0.72) % (pts.length + 1);
       const full = Math.floor(f);
@@ -588,7 +589,7 @@ function drawStage() {
       return sq;
     });
     svg.appendChild(mk('circle', { cx, cy, r: 7, fill: '#f5c36a' }));
-    const lbl = mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const lbl = mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     svg.appendChild(lbl);
     startAnim(t => {
       const active = (t * 2.0) % rings.length;
@@ -604,19 +605,19 @@ function drawStage() {
     // Live ring-sweep comparison: Python per-cell vs C++17 contiguous octant ring DP
     drawHud('6 · C++17 KERNEL SPEED', 'Python: 548.4 ms', 'C++17: 24.03 ms (22.8×)', 'Target: <50 ms ✓', '#4ade80');
     svg.appendChild(mk('rect', { x: 46, y: 152, width: 245, height: 264, rx: 8, fill: 'rgba(248,113,113,0.06)', stroke: '#f87171', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 168, y: 178, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = 'PYTHON 1000² (548.4 ms)';
+    svg.appendChild(mk('text', { x: 168, y: 178, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = 'PYTHON 1000² (548.4 ms)';
     const pyCells = [];
     for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
       const cell = mk('rect', { x: 74 + c * 32, y: 204 + r * 34, width: 26, height: 26, rx: 3, fill: 'rgba(255,255,255,0.08)' });
       svg.appendChild(cell); pyCells.push(cell);
     }
     svg.appendChild(mk('rect', { x: 309, y: 152, width: 245, height: 264, rx: 8, fill: 'rgba(74,222,128,0.06)', stroke: '#4ade80', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 431, y: 178, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = 'C++17 DP (24.03 ms · 22.8×)';
+    svg.appendChild(mk('text', { x: 431, y: 178, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = 'C++17 DP (24.03 ms · 22.8×)';
     const rings = [20, 40, 60, 80].map(r => {
       const sq = mk('rect', { x: 431 - r, y: 286 - r, width: r * 2, height: r * 2, fill: 'none', stroke: '#4ade80', 'stroke-width': 2.2, opacity: 0.18 });
       svg.appendChild(sq); return sq;
     });
-    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = '200×200 planning grid: 0.93 ms (80.3× speedup) · 0.00e+00 coverage diff';
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = '200×200 planning grid: 0.93 ms (80.3× speedup) · 0.00e+00 coverage diff';
     startAnim(t => {
       const step = (t * 5.8) % pyCells.length;
       pyCells.forEach((cell, i) => {
@@ -642,11 +643,11 @@ function drawStage() {
       const ring = mk('circle', { cx: n.x, cy: n.y, r: 8, fill: 'none', stroke: n.c, 'stroke-width': 2 });
       svg.appendChild(ring);
       svg.appendChild(mk('circle', { cx: n.x, cy: n.y, r: 6, fill: n.c }));
-      svg.appendChild(mk('text', { x: n.x, y: n.y - 16, 'text-anchor': 'middle', fill: n.c, 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = n.t;
+      svg.appendChild(mk('text', { x: n.x, y: n.y - 16, 'text-anchor': 'middle', fill: n.c, 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = n.t;
       return ring;
     });
     svg.appendChild(scan);
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = '5-date INSAT-3DR CMK (01–20 Jul 2025, 23:45 UTC) · P90: 35.0% / 39.6%';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = '5-date INSAT-3DR CMK (01–20 Jul 2025, 23:45 UTC) · P90: 35.0% / 39.6%';
     startAnim(t => {
       const sy = 158 + ((t * 95) % 274);
       scan.setAttribute('y1', sy.toFixed(1)); scan.setAttribute('y2', sy.toFixed(1));
@@ -669,7 +670,7 @@ function drawStage() {
     svg.append(peakBlind, flank1);
     svg.appendChild(mk('circle', { cx: isLadakh ? 140 : 155, cy: isLadakh ? 310 : 280, r: 7, fill: '#4ade80' }));
     svg.appendChild(mk('circle', { cx: isLadakh ? 225 : 315, cy: isLadakh ? 224 : 248, r: 7, fill: '#f87171' }));
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = `Green: NETRA flank (${a.netra}) · Red: naive crest (${a.peak}) · drop ${a.drop}`;
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.6 })).textContent = `Green: NETRA flank (${a.netra}) · Red: naive crest (${a.peak}) · drop ${a.drop}`;
     $('#ro-right').textContent = `${a.name} · ${a.netra} (P90)`;
     startAnim(t => flank1.setAttribute('opacity', (0.45 + 0.5 * Math.sin(t * 2.2)).toFixed(2)));
 
@@ -684,8 +685,8 @@ function drawStage() {
     const rLine = mk('polyline', { fill: 'none', stroke: '#d4953a', 'stroke-width': 2.8 });
     const lLine = mk('polyline', { fill: 'none', stroke: '#f5c36a', 'stroke-width': 2.8 });
     svg.appendChild(rLine); svg.appendChild(lLine);
-    svg.appendChild(mk('text', { x: ox + w / 2, y: oy + 26, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Target Range (0 → 30 km)';
-    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'Cyan: X-Band Radar (graceful rain rolloff) · Amber: LWIR EO-IR (fog sensitive)';
+    svg.appendChild(mk('text', { x: ox + w / 2, y: oy + 26, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = 'Target Range (0 → 30 km)';
+    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = 'Cyan: X-Band Radar (graceful rain rolloff) · Amber: LWIR EO-IR (fog sensitive)';
     $('#ro-right').textContent = `Vis ${vis} km · Rain ${rain} mm/h`;
     startAnim(t => {
       const wob = Math.sin(t * 2) * 0.01;
@@ -709,7 +710,7 @@ function drawStage() {
     const s1 = mk('circle', { r: 7, fill: '#4ade80' });
     const s2 = mk('circle', { r: 7, fill: '#d4953a' });
     const link = mk('line', { stroke: 'rgba(245,195,106,0.45)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
-    const tTxt = mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 });
+    const tTxt = mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 });
     svg.append(a1, a2, link, s1, s2, tTxt);
     startAnim(t => {
       const cool = 0.5 - 0.5 * Math.cos(t * 0.65);
@@ -735,14 +736,14 @@ function drawStage() {
     ];
     const animB = items.map(([lb, v, col, tx], i) => {
       const y = 176 + i * 68;
-      svg.appendChild(mk('text', { x: 56, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = lb;
+      svg.appendChild(mk('text', { x: 56, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.2, 'font-weight': 600 })).textContent = lb;
       svg.appendChild(mk('rect', { x: 56, y, width: 410, height: 22, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
       const b = mk('rect', { x: 56, y, width: 0, height: 22, rx: 5, fill: col });
       svg.appendChild(b);
-      svg.appendChild(mk('text', { x: 474, y: y + 15, fill: col, 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = tx;
+      svg.appendChild(mk('text', { x: 474, y: y + 15, fill: col, 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = tx;
       return { b, w: Math.round(v / 100 * 410) };
     });
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = '1000² single-core radar: 24.03 ms C++17 vs 548.4 ms Python · scroll ↓ for Technical ref';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = '1000² single-core radar: 24.03 ms C++17 vs 548.4 ms Python · scroll ↓ for Technical ref';
     startAnim(t => {
       const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
       animB.forEach(x => x.b.setAttribute('width', String(Math.round(x.w * k))));
@@ -789,9 +790,9 @@ function buildGallery() {
       b = `<svg viewBox="0 0 360 ${c.rows.length * 38}" role="img" aria-label="${c.t}">` +
         c.rows.map(([l, v, col, txt], i) => {
           const w = Math.max(8, Math.round(v / mx * 240));
-          return `<text x="0" y="${i * 38 + 13}" font-size="11.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text>` +
+          return `<text x="0" y="${i * 38 + 13}" font-size="14.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text>` +
             `<rect class="bar" x="0" y="${i * 38 + 18}" width="${w}" height="14" rx="3" fill="${col}"/>` +
-            `<text x="${w + 8}" y="${i * 38 + 29}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
+            `<text x="${w + 8}" y="${i * 38 + 29}" font-size="14.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
         }).join('') + `</svg>`;
     } else if (c.k === 'stack') {
       b = `<div class="sk">${c.rows.map(([, v, col]) => `<i style="flex:${v};background:${col}"></i>`).join('')}</div>` +

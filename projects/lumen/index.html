@@ -195,8 +195,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 @media(max-width:860px){.story-pin{grid-template-columns:1fr;grid-template-rows:38vh 1fr;height:calc(100vh - 72px)}.sec-foot{position:static;margin-top:1rem}#gallery-s{padding-bottom:28px}}
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224b" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224b" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224c" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224c" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -230,8 +230,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <main id="story">
   <div class="story-shell">
     <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip"></div>
       <div class="stage">
-        <div class="pipe-strip" id="pipe-strip"></div>
+        
         <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive LUMEN night-time light cascade animation"></svg>
         <div id="ro"><span id="ro-left">VIIRS Black Marble + ISRO LISS-3/LISS-4</span><span id="ro-right">30 pytest passed · 0.151% flux error</span></div>
       </div>
@@ -452,7 +453,7 @@ const svg = $('#svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btn
 function stopAnim(){ if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;} animUpdate=null; }
 function startAnim(fn){ stopAnim(); animUpdate=fn; animT0=performance.now(); const lp=n=>{if(animUpdate)animUpdate((n-animT0)*0.001); if(!RM)animRaf=requestAnimationFrame(lp);}; fn(0); if(!RM)animRaf=requestAnimationFrame(lp); }
 function buildPipe(){ pipeStrip.innerHTML=''; PROJECT.chapters.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pipe-pill'+(i===cur?' on':''); b.textContent=(i+1)+'. '+c.stage; b.onclick=()=>jumpChapter(i,true); pipeStrip.appendChild(b); }); }
-function drawHud(t,l1,l2,l3,st='#7dd3fc'){ const g=mk('g',{id:'stage-hud'}); g.appendChild(mk('rect',{x:342,y:14,width:240,height:84,rx:8,fill:'rgba(11,11,14,0.92)',stroke:st,'stroke-width':1.4})); g.appendChild(mk('text',{x:356,y:34,fill:st,'font-family':'var(--mono)','font-size':11,'font-weight':600})).textContent=t; g.appendChild(mk('text',{x:356,y:53,fill:'#f4f2ec','font-family':'var(--mono)','font-size':10.5})).textContent=l1; g.appendChild(mk('text',{x:356,y:70,fill:'#b2b0ba','font-family':'var(--mono)','font-size':10})).textContent=l2; g.appendChild(mk('text',{x:356,y:86,fill:'#b2b0ba','font-family':'var(--mono)','font-size':10})).textContent=l3; svg.appendChild(g); }
+function drawHud(t,l1,l2,l3,st='#7dd3fc'){ const g=mk('g',{id:'stage-hud'}); g.appendChild(mk('rect',{x:342,y:14,width:240,height:84,rx:8,fill:'rgba(11,11,14,0.92)',stroke:st,'stroke-width':1.4})); g.appendChild(mk('text',{x:356,y:34,fill:st,'font-family':'var(--mono)','font-size':14,'font-weight':600})).textContent=t; g.appendChild(mk('text',{x:356,y:53,fill:'#f4f2ec','font-family':'var(--mono)','font-size':13.5})).textContent=l1; g.appendChild(mk('text',{x:356,y:70,fill:'#b2b0ba','font-family':'var(--mono)','font-size':13})).textContent=l2; g.appendChild(mk('text',{x:356,y:86,fill:'#b2b0ba','font-family':'var(--mono)','font-size':13})).textContent=l3; svg.appendChild(g); }
 
 function drawStage(){
   stopAnim(); svg.innerHTML=''; const m=PROJECT.chapters[cur].m;
@@ -472,7 +473,7 @@ function drawStage(){
       gridG.append(rc); cells.push({rc,onRoad});
     }
     svg.append(gridG);
-    const lbl=mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    const lbl=mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':15,'font-weight':600});
     svg.append(lbl);
     startAnim(t=>{
       const phase=(t*0.35)%3;
@@ -494,11 +495,11 @@ function drawStage(){
     // UNIQUE 2: Forward PSF round-trip conservation check (Sharp -> Gaussian blur -> AvgPool_16 -> Δ=0%)
     drawHud('2 · PSF ROUND-TRIP','222K DualBranchUNet','384m res p50/p90: .18/.88','8-yr CV p90: 0.377','#7dd3fc');
     svg.appendChild(mk('rect',{x:42,y:215,width:118,height:118,rx:8,fill:'rgba(74,222,128,0.12)',stroke:'#4ade80','stroke-width':1.6}));
-    svg.appendChild(mk('text',{x:101,y:202,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':10.5})).textContent='PRED 24 m';
+    svg.appendChild(mk('text',{x:101,y:202,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':13.5})).textContent='PRED 24 m';
     svg.appendChild(mk('rect',{x:241,y:215,width:118,height:118,rx:8,fill:'rgba(125,211,252,0.12)',stroke:'#7dd3fc','stroke-width':1.6}));
-    svg.appendChild(mk('text',{x:300,y:202,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':10.5})).textContent='PSF ⊛ BLUR';
+    svg.appendChild(mk('text',{x:300,y:202,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':13.5})).textContent='PSF ⊛ BLUR';
     svg.appendChild(mk('rect',{x:440,y:215,width:118,height:118,rx:8,fill:'rgba(251,191,36,0.14)',stroke:'#fbbf24','stroke-width':1.6}));
-    svg.appendChild(mk('text',{x:499,y:202,'text-anchor':'middle',fill:'#fbbf24','font-family':'var(--mono)','font-size':10.5})).textContent='VIIRS 460 m';
+    svg.appendChild(mk('text',{x:499,y:202,'text-anchor':'middle',fill:'#fbbf24','font-family':'var(--mono)','font-size':13.5})).textContent='VIIRS 460 m';
     // Moving photon packet along pipeline
     const pk=mk('circle',{cx:101,cy:274,r:10,fill:'#f5c36a'});
     const kern=mk('circle',{cx:300,cy:274,r:22,fill:'none',stroke:'#7dd3fc','stroke-width':2,'stroke-dasharray':'4 3'});
@@ -507,7 +508,7 @@ function drawStage(){
     const l2=mk('line',{x1:359,y1:274,x2:440,y2:274,stroke:'#fbbf24','stroke-width':2,'stroke-dasharray':'5 4'});
     svg.append(l1,l2);
     svg.appendChild(mk('rect',{x:140,y:375,width:320,height:54,rx:8,fill:'rgba(74,222,128,0.1)',stroke:'#4ade80'}));
-    svg.appendChild(mk('text',{x:300,y:407,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12.5,'font-weight':600})).textContent='∑(Pred) − ∑(VIIRS) = 0.34% · Wald 26.86 dB';
+    svg.appendChild(mk('text',{x:300,y:407,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':15.5,'font-weight':600})).textContent='∑(Pred) − ∑(VIIRS) = 0.34% · Wald 26.86 dB';
     startAnim(t=>{
       const u=(t*0.55)%1;
       pk.setAttribute('cx',(101+u*398).toFixed(1));
@@ -524,11 +525,11 @@ function drawStage(){
       {name:'Lit Concrete Road',col:'#d4953a',vals:[0.56,0.62,0.66,0.68]}
     ];
     svg.appendChild(mk('line',{x1:65,y1:420,x2:535,y2:420,stroke:'rgba(255,255,255,0.2)'}));
-    bands.forEach((b,i)=>svg.appendChild(mk('text',{x:100+i*130,y:444,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':11})).textContent=b);
+    bands.forEach((b,i)=>svg.appendChild(mk('text',{x:100+i*130,y:444,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':14})).textContent=b);
     curves.forEach((c,ci)=>{
       const pts=c.vals.map((v,i)=>`${100+i*130},${415-v*215}`).join(' ');
       svg.appendChild(mk('polyline',{points:pts,fill:'none',stroke:c.col,'stroke-width':2.6}));
-      svg.appendChild(mk('text',{x:65,y:165+ci*22,fill:c.col,'font-family':'var(--mono)','font-size':10.8,'font-weight':600})).textContent='— '+c.name;
+      svg.appendChild(mk('text',{x:65,y:165+ci*22,fill:c.col,'font-family':'var(--mono)','font-size':13.8,'font-weight':600})).textContent='— '+c.name;
     });
     const probe=mk('line',{x1:100,x2:100,y1:195,y2:420,stroke:'#f5c36a','stroke-width':2,'stroke-dasharray':'4 3'});
     const dotW=mk('circle',{r:5.5,fill:'#7dd3fc'}), dotV=mk('circle',{r:5.5,fill:'#4ade80'}), dotR=mk('circle',{r:5.5,fill:'#d4953a'});
@@ -549,12 +550,12 @@ function drawStage(){
       const tp=(r*4+c)%5===0?'TEST':(r*4+c)%4===0?'VAL':'TRAIN';
       const col=tp==='TEST'?'#4ade80':tp==='VAL'?'#fbbf24':'#7dd3fc';
       const rc=mk('rect',{x:114+c*94,y:148+r*72,width:84,height:62,rx:6,fill:col,opacity:0.35});
-      const tx=mk('text',{x:156+c*94,y:183+r*72,'text-anchor':'middle',fill:'#0b0b0e','font-family':'var(--mono)','font-size':10,'font-weight':600});
+      const tx=mk('text',{x:156+c*94,y:183+r*72,'text-anchor':'middle',fill:'#0b0b0e','font-family':'var(--mono)','font-size':13,'font-weight':600});
       tx.textContent=tp; svg.append(rc,tx); cells.push(rc);
     }
     const guard=mk('rect',{x:114,y:148,width:84,height:62,rx:6,fill:'none',stroke:'#f4f2ec','stroke-width':2.5});
     svg.append(guard);
-    svg.appendChild(mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':11.5,'font-weight':600})).textContent='pytest-verified: 0 pixels shared across train / val / test';
+    svg.appendChild(mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':14.5,'font-weight':600})).textContent='pytest-verified: 0 pixels shared across train / val / test';
     startAnim(t=>{
       const k=(t*2.8)%cells.length;
       const rk=Math.floor(k/4), ck=Math.floor(k%4);
@@ -575,9 +576,9 @@ function drawStage(){
       svg.append(b); return b;
     });
     svg.appendChild(mk('line',{x1:ox,y1:oy,x2:ox+460,y2:oy,stroke:'rgba(255,255,255,0.2)'}));
-    svg.appendChild(mk('text',{x:ox,y:430,fill:'#fbbf24','font-family':'var(--mono)','font-size':10.5})).textContent='← Dim outer lanes (re-weighted)';
-    svg.appendChild(mk('text',{x:ox+456,y:430,'text-anchor':'end',fill:'#7dd3fc','font-family':'var(--mono)','font-size':10.5})).textContent='Bright city core →';
-    const badge=mk('text',{x:300,y:472,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    svg.appendChild(mk('text',{x:ox,y:430,fill:'#fbbf24','font-family':'var(--mono)','font-size':13.5})).textContent='← Dim outer lanes (re-weighted)';
+    svg.appendChild(mk('text',{x:ox+456,y:430,'text-anchor':'end',fill:'#7dd3fc','font-family':'var(--mono)','font-size':13.5})).textContent='Bright city core →';
+    const badge=mk('text',{x:300,y:472,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':15,'font-weight':600});
     svg.append(badge);
     startAnim(t=>{
       const f=0.5-0.5*Math.cos(t*1.2);
@@ -601,9 +602,9 @@ function drawStage(){
       const c=mk('circle',{cx,cy:291,r:38,fill:'rgba(74,222,128,0.28)',stroke:'#4ade80','stroke-width':1.8});
       svg.append(c); return {c,cx};
     });
-    const status=mk('text',{x:300,y:395,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    const status=mk('text',{x:300,y:395,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':15,'font-weight':600});
     svg.append(status);
-    svg.appendChild(mk('text',{x:300,y:425,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':10.5})).textContent='OSM road centerline overrides NDVI > 0.45 tree overhang';
+    svg.appendChild(mk('text',{x:300,y:425,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':13.5})).textContent='OSM road centerline overrides NDVI > 0.45 tree overhang';
     startAnim(t=>{
       const gW=0.5+0.5*Math.sin(t*1.0);
       canopies.forEach(({c,cx},i)=>c.setAttribute('cx',(cx+Math.sin(t*1.6+i)*7).toFixed(1)));
@@ -626,7 +627,7 @@ function drawStage(){
       const c=mk('circle',{cx:x,cy:y,r:lvl===2?13:lvl===1?9:7,fill:col,stroke:'#0b0b0e','stroke-width':2});
       svg.append(c); return {c,lvl};
     });
-    svg.appendChild(mk('text',{x:300,y:486,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':10.5})).textContent='Red: Critical (912) · Gold: High (5,843) · Cyan: Standard · 869 canopy corridors';
+    svg.appendChild(mk('text',{x:300,y:486,'text-anchor':'middle',fill:'#b2b0ba','font-family':'var(--mono)','font-size':13.5})).textContent='Red: Critical (912) · Gold: High (5,843) · Cyan: Standard · 869 canopy corridors';
     startAnim(t=>{
       pulseDot.forEach((d,i)=>{
         const [a,b]=edges[i], p=(t*0.65+i*0.19)%1;
@@ -649,10 +650,10 @@ function drawStage(){
       const arc=mk('circle',{cx:g.cx,cy:g.cy,r:78,fill:'none',stroke:g.col,'stroke-width':16,'stroke-linecap':'round','stroke-dasharray':`${circ}`,'stroke-dashoffset':`${circ}`,transform:`rotate(-90 ${g.cx} ${g.cy})`});
       svg.append(arc);
       svg.appendChild(mk('text',{x:g.cx,y:g.cy+6,'text-anchor':'middle',fill:g.col,'font-family':'var(--serif)','font-size':28,'font-weight':700})).textContent=g.txt;
-      svg.appendChild(mk('text',{x:g.cx,y:g.cy+106,'text-anchor':'middle',fill:'#f4f2ec','font-family':'var(--mono)','font-size':11.5})).textContent=g.lbl;
+      svg.appendChild(mk('text',{x:g.cx,y:g.cy+106,'text-anchor':'middle',fill:'#f4f2ec','font-family':'var(--mono)','font-size':14.5})).textContent=g.lbl;
       return {arc,circ,pct:g.pct};
     });
-    svg.appendChild(mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':12,'font-weight':600})).textContent=`${c.name} · Flux Error ${c.flux} · Contrast ${c.contrast}`;
+    svg.appendChild(mk('text',{x:300,y:468,'text-anchor':'middle',fill:'#f5c36a','font-family':'var(--mono)','font-size':15,'font-weight':600})).textContent=`${c.name} · Flux Error ${c.flux} · Contrast ${c.contrast}`;
     startAnim(t=>{
       const p=Math.min(1,t*1.4), ease=1-Math.pow(1-p,3);
       arcs.forEach(({arc,circ,pct})=>arc.setAttribute('stroke-dashoffset',(circ*(1-ease*pct/100)).toFixed(1)));
@@ -669,14 +670,14 @@ function drawStage(){
     const boxes=stages.map(s=>{
       const r=mk('rect',{x:s.x,y:212,width:142,height:118,rx:8,fill:'rgba(15,23,42,0.88)',stroke:s.col,'stroke-width':1.8});
       svg.appendChild(r);
-      svg.appendChild(mk('text',{x:s.x+71,y:262,'text-anchor':'middle',fill:s.col,'font-family':'var(--mono)','font-size':11,'font-weight':600})).textContent=s.lbl;
-      svg.appendChild(mk('text',{x:s.x+71,y:286,'text-anchor':'middle',fill:'#cbd5e1','font-family':'var(--mono)','font-size':9.5})).textContent=s.sub;
+      svg.appendChild(mk('text',{x:s.x+71,y:262,'text-anchor':'middle',fill:s.col,'font-family':'var(--mono)','font-size':14,'font-weight':600})).textContent=s.lbl;
+      svg.appendChild(mk('text',{x:s.x+71,y:286,'text-anchor':'middle',fill:'#cbd5e1','font-family':'var(--mono)','font-size':12.5})).textContent=s.sub;
       return r;
     });
     const pkt=mk('rect',{y:262,width:20,height:16,rx:4,fill:'#4ade80'});
     svg.appendChild(pkt);
-    svg.appendChild(mk('text',{x:300,y:376,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':11,'font-weight':600})).textContent='Dynamic INT8 (48.98 ms, 10.63 MAD) excluded on AVX-only CPU';
-    svg.appendChild(mk('text',{x:300,y:406,'text-anchor':'middle',fill:'#94a3b8','font-family':'var(--mono)','font-size':10})).textContent='32.9 tiles/s · 1,242.6 km²/s · exact benchmarks in Ch 11';
+    svg.appendChild(mk('text',{x:300,y:376,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':14,'font-weight':600})).textContent='Dynamic INT8 (48.98 ms, 10.63 MAD) excluded on AVX-only CPU';
+    svg.appendChild(mk('text',{x:300,y:406,'text-anchor':'middle',fill:'#94a3b8','font-family':'var(--mono)','font-size':13})).textContent='32.9 tiles/s · 1,242.6 km²/s · exact benchmarks in Ch 11';
     startAnim(t=>{
       const p=(t*0.75)%1;
       pkt.setAttribute('x',(118+p*342).toFixed(1));
@@ -691,7 +692,7 @@ function drawStage(){
     drawHud('10 · EXACT 5×5 FLUX','Parent 24 m → 25 × 4.8 m','Error: 0.000013%','Dark water locked = 0','#f5c36a');
     svg.appendChild(mk('rect',{x:42,y:152,width:516,height:282,rx:10,fill:'#0b1520',stroke:'rgba(245,195,106,0.3)'}));
     svg.appendChild(mk('rect',{x:74,y:216,width:140,height:140,rx:8,fill:'rgba(245,195,106,0.38)',stroke:'#f5c36a','stroke-width':2.2}));
-    svg.appendChild(mk('text',{x:144,y:292,'text-anchor':'middle',fill:'#fef3c7','font-family':'var(--mono)','font-size':12,'font-weight':700})).textContent='24 m CELL';
+    svg.appendChild(mk('text',{x:144,y:292,'text-anchor':'middle',fill:'#fef3c7','font-family':'var(--mono)','font-size':15,'font-weight':700})).textContent='24 m CELL';
     svg.appendChild(mk('text',{x:268,y:292,'text-anchor':'middle',fill:'#7dd3fc','font-family':'var(--mono)','font-size':20,'font-weight':700})).textContent='⇒';
     const sub=[];
     for(let r=0;r<5;r++) for(let c=0;c<5;c++){
@@ -699,7 +700,7 @@ function drawStage(){
       const rc=mk('rect',{x:316+c*40,y:190+r*40,width:34,height:34,rx:4,fill:lit?'rgba(245,195,106,0.65)':'rgba(15,23,42,0.85)',stroke:lit?'#f5c36a':'rgba(148,163,184,0.22)'});
       svg.appendChild(rc); sub.push({rc,lit});
     }
-    const balTxt=mk('text',{x:300,y:414,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':10.6,'font-weight':600});
+    const balTxt=mk('text',{x:300,y:414,'text-anchor':'middle',fill:'#4ade80','font-family':'var(--mono)','font-size':13.6,'font-weight':600});
     svg.appendChild(balTxt);
     startAnim(t=>{
       const s=0.5+0.5*Math.sin(t*1.2);
@@ -720,14 +721,14 @@ function drawStage(){
     ];
     const animB=items.map(([lb,f,col,tx],i)=>{
       const y=166+i*56;
-      svg.appendChild(mk('text',{x:56,y:y-7,fill:'#f4f2ec','font-family':'var(--mono)','font-size':10.2,'font-weight':600})).textContent=lb;
+      svg.appendChild(mk('text',{x:56,y:y-7,fill:'#f4f2ec','font-family':'var(--mono)','font-size':13.2,'font-weight':600})).textContent=lb;
       svg.appendChild(mk('rect',{x:56,y,width:390,height:18,rx:4,fill:'rgba(255,255,255,0.06)'}));
       const b=mk('rect',{x:56,y,width:0,height:18,rx:4,fill:col});
       svg.appendChild(b);
-      svg.appendChild(mk('text',{x:456,y:y+13,fill:col,'font-family':'var(--mono)','font-size':9.8,'font-weight':600})).textContent=tx;
+      svg.appendChild(mk('text',{x:456,y:y+13,fill:col,'font-family':'var(--mono)','font-size':12.8,'font-weight':600})).textContent=tx;
       return {b,w:Math.round(f*390)};
     });
-    svg.appendChild(mk('text',{x:300,y:472,'text-anchor':'middle',fill:'#d8c28f','font-family':'var(--mono)','font-size':10})).textContent='scroll ↓ for Technical ref & Figures';
+    svg.appendChild(mk('text',{x:300,y:472,'text-anchor':'middle',fill:'#d8c28f','font-family':'var(--mono)','font-size':13})).textContent='scroll ↓ for Technical ref & Figures';
     startAnim(t=>{
       const k=Math.min(1,0.35+0.65*(0.5+0.5*Math.sin(t*1.1-Math.PI/2)));
       animB.forEach(x=>x.b.setAttribute('width',String(Math.round(x.w*k))));
@@ -751,7 +752,7 @@ $$('.sentinel').forEach(el=>io.observe(el));
 
 $('#gal').innerHTML=PROJECT.charts.map(c=>{
   let b='';
-  if(c.k==='bar'){ const mx=Math.max(...c.rows.map(r=>r[1])); b=`<svg viewBox="0 0 360 ${c.rows.length*38}">`+c.rows.map(([l,v,col,tx],i)=>{ const w=Math.max(8,Math.round(v/mx*240)); return `<text x="0" y="${i*38+13}" font-size="11.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text><rect class="bar" x="0" y="${i*38+18}" width="${w}" height="14" rx="3" fill="${col}"/><text x="${w+8}" y="${i*38+29}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${tx}</text>`; }).join('')+`</svg>`; }
+  if(c.k==='bar'){ const mx=Math.max(...c.rows.map(r=>r[1])); b=`<svg viewBox="0 0 360 ${c.rows.length*38}">`+c.rows.map(([l,v,col,tx],i)=>{ const w=Math.max(8,Math.round(v/mx*240)); return `<text x="0" y="${i*38+13}" font-size="14.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text><rect class="bar" x="0" y="${i*38+18}" width="${w}" height="14" rx="3" fill="${col}"/><text x="${w+8}" y="${i*38+29}" font-size="14.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${tx}</text>`; }).join('')+`</svg>`; }
   else if(c.k==='stack'){ b=`<div class="sk">`+c.rows.map(([,v,col])=>`<i style="flex:${v};background:${col}"></i>`).join('')+`</div><div class="lg">`+c.rows.map(([l,v,col])=>`<span><i style="background:${col}"></i>${l}: ${v}</span>`).join('')+`</div>`; }
   else b=`<div class="big">${c.val}</div><p style="margin:.2rem 0 0;color:var(--ink);font-size:.9rem">${c.sub}</p>`;
   return `<figure><figcaption>${c.t}</figcaption>${b}<p class="n">${c.n}</p></figure>`;

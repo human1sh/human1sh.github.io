@@ -270,8 +270,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224b" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224b" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224c" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224c" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -313,8 +313,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 <main id="story">
   <div class="story-shell">
     <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
       <div class="stage">
-        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+        
         <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive SHVAAS NISAR InSAR animation"></svg>
         <div id="ro" aria-live="polite">
           <span id="ro-left">NASA–ISRO NISAR L-band GUNW · 3 live AOIs</span>
@@ -625,10 +626,10 @@ function buildPipe() {
 function drawHud(title, l1, l2, l3, stroke = '#7dd3fc') {
   const g = mk('g', { id: 'stage-hud' });
   g.appendChild(mk('rect', { x: 342, y: 14, width: 240, height: 84, rx: 8, fill: 'rgba(11,11,14,0.92)', stroke, 'stroke-width': 1.4 }));
-  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = title;
-  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = l1;
-  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l2;
-  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = l3;
+  g.appendChild(mk('text', { x: 356, y: 34, fill: stroke, 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = title;
+  g.appendChild(mk('text', { x: 356, y: 53, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = l1;
+  g.appendChild(mk('text', { x: 356, y: 70, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = l2;
+  g.appendChild(mk('text', { x: 356, y: 86, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = l3;
   svg.appendChild(g);
 }
 
@@ -640,14 +641,14 @@ function drawStage() {
   if (m === 'ingest') {
     drawHud('1 · HTTP RANGE STREAM', 'Full swath: 55+ GB (skipped)', 'AOI crop: 30×30 km (<25 MB)', '3 live NISAR L-band AOIs', '#7dd3fc');
     svg.appendChild(mk('rect', { x: 55, y: 175, width: 490, height: 225, rx: 10, fill: 'rgba(148,163,184,0.08)', stroke: 'rgba(148,163,184,0.35)', 'stroke-dasharray': '6 4' }));
-    svg.appendChild(mk('text', { x: 75, y: 202, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'FULL NISAR GUNW SWATH (~55+ GB — NEVER DOWNLOADED)';
+    svg.appendChild(mk('text', { x: 75, y: 202, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = 'FULL NISAR GUNW SWATH (~55+ GB — NEVER DOWNLOADED)';
     const box = mk('rect', { x: 245, y: 250, width: 112, height: 112, rx: 6, fill: 'rgba(125,211,252,0.18)', stroke: '#7dd3fc', 'stroke-width': 2.2 });
     const ping = mk('rect', { x: 245, y: 250, width: 112, height: 112, rx: 6, fill: 'none', stroke: '#4ade80', 'stroke-width': 2 });
     const pkt = mk('rect', { x: 292, y: 135, width: 18, height: 10, rx: 3, fill: '#d4953a' });
     svg.append(box, ping, pkt);
-    svg.appendChild(mk('text', { x: 301, y: 304, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '30×30 km';
-    svg.appendChild(mk('text', { x: 301, y: 322, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = '<25 MB total';
-    svg.appendChild(mk('text', { x: 300, y: 455, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 11.5 })).textContent = 'HTTP Range → LRU Block Cache → CartoDEM 30 m';
+    svg.appendChild(mk('text', { x: 301, y: 304, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 })).textContent = '30×30 km';
+    svg.appendChild(mk('text', { x: 301, y: 322, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = '<25 MB total';
+    svg.appendChild(mk('text', { x: 300, y: 455, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 14.5 })).textContent = 'HTTP Range → LRU Block Cache → CartoDEM 30 m';
     startAnim(t => {
       const p = (t * 0.9) % 1;
       pkt.setAttribute('y', (140 + p * 140).toFixed(1));
@@ -660,7 +661,7 @@ function drawStage() {
     // Live interferogram phase-tear detector & epoch gate
     drawHud('2 · UNWRAPPING QA GATE', 'Threshold: σ_φ > 8.0 rad', 'Delhi-NCR: 2/8 dropped', 'Dominant SNAPHU CC kept', '#fbbf24');
     svg.appendChild(mk('rect', { x: 48, y: 142, width: 280, height: 268, rx: 8, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
-    svg.appendChild(mk('text', { x: 188, y: 164, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'INCOMING INTERFEROGRAM';
+    svg.appendChild(mk('text', { x: 188, y: 164, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = 'INCOMING INTERFEROGRAM';
     const fringes = [];
     for (let i = 0; i < 6; i++) {
       const f = mk('path', { fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.2, opacity: 0.65 });
@@ -669,13 +670,13 @@ function drawStage() {
     const tearCrack = mk('path', { d: 'M 145 182 L 168 232 L 152 288 L 194 345 L 176 388', fill: 'none', stroke: '#f87171', 'stroke-width': 3.5, 'stroke-dasharray': '7 4', opacity: 0 });
     svg.appendChild(tearCrack);
     const gateBox = mk('rect', { x: 356, y: 175, width: 196, height: 205, rx: 8, fill: 'rgba(15,23,42,0.85)', stroke: '#4ade80', 'stroke-width': 2 });
-    const gateTitle = mk('text', { x: 454, y: 205, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const gateTitle = mk('text', { x: 454, y: 205, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     const gateSig = mk('text', { x: 454, y: 260, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 22, 'font-weight': 700 });
-    const gateAct = mk('text', { x: 454, y: 312, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 });
-    const gateSub = mk('text', { x: 454, y: 344, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 9.6 });
+    const gateAct = mk('text', { x: 454, y: 312, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 });
+    const gateSub = mk('text', { x: 454, y: 344, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 12.6 });
     svg.append(gateBox, gateTitle, gateSig, gateAct, gateSub);
-    svg.appendChild(mk('text', { x: 300, y: 446, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Each epoch checked for phase variance + dominant SNAPHU connected component';
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Bad epochs (2026-01-28, 2026-09-13) dropped before Kalman update';
+    svg.appendChild(mk('text', { x: 300, y: 446, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.6 })).textContent = 'Each epoch checked for phase variance + dominant SNAPHU connected component';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 13.2 })).textContent = 'Bad epochs (2026-01-28, 2026-09-13) dropped before Kalman update';
     const seq = [
       { ep: '2025-11-17', s: 2.4, bad: false }, { ep: '2026-01-28', s: 11.8, bad: true },
       { ep: '2026-04-12', s: 3.1, bad: false }, { ep: '2026-09-13', s: 9.6, bad: true },
@@ -709,18 +710,18 @@ function drawStage() {
     drawHud('3 · TROPO-PINN DECOMPOSITION', 'Raw = Motion + Atmo(h)', 'Steep → PINN (−39.3%)', 'Flat → MintPy fallback', '#4ade80');
     svg.appendChild(mk('rect', { x: 42, y: 138, width: 516, height: 300, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.25)' }));
     svg.appendChild(mk('path', { d: 'M 60 390 L 140 340 L 220 265 L 295 210 L 365 275 L 445 345 L 540 390 Z', fill: 'rgba(148,163,184,0.16)', stroke: 'rgba(203,213,225,0.35)', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 295, y: 378, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 9.4 })).textContent = 'ELEVATION h(x,y) · CartoDEM 30 m';
+    svg.appendChild(mk('text', { x: 295, y: 378, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 12.4 })).textContent = 'ELEVATION h(x,y) · CartoDEM 30 m';
     const rawLine = mk('path', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' });
     const atmoLine = mk('path', { fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.2 });
     const cleanLine = mk('path', { fill: 'none', stroke: '#4ade80', 'stroke-width': 3 });
     svg.append(rawLine, atmoLine, cleanLine);
     [['Raw LOS (atmo + motion)', '#f87171', 64], ['PINN Tropo(h) removed', '#fbbf24', 240], ['True Ground Motion', '#4ade80', 416]].forEach(([lb, c, x]) => {
       svg.appendChild(mk('rect', { x, y: 152, width: 10, height: 10, rx: 2, fill: c }));
-      svg.appendChild(mk('text', { x: x + 15, y: 161, fill: c, 'font-family': 'var(--mono)', 'font-size': 9.2, 'font-weight': 600 })).textContent = lb;
+      svg.appendChild(mk('text', { x: x + 15, y: 161, fill: c, 'font-family': 'var(--mono)', 'font-size': 12.2, 'font-weight': 600 })).textContent = lb;
     });
-    const routeTxt = mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.8, 'font-weight': 600 });
+    const routeTxt = mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.8, 'font-weight': 600 });
     svg.appendChild(routeTxt);
-    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'regime_validation_card.json selects winning method per terrain (bars in Ch 10)';
+    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = 'regime_validation_card.json selects winning method per terrain (bars in Ch 10)';
     startAnim(t => {
       const k = 0.5 + 0.5 * Math.sin(t * 1.0);
       let dR = '', dA = '', dC = '';
@@ -748,10 +749,10 @@ function drawStage() {
       const col = isCore ? '#f87171' : isVal ? '#fbbf24' : '#7dd3fc';
       const rect = mk('rect', { x: 118 + c * 92, y: 145 + r * 78, width: 82, height: 68, rx: 6, fill: col, opacity: 0.35 });
       svg.append(rect);
-      svg.appendChild(mk('text', { x: 159 + c * 92, y: 184 + r * 78, 'text-anchor': 'middle', fill: '#0b0b0e', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = isCore ? 'CORE' : isVal ? 'VAL' : 'TRAIN';
+      svg.appendChild(mk('text', { x: 159 + c * 92, y: 184 + r * 78, 'text-anchor': 'middle', fill: '#0b0b0e', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 })).textContent = isCore ? 'CORE' : isVal ? 'VAL' : 'TRAIN';
       cells.push(rect);
     }
-    svg.appendChild(mk('text', { x: 300, y: 484, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'Cyan: stable bedrock train · Gold: OOD val · Red: excluded deforming core';
+    svg.appendChild(mk('text', { x: 300, y: 484, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = 'Cyan: stable bedrock train · Gold: OOD val · Red: excluded deforming core';
     startAnim(t => {
       const k = (t * 4.2) % cells.length;
       cells.forEach((r, i) => {
@@ -771,7 +772,7 @@ function drawStage() {
     raw.forEach((v, i) => svg.appendChild(mk('circle', { cx: ox + i * (w / 7), cy: oy - 120 + v, r: 5, fill: '#f87171' })));
     const curL = mk('line', { x1: ox, x2: ox, y1: 165, y2: oy, stroke: '#d4953a', 'stroke-width': 2, 'stroke-dasharray': '4 3' });
     svg.append(curL);
-    svg.appendChild(mk('text', { x: 300, y: 465, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'Red: noisy epoch phase · Green: RTS smoothed LOS · Band: ±σ_v (90.7% cov)';
+    svg.appendChild(mk('text', { x: 300, y: 465, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = 'Red: noisy epoch phase · Green: RTS smoothed LOS · Band: ±σ_v (90.7% cov)';
     startAnim(t => {
       const x = ox + ((t * 0.25) % 1) * w;
       curL.setAttribute('x1', x.toFixed(1)); curL.setAttribute('x2', x.toFixed(1));
@@ -787,10 +788,10 @@ function drawStage() {
       const cr = mk('rect', { x: 76 + c * 50, y: 170 + r * 38, width: 44, height: 32, rx: 4, fill: 'rgba(56,189,248,0.48)' });
       svg.appendChild(cr); cells.push({ cr, isScar });
     }
-    const modeLbl = mk('text', { x: 300, y: 416, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const modeLbl = mk('text', { x: 300, y: 416, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     svg.appendChild(modeLbl);
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'When landslide / earthwork breaks phase, γ collapses and MAD z-score flags the cluster';
-    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = '278,990 live pixels · full AOI disturbance bars in Ch 10';
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.6 })).textContent = 'When landslide / earthwork breaks phase, γ collapses and MAD z-score flags the cluster';
+    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = '278,990 live pixels · full AOI disturbance bars in Ch 10';
     startAnim(t => {
       const ph = (t * 0.45) % 3;
       cells.forEach(({ cr, isScar }) => {
@@ -803,16 +804,16 @@ function drawStage() {
   } else if (m === 'cpp') {
     drawHud('7 · C++17 & ONNX ENGINE', 'Python: 7,179 ms', 'C++17: 194.7 ms (36.9×)', 'E2E: 3,570 km²/s', '#4ade80');
     svg.appendChild(mk('rect', { x: 55, y: 168, width: 490, height: 150, rx: 10, fill: 'rgba(74,222,128,0.06)', stroke: '#4ade80', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 75, y: 198, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'JOSHIMATH JOSEPH-KALMAN RACE (91,123 PIXELS)';
-    svg.appendChild(mk('text', { x: 75, y: 232, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Python: 7,179 ms';
+    svg.appendChild(mk('text', { x: 75, y: 198, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent = 'JOSHIMATH JOSEPH-KALMAN RACE (91,123 PIXELS)';
+    svg.appendChild(mk('text', { x: 75, y: 232, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 15 })).textContent = 'Python: 7,179 ms';
     const pyBar = mk('rect', { x: 220, y: 218, width: 0, height: 20, rx: 4, fill: '#f87171' });
     svg.append(pyBar);
-    svg.appendChild(mk('text', { x: 75, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'C++17:    194.7 ms';
+    svg.appendChild(mk('text', { x: 75, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent = 'C++17:    194.7 ms';
     const cppBar = mk('rect', { x: 220, y: 260, width: 12, height: 20, rx: 4, fill: '#4ade80' });
     svg.append(cppBar);
-    svg.appendChild(mk('text', { x: 242, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = '36.9× faster (0.0 diff)';
-    svg.appendChild(mk('text', { x: 300, y: 392, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'ONNX FP32: 59–61 ms · 2,307× egress cut (55.2 GB → 24.5 MB)';
-    svg.appendChild(mk('text', { x: 300, y: 422, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'ctest shvaas_cpp_self_test: 1/1 PASSED · 0 PSD failures';
+    svg.appendChild(mk('text', { x: 242, y: 274, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent = '36.9× faster (0.0 diff)';
+    svg.appendChild(mk('text', { x: 300, y: 392, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent = 'ONNX FP32: 59–61 ms · 2,307× egress cut (55.2 GB → 24.5 MB)';
+    svg.appendChild(mk('text', { x: 300, y: 422, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = 'ctest shvaas_cpp_self_test: 1/1 PASSED · 0 PSD failures';
     startAnim(t => {
       const p = (t * 0.28) % 1;
       pyBar.setAttribute('width', Math.round(290 * p));
@@ -826,8 +827,8 @@ function drawStage() {
     const cueBox = mk('rect', { fill: 'rgba(212,149,58,0.22)', stroke: '#d4953a', 'stroke-width': 2.2, rx: 5 });
     const ping = mk('circle', { cx: 300, cy: 285, r: 10, fill: 'none', stroke: '#f5c36a', 'stroke-width': 1.8 });
     svg.append(cueBox, ping);
-    svg.appendChild(mk('text', { x: 300, y: 448, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = a.name + ' · Top-1 Cue Savings: ' + a.save;
-    svg.appendChild(mk('text', { x: 300, y: 474, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = a.note;
+    svg.appendChild(mk('text', { x: 300, y: 448, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 600 })).textContent = a.name + ' · Top-1 Cue Savings: ' + a.save;
+    svg.appendChild(mk('text', { x: 300, y: 474, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 14 })).textContent = a.note;
     $('#ro-right').textContent = a.name + ' · ' + a.rms + ' · CCD ' + a.ccd;
     startAnim(t => {
       const p = (t * 0.9) % 1;
@@ -845,7 +846,7 @@ function drawStage() {
     svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox, y2: oy - h, stroke: 'rgba(255,255,255,0.28)' }));
     const bhY = oy - Math.min(h - 10, (qVal / 0.16) * h);
     svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox + w, y2: bhY, stroke: qVal <= 0.05 ? '#4ade80' : '#fbbf24', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
-    svg.appendChild(mk('text', { x: ox + w - 4, y: bhY - 8, 'text-anchor': 'end', fill: qVal <= 0.05 ? '#4ade80' : '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'BH line (k/m)·q = ' + qVal.toFixed(2);
+    svg.appendChild(mk('text', { x: ox + w - 4, y: bhY - 8, 'text-anchor': 'end', fill: qVal <= 0.05 ? '#4ade80' : '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = 'BH line (k/m)·q = ' + qVal.toFixed(2);
     for (let k = 1; k <= 22; k++) {
       const x = ox + (k / 22) * w;
       const pv = k <= 7 ? 0.002 + k * 0.002 : Math.min(0.15, 0.015 + Math.pow((k - 7) / 15, 1.8) * 0.135);
@@ -854,8 +855,8 @@ function drawStage() {
       const hit = pv <= thr;
       svg.appendChild(mk('circle', { cx: x, cy: y, r: hit ? 5.5 : 4, fill: hit ? '#4ade80' : 'rgba(148,163,184,0.45)' }));
     }
-    svg.appendChild(mk('text', { x: 300, y: 444, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Green dots below dashed BH line are flagged · verified 0.0% null FAR at q = 0.05';
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Rank k / m (90,000+ simultaneous pixel tests)';
+    svg.appendChild(mk('text', { x: 300, y: 444, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.6 })).textContent = 'Green dots below dashed BH line are flagged · verified 0.0% null FAR at q = 0.05';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 13 })).textContent = 'Rank k / m (90,000+ simultaneous pixel tests)';
     $('#ro-right').textContent = 'BH/FDR q = ' + qVal.toFixed(2) + ' · Recall ' + recall + '% · Null FAR ' + far + '%';
   } else if (m === 'uncert') {
     // CH 10: Continuous Gaussian posterior narrowing as new epochs arrive
@@ -865,9 +866,9 @@ function drawStage() {
     svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox + w, y2: oy, stroke: 'rgba(255,255,255,0.25)' }));
     svg.appendChild(mk('line', { x1: ox + w / 2, y1: 176, x2: ox + w / 2, y2: oy, stroke: '#4ade80', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
     const bell = mk('path', { fill: 'rgba(125,211,252,0.2)', stroke: '#7dd3fc', 'stroke-width': 2.6 });
-    const sigTxt = mk('text', { x: 300, y: 422, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 });
+    const sigTxt = mk('text', { x: 300, y: 422, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 });
     svg.append(bell, sigTxt);
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.4 })).textContent = 'More clean L-band passes → narrower ±σ_v around true creep rate';
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.4 })).textContent = 'More clean L-band passes → narrower ±σ_v around true creep rate';
     startAnim(t => {
       const p = 0.5 - 0.5 * Math.cos(t * 0.9);
       const sigma = 88 - p * 54;
@@ -893,14 +894,14 @@ function drawStage() {
       { lbl: 'CCD Disturbance (%): Langtang 23.0% · Joshimath 10.7%', a: 10.7, b: 23.0, max: 25, col: '#f87171', y: 396 }
     ];
     const animB = bars.map(b => {
-      svg.appendChild(mk('text', { x: 56, y: b.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = b.lbl;
+      svg.appendChild(mk('text', { x: 56, y: b.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.2, 'font-weight': 600 })).textContent = b.lbl;
       svg.appendChild(mk('rect', { x: 56, y: b.y, width: 420, height: 15, rx: 3, fill: 'rgba(125,211,252,0.32)' }));
       svg.appendChild(mk('rect', { x: 56, y: b.y, width: Math.round(b.a / b.max * 420), height: 15, rx: 3, fill: '#7dd3fc' }));
       const rb = mk('rect', { x: 56, y: b.y + 18, width: 0, height: 13, rx: 3, fill: b.col });
       svg.appendChild(rb);
       return { rb, w: Math.round(b.b / b.max * 420) };
     });
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Cyan: baseline/MintPy · Colour: SHVAAS PINN / CCD · scroll ↓ for Technical ref';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 13.2 })).textContent = 'Cyan: baseline/MintPy · Colour: SHVAAS PINN / CCD · scroll ↓ for Technical ref';
     startAnim(t => {
       const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
       animB.forEach(x => x.rb.setAttribute('width', String(Math.round(x.w * k))));
@@ -957,9 +958,9 @@ function buildGallery() {
       b = `<svg viewBox="0 0 360 ${c.rows.length * 38}" role="img" aria-label="${c.t}">` +
         c.rows.map(([l, v, col, txt], i) => {
           const w = Math.max(8, Math.round(v / mx * 240));
-          return `<text x="0" y="${i * 38 + 13}" font-size="11.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text>` +
+          return `<text x="0" y="${i * 38 + 13}" font-size="14.5" fill="rgba(244,242,236,.88)" font-family="var(--sans)">${l}</text>` +
                  `<rect class="bar" x="0" y="${i * 38 + 18}" width="${w}" height="14" rx="3" fill="${col}"/>` +
-                 `<text x="${w + 8}" y="${i * 38 + 29}" font-size="11.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
+                 `<text x="${w + 8}" y="${i * 38 + 29}" font-size="14.5" fill="var(--ink)" font-family="var(--mono)" font-weight="600">${txt}</text>`;
         }).join('') + `</svg>`;
     } else if (c.k === 'stack') {
       b = `<div class="sk">${c.rows.map(([, v, col]) => `<i style="flex:${v};background:${col}"></i>`).join('')}</div>` +

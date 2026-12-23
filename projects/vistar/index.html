@@ -347,8 +347,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 
 </style>
 <script src="basins.js"></script>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224b" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224b" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224c" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224c" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -388,8 +388,9 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 <main class="wrap" id="story">
   <div class="story-shell">
     <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
       <div class="stage">
-        <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+        
         <svg viewBox="0 0 600 600" role="img" aria-label="Map of pond basins, registry boxes and audit status">
           <defs>
             <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".6"/></pattern>
@@ -413,35 +414,35 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
           <g id="v-anim-layer" pointer-events="none"></g>
           <g id="scene-hud" opacity="0" pointer-events="none" transform="translate(346,14)">
             <rect width="236" height="84" rx="10" fill="rgba(11,11,14,.92)" stroke="rgba(125,211,252,.42)"/>
-            <text x="14" y="22" font-size="10.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">SCENE OVERVIEW &middot; CARTOSAT-3</text>
-            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">281 basins &middot; 673.9 ha mapped</text>
-            <text x="14" y="59" font-size="10.5" fill="#b2b0ba" font-family="var(--mono)">18,767 &times; 18,340 px &middot; 1.1 m GSD</text>
-            <text x="14" y="75" font-size="10" fill="#b2b0ba" font-family="var(--mono)">30 Oct 2020 &middot; 74.3% valid swath</text>
+            <text x="14" y="22" font-size="13.5" fill="#7dd3fc" font-family="var(--mono)" font-weight="600">SCENE OVERVIEW &middot; CARTOSAT-3</text>
+            <text x="14" y="42" font-size="14.5" fill="#f4f2ec" font-family="var(--mono)">281 basins &middot; 673.9 ha mapped</text>
+            <text x="14" y="59" font-size="13.5" fill="#b2b0ba" font-family="var(--mono)">18,767 &times; 18,340 px &middot; 1.1 m GSD</text>
+            <text x="14" y="75" font-size="13" fill="#b2b0ba" font-family="var(--mono)">30 Oct 2020 &middot; 74.3% valid swath</text>
           </g>
           <g id="baseline-hud" opacity="0" pointer-events="none" transform="translate(342,14)">
             <rect width="240" height="96" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.5)"/>
-            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">BASELINE FAILURE MODES</text>
-            <text x="14" y="42" font-size="11" fill="#f4f2ec" font-family="var(--mono)">NDWI rule: 0.236 AP &middot; 207 FP</text>
-            <text x="14" y="60" font-size="11" fill="#f4f2ec" font-family="var(--mono)">Raw YOLO:  0.106 AP &middot; 48 FN</text>
+            <text x="14" y="22" font-size="13.5" fill="#f87171" font-family="var(--mono)" font-weight="600">BASELINE FAILURE MODES</text>
+            <text x="14" y="42" font-size="14" fill="#f4f2ec" font-family="var(--mono)">NDWI rule: 0.236 AP &middot; 207 FP</text>
+            <text x="14" y="60" font-size="14" fill="#f4f2ec" font-family="var(--mono)">Raw YOLO:  0.106 AP &middot; 48 FN</text>
             <line x1="14" y1="70" x2="226" y2="70" stroke="rgba(255,255,255,.12)"/>
-            <text x="14" y="86" font-size="9.5" fill="#b2b0ba" font-family="var(--mono)">&#9675; Illustrative shadow / soil FPs</text>
+            <text x="14" y="86" font-size="12.5" fill="#b2b0ba" font-family="var(--mono)">&#9675; Illustrative shadow / soil FPs</text>
           </g>
           <g id="drift-hud" opacity="0" pointer-events="none" transform="translate(348,14)">
             <rect width="234" height="84" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(248,113,113,.55)"/>
-            <text x="14" y="22" font-size="10.5" fill="#f87171" font-family="var(--mono)" font-weight="600">RPC DRIFT DETECTED</text>
-            <text x="14" y="42" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">dx +20 px E (+22.0 m)</text>
-            <text x="14" y="59" font-size="11.5" fill="#f4f2ec" font-family="var(--mono)">dy &minus;48 px N (&minus;52.8 m)</text>
-            <text x="14" y="75" font-size="10" fill="#fca5a5" font-family="var(--mono)">Uniform &plusmn;2 px across 4 quadrants</text>
+            <text x="14" y="22" font-size="13.5" fill="#f87171" font-family="var(--mono)" font-weight="600">RPC DRIFT DETECTED</text>
+            <text x="14" y="42" font-size="14.5" fill="#f4f2ec" font-family="var(--mono)">dx +20 px E (+22.0 m)</text>
+            <text x="14" y="59" font-size="14.5" fill="#f4f2ec" font-family="var(--mono)">dy &minus;48 px N (&minus;52.8 m)</text>
+            <text x="14" y="75" font-size="13" fill="#fca5a5" font-family="var(--mono)">Uniform &plusmn;2 px across 4 quadrants</text>
           </g>
           <g id="fft" opacity="0" pointer-events="none" transform="translate(396,18)">
             <rect width="186" height="148" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.45)"/>
-            <text x="12" y="20" font-size="10.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">2D FFT CORRELATION</text>
+            <text x="12" y="20" font-size="13.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">2D FFT CORRELATION</text>
             <rect x="12" y="28" width="162" height="92" rx="6" fill="#0d1117" stroke="rgba(255,255,255,.08)"/>
             <rect x="12" y="28" width="162" height="92" rx="6" fill="url(#fftGlow)"/>
             <line x1="112.4" y1="28" x2="112.4" y2="120" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
             <line x1="12" y1="97.9" x2="174" y2="97.9" stroke="rgba(255,255,255,.26)" stroke-dasharray="3 3"/>
             <circle cx="112.4" cy="97.9" r="5" fill="#fff" stroke="#d4953a" stroke-width="2"/>
-            <text x="12" y="137" font-size="10" fill="#f1efe9" font-family="var(--mono)">Peak: (+20, -48) px  ~57 m</text>
+            <text x="12" y="137" font-size="13" fill="#f1efe9" font-family="var(--mono)">Peak: (+20, -48) px  ~57 m</text>
           </g>
         </svg>
         <div class="qa-overlay" id="qa-overlay" aria-live="polite">
@@ -822,23 +823,23 @@ $('#gal').innerHTML = P.charts.map(c => {
     b = `<svg viewBox="0 0 336 154" role="img" aria-label="${c.t}">` +
       `<line x1="10" y1="${baseY}" x2="326" y2="${baseY}" stroke="var(--line)" stroke-width="1"/>` +
       `<line x1="10" y1="${py(0.2360).toFixed(1)}" x2="326" y2="${py(0.2360).toFixed(1)}" stroke="var(--par)" stroke-dasharray="3 3" stroke-width="1"/>` +
-      `<text x="14" y="${(py(0.2360) - 5).toFixed(1)}" font-size="10" fill="var(--par)" text-anchor="start" font-family="var(--mono)">NDWI 0.236</text>` +
+      `<text x="14" y="${(py(0.2360) - 5).toFixed(1)}" font-size="13" fill="var(--par)" text-anchor="start" font-family="var(--mono)">NDWI 0.236</text>` +
       steps.map((s, i) => {
         const x = 23 + i * (bw + gap);
         const y = py(s.y1), h = Math.max(2, py(s.y0) - y);
         const conn = i < 3 ? `<line x1="${x + bw}" y1="${py(s.y1).toFixed(1)}" x2="${x + bw + gap}" y2="${py(s.y1).toFixed(1)}" stroke="rgba(255,255,255,.22)" stroke-dasharray="2 2"/>` : '';
         return conn + `<rect class="wf-bar" x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="var(--${s.col})"/>` +
-          `<text x="${x + bw / 2}" y="${(y - 6).toFixed(1)}" font-size="11" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">${s.txt}</text>` +
-          `<text x="${x + bw / 2}" y="${baseY + 17}" font-size="11.5" fill="var(--mute)" text-anchor="middle" font-family="var(--sans)">${s.lbl}</text>`;
+          `<text x="${x + bw / 2}" y="${(y - 6).toFixed(1)}" font-size="14" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">${s.txt}</text>` +
+          `<text x="${x + bw / 2}" y="${baseY + 17}" font-size="14.5" fill="var(--mute)" text-anchor="middle" font-family="var(--sans)">${s.lbl}</text>`;
       }).join('') + '</svg>';
   } else if (c.k == 'bar') {
     const mx = Math.max(...c.rows.map(r => r[1]));
     b = `<svg viewBox="0 0 336 ${c.rows.length * 42}" role="img" aria-label="${c.t}">` +
       c.rows.map((r, i) => {
         const w = Math.max(8, r[1] / mx * 240);
-        return `<text x="0" y="${i * 42 + 14}" font-size="12.5" fill="rgba(244,242,236,.85)" font-family="var(--sans)">${r[0]}</text>` +
+        return `<text x="0" y="${i * 42 + 14}" font-size="15.5" fill="rgba(244,242,236,.85)" font-family="var(--sans)">${r[0]}</text>` +
           `<rect class="bar" y="${i * 42 + 20}" width="${w}" height="15" rx="3" fill="var(--${r[2]})"/>` +
-          `<text x="${w + 9}" y="${i * 42 + 32}" font-size="12.5" fill="var(--ink)" font-family="var(--mono)">${r[3]}</text>`;
+          `<text x="${w + 9}" y="${i * 42 + 32}" font-size="15.5" fill="var(--ink)" font-family="var(--mono)">${r[3]}</text>`;
       }).join('') + '</svg>';
   } else if (c.k == 'stack') {
     b = `<div class="sk">${c.rows.map(r => `<i style="flex:${r[1]};background:var(--${r[2]})"></i>`).join('')}</div>` +
@@ -966,7 +967,7 @@ function syncVistarAnim(m) {
   if (m === 'question') {
     const line = mk('line', { x1: 20, x2: 580, y1: 120, y2: 120, stroke: '#7dd3fc', 'stroke-width': 2.2, opacity: '0.78' });
     const band = mk('rect', { x: 20, width: 560, y: 100, height: 22, fill: 'rgba(125,211,252,0.12)' });
-    const lbl = mk('text', { x: 30, y: 115, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 });
+    const lbl = mk('text', { x: 30, y: 115, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 });
     lbl.textContent = 'CARTOSAT-3 PUSHBROOM SWEEP · 1.1 m';
     vAnimLayer.append(band, line, lbl);
     runVistarAnim(t => {
@@ -997,7 +998,7 @@ function syncVistarAnim(m) {
       });
     });
   } else if (m === 'raw') {
-    const lbl = mk('text', { x: 24, y: 572, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const lbl = mk('text', { x: 24, y: 572, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     vAnimLayer.append(lbl);
     runVistarAnim(t => {
       const f = 0.5 - 0.5 * Math.cos(t * 1.45);
@@ -1017,7 +1018,7 @@ function syncVistarAnim(m) {
     });
   } else if (m === 'done') {
     const wipe = mk('line', { x1: 40, x2: 40, y1: 105, y2: 565, stroke: '#4ade80', 'stroke-width': 2.2 });
-    const badge = mk('text', { x: 48, y: 122, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 });
+    const badge = mk('text', { x: 48, y: 122, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 });
     badge.textContent = 'ALIGNED: 0.3834 AP@50';
     vAnimLayer.append(wipe, badge);
     runVistarAnim(t => {
@@ -1083,7 +1084,7 @@ function syncVistarAnim(m) {
     ].map(s => {
       const ring = mk('circle', { cx: s.x, cy: s.y, r: 8, fill: 'none', stroke: '#fbbf24', 'stroke-width': 2 });
       const dot = mk('circle', { cx: s.x, cy: s.y, r: 5, fill: '#fbbf24', stroke: '#0b0b0e', 'stroke-width': 1.4 });
-      const tx = mk('text', { x: s.x + 11, y: s.y - 9, fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 700 });
+      const tx = mk('text', { x: s.x + 11, y: s.y - 9, fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 700 });
       tx.textContent = s.lbl;
       vAnimLayer.append(ring, dot, tx);
       return ring;
@@ -1114,7 +1115,7 @@ function syncVistarAnim(m) {
     panel.append(mk('rect', { x: 32, y: 120, width: 536, height: 390, rx: 14, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(255,255,255,.16)' }));
     const title = mk('text', { x: 56, y: 158, fill: '#f4f2ec', 'font-family': 'var(--serif)', 'font-size': 20, 'font-weight': 600 });
     title.textContent = '3-City Free ISRO Drought Screening (944 km² each)';
-    const sub = mk('text', { x: 56, y: 180, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 });
+    const sub = mk('text', { x: 56, y: 180, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13.5 });
     sub.textContent = 'ResourceSat-2A LISS-3 L2 + CartoDEM 30 m · Dec 9–13, 2026';
     panel.append(title, sub);
     const data = [
@@ -1125,16 +1126,16 @@ function syncVistarAnim(m) {
     const bars = data.map(d => {
       const lbl = mk('text', { x: 56, y: d.y, fill: '#f4f2ec', 'font-family': 'var(--sans)', 'font-size': 15.5, 'font-weight': 600 });
       lbl.textContent = d.city;
-      const tr = mk('text', { x: 56, y: d.y + 18, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 });
+      const tr = mk('text', { x: 56, y: d.y + 18, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 13 });
       tr.textContent = `${d.tier} · ${d.bodies.toLocaleString()} bodies ≥0.5 ha · NDVI ${d.ndvi}`;
       const track = mk('rect', { x: 56, y: d.y + 28, width: 420, height: 18, rx: 4, fill: 'rgba(255,255,255,.08)' });
       const bar = mk('rect', { x: 56, y: d.y + 28, width: 0, height: 18, rx: 4, fill: d.col });
-      const val = mk('text', { x: 490, y: d.y + 42, fill: d.col, 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700 });
+      const val = mk('text', { x: 490, y: d.y + 42, fill: d.col, 'font-family': 'var(--mono)', 'font-size': 16, 'font-weight': 700 });
       val.textContent = d.stress.toFixed(1);
       panel.append(lbl, tr, track, bar, val);
       return { bar, targetW: (d.stress / 100) * 420, val, stress: d.stress };
     });
-    const note = mk('text', { x: 56, y: 492, fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 9.5 });
+    const note = mk('text', { x: 56, y: 492, fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 12.5 });
     note.textContent = 'Stress index (0–100): 45% low water/km² + 30% low pond density + 25% low NDVI';
     panel.append(note);
     vAnimLayer.append(panel);
@@ -1149,7 +1150,7 @@ function syncVistarAnim(m) {
   } else if (m === 'results') {
     const panel = mk('g');
     panel.append(mk('rect', { x: 24, y: 112, width: 552, height: 420, rx: 12, fill: 'rgba(11,11,14,0.92)', stroke: 'rgba(197,161,90,0.42)', 'stroke-width': 1.4 }));
-    const hdr = mk('text', { x: 48, y: 146, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const hdr = mk('text', { x: 48, y: 146, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
     hdr.textContent = '11 · VERIFIED BENCHMARKS & ABLATION SUMMARY';
     panel.append(hdr);
     const items = [
@@ -1161,16 +1162,16 @@ function syncVistarAnim(m) {
     ];
     const animB = items.map(([lb, v, mx, col, tx], i) => {
       const y = 186 + i * 62;
-      const t1 = mk('text', { x: 48, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 });
+      const t1 = mk('text', { x: 48, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.2, 'font-weight': 600 });
       t1.textContent = lb;
       const tr = mk('rect', { x: 48, y, width: 356, height: 18, rx: 4, fill: 'rgba(255,255,255,0.06)' });
       const b = mk('rect', { x: 48, y, width: 0, height: 18, rx: 4, fill: col });
-      const t2 = mk('text', { x: 414, y: y + 13, fill: col, 'font-family': 'var(--mono)', 'font-size': 9.8, 'font-weight': 600 });
+      const t2 = mk('text', { x: 414, y: y + 13, fill: col, 'font-family': 'var(--mono)', 'font-size': 12.8, 'font-weight': 600 });
       t2.textContent = tx;
       panel.append(t1, tr, b, t2);
       return { b, w: Math.round(v / mx * 356) };
     });
-    const ft = mk('text', { x: 300, y: 506, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10 });
+    const ft = mk('text', { x: 300, y: 506, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 13 });
     ft.textContent = 'Scroll ↓ for Technical ref & full Figures gallery';
     panel.append(ft);
     vAnimLayer.append(panel);
@@ -1224,7 +1225,7 @@ function drawStage() {
     const shM = (Math.hypot(22, 52.8) * S.t).toFixed(0);
     ag.innerHTML = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f87171" stroke-width="2.6" marker-end="url(#arrHead)"/>` +
       `<rect x="${(x2 + 8).toFixed(1)}" y="${(y2 - 14).toFixed(1)}" width="58" height="22" rx="5" fill="rgba(11,11,14,.94)" stroke="#f87171"/>` +
-      `<text x="${(x2 + 37).toFixed(1)}" y="${(y2 + 1).toFixed(1)}" font-size="11.5" fill="#fca5a5" text-anchor="middle" font-family="var(--mono)" font-weight="600">${shM} m</text>`;
+      `<text x="${(x2 + 37).toFixed(1)}" y="${(y2 + 1).toFixed(1)}" font-size="14.5" fill="#fca5a5" text-anchor="middle" font-family="var(--mono)" font-weight="600">${shM} m</text>`;
     ag.setAttribute('opacity', '1');
   } else {
     ag.setAttribute('opacity', '0');

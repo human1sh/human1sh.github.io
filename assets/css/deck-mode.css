@@ -52,93 +52,121 @@ footer.cta,
   height: calc(100vh - 66px) !important;
   min-height: 0 !important;
   box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  row-gap: 10px !important;
+  column-gap: 1.25rem !important;
+}
+
+/* Full-width single horizontal row of pipeline chapter pills above LHS + RHS */
+.story-pin > .pipe-strip,
+.story-pin > #pipe-strip,
+.story-pin > #pipe {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 7px 12px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: rgba(11, 11, 14, 0.78) !important;
+  border: 1px solid rgba(212, 149, 58, 0.28) !important;
+  border-radius: 10px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+.story-pin > .pipe-strip::-webkit-scrollbar { display: none; }
+.story-pin > .pipe-strip .pipe-pill,
+.story-pin > #pipe-strip .pipe-pill,
+.story-pin > #pipe .pipe-pill {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  font-size: 0.80rem !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
 }
 
 .deck-body {
-  padding-top: 0.72rem !important;
+  padding-top: 0.55rem !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
 }
 .deck-body .step.on {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
-.deck-body .step.on > small:first-child {
-  margin-top: 0 !important;
-  line-height: 1.2 !important;
-  font-size: 0.82rem !important;
-}
-/* 2c: RHS chapter text — 1.5x line spacing & +2pt font bump */
-.deck-body .step h2,
-.deck-body .step h3 {
-  font-size: clamp(1.68rem, 2.45vw, 2.14rem) !important;
-  line-height: 1.25 !important;
+/* Centered, largest chapter marker + stage chip uniformly across ALL chapters (incl. ch 9) */
+.deck-body .step > small:first-child {
+  display: block !important;
+  text-align: center !important;
+  margin: 0 auto 0.22rem !important;
+  line-height: 1.18 !important;
+  font-size: 1.38rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  color: #d4953a !important;
 }
 .deck-body .step .stage-chip {
-  font-size: 0.92rem !important;
+  display: table !important;
+  margin: 0 auto 0.42rem !important;
+  text-align: center !important;
+  font-size: 1.16rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  padding: 4px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(212, 149, 58, 0.45) !important;
+  background: rgba(212, 149, 58, 0.12) !important;
+  color: #f4f2ec !important;
+}
+/* Uniform proportional scaling across ALL chapters — NO shrinking on chapter 9 or slider chapters */
+.deck-body .step h2,
+.deck-body .step h3 {
+  font-size: clamp(1.36rem, 1.95vw, 1.68rem) !important;
+  line-height: 1.22 !important;
+  text-align: center !important;
+  margin: 0.18rem 0 0.36rem !important;
 }
 .deck-body .step .pl {
-  font-size: 1.28rem !important;
-  line-height: 1.58 !important;
+  font-size: 1.10rem !important;
+  line-height: 1.48 !important;
 }
 .deck-body .step .te {
-  font-size: 1.12rem !important;
-  line-height: 1.56 !important;
+  font-size: 0.98rem !important;
+  line-height: 1.46 !important;
+}
+.deck-body .step .ch-points {
+  margin: 0.28rem 0 !important;
 }
 .deck-body .step .ch-points li {
-  font-size: 1.10rem !important;
-  line-height: 1.55 !important;
+  font-size: 0.96rem !important;
+  line-height: 1.44 !important;
+  margin-bottom: 0.2rem !important;
 }
 .deck-body .step .jargon {
-  font-size: 1.08rem !important;
-  line-height: 1.55 !important;
+  font-size: 0.94rem !important;
+  line-height: 1.42 !important;
+  padding: 0.38rem 0.62rem !important;
+  margin-top: 0.28rem !important;
 }
 .deck-body .step .team {
-  font-size: 1.08rem !important;
-  line-height: 1.52 !important;
-  margin-top: 0.35rem !important;
+  font-size: 0.94rem !important;
+  line-height: 1.40 !important;
+  margin-top: 0.28rem !important;
 }
 .deck-body .step p.pl,
 .deck-body .step p.te {
-  margin-top: 0.32rem !important;
-  margin-bottom: 0.32rem !important;
+  margin-top: 0.24rem !important;
+  margin-bottom: 0.24rem !important;
 }
-.deck-body .step .jargon {
-  padding: 0.42rem 0.65rem !important;
-  margin-top: 0.35rem !important;
-}
-.deck-body .step .ch-points {
-  margin: 0.25rem 0 !important;
-}
-.deck-body .step .ch-points li {
-  margin-bottom: 0.2rem !important;
-}
-/* Tighter rhythm solely on chapters carrying an extra interactive slider widget (e.g., VISTAR ch 3) */
-.deck-body .step:has(.snap-row) h2 {
-  font-size: clamp(1.38rem, 2.0vw, 1.66rem) !important;
-  line-height: 1.15 !important;
-}
-.deck-body .step:has(.snap-row) .pl {
-  font-size: 1.06rem !important;
-  line-height: 1.38 !important;
-}
-.deck-body .step:has(.snap-row) .ch-points li {
-  font-size: 0.94rem !important;
-  line-height: 1.32 !important;
-}
-.deck-body .step:has(.snap-row) .jargon,
-.deck-body .step:has(.snap-row) .team {
-  font-size: 0.92rem !important;
-  line-height: 1.32 !important;
-  padding: 0.3rem 0.55rem !important;
-  margin-top: 0.22rem !important;
-}
-.deck-body .step:has(.snap-row) .snap-row {
-  margin: 0.22rem 0 !important;
-}
-/* Increase LHS pipeline pills & stage animation text proportionately */
-.stage #pipe-strip .pipe-pill,
-.stage #pipe .pipe-pill {
-  font-size: 0.78rem !important;
-  padding: 5px 10px !important;
+.deck-body .step .snap-row {
+  margin: 0.26rem 0 !important;
 }
 
 /* 2a: Unify all main project CTA buttons to exact Plain English gold (#d4953a) */
