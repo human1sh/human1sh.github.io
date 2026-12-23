@@ -453,7 +453,15 @@ const svg = $('#svg'), deckBody = $('#deck-body'), deckPos = $('#deck-pos'), btn
 function stopAnim(){ if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;} animUpdate=null; }
 function startAnim(fn){ stopAnim(); animUpdate=fn; animT0=performance.now(); const lp=n=>{if(animUpdate)animUpdate((n-animT0)*0.001); if(!RM)animRaf=requestAnimationFrame(lp);}; fn(0); if(!RM)animRaf=requestAnimationFrame(lp); }
 function buildPipe(){ pipeStrip.innerHTML=''; PROJECT.chapters.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='pipe-pill'+(i===cur?' on':''); b.textContent=(i+1)+'. '+c.stage; b.onclick=()=>jumpChapter(i,true); pipeStrip.appendChild(b); }); }
-function drawHud(t,l1,l2,l3,st='#7dd3fc'){ const g=mk('g',{id:'stage-hud'}); g.appendChild(mk('rect',{x:342,y:14,width:240,height:84,rx:8,fill:'rgba(11,11,14,0.92)',stroke:st,'stroke-width':1.4})); g.appendChild(mk('text',{x:356,y:34,fill:st,'font-family':'var(--mono)','font-size':14,'font-weight':600})).textContent=t; g.appendChild(mk('text',{x:356,y:53,fill:'#f4f2ec','font-family':'var(--mono)','font-size':13.5})).textContent=l1; g.appendChild(mk('text',{x:356,y:70,fill:'#b2b0ba','font-family':'var(--mono)','font-size':13})).textContent=l2; g.appendChild(mk('text',{x:356,y:86,fill:'#b2b0ba','font-family':'var(--mono)','font-size':13})).textContent=l3; svg.appendChild(g); }
+function drawHud(title,l1,l2,l3,stroke="#7dd3fc"){
+  const g = mk("g", { id: "stage-hud" });
+  g.appendChild(mk("rect", { x: 24, y: 12, width: 552, height: 100, rx: 10, fill: "rgba(11,11,14,0.94)", stroke: stroke, "stroke-width": 1.4 }));
+  g.appendChild(mk("text", { x: 300, y: 35, "text-anchor": "middle", fill: stroke, "font-family": "var(--mono)", "font-size": 16, "font-weight": 700 })).textContent = title;
+  g.appendChild(mk("text", { x: 300, y: 56, "text-anchor": "middle", fill: "#f4f2ec", "font-family": "var(--mono)", "font-size": 15.5 })).textContent = l1;
+  g.appendChild(mk("text", { x: 300, y: 76, "text-anchor": "middle", fill: "#cfcbc0", "font-family": "var(--mono)", "font-size": 15 })).textContent = l2;
+  g.appendChild(mk("text", { x: 300, y: 96, "text-anchor": "middle", fill: "#cfcbc0", "font-family": "var(--mono)", "font-size": 15 })).textContent = l3;
+  svg.appendChild(g);
+}
 
 function drawStage(){
   stopAnim(); svg.innerHTML=''; const m=PROJECT.chapters[cur].m;
