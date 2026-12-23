@@ -264,7 +264,7 @@ button.sec-btn.prim,
 }
 /* Align LHS #stage-hud legend title vertically beside RHS h2 across all projects */
 #stage-hud {
-  transform: translateY(-14px);
+  transform: translateY(-18px);
 }
 
 .deck-nav {
