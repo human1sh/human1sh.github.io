@@ -188,7 +188,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
 </style>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
   <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224r" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224q"></script>
+  <script defer src="../../assets/js/deck-mode.js?v=20261224s"></script>
 </head>
 <body>
 <div id="bar"></div>
@@ -509,7 +509,7 @@ function drawStage() {
     const arc = mk('circle', { cx: 89, cy: 360, r: 10, fill: 'none', stroke: '#d4953a', 'stroke-width': 1.6 });
     svg.appendChild(refr); svg.appendChild(pulse); svg.appendChild(arc);
     svg.appendChild(mk('text', { x: 345, y: 262, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12.2 })).textContent = 'Straight Geometric LOS';
-    svg.appendChild(mk('text', { x: 345, y: 396, fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 12.2, 'font-weight': 600 })).textContent = 'Refracted 4/3-Earth Radar';
+    svg.appendChild(mk('text', { x: 345, y: 332, fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 12.2, 'font-weight': 600 })).textContent = 'Refracted 4/3-Earth Radar';
     svg.appendChild(mk('text', { x: 300, y: 526, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = 'Atmospheric refraction extends radar horizon beyond optical line-of-sight';
     startAnim(t => {
       const p = (t * 0.55) % 1;

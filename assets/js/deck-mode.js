@@ -214,9 +214,15 @@
       alignBusy = false;
     }
     if (stageSvg && deckBody) {
-      var mo = new MutationObserver(function () {
-        if (!alignBusy) requestAnimationFrame(alignStageHud);
-      });
+      var alignTimer = 0;
+      var scheduleAlign = function () {
+        if (alignBusy) return;
+        requestAnimationFrame(alignStageHud);
+        clearTimeout(alignTimer);
+        // Re-run right after 350ms CSS opacity fade-in so newly visible static HUDs lock on first visit
+        alignTimer = setTimeout(alignStageHud, 400);
+      };
+      var mo = new MutationObserver(scheduleAlign);
       mo.observe(stageSvg, { childList: true });
       var staticHuds = stageSvg.querySelectorAll('.hud-sync');
       for (var s = 0; s < staticHuds.length; s++) {
@@ -225,9 +231,9 @@
       var vLayer = stageSvg.querySelector('#v-anim-layer');
       if (vLayer) mo.observe(vLayer, { childList: true });
       mo.observe(deckBody, { attributes: true, subtree: true, attributeFilter: ['class'] });
-      window.addEventListener('resize', function () { requestAnimationFrame(alignStageHud); });
+      window.addEventListener('resize', scheduleAlign);
       setTimeout(alignStageHud, 60);
-      setTimeout(alignStageHud, 250);
+      setTimeout(alignStageHud, 400);
     }
   }
 
