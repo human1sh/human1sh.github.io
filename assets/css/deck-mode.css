@@ -17,7 +17,7 @@ footer.cta,
 
 /* Brighten bespoke project cover backgrounds globally across all 15 projects */
 body::before {
-  filter: brightness(1.38) saturate(1.14) !important;
+  filter: brightness(2.05) saturate(1.18) !important;
 }
 
 .sentinels {

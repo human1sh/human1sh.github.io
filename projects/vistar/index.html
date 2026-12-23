@@ -348,7 +348,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 </style>
 <script src="basins.js"></script>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224p" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224r" />
   <script defer src="../../assets/js/deck-mode.js?v=20261224q"></script>
 </head>
 <body>
@@ -405,7 +405,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
             </marker>
           </defs>
           <rect width="600" height="600" fill="url(#g)"/>
-          <g id="blocks"></g>
+          <g id="blocks" transform="translate(0, 152) scale(1, 0.71)"></g>
           <g id="fp-layer" opacity="0" pointer-events="none"></g>
           <g id="drift-lines" opacity="0" pointer-events="none"></g>
           <g id="boxes"></g>
@@ -433,7 +433,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
             <text x="300" y="94" text-anchor="middle" font-size="15" fill="#cfcbc0" font-family="var(--mono)">dy &minus;48 px N (&minus;52.8 m)</text>
             <text x="300" y="122" text-anchor="middle" font-size="15" fill="#fca5a5" font-family="var(--mono)">Uniform &plusmn;2 px across 4 quadrants</text>
           </g>
-          <g id="fft" opacity="0" pointer-events="none" transform="translate(396,18)">
+          <g id="fft" opacity="0" pointer-events="none" transform="translate(396,172)">
             <rect width="186" height="148" rx="10" fill="rgba(11,11,14,.94)" stroke="rgba(212,149,58,.45)"/>
             <text x="12" y="20" font-size="13.5" fill="#d4953a" font-family="var(--mono)" font-weight="600">2D FFT CORRELATION</text>
             <rect x="12" y="28" width="162" height="92" rx="6" fill="#0d1117" stroke="rgba(255,255,255,.08)"/>
@@ -575,7 +575,7 @@ const PROJECT = {
       ],
       jargon: ['Input: Cartosat-3 + OSM', 'Before any model trains, the pipeline percentile-stretches the 11-bit satellite scene (2nd–98th pct) and pairs it with 298 OpenStreetMap polygons, auditing missing pixels and band alignment first.'],
       team: 'Starts from a real district planning need (MGNREGA / Mission Amrit Sarovar), not from picking a trendy model architecture.' },
-    { m: 'raw', h: 'A 56 m systematic shift in the raw scene',
+    { m: 'raw', stage: 'Drift', stagetech: '56 m Offset', h: 'A 56 m systematic shift in the raw scene',
       plain: 'Overlaying map polygons directly on the Cartosat-3 scene revealed every outline shifted the same way by ~56 m. The detector was not failing randomly—its training labels sat off the true water edges.',
       tech: 'Un-orthorectified Cartosat-3 imagery carried a systematic global RPC geolocation bias relative to WGS84/OSM. Without DEM correction, the entire scene sat +20 px East (+22.0 m) and −48 px North (−52.8 m) off GPS labels (~56 m total).',
       points: [
