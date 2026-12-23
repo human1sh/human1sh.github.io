@@ -35,20 +35,7 @@
   const figImg = document.querySelector("[data-kn-fig-img]");
   const figCap = document.querySelector("[data-kn-fig-cap]");
   if (figTabs.length && figBtn && figImg && figCap) {
-    const FIGS = {
-      lead: {
-        src: "../../images/projects/kinetic.webp?v=20261204m",
-        alt: "Three held-out galaxies comparing SDSS r-band guide, blurry GALEX FUV input, KINETIC restored HR FUV, and forward PSF residual",
-        title: "KINETIC Headline Restoration: SDSS r Guide, GALEX FUV Input, Restored HR FUV & Residual",
-        cap: "<strong>3-Galaxy Restoration Summary:</strong> Recovers compact UV star-forming knots from coarse <code>4.2″ GALEX FUV</code> frames with <code>0.07%–0.73%</code> global flux error and quiet forward PSF residuals."
-      },
-      panel6: {
-        src: "../../images/projects/readme/kinetic/02_test_galaxies_restoration_panel.webp?v=20261204m",
-        alt: "Six unseen test galaxies comparing SDSS r-band guide, GALEX FUV input, KINETIC high-resolution restoration, and residual checks",
-        title: "KINETIC Full 6-Galaxy Held-Out Test Restoration Panel",
-        cap: "<strong>6 Held-Out Test Galaxies (#0, #4, #9, #13, #18, #23):</strong> Resolves clumps and spiral arms sharpened up to <code>47.3%</code> in <code>R_e</code> and <code>3.83×</code> peak intensity while conserving total light."
-      }
-    };
+    const FIGS = {};
 
     figTabs.forEach((btn) => {
       btn.addEventListener("click", () => {

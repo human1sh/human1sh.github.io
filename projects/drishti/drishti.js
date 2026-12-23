@@ -268,26 +268,7 @@
     const cap = document.getElementById("drishti-outcome-cap");
     if (!tabs.length || !img || !cap) return;
 
-    const figures = {
-      route: {
-        src: "../../images/projects/drishti.webp",
-        title: "CY5/LUPEX Traversability Cost Map & A* Safe Rover Route (0.24 m/px OHRC)",
-        alt: "DRISHTI traversability cost map and A* safe rover route on 0.24 m/px Chandrayaan-2 OHRC",
-        cap: "CY5/LUPEX 2023-03-14 strip (0.24 m/px): Hazard-Aware A* cuts hazard exposure by 67.1% (748 m → 246 m) with only +1.7% detour."
-      },
-      unet: {
-        src: "../../images/projects/readme/drishti/03_baseline_vs_unet_qualitative.webp",
-        title: "Stage 1 Qualitative Comparison: Classical Solar Baseline vs. 64.7K U-Net",
-        alt: "Classical solar baseline versus 64.7K-parameter DRISHTI optical U-Net hazard segmentation",
-        cap: "Stage 1 Qualitative Comparison: 64.7K-parameter optical U-Net delivers +31.2% relative crater F1 and 1.9× crater recall at 3.5% ECE."
-      },
-      onnx: {
-        src: "../../images/projects/readme/drishti/06_onnx_latency_and_drift.webp",
-        title: "Edge Deployment: ONNX FP32 (31.04 FPS) & Dynamic INT8 Quantization Drift",
-        alt: "Flight-edge ONNX FP32 and Dynamic INT8 CPU latency and quantization drift benchmark",
-        cap: "Edge Deployment: Single-file ONNX FP32 runs at 31.04 FPS (32.22 ms on CPU, 2.82× PyTorch) with 4×10⁻⁶ max probability diff."
-      }
-    };
+    const figures = {};
 
     tabs.forEach((btn) => {
       btn.addEventListener("click", () => {

@@ -35,26 +35,7 @@
   const figImg = document.querySelector("[data-vs-fig-img]");
   const figCap = document.querySelector("[data-vs-fig-cap]");
   if (figTabs.length && figBtn && figImg && figCap) {
-    const FIGS = {
-      overlays: {
-        src: "../../images/projects/readme/vistar/09_prediction_overlays.webp?v=20261205a",
-        alt: "VISTAR held-out Cartosat-3 spatial test tiles comparing ground truth green boxes against cyan YOLOv8n detections",
-        title: "VISTAR Prediction Overlays: Held-Out 5x5 Spatial Test Tiles (AP@50 = 0.3834)",
-        cap: "<strong>Held-Out Spatial Test Tiles (<code>AP@50 = 0.3834</code>):</strong> Green dashed ground-truth labels vs. cyan <code>YOLOv8n</code> detections after 2D FFT alignment—including newly spotted unmapped village ponds."
-      },
-      audit: {
-        src: "../../images/projects/vistar.webp?v=20261205a",
-        alt: "VISTAR post-monsoon fill distribution and hydrological status across 281 Vizianagaram water basins",
-        title: "VISTAR Water-Asset Utilization Audit (494.7 / 673.9 ha Active = 73.4%)",
-        cap: "<strong>District Water-Asset Audit (281 Basins):</strong> Shows bimodal fill behavior across <code>494.7 / 673.9 ha</code> active water (<code>73.4%</code>), separating healthy tanks from <code>15</code> critical dry/silted ponds."
-      },
-      map: {
-        src: "../../images/projects/readme/vistar/14_pond_spatial_health_map.webp?v=20261205a",
-        alt: "Spatial map of Vizianagaram Cartosat-3 swath with color-coded active, partial, and critical dry ponds",
-        title: "VISTAR Spatial Pond Health Map across ~20x20 km Cartosat-3 Swath",
-        cap: "<strong>Spatial Health Map (~20 × 20 km Swath):</strong> Pinpoints every mapped basin in Vizianagaram—cyan for active (&ge;40%), amber for partial (15–40%), and red for dry/overgrown (&lt;15%)."
-      }
-    };
+    const FIGS = {};
 
     figTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
