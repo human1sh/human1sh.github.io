@@ -67,6 +67,39 @@
       actions.appendChild(btn);
       evSec.appendChild(actions);
     }
+
+    // Dynamically lock LHS #stage-hud legend title vertically beside RHS h2 on ANY viewport size
+    var stageSvg = document.querySelector('.stage > svg');
+    var deckBody = document.querySelector('.deck-body');
+    var alignBusy = false;
+    function alignStageHud() {
+      if (alignBusy || !stageSvg || !deckBody) return;
+      if (window.innerWidth <= 900) return;
+      var hud = stageSvg.querySelector('#stage-hud');
+      var hudText = hud ? hud.querySelector('text') : null;
+      var h = deckBody.querySelector('.step.on h2, .step.on h3');
+      if (!hud || !hudText || !h) return;
+      var ctm = stageSvg.getScreenCTM();
+      var scaleY = (ctm && ctm.d) ? ctm.d : 1;
+      var cur = parseFloat(hud.dataset.hudTy || '0') || 0;
+      var dyPx = h.getBoundingClientRect().top - hudText.getBoundingClientRect().top;
+      if (Math.abs(dyPx) < 1) return;
+      var next = cur + dyPx / scaleY;
+      alignBusy = true;
+      hud.dataset.hudTy = next.toFixed(2);
+      hud.setAttribute('transform', 'translate(0, ' + next.toFixed(2) + ')');
+      alignBusy = false;
+    }
+    if (stageSvg && deckBody) {
+      var mo = new MutationObserver(function () {
+        if (!alignBusy) requestAnimationFrame(alignStageHud);
+      });
+      mo.observe(stageSvg, { childList: true });
+      mo.observe(deckBody, { attributes: true, subtree: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', function () { requestAnimationFrame(alignStageHud); });
+      setTimeout(alignStageHud, 60);
+      setTimeout(alignStageHud, 250);
+    }
   }
 
   if (document.readyState === 'loading') {
