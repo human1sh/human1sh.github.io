@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PROJECT_NAME: Short Scientific Subtitle · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="One-line scientific description of the project, dataset provenance, and primary verified result." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b0b0e;--card:rgba(16,16,20,.9);--line:rgba(255,255,255,.12);
+  --ink:#f4f2ec;--muted:#b2b0ba;--box:#d4953a;--acc:#7dd3fc;--ok:#4ade80;--bad:#f87171;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Source Sans 3",system-ui,sans-serif;--serif:"STIX Two Text",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:clip}
+a{color:var(--box);text-decoration:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--box));z-index:40}
+.topnav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(11,11,14,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
+.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink);background:rgba(11,11,14,.6)}
+.topnav a.gh{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+.hero{min-height:100vh;padding:84px 24px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.hero-inner{max-width:960px;margin:0 auto}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.02em;margin:0 0 .25rem;line-height:1.02}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.7rem);color:var(--box);margin:0 0 1.2rem}
+.hero-lead{font-size:1.12rem;max-width:70ch;margin:0 auto 1.6rem;color:rgba(244,242,236,.88)}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left;padding:16px 20px;border-radius:12px;background:rgba(16,16,20,.72);border:1px solid var(--line);margin:0 auto 1.2rem;max-width:860px}
+.hero-meta span{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hero-meta strong{font-size:.94rem;color:var(--ink)}
+.hero-origin{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:0 0 1.35rem}
+.hero-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.tog{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.tog button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);cursor:pointer}
+.tog button.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+.hero-hooks{display:inline-flex;flex-wrap:wrap;gap:10px}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.88rem;border:1px solid var(--line);color:var(--ink)}
+.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+
+.wrap{max-width:min(96vw,1480px);margin:0 auto;padding:0 20px}
+.story-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+.stage,.deck{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:0}
+.deck{display:flex;flex-direction:column;justify-content:space-between}
+.deck-body{flex:1 1 auto;overflow-y:auto}
+.step{display:none}.step.on{display:block}
+.ch-points{padding-left:1.1rem;list-style:none}
+.ch-points li{position:relative;padding-left:.85rem;border-left:2px solid rgba(125,211,252,.5)}
+.jargon{background:rgba(255,255,255,.045);border-left:3px solid var(--box);border-radius:6px}
+.jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
+.team{border-top:1px dashed var(--line);padding-top:.55rem;color:rgba(244,242,236,.85)}
+.team b{color:var(--acc);font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--line)}
+.deck-nav button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);font-size:.84rem;cursor:pointer}
+.deck-nav button:disabled{opacity:.38;cursor:not-allowed}
+.deck-pos{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.pipe-pill{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--muted);font-family:var(--mono);cursor:pointer}
+.pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+.gal figure{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.gal figcaption{font-family:var(--serif);color:var(--ink)}
+.gal .n{color:var(--muted)}
+.kpi-band{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.kpi-band .kpi-item b{font-family:var(--serif);color:var(--box)}
+.sec-btn{display:inline-flex;align-items:center;gap:6px;padding:.38rem 1rem;border-radius:999px;font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);background:rgba(11,11,14,.72);color:var(--ink)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec-head h2{font-family:var(--serif);margin:0}
+.dual-section{max-width:1180px;margin:0 auto;padding:72px 22px 96px}
+.dual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.dual-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--box);border-radius:12px;padding:18px 20px}
+.dual-card h3{font-family:var(--serif);margin:0 0 8px}
+.dual-card ul{margin:0;padding-left:1.1rem;color:rgba(244,242,236,.86)}
+.dual-card li{margin-bottom:6px}
+@media(max-width:900px){
+  .hero-meta,.dual-grid{grid-template-columns:1fr}
+  .story-pin{grid-template-columns:1fr}
+}
+</style>
+<!-- Shared standardized portfolio layout & runtime (do NOT duplicate rules inline) -->
+<link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224n" />
+<link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224n" />
+<script defer src="../../assets/js/deck-mode.js?v=20261224n"></script>
+</head>
+<body class="pl-mode">
+<div id="bar"></div>
+<nav class="topnav" aria-label="Project navigation">
+  <a class="back" href="../../#projects">&larr; All projects</a>
+  <a class="gh" href="https://github.com/human1sh" target="_blank" rel="noopener">GitHub &nearr;</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>PROJECT_NAME</h1>
+    <p class="hero-sub">Short physics-first tagline.</p>
+    <p class="hero-lead">Two crisp sentences explaining what physical problem you investigate, what real observations or simulations are used, and the core limitation.</p>
+    <div class="hero-meta">
+      <div><span>Scientific Core</span><strong>Method &amp; Physical Model</strong></div>
+      <div><span>Primary Evidence</span><strong>Dataset · Baseline · Verified Result</strong></div>
+      <div><span>Prototype Runtime</span><strong>Language · Latency · Hardware</strong></div>
+    </div>
+    <p class="hero-origin">Origin / context &middot; 11 interactive chapters &middot; honest evidence provenance</p>
+    <div class="hero-controls">
+      <div class="tog" role="group" aria-label="Reading level">
+        <span>Read:</span>
+        <button id="bpl" class="on" type="button">Plain English</button>
+        <button id="bte" type="button">Technical</button>
+      </div>
+      <nav class="hero-hooks" aria-label="Jump to section">
+        <a class="prim" href="#story">Explore the experiment &darr;</a>
+        <a href="#ev-canonical-section">Technical reference &darr;</a>
+      </nav>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main class="wrap" id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+      <div class="stage">
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="Interactive pipeline mechanism"></svg>
+      </div>
+      <div class="deck">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav">
+          <button id="btn-prev" type="button" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 11</span>
+          <button id="btn-next" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="ev-band" id="ev-canonical-section" aria-labelledby="ev-title">
+  <h2 id="ev-title">Canonical Evidence Summary</h2>
+  <p class="ev-sub">One-line summary stating the primary benchmark, dataset provenance, and key limitation.</p>
+  <div class="ev-scroll">
+    <table class="ev-table">
+      <thead>
+        <tr>
+          <th>Experiment / Config</th>
+          <th>Dataset &amp; Scale</th>
+          <th>Provenance</th>
+          <th>Baseline vs. Verified Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary Experiment</strong></td>
+          <td>Dataset name, split &amp; size</td>
+          <td><span class="ev-tag">Real EO</span></td>
+          <td>Baseline X &rarr; <strong>Method Y</strong> (uncertainty / CI)</td>
+        </tr>
+        <tr>
+          <td><strong>Ablation / Transfer</strong></td>
+          <td>Held-out or proxy domain</td>
+          <td><span class="ev-tag ev-tag--proxy">Proxy</span></td>
+          <td>Honest delta &amp; failure mode</td>
+        </tr>
+        <tr>
+          <td><strong>Runtime Benchmark</strong></td>
+          <td>CPU/GPU hardware spec</td>
+          <td><span class="ev-tag ev-tag--sim">Benchmarked</span></td>
+          <td>Latency ms &middot; memory MB &middot; parity drift</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="sci-fig">
+    <svg class="sci-fig-svg" viewBox="0 0 820 200" role="img" aria-label="Method schematic">
+      <rect x="20" y="34" width="230" height="118" rx="10" fill="rgba(212,149,58,0.10)" stroke="#d4953a" stroke-width="1.5"/>
+      <text x="135" y="84" text-anchor="middle" fill="#d4953a" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600">1. OBSERVATION</text>
+      <text x="135" y="108" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="13">Raw sensor / signal input</text>
+      <text x="275" y="98" text-anchor="middle" fill="#d4953a" font-size="22">&rarr;</text>
+      <rect x="295" y="34" width="230" height="118" rx="10" fill="rgba(125,211,252,0.10)" stroke="#7dd3fc" stroke-width="1.5"/>
+      <text x="410" y="84" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600">2. PHYSICS / MODEL</text>
+      <text x="410" y="108" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="13">Constraint / inference core</text>
+      <text x="550" y="98" text-anchor="middle" fill="#d4953a" font-size="22">&rarr;</text>
+      <rect x="570" y="34" width="230" height="118" rx="10" fill="rgba(74,222,128,0.10)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="685" y="84" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600">3. VERIFIED OUTPUT</text>
+      <text x="685" y="108" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="13">Metric + uncertainty bound</text>
+    </svg>
+    <figcaption><strong>What is shown:</strong> Replace with a concise schematic of the method. <strong>Provenance:</strong> Real / proxy / synthetic. <strong>Limitation:</strong> State the single most important caveat clearly.</figcaption>
+  </figure>
+</section>
+
+<section id="gallery-s" aria-labelledby="gal-title">
+  <div class="sec-head">
+    <h2 id="gal-title">The results in figures</h2>
+  </div>
+  <div class="gal" id="gal-grid"></div>
+  <div class="kpi-band" id="kpi-band"></div>
+  <div class="sec-foot">
+    <a class="sec-btn prim" href="#dual-use">Dual-use &amp; team &darr;</a>
+  </div>
+</section>
+
+<section class="dual-section" id="dual-use">
+  <div class="sec-head">
+    <h2>Dual-use &amp; honest limitations</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#gallery-s">&larr; Figures &uarr;</a>
+      <a class="sec-btn" href="#">Top &uarr;</a>
+    </div>
+  </div>
+  <div class="dual-grid">
+    <div class="dual-card">
+      <h3>Civilian &amp; Defence Applications</h3>
+      <ul>
+        <li>Civilian use case grounded in the verified method.</li>
+        <li>Defence / dual-use envelope (unclassified, public benchmark scope).</li>
+      </ul>
+    </div>
+    <div class="dual-card">
+      <h3>Honest Limitations &amp; Next Steps</h3>
+      <ul>
+        <li>Primary external validation or ground-truth gap.</li>
+        <li>Domain shift, sensor, or compute assumptions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+// === PROJECT CONFIG (edit ONLY this object for a new project!) ===
+const PROJECT = {
+  chapters: [
+    { pill: '1. Input', stage: 'Input · Sensor Data', h: 'Step 1 concise single-line title',
+      plain: 'Plain-English explanation of the physical measurement and problem.',
+      tech: 'Technical specification of inputs, resolution, shape, and preprocessing.',
+      points: [['Key fact', 'Concrete detail with units and provenance.'], ['Second fact', 'Baseline or data constraint.']],
+      jargon: ['Term', 'One-sentence intuitive explanation for non-specialists.'],
+      team: 'Why this step matters to a research or engineering team.',
+      hud: ['1 · INPUT DATA', 'Line 1 metric', 'Line 2 scope', 'Line 3 provenance', '#7dd3fc'],
+      draw: (svg, mk, t) => {
+        const box = mk('rect', { x: 140, y: 210, width: 320, height: 180, rx: 12, fill: 'rgba(125,211,252,0.08)', stroke: '#7dd3fc', 'stroke-width': 1.6 });
+        const pulse = mk('circle', { cx: 300, cy: 300, r: 22 + Math.sin(t * 2.2) * 8, fill: 'rgba(212,149,58,0.22)', stroke: '#d4953a', 'stroke-width': 2 });
+        const cap = mk('text', { x: 300, y: 455, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 15 });
+        cap.textContent = 'Replace with continuous mechanism animation for this chapter.';
+        svg.append(box, pulse, cap);
+      }
+    }
+    // Add chapters 2..10 (mechanisms) + chapter 11 (Benchmarks summary).
+  ],
+  figures: [
+    { title: '1. Primary Benchmark', big: '0.00', note: 'One-sentence conclusion with provenance.' },
+    { title: '2. Baseline Comparison', big: '1.0×', note: 'Delta vs. classical or published baseline.' },
+    { title: '3. Runtime / Memory', big: '0.0 ms', note: 'Hardware and batch size specification.' },
+    { title: '4. Uncertainty / CI', big: '95%', note: 'Calibration or bootstrap interval note.' },
+    { title: '5. Ablation Impact', big: '+0.0', note: 'Component contributing the largest gain.' },
+    { title: '6. Key Limitation', big: 'N/A', note: 'Explicit failure mode or missing GT.' }
+  ],
+  kpis: [
+    ['0.00', 'Primary Metric', 'Held-out split'],
+    ['1.0×', 'vs. Baseline', 'Matched config'],
+    ['0.0 ms', 'Latency', 'CPU FP32'],
+    ['0.0 MB', 'Memory', 'Peak RSS'],
+    ['Real', 'Provenance', 'Independent GT pending']
+  ]
+};
+
+// === STANDARDIZED RUNTIME (leave untouched) ===
+const svg = document.getElementById('stage-svg');
+const pipe = document.getElementById('pipe-strip');
+const body = document.getElementById('deck-body');
+const pos = document.getElementById('deck-pos');
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const NS = 'http://www.w3.org/2000/svg';
+let cur = 0, rafId = 0, t0 = performance.now();
+
+function mk(tag, attrs = {}) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+function drawHud(title, l1, l2, l3, stroke = '#d4953a') {
+  const g = mk('g', { id: 'stage-hud' });
+  g.appendChild(mk('rect', { x: 24, y: 12, width: 552, height: 136, rx: 10, fill: 'rgba(11,11,14,0.94)', stroke, 'stroke-width': 1.4 }));
+  g.appendChild(mk('text', { x: 300, y: 38, 'text-anchor': 'middle', fill: stroke, 'font-family': 'var(--mono)', 'font-size': 16, 'font-weight': 700 })).textContent = title;
+  g.appendChild(mk('text', { x: 300, y: 66, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 15.5 })).textContent = l1;
+  g.appendChild(mk('text', { x: 300, y: 94, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 15 })).textContent = l2;
+  g.appendChild(mk('text', { x: 300, y: 122, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 15 })).textContent = l3;
+  svg.appendChild(g);
+}
+function renderChapter(idx) {
+  cur = Math.max(0, Math.min(PROJECT.chapters.length - 1, idx));
+  [...pipe.children].forEach((p, i) => p.classList.toggle('on', i === cur));
+  [...body.children].forEach((s, i) => s.classList.toggle('on', i === cur));
+  pos.textContent = `${cur + 1} / ${PROJECT.chapters.length}`;
+  btnPrev.disabled = cur === 0;
+  btnNext.textContent = cur < PROJECT.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
+  cancelAnimationFrame(rafId);
+  t0 = performance.now();
+  const ch = PROJECT.chapters[cur];
+  const tick = (now) => {
+    const t = Math.max(0, (now - t0) * 0.001);
+    svg.innerHTML = '';
+    ch.draw(svg, mk, t);
+    drawHud(...ch.hud);
+    rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
+}
+
+// Build pills & chapters
+pipe.innerHTML = PROJECT.chapters.map((c, i) => `<button type="button" class="pipe-pill${i === 0 ? ' on' : ''}">${c.pill}</button>`).join('');
+[...pipe.children].forEach((b, i) => b.onclick = () => renderChapter(i));
+body.innerHTML = PROJECT.chapters.map((c, i) => `
+  <article class="step${i === 0 ? ' on' : ''}">
+    <small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small>
+    <span class="stage-chip">${c.stage}</span>
+    <h2>${c.h}</h2>
+    <p class="pl">${c.plain}</p>
+    <p class="te" style="display:none">${c.tech}</p>
+    <ul class="ch-points">${c.points.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>
+    <div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>
+    <p class="team"><b>What it shows:</b> ${c.team}</p>
+  </article>
+`).join('');
+btnPrev.onclick = () => renderChapter(cur - 1);
+btnNext.onclick = () => cur < PROJECT.chapters.length - 1 ? renderChapter(cur + 1) : document.getElementById('gallery-s').scrollIntoView({ behavior: 'smooth' });
+document.getElementById('bpl').onclick = () => { document.body.className = 'pl-mode'; document.querySelectorAll('.pl').forEach(e => e.style.display = ''); document.querySelectorAll('.te').forEach(e => e.style.display = 'none'); document.getElementById('bpl').classList.add('on'); document.getElementById('bte').classList.remove('on'); };
+document.getElementById('bte').onclick = () => { document.body.className = 'te-mode'; document.querySelectorAll('.pl').forEach(e => e.style.display = 'none'); document.querySelectorAll('.te').forEach(e => e.style.display = ''); document.getElementById('bte').classList.add('on'); document.getElementById('bpl').classList.remove('on'); };
+
+// Build figures & KPI strip
+document.getElementById('gal-grid').innerHTML = PROJECT.figures.map(f => `<figure><figcaption>${f.title}</figcaption><div class="big">${f.big}</div><p class="n">${f.note}</p></figure>`).join('');
+document.getElementById('kpi-band').innerHTML = PROJECT.kpis.map(([b, s, sm]) => `<div class="kpi-item"><b>${b}</b><span>${s}</span><small>${sm}</small></div>`).join('');
+
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('bar').style.width = pct.toFixed(1) + '%';
+}, { passive: true });
+renderChapter(0);
+</script>
+</body>
+</html>
