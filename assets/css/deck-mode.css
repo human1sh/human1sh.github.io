@@ -64,6 +64,68 @@ footer.cta,
 .deck-body .step.on > small:first-child {
   margin-top: 0 !important;
   line-height: 1.2 !important;
+  font-size: 0.82rem !important;
+}
+/* 2c: Increase RHS chapter font sizes until convergence (maximum readable size, zero overflow) */
+.deck-body .step h2,
+.deck-body .step h3 {
+  font-size: clamp(1.54rem, 2.3vw, 1.98rem) !important;
+  line-height: 1.15 !important;
+}
+.deck-body .step .stage-chip {
+  font-size: 0.84rem !important;
+}
+.deck-body .step .pl {
+  font-size: 1.12rem !important;
+  line-height: 1.38 !important;
+}
+.deck-body .step .te {
+  font-size: 0.96rem !important;
+  line-height: 1.36 !important;
+}
+.deck-body .step .ch-points li {
+  font-size: 0.94rem !important;
+  line-height: 1.34 !important;
+}
+.deck-body .step .jargon {
+  font-size: 0.92rem !important;
+  line-height: 1.34 !important;
+}
+.deck-body .step .team {
+  font-size: 0.92rem !important;
+  line-height: 1.32 !important;
+  margin-top: 0.35rem !important;
+}
+.deck-body .step p.pl,
+.deck-body .step p.te {
+  margin-top: 0.32rem !important;
+  margin-bottom: 0.32rem !important;
+}
+.deck-body .step .jargon {
+  padding: 0.42rem 0.65rem !important;
+  margin-top: 0.35rem !important;
+}
+/* Increase LHS pipeline pills & stage animation text proportionately */
+.stage #pipe-strip .pipe-pill,
+.stage #pipe .pipe-pill {
+  font-size: 0.78rem !important;
+  padding: 5px 10px !important;
+}
+
+/* 2a: Unify Technical ref, Figures & Dual-use CTA buttons to exact portfolio gold (#c5a15a) */
+.sec-btn.prim,
+.ev-ref-btn,
+a.sec-btn.prim,
+button.sec-btn.prim {
+  background: #c5a15a !important;
+  border-color: #c5a15a !important;
+  color: #10100f !important;
+  font-weight: 700 !important;
+}
+.sec-btn.prim:hover,
+.ev-ref-btn:hover {
+  filter: brightness(1.08) !important;
+  color: #10100f !important;
 }
 
 /* Symmetric inner framing for EVERY .stage across all 15 project pages (catches all SVG IDs) */
@@ -98,17 +160,9 @@ footer.cta,
   align-self: center !important;
   transform: none !important;
 }
+/* 2d: Hide LHS text strip (#ro) below chapter animation so SVG gets max space */
 .stage #ro {
-  position: relative !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  width: auto !important;
-  align-self: stretch !important;
-  margin: 8px 0 0 0 !important;
-  box-sizing: border-box !important;
-  flex-shrink: 0 !important;
-  z-index: 2;
+  display: none !important;
 }
 
 .deck-nav {
@@ -167,7 +221,7 @@ footer.cta,
   display: none !important;
 }
 #gallery-s .sec-head h2 {
-  font-size: 1.68rem !important;
+  font-size: 1.78rem !important;
   margin: 0 !important;
   line-height: 1.15 !important;
 }
@@ -206,7 +260,7 @@ footer.cta,
   box-sizing: border-box !important;
 }
 #gallery-s .gal figcaption {
-  font-size: 1.04rem !important;
+  font-size: 1.12rem !important;
   font-weight: 600 !important;
   line-height: 1.18 !important;
   margin: 0 0 0.24rem !important;
@@ -230,13 +284,18 @@ footer.cta,
 #gallery-s .gal:has(> figure:nth-child(10)) figure {
   padding: 0.44rem 0.64rem !important;
 }
+#gallery-s .gal:has(> figure:nth-child(8):last-child) .n,
+#gallery-s .gal:has(> figure:nth-child(8):last-child) .lg {
+  font-size: 0.86rem !important;
+  line-height: 1.22 !important;
+}
 #gallery-s .gal:has(> figure:nth-child(9):last-child) figcaption {
-  font-size: 0.94rem !important;
+  font-size: 0.98rem !important;
 }
 #gallery-s .gal:has(> figure:nth-child(9):last-child) .n,
 #gallery-s .gal:has(> figure:nth-child(9):last-child) .lg {
-  font-size: 0.78rem !important;
-  line-height: 1.24 !important;
+  font-size: 0.82rem !important;
+  line-height: 1.22 !important;
 }
 #gallery-s .gal:has(> figure:nth-child(10)) figcaption {
   font-size: 0.90rem !important;
@@ -244,7 +303,7 @@ footer.cta,
 #gallery-s .gal:has(> figure:nth-child(10)) .n,
 #gallery-s .gal:has(> figure:nth-child(10)) .lg {
   font-size: 0.74rem !important;
-  line-height: 1.22 !important;
+  line-height: 1.2 !important;
 }
 #gallery-s .gal:has(> figure:nth-child(10)) .big {
   font-size: 1.82rem !important;
@@ -277,9 +336,9 @@ footer.cta,
   height: 0.68rem !important;
 }
 #gallery-s .gal .n {
-  font-size: 0.88rem !important;
-  line-height: 1.28 !important;
-  margin: 0.26rem 0 0 !important;
+  font-size: 0.96rem !important;
+  line-height: 1.26 !important;
+  margin: 0.24rem 0 0 !important;
   flex-shrink: 0 !important;
 }
 

@@ -347,8 +347,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 
 </style>
 <script src="basins.js"></script>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223j" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223u" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223k" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223z" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -458,7 +458,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
         <div class="deck-body" id="steps"></div>
         <div class="deck-nav">
           <button type="button" id="btn-prev" disabled>&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 12</span>
+          <span class="deck-pos" id="deck-pos">1 / 11</span>
           <button type="button" id="btn-next">Next &rarr;</button>
         </div>
       </aside>
@@ -1139,7 +1139,7 @@ function syncVistarAnim(m) {
     panel.append(note);
     vAnimLayer.append(panel);
     runVistarAnim(t => {
-      const p = Math.min(1, t / 0.9);
+      const p = Math.max(0, Math.min(1, t / 0.9));
       const ease = 1 - Math.pow(1 - p, 3);
       bars.forEach(b => {
         b.bar.setAttribute('width', (b.targetW * ease).toFixed(1));
@@ -1150,7 +1150,7 @@ function syncVistarAnim(m) {
     const panel = mk('g');
     panel.append(mk('rect', { x: 24, y: 112, width: 552, height: 420, rx: 12, fill: 'rgba(11,11,14,0.92)', stroke: 'rgba(197,161,90,0.42)', 'stroke-width': 1.4 }));
     const hdr = mk('text', { x: 48, y: 146, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
-    hdr.textContent = '13 · VERIFIED BENCHMARKS & ABLATION SUMMARY';
+    hdr.textContent = '11 · VERIFIED BENCHMARKS & ABLATION SUMMARY';
     panel.append(hdr);
     const items = [
       ['AP@50 Raw → 2D FFT → 512px EO-safe', 0.3834, 0.45, '#4ade80', '0.106 → 0.256 → 0.383'],

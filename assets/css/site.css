@@ -5254,31 +5254,41 @@ body.no-top-bar #projects {
 }
 
 /* Full-screen Scroll-Driven Mission Chapters — Single-Screen Side-by-Side */
+/* Widen #projects Mission Worlds container to fill full desktop width cleanly */
+#projects > .wrap,
+#projects .mw-showcase {
+  max-width: min(96vw, 1680px) !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
 .mw-showcase {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 0.85rem 0 4.6rem;
+  padding: 0.9rem 18px 4.6rem;
   box-sizing: border-box;
 }
 
 .mw-head {
   text-align: center;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
   flex-shrink: 0;
 }
 
 .mw-head h2 {
-  margin: 0.15rem 0 0.15rem;
-  font-size: clamp(1.42rem, 2.3vw, 1.95rem);
+  margin: 0.15rem 0 0.2rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
   line-height: 1.12;
   color: var(--ink);
 }
 
 .mw-head p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.98rem;
   color: var(--mute);
 }
 
@@ -5287,7 +5297,7 @@ body.no-top-bar #projects {
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -5295,8 +5305,8 @@ body.no-top-bar #projects {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 12px 15px;
-  border-radius: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
   background: rgba(27, 26, 23, 0.86);
   border: 1px solid rgba(197, 161, 90, 0.22);
 }
@@ -5305,22 +5315,23 @@ body.no-top-bar #projects {
 .mw-col--defence { border-color: rgba(197, 161, 90, 0.34); }
 
 .mw-col .mw-ch-eyebrow {
-  margin-bottom: 0.12rem;
+  margin-bottom: 0.14rem;
+  font-size: 0.78rem;
 }
 .mw-col--civil .mw-ch-eyebrow { color: #7dd3fc; }
 .mw-col--defence .mw-ch-eyebrow { color: #d8c28f; }
 
 .mw-col h3 {
-  margin: 0 0 0.15rem;
-  font-size: 1.2rem;
+  margin: 0 0 0.2rem;
+  font-size: 1.48rem;
   line-height: 1.18;
   color: var(--ink);
 }
 
 .mw-col .mw-ch-lead {
-  margin: 0 0 0.45rem;
-  font-size: 0.8rem;
-  color: rgba(212, 212, 216, 0.9);
+  margin: 0 0 0.55rem;
+  font-size: 0.94rem;
+  color: rgba(212, 212, 216, 0.92);
   flex-shrink: 0;
 }
 
@@ -5328,14 +5339,14 @@ body.no-top-bar #projects {
   width: 100%;
   flex: 1 1 auto;
   aspect-ratio: 16 / 9;
-  min-height: 165px;
-  max-height: 225px;
+  min-height: 210px;
+  max-height: 300px;
   height: auto;
   display: block;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid rgba(197, 161, 90, 0.28);
   background: #10100F;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.7rem;
 }
 
 .mw-col--civil .mw-canvas { border-color: rgba(125, 211, 252, 0.3); }
@@ -5346,7 +5357,7 @@ body.no-top-bar #projects {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .mw-col .mw-step {
