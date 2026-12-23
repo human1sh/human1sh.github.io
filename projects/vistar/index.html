@@ -349,7 +349,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 <script src="basins.js"></script>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
   <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224p" />
-  <script defer src="../../assets/js/deck-mode.js?v=20261224p"></script>
+  <script defer src="../../assets/js/deck-mode.js?v=20261224q"></script>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
@@ -945,6 +945,20 @@ const refBasin = B.reduce((best, b) => (!best || b.rad > best.rad) ? b : best, n
 
 let vAnimRaf = 0, vAnimT0 = 0;
 const vAnimLayer = document.getElementById('v-anim-layer');
+function mkVistarHud(title, l1, l2, l3, stroke = '#7dd3fc') {
+  const g = mk('g', { class: 'hud-sync' });
+  g.append(mk('rect', { x: 24, y: 12, width: 552, height: 136, rx: 10, fill: 'rgba(11,11,14,.94)', stroke, 'stroke-width': 1.4 }));
+  const row = (y, txt, fill, sz, fw = 400) => {
+    const el = mk('text', { x: 300, y, 'text-anchor': 'middle', fill, 'font-family': 'var(--mono)', 'font-size': sz, 'font-weight': fw });
+    el.textContent = txt; g.append(el);
+  };
+  row(38, title, stroke, 16, 700);
+  row(66, l1, '#f4f2ec', 15.5, 600);
+  row(94, l2, '#cfcbc0', 15);
+  row(122, l3, '#cfcbc0', 15);
+  return g;
+}
+
 function stopVistarAnim() {
   if (vAnimRaf) { cancelAnimationFrame(vAnimRaf); vAnimRaf = 0; }
   if (vAnimLayer) vAnimLayer.innerHTML = '';
@@ -1005,8 +1019,11 @@ function syncVistarAnim(m) {
       bg.setAttribute('transform', `translate(${tx},${ty})`);
       lbl.textContent = `RPC DRIFT LOOP: ${(Math.hypot(22, 52.8) * f).toFixed(0)} m offset`;
     });
+  } else if (m === 'snap') {
+    vAnimLayer.append(mkVistarHud('3 · 2D FFT ALIGNMENT', 'Cross-correlation peak: (+20, −48) px', 'Residual drift: ±2 px across 4 quadrants', 'AP@50: 0.1058 → 0.2561 (2.4×)', '#d4953a'));
   } else if (m === 'split') {
     const cells = [...kg.querySelectorAll('rect')];
+    vAnimLayer.append(mkVistarHud('4 · SPATIAL 5×5 BLOCK SPLIT', 'Train (cyan) · Val (gold) · Test (green)', '251 tiles · 37 held-out test tiles (44 ponds)', 'Zero spatial leakage verified by pytest', '#7dd3fc'));
     runVistarAnim(t => {
       const n = Math.max(1, cells.length);
       const pos = (t * 3.4) % n;
@@ -1016,10 +1033,10 @@ function syncVistarAnim(m) {
       });
     });
   } else if (m === 'done') {
-    const wipe = mk('line', { x1: 40, x2: 40, y1: 105, y2: 565, stroke: '#4ade80', 'stroke-width': 2.2 });
-    const badge = mk('text', { x: 48, y: 122, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 });
+    const wipe = mk('line', { x1: 40, x2: 40, y1: 165, y2: 565, stroke: '#4ade80', 'stroke-width': 2.2 });
+    const badge = mk('text', { x: 48, y: 552, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 });
     badge.textContent = 'ALIGNED: 0.3834 AP@50';
-    vAnimLayer.append(wipe, badge);
+    vAnimLayer.append(wipe, badge, mkVistarHud('5 · ALIGNED DETECTOR (YOLOv8n)', 'AP@50: 0.1058 → 0.2561 → 0.3834', 'False alarms: 207 → 50 (val-cal) / 18 (def)', '95% tile-bootstrap CI: [0.259–0.550]', '#4ade80'));
     runVistarAnim(t => {
       const p = 0.5 - 0.5 * Math.cos(t * 0.9);
       const x = 35 + p * 525;
@@ -1027,6 +1044,10 @@ function syncVistarAnim(m) {
       badge.setAttribute('x', (x > 390 ? x - 165 : x + 8).toFixed(1));
       badge.textContent = p > 0.5 ? 'ALIGNED: 0.3834 AP@50' : 'RAW: 0.1058 AP@50';
     });
+  } else if (m === 'qa') {
+    vAnimLayer.append(mkVistarHud('6 · DEPLOYMENT QA GATE', 'ONNX FP32: PASS (53.51 ms · 0.0000 drift)', 'INT8 Quant: BLOCKED (−0.0227 AP@50)', 'Automated regression guard enabled', '#4ade80'));
+  } else if (m === 'audit') {
+    vAnimLayer.append(mkVistarHud('7 · 281-BASIN AUDIT REPORT', 'Active ≥40%: 245 · Partial: 21 · Dry: 15', 'Open water: 494.7 / 673.9 ha (73.4%)', 'Adj. precision: 0.882 (conf 0.25)', '#7dd3fc'));
   } else if (m === 'fusion') {
     // Animated drifting monsoon cloud deck with SAR radar-lock sweep keeping basins visible
     const cloudGrp = mk('g', { opacity: '0.86' });

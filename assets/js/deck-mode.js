@@ -184,7 +184,7 @@
       var boxH = Math.max(220, boxBot - boxTop);
       var sx = boxW / bb.width;
       var sy = boxH / bb.height;
-      var sc = Math.max(0.70, Math.min(1.06, Math.min(sx, sy)));
+      var sc = Math.max(0.70, Math.min(1.24, Math.min(sx, sy)));
       var cxTarget = boxX + boxW / 2;
       var cyTarget = boxTop + boxH / 2;
       var cxSrc = bb.x + bb.width / 2;
