@@ -11,6 +11,7 @@
   padding: 0.95rem 1.45rem 0.85rem;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   overflow: hidden;
   border-radius: 14px;
   background: rgba(22, 21, 18, 0.9);
@@ -28,7 +29,8 @@
 .ev-band#ev-canonical-section::before {
   content: "TECHNICAL REFERENCE · CANONICAL RESULTS";
   display: block;
-  margin: 0 0 0.22rem;
+  text-align: center;
+  margin: 0 0 0.48rem;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   font-size: 0.82rem;
   font-weight: 600;
@@ -38,22 +40,25 @@
 }
 
 .ev-band#ev-canonical-section h2 {
-  margin: 0 0 0.18rem;
+  text-align: center;
+  margin: 0 0 0.52rem;
   font-family: "STIX Two Text", Georgia, serif;
   font-size: clamp(1.54rem, 2.2vw, 1.84rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-transform: none;
   color: #f4f2ec;
-  line-height: 1.14;
+  line-height: 1.18;
 }
 
 .ev-band#ev-canonical-section .ev-sub {
-  margin: 0 0 0.5rem;
-  padding-bottom: 0.44rem;
+  text-align: center;
+  margin: 0 auto 1.02rem;
+  padding-bottom: 0.72rem;
   max-width: 96ch;
+  width: 100%;
   font-size: 1.10rem;
-  line-height: 1.36;
+  line-height: 1.42;
   color: rgba(218, 214, 204, 0.86);
   border-bottom: 1px solid rgba(197, 161, 90, 0.16);
 }
