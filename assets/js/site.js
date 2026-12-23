@@ -685,7 +685,8 @@
     toolkit: true,
     publications: true,
     notes: true,
-    contact: true
+    contact: true,
+    "more-about": true
   };
 
   function scrollToId(id, instant) {
@@ -961,7 +962,8 @@
     { id: "toolkit", title: "How I think", nextLabel: "What I've published" },
     { id: "publications", title: "What I've published", nextLabel: "Derivations & notes" },
     { id: "notes", title: "Derivations & notes", nextLabel: "Work with me" },
-    { id: "contact", title: "Work with me", nextLabel: "Back to top" }
+    { id: "contact", title: "Work with me", nextLabel: "More about me" },
+    { id: "more-about", title: "More about me", nextLabel: "Back to top" }
   ].map(function (item) {
     item.el = document.getElementById(item.id);
     return item;
