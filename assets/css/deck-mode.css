@@ -141,74 +141,197 @@ footer.cta,
   scroll-margin-top: 64px !important;
 }
 
-/* Keep Figures section (#gallery-s) clearing .topnav and strictly fitted inside one viewport (3x2 grid on desktop) */
+/* Keep Figures section (#gallery-s) clearing .topnav and strictly fitted inside one viewport.
+ * Auto-balances grid columns by card count (6 -> 3x2, 8 -> 4x2, 9 -> 3x3, 10-12 -> 4x3)
+ * with uniform typography across every figure card and a strictly single-row uniform KPI strip.
+ */
 #gallery-s {
   scroll-margin-top: 0 !important;
-  min-height: 100vh;
-  padding: 56px 22px 12px !important;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  min-height: 100vh !important;
+  height: auto;
+  padding: 58px 22px 16px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 0.55rem !important;
 }
 #gallery-s .sec-head {
-  margin-bottom: 0.35rem !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-shrink: 0 !important;
+}
+#gallery-s .sec-head .sec-nav {
+  display: none !important;
 }
 #gallery-s .sec-head h2 {
-  font-size: clamp(1.25rem, 1.8vw, 1.55rem) !important;
+  font-size: 1.42rem !important;
   margin: 0 !important;
   line-height: 1.15 !important;
 }
+
+/* Balanced single-page figure grids by exact card count */
 #gallery-s .gal {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 0.45rem 0.75rem !important;
-  margin-top: 0.2rem !important;
+  gap: 0.55rem 0.78rem !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
 }
+/* 8 figures (disha, lumen, netra) -> 4x2 full symmetric rows */
+#gallery-s .gal:has(> figure:nth-child(8):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+/* 10-12 figures (radar-hsi = 11) -> 4x3 instead of 3x4 so everything fits on 1 page */
+#gallery-s .gal:has(> figure:nth-child(10)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0.45rem 0.68rem !important;
+}
+
+/* Uniform figure cards, titles, body text, stat numbers & notes */
 #gallery-s .gal figure {
   margin: 0 !important;
-  padding: 0.38rem 0.58rem !important;
+  padding: 0.55rem 0.72rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 #gallery-s .gal figcaption {
-  font-size: 0.8rem !important;
-  margin-bottom: 0.16rem !important;
-  line-height: 1.18 !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  margin: 0 0 0.28rem !important;
+  white-space: normal !important;
 }
-#gallery-s .gal svg {
-  max-height: 68px !important;
+#gallery-s .gal figure svg {
   width: 100% !important;
   height: auto !important;
+  max-height: 112px !important;
+  margin: auto 0 !important;
+  display: block !important;
 }
-#gallery-s .gal .n,
+#gallery-s .gal figure svg text {
+  font-size: 9px !important;
+}
+/* Tighter SVG cap on 3-row grids (9 figs -> 3x3, 10+ figs -> 4x3) so full section fits 800px height cleanly */
+#gallery-s .gal:has(> figure:nth-child(9):last-child) figure svg {
+  max-height: 82px !important;
+}
+#gallery-s .gal:has(> figure:nth-child(10)) figure svg {
+  max-height: 66px !important;
+}
+#gallery-s .gal:has(> figure:nth-child(9):last-child) figure,
+#gallery-s .gal:has(> figure:nth-child(10)) figure {
+  padding: 0.44rem 0.62rem !important;
+}
+#gallery-s .gal .sk {
+  height: 16px !important;
+  margin: 0.15rem 0 0.25rem !important;
+}
+#gallery-s .gal .big {
+  font-size: 1.55rem !important;
+  line-height: 1.1 !important;
+  margin: 0.1rem 0 0.18rem !important;
+}
+#gallery-s .gal figure > p:not(.n) {
+  font-size: 0.72rem !important;
+  line-height: 1.28 !important;
+  margin: 0.08rem 0 0 !important;
+}
 #gallery-s .gal .lg {
   font-size: 0.68rem !important;
-  line-height: 1.22 !important;
-  margin-top: 0.18rem !important;
+  line-height: 1.28 !important;
+  gap: 0.22rem 0.65rem !important;
+  margin-top: 0.2rem !important;
 }
+#gallery-s .gal .lg i {
+  width: 0.56rem !important;
+  height: 0.56rem !important;
+}
+#gallery-s .gal .n {
+  font-size: 0.68rem !important;
+  line-height: 1.28 !important;
+  margin: 0.24rem 0 0 !important;
+}
+
+/* Strictly single-row metrics band with uniform equal-width cards & typography */
 #gallery-s .kpi-band {
-  margin-top: 0.45rem !important;
-  padding: 0.4rem 0.75rem !important;
-  gap: 0.3rem 0.75rem !important;
+  display: grid !important;
+  grid-template-columns: none !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(0, 1fr) !important;
+  gap: 0.55rem 0.85rem !important;
+  margin: 0 !important;
+  padding: 0.5rem 0.88rem !important;
+  align-items: stretch !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+#gallery-s .kpi-band .kpi-item {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  padding: 4px 6px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
 #gallery-s .kpi-band .kpi-item b,
 #gallery-s .kpi-band .kpi-item strong {
-  font-size: 1.15rem !important;
+  font-size: 1.25rem !important;
+  line-height: 1.1 !important;
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 #gallery-s .kpi-band .kpi-item span {
   font-size: 0.74rem !important;
-  margin-top: 0.08rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  margin-top: 0.14rem !important;
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 #gallery-s .kpi-band .kpi-item small {
-  font-size: 0.65rem !important;
+  font-size: 0.64rem !important;
+  line-height: 1.25 !important;
+  margin-top: 0.08rem !important;
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 #gallery-s .sec-foot {
-  margin-top: 0.65rem !important;
+  margin: 0.15rem 0 0 !important;
+  flex-shrink: 0 !important;
 }
 @media (max-width: 1020px) {
-  #gallery-s .gal { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #gallery-s .gal,
+  #gallery-s .gal:has(> figure:nth-child(8):last-child),
+  #gallery-s .gal:has(> figure:nth-child(10)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #gallery-s .kpi-band {
+    grid-auto-flow: row !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
 @media (max-width: 680px) {
-  #gallery-s .gal { grid-template-columns: 1fr !important; }
+  #gallery-s .gal,
+  #gallery-s .gal:has(> figure:nth-child(8):last-child),
+  #gallery-s .gal:has(> figure:nth-child(10)) {
+    grid-template-columns: 1fr !important;
+  }
+  #gallery-s .kpi-band {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 @media (max-width: 900px) {
