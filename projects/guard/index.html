@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GUARD: Physics-Informed Geomagnetic Storm Forecasting · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Hybrid TCN-LSTM forecasting of Earth's Dst geomagnetic index using ballistically aligned L1 solar-wind drivers, magnetospheric coupling physics, and asymmetric storm loss." />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b0b0e;--card:rgba(16,16,20,.9);--line:rgba(255,255,255,.12);
+  --ink:#f4f2ec;--muted:#b2b0ba;--box:#d4953a;--acc:#7dd3fc;--ok:#4ade80;--bad:#f87171;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Source Sans 3",system-ui,sans-serif;--serif:"STIX Two Text",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:clip}
+a{color:var(--box);text-decoration:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--box));z-index:40}
+.topnav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(11,11,14,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
+.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink);background:rgba(11,11,14,.6)}
+.topnav a.gh{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+.hero{min-height:100vh;padding:84px 24px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.hero-inner{max-width:960px;margin:0 auto}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.02em;margin:0 0 .25rem;line-height:1.02}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.7rem);color:var(--box);margin:0 0 1.2rem}
+.hero-lead{font-size:1.12rem;max-width:70ch;margin:0 auto 1.6rem;color:rgba(244,242,236,.88)}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left;padding:16px 20px;border-radius:12px;background:rgba(16,16,20,.72);border:1px solid var(--line);margin:0 auto 1.2rem;max-width:860px}
+.hero-meta span{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hero-meta strong{font-size:.94rem;color:var(--ink)}
+.hero-origin{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:0 0 1.35rem}
+.hero-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.tog{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.tog button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);cursor:pointer}
+.tog button.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+.hero-hooks{display:inline-flex;flex-wrap:wrap;gap:10px}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.88rem;border:1px solid var(--line);color:var(--ink)}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+
+.wrap{max-width:min(96vw,1480px);margin:0 auto;padding:0 20px}
+.story-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+.stage,.deck{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:0}
+.deck{display:flex;flex-direction:column;justify-content:space-between}
+.deck-body{flex:1 1 auto;overflow-y:auto}
+.step{display:none}.step.on{display:block}
+.ch-points{padding-left:1.1rem;list-style:none}
+.ch-points li{position:relative;padding-left:.85rem;border-left:2px solid rgba(125,211,252,.5)}
+.jargon{background:rgba(255,255,255,.045);border-left:3px solid var(--box);border-radius:6px}
+.jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
+.team{border-top:1px dashed var(--line);padding-top:.55rem;color:rgba(244,242,236,.85)}
+.team b{color:var(--acc);font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--line)}
+.deck-nav button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);font-size:.84rem;cursor:pointer}
+.deck-nav button:disabled{opacity:.38;cursor:not-allowed}
+.deck-pos{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.pipe-pill{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--muted);font-family:var(--mono);cursor:pointer}
+.pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+.dual-section{max-width:1180px;margin:0 auto;padding:72px 22px 96px}
+.dual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.dual-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--box);border-radius:12px;padding:18px 20px}
+.dual-card h3{font-family:var(--serif);margin:0 0 8px}
+.dual-card ul{margin:0;padding-left:1.1rem;color:rgba(244,242,236,.86)}
+.dual-card li{margin-bottom:6px}
+@media(max-width:900px){
+  .hero-meta,.dual-grid{grid-template-columns:1fr}
+  .story-pin{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224n" />
+<link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224r" />
+<script defer src="../../assets/js/deck-mode.js?v=20261224s"></script>
+</head>
+<body class="pl-mode">
+<div id="bar"></div>
+<nav class="topnav" aria-label="Project navigation">
+  <a class="back" href="../../#more-about">&larr; All projects</a>
+  <a class="gh" href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>GUARD</h1>
+    <p class="hero-sub">Physics-informed geomagnetic storm forecasting from L1 solar wind.</p>
+    <p class="hero-lead">Forecasts Earth&rsquo;s 1-hour-ahead <code>Dst</code> geomagnetic index by combining ballistically time-aligned ACE/DSCOVR solar-wind drivers, nonlinear magnetospheric coupling terms, and an asymmetric storm loss. Autoregressive <code>Dst</code> lags anchor short-lead accuracy while keeping multi-hour severe storm prediction an open challenge.</p>
+    <div class="hero-meta">
+      <div><span>Scientific Core</span><strong>TCN-LSTM &middot; Akasofu / Newell / Burton</strong></div>
+      <div><span>Primary Evidence</span><strong>R&sup2; 0.845 &middot; r = 0.920 &middot; RMSE 4.34 nT</strong></div>
+      <div><span>Key Caveat</span><strong>1h-ahead with Dst lags &middot; Kaggle mirror</strong></div>
+    </div>
+    <p class="hero-origin">Side research &middot; Space weather &middot; 5 interactive chapters &middot; v1.0.0 on GitHub</p>
+    <div class="hero-controls">
+      <div class="tog" role="group" aria-label="Reading level">
+        <span>Read:</span>
+        <button id="bpl" class="on" type="button">Plain English</button>
+        <button id="bte" type="button">Technical</button>
+      </div>
+      <nav class="hero-hooks" aria-label="Jump to section">
+        <a class="prim" href="#story">Explore the experiment &darr;</a>
+        <a href="#ev-canonical-section">Technical reference &darr;</a>
+      </nav>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main class="wrap" id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+      <div class="stage">
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="GUARD solar-wind forecasting pipeline animation"></svg>
+      </div>
+      <div class="deck">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav">
+          <button id="btn-prev" type="button" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 5</span>
+          <button id="btn-next" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="ev-band" id="ev-canonical-section" aria-labelledby="ev-title">
+  <h2 id="ev-title">Canonical Evidence Summary</h2>
+  <p class="ev-sub">GUARD cuts 1h-ahead Dst RMSE from 6.937 to 4.338 nT and raises R&sup2; from 0.606 to 0.845; autoregressive Dst lags anchor short lead time.</p>
+  <div class="ev-scroll">
+    <table class="ev-table">
+      <thead>
+        <tr>
+          <th>Experiment / Config</th>
+          <th>Dataset &amp; Scale</th>
+          <th>Provenance</th>
+          <th>Baseline vs. Verified Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Global 1h-ahead Forecast</strong></td>
+          <td>ACE / DSCOVR L1 solar wind &amp; Dst (Kaggle MagNet)</td>
+          <td><span class="ev-tag">Real Telemetry</span></td>
+          <td>Baseline R&sup2; 0.606 (6.937 nT) &rarr; <strong>GUARD R&sup2; 0.845 (4.338 nT, r = 0.920)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>MAE &amp; Validation Loss</strong></td>
+          <td>Chronological 70 / 10 / 20 split</td>
+          <td><span class="ev-tag">Real Telemetry</span></td>
+          <td>MAE 5.235 &rarr; <strong>3.109 nT</strong> &middot; Val loss 6.3440 &rarr; <strong>3.1543</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Moderate Storms (Dst &lt; &minus;30 nT)</strong></td>
+          <td>Weighted sampler + asymmetric storm loss</td>
+          <td><span class="ev-tag">Real Telemetry</span></td>
+          <td>Storm RMSE 13.342 &rarr; <strong>10.270 nT</strong> (&minus;23.0%)</td>
+        </tr>
+        <tr>
+          <td><strong>Severe Storms (Dst &lt; &minus;50 nT)</strong></td>
+          <td>Tail depression evaluation</td>
+          <td><span class="ev-tag">Real Telemetry</span></td>
+          <td>Severe RMSE 20.925 &rarr; <strong>17.336 nT</strong> (&minus;17.2%)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="dual-section" id="dual-use">
+  <h2>Why It Matters</h2>
+  <div class="dual-grid">
+    <div class="dual-card">
+      <h3>What It Demonstrates</h3>
+      <ul>
+        <li>Translating orbital-physics causality (<code>&tau; = X<sub>L1</sub> / v<sub>sw</sub></code>) directly into sequence alignment before deep learning.</li>
+        <li>Domain coupling features (IEF, dynamic pressure, Newell &amp; Akasofu terms) paired with asymmetric tail loss.</li>
+        <li>Honest separation between 1h-ahead lagged accuracy and harder multi-day storm lead times.</li>
+      </ul>
+    </div>
+    <div class="dual-card">
+      <h3>Space Weather Relevance</h3>
+      <ul>
+        <li>Supports LEO drag awareness, GNSS scintillation alerts, and power-grid geomagnetically induced current (GIC) risk monitoring.</li>
+        <li>Companion to <code>SPARTA-PINN</code> (orbital conjunction risk) under space-environment intelligence.</li>
+        <li>Full code, CITATION.cff, MIT license, and notebooks at <a href="https://github.com/human1sh/GUARD" target="_blank" rel="noopener noreferrer">github.com/human1sh/GUARD &nearr;</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+const CHAPTERS = [
+  {
+    pill: 'L1 Wind',
+    stage: 'Input', stagetech: 'ACE / DSCOVR Telemetry',
+    title: 'Listening upstream at Lagrange Point L1',
+    plain: 'Before a solar storm slams into Earth, it passes spacecraft parked 1.5 million km upstream. GUARD watches those magnetic field and plasma readings to get an early warning.',
+    tech: 'Uses raw IMF vector components (By, Bz), proton density, and bulk solar-wind speed from the NOAA/NASA ACE & DSCOVR MagNet archive paired with Earth Dst index labels.',
+    points: ['1.5 million km upstream warning station', 'Tracks southward Bz magnetic triggers', 'Chronological 70 / 10 / 20 temporal split'],
+    jargon: ['Dst Index', 'Disturbance Storm Time (nT): below −30 nT marks a moderate storm, below −50 nT a severe geomagnetic depression.'],
+    team: 'No random shuffling — strictly chronological splits prevent future-to-past solar-cycle leakage.',
+    hud: ['#7dd3fc', '1 · L1 UPSTREAM TELEMETRY', 'ACE / DSCOVR → Earth Magnetosphere', '1.5M km sunward warning node']
+  },
+  {
+    pill: 'Delay',
+    stage: 'Align', stagetech: 'Ballistic Transit Lag',
+    title: 'Matching cause and effect in travel time',
+    plain: 'Solar wind does not teleport. Fast wind arrives sooner than slow wind, so GUARD shifts each reading by its real physical travel time before feeding the neural network.',
+    tech: 'Pre-aligns driver channels (Bz, v_sw, P_dyn) using ballistic propagation delay τ = X_L1 / v_sw (typically 30–60 min), enforcing causal alignment inside sequence windows.',
+    points: ['Fast CME gusts close the gap in ~30 min', 'Slow ambient wind takes ~60 min', 'Removes lag ambiguity from the TCN receptive field'],
+    jargon: ['Ballistic Alignment', 'Shifting upstream L1 measurements forward in time by distance divided by solar-wind speed so drivers line up with Earth impact.'],
+    team: 'Explicit physics preprocessing reduces model burden compared to forcing an RNN to guess variable delays.',
+    hud: ['#d4953a', '2 · BALLISTIC ALIGNMENT', 'τ_delay = X_L1 / v_sw (30–60 min)', 'Causal driver synchronization']
+  },
+  {
+    pill: 'Coupling',
+    stage: 'Physics', stagetech: '16 Engineered Channels',
+    title: 'How solar energy actually enters Earth’s field',
+    plain: 'Raw speed and magnetic readings do not tell the whole story — energy floods in when fields connect just right. GUARD computes established magnetospheric energy-input formulas explicitly.',
+    tech: 'Engineers 16 physically motivated features: Interplanetary Electric Field (v·Bz), Dynamic Pressure (ρv²), Newell coupling dΦ_MP/dt, Akasofu ε Poynting flux proxy, and Burton-McPherron ring-current kinetics.',
+    points: ['IEF = v·Bz captures convection drive', 'Newell & Akasofu capture nonlinear coupling', 'Lagged Dst(t−1, t−2) grounds current energy state'],
+    jargon: ['Ring Current', 'A torus of trapped charged particles circling Earth whose buildup depresses the equatorial magnetic field (negative Dst).'],
+    team: 'Autoregressive Dst lags anchor baseline drift — the key factor enabling R² = 0.845 at 1h lead.',
+    hud: ['#7dd3fc', '3 · MAGNETOSPHERIC COUPLING', 'IEF · P_dyn · Newell · Akasofu ε', '16 physics-guided input channels']
+  },
+  {
+    pill: 'TCN-LSTM',
+    stage: 'Model', stagetech: 'Hybrid + Asymmetric Loss',
+    title: 'Fast triggers meet slow decay',
+    plain: 'Storms strike fast and fade slowly. GUARD pairs a dilated CNN for sharp shocks with an LSTM for long ring-current recovery, and penalizes missed storms much harder than quiet-day noise.',
+    tech: 'PhysicsTCNLSTM feeds dilated causal convolutions [32, 64, 128] into a 64-unit LSTM, trained with WeightedRandomSampler (10× on Dst < −30 nT) and PhysicsGuidedDstLoss (α = 8.0, λ_phys = 0.05).',
+    points: ['Dilated TCN catches sudden shock fronts', 'LSTM models multi-hour exponential decay', '8× asymmetric penalty focuses capacity on storm dips'],
+    jargon: ['Asymmetric Loss', 'An objective that punishes under-predicting a dangerous storm much more steeply than slight jitter during calm weather.'],
+    team: 'Cosine annealing LR schedule and gradient clipping stabilize training across extreme tail events.',
+    hud: ['#4ade80', '4 · HYBRID TCN-LSTM + LOSS', 'TCN [32,64,128] → LSTM(64)', 'α = 8.0 storm-weighted objective']
+  },
+  {
+    pill: 'Bench',
+    stage: 'Results', stagetech: '1h-Ahead Test Metrics',
+    title: 'Big global gains — and honest tail limits',
+    plain: 'Across the test set, GUARD cuts overall error by 37.5% and explains 84.5% of variance. Extreme storm peaks are still harder than calm days, and extending beyond 1h remains future work.',
+    tech: 'Test benchmark vs. pure solar-wind baseline: Val loss 6.3440 → 3.1543, R² 0.606 → 0.845, r 0.789 → 0.920, RMSE 6.937 → 4.338 nT, MAE 5.235 → 3.109 nT. Storm RMSE (−30 nT): 13.342 → 10.270 nT; Severe (−50 nT): 20.925 → 17.336 nT.',
+    points: ['Global RMSE: 6.937 → 4.338 nT (−37.5%)', 'Moderate storm RMSE: 13.342 → 10.270 nT', 'Severe storm RMSE: 20.925 → 17.336 nT'],
+    jargon: ['1h-Ahead Caveat', 'Autoregressive Dst lags make 1-hour forecasts sharp; true multi-hour/24h operational lead times are substantially more difficult.'],
+    team: 'Reproducible CLI, CITATION.cff, and MIT-licensed v1.0.0 release live on GitHub.',
+    hud: ['#d4953a', '5 · VERIFIED 1H BENCHMARKS', 'R² 0.845 · r = 0.920 · RMSE 4.34 nT', '−23% storm · −17% severe RMSE']
+  }
+];
+
+const strip = document.getElementById('pipe-strip');
+const body = document.getElementById('deck-body');
+const pos = document.getElementById('deck-pos');
+const prev = document.getElementById('btn-prev');
+const next = document.getElementById('btn-next');
+const svg = document.getElementById('stage-svg');
+let idx = 0;
+
+CHAPTERS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'pipe-pill' + (i === 0 ? ' on' : '');
+  b.type = 'button';
+  b.textContent = (i + 1) + ' ' + c.pill;
+  b.addEventListener('click', () => go(i));
+  strip.appendChild(b);
+
+  const div = document.createElement('div');
+  div.className = 'step' + (i === 0 ? ' on' : '');
+  div.innerHTML =
+    `<small>Chapter ${i + 1} of ${CHAPTERS.length}</small>` +
+    `<span class="stage-chip">${c.stage} · ${c.stagetech}</span>` +
+    `<h2>${c.title}</h2>` +
+    `<p class="pl">${c.plain}</p>` +
+    `<p class="te">${c.tech}</p>` +
+    `<ul class="ch-points">${c.points.map(p => `<li>${p}</li>`).join('')}</ul>` +
+    `<div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>` +
+    `<p class="team"><b>Key note:</b> ${c.team}</p>`;
+  body.appendChild(div);
+});
+
+const pills = Array.from(strip.children);
+const steps = Array.from(body.children);
+let raf = 0, t0 = performance.now();
+
+function drawHud(h) {
+  const [col, l1, l2, l3] = h;
+  return `<g id="stage-hud" class="hud-sync">` +
+    `<rect x="24" y="16" width="552" height="136" rx="12" fill="rgba(11,11,14,.86)" stroke="rgba(255,255,255,.16)"/>` +
+    `<text x="300" y="52" text-anchor="middle" fill="${col}" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700">${l1}</text>` +
+    `<text x="300" y="88" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="15.5">${l2}</text>` +
+    `<text x="300" y="122" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="15">${l3}</text>` +
+    `</g>`;
+}
+
+function render(now) {
+  const t = (now - t0) / 1000;
+  const hud = drawHud(CHAPTERS[idx].hud);
+  let art = '';
+  if (idx === 0) {
+    let waves = '';
+    for (let k = 0; k < 5; k++) {
+      const y = 260 + k * 42;
+      const pts = Array.from({length: 28}, (_, j) => `${70 + j * 17},${y + Math.sin(t * 2.1 - j * 0.45 + k) * 9}`).join(' ');
+      waves += `<polyline fill="none" stroke="${k === 2 ? '#d4953a' : '#7dd3fc'}" stroke-opacity="${k === 2 ? .95 : .42}" stroke-width="${k === 2 ? 3 : 2}" points="${pts}"/>`;
+    }
+    art = `${waves}<circle cx="70" cy="344" r="14" fill="#d4953a"/><text x="70" y="382" text-anchor="middle" fill="#f4f2ec" font-family="JetBrains Mono,monospace" font-size="14">L1</text>` +
+          `<circle cx="515" cy="344" r="32" fill="none" stroke="#7dd3fc" stroke-width="2.5"/><circle cx="515" cy="344" r="18" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="1.5"/>` +
+          `<text x="515" y="400" text-anchor="middle" fill="#f4f2ec" font-family="JetBrains Mono,monospace" font-size="14">Earth</text>`;
+  } else if (idx === 1) {
+    const p1 = 90 + ((t * 90) % 380);
+    const p2 = 90 + ((t * 165) % 380);
+    art = `<line x1="90" y1="280" x2="510" y2="280" stroke="rgba(255,255,255,.18)" stroke-dasharray="6 6"/>` +
+          `<line x1="90" y1="400" x2="510" y2="400" stroke="rgba(255,255,255,.18)" stroke-dasharray="6 6"/>` +
+          `<circle cx="${p1}" cy="280" r="10" fill="#7dd3fc"/><circle cx="${p2}" cy="400" r="12" fill="#d4953a"/>` +
+          `<text x="300" y="255" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono,monospace" font-size="15">Slow wind ~400 km/s (τ ≈ 60 min)</text>` +
+          `<text x="300" y="375" text-anchor="middle" fill="#d4953a" font-family="JetBrains Mono,monospace" font-size="15">Fast CME ~800 km/s (τ ≈ 30 min)</text>` +
+          `<text x="300" y="490" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="15">Shifting by τ = X_L1 / v_sw aligns arrival</text>`;
+  } else if (idx === 2) {
+    const labels = ['IEF = v·Bz', 'P_dyn = ρv²', 'Newell dΦ/dt', 'Akasofu ε'];
+    art = labels.map((lb, k) => {
+      const y = 215 + k * 72;
+      const w = 150 + 130 * (0.5 + 0.5 * Math.sin(t * 1.4 + k * 1.1));
+      return `<rect x="70" y="${y}" width="460" height="44" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>` +
+             `<rect x="70" y="${y}" width="${w}" height="44" rx="8" fill="${k % 2 ? 'rgba(212,149,58,.45)' : 'rgba(125,211,252,.38)'}"/>` +
+             `<text x="90" y="${y + 28}" fill="#f4f2ec" font-family="JetBrains Mono,monospace" font-size="15">${lb}</text>`;
+    }).join('');
+  } else if (idx === 3) {
+    const dst = Array.from({length: 44}, (_, j) => {
+      const x = 60 + j * 11;
+      const dip = -145 * Math.exp(-Math.pow((j - 19 - Math.sin(t) * 2) / 5.5, 2));
+      return `${x},${285 - dip * 0.9}`;
+    }).join(' ');
+    art = `<line x1="60" y1="285" x2="540" y2="285" stroke="rgba(255,255,255,.2)"/>` +
+          `<line x1="60" y1="355" x2="540" y2="355" stroke="#d4953a" stroke-dasharray="6 5"/>` +
+          `<text x="535" y="346" text-anchor="end" fill="#d4953a" font-family="JetBrains Mono,monospace" font-size="13">Dst = −30 nT</text>` +
+          `<polyline fill="none" stroke="#4ade80" stroke-width="3.2" points="${dst}"/>` +
+          `<text x="300" y="490" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="15">Asymmetric loss (α = 8×) guards storm dips</text>`;
+  } else {
+    const bars = [
+      ['Global RMSE (nT)', 6.937, 4.338, 22],
+      ['Storm <−30 nT', 13.342, 10.270, 22],
+      ['Severe <−50 nT', 20.925, 17.336, 22]
+    ];
+    art = bars.map(([lbl, b, g, mx], k) => {
+      const y = 215 + k * 96;
+      const wb = (b / mx) * 320, wg = (g / mx) * 320;
+      return `<text x="64" y="${y}" fill="#f4f2ec" font-family="JetBrains Mono,monospace" font-size="15">${lbl}</text>` +
+             `<rect x="64" y="${y + 10}" width="${wb}" height="20" rx="5" fill="rgba(248,113,113,.65)"/>` +
+             `<text x="${74 + wb}" y="${y + 25}" fill="#f87171" font-family="JetBrains Mono,monospace" font-size="14">${b.toFixed(2)}</text>` +
+             `<rect x="64" y="${y + 36}" width="${wg}" height="20" rx="5" fill="rgba(74,222,128,.8)"/>` +
+             `<text x="${74 + wg}" y="${y + 51}" fill="#4ade80" font-family="JetBrains Mono,monospace" font-size="14">${g.toFixed(2)}</text>`;
+    }).join('') + `<text x="300" y="520" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="14">Red: Baseline · Green: GUARD (R² 0.606 → 0.845)</text>`;
+  }
+  svg.innerHTML = hud + `<g id="anim-frame">${art}</g>`;
+  raf = requestAnimationFrame(render);
+}
+
+function go(i) {
+  idx = Math.max(0, Math.min(CHAPTERS.length - 1, i));
+  pills.forEach((p, k) => p.classList.toggle('on', k === idx));
+  steps.forEach((s, k) => s.classList.toggle('on', k === idx));
+  pos.textContent = (idx + 1) + ' / ' + CHAPTERS.length;
+  prev.disabled = idx === 0;
+  next.disabled = idx === CHAPTERS.length - 1;
+}
+prev.addEventListener('click', () => go(idx - 1));
+next.addEventListener('click', () => go(idx + 1));
+document.getElementById('bpl').addEventListener('click', () => { document.body.className = 'pl-mode'; bpl.classList.add('on'); bte.classList.remove('on'); });
+document.getElementById('bte').addEventListener('click', () => { document.body.className = 'te-mode'; bte.classList.add('on'); bpl.classList.remove('on'); });
+raf = requestAnimationFrame(render);
+</script>
+</body>
+</html>

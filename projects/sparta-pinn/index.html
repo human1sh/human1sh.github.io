@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SPARTA-PINN: LEO Conjunction Risk &amp; Collision Avoidance · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Physics-informed residual network for LEO satellite conjunction risk using B-plane covariance projection, analytical Foster Pc, autograd monotonicity, and temperature scaling." />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b0b0e;--card:rgba(16,16,20,.9);--line:rgba(255,255,255,.12);
+  --ink:#f4f2ec;--muted:#b2b0ba;--box:#d4953a;--acc:#7dd3fc;--ok:#4ade80;--bad:#f87171;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Source Sans 3",system-ui,sans-serif;--serif:"STIX Two Text",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:clip}
+a{color:var(--box);text-decoration:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--box));z-index:40}
+.topnav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(11,11,14,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
+.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink);background:rgba(11,11,14,.6)}
+.topnav a.gh{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+.hero{min-height:100vh;padding:84px 24px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.hero-inner{max-width:960px;margin:0 auto}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.02em;margin:0 0 .25rem;line-height:1.02}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.7rem);color:var(--box);margin:0 0 1.2rem}
+.hero-lead{font-size:1.12rem;max-width:70ch;margin:0 auto 1.6rem;color:rgba(244,242,236,.88)}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left;padding:16px 20px;border-radius:12px;background:rgba(16,16,20,.72);border:1px solid var(--line);margin:0 auto 1.2rem;max-width:860px}
+.hero-meta span{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hero-meta strong{font-size:.94rem;color:var(--ink)}
+.hero-origin{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:0 0 1.35rem}
+.hero-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.tog{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.tog button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);cursor:pointer}
+.tog button.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+.hero-hooks{display:inline-flex;flex-wrap:wrap;gap:10px}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.88rem;border:1px solid var(--line);color:var(--ink)}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+
+.wrap{max-width:min(96vw,1480px);margin:0 auto;padding:0 20px}
+.story-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+.stage,.deck{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:0}
+.deck{display:flex;flex-direction:column;justify-content:space-between}
+.deck-body{flex:1 1 auto;overflow-y:auto}
+.step{display:none}.step.on{display:block}
+.ch-points{padding-left:1.1rem;list-style:none}
+.ch-points li{position:relative;padding-left:.85rem;border-left:2px solid rgba(125,211,252,.5)}
+.jargon{background:rgba(255,255,255,.045);border-left:3px solid var(--box);border-radius:6px}
+.jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
+.team{border-top:1px dashed var(--line);padding-top:.55rem;color:rgba(244,242,236,.85)}
+.team b{color:var(--acc);font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--line)}
+.deck-nav button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);font-size:.84rem;cursor:pointer}
+.deck-nav button:disabled{opacity:.38;cursor:not-allowed}
+.deck-pos{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.pipe-pill{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--muted);font-family:var(--mono);cursor:pointer}
+.pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+.dual-section{max-width:1180px;margin:0 auto;padding:72px 22px 96px}
+.dual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.dual-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--box);border-radius:12px;padding:18px 20px}
+.dual-card h3{font-family:var(--serif);margin:0 0 8px}
+.dual-card ul{margin:0;padding-left:1.1rem;color:rgba(244,242,236,.86)}
+.dual-card li{margin-bottom:6px}
+@media(max-width:900px){
+  .hero-meta,.dual-grid{grid-template-columns:1fr}
+  .story-pin{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224n" />
+<link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224r" />
+<script defer src="../../assets/js/deck-mode.js?v=20261224s"></script>
+</head>
+<body class="pl-mode">
+<div id="bar"></div>
+<nav class="topnav" aria-label="Project navigation">
+  <a class="back" href="../../#more-about">&larr; All projects</a>
+  <a class="gh" href="https://github.com/human1sh/SPARTA" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>SPARTA-PINN</h1>
+    <p class="hero-sub">Physics-constrained LEO conjunction risk &amp; maneuver triage.</p>
+    <p class="hero-lead">Couples Encounter B-plane covariance geometry, analytical Foster 2D Gaussian collision probability (<code>P<sub>c</sub></code>), autograd monotonicity constraints (<code>&part;P/&part;r<sub>miss</sub> &le; 0</code>), and L-BFGS temperature scaling to produce calibrated satellite collision-avoidance briefs. Prototype tested against analytical astrodynamics and unit tests; live CDM integration remains future work.</p>
+    <div class="hero-meta">
+      <div><span>Scientific Core</span><strong>B-Plane &middot; Foster P<sub>c</sub> &middot; Monotonic PINN</strong></div>
+      <div><span>Primary Evidence</span><strong>ROC-AUC 0.9853 &middot; ECE 0.0102</strong></div>
+      <div><span>Verification</span><strong>0.0000 monotonicity viol. &middot; 7/7 pytest</strong></div>
+    </div>
+    <p class="hero-origin">Side research &middot; Space traffic management &middot; 5 interactive chapters &middot; Updated on GitHub</p>
+    <div class="hero-controls">
+      <div class="tog" role="group" aria-label="Reading level">
+        <span>Read:</span>
+        <button id="bpl" class="on" type="button">Plain English</button>
+        <button id="bte" type="button">Technical</button>
+      </div>
+      <nav class="hero-hooks" aria-label="Jump to section">
+        <a class="prim" href="#story">Explore the experiment &darr;</a>
+        <a href="#ev-canonical-section">Technical reference &darr;</a>
+      </nav>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main class="wrap" id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+      <div class="stage">
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="SPARTA-PINN orbital conjunction pipeline animation"></svg>
+      </div>
+      <div class="deck">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav">
+          <button id="btn-prev" type="button" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 5</span>
+          <button id="btn-next" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="ev-band" id="ev-canonical-section" aria-labelledby="ev-title">
+  <h2 id="ev-title">Canonical Evidence Summary</h2>
+  <p class="ev-sub">Temperature-scaled SPARTA-PINN improves ROC-AUC to 0.9853, cuts ECE to 0.0102, and holds zero monotonicity violations across conjunction telemetry.</p>
+  <div class="ev-scroll">
+    <table class="ev-table">
+      <thead>
+        <tr>
+          <th>Experiment / Config</th>
+          <th>Dataset &amp; Check</th>
+          <th>Provenance</th>
+          <th>Baseline vs. Verified Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Risk Discrimination</strong></td>
+          <td>LEO conjunction telemetry (<code>data/telemetry.csv</code>)</td>
+          <td><span class="ev-tag">Telemetry + Sim</span></td>
+          <td>Baseline 0.9751 &rarr; <strong>Calibrated SPARTA-PINN 0.9853 ROC-AUC</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Probability Calibration</strong></td>
+          <td>Post-hoc L-BFGS temperature scaling</td>
+          <td><span class="ev-tag">Telemetry + Sim</span></td>
+          <td>ECE 0.0130 &rarr; <strong>0.0102</strong> (&lt; 0.020 target)</td>
+        </tr>
+        <tr>
+          <td><strong>Proper Scoring Rule</strong></td>
+          <td>Brier score evaluation</td>
+          <td><span class="ev-tag">Telemetry + Sim</span></td>
+          <td>Baseline 0.0380 &rarr; <strong>0.0210 Brier score</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Astrodynamics &amp; Physics Check</strong></td>
+          <td>Foster P<sub>c</sub>, B-plane &amp; CW &Delta;v + autograd penalty</td>
+          <td><span class="ev-tag">Analytical + Unit Tests</span></td>
+          <td>Unconstrained MLP violates &rarr; <strong>0.0000 violations</strong> &middot; <strong>7/7 pytest pass</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="dual-section" id="dual-use">
+  <h2>Why It Matters</h2>
+  <div class="dual-grid">
+    <div class="dual-card">
+      <h3>What It Demonstrates</h3>
+      <ul>
+        <li>Clean astrodynamic modeling: 3D-to-2D Encounter B-plane projection, Foster 2D Gaussian <code>P<sub>c</sub></code>, and Clohessy&ndash;Wiltshire <code>&Delta;v</code> sizing.</li>
+        <li>Soft autograd monotonicity guarantees paired with post-hoc temperature calibration (low ECE + Brier).</li>
+        <li>End-to-end engineering: YAML configs, batch inference, automated PDF/Markdown briefs, and passing pytest CI.</li>
+      </ul>
+    </div>
+    <div class="dual-card">
+      <h3>Space Traffic Relevance</h3>
+      <ul>
+        <li>Directly aligned with Space Traffic Management (STM) and autonomous collision-avoidance screening.</li>
+        <li>Distinct companion to <code>GUARD</code> (space-weather solar-wind forecasting).</li>
+        <li>Full source, tests, and CLI live at <a href="https://github.com/human1sh/SPARTA" target="_blank" rel="noopener noreferrer">github.com/human1sh/SPARTA &nearr;</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+const CHAPTERS = [
+  {
+    pill: 'State',
+    stage: 'Input', stagetech: 'Conjunction Geometry',
+    title: 'Two objects, one tight window',
+    plain: 'In low Earth orbit, satellites cross paths at 7–14 km/s with position uncertainty ellipses. SPARTA-PINN takes those close-approach states and asks whether to move or stand by.',
+    tech: 'Ingests relative state vectors (r_rel, v_rel), combined 3D covariance, hard-body radius (HBR), and orbital telemetry via configurable YAML pipelines.',
+    points: ['Relative position & velocity state vectors', '3D combined covariance uncertainty ellipses', 'Combined hard-body collision radius (HBR)'],
+    jargon: ['Conjunction Event', 'A predicted close pass between two resident space objects where their uncertainty clouds may overlap.'],
+    team: 'Clear maneuver threshold separates EXECUTE MANEUVER from STANDBY briefs.',
+    hud: ['#7dd3fc', '1 · LEO ENCOUNTER STATE', 'r_rel, v_rel & 3D Covariance', 'High-speed orbital close approach']
+  },
+  {
+    pill: 'B-Plane',
+    stage: 'Project', stagetech: '2D Encounter Plane',
+    title: 'Flattening a 3D flyby into 2D',
+    plain: 'Because satellites pass almost instantaneously along their flight path, all that matters is how close they miss sideways. Projecting onto that flat plane makes collision math exact.',
+    tech: 'b_plane_transform projects 3D relative position and covariance orthogonally to v_rel, yielding 2D miss components (x₀, y₀) and reduced 2×2 covariance Σ_2D.',
+    points: ['Orthogonal plane perpendicular to relative velocity', 'Reduces 3D covariance to exact 2D ellipse', 'Verified by unit tests in test_astrodynamics.py'],
+    jargon: ['Encounter B-Plane', 'The 2D plane perpendicular to relative velocity at closest approach where miss distance and covariance are measured.'],
+    team: 'Clean algebraic transform decouples geometry from statistical risk scoring.',
+    hud: ['#d4953a', '2 · B-PLANE PROJECTION', '3D (r_rel, Σ_3D) → 2D (x₀, y₀, Σ_2D)', 'Orthogonal to relative velocity']
+  },
+  {
+    pill: 'Foster Pc',
+    stage: 'Anchor', stagetech: '2D Gaussian Integral',
+    title: 'Benchmarking probability with classical math',
+    plain: 'Before trusting a neural network, you compute the classical analytical collision probability over the combined spacecraft circle — checked against millions of random draws.',
+    tech: 'foster_collision_probability integrates the 2D Gaussian PDF over the HBR disk and anchors risk alongside Clohessy–Wiltshire along-track Δv maneuver estimates.',
+    points: ['Closed-form / numerical 2D Gaussian integration', 'Benchmarked against 2M-sample Monte Carlo', 'CW Δv sizing estimates fuel cost of moving'],
+    jargon: ['Foster Pc', 'Standard operational NASA/STM method integrating positional uncertainty over the combined satellite collision cross-section.'],
+    team: 'Analytical physics anchors keep neural predictions grounded in real orbital risk.',
+    hud: ['#7dd3fc', '3 · ANALYTICAL FOSTER Pc', '2D Gaussian integral over HBR disk', 'Plus Clohessy–Wiltshire Δv sizing']
+  },
+  {
+    pill: 'PINN',
+    stage: 'Constrain', stagetech: 'Monotonicity + Scaling',
+    title: 'Moving farther away can never raise risk',
+    plain: 'A sloppy neural net can hallucinate higher collision risk when you increase miss distance. SPARTA-PINN penalizes that physically impossible slope and calibrates its probabilities.',
+    tech: 'Residual network trained with autograd monotonicity penalty (∂P_risk / ∂r_miss ≤ 0), followed by L-BFGS post-hoc temperature scaling (T) on validation logits to minimize ECE.',
+    points: ['Autograd penalty enforces ∂P/∂r_miss ≤ 0', 'L-BFGS temperature scaling calibrates confidence', 'Achieves 0.0000 monotonicity violations'],
+    jargon: ['ECE (Calibration)', 'Expected Calibration Error: if a model predicts 10% risk, roughly 10% of those events should actually be high-risk.'],
+    team: 'Calibration matters as much as AUC when fuel and false maneuvers carry real operational cost.',
+    hud: ['#4ade80', '4 · MONOTONIC PINN + L-BFGS', '∂P_risk / ∂r_miss ≤ 0 (autograd)', 'Post-hoc temperature scaling T']
+  },
+  {
+    pill: 'Bench',
+    stage: 'Results', stagetech: 'Metrics & Briefs',
+    title: 'High discrimination, tight calibration, passing CI',
+    plain: 'The calibrated model separates high-risk passes cleanly (0.9853 AUC), keeps probability error around 1%, passes all 7 unit tests, and outputs ready-to-read tactical briefs.',
+    tech: 'Baseline vs. Calibrated SPARTA-PINN: ROC-AUC 0.9751 → 0.9853, ECE 0.0130 → 0.0102, Brier 0.0380 → 0.0210, monotonicity violations → 0.0000. Automated PDF/Markdown brief generator verified via pytest (7/7 passed).',
+    points: ['ROC-AUC: 0.9751 → 0.9853', 'ECE: 0.0130 → 0.0102 · Brier: 0.0380 → 0.0210', '7/7 pytest pass (astrodynamics, loss, model, pipeline)'],
+    jargon: ['Tactical Brief', 'Automated event report summarizing geometry, Pc, calibrated risk, CW Δv, and recommended action.'],
+    team: 'Live operational deployment would connect directly to real CSpOC / IS4OM CDM feeds.',
+    hud: ['#d4953a', '5 · VERIFIED BENCHMARKS', 'AUC 0.9853 · ECE 0.0102 · Brier 0.0210', '0 violations · 7/7 pytest passing']
+  }
+];
+
+const strip = document.getElementById('pipe-strip');
+const body = document.getElementById('deck-body');
+const pos = document.getElementById('deck-pos');
+const prev = document.getElementById('btn-prev');
+const next = document.getElementById('btn-next');
+const svg = document.getElementById('stage-svg');
+let idx = 0;
+
+CHAPTERS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'pipe-pill' + (i === 0 ? ' on' : '');
+  b.type = 'button';
+  b.textContent = (i + 1) + ' ' + c.pill;
+  b.addEventListener('click', () => go(i));
+  strip.appendChild(b);
+
+  const div = document.createElement('div');
+  div.className = 'step' + (i === 0 ? ' on' : '');
+  div.innerHTML =
+    `<small>Chapter ${i + 1} of ${CHAPTERS.length}</small>` +
+    `<span class="stage-chip">${c.stage} · ${c.stagetech}</span>` +
+    `<h2>${c.title}</h2>` +
+    `<p class="pl">${c.plain}</p>` +
+    `<p class="te">${c.tech}</p>` +
+    `<ul class="ch-points">${c.points.map(p => `<li>${p}</li>`).join('')}</ul>` +
+    `<div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>` +
+    `<p class="team"><b>Key note:</b> ${c.team}</p>`;
+  body.appendChild(div);
+});
+
+const pills = Array.from(strip.children);
+const steps = Array.from(body.children);
+let t0 = performance.now();
+
+function drawHud(h) {
+  const [col, l1, l2, l3] = h;
+  return `<g id="stage-hud" class="hud-sync">` +
+    `<rect x="24" y="16" width="552" height="136" rx="12" fill="rgba(11,11,14,.86)" stroke="rgba(255,255,255,.16)"/>` +
+    `<text x="300" y="52" text-anchor="middle" fill="${col}" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700">${l1}</text>` +
+    `<text x="300" y="88" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="15.5">${l2}</text>` +
+    `<text x="300" y="122" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="15">${l3}</text>` +
+    `</g>`;
+}
+
+function render(now) {
+  const t = (now - t0) / 1000;
+  const hud = drawHud(CHAPTERS[idx].hud);
+  let art = '';
+  if (idx === 0) {
+    const a = t * 0.9;
+    art = `<ellipse cx="300" cy="340" rx="185" ry="70" fill="none" stroke="rgba(125,211,252,.35)" stroke-width="2" transform="rotate(-14 300 340)"/>` +
+          `<ellipse cx="300" cy="340" rx="165" ry="88" fill="none" stroke="rgba(212,149,58,.4)" stroke-width="2" transform="rotate(22 300 340)"/>` +
+          `<circle cx="${300 + 185 * Math.cos(a)}" cy="${340 + 70 * Math.sin(a)}" r="8" fill="#7dd3fc"/>` +
+          `<circle cx="${300 + 165 * Math.cos(-a + 1.2)}" cy="${340 + 88 * Math.sin(-a + 1.2)}" r="8" fill="#d4953a"/>` +
+          `<text x="300" y="495" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="14">Two crossing LEO orbits approaching conjunction</text>`;
+  } else if (idx === 1) {
+    const pulse = 1 + 0.08 * Math.sin(t * 2);
+    art = `<rect x="130" y="195" width="340" height="270" rx="14" fill="rgba(125,211,252,.05)" stroke="rgba(125,211,252,.35)" stroke-dasharray="6 6"/>` +
+          `<ellipse cx="300" cy="330" rx="${95 * pulse}" ry="${52 * pulse}" fill="rgba(212,149,58,.14)" stroke="#d4953a" stroke-width="2" transform="rotate(-24 300 330)"/>` +
+          `<circle cx="300" cy="330" r="14" fill="none" stroke="#4ade80" stroke-width="2"/>` +
+          `<circle cx="355" cy="308" r="7" fill="#7dd3fc"/><line x1="300" y1="330" x2="355" y2="308" stroke="#f4f2ec" stroke-dasharray="4 4"/>` +
+          `<text x="300" y="505" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="14">Miss vector (x₀, y₀) &amp; 2×2 covariance ellipse Σ_2D</text>`;
+  } else if (idx === 2) {
+    const r = 34 + 6 * Math.sin(t * 1.8);
+    art = `<circle cx="300" cy="330" r="115" fill="rgba(125,211,252,.08)" stroke="rgba(125,211,252,.28)"/>` +
+          `<circle cx="300" cy="330" r="72" fill="rgba(125,211,252,.14)" stroke="rgba(125,211,252,.45)"/>` +
+          `<circle cx="300" cy="330" r="${r}" fill="rgba(212,149,58,.32)" stroke="#d4953a" stroke-width="2.5"/>` +
+          `<text x="300" y="335" text-anchor="middle" fill="#f4f2ec" font-family="JetBrains Mono,monospace" font-size="15">HBR</text>` +
+          `<text x="300" y="495" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="14">Analytical Foster Pc integral inside HBR disk</text>`;
+  } else if (idx === 3) {
+    const bad = Array.from({length: 30}, (_, j) => `${75 + j * 15},${230 + j * 7 + (j === 15 ? -55 : 0)}`).join(' ');
+    const good = Array.from({length: 30}, (_, j) => `${75 + j * 15},${225 + 210 * (1 - Math.exp(-j / 9))}`).join(' ');
+    art = `<polyline fill="none" stroke="#f87171" stroke-width="2.2" stroke-dasharray="6 5" points="${bad}"/>` +
+          `<polyline fill="none" stroke="#4ade80" stroke-width="3.2" points="${good}"/>` +
+          `<text x="300" y="495" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="14">Red dashed: illegal spike · Green: monotonic ∂P/∂r ≤ 0</text>`;
+  } else {
+    const bars = [
+      ['ROC-AUC', 0.9751, 0.9853, 1.0],
+      ['1 − ECE', 0.9870, 0.9898, 1.0],
+      ['1 − Brier', 0.9620, 0.9790, 1.0]
+    ];
+    art = bars.map(([lbl, b, g, mx], k) => {
+      const y = 215 + k * 96;
+      const wb = ((b - 0.9) / 0.1) * 320, wg = ((g - 0.9) / 0.1) * 320;
+      return `<text x="64" y="${y}" fill="#f4f2ec" font-family="JetBrains Mono,monospace" font-size="15">${lbl}</text>` +
+             `<rect x="64" y="${y + 10}" width="${wb}" height="20" rx="5" fill="rgba(248,113,113,.65)"/>` +
+             `<text x="${74 + wb}" y="${y + 25}" fill="#f87171" font-family="JetBrains Mono,monospace" font-size="14">${b.toFixed(4)}</text>` +
+             `<rect x="64" y="${y + 36}" width="${wg}" height="20" rx="5" fill="rgba(74,222,128,.8)"/>` +
+             `<text x="${74 + wg}" y="${y + 51}" fill="#4ade80" font-family="JetBrains Mono,monospace" font-size="14">${g.toFixed(4)}</text>`;
+    }).join('') + `<text x="300" y="520" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="14">Red: Baseline · Green: Calibrated SPARTA-PINN (0.90–1.00)</text>`;
+  }
+  svg.innerHTML = hud + `<g id="anim-frame">${art}</g>`;
+  requestAnimationFrame(render);
+}
+
+function go(i) {
+  idx = Math.max(0, Math.min(CHAPTERS.length - 1, i));
+  pills.forEach((p, k) => p.classList.toggle('on', k === idx));
+  steps.forEach((s, k) => s.classList.toggle('on', k === idx));
+  pos.textContent = (idx + 1) + ' / ' + CHAPTERS.length;
+  prev.disabled = idx === 0;
+  next.disabled = idx === CHAPTERS.length - 1;
+}
+prev.addEventListener('click', () => go(idx - 1));
+next.addEventListener('click', () => go(idx + 1));
+document.getElementById('bpl').addEventListener('click', () => { document.body.className = 'pl-mode'; bpl.classList.add('on'); bte.classList.remove('on'); });
+document.getElementById('bte').addEventListener('click', () => { document.body.className = 'te-mode'; bte.classList.add('on'); bpl.classList.remove('on'); });
+requestAnimationFrame(render);
+</script>
+</body>
+</html>
