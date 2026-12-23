@@ -183,7 +183,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
     <p class="lead">A unified space-to-ground SciML system fusing 4.68M real hourly CPCB records across 83 stations (<code>15.4%</code> missing, <code>5</code> flatline QA flags), NASA FIRMS fires, ERA5 PBLH, and ISRO INSAT-3DR. On matched 25-feature OOD 2025, <code>HistGBR</code> beats PINN on MAE (<code>29.99</code> vs <code>31.37</code>); the PINN adds <code>0%</code> physical violations, adaptive 90% conformal bands, and <code>29.47 KB</code> INT8 ONNX deployment.</p>
     <div class="hero-brief">
       <div><span>Ground &amp; Satellite Scale</span><strong>4.68M CPCB Hrs · 83 Stations · 5 Regimes</strong></div>
-      <div><span>Physics Honesty</span><strong>5.0× ↓ Wind Violations · 0.5062 GRAP-IV F1</strong></div>
+      <div><span>Physics Honesty</span><strong>5.0× ↓ Wind Violations · 0.5062 GRAP-IV F1 (PINN λ=5, 2025 OOD)</strong></div>
       <div><span>Edge Deployment</span><strong>29.47 KB ONNX INT8 · 0.326 ms · ΔR² +0.0004</strong></div>
     </div>
     <p class="hero-origin">Integrates &amp; supersedes standalone PRAVAAH &middot; 2019–2025 real observations · FastAPI + Docker ready.</p>
@@ -287,9 +287,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
     <div class="dual-box">
       <h3>Civil EO &amp; Air-Quality Value <span class="pill-c">Civil</span></h3>
       <ul>
-        <li><strong>Regional air-quality forecasting:</strong> Gives urban air-quality agencies 24–48 h smoke advection lead time paired with honest 90% conformal error bands.</li>
-        <li><strong>Multi-wavelength sovereign readiness:</strong> Co-registers EOS-04 C-band SAR with optical imagery and normalizes Resourcesat-2 LISS-III across seasons.</li>
-        <li><strong>Featherweight serving:</strong> FastAPI + Docker wraps the <code>29.47 KB</code> ONNX INT8 model at <code>786.1k samples/s</code> on CPU, returning <code>pm25_ugm3</code>, cluster-calibrated <code>p10/p90</code> conformal bounds (<code>±30.2</code> to <code>±93.0</code>), <code>grap_tier</code>, and <code>dominant_driver</code>.</li>
+        <li><strong>Regional air-quality forecasting:</strong> Prototype forecasts estimate 24–48 h smoke-advection patterns, accompanied by calibrated 90% conformal uncertainty intervals.</li>
+        <li><strong>Multi-sensor EO integration:</strong> Co-registers EOS-04 C-band SAR with optical imagery and normalizes Resourcesat-2 LISS-III across seasons.</li>
+        <li><strong>Edge inference:</strong> FastAPI + Docker wraps the <code>29.47 KB</code> ONNX INT8 model at <code>786.1k samples/s</code> on CPU, returning <code>pm25_ugm3</code>, cluster-calibrated <code>p10/p90</code> conformal bounds (<code>±30.2</code> to <code>±93.0</code>), <code>grap_tier</code>, and <code>dominant_driver</code>.</li>
       </ul>
     </div>
     <div class="dual-box">
