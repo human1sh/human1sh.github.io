@@ -347,8 +347,8 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 
 </style>
 <script src="basins.js"></script>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223h" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223s" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223j" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223u" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -575,15 +575,6 @@ const PROJECT = {
       ],
       jargon: ['Input: Cartosat-3 + OSM', 'Before any model trains, the pipeline percentile-stretches the 11-bit satellite scene (2nd–98th pct) and pairs it with 298 OpenStreetMap polygons, auditing missing pixels and band alignment first.'],
       team: 'Starts from a real district planning need (MGNREGA / Mission Amrit Sarovar), not from picking a trendy model architecture.' },
-    { m: 'baseline', h: 'Why both rule-based and raw ML fail first',
-      plain: 'A spectral water rule raised 207 false alarms on 37 test tiles from shadows and wet soil. Our first unaligned YOLOv8n scored even lower (0.106 AP@50), missing nearly 9 of 10 reference ponds.',
-      tech: 'On 37 held-out test tiles (44 ponds), the classical 4-band NDWI/NDVI + morphology baseline scored 0.2360 AP@50 with 207 false positives (F1 0.1812). Unaligned YOLOv8n (FCC 416 px, 20 ep) stalled at 0.1058 AP@50 (TP 6 / FP 11 / FN 48).',
-      points: [
-        ['Colour rule', 'High recall (0.568), but only 0.108 precision because wet soil mimics water.'],
-        ['Raw YOLOv8n', 'High-confidence guesses missed 48 ponds because labels did not match water edges.']
-      ],
-      jargon: ['NDWI / AP@50', 'NDWI compares green against near-infrared light to spotlight open water. AP@50 measures how reliably predicted boxes overlap real ponds by at least 50% (IoU ≥ 0.50).'],
-      team: 'Establishes an honest classical and raw-ML baseline first, so every later improvement can be measured cleanly.' },
     { m: 'raw', h: 'A 56 m systematic shift in the raw scene',
       plain: 'Overlaying map polygons directly on the Cartosat-3 scene revealed every outline shifted the same way by ~56 m. The detector was not failing randomly—its training labels sat off the true water edges.',
       tech: 'Un-orthorectified Cartosat-3 imagery carried a systematic global RPC geolocation bias relative to WGS84/OSM. Without DEM correction, the entire scene sat +20 px East (+22.0 m) and −48 px North (−52.8 m) off GPS labels (~56 m total).',
@@ -644,11 +635,6 @@ const PROJECT = {
       ],
       jargon: ['Output: Polygon-exact audit', 'Bounding boxes include dry banks and trees. Using the snapped polygon outline as an exact aperture measures only true open-water pixels inside each basin, classifying it Active (≥40%), Partial (15–40%), or Dry (<15%).'],
       team: 'Turns calibrated model outputs into an actionable, uncertainty-bounded decision report.' },
-    { m: 'explore', x: 1, h: 'Inspecting threshold sensitivity live',
-      plain: 'Adjust NDWI and NDVI cutoffs or click any basin dot to inspect how borderline ponds flip classification state across the 281 real Vizianagaram outlines.',
-      tech: 'Interactive sensitivity explorer around the default NDWI ≥ 0.26 / NDVI ≤ 0.18 thresholds. Click any dot to inspect its real coordinates, fill area, spectral indices, and normalized polygon silhouette.',
-      jargon: ['Sensitivity check', 'Sliders apply a fast linear sensitivity approximation around the real baseline telemetry so you can see which boundary basins flip status first when water-mask cutoffs tighten or relax.'],
-      team: 'Makes the final audit inspectable and transparent instead of asking reviewers to take a summary number on faith.' },
     { m: 'fusion', stage: 'SAR+Opt', stagetech: 'EOS-04 + LISS-3',
       h: 'Keeping water visible under cloud blackout',
       plain: 'When clouds obscure optical bands, MNDWI collapses to 0.000 IoU. Pairing LISS-3 with EOS-04 C-band SAR lets a compact FusionUNet hold 0.376 IoU zero-shot on Bengaluru (while arid Anantapur remains weak).',
@@ -678,7 +664,17 @@ const PROJECT = {
         ['Anantapur (most stressed)', 'Only 683 bodies ≥0.5 ha (5.5× fewer than Bengaluru, 2× fewer than Vizianagaram) and lowest NDVI (0.253) — stress index 90.8/100.']
       ],
       jargon: ['Inland parity filter', 'Coastal scenes like Vizianagaram include the Bay of Bengal; removing connected water components >5,000 ha ensures tanks and lakes are compared apples-to-apples across inland cities.'],
-      team: 'Scales a single-district benchmark to a reusable nationwide screening index on 100% free ISRO data.' }
+      team: 'Scales a single-district benchmark to a reusable nationwide screening index on 100% free ISRO data.' },
+    { m: 'results', stage: 'Benchmarks', stagetech: 'Plots & Curves',
+      h: 'Final AP@50 waterfall, precision & drought summary',
+      plain: 'With every registration, split, QA gate, SAR+optical fusion, and hydrology step shown live, this closing chapter compares the verified AP@50 waterfall and 3-city drought stress side by side.',
+      tech: 'Cartosat-3 (37 held-out tiles, 44 ponds): AP@50 raw 0.1058 → +2D FFT 0.2561 → +512px EO-safe 0.3834. Spectral-audited precision: 0.882 (conf 0.25) / 0.888 (val-cal). Cloud blackout FusionUNet IoU 0.376 vs MNDWI 0.000.',
+      points: [
+        ['Attribution', '2D FFT alignment alone drove +0.1503 AP@50 (2.4×); EO-safe 512 px added +0.1273 (+50%).'],
+        ['3-city screen', 'Drought stress: Bengaluru 17.0 · Vizianagaram 68.2 · Anantapur 90.8 / 100.']
+      ],
+      jargon: ['Benchmark chapter', 'Summary bars placed strictly at the end after every mechanism chapter has run.'],
+      team: 'Separates algorithm mechanics from final validation scoreboards.' }
   ],
   charts: [
     { t: 'How AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: '37 held-out tiles, 44 ponds: alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%). Final 95% tile-bootstrap CI: [0.2588–0.5497].' },
@@ -1012,9 +1008,11 @@ function syncVistarAnim(m) {
   } else if (m === 'split') {
     const cells = [...kg.querySelectorAll('rect')];
     runVistarAnim(t => {
-      const active = Math.floor(t * 4) % Math.max(1, cells.length);
+      const n = Math.max(1, cells.length);
+      const pos = (t * 3.4) % n;
       cells.forEach((c, i) => {
-        c.style.opacity = i === active ? '0.95' : i < active ? '0.68' : '0.32';
+        const w = Math.exp(-Math.pow((i - pos) * 0.65, 2));
+        c.style.opacity = (0.36 + 0.6 * w).toFixed(2);
       });
     });
   } else if (m === 'done') {
@@ -1148,6 +1146,38 @@ function syncVistarAnim(m) {
         b.val.textContent = (b.stress * ease).toFixed(1);
       });
     });
+  } else if (m === 'results') {
+    const panel = mk('g');
+    panel.append(mk('rect', { x: 24, y: 112, width: 552, height: 420, rx: 12, fill: 'rgba(11,11,14,0.92)', stroke: 'rgba(197,161,90,0.42)', 'stroke-width': 1.4 }));
+    const hdr = mk('text', { x: 48, y: 146, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    hdr.textContent = '13 · VERIFIED BENCHMARKS & ABLATION SUMMARY';
+    panel.append(hdr);
+    const items = [
+      ['AP@50 Raw → 2D FFT → 512px EO-safe', 0.3834, 0.45, '#4ade80', '0.106 → 0.256 → 0.383'],
+      ['Precision: Raw OSM vs Spectral-Audited', 0.882, 1.0, '#7dd3fc', '0.471 → 0.882'],
+      ['100% Cloud Blackout IoU (EOS-04+LISS-3)', 0.376, 0.5, '#f5c36a', '0.376 vs MNDWI 0.000'],
+      ['3-City Stress: Bengaluru (3,768 bodies)', 17.0, 100, '#4ade80', '17.0 / 100'],
+      ['3-City Stress: Anantapur (683 bodies)', 90.8, 100, '#f87171', '90.8 / 100']
+    ];
+    const animB = items.map(([lb, v, mx, col, tx], i) => {
+      const y = 186 + i * 62;
+      const t1 = mk('text', { x: 48, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 });
+      t1.textContent = lb;
+      const tr = mk('rect', { x: 48, y, width: 356, height: 18, rx: 4, fill: 'rgba(255,255,255,0.06)' });
+      const b = mk('rect', { x: 48, y, width: 0, height: 18, rx: 4, fill: col });
+      const t2 = mk('text', { x: 414, y: y + 13, fill: col, 'font-family': 'var(--mono)', 'font-size': 9.8, 'font-weight': 600 });
+      t2.textContent = tx;
+      panel.append(t1, tr, b, t2);
+      return { b, w: Math.round(v / mx * 356) };
+    });
+    const ft = mk('text', { x: 300, y: 506, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10 });
+    ft.textContent = 'Scroll ↓ for Technical ref & full Figures gallery';
+    panel.append(ft);
+    vAnimLayer.append(panel);
+    runVistarAnim(t => {
+      const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
+      animB.forEach(x => x.b.setAttribute('width', String(Math.round(x.w * k))));
+    });
   }
 }
 
@@ -1220,6 +1250,8 @@ function drawStage() {
     ro.textContent = 'Real CartoDEM 30 m: 20 ranked D8 check-dam sites & 4 relative EAC curves (±7.5 m RMSE proxy caveat).';
   } else if (m == 'cities') {
     ro.textContent = 'Drought stress (0–100): Bengaluru 17.0 (3,768) · Vizianagaram 68.2 (1,386) · Anantapur 90.8 (683 bodies ≥0.5 ha).';
+  } else if (m == 'results') {
+    ro.textContent = 'AP@50 0.1058 → 0.3834 · Adj. P 0.882 · Cloud Blackout IoU 0.376 · Anantapur stress 90.8/100.';
   } else {
     let a = 0, w = 0, nA = 0, nP = 0, nD = 0;
     B.forEach(b => { const f = fill(b), st = stat(f); a += f * b.w; w += b.w; if (st === 'active') nA++; else if (st === 'partial') nP++; else nD++; });
@@ -1255,6 +1287,7 @@ function draw() {
   const h = Array(10).fill(0);
   B.forEach(b => h[Math.min(9, Math.floor(fill(b) / 10))]++);
   const H = $('#hist'), mx = Math.max(1, ...h);
+  if (!H) return;
   H.textContent = '';
   h.forEach((n, i) => {
     const ht = n / mx * 62;
@@ -1291,9 +1324,9 @@ function go(m) {
 $('#tsl').oninput = e => { bg.classList.remove('anim'); setT(1 - e.target.value / 100); $('#tout').textContent = e.target.value + '%'; draw(); };
 function snap() { bg.classList.toggle('anim', !RM); $('#tsl').value = 100; $('#tout').textContent = '100%'; setT(0); draw(); }
 $('#snap').onclick = () => { bg.classList.remove('anim'); setT(1); $('#tsl').value = 0; $('#tout').textContent = '0%'; requestAnimationFrame(() => requestAnimationFrame(snap)); };
-$('#ndwi').oninput = e => { S.thr = +e.target.value; $('#ndo').textContent = (+e.target.value).toFixed(2); draw(); };
-$('#veg').oninput = e => { S.veg = +e.target.value; $('#vgo').textContent = (+e.target.value).toFixed(2); draw(); };
-$('#next-dry').onclick = () => {
+if ($('#ndwi')) $('#ndwi').oninput = e => { S.thr = +e.target.value; $('#ndo').textContent = (+e.target.value).toFixed(2); draw(); };
+if ($('#veg')) $('#veg').oninput = e => { S.veg = +e.target.value; $('#vgo').textContent = (+e.target.value).toFixed(2); draw(); };
+if ($('#next-dry')) $('#next-dry').onclick = () => {
   const drys = B.filter(b => stat(fill(b)) === 'dry');
   if (!drys.length) return;
   const cur = drys.findIndex(b => b.i === S.sel);

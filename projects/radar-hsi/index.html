@@ -304,8 +304,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223h" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223s" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223j" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223u" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -570,7 +570,27 @@ const PROJECT = {
         ['Why iDEX funds Phase 1', 'Quantifies the exact Sentinel-1 VV/VH 10 m → EOS-04 HH/HV 20 m gap for gated fine-tuning.']
       ],
       jargon: ['Zero-shot transfer', 'Testing a model directly on a different satellite polarization and resolution without seeing a single training pixel from it.'],
-      team: 'Measures cross-sensor limits transparently rather than claiming foreign benchmarks equal Indian readiness.' }
+      team: 'Measures cross-sensor limits transparently rather than claiming foreign benchmarks equal Indian readiness.' },
+    { m: 'challenger', x: 1, stage: 'Retrain Gate', stagetech: 'Champion–Challenger',
+      h: 'Gated Champion–Challenger retraining loop',
+      plain: 'Every analyst DISMISS_FA verdict logs directly into SQLite WAL. A candidate Challenger trains on Indian EOS-04 chips and promotes only if paired-bootstrap CI clears the safety gate.',
+      tech: 'Closed-loop MLOps: DISMISS_FA verdicts → EOS-04 fine-tuning → paired-bootstrap gate (ΔF1 ≥ +0.02, FA ≤ 1.0× Champion) → atomic ONNX promotion or automatic rollback.',
+      points: [
+        ['Human-in-the-loop', 'Operator verdicts feed directly into hard-negative mining from SQLite WAL.'],
+        ['Zero-regression gate', 'Challenger never replaces Champion unless CI95 stays strictly positive.']
+      ],
+      jargon: ['Champion–Challenger', 'Production model (Champion) is only swapped when a newly trained candidate (Challenger) beats it statistically on the same held-out test set.'],
+      team: 'Shows how deployment stays safe as Indian EOS-04 data accumulates.' },
+    { m: 'results', x: 1, stage: 'Benchmarks', stagetech: 'Plots & Curves',
+      h: 'Final benchmark curves & ablation summary',
+      plain: 'Now that every pipeline stage has run visually, this final chapter puts the verified numbers side by side: 5-swath recall vs false alarms, EOS-04 zero-shot AUC, and CFAR FA reduction.',
+      tech: 'Summarizes unbiased val swath (1,677.72 km², n=132), 5-swath pooled eval (8,388.6 km², n=293 GT), and Mumbai EOS-04 human-labelled transfer audit (n=120: 47 pos, 73 neg).',
+      points: [
+        ['Harbor vs pooled', 'Block-local MAD lifts ≥100 m S1 recall 2/18 → 11/18 and pooled S1 recall 53.9% → 81.6%.'],
+        ['Transfer readout', 'Zero-shot EOS-04 AUC: peak_hh_db 0.9244* vs old_cnn 0.8330 (97.9% R) vs proposals_cnn 0.7820.']
+      ],
+      jargon: ['Ablation plot', 'Side-by-side comparison isolating the exact gain or tradeoff of one code change at a time.'],
+      team: 'Graphs appear only at the end after the reader has seen the actual code mechanics run.' }
   ],
   charts: [
     { t: '1. Unbiased 8×8 Swath FA / 100 km² (VAL, n=132)', k: 'bar', rows: [
@@ -688,7 +708,7 @@ function startAnim(fn) {
   animUpdate = fn;
   animT0 = performance.now();
   const loop = now => {
-    const t = (now - animT0) * 0.001;
+    const t = Math.max(0, (now - animT0) * 0.001);
     if (animUpdate) animUpdate(t);
     if (!RM) animRaf = requestAnimationFrame(loop);
   };
@@ -873,39 +893,82 @@ function drawStage() {
       s2Ring.setAttribute('r', (8 + p2 * 22).toFixed(1));
       s2Ring.setAttribute('opacity', (1 - p2).toFixed(2));
 
-      const jump = (Math.floor(t * 0.9) % 2) === 1;
-      const sx = jump ? 430 : 140;
-      s3Ping.setAttribute('points', `${sx},382 ${sx + 10},400 ${sx - 10},400`);
-      s3Line.setAttribute('opacity', jump ? '1' : '0.2');
-      s3Tag.setAttribute('opacity', jump ? '1' : '0');
+      const jumpW = 0.5 + 0.5 * Math.sin(t * 2.1);
+      const sx = 140 + 290 * (jumpW * jumpW * (3 - 2 * jumpW));
+      s3Ping.setAttribute('points', `${sx.toFixed(1)},382 ${(sx + 10).toFixed(1)},400 ${(sx - 10).toFixed(1)},400`);
+      s3Line.setAttribute('opacity', (0.18 + 0.82 * jumpW).toFixed(2));
+      s3Tag.setAttribute('opacity', Math.max(0, (jumpW - 0.35) / 0.65).toFixed(2));
     });
 
   } else if (m === 'unmix') {
-    // CH 4: Land-Mask Harbor Rescue + 5-Swath Tradeoff (animated before/after)
-    drawHud('4 · LAND-MASK + 5-SWATH', '≥100 m S1: 2/18 → 11/18', '5-swath S1 R: 53.9 → 81.6%', 'Tradeoff: FA 0.92 → 5.84', '#4ade80');
-    const pairs = [
-      { lbl: 'Val Swath ≥100 m S1 (n=18)', a: 0.111, b: 0.611, aTxt: '2/18', bTxt: '11/18', y: 168 },
-      { lbl: 'Val Swath E2E F1 (n=132)', a: 0.450, b: 0.565, aTxt: '0.450', bTxt: '0.565', y: 248 },
-      { lbl: '5-Swath S1 Recall (n=293)', a: 0.539, b: 0.816, aTxt: '53.9%', bTxt: '81.6%', y: 328 },
-      { lbl: '5-Swath S2 F1 (no retrain)', a: 0.549, b: 0.405, aTxt: '0.549', bTxt: '0.405', y: 408 }
-    ];
-    const bars = pairs.map(p => {
-      svg.appendChild(mk('text', { x: 56, y: p.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = p.lbl;
-      svg.appendChild(mk('rect', { x: 56, y: p.y, width: 390, height: 14, rx: 3, fill: 'rgba(255,255,255,0.06)' }));
-      const ra = mk('rect', { x: 56, y: p.y, width: Math.round(p.a * 390), height: 14, rx: 3, fill: '#fbbf24' });
-      svg.appendChild(ra);
-      svg.appendChild(mk('text', { x: 454, y: p.y + 11, fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'base ' + p.aTxt;
-      svg.appendChild(mk('rect', { x: 56, y: p.y + 18, width: 390, height: 14, rx: 3, fill: 'rgba(255,255,255,0.05)' }));
-      const rb = mk('rect', { x: 56, y: p.y + 18, width: 0, height: 14, rx: 3, fill: p.b >= p.a ? '#4ade80' : '#f87171' });
-      svg.appendChild(rb);
-      svg.appendChild(mk('text', { x: 454, y: p.y + 29, fill: p.b >= p.a ? '#4ade80' : '#f87171', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'mask ' + p.bTxt;
-      return { rb, w: Math.round(p.b * 390) };
-    });
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.4 })).textContent = '64×64 p80-trimmed block_local_mad rescues harbor ships without retraining';
-    svg.appendChild(mk('text', { x: 300, y: 494, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = '5-swath (8,388.6 km²): FA jumps 6.3× (0.92 → 5.84/100 km²) until CNN retrains';
+    // CH 4: LIVE 64x64 p80-trimmed block-local MAD + VH land-mask harbor rescue
+    drawHud('4 · LAND-MASK MECHANISM', 'tile_mad: land spikes μ', 'VH mask + p80 trim', '≥100 m S1: 2/18 → 11/18', '#4ade80');
+    svg.appendChild(mk('rect', { x: 38, y: 132, width: 524, height: 312, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
+    // Left: harbor quay + water tiles (6x5 grid)
+    const gx = 56, gy = 166, cw = 52, ch = 44;
+    svg.appendChild(mk('text', { x: gx, y: 154, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = 'HARBOR 64×64 BLOCKS (VH LAND MASK + p80 TRIM)';
+    const landCells = new Set(['0,0','0,1','1,0','1,1','2,0','0,2','0,3','0,4','1,4']);
+    const cellRects = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+      const isLand = landCells.has(`${r},${c}`);
+      const cr = mk('rect', { x: gx + c * cw, y: gy + r * ch, width: cw - 3, height: ch - 3, rx: 4, fill: isLand ? 'rgba(248,113,113,0.42)' : 'rgba(56,189,248,0.08)', stroke: isLand ? 'rgba(248,113,113,0.6)' : 'rgba(125,211,252,0.18)', 'stroke-width': 1 });
+      svg.appendChild(cr);
+      if (isLand) {
+        svg.appendChild(mk('text', { x: gx + c * cw + 24, y: gy + r * ch + 24, 'text-anchor': 'middle', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 8.2 })).textContent = 'QUAY';
+      }
+      cellRects.push({ cr, r, c, isLand });
+    }
+    // Hidden ≥100 m hull near harbor quay (row 1, col 2)
+    const hullX = gx + 2 * cw + 24, hullY = gy + 1 * ch + 21;
+    const hull = mk('rect', { x: hullX - 15, y: hullY - 5, width: 30, height: 10, rx: 3, fill: '#f4f2ec' });
+    const hullRing = mk('rect', { x: hullX - 24, y: hullY - 19, width: 48, height: 38, rx: 5, fill: 'none', stroke: '#4ade80', 'stroke-width': 2.2, opacity: 0 });
+    const hullLbl = mk('text', { x: hullX, y: hullY + 30, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 9.2, 'font-weight': 600, opacity: 0 });
+    hullLbl.textContent = '120 m ✓';
+    svg.appendChild(hull); svg.appendChild(hullRing); svg.appendChild(hullLbl);
+    const sweep = mk('line', { x1: gx, y1: gy - 4, x2: gx, y2: gy + 5 * ch, stroke: '#c5a15a', 'stroke-width': 2.4 });
+    svg.appendChild(sweep);
+
+    // Right panel: live threshold drop meter (tile_mad vs p80 block_local_mad)
+    const rx = 386;
+    svg.appendChild(mk('rect', { x: rx, y: 166, width: 160, height: 217, rx: 8, fill: 'rgba(15,23,42,0.78)', stroke: 'rgba(197,161,90,0.28)' }));
+    svg.appendChild(mk('text', { x: rx + 80, y: 186, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 9.5, 'font-weight': 600 })).textContent = 'MEDIAN / THR (dB)';
+    svg.appendChild(mk('rect', { x: rx + 26, y: 204, width: 108, height: 146, rx: 4, fill: 'rgba(255,255,255,0.04)' }));
+    const shipSig = mk('line', { x1: rx + 26, y1: 274, x2: rx + 134, y2: 274, stroke: '#4ade80', 'stroke-width': 2, 'stroke-dasharray': '4 3' });
+    svg.appendChild(shipSig);
+    svg.appendChild(mk('text', { x: rx + 80, y: 268, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 8.2 })).textContent = 'SHIP ECHO';
+    const thrLine = mk('line', { x1: rx + 20, y1: 222, x2: rx + 140, y2: 222, stroke: '#f87171', 'stroke-width': 2.6 });
+    const thrLbl = mk('text', { x: rx + 80, y: 215, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 8.5, 'font-weight': 600 });
+    svg.appendChild(thrLine); svg.appendChild(thrLbl);
+    const stateTxt = mk('text', { x: rx + 80, y: 368, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 9.5, 'font-weight': 600 });
+    svg.appendChild(stateTxt);
+
+    svg.appendChild(mk('text', { x: 300, y: 470, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Step 1: Bright quay inflates tile median → Step 2: VH mask cuts land → Step 3: p80 trim drops thr';
+    svg.appendChild(mk('text', { x: 300, y: 494, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.4, 'font-weight': 600 })).textContent = 'Zero CNN retraining · label-free VH backscatter mask (full bars in Ch 10)';
+
     startAnim(t => {
-      const k = Math.min(1, 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.15 - Math.PI / 2)));
-      bars.forEach(x => x.rb.setAttribute('width', String(Math.round(x.w * Math.max(0.15, k)))));
+      const p = (t * 0.34) % 1;
+      const sx = gx + p * (6 * cw);
+      sweep.setAttribute('x1', sx.toFixed(1)); sweep.setAttribute('x2', sx.toFixed(1));
+      const masked = p > 0.32;
+      cellRects.forEach(({ cr, c, isLand }) => {
+        if (isLand) {
+          const hit = gx + c * cw < sx;
+          cr.setAttribute('fill', hit ? 'rgba(15,23,42,0.92)' : 'rgba(248,113,113,0.42)');
+          cr.setAttribute('stroke', hit ? 'rgba(148,163,184,0.22)' : 'rgba(248,113,113,0.6)');
+        }
+      });
+      const k = Math.max(0, Math.min(1, (p - 0.28) / 0.35));
+      const ty = 222 + k * 76; // drops below ship echo at 274
+      thrLine.setAttribute('y1', ty.toFixed(1)); thrLine.setAttribute('y2', ty.toFixed(1));
+      thrLine.setAttribute('stroke', k > 0.68 ? '#4ade80' : '#f87171');
+      thrLbl.setAttribute('y', (ty - 6).toFixed(1));
+      thrLbl.setAttribute('fill', k > 0.68 ? '#4ade80' : '#f87171');
+      thrLbl.textContent = k > 0.68 ? 'LOCAL p80 THR' : 'TILE MAD THR';
+      const caughtOp = Math.max(0, Math.min(1, (k - 0.58) / 0.2));
+      hullRing.setAttribute('opacity', caughtOp.toFixed(2));
+      hullLbl.setAttribute('opacity', caughtOp.toFixed(2));
+      stateTxt.setAttribute('fill', caughtOp > 0.5 ? '#4ade80' : '#f87171');
+      stateTxt.textContent = caughtOp > 0.5 ? 'RESCUED ✓' : (masked ? 'TRIMMING p80…' : 'BLIND ZONE ✗');
     });
 
   } else if (m === 'slick') {
@@ -988,14 +1051,16 @@ function drawStage() {
     svg.appendChild(mk('text', { x: 300, y: 456, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'DualPolVesselCNN ONNX parity 3.7e-9 · 29 pytest PASSED';
 
     startAnim(t => {
-      const step = Math.floor(t * 5) % pyCells.length;
+      const scanPos = (t * 4.5) % pyCells.length;
       pyCells.forEach((cell, i) => {
-        cell.setAttribute('fill', i === step ? '#f87171' : i < step ? 'rgba(248,113,113,0.34)' : 'rgba(255,255,255,0.05)');
+        const d = Math.abs(i - scanPos);
+        const a = Math.max(0.08, Math.exp(-d * d * 0.35));
+        cell.setAttribute('fill', `rgba(248,113,113,${a.toFixed(2)})`);
       });
       corners.forEach((dot, i) => {
-        const pulse = Math.sin(t * 6 - i * 0.8) > 0;
-        dot.setAttribute('r', pulse ? '9' : '6');
-        dot.setAttribute('fill', pulse ? '#4ade80' : '#f5c36a');
+        const s = 0.5 + 0.5 * Math.sin(t * 4.5 - i * 0.9);
+        dot.setAttribute('r', (5.5 + 3.8 * s).toFixed(1));
+        dot.setAttribute('fill', s > 0.55 ? '#4ade80' : '#f5c36a');
       });
     });
 
@@ -1038,25 +1103,122 @@ function drawStage() {
     });
 
   } else if (m === 'zeroshot') {
-    // CH 9: Human-labelled Indian EOS-04 Zero-Shot Transfer Audit (n=120)
-    drawHud('9 · EOS-04 TRANSFER AUDIT', 'n=120 (47 pos, 73 neg)', 'peak_hh_db: 0.9244*', 'old_cnn: 0.8330 (97.9% R)', '#38bdf8');
-    const items = [
-      { lbl: 'peak_hh_db (bias fav.*)', auc: 0.9244, rec: 1.000, col: '#fbbf24', y: 185 },
-      { lbl: 'xview3_old_cnn (0-shot)', auc: 0.8330, rec: 0.979, col: '#4ade80', y: 265 },
-      { lbl: 'xview3_proposals_cnn', auc: 0.7820, rec: 0.192, col: '#38bdf8', y: 345 }
+    // CH 9: LIVE Sentinel-1 -> EOS-04 chip transfer gate (Champion vs Challenger)
+    drawHud('9 · EOS-04 CHIP SCANNER', 'S1 VV/VH 10m → EOS-04 20m', 'n=120 human-labelled', 'Gated fine-tune ready', '#38bdf8');
+    svg.appendChild(mk('rect', { x: 38, y: 138, width: 524, height: 294, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
+    // Left: incoming chip stream
+    svg.appendChild(mk('text', { x: 112, y: 164, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'EOS-04 HH/HV CHIPS';
+    const chipBox = mk('rect', { x: 60, y: 184, width: 104, height: 104, rx: 8, fill: '#111c2b', stroke: '#d4953a', 'stroke-width': 2 });
+    const chipDot = mk('circle', { cx: 112, cy: 236, r: 10, fill: '#fbbf24' });
+    const chipLbl = mk('text', { x: 112, y: 312, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 9.8, 'font-weight': 600 });
+    svg.appendChild(chipBox); svg.appendChild(chipDot); svg.appendChild(chipLbl);
+    svg.appendChild(mk('text', { x: 112, y: 342, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 8.8 })).textContent = 'Pol shift: VV/VH → HH/HV';
+    svg.appendChild(mk('text', { x: 112, y: 358, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 8.8 })).textContent = 'Res shift: 10 m → 20 m';
+
+    // Three detector gates
+    const gates = [
+      { lbl: 'peak_hh_db (brightness)', y: 182, col: '#fbbf24' },
+      { lbl: 'xview3_old_cnn (0-shot)', y: 262, col: '#4ade80' },
+      { lbl: 'xview3_proposals_cnn', y: 342, col: '#38bdf8' }
     ];
-    items.forEach(it => {
-      svg.appendChild(mk('text', { x: 65, y: it.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = it.lbl;
-      svg.appendChild(mk('rect', { x: 65, y: it.y, width: 380, height: 16, rx: 4, fill: 'rgba(255,255,255,0.06)' }));
-      svg.appendChild(mk('rect', { x: 65, y: it.y, width: Math.round(it.auc * 380), height: 16, rx: 4, fill: it.col }));
-      svg.appendChild(mk('text', { x: 455, y: it.y + 12, fill: it.col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = it.auc.toFixed(3) + ' AUC';
-      svg.appendChild(mk('rect', { x: 65, y: it.y + 22, width: 380, height: 12, rx: 3, fill: 'rgba(255,255,255,0.05)' }));
-      svg.appendChild(mk('rect', { x: 65, y: it.y + 22, width: Math.round(it.rec * 380), height: 12, rx: 3, fill: it.col, opacity: 0.55 }));
-      svg.appendChild(mk('text', { x: 455, y: it.y + 32, fill: '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = (it.rec * 100).toFixed(1) + '% Recall';
+    const chipTypes = [
+      { name: 'BRIGHT SHIP (HH+)', r: 12, col: '#f4f2ec', out: ['SHIP ✓', 'SHIP ✓', 'MISS ✗'] },
+      { name: 'DIM HULL (LOW SNR)', r: 6, col: '#94a3b8', out: ['BG ✗', 'SHIP ✓', 'MISS ✗'] },
+      { name: 'COASTAL PEAK (CLUT.)', r: 15, col: '#f87171', out: ['FP ✗', 'FP ✗', 'REJECT ✓'] }
+    ];
+    const gateOut = gates.map(g => {
+      svg.appendChild(mk('line', { x1: 164, y1: 236, x2: 248, y2: g.y + 22, stroke: 'rgba(197,161,90,0.35)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
+      const box = mk('rect', { x: 248, y: g.y, width: 186, height: 46, rx: 6, fill: 'rgba(15,23,42,0.85)', stroke: g.col, 'stroke-width': 1.5 });
+      svg.appendChild(box);
+      svg.appendChild(mk('text', { x: 260, y: g.y + 20, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 9.4, 'font-weight': 600 })).textContent = g.lbl;
+      const badge = mk('text', { x: 486, y: g.y + 28, 'text-anchor': 'middle', fill: g.col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 });
+      svg.appendChild(badge);
+      return badge;
     });
-    svg.appendChild(mk('text', { x: 300, y: 446, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = '*Author-labelled: 60 bright HH peaks + 60 bg (favors plain HH baseline)';
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Justifies Phase-1 Indian EOS-04 fine-tuning via gated Champion–Challenger';
-    $('#ro-right').textContent = 'EOS-04 HH/HV 20 m · n=120 human-labelled';
+
+    svg.appendChild(mk('text', { x: 300, y: 464, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.4 })).textContent = 'Each model reacts differently to polarization + brightness shift';
+    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.1 })).textContent = 'Exact AUC & recall bars shown in Ch 11 (Benchmarks)';
+    $('#ro-right').textContent = 'EOS-04 HH/HV 20 m · n=120 chip transfer scanner';
+
+    startAnim(t => {
+      const phase = (t * 0.38) % chipTypes.length;
+      const idx = Math.floor(phase);
+      const frac = phase - idx;
+      const ch = chipTypes[idx];
+      const pulse = Math.sin(frac * Math.PI);
+      chipDot.setAttribute('r', (ch.r * (0.85 + 0.25 * pulse)).toFixed(1));
+      chipDot.setAttribute('fill', ch.col);
+      chipDot.setAttribute('opacity', (0.45 + 0.55 * pulse).toFixed(2));
+      chipLbl.textContent = ch.name;
+      chipLbl.setAttribute('opacity', (0.45 + 0.55 * pulse).toFixed(2));
+      gateOut.forEach((b, gi) => {
+        b.textContent = ch.out[gi];
+        b.setAttribute('fill', ch.out[gi].includes('✓') ? '#4ade80' : '#f87171');
+        b.setAttribute('opacity', (0.4 + 0.6 * pulse).toFixed(2));
+      });
+    });
+
+  } else if (m === 'challenger') {
+    // CH 10: Continuous Gated Champion-Challenger Retraining Loop
+    drawHud('10 · RETRAINING GATE', 'SQLite WAL DISMISS_FA', 'Bootstrap CI95 check', 'Promote or rollback', '#4ade80');
+    svg.appendChild(mk('rect', { x: 38, y: 142, width: 524, height: 290, rx: 10, fill: '#0b1520', stroke: 'rgba(74,222,128,0.28)' }));
+    const nodes = [
+      { x: 112, y: 248, lbl: 'DISMISS_FA', sub: 'SQLite WAL', col: '#7dd3fc' },
+      { x: 300, y: 248, lbl: 'CHALLENGER', sub: 'EOS-04 fine-tune', col: '#fbbf24' },
+      { x: 488, y: 248, lbl: 'CI95 GATE', sub: 'ΔF1 ≥ +0.02', col: '#4ade80' }
+    ];
+    svg.appendChild(mk('line', { x1: 112, y1: 248, x2: 488, y2: 248, stroke: 'rgba(197,161,90,0.4)', 'stroke-width': 2.6, 'stroke-dasharray': '7 5' }));
+    svg.appendChild(mk('path', { d: 'M 488 286 Q 300 398 112 286', fill: 'none', stroke: 'rgba(74,222,128,0.32)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+    const rings = nodes.map(n => {
+      const box = mk('rect', { x: n.x - 62, y: n.y - 36, width: 124, height: 72, rx: 8, fill: 'rgba(15,23,42,0.9)', stroke: n.col, 'stroke-width': 1.8 });
+      svg.appendChild(box);
+      svg.appendChild(mk('text', { x: n.x, y: n.y - 4, 'text-anchor': 'middle', fill: n.col, 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = n.lbl;
+      svg.appendChild(mk('text', { x: n.x, y: n.y + 18, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 8.8 })).textContent = n.sub;
+      return box;
+    });
+    const dot = mk('circle', { r: 8, fill: '#4ade80' });
+    const fbDot = mk('circle', { r: 6, fill: '#d4953a' });
+    svg.append(dot, fbDot);
+    svg.appendChild(mk('text', { x: 300, y: 386, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'PASS → atomic ONNX swap · FAIL → keep Champion safely';
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Continuous feedback loop improves EOS-04 precision without silent regressions';
+    startAnim(t => {
+      const p = (t * 0.42) % 1;
+      dot.setAttribute('cx', (112 + p * 376).toFixed(1));
+      dot.setAttribute('cy', '248');
+      const u = (t * 0.36 + 0.5) % 1;
+      const x = (1 - u) * (1 - u) * 488 + 2 * (1 - u) * u * 300 + u * u * 112;
+      const y = (1 - u) * (1 - u) * 286 + 2 * (1 - u) * u * 398 + u * u * 286;
+      fbDot.setAttribute('cx', x.toFixed(1)); fbDot.setAttribute('cy', y.toFixed(1));
+      rings.forEach((b, i) => {
+        const g = Math.exp(-Math.pow((p * 2 - i) * 2.2, 2));
+        b.setAttribute('stroke-width', (1.6 + 1.8 * g).toFixed(2));
+      });
+    });
+
+  } else if (m === 'results') {
+    // CH 11: Explicit END-OF-STORY Benchmarks & Ablation Figures
+    drawHud('11 · VERIFIED BENCHMARKS', '5-Swath: 8,388.6 km²', 'FA cut: 60.1× (thr=0.60)', 'EOS-04: n=120 audit', '#c5a15a');
+    const bars = [
+      { lbl: 'Val Swath ≥100 m S1: tile_mad → block_local', val: 0.611, base: 0.111, txt: '2/18 → 11/18', col: '#4ade80', y: 162 },
+      { lbl: '5-Swath S1 Recall (n=293 GT)', val: 0.816, base: 0.539, txt: '53.9% → 81.6%', col: '#4ade80', y: 228 },
+      { lbl: '5-Swath S2 F1 (no retrain, 6.3× FA)', val: 0.405, base: 0.549, txt: '0.549 → 0.405', col: '#f87171', y: 294 },
+      { lbl: 'EOS-04 0-shot AUC: old_cnn vs peak_hh*', val: 0.833, base: 0.924, txt: '0.833 vs 0.924*', col: '#38bdf8', y: 360 },
+      { lbl: 'EOS-04 Recall: old_cnn vs proposals_cnn', val: 0.979, base: 0.192, txt: '97.9% vs 19.2%', col: '#fbbf24', y: 426 }
+    ];
+    const animBars = bars.map(b => {
+      svg.appendChild(mk('text', { x: 48, y: b.y - 7, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = b.lbl;
+      svg.appendChild(mk('rect', { x: 48, y: b.y, width: 375, height: 15, rx: 3, fill: 'rgba(255,255,255,0.06)' }));
+      svg.appendChild(mk('rect', { x: 48, y: b.y, width: Math.round(b.base * 375), height: 15, rx: 3, fill: 'rgba(216,194,143,0.28)' }));
+      const rb = mk('rect', { x: 48, y: b.y + 18, width: 0, height: 12, rx: 3, fill: b.col });
+      svg.appendChild(rb);
+      svg.appendChild(mk('text', { x: 434, y: b.y + 13, fill: b.col, 'font-family': 'var(--mono)', 'font-size': 9.8, 'font-weight': 600 })).textContent = b.txt;
+      return { rb, w: Math.round(b.val * 375) };
+    });
+    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 9.8 })).textContent = '*60 bright HH peaks + 60 bg (author-labelled) · scroll ↓ for Technical ref & Figures';
+    startAnim(t => {
+      const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
+      animBars.forEach(x => x.rb.setAttribute('width', String(Math.round(x.w * k))));
+    });
   }
 }
 

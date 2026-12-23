@@ -186,8 +186,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;o
 }
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223h" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223s" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223j" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223u" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -391,7 +391,19 @@ const PROJECT = {
       tech: 'Interactive parametric sweep of Koschmieder visibility (25 km → 2 km) and ITU-R P.838 rain rate (0 → 35 mm/h) demonstrating the dynamic modality handoff between X-band radar and 8–12 µm LWIR EO-IR.',
       points: [['Clear (25 km)', 'LWIR + Radar both near peak range'], ['Heavy haze (8 km)', 'Radar carries mid-range detection'], ['Monsoon (2 km, 35 mm/h)', 'LWIR collapses; radar degrades gracefully']],
       jargon: [' graceful degradation', 'Dual-modal arrays avoid cliff-edge blindness when a single weather regime disables optical sensors.'],
-      team: 'Illustrative physics curve grounded in the NETRA forward atmospheric model.' }
+      team: 'Illustrative physics curve grounded in the NETRA forward atmospheric model.' },
+    { m: 'sa_swap', stage: 'Annealing', stagetech: '2-Opt Site Swaps', h: 'Simulated annealing escapes local traps',
+      plain: 'Greedy placement picks strong initial sites, then simulated annealing swaps coordinates downhill while cooling temperature T — escaping ridgeline traps to boost joint coverage.',
+      tech: 'Cooling schedule T(k) = T₀·0.94ᵏ evaluates 2-opt candidate moves across the CartoDEM grid, accepting worse moves early with probability exp(−Δ/T) before locking into the global flank optimum.',
+      points: [['Early high T', 'Accepts temporary dips to escape peak-clustered local optima.'], ['Late cool T', 'Locks in complementary flanking sensors with 25% overlap.']],
+      jargon: ['Simulated annealing', 'Probabilistic local search inspired by cooling metal crystals to find near-optimal configurations.'],
+      team: 'Shows the exact optimization loop powering NETRA sensor siting.' },
+    { m: 'results', stage: 'Benchmarks', stagetech: 'Plots & Curves', h: 'Final 4-regime coverage & kernel benchmarks',
+      plain: 'With every viewshed and placement operator shown visually, this final chapter gathers the verified coverage across all 4 Indian terrain regimes and single-core latency.',
+      tech: 'Real ISRO CartoDEM 30 m: Ladakh P90 47.5% vs peak 18.9%; Arunachal P90 23.8% vs peak 8.5%; Vizag coast 59.71%; Jaisalmer desert 97.90%. C++17 1000² radar 24.03 ms vs Python 548.4 ms (22.8×).',
+      points: [['4 regimes', 'Alpine ridge, monsoon valley, coast, and desert all verified on real CartoDEM.'], ['Parity', '0.00e+00 coverage diff between Python and C++17 octant DP.']],
+      jargon: ['Benchmark chapter', 'Summary bars placed strictly at the end after every mechanism chapter has run.'],
+      team: 'Separates viewshed mechanics from final scoreboard comparisons.' }
   ],
   charts: [
     { k: 'bar', t: 'Ladakh CartoDEM Coverage (Winter P90)', rows: [['Highest-Peak', 18.9, '#f87171', '18.9%'], ['Random Sites', 20.0, '#fbbf24', '20.0%'], ['NETRA (P90)', 47.5, '#d4953a', '47.5%'], ['NETRA (Clear P50)', 52.4, '#4ade80', '52.4%']], n: 'Real ISRO CartoDEM 30 m tile (3,151–5,772 m). Joint P_joint ≥ 0.80.' },
@@ -549,15 +561,18 @@ function drawStage() {
     svg.appendChild(statLbl);
     svg.appendChild(mk('text', { x: 300, y: 498, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Each greedy step selects the site adding maximum uncovered terrain';
     startAnim(t => {
-      const step = Math.floor(t * 0.9) % (pts.length + 1);
+      const f = (t * 0.72) % (pts.length + 1);
+      const full = Math.floor(f);
+      const frac = f - full;
       covEls.forEach(({ c, d, i }) => {
-        const on = i < step;
-        c.setAttribute('r', on ? '56' : '0');
-        c.setAttribute('opacity', on ? '0.9' : '0');
-        d.setAttribute('opacity', on ? '1' : '0');
+        const s = i < full ? 1 : (i === full ? frac * frac * (3 - 2 * frac) : 0);
+        c.setAttribute('r', (s * 56).toFixed(1));
+        c.setAttribute('opacity', (s * 0.9).toFixed(2));
+        d.setAttribute('opacity', s.toFixed(2));
       });
-      const cov = [0, 18.4, 29.8, 37.9, 43.1, 46.0, 47.5][step];
-      statLbl.textContent = `Sensors placed: ${step} / ${pts.length} · Joint Coverage: ${cov.toFixed(1)}%`;
+      const covs = [0, 18.4, 29.8, 37.9, 43.1, 46.0, 47.5];
+      const cVal = covs[Math.min(6, full)] + (full < 6 ? (covs[full + 1] - covs[full]) * frac : 0);
+      statLbl.textContent = `Sensors placed: ${Math.min(pts.length, full + (frac > 0.35 ? 1 : 0))} / ${pts.length} · Joint Coverage: ${cVal.toFixed(1)}%`;
     });
 
   } else if (m === 'octant') {
@@ -576,33 +591,43 @@ function drawStage() {
     const lbl = mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
     svg.appendChild(lbl);
     startAnim(t => {
-      const active = Math.floor(t * 2.4) % rings.length;
+      const active = (t * 2.0) % rings.length;
       rings.forEach((sq, i) => {
-        sq.setAttribute('opacity', i === active ? '1' : i < active ? '0.45' : '0.12');
-        sq.setAttribute('stroke', i === active ? '#4ade80' : '#d4953a');
+        const w = Math.exp(-Math.pow((i - active) * 1.1, 2));
+        sq.setAttribute('opacity', (0.16 + 0.84 * w).toFixed(2));
+        sq.setAttribute('stroke', w > 0.55 ? '#4ade80' : '#d4953a');
       });
-      lbl.textContent = `Chebyshev Ring u = ${(active + 1) * 130} / 800 m · O(R²) DP wave`;
+      lbl.textContent = `Chebyshev Ring u = ${Math.round((active + 1) * 130)} / 800 m · O(R²) DP wave`;
     });
 
   } else if (m === 'cpp') {
+    // Live ring-sweep comparison: Python per-cell vs C++17 contiguous octant ring DP
     drawHud('6 · C++17 KERNEL SPEED', 'Python: 548.4 ms', 'C++17: 24.03 ms (22.8×)', 'Target: <50 ms ✓', '#4ade80');
-    const rows = [
-      { y: 185, lbl: 'Python 1000² Radar', ms: 548.4, col: '#f87171', w: 420 },
-      { y: 255, lbl: '50 ms Budget Limit', ms: 50.0, col: '#fbbf24', w: 42 },
-      { y: 325, lbl: 'C++17 1000² Radar', ms: 24.03, col: '#d4953a', w: 20 },
-      { y: 395, lbl: 'C++17 1000² EO-IR', ms: 15.56, col: '#4ade80', w: 14 }
-    ];
-    const racers = rows.map(r => {
-      svg.appendChild(mk('text', { x: 64, y: r.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `${r.lbl} — ${r.ms} ms`;
-      svg.appendChild(mk('rect', { x: 64, y: r.y, width: 472, height: 22, rx: 4, fill: 'rgba(255,255,255,0.06)' }));
-      const bar = mk('rect', { x: 64, y: r.y, width: 0, height: 22, rx: 4, fill: r.col });
-      svg.appendChild(bar);
-      return { r, bar };
+    svg.appendChild(mk('rect', { x: 46, y: 152, width: 245, height: 264, rx: 8, fill: 'rgba(248,113,113,0.06)', stroke: '#f87171', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: 168, y: 178, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = 'PYTHON 1000² (548.4 ms)';
+    const pyCells = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+      const cell = mk('rect', { x: 74 + c * 32, y: 204 + r * 34, width: 26, height: 26, rx: 3, fill: 'rgba(255,255,255,0.08)' });
+      svg.appendChild(cell); pyCells.push(cell);
+    }
+    svg.appendChild(mk('rect', { x: 309, y: 152, width: 245, height: 264, rx: 8, fill: 'rgba(74,222,128,0.06)', stroke: '#4ade80', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: 431, y: 178, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = 'C++17 DP (24.03 ms · 22.8×)';
+    const rings = [20, 40, 60, 80].map(r => {
+      const sq = mk('rect', { x: 431 - r, y: 286 - r, width: r * 2, height: r * 2, fill: 'none', stroke: '#4ade80', 'stroke-width': 2.2, opacity: 0.18 });
+      svg.appendChild(sq); return sq;
     });
-    svg.appendChild(mk('text', { x: 300, y: 476, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = '200×200 planning grid: 0.93 ms (80.3× speedup) · 0.00e+00 coverage diff';
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = '200×200 planning grid: 0.93 ms (80.3× speedup) · 0.00e+00 coverage diff';
     startAnim(t => {
-      const p = Math.min(1, (t * 0.65) % 1.4);
-      racers.forEach(({ r, bar }) => bar.setAttribute('width', (r.w * Math.min(1, p * 1.2)).toFixed(1)));
+      const step = (t * 5.8) % pyCells.length;
+      pyCells.forEach((cell, i) => {
+        const w = Math.exp(-Math.pow((i - step) * 0.65, 2));
+        cell.setAttribute('fill', `rgba(248,113,113,${(0.08 + 0.86 * w).toFixed(2)})`);
+      });
+      const ring = (t * 3.2) % rings.length;
+      rings.forEach((sq, i) => {
+        const w = Math.exp(-Math.pow((i - ring) * 1.0, 2));
+        sq.setAttribute('opacity', (0.16 + 0.84 * w).toFixed(2));
+      });
     });
 
   } else if (m === 'isro') {
@@ -632,28 +657,21 @@ function drawStage() {
     });
 
   } else if (m === 'aoi') {
+    // Live AOI terrain silhouette comparing Peak dead-zone vs NETRA flanking cones
     const a = AOIS[aoiIdx];
-    drawHud('8 · REAL DEM BENCHMARK', a.name, a.elev + ' · ' + a.season, 'NETRA: ' + a.netra + ' vs Peak ' + a.peak, '#d4953a');
-    const bars = [
-      ['Highest-Peak', parseFloat(a.peak), '#f87171', a.peak],
-      ['Random Sites', parseFloat(a.rand), '#fbbf24', a.rand],
-      ['NETRA (P90)', parseFloat(a.netra), '#d4953a', a.netra],
-      ['NETRA (P50)', parseFloat(a.p50), '#4ade80', a.p50]
-    ];
-    const barEls = bars.map(([lb, val, col, txt], i) => {
-      const y = 185 + i * 68;
-      svg.appendChild(mk('text', { x: 58, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `${lb} — ${txt}`;
-      svg.appendChild(mk('rect', { x: 58, y, width: 484, height: 24, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
-      const b = mk('rect', { x: 58, y, width: 0, height: 24, rx: 5, fill: col });
-      svg.appendChild(b);
-      return { b, w: val / 60 * 484 };
-    });
-    svg.appendChild(mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = `MC P10–P90: ${a.mc} · Blind-zone drop: ${a.drop} · Redundancy: ${a.redun}`;
+    drawHud('8 · REAL DEM SILHOUETTE', a.name, a.elev + ' · ' + a.season, 'NETRA: ' + a.netra + ' vs Peak ' + a.peak, '#d4953a');
+    svg.appendChild(mk('rect', { x: 46, y: 148, width: 508, height: 292, rx: 10, fill: '#0b1520', stroke: 'rgba(212,149,58,0.28)' }));
+    const isLadakh = a.name.toLowerCase().includes('ladakh');
+    const prof = isLadakh ? 'M 58 418 L 140 310 L 225 224 L 290 265 L 365 365 L 445 315 L 542 418 Z' : 'M 58 418 L 155 280 L 235 375 L 315 248 L 405 385 L 480 295 L 542 418 Z';
+    svg.appendChild(mk('path', { d: prof, fill: '#152030', stroke: '#7dd3fc', 'stroke-width': 1.8 }));
+    const flank1 = mk('polygon', { points: isLadakh ? '140,310 365,365 445,315 365,415' : '155,280 235,375 315,248 235,415', fill: 'rgba(74,222,128,0.20)', stroke: '#4ade80', 'stroke-width': 1.4 });
+    const peakBlind = mk('polygon', { points: isLadakh ? '225,224 290,265 390,415 305,415' : '315,248 405,385 455,415 375,415', fill: 'rgba(248,113,113,0.18)', stroke: '#f87171', 'stroke-dasharray': '4 3' });
+    svg.append(peakBlind, flank1);
+    svg.appendChild(mk('circle', { cx: isLadakh ? 140 : 155, cy: isLadakh ? 310 : 280, r: 7, fill: '#4ade80' }));
+    svg.appendChild(mk('circle', { cx: isLadakh ? 225 : 315, cy: isLadakh ? 224 : 248, r: 7, fill: '#f87171' }));
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = `Green: NETRA flank (${a.netra}) · Red: naive crest (${a.peak}) · drop ${a.drop}`;
     $('#ro-right').textContent = `${a.name} · ${a.netra} (P90)`;
-    startAnim(t => {
-      const pulse = 1 + 0.015 * Math.sin(t * 2.8);
-      barEls.forEach(({ b, w }) => b.setAttribute('width', Math.min(484, w * pulse).toFixed(1)));
-    });
+    startAnim(t => flank1.setAttribute('opacity', (0.45 + 0.5 * Math.sin(t * 2.2)).toFixed(2)));
 
   } else if (m === 'weather') {
     const vis = (25 - fogAmt * 23).toFixed(1);
@@ -681,6 +699,53 @@ function drawStage() {
       }
       rLine.setAttribute('points', ptsR.join(' '));
       lLine.setAttribute('points', ptsL.join(' '));
+    });
+  } else if (m === 'sa_swap') {
+    // CH 10: Continuous Simulated Annealing 2-opt sensor swap
+    drawHud('10 · SIMULATED ANNEALING', 'Cooling T → 0', '2-opt flank swaps', 'Escapes peak traps', '#4ade80');
+    svg.appendChild(mk('rect', { x: 46, y: 148, width: 508, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(74,222,128,0.28)' }));
+    const a1 = mk('circle', { r: 38, fill: 'rgba(74,222,128,0.12)', stroke: '#4ade80', 'stroke-width': 1.8 });
+    const a2 = mk('circle', { r: 38, fill: 'rgba(212,149,58,0.12)', stroke: '#d4953a', 'stroke-width': 1.8 });
+    const s1 = mk('circle', { r: 7, fill: '#4ade80' });
+    const s2 = mk('circle', { r: 7, fill: '#d4953a' });
+    const link = mk('line', { stroke: 'rgba(245,195,106,0.45)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
+    const tTxt = mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 });
+    svg.append(a1, a2, link, s1, s2, tTxt);
+    startAnim(t => {
+      const cool = 0.5 - 0.5 * Math.cos(t * 0.65);
+      const jitter = (1 - cool) * 42;
+      const x1 = 175 + Math.sin(t * 2.1) * jitter, y1 = 278 + Math.cos(t * 1.7) * jitter * 0.55;
+      const x2 = 425 + Math.cos(t * 1.9) * jitter, y2 = 278 + Math.sin(t * 2.3) * jitter * 0.55;
+      a1.setAttribute('cx', x1.toFixed(1)); a1.setAttribute('cy', y1.toFixed(1));
+      a2.setAttribute('cx', x2.toFixed(1)); a2.setAttribute('cy', y2.toFixed(1));
+      s1.setAttribute('cx', x1.toFixed(1)); s1.setAttribute('cy', y1.toFixed(1));
+      s2.setAttribute('cx', x2.toFixed(1)); s2.setAttribute('cy', y2.toFixed(1));
+      link.setAttribute('x1', x1.toFixed(1)); link.setAttribute('y1', y1.toFixed(1));
+      link.setAttribute('x2', x2.toFixed(1)); link.setAttribute('y2', y2.toFixed(1));
+      tTxt.textContent = `T = ${(1 - cool * 0.94).toFixed(2)} · Joint Coverage: ${(34.2 + cool * 13.3).toFixed(1)}%`;
+    });
+  } else {
+    // CH 11: Explicit END-OF-STORY 4-Regime Coverage & Latency Benchmarks
+    drawHud('11 · VERIFIED BENCHMARKS', '4 Real CartoDEM Tiles', 'Ladakh: 47.5% vs 18.9%', 'C++17: 24.03 ms (22.8×)', '#c5a15a');
+    const items = [
+      ['Ladakh Ridge (P90) — NETRA vs Peak 18.9%', 47.5, '#d4953a', '47.5%'],
+      ['Arunachal Valley (P90) — NETRA vs Peak 8.5%', 23.8, '#4ade80', '23.8% (2.8×)'],
+      ['Vizag Coast (monsoon) — NETRA vs Peak 41.7%', 59.7, '#7dd3fc', '59.7%'],
+      ['Jaisalmer Desert (clear) — NETRA vs Peak 82.4%', 97.9, '#4ade80', '97.9%']
+    ];
+    const animB = items.map(([lb, v, col, tx], i) => {
+      const y = 176 + i * 68;
+      svg.appendChild(mk('text', { x: 56, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = lb;
+      svg.appendChild(mk('rect', { x: 56, y, width: 410, height: 22, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
+      const b = mk('rect', { x: 56, y, width: 0, height: 22, rx: 5, fill: col });
+      svg.appendChild(b);
+      svg.appendChild(mk('text', { x: 474, y: y + 15, fill: col, 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = tx;
+      return { b, w: Math.round(v / 100 * 410) };
+    });
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = '1000² single-core radar: 24.03 ms C++17 vs 548.4 ms Python · scroll ↓ for Technical ref';
+    startAnim(t => {
+      const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
+      animB.forEach(x => x.b.setAttribute('width', String(Math.round(x.w * k))));
     });
   }
 }

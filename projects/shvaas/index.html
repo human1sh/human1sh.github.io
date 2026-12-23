@@ -270,8 +270,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223h" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223s" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223j" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223u" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -528,7 +528,27 @@ const PROJECT = {
         ['Decision-ready', 'Exports QGIS-ready GeoTIFFs (velocity, σ_v, CCD z-score) and GeoJSON alerts.']
       ],
       jargon: ['BH/FDR control', 'Benjamini–Hochberg bounds the expected fraction of false alarms among all flagged clusters across 90,000+ simultaneous pixel tests.'],
-      team: 'Replaces arbitrary z-score guesses with principled multiple-testing control.' }
+      team: 'Replaces arbitrary z-score guesses with principled multiple-testing control.' },
+    { m: 'uncert', stage: 'Error Bars', stagetech: 'Posterior ±σ_v',
+      h: 'Calibrated velocity uncertainty shrinks smoothly',
+      plain: 'Each new L-band satellite pass adds information to the Joseph-Kalman posterior. Watch the ±σ_v confidence envelope tighten smoothly around true slope creep while holding 90.7% empirical coverage.',
+      tech: 'Recursive covariance update P_{k|k} shrinks velocity variance with observation count N while maintaining PSD symmetry (0 failures across 278,990 pixels).',
+      points: [
+        ['Honest intervals', 'Short stacks stay wide so noisy epochs never masquerade as landslides.'],
+        ['Calibrated coverage', 'Empirical 90% velocity coverage: 90.7% (target 85–95%).']
+      ],
+      jargon: ['Posterior narrowing', 'Uncertainty shrinks automatically as more clean satellite acquisitions arrive.'],
+      team: 'Shows why calibrated error bars matter more than raw velocity guesses.' },
+    { m: 'results', stage: 'Benchmarks', stagetech: 'Plots & Curves',
+      h: 'Final benchmark curves & regime validation',
+      plain: 'With every pipeline stage shown visually, this closing chapter puts the verified numbers side by side: real MintPy vs Tropo-PINN RMS across all 3 AOIs and dual-use CCD disturbance fractions.',
+      tech: 'Real MintPy 1.6.4 (poly_order=1) vs SHVAAS Tropo-PINN across Langtang (13.13 vs 21.62 mm), Joshimath (15.68 vs 14.53 mm), and Delhi-NCR (31.99 vs 29.93 mm); CCD q ≤ 0.05 across 278,990 live pixels.',
+      points: [
+        ['Regime routing', 'PINN wins on steep Langtang (−39.3%); MintPy fallback protects Joshimath (+7.9%) and Delhi-NCR (+6.9%).'],
+        ['Compute', 'C++17 Joseph-Kalman 194.7 ms vs Python 7,179 ms (36.9×, 0.0 diff).']
+      ],
+      jargon: ['Benchmark chapter', 'Summary plots placed strictly at the end so viewers understand the live code before reading scores.'],
+      team: 'Separates algorithm intuition from validation scoreboards.' }
   ],
   charts: [
     { t: '1. Real MintPy 1.6.4 vs SHVAAS Tropo-PINN (3 AOIs)', k: 'bar', rows: [
@@ -637,55 +657,86 @@ function drawStage() {
       ping.setAttribute('opacity', (1 - p).toFixed(2));
     });
   } else if (m === 'qa') {
+    // Live interferogram phase-tear detector & epoch gate
     drawHud('2 · UNWRAPPING QA GATE', 'Threshold: σ_φ > 8.0 rad', 'Delhi-NCR: 2/8 dropped', 'Dominant SNAPHU CC kept', '#fbbf24');
-    const epochs = ['Nov', 'Jan*', 'Apr', 'May', 'Jul', 'Sep*', 'Oct', 'Dec'];
-    const stds = [2.4, 11.8, 3.1, 2.8, 4.2, 9.6, 2.6, 2.1];
-    svg.appendChild(mk('line', { x1: 55, y1: 270, x2: 545, y2: 270, stroke: '#f87171', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
-    svg.appendChild(mk('text', { x: 540, y: 260, 'text-anchor': 'end', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = 'QA DROP GATE (σ_φ = 8 rad)';
-    const bars = epochs.map((ep, i) => {
-      const x = 68 + i * 58, h = Math.round(stds[i] * 18), bad = stds[i] > 8;
-      const r = mk('rect', { x, y: 420 - h, width: 38, height: h, rx: 4, fill: bad ? '#f87171' : '#4ade80' });
-      svg.append(r);
-      svg.appendChild(mk('text', { x: x + 19, y: 440, 'text-anchor': 'middle', fill: bad ? '#f87171' : '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = ep;
-      svg.appendChild(mk('text', { x: x + 19, y: 414 - h, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 9.5 })).textContent = stds[i];
-      return { r, bad };
-    });
-    svg.appendChild(mk('text', { x: 300, y: 482, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = '*2026-01-28 & 2026-09-13 automatically dropped (unwrapping tears)';
+    svg.appendChild(mk('rect', { x: 48, y: 142, width: 280, height: 268, rx: 8, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
+    svg.appendChild(mk('text', { x: 188, y: 164, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'INCOMING INTERFEROGRAM';
+    const fringes = [];
+    for (let i = 0; i < 6; i++) {
+      const f = mk('path', { fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.2, opacity: 0.65 });
+      svg.appendChild(f); fringes.push(f);
+    }
+    const tearCrack = mk('path', { d: 'M 145 182 L 168 232 L 152 288 L 194 345 L 176 388', fill: 'none', stroke: '#f87171', 'stroke-width': 3.5, 'stroke-dasharray': '7 4', opacity: 0 });
+    svg.appendChild(tearCrack);
+    const gateBox = mk('rect', { x: 356, y: 175, width: 196, height: 205, rx: 8, fill: 'rgba(15,23,42,0.85)', stroke: '#4ade80', 'stroke-width': 2 });
+    const gateTitle = mk('text', { x: 454, y: 205, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    const gateSig = mk('text', { x: 454, y: 260, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 22, 'font-weight': 700 });
+    const gateAct = mk('text', { x: 454, y: 312, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 });
+    const gateSub = mk('text', { x: 454, y: 344, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 9.6 });
+    svg.append(gateBox, gateTitle, gateSig, gateAct, gateSub);
+    svg.appendChild(mk('text', { x: 300, y: 446, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Each epoch checked for phase variance + dominant SNAPHU connected component';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Bad epochs (2026-01-28, 2026-09-13) dropped before Kalman update';
+    const seq = [
+      { ep: '2025-11-17', s: 2.4, bad: false }, { ep: '2026-01-28', s: 11.8, bad: true },
+      { ep: '2026-04-12', s: 3.1, bad: false }, { ep: '2026-09-13', s: 9.6, bad: true },
+      { ep: '2026-10-19', s: 2.6, bad: false }
+    ];
     startAnim(t => {
-      bars.forEach(({ r, bad }) => {
-        if (bad) r.setAttribute('opacity', (0.45 + 0.55 * Math.sin(t * 5)).toFixed(2));
+      const ph = (t * 0.42) % seq.length;
+      const idx = Math.floor(ph);
+      const frac = ph - idx;
+      const curE = seq[idx];
+      const tearEnv = curE.bad ? Math.sin(frac * Math.PI) : 0;
+      fringes.forEach((f, i) => {
+        const y0 = 195 + i * 32;
+        const amp = 6 + tearEnv * 11;
+        let d = `M 64 ${y0}`;
+        for (let x = 64; x <= 312; x += 24) d += ` L ${x} ${(y0 + Math.sin(x * 0.04 + t * 2.2 + i) * amp).toFixed(1)}`;
+        f.setAttribute('d', d);
+        f.setAttribute('stroke', curE.bad ? '#f87171' : '#7dd3fc');
       });
+      tearCrack.setAttribute('opacity', tearEnv.toFixed(2));
+      gateBox.setAttribute('stroke', curE.bad ? '#f87171' : '#4ade80');
+      gateTitle.setAttribute('fill', curE.bad ? '#f87171' : '#4ade80');
+      gateTitle.textContent = 'EPOCH ' + curE.ep;
+      gateSig.textContent = 'σ_φ = ' + curE.s.toFixed(1);
+      gateAct.setAttribute('fill', curE.bad ? '#f87171' : '#4ade80');
+      gateAct.textContent = curE.bad ? '✗ DROPPED' : '✓ PASS TO KALMAN';
+      gateSub.textContent = curE.bad ? 'Unwrapping tear > 8 rad' : 'Clean connected phase';
     });
   } else if (m === 'tropo') {
-    drawHud('3 · REGIME POLICY vs MINTPY', 'Langtang: −39.3% (PINN)', 'Joshimath: +7.9% (MintPy)', 'Delhi-NCR: +6.9% (MintPy)', '#4ade80');
-    const aoiRows = [
-      { name: 'Langtang (Steep Relief)', mintpy: 21.62, pinn: 13.13, win: 'PINN −39.3%', col: '#4ade80', y: 176 },
-      { name: 'Joshimath (Active Slope)', mintpy: 14.53, pinn: 15.68, win: 'MintPy fallback', col: '#fbbf24', y: 266 },
-      { name: 'Delhi-NCR (Flat Urban)', mintpy: 29.93, pinn: 31.99, win: 'MintPy fallback', col: '#fbbf24', y: 356 }
-    ];
-    const animBars = aoiRows.map(r => {
-      svg.appendChild(mk('text', { x: 56, y: r.y - 10, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = r.name;
-      svg.appendChild(mk('text', { x: 544, y: r.y - 10, 'text-anchor': 'end', fill: r.col, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 600 })).textContent = r.win;
-      svg.appendChild(mk('rect', { x: 56, y: r.y, width: 380, height: 15, rx: 3, fill: 'rgba(255,255,255,0.06)' }));
-      const bM = mk('rect', { x: 56, y: r.y, width: Math.round(r.mintpy / 34 * 380), height: 15, rx: 3, fill: '#7dd3fc' });
-      svg.appendChild(bM);
-      svg.appendChild(mk('text', { x: 444, y: r.y + 11, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'MintPy ' + r.mintpy;
-      svg.appendChild(mk('rect', { x: 56, y: r.y + 20, width: 380, height: 15, rx: 3, fill: 'rgba(255,255,255,0.05)' }));
-      const bP = mk('rect', { x: 56, y: r.y + 20, width: 0, height: 15, rx: 3, fill: r.col });
-      svg.appendChild(bP);
-      svg.appendChild(mk('text', { x: 444, y: r.y + 31, fill: r.col, 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 })).textContent = 'PINN ' + r.pinn;
-      return { bP, w: Math.round(r.pinn / 34 * 380), win: r.win.startsWith('PINN') };
+    // Live atmospheric delay decomposition: Raw LOS = Motion + Tropo(h) + DEM
+    drawHud('3 · TROPO-PINN DECOMPOSITION', 'Raw = Motion + Atmo(h)', 'Steep → PINN (−39.3%)', 'Flat → MintPy fallback', '#4ade80');
+    svg.appendChild(mk('rect', { x: 42, y: 138, width: 516, height: 300, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.25)' }));
+    svg.appendChild(mk('path', { d: 'M 60 390 L 140 340 L 220 265 L 295 210 L 365 275 L 445 345 L 540 390 Z', fill: 'rgba(148,163,184,0.16)', stroke: 'rgba(203,213,225,0.35)', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: 295, y: 378, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 9.4 })).textContent = 'ELEVATION h(x,y) · CartoDEM 30 m';
+    const rawLine = mk('path', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' });
+    const atmoLine = mk('path', { fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.2 });
+    const cleanLine = mk('path', { fill: 'none', stroke: '#4ade80', 'stroke-width': 3 });
+    svg.append(rawLine, atmoLine, cleanLine);
+    [['Raw LOS (atmo + motion)', '#f87171', 64], ['PINN Tropo(h) removed', '#fbbf24', 240], ['True Ground Motion', '#4ade80', 416]].forEach(([lb, c, x]) => {
+      svg.appendChild(mk('rect', { x, y: 152, width: 10, height: 10, rx: 2, fill: c }));
+      svg.appendChild(mk('text', { x: x + 15, y: 161, fill: c, 'font-family': 'var(--mono)', 'font-size': 9.2, 'font-weight': 600 })).textContent = lb;
     });
-    const gate = mk('rect', { x: 46, y: 154, width: 508, height: 76, rx: 8, fill: 'none', stroke: '#4ade80', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
-    svg.appendChild(gate);
-    svg.appendChild(mk('text', { x: 300, y: 458, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Real MintPy 1.6.4 (poly_order=1) vs SHVAAS Tropo-PINN (mm RMS)';
-    svg.appendChild(mk('text', { x: 300, y: 482, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'regime_validation_card.json routes each AOI to the winning method';
+    const routeTxt = mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.8, 'font-weight': 600 });
+    svg.appendChild(routeTxt);
+    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'regime_validation_card.json selects winning method per terrain (bars in Ch 10)';
     startAnim(t => {
-      const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1)));
-      animBars.forEach(x => x.bP.setAttribute('width', String(Math.round(x.w * k))));
-      const slot = Math.floor(t * 0.55) % 3;
-      gate.setAttribute('y', String(154 + slot * 90));
-      gate.setAttribute('stroke', slot === 0 ? '#4ade80' : '#fbbf24');
+      const k = 0.5 + 0.5 * Math.sin(t * 1.0);
+      let dR = '', dA = '', dC = '';
+      for (let i = 0; i <= 24; i++) {
+        const x = 60 + i * 20;
+        const elev = Math.exp(-Math.pow((x - 295) / 110, 2));
+        const mot = Math.exp(-Math.pow((x - 210) / 55, 2)) * 28;
+        const yAtmo = 310 - elev * 86;
+        const yRaw = yAtmo - mot * 0.9;
+        const yClean = 310 - mot - (1 - k) * elev * 50;
+        dR += (i === 0 ? 'M ' : ' L ') + x + ' ' + yRaw.toFixed(1);
+        dA += (i === 0 ? 'M ' : ' L ') + x + ' ' + yAtmo.toFixed(1);
+        dC += (i === 0 ? 'M ' : ' L ') + x + ' ' + yClean.toFixed(1);
+      }
+      rawLine.setAttribute('d', dR); atmoLine.setAttribute('d', dA); cleanLine.setAttribute('d', dC);
+      routeTxt.textContent = k > 0.5 ? 'Steep Relief (Langtang): Tropo-PINN peels stratified delay → reveals slope motion' : 'Flat Urban (Delhi-NCR): Low relief → router falls back safely to MintPy';
     });
   } else if (m === 'split') {
     drawHud('4 · LEAK-FREE SPLIT', '4×4 spatial macro-blocks', 'Bedrock only (train)', 'Deforming cores excluded', '#7dd3fc');
@@ -702,8 +753,11 @@ function drawStage() {
     }
     svg.appendChild(mk('text', { x: 300, y: 484, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'Cyan: stable bedrock train · Gold: OOD val · Red: excluded deforming core';
     startAnim(t => {
-      const k = Math.floor(t * 5) % cells.length;
-      cells.forEach((r, i) => r.setAttribute('opacity', i === k ? '0.96' : i < k ? '0.72' : '0.32'));
+      const k = (t * 4.2) % cells.length;
+      cells.forEach((r, i) => {
+        const wave = Math.exp(-Math.pow((i - k) * 0.7, 2));
+        r.setAttribute('opacity', (0.34 + 0.62 * wave).toFixed(2));
+      });
     });
   } else if (m === 'kalman') {
     drawHud('5 · JOSEPH KALMAN + RTS', '0 PSD failures (278,990 px)', '90% coverage: 90.7%', '0.0% null FDR rate', '#4ade80');
@@ -723,21 +777,28 @@ function drawStage() {
       curL.setAttribute('x1', x.toFixed(1)); curL.setAttribute('x2', x.toFixed(1));
     });
   } else if (m === 'ccd') {
-    drawHud('6 · DUAL-USE CCD LAYER', 'Langtang: 23.0% (15,785 px)', 'Joshimath: 10.7% (6,661 px)', 'Delhi-NCR: 6.2% (5,289 px)', '#d4953a');
-    const items = [['Delhi-NCR (Urban)', 6.2, '#7dd3fc'], ['Joshimath (Active Slope)', 10.7, '#fbbf24'], ['Langtang (Collapse Scar)', 23.0, '#f87171']];
-    const bars = items.map(([lb, v, col], i) => {
-      const y = 195 + i * 80;
-      svg.appendChild(mk('text', { x: 60, y: y - 10, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 })).textContent = lb;
-      svg.appendChild(mk('rect', { x: 60, y, width: 420, height: 32, rx: 6, fill: 'rgba(255,255,255,0.06)' }));
-      const b = mk('rect', { x: 60, y, width: Math.round(420 * v / 25), height: 32, rx: 6, fill: col });
-      svg.append(b);
-      svg.appendChild(mk('text', { x: 492, y: y + 21, fill: col, 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 600 })).textContent = v + '%';
-      return b;
-    });
-    svg.appendChild(mk('text', { x: 300, y: 465, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = 'Civil landslides + Defence earthworks/convoy-track disturbance (q ≤ 0.05)';
+    // Live coherence-drop pixel grid (γ_before -> γ_after)
+    drawHud('6 · COHERENCE-DROP GRID', 'γ₁ stable rock ≈ 0.85', 'Scar / earthwork → 0.22', 'BH/FDR q ≤ 0.05 mask', '#d4953a');
+    svg.appendChild(mk('rect', { x: 48, y: 142, width: 504, height: 292, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.25)' }));
+    const scar = new Set(['1,3','1,4','2,2','2,3','2,4','2,5','3,3','3,4','3,5','4,4','4,5']);
+    const cells = [];
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) {
+      const isScar = scar.has(`${r},${c}`);
+      const cr = mk('rect', { x: 76 + c * 50, y: 170 + r * 38, width: 44, height: 32, rx: 4, fill: 'rgba(56,189,248,0.48)' });
+      svg.appendChild(cr); cells.push({ cr, isScar });
+    }
+    const modeLbl = mk('text', { x: 300, y: 416, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 });
+    svg.appendChild(modeLbl);
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'When landslide / earthwork breaks phase, γ collapses and MAD z-score flags the cluster';
+    svg.appendChild(mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#d4953a', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = '278,990 live pixels · full AOI disturbance bars in Ch 10';
     startAnim(t => {
-      const k = Math.floor(t * 1.1) % 3;
-      bars.forEach((b, i) => b.setAttribute('opacity', i === k ? '1' : '0.68'));
+      const ph = (t * 0.45) % 3;
+      cells.forEach(({ cr, isScar }) => {
+        if (ph < 1) cr.setAttribute('fill', 'rgba(56,189,248,0.55)');
+        else if (ph < 2) cr.setAttribute('fill', isScar ? 'rgba(248,113,113,0.88)' : 'rgba(56,189,248,0.45)');
+        else cr.setAttribute('fill', isScar ? '#fbbf24' : 'rgba(15,23,42,0.75)');
+      });
+      modeLbl.textContent = ph < 1 ? 'PRE-EVENT COHERENCE γ₁ (UNIFORM ROCK)' : (ph < 2 ? 'POST-EVENT γ₂ DROP (SURFACE DISTURBED)' : 'BH/FDR q ≤ 0.05 CLUSTER MASK (EXPORTED)');
     });
   } else if (m === 'cpp') {
     drawHud('7 · C++17 & ONNX ENGINE', 'Python: 7,179 ms', 'C++17: 194.7 ms (36.9×)', 'E2E: 3,570 km²/s', '#4ade80');
@@ -775,20 +836,75 @@ function drawStage() {
       cueBox.setAttribute('x', (300 - s / 2).toFixed(1)); cueBox.setAttribute('y', (285 - s / 2 * 0.8).toFixed(1));
       cueBox.setAttribute('width', s.toFixed(1)); cueBox.setAttribute('height', (s * 0.8).toFixed(1));
     });
-  } else {
+  } else if (m === 'explorer') {
     const recall = Math.min(100, (92 + (qVal / 0.15) * 8)).toFixed(1);
     const far = Math.max(0, ((qVal - 0.05) * 40)).toFixed(1);
-    drawHud('9 · BH/FDR THRESHOLD', 'q = ' + qVal.toFixed(2), 'Recall: ' + recall + '%', 'Est. Null FAR: ' + far + '%', qVal <= 0.05 ? '#4ade80' : '#fbbf24');
-    svg.appendChild(mk('text', { x: 60, y: 190, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Injected Acceleration Recall';
-    svg.appendChild(mk('rect', { x: 60, y: 205, width: 420, height: 26, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
-    svg.appendChild(mk('rect', { x: 60, y: 205, width: Math.round(420 * recall / 100), height: 26, rx: 5, fill: '#4ade80' }));
-    svg.appendChild(mk('text', { x: 492, y: 223, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 })).textContent = recall + '%';
-    svg.appendChild(mk('text', { x: 60, y: 278, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12 })).textContent = 'Illustrative Null False-Alarm Rate (verified 0.0% at q = 0.05)';
-    svg.appendChild(mk('rect', { x: 60, y: 294, width: 420, height: 26, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
-    svg.appendChild(mk('rect', { x: 60, y: 294, width: Math.max(6, Math.round(420 * far / 20)), height: 26, rx: 5, fill: parseFloat(far) > 0 ? '#f87171' : '#7dd3fc' }));
-    svg.appendChild(mk('text', { x: 492, y: 312, fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 })).textContent = far + '%';
-    svg.appendChild(mk('text', { x: 300, y: 400, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 })).textContent = 'Verified at q = 0.05: 0.0% null FAR · 100% recall · 100% precision';
+    drawHud('9 · BH/FDR RANK CURVE', 'q = ' + qVal.toFixed(2), 'Recall: ' + recall + '%', 'Est. Null FAR: ' + far + '%', qVal <= 0.05 ? '#4ade80' : '#fbbf24');
+    const ox = 72, oy = 398, w = 460, h = 225;
+    svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox + w, y2: oy, stroke: 'rgba(255,255,255,0.28)' }));
+    svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox, y2: oy - h, stroke: 'rgba(255,255,255,0.28)' }));
+    const bhY = oy - Math.min(h - 10, (qVal / 0.16) * h);
+    svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox + w, y2: bhY, stroke: qVal <= 0.05 ? '#4ade80' : '#fbbf24', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
+    svg.appendChild(mk('text', { x: ox + w - 4, y: bhY - 8, 'text-anchor': 'end', fill: qVal <= 0.05 ? '#4ade80' : '#fbbf24', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'BH line (k/m)·q = ' + qVal.toFixed(2);
+    for (let k = 1; k <= 22; k++) {
+      const x = ox + (k / 22) * w;
+      const pv = k <= 7 ? 0.002 + k * 0.002 : Math.min(0.15, 0.015 + Math.pow((k - 7) / 15, 1.8) * 0.135);
+      const y = oy - (pv / 0.16) * h;
+      const thr = (k / 22) * qVal;
+      const hit = pv <= thr;
+      svg.appendChild(mk('circle', { cx: x, cy: y, r: hit ? 5.5 : 4, fill: hit ? '#4ade80' : 'rgba(148,163,184,0.45)' }));
+    }
+    svg.appendChild(mk('text', { x: 300, y: 444, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.6 })).textContent = 'Green dots below dashed BH line are flagged · verified 0.0% null FAR at q = 0.05';
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Rank k / m (90,000+ simultaneous pixel tests)';
     $('#ro-right').textContent = 'BH/FDR q = ' + qVal.toFixed(2) + ' · Recall ' + recall + '% · Null FAR ' + far + '%';
+  } else if (m === 'uncert') {
+    // CH 10: Continuous Gaussian posterior narrowing as new epochs arrive
+    drawHud('10 · POSTERIOR ±σ_v', '0 PSD failures', '90% cov: 90.7%', 'Target: 85–95%', '#7dd3fc');
+    svg.appendChild(mk('rect', { x: 46, y: 148, width: 508, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
+    const ox = 72, oy = 392, w = 456;
+    svg.appendChild(mk('line', { x1: ox, y1: oy, x2: ox + w, y2: oy, stroke: 'rgba(255,255,255,0.25)' }));
+    svg.appendChild(mk('line', { x1: ox + w / 2, y1: 176, x2: ox + w / 2, y2: oy, stroke: '#4ade80', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+    const bell = mk('path', { fill: 'rgba(125,211,252,0.2)', stroke: '#7dd3fc', 'stroke-width': 2.6 });
+    const sigTxt = mk('text', { x: 300, y: 422, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 });
+    svg.append(bell, sigTxt);
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.4 })).textContent = 'More clean L-band passes → narrower ±σ_v around true creep rate';
+    startAnim(t => {
+      const p = 0.5 - 0.5 * Math.cos(t * 0.9);
+      const sigma = 88 - p * 54;
+      const amp = 100 + p * 92;
+      let d = `M ${ox} ${oy}`;
+      for (let i = 0; i <= 40; i++) {
+        const x = ox + (i / 40) * w;
+        const g = Math.exp(-Math.pow((x - (ox + w / 2)) / sigma, 2));
+        d += ` L ${x.toFixed(1)} ${(oy - g * amp).toFixed(1)}`;
+      }
+      d += ` L ${ox + w} ${oy} Z`;
+      bell.setAttribute('d', d);
+      const nEp = Math.round(3 + p * 9);
+      sigTxt.textContent = `Acquisitions N = ${nEp} · ±σ_v = ${(8.4 - p * 5.6).toFixed(1)} mm/yr · 90.7% empirical cov`;
+    });
+  } else {
+    // CH 11: Explicit END-OF-STORY Benchmarks & Regime Validation
+    drawHud('11 · VERIFIED BENCHMARKS', '3 Live NISAR AOIs', 'PINN: −39.3% (Langtang)', 'C++17: 36.9× faster', '#c5a15a');
+    const bars = [
+      { lbl: 'Langtang RMS (mm): MintPy 21.62 → PINN 13.13', a: 21.62, b: 13.13, max: 34, col: '#4ade80', y: 168 },
+      { lbl: 'Joshimath RMS (mm): MintPy 14.53 vs PINN 15.68', a: 14.53, b: 15.68, max: 34, col: '#fbbf24', y: 244 },
+      { lbl: 'Delhi-NCR RMS (mm): MintPy 29.93 vs PINN 31.99', a: 29.93, b: 31.99, max: 34, col: '#fbbf24', y: 320 },
+      { lbl: 'CCD Disturbance (%): Langtang 23.0% · Joshimath 10.7%', a: 10.7, b: 23.0, max: 25, col: '#f87171', y: 396 }
+    ];
+    const animB = bars.map(b => {
+      svg.appendChild(mk('text', { x: 56, y: b.y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = b.lbl;
+      svg.appendChild(mk('rect', { x: 56, y: b.y, width: 420, height: 15, rx: 3, fill: 'rgba(125,211,252,0.32)' }));
+      svg.appendChild(mk('rect', { x: 56, y: b.y, width: Math.round(b.a / b.max * 420), height: 15, rx: 3, fill: '#7dd3fc' }));
+      const rb = mk('rect', { x: 56, y: b.y + 18, width: 0, height: 13, rx: 3, fill: b.col });
+      svg.appendChild(rb);
+      return { rb, w: Math.round(b.b / b.max * 420) };
+    });
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Cyan: baseline/MintPy · Colour: SHVAAS PINN / CCD · scroll ↓ for Technical ref';
+    startAnim(t => {
+      const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
+      animB.forEach(x => x.rb.setAttribute('width', String(Math.round(x.w * k))));
+    });
   }
 }
 

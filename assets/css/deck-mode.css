@@ -167,7 +167,7 @@ footer.cta,
   display: none !important;
 }
 #gallery-s .sec-head h2 {
-  font-size: 1.52rem !important;
+  font-size: 1.68rem !important;
   margin: 0 !important;
   line-height: 1.15 !important;
 }
@@ -206,10 +206,10 @@ footer.cta,
   box-sizing: border-box !important;
 }
 #gallery-s .gal figcaption {
-  font-size: 0.94rem !important;
+  font-size: 1.04rem !important;
   font-weight: 600 !important;
-  line-height: 1.2 !important;
-  margin: 0 0 0.28rem !important;
+  line-height: 1.18 !important;
+  margin: 0 0 0.24rem !important;
   flex-shrink: 0 !important;
   white-space: normal !important;
 }
@@ -224,52 +224,61 @@ footer.cta,
   display: block !important;
 }
 #gallery-s .gal figure svg text {
-  font-size: 9.2px !important;
+  font-size: 9.8px !important;
 }
 #gallery-s .gal:has(> figure:nth-child(9):last-child) figure,
 #gallery-s .gal:has(> figure:nth-child(10)) figure {
-  padding: 0.48rem 0.68rem !important;
+  padding: 0.44rem 0.64rem !important;
+}
+#gallery-s .gal:has(> figure:nth-child(9):last-child) figcaption {
+  font-size: 0.94rem !important;
+}
+#gallery-s .gal:has(> figure:nth-child(9):last-child) .n,
+#gallery-s .gal:has(> figure:nth-child(9):last-child) .lg {
+  font-size: 0.78rem !important;
+  line-height: 1.24 !important;
 }
 #gallery-s .gal:has(> figure:nth-child(10)) figcaption {
-  font-size: 0.86rem !important;
+  font-size: 0.90rem !important;
 }
 #gallery-s .gal:has(> figure:nth-child(10)) .n,
 #gallery-s .gal:has(> figure:nth-child(10)) .lg {
-  font-size: 0.70rem !important;
+  font-size: 0.74rem !important;
+  line-height: 1.22 !important;
 }
 #gallery-s .gal:has(> figure:nth-child(10)) .big {
-  font-size: 1.75rem !important;
+  font-size: 1.82rem !important;
 }
 #gallery-s .gal .sk {
-  height: 22px !important;
+  height: 24px !important;
   margin: 0.18rem 0 0.28rem !important;
   flex-shrink: 0 !important;
 }
 #gallery-s .gal .big {
-  font-size: 2.05rem !important;
+  font-size: 2.22rem !important;
   line-height: 1.08 !important;
   margin: 0.12rem 0 0.22rem !important;
   flex-shrink: 0 !important;
 }
 #gallery-s .gal figure > p:not(.n) {
-  font-size: 0.82rem !important;
+  font-size: 0.96rem !important;
   line-height: 1.32 !important;
   margin: 0.1rem 0 0 !important;
 }
 #gallery-s .gal .lg {
-  font-size: 0.76rem !important;
+  font-size: 0.90rem !important;
   line-height: 1.3 !important;
   gap: 0.26rem 0.72rem !important;
   margin-top: 0.22rem !important;
   flex-shrink: 0 !important;
 }
 #gallery-s .gal .lg i {
-  width: 0.64rem !important;
-  height: 0.64rem !important;
+  width: 0.68rem !important;
+  height: 0.68rem !important;
 }
 #gallery-s .gal .n {
-  font-size: 0.76rem !important;
-  line-height: 1.3 !important;
+  font-size: 0.88rem !important;
+  line-height: 1.28 !important;
   margin: 0.26rem 0 0 !important;
   flex-shrink: 0 !important;
 }
@@ -298,7 +307,7 @@ footer.cta,
 }
 #gallery-s .kpi-band .kpi-item b,
 #gallery-s .kpi-band .kpi-item strong {
-  font-size: 1.42rem !important;
+  font-size: 1.56rem !important;
   line-height: 1.1 !important;
   display: block !important;
   white-space: nowrap !important;
@@ -306,9 +315,9 @@ footer.cta,
   text-overflow: ellipsis !important;
 }
 #gallery-s .kpi-band .kpi-item span {
-  font-size: 0.80rem !important;
+  font-size: 0.92rem !important;
   font-weight: 600 !important;
-  line-height: 1.26 !important;
+  line-height: 1.24 !important;
   margin-top: 0.14rem !important;
   display: block !important;
   white-space: nowrap !important;
@@ -316,8 +325,8 @@ footer.cta,
   text-overflow: ellipsis !important;
 }
 #gallery-s .kpi-band .kpi-item small {
-  font-size: 0.70rem !important;
-  line-height: 1.26 !important;
+  font-size: 0.82rem !important;
+  line-height: 1.24 !important;
   margin-top: 0.08rem !important;
   display: block !important;
   white-space: nowrap !important;

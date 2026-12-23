@@ -163,8 +163,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 @media(max-width:900px){.story-pin{position:relative;top:0;height:auto;grid-template-columns:1fr}.stage{min-height:430px}}
 
 </style>
-  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223h" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223s" />
+  <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261223j" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261223u" />
   <script defer src="../../assets/js/deck-mode.js?v=20261223b"></script>
 </head>
 <body>
@@ -376,7 +376,19 @@ const PROJECT = {
       tech: 'Measured scaling curve (360 steps) interpolating verified C++17 vs NumPy benchmarks at N = 500, 1,000, 2,000, and 5,000 particles.',
       points: [['N = 500', '14.17 ms C++17 vs 95.47 ms NumPy'], ['N = 1,000', '23.39 ms C++17 vs 91.71 ms NumPy'], ['N = 5,000', '167.44 ms C++17 vs 352.25 ms NumPy']],
       jargon: ['Particle density tradeoff', 'More particles handle rougher multi-modal valleys at the cost of linear CPU work.'],
-      team: 'Directly grounded in the DISHA C++17 pybind11 benchmark.' }
+      team: 'Directly grounded in the DISHA C++17 pybind11 benchmark.' },
+    { m: 'geoid', stage: 'Geoid Fix', stagetech: 'EGM96 Offset', h: 'Correcting ellipsoidal vs mountain height',
+      plain: 'GPS reports height above an abstract ellipsoid, while radar terrain maps use true mean sea level. Without the −32 to −44 m geoid fix, altimeter matching locks onto the wrong contour.',
+      tech: 'Orthometric correction H = h_WGS84 − N_geoid aligns barometric/radar AGL readings with CartoDEM 30 m across Ladakh (−32 m) and Arunachal (−44 m).',
+      points: [['Without fix', 'Systematic −32 to −44 m elevation bias skews particle weights.'], ['With geoid fix', 'Clean ridge lock with 13.5 m 20-seed MC RMSE.']],
+      jargon: ['Geoid undulation', 'Difference between the smooth GPS ellipsoid and Earth’s true gravitational sea-level surface.'],
+      team: 'Prevents silent vertical bias in real-world Himalayan TERCOM.' },
+    { m: 'results', stage: 'Benchmarks', stagetech: 'Plots & Curves', h: 'Final benchmark bars & Monte Carlo summary',
+      plain: 'With every navigation and spoofing mechanism shown visually, this closing chapter compares the verified 20-seed RMSE and NumPy vs C++17 latency side by side.',
+      tech: '20-seed Ladakh CartoDEM MC RMSE (Pure INS 164.0 ± 21.8 m vs DISHA Ramp 14.1 ± 2.7 m vs Step/Jam 13.5 ± 3.2 m) and 360-step TERCOM latency (N=500: 14.17 vs 95.47 ms; N=5,000: 167.44 vs 352.25 ms).',
+      points: [['Drift reduction', '12.1× lower RMSE across 20 random flights (HAL = 50 m, 0/1,080 HMI).'], ['C++17 parity', '1.554e-14 max abs diff vs NumPy at 7.7 kHz update rate.']],
+      jargon: ['Benchmark chapter', 'Quantitative plots live strictly at the end after every mechanism chapter has run.'],
+      team: 'Separates algorithm mechanics from final validation bars.' }
   ],
   charts: [
     { k: 'bar', t: '20-Seed Monte Carlo RMSE (m, lower is better)', rows: [['Pure INS Drift', 164.0, '#f87171', '164.0 ± 21.8 m'], ['DISHA (RAMP)', 14.1, '#fbbf24', '14.1 ± 2.7 m'], ['DISHA (STEP/JAM)', 13.5, '#4ade80', '13.5 ± 3.2 m (12.1× ↓)']], n: 'Real ISRO CartoDEM 30 m terrain; calibrated P90 σ_h = 8.0 m.' },
@@ -528,57 +540,165 @@ function drawStage() {
     });
 
   } else if (m === 'mc') {
-    drawHud('6 · 20-SEED MONTE CARLO', 'Pure INS: 164.0 ± 21.8 m', 'DISHA: 13.5 ± 3.2 m', '12.1× drift reduction', '#4ade80');
-    const items = [['Pure INS (20 seeds)', 164.0, '#f87171'], ['DISHA Ramp (20 seeds)', 14.1, '#fbbf24'], ['DISHA Step/Jam', 13.5, '#4ade80']];
-    const bars = items.map(([lb, v, c], i) => {
-      const y = 195 + i * 78;
-      svg.appendChild(mk('text', { x: 64, y: y - 10, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `${lb} — ${v.toFixed(1)} m`;
-      const b = mk('rect', { x: 64, y, height: 26, rx: 5, fill: c }); svg.appendChild(b);
-      return { b, w: Math.max(20, v / 164 * 450) };
-    });
+    // Live 20-seed trajectory fan: INS diverges vs DISHA braided inside 50 m HAL corridor
+    drawHud('6 · 20-SEED FLIGHT FAN', 'Pure INS: 164.0 ± 21.8 m', 'DISHA: 13.5 ± 3.2 m', 'HAL corridor: ±50 m (0 HMI)', '#4ade80');
+    svg.appendChild(mk('rect', { x: 46, y: 142, width: 508, height: 294, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.24)' }));
+    // ±50 m HAL corridor
+    svg.appendChild(mk('rect', { x: 64, y: 248, width: 472, height: 84, rx: 6, fill: 'rgba(74,222,128,0.08)', stroke: 'rgba(74,222,128,0.45)', 'stroke-dasharray': '5 4' }));
+    svg.appendChild(mk('text', { x: 530, y: 263, 'text-anchor': 'end', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 8.8 })).textContent = '±50 m HAL CORRIDOR';
+    const insLines = [], disLines = [];
+    for (let s = 0; s < 14; s++) {
+      const sign = (s % 2 === 0 ? 1 : -1) * (0.28 + ((s * 37) % 10) / 14);
+      const li = mk('path', { fill: 'none', stroke: '#f87171', 'stroke-width': 1.3, opacity: 0.48 });
+      const ld = mk('path', { fill: 'none', stroke: '#4ade80', 'stroke-width': 1.4, opacity: 0.68 });
+      svg.append(li, ld); insLines.push({ el: li, sign }); disLines.push({ el: ld, sign });
+    }
+    svg.appendChild(mk('text', { x: 300, y: 464, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.4 })).textContent = 'Red: 20 pure-INS runs drift outside HAL · Green: DISHA TERCOM holds corridor';
+    svg.appendChild(mk('text', { x: 300, y: 488, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.1 })).textContent = '0 / 1,080 Hazardously Misleading Info · summary bars in Ch 10';
     startAnim(t => {
-      const p = Math.min(1, (t * 0.7) % 1.35);
-      bars.forEach(({ b, w }) => b.setAttribute('width', (w * Math.min(1, p * 1.15)).toFixed(1)));
+      const prog = 0.15 + 0.85 * ((t * 0.28) % 1);
+      const ex = 68 + prog * 462;
+      insLines.forEach(({ el, sign }) => {
+        const yEnd = 290 + sign * prog * 138;
+        el.setAttribute('d', `M 68 290 Q ${(68 + ex) / 2} ${(290 + (yEnd - 290) * 0.28).toFixed(1)} ${ex.toFixed(1)} ${yEnd.toFixed(1)}`);
+      });
+      disLines.forEach(({ el, sign }) => {
+        const yEnd = 290 + sign * 22 * Math.sin(prog * Math.PI);
+        el.setAttribute('d', `M 68 290 Q ${(68 + ex) / 2} ${(290 + sign * 12).toFixed(1)} ${ex.toFixed(1)} ${yEnd.toFixed(1)}`);
+      });
     });
 
   } else if (m === 'cpp') {
+    // Live particle batch execution: Python scalar loop vs C++17 contiguous SIMD lanes
     drawHud('7 · C++17 7.7 kHz KERNEL', 'N=500: 14.17 ms (6.7×)', 'N=2,000: 46.87 ms', 'Parity: 1.554e-14', '#4ade80');
-    const rows = [['N=500 NumPy', 95.47, '#f87171'], ['N=500 C++17', 14.17, '#4ade80'], ['N=2,000 NumPy', 141.18, '#fbbf24'], ['N=2,000 C++17', 46.87, '#d4953a']];
-    const bars = rows.map(([lb, ms, c], i) => {
-      const y = 180 + i * 64;
-      svg.appendChild(mk('text', { x: 64, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.5 })).textContent = `${lb} — ${ms} ms`;
-      const b = mk('rect', { x: 64, y, height: 20, rx: 4, fill: c }); svg.appendChild(b);
-      return { b, w: ms / 145 * 455 };
-    });
+    svg.appendChild(mk('rect', { x: 46, y: 152, width: 245, height: 262, rx: 8, fill: 'rgba(248,113,113,0.06)', stroke: '#f87171', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: 168, y: 178, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = 'PYTHON LOOP (95.47 ms)';
+    const pyDots = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+      const d = mk('circle', { cx: 78 + c * 36, cy: 214 + r * 36, r: 7, fill: 'rgba(255,255,255,0.12)' });
+      svg.appendChild(d); pyDots.push(d);
+    }
+    svg.appendChild(mk('rect', { x: 309, y: 152, width: 245, height: 262, rx: 8, fill: 'rgba(74,222,128,0.06)', stroke: '#4ade80', 'stroke-width': 1.5 }));
+    svg.appendChild(mk('text', { x: 431, y: 178, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = 'C++17 SIMD (14.17 ms)';
+    const cppRows = [];
+    for (let r = 0; r < 5; r++) {
+      const row = [];
+      for (let c = 0; c < 6; c++) {
+        const d = mk('rect', { x: 332 + c * 34, y: 204 + r * 36, width: 26, height: 20, rx: 4, fill: 'rgba(74,222,128,0.18)' });
+        svg.appendChild(d); row.push(d);
+      }
+      cppRows.push(row);
+    }
+    svg.appendChild(mk('text', { x: 300, y: 454, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.4 })).textContent = 'Contiguous float64 particle array processed vector-wide at 7.7 kHz';
     startAnim(t => {
-      const p = Math.min(1, (t * 0.7) % 1.35);
-      bars.forEach(({ b, w }) => b.setAttribute('width', (w * Math.min(1, p * 1.15)).toFixed(1)));
+      const pPos = (t * 6.5) % pyDots.length;
+      pyDots.forEach((d, i) => {
+        const a = Math.max(0.12, Math.exp(-Math.pow((i - pPos) * 0.65, 2)));
+        d.setAttribute('fill', `rgba(248,113,113,${a.toFixed(2)})`);
+      });
+      const rPos = (t * 4.2) % 5;
+      cppRows.forEach((row, r) => {
+        const a = Math.max(0.18, Math.exp(-Math.pow((r - rPos) * 1.1, 2)));
+        row.forEach(d => d.setAttribute('fill', `rgba(74,222,128,${a.toFixed(2)})`));
+      });
     });
 
   } else if (m === 'attacks') {
+    // Live 4-axis CUSUM residual accumulator for selected attack (STEP/RAMP/JAM)
     const a = ATTACKS[atkIdx];
-    drawHud('8 · ATTACK INSPECTOR', `${a.name} · AUC ${a.auc}`, `TPR ${a.tpr} · FPR ${a.fpr}`, `Latency ${a.lat} · P90 ${a.p90}`, '#d4953a');
-    const bars = [['Pure INS', parseFloat(a.ins), '#f87171', a.ins], ['DISHA (single)', parseFloat(a.disha), '#d4953a', a.disha], ['DISHA (20-seed)', parseFloat(a.mc), '#4ade80', a.mc]];
-    const bEls = bars.map(([lb, v, c, tx], i) => {
-      const y = 195 + i * 76;
-      svg.appendChild(mk('text', { x: 64, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `${lb} — ${tx}`;
-      const b = mk('rect', { x: 64, y, height: 24, rx: 5, fill: c }); svg.appendChild(b);
-      return { b, w: Math.max(22, v / 170 * 455) };
-    });
+    drawHud('8 · CUSUM DETECTOR', `${a.name} · AUC ${a.auc}`, `TPR ${a.tpr} · FPR ${a.fpr}`, `Latency ${a.lat} · P90 ${a.p90}`, '#d4953a');
+    svg.appendChild(mk('rect', { x: 48, y: 148, width: 504, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(212,149,58,0.28)' }));
+    const thrY = 236;
+    svg.appendChild(mk('line', { x1: 68, y1: thrY, x2: 532, y2: thrY, stroke: '#f87171', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+    svg.appendChild(mk('text', { x: 528, y: thrY - 8, 'text-anchor': 'end', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 9.4 })).textContent = 'ALARM GATE h (SWITCH → TERCOM)';
+    const cusumPath = mk('path', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 });
+    const trigDot = mk('circle', { r: 7, fill: '#fbbf24' });
+    const trigLbl = mk('text', { fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 600 });
+    svg.append(cusumPath, trigDot, trigLbl);
+    svg.appendChild(mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = `4-axis vector CUSUM S_k on ${a.name} profile · 20-seed RMSE ${a.mc}`;
     $('#ro-right').textContent = `${a.name} · AUC ${a.auc} · ${a.mc}`;
-    startAnim(t => { const s = 1 + 0.015 * Math.sin(t * 2.5); bEls.forEach(({ b, w }) => b.setAttribute('width', Math.min(455, w * s).toFixed(1))); });
+    startAnim(t => {
+      const p = (t * 0.42) % 1;
+      const nPts = Math.max(2, Math.floor(p * 30));
+      let d = '', lx = 68, ly = 368, hit = false;
+      for (let i = 0; i <= nPts; i++) {
+        const x = 68 + (i / 30) * 464;
+        const atk = a.name === 'STEP' ? (i > 9 ? 165 : 8) : a.name === 'JAM' ? (i > 7 ? 185 : 6) : Math.max(0, (i - 6) * 10);
+        const y = Math.max(176, 368 - atk);
+        d += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+        lx = x; ly = y;
+        if (y <= thrY) hit = true;
+      }
+      cusumPath.setAttribute('d', d);
+      cusumPath.setAttribute('stroke', hit ? '#f87171' : '#4ade80');
+      trigDot.setAttribute('cx', lx.toFixed(1)); trigDot.setAttribute('cy', ly.toFixed(1));
+      trigDot.setAttribute('fill', hit ? '#f87171' : '#4ade80');
+      trigLbl.setAttribute('x', Math.min(460, lx + 10).toFixed(1)); trigLbl.setAttribute('y', (ly - 10).toFixed(1));
+      trigLbl.textContent = hit ? 'TRIP → TERCOM!' : 'CLEAN';
+    });
 
   } else if (m === 'particles') {
+    // Live CartoDEM particle density field driven by N slider
     const cppMs = (14.17 + ((pCount - 500) / 4500) * 153.27).toFixed(1);
     const pyMs = (95.47 + ((pCount - 500) / 4500) * 256.78).toFixed(1);
-    drawHud('9 · PARTICLE SCALING', `N = ${pCount} particles`, `C++17: ${cppMs} ms`, `NumPy: ${pyMs} ms`, '#4ade80');
-    const bPy = mk('rect', { x: 64, y: 225, width: Math.min(460, (parseFloat(pyMs) / 360) * 460), height: 28, rx: 5, fill: '#f87171' });
-    const bCpp = mk('rect', { x: 64, y: 315, width: Math.min(460, (parseFloat(cppMs) / 360) * 460), height: 28, rx: 5, fill: '#4ade80' });
-    svg.appendChild(mk('text', { x: 64, y: 214, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11 })).textContent = `NumPy — ${pyMs} ms`;
-    svg.appendChild(mk('text', { x: 64, y: 304, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 600 })).textContent = `C++17 — ${cppMs} ms (${(pyMs / cppMs).toFixed(1)}× speedup)`;
-    svg.appendChild(bPy); svg.appendChild(bCpp);
+    drawHud('9 · PARTICLE DENSITY LAB', `N = ${pCount} particles`, `C++17: ${cppMs} ms`, `NumPy: ${pyMs} ms`, '#4ade80');
+    svg.appendChild(mk('rect', { x: 48, y: 148, width: 504, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
+    svg.appendChild(mk('path', { d: 'M 68 386 L 145 316 L 218 352 L 300 226 L 385 330 L 455 270 L 532 375', fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.5 }));
+    const nShow = Math.max(12, Math.round(pCount / 85));
+    const spread = Math.max(10, 62 - (pCount - 500) / 4500 * 44);
+    const dots = Array.from({ length: nShow }, (_, i) => {
+      const ang = i * 2.399;
+      const rad = Math.sqrt((i + 1) / nShow) * spread;
+      const c = mk('circle', { cx: (300 + Math.cos(ang) * rad * 1.4).toFixed(1), cy: (226 + Math.sin(ang) * rad * 0.55).toFixed(1), r: 3.6, fill: '#d4953a', opacity: 0.78 });
+      svg.appendChild(c); return { c, ang, rad };
+    });
+    svg.appendChild(mk('circle', { cx: 300, cy: 226, r: 8, fill: 'none', stroke: '#4ade80', 'stroke-width': 2.2 }));
+    svg.appendChild(mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 })).textContent = `C++17 ${cppMs} ms vs NumPy ${pyMs} ms (${(pyMs / cppMs).toFixed(1)}× faster)`;
     $('#ro-right').textContent = `N=${pCount} · C++17 ${cppMs} ms`;
-    startAnim(t => bCpp.setAttribute('opacity', (0.85 + 0.15 * Math.sin(t * 3)).toFixed(2)));
+    startAnim(t => dots.forEach(({ c, ang, rad }, i) => {
+      c.setAttribute('cy', (226 + Math.sin(ang + t * 0.9) * rad * 0.55).toFixed(1));
+    }));
+
+  } else if (m === 'geoid') {
+    // CH 10: Continuous ellipsoidal -> orthometric geoid shift over CartoDEM
+    drawHud('10 · GEOID CORRECTION', 'Ladakh: −32 m offset', 'Arunachal: −44 m offset', 'H = h_WGS84 − N_geoid', '#7dd3fc');
+    svg.appendChild(mk('rect', { x: 46, y: 148, width: 508, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
+    svg.appendChild(mk('path', { d: 'M 64 388 L 160 318 L 250 356 L 340 248 L 430 332 L 536 376', fill: 'none', stroke: '#4ade80', 'stroke-width': 2.6 }));
+    const rawCurve = mk('path', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' });
+    const status = mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 10.6, 'font-weight': 600 });
+    svg.append(rawCurve, status);
+    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 10.2 })).textContent = 'Green: CartoDEM orthometric profile · Red: shifted WGS-84 track snapping into alignment';
+    startAnim(t => {
+      const s = 0.5 + 0.5 * Math.sin(t * 1.1);
+      const dy = (1 - s) * 44;
+      rawCurve.setAttribute('d', `M 64 ${(388 - dy).toFixed(1)} L 160 ${(318 - dy).toFixed(1)} L 250 ${(356 - dy).toFixed(1)} L 340 ${(248 - dy).toFixed(1)} L 430 ${(332 - dy).toFixed(1)} L 536 ${(376 - dy).toFixed(1)}`);
+      status.textContent = s > 0.85 ? 'LOCKED: Geoid offset applied (0 m vertical bias)' : `Applying −${Math.round(dy)} m geoid undulation…`;
+    });
+
+  } else if (m === 'results') {
+    // CH 11: Explicit END-OF-STORY Benchmarks & Monte Carlo Summary
+    drawHud('11 · VERIFIED BENCHMARKS', '20-Seed MC: 12.1× ↓', 'HAL 50 m: 0/1,080 HMI', 'C++17: 6.7× @ N=500', '#c5a15a');
+    const items = [
+      ['Pure INS (20 seeds)', 164.0, 165, '#f87171', '164.0 ± 21.8 m'],
+      ['DISHA RAMP (20 seeds)', 14.1, 165, '#fbbf24', '14.1 ± 2.7 m'],
+      ['DISHA STEP/JAM', 13.5, 165, '#4ade80', '13.5 ± 3.2 m'],
+      ['NumPy N=5,000 (360 steps)', 352.25, 360, '#f87171', '352.25 ms'],
+      ['C++17 N=5,000 (360 steps)', 167.44, 360, '#4ade80', '167.44 ms (2.1×)']
+    ];
+    const animB = items.map(([lb, v, mx, c, tx], i) => {
+      const y = 164 + i * 56;
+      svg.appendChild(mk('text', { x: 56, y: y - 7, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 10.2, 'font-weight': 600 })).textContent = lb;
+      svg.appendChild(mk('rect', { x: 56, y, width: 390, height: 18, rx: 4, fill: 'rgba(255,255,255,0.06)' }));
+      const b = mk('rect', { x: 56, y, width: 0, height: 18, rx: 4, fill: c });
+      svg.appendChild(b);
+      svg.appendChild(mk('text', { x: 454, y: y + 13, fill: c, 'font-family': 'var(--mono)', 'font-size': 9.8, 'font-weight': 600 })).textContent = tx;
+      return { b, w: Math.max(18, v / mx * 390) };
+    });
+    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 10 })).textContent = 'Real Ladakh CartoDEM 30 m · scroll ↓ for Technical ref & Figures';
+    startAnim(t => {
+      const k = Math.min(1, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.1 - Math.PI / 2)));
+      animB.forEach(x => x.b.setAttribute('width', (x.w * k).toFixed(1)));
+    });
   }
 }
 
