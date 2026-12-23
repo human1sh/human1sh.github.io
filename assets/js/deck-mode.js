@@ -119,6 +119,66 @@
       hud.dataset.hudTy = next.toFixed(2);
       hud.setAttribute('transform', 'translate(0, ' + next.toFixed(2) + ')');
     }
+    function fitAnimationBox(hud, scaleY) {
+      if (!stageSvg || !hud) return;
+      // Skip VISTAR interactive basin map (keeps direct polygon hit-testing intact)
+      if (stageSvg.querySelector('#dots')) return;
+      // Collect foreground animation elements (skip defs, HUD, bg grid lines & full-canvas bg rects)
+      var existing = stageSvg.querySelector('#anim-frame');
+      var frame = existing;
+      var toMove = [];
+      for (var i = 0; i < stageSvg.children.length; i++) {
+        var el = stageSvg.children[i];
+        if (el === frame || el.id === 'stage-hud' || el.classList.contains('hud-sync') || el.tagName === 'defs') continue;
+        if (el.tagName === 'line') {
+          var x1 = parseFloat(el.getAttribute('x1') || '0');
+          var x2 = parseFloat(el.getAttribute('x2') || '0');
+          var y1 = parseFloat(el.getAttribute('y1') || '0');
+          var y2 = parseFloat(el.getAttribute('y2') || '0');
+          if (Math.abs(y1 - y2) < 1 && x1 <= 30 && x2 >= 570) continue;
+        }
+        if (el.tagName === 'rect') {
+          var rw = parseFloat(el.getAttribute('width') || '0');
+          var rh = parseFloat(el.getAttribute('height') || '0');
+          if (rw >= 580 && rh >= 580) continue;
+        }
+        toMove.push(el);
+      }
+      if (!frame && toMove.length) {
+        frame = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        frame.setAttribute('id', 'anim-frame');
+        stageSvg.insertBefore(frame, hud);
+      }
+      if (!frame) return;
+      for (var m = 0; m < toMove.length; m++) {
+        frame.appendChild(toMove[m]);
+      }
+      if (!frame.children.length) return;
+      // Reset transform before measuring natural bbox
+      frame.removeAttribute('transform');
+      var bb;
+      try { bb = frame.getBBox(); } catch (e) { return; }
+      if (!bb || bb.width < 10 || bb.height < 10) return;
+      // Compute aligned HUD bottom edge in SVG user coordinates
+      var hudRect = hud.querySelector('rect');
+      var hudTy = parseFloat(hud.dataset.hudTy || '0') || 0;
+      var hudBottom = hudRect ? (parseFloat(hudRect.getAttribute('y') || '12') + parseFloat(hudRect.getAttribute('height') || '136') + hudTy) : (148 + hudTy);
+      // Standardized invisible box: x = 24..576 (w=552), y = (hudBottom+24)..576
+      var boxX = 24, boxW = 552;
+      var boxTop = Math.max(162, hudBottom + 24);
+      var boxBot = 576;
+      var boxH = Math.max(220, boxBot - boxTop);
+      var sx = boxW / bb.width;
+      var sy = boxH / bb.height;
+      var sc = Math.max(0.70, Math.min(1.06, Math.min(sx, sy)));
+      var cxTarget = boxX + boxW / 2;
+      var cyTarget = boxTop + boxH / 2;
+      var cxSrc = bb.x + bb.width / 2;
+      var cySrc = bb.y + bb.height / 2;
+      var tx = cxTarget - cxSrc * sc;
+      var ty = cyTarget - cySrc * sc;
+      frame.setAttribute('transform', 'translate(' + tx.toFixed(2) + ', ' + ty.toFixed(2) + ') scale(' + sc.toFixed(4) + ')');
+    }
     function alignStageHud() {
       if (alignBusy || !stageSvg || !deckBody) return;
       if (window.innerWidth <= 900) return;
@@ -127,13 +187,16 @@
       var ctm = stageSvg.getScreenCTM();
       var scaleY = (ctm && ctm.d) ? ctm.d : 1;
       var huds = stageSvg.querySelectorAll('#stage-hud, .hud-sync');
+      var activeHud = null;
       alignBusy = true;
       for (var i = 0; i < huds.length; i++) {
         var op = parseFloat(getComputedStyle(huds[i]).opacity || '1');
         if (op < 0.05) continue;
         alignOneHud(huds[i], h, scaleY);
+        activeHud = huds[i];
       }
       wrapBottomSvgCaptions();
+      if (activeHud) fitAnimationBox(activeHud, scaleY);
       alignBusy = false;
     }
     if (stageSvg && deckBody) {
