@@ -36,7 +36,16 @@
     .notes-step button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .55rem .8rem; cursor: pointer; color: #f4f2ec; }
     .notes-step strong { font-family: "STIX Two Text", Georgia, serif; font-size: 1.02rem; }
     .notes-step small { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .72rem; color: #b2b0ba; }
-    @media (max-width: 860px) { .notes-stage-grid { grid-template-columns: 1fr; } }
+    .track-hero-banner { display: none; margin: 4.5rem auto 1.25rem; }
+    html.is-track-filtered .track-hero-banner { display: block; }
+    .track-hero-card { background: rgba(16,16,20,.92); border: 1px solid rgba(255,255,255,.12); border-top: 2px solid #d4953a; border-radius: 14px; padding: 1.25rem 1.35rem; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr); gap: 1.35rem; align-items: center; }
+    .track-hero-meta .notes-col-eye { color: #d4953a; margin-bottom: .35rem; }
+    .track-hero-meta h1 { font-family: "STIX Two Text", Georgia, serif; font-size: clamp(1.5rem, 2.5vw, 2.05rem); margin: 0 0 .5rem; color: #f4f2ec; line-height: 1.15; }
+    .track-hero-meta p { margin: 0 0 .9rem; color: rgba(244,242,236,.84); font-size: 1rem; line-height: 1.5; }
+    .track-back-btn { display: inline-flex; align-items: center; gap: 6px; padding: .42rem .95rem; border-radius: 999px; border: 1px solid rgba(212,149,58,.55); background: rgba(212,149,58,.12); color: #f4f2ec; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .78rem; cursor: pointer; }
+    .track-back-btn:hover { background: #d4953a; color: #0b0b0e; font-weight: 700; }
+    .track-hero-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #0b0b0e; border: 1px solid rgba(255,255,255,.08); }
+    @media (max-width: 860px) { .notes-stage-grid, .track-hero-card { grid-template-columns: 1fr; } }
   </style>
   <script defer src="../assets/js/site.js?v=20261221m"></script>
   <script>
@@ -100,6 +109,18 @@
         </p>
       </div>
     </header>
+
+    <section class="wrap track-hero-banner" id="track-hero-banner" aria-label="Selected track overview">
+      <div class="track-hero-card">
+        <div class="track-hero-meta">
+          <span class="notes-col-eye" id="th-eye">Track Overview</span>
+          <h1 id="th-title">Selected Track</h1>
+          <p id="th-desc">Self-contained derivations and Python-verified intuition.</p>
+          <button type="button" class="track-back-btn" id="track-back-btn">&larr; All 4 tracks</button>
+        </div>
+        <canvas id="track-banner-canvas" class="track-hero-canvas" aria-label="Animated visualization for the selected track"></canvas>
+      </div>
+    </section>
 
     <section class="home-section wrap notes-stage-wrap" aria-label="Interactive notes topic explorer">
       <div class="notes-stage-grid">
@@ -574,6 +595,152 @@
         requestAnimationFrame(draw);
       }
       requestAnimationFrame(draw);
+    })();
+  </script>
+  <script>
+    (function () {
+      var TRACKS = {
+        series1: { eye: "Track 1 · 6 Guides · Inverse Physics", title: "Astronomical Imaging & Inverse Physics", desc: "Measurement pipelines from raw photons to catalogues: detector noise budgets, PSF modelling & matching, dust extinction, 2D Sérsic fitting, SED inversion, and IFU/ALMA cubes." },
+        series2: { eye: "Track 2 · 3 Guides · SciML & Bayes", title: "Scientific ML & Physics-Constrained Surrogates", desc: "Statistical inference paired with physical constraints: survey ML pitfalls, calibration & ROC analysis, D4 equivariance, and Bayesian priors enforced with autograd." },
+        series3: { eye: "Track 3 · 2 Guides · Stochastic Processes", title: "Time Series, SDEs & Kalman Filtering", desc: "Modelling under red noise and regime shifts: purged walk-forward OOD splits, Ornstein–Uhlenbeck SDEs, and linear-time Kalman state estimation." },
+        series4: { eye: "Track 4 · 3 Guides · ACM Winter School", title: "Computational Geometry & Splines", desc: "Spatial algorithms and smooth geometry: convex hulls, plane sweeps, Voronoi–Delaunay duality, and C²-continuous Bézier / B-Spline / NURBS trajectories." }
+      };
+      var cv = document.getElementById("track-banner-canvas");
+      var eye = document.getElementById("th-eye");
+      var title = document.getElementById("th-title");
+      var desc = document.getElementById("th-desc");
+      var back = document.getElementById("track-back-btn");
+      if (!cv || !eye || !title || !desc) return;
+      if (back) {
+        back.addEventListener("click", function () {
+          var u = new URL(window.location.href);
+          u.searchParams.delete("track");
+          window.history.replaceState(null, "", u.pathname + u.search);
+          document.documentElement.classList.remove("is-track-filtered");
+          document.documentElement.removeAttribute("data-track");
+          try { sessionStorage.removeItem("hb-notes-track"); } catch (e) {}
+          var allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+          if (allBtn) allBtn.click();
+        });
+      }
+      var ctx = cv.getContext("2d");
+      var t0 = performance.now();
+      function fit() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = cv.clientWidth || 520, h = cv.clientHeight || 220;
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+          cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return [w, h];
+      }
+      function render(now) {
+        var tr = document.documentElement.getAttribute("data-track");
+        if (tr && TRACKS[tr]) {
+          var meta = TRACKS[tr];
+          if (title.textContent !== meta.title) {
+            eye.textContent = meta.eye; title.textContent = meta.title; desc.textContent = meta.desc;
+          }
+          var s = fit(), w = s[0], h = s[1], t = (now - t0) / 1000;
+          ctx.clearRect(0, 0, w, h);
+          if (tr === "series1") {
+            // Side-by-side PSF radial curve + breathing 2D isophotes
+            var alpha = 22 + 5 * Math.sin(t * 1.5);
+            ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 2.4; ctx.beginPath();
+            for (var x = 0; x <= w * 0.46; x += 2) {
+              var r = Math.abs(x - w * 0.23);
+              var y = (h - 30) - (h - 68) * (0.78 * Math.pow(1 + (r / alpha) * (r / alpha), -2.1) + 0.22 * Math.exp(-r / 55));
+              if (x === 0) ctx.moveTo(24 + x, y); else ctx.lineTo(24 + x, y);
+            }
+            ctx.stroke();
+            var cx = w * 0.76, cy = h / 2 + 4;
+            for (var k = 1; k <= 5; k++) {
+              var p = 1 + 0.05 * Math.sin(t * 1.6 - k * 0.6);
+              ctx.strokeStyle = k % 2 ? "rgba(212,149,58," + (0.9 - k * 0.12) + ")" : "rgba(125,211,252," + (0.8 - k * 0.1) + ")";
+              ctx.lineWidth = 1.6;
+              ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.32 + 0.05 * Math.sin(t));
+              ctx.beginPath(); ctx.ellipse(0, 0, k * 19 * p, k * 11 * p, 0, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            }
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("Moffat+Exp PSF  ·  2D Sérsic isophotes", 24, 22);
+          } else if (tr === "series2") {
+            // Prior -> posterior sharpening + subtle symmetry dots
+            var sh = Math.sin(t * 1.2) * 18;
+            ctx.strokeStyle = "rgba(125,211,252,0.45)"; ctx.lineWidth = 2; ctx.beginPath();
+            for (var j = 0; j <= w - 48; j += 2) {
+              var u = (j - (w - 48) * 0.35) / 56;
+              var yp = (h - 28) - (h - 90) * Math.exp(-u * u * 0.8);
+              if (j === 0) ctx.moveTo(24 + j, yp); else ctx.lineTo(24 + j, yp);
+            }
+            ctx.stroke();
+            ctx.strokeStyle = "#d4953a"; ctx.lineWidth = 2.8; ctx.beginPath();
+            for (var j2 = 0; j2 <= w - 48; j2 += 2) {
+              var v = (j2 - (w - 48) * 0.58 - sh * 0.35) / 24;
+              var yq = (h - 28) - (h - 54) * Math.exp(-v * v * 1.25);
+              if (j2 === 0) ctx.moveTo(24 + j2, yq); else ctx.lineTo(24 + j2, yq);
+            }
+            ctx.stroke();
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("Prior p(θ)  →  Physics-constrained posterior p(θ | y)", 24, 22);
+          } else if (tr === "series3") {
+            // Noisy observations + glowing Kalman state + uncertainty band
+            ctx.fillStyle = "rgba(212,149,58,0.12)"; ctx.beginPath();
+            for (var i0 = 0; i0 < 56; i0++) {
+              var px0 = 24 + i0 * ((w - 48) / 55);
+              var py0 = h / 2 + Math.sin(t * 1.6 + i0 * 0.22) * 34 - 16;
+              if (i0 === 0) ctx.moveTo(px0, py0); else ctx.lineTo(px0, py0);
+            }
+            for (var i1 = 55; i1 >= 0; i1--) {
+              var px1 = 24 + i1 * ((w - 48) / 55);
+              var py1 = h / 2 + Math.sin(t * 1.6 + i1 * 0.22) * 34 + 16;
+              ctx.lineTo(px1, py1);
+            }
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = "rgba(248,113,113,0.52)"; ctx.lineWidth = 1.5; ctx.beginPath();
+            for (var i = 0; i < 56; i++) {
+              var px = 24 + i * ((w - 48) / 55);
+              var py = h / 2 + Math.sin(t * 1.6 + i * 0.22) * 34 + Math.sin(i * 3.7 + t * 4.5) * 16;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.strokeStyle = "#d4953a"; ctx.lineWidth = 2.8; ctx.beginPath();
+            for (var i2 = 0; i2 < 56; i2++) {
+              var qx = 24 + i2 * ((w - 48) / 55);
+              var qy = h / 2 + Math.sin(t * 1.6 + i2 * 0.22) * 34;
+              if (i2 === 0) ctx.moveTo(qx, qy); else ctx.lineTo(qx, qy);
+            }
+            ctx.stroke();
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("Noisy observations  →  Kalman estimate ± 1σ band", 24, 22);
+          } else {
+            // Spatial proximity mesh (left) + smooth C2 spline (right)
+            var pts = [];
+            for (var m = 0; m < 8; m++) {
+              pts.push([w * 0.26 + Math.cos(t * 0.45 + m * 0.85) * (44 + (m % 3) * 20), h / 2 + 8 + Math.sin(t * 0.6 + m * 1.1) * (36 + (m % 2) * 18)]);
+            }
+            ctx.strokeStyle = "rgba(125,211,252,0.34)"; ctx.lineWidth = 1.2;
+            for (var p1 = 0; p1 < pts.length; p1++) {
+              for (var p2 = p1 + 1; p2 < pts.length; p2++) {
+                var dx = pts[p1][0] - pts[p2][0], dy = pts[p1][1] - pts[p2][1];
+                if (dx * dx + dy * dy < 8500) { ctx.beginPath(); ctx.moveTo(pts[p1][0], pts[p1][1]); ctx.lineTo(pts[p2][0], pts[p2][1]); ctx.stroke(); }
+              }
+            }
+            pts.forEach(function (pt) { ctx.fillStyle = "#d4953a"; ctx.beginPath(); ctx.arc(pt[0], pt[1], 3.8, 0, Math.PI * 2); ctx.fill(); });
+            var q0 = [w * 0.54, h - 34], q1 = [w * 0.68, 34 + Math.sin(t * 1.4) * 20], q2 = [w * 0.82, h - 30 - Math.cos(t * 1.2) * 20], q3 = [w - 28, 48];
+            ctx.strokeStyle = "rgba(255,255,255,0.2)"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.lineTo(q3[0], q3[1]); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.bezierCurveTo(q1[0], q1[1], q2[0], q2[1], q3[0], q3[1]); ctx.stroke();
+            [q0, q1, q2, q3].forEach(function (pt) { ctx.fillStyle = "#d4953a"; ctx.beginPath(); ctx.arc(pt[0], pt[1], 4.2, 0, Math.PI * 2); ctx.fill(); });
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("Proximity mesh  ·  C² Bézier / NURBS spline", 24, 22);
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
     })();
   </script>
 </body>
