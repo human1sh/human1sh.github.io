@@ -140,8 +140,9 @@
           <h2>From photons to constrained inference.</h2>
           <canvas id="notes-canvas-a" class="notes-canvas" aria-label="Live animation cycling through PSF profiles, sky noise, and Bayesian priors"></canvas>
           <ol class="notes-steps" id="notes-steps-a">
-            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series1"><strong>Track 1 &middot; Imaging &amp; Inverse Physics</strong><small>6 Essays &middot; PSF, S&eacute;rsic, SED</small></button></li>
-            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series2"><strong>Track 2 &middot; Scientific ML &amp; Bayes</strong><small>3 Modules &middot; Priors &amp; D4</small></button></li>
+            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series1" data-focus="psf"><strong>PSF &amp; Source Extraction</strong><small>Track 1 &middot; Moffat + Exp</small></button></li>
+            <li class="notes-step"><button type="button" data-idx="1" data-filter-jump="series1" data-focus="sersic"><strong>2D S&eacute;rsic, GALFIT &amp; IFU Cubes</strong><small>Track 1 &middot; Morphology &amp; ALMA</small></button></li>
+            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series2" data-focus="bayes"><strong>Bayesian Priors &amp; SciML</strong><small>Track 2 &middot; 3 Modules</small></button></li>
           </ol>
         </div>
         <div class="notes-col notes-col--b">
@@ -149,8 +150,9 @@
           <h2>Dynamics, uncertainty &amp; spatial structure.</h2>
           <canvas id="notes-canvas-b" class="notes-canvas" aria-label="Live animation cycling through Kalman tracking, Voronoi meshes, and NURBS curves"></canvas>
           <ol class="notes-steps" id="notes-steps-b">
-            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series3"><strong>Track 3 &middot; Time Series &amp; Kalman</strong><small>2 Modules &middot; SDEs &amp; OOD</small></button></li>
-            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series4"><strong>Track 4 &middot; Geometry &amp; Splines</strong><small>3 Modules &middot; Voronoi &amp; NURBS</small></button></li>
+            <li class="notes-step is-active"><button type="button" data-idx="0" data-filter-jump="series3" data-focus="kalman"><strong>It&ocirc; SDEs &amp; Kalman Filter</strong><small>Track 3 &middot; 2 Modules</small></button></li>
+            <li class="notes-step"><button type="button" data-idx="1" data-filter-jump="series4" data-focus="voronoi"><strong>Convex Hull &amp; Voronoi</strong><small>Track 4 &middot; Spatial</small></button></li>
+            <li class="notes-step"><button type="button" data-idx="2" data-filter-jump="series4" data-focus="nurbs"><strong>B&eacute;zier &amp; NURBS Splines</strong><small>Track 4 &middot; C&sup2; Paths</small></button></li>
           </ol>
         </div>
       </div>
@@ -452,29 +454,30 @@
       }
 
       function setActive(list, i) { list.forEach(function (el, k) { el.classList.toggle("is-active", k === i); }); }
-      stepsA.forEach(function (li) {
+      function jumpFocus(f, foc) {
+        var u = new URL(window.location.href);
+        u.searchParams.set("track", f);
+        if (foc) u.searchParams.set("focus", foc); else u.searchParams.delete("focus");
+        window.history.replaceState(null, "", u.pathname + u.search);
+        document.documentElement.classList.add("is-track-filtered");
+        document.documentElement.setAttribute("data-track", f);
+        if (foc) document.documentElement.setAttribute("data-focus", foc); else document.documentElement.removeAttribute("data-focus");
+        var fb = document.querySelector('.filter-btn[data-filter="' + f + '"]');
+        if (fb) fb.click();
+      }
+      stepsA.forEach(function (li, i) {
         var btn = li.querySelector("button");
-        btn.addEventListener("mouseenter", function () { modeA = Number(btn.getAttribute("data-idx")); lockA = true; setActive(stepsA, stepsA.indexOf(li)); });
-        btn.addEventListener("click", function () {
-          modeA = Number(btn.getAttribute("data-idx")); lockA = true; setActive(stepsA, stepsA.indexOf(li));
-          var f = btn.getAttribute("data-filter-jump");
-          var fb = document.querySelector('.filter-btn[data-filter="' + f + '"]');
-          if (fb) fb.click();
-        });
+        btn.addEventListener("mouseenter", function () { modeA = i; lockA = true; setActive(stepsA, i); });
+        btn.addEventListener("click", function () { modeA = i; lockA = true; setActive(stepsA, i); jumpFocus(btn.getAttribute("data-filter-jump"), btn.getAttribute("data-focus")); });
       });
-      stepsB.forEach(function (li) {
+      stepsB.forEach(function (li, i) {
         var btn = li.querySelector("button");
-        btn.addEventListener("mouseenter", function () { modeB = Number(btn.getAttribute("data-idx")); lockB = true; setActive(stepsB, stepsB.indexOf(li)); });
-        btn.addEventListener("click", function () {
-          modeB = Number(btn.getAttribute("data-idx")); lockB = true; setActive(stepsB, stepsB.indexOf(li));
-          var f = btn.getAttribute("data-filter-jump");
-          var fb = document.querySelector('.filter-btn[data-filter="' + f + '"]');
-          if (fb) fb.click();
-        });
+        btn.addEventListener("mouseenter", function () { modeB = i; lockB = true; setActive(stepsB, i); });
+        btn.addEventListener("click", function () { modeB = i; lockB = true; setActive(stepsB, i); jumpFocus(btn.getAttribute("data-filter-jump"), btn.getAttribute("data-focus")); });
       });
       setInterval(function () {
-        if (!lockA) { modeA = (modeA === 0 ? 2 : 0); setActive(stepsA, modeA === 0 ? 0 : 1); }
-        if (!lockB) { modeB = (modeB === 0 ? 2 : 0); setActive(stepsB, modeB === 0 ? 0 : 1); }
+        if (!lockA) { modeA = (modeA + 1) % 3; setActive(stepsA, modeA); }
+        if (!lockB) { modeB = (modeB + 1) % 3; setActive(stepsB, modeB); }
       }, 4200);
 
       var t0 = performance.now();
@@ -589,11 +592,21 @@
   <script>
     (function () {
       var TRACKS = {
-        series1: { eye: "Track 1 · 6 Guides · Inverse Physics", title: "Astronomical Imaging & Inverse Physics", desc: "Measurement pipelines from raw photons to catalogues: detector noise budgets, PSF modelling & matching, dust extinction, 2D Sérsic fitting, SED inversion, and IFU/ALMA cubes." },
+        series1: { eye: "Track 1 · 6 Guides · Inverse Physics", title: "Astronomical Imaging & Inverse Physics", desc: "Measurement pipelines from raw photons to catalogues: noise budgets, PSF matching, dust extinction, 2D Sérsic fitting, SED inversion, and IFU/ALMA cubes." },
         series2: { eye: "Track 2 · 3 Guides · SciML & Bayes", title: "Scientific ML & Physics-Constrained Surrogates", desc: "Statistical inference paired with physical constraints: survey ML pitfalls, calibration & ROC analysis, D4 equivariance, and Bayesian priors enforced with autograd." },
         series3: { eye: "Track 3 · 2 Guides · Stochastic Processes", title: "Time Series, SDEs & Kalman Filtering", desc: "Modelling under red noise and regime shifts: purged walk-forward OOD splits, Ornstein–Uhlenbeck SDEs, and linear-time Kalman state estimation." },
         series4: { eye: "Track 4 · 3 Guides · ACM Winter School", title: "Computational Geometry & Splines", desc: "Spatial algorithms and smooth geometry: convex hulls, plane sweeps, Voronoi–Delaunay duality, and C²-continuous Bézier / B-Spline / NURBS trajectories." }
       };
+      var FOCUS = {
+        psf: { eye: "Track 1 Focus · Optics & Detectors", title: "PSF Modelling & Source Extraction", desc: "Moffat core + exponential wing UV halo models from Gaia DR3 field stars, 3σ sky clipping, and regularized Fourier PSF homogenization." },
+        sersic: { eye: "Track 1 Focus · 2D Morphology & IFU", title: "2D Sérsic, GALFIT & IFU Cubes", desc: "PSF-convolved 2D Sérsic decomposition, noise-weighted χ²_ν residual diagnostics, adaptive Voronoi binning, and ALMA (u, v) cubes." },
+        bayes: { eye: "Track 2 · 3 Guides · SciML & Bayes", title: "Bayesian Priors & Scientific ML", desc: "Moving from single point estimates to full Bayesian posteriors, D4 rotational equivariance, calibration, and autograd physical constraints." },
+        kalman: { eye: "Track 3 · 2 Guides · Stochastic Processes", title: "Itô SDEs & Kalman Filtering", desc: "Ornstein–Uhlenbeck / damped random walk dynamics, purged walk-forward validation, and linear-time Joseph-form Kalman estimation." },
+        voronoi: { eye: "Track 4 Focus · Spatial Tessellation", title: "Convex Hull & Voronoi–Delaunay", desc: "Monotone-chain convex hulls, Bentley–Ottmann plane sweeps, empty-circle Voronoi–Delaunay duality, and max-clearance spatial meshes." },
+        nurbs: { eye: "Track 4 Focus · Parametric Curves", title: "Bézier, B-Splines & NURBS", desc: "Bernstein convex-hull guarantees, Cox–de Boor recursion, rational weights, and C² curvature-bounded trajectory smoothing." }
+      };
+      var initFoc = new URLSearchParams(window.location.search).get("focus");
+      if (initFoc) document.documentElement.setAttribute("data-focus", initFoc);
       var cv = document.getElementById("track-banner-canvas");
       var eye = document.getElementById("th-eye");
       var title = document.getElementById("th-title");
@@ -604,9 +617,11 @@
         back.addEventListener("click", function () {
           var u = new URL(window.location.href);
           u.searchParams.delete("track");
+          u.searchParams.delete("focus");
           window.history.replaceState(null, "", u.pathname + u.search);
           document.documentElement.classList.remove("is-track-filtered");
           document.documentElement.removeAttribute("data-track");
+          document.documentElement.removeAttribute("data-focus");
           try { sessionStorage.removeItem("hb-notes-track"); } catch (e) {}
           var allBtn = document.querySelector('.filter-btn[data-filter="all"]');
           if (allBtn) allBtn.click();
@@ -626,13 +641,65 @@
       function render(now) {
         var tr = document.documentElement.getAttribute("data-track");
         if (tr && TRACKS[tr]) {
-          var meta = TRACKS[tr];
+          var foc = document.documentElement.getAttribute("data-focus");
+          var meta = (foc && FOCUS[foc]) ? FOCUS[foc] : TRACKS[tr];
           if (title.textContent !== meta.title) {
             eye.textContent = meta.eye; title.textContent = meta.title; desc.textContent = meta.desc;
           }
           var s = fit(), w = s[0], h = s[1], t = (now - t0) / 1000;
           ctx.clearRect(0, 0, w, h);
-          if (tr === "series1") {
+          if (foc === "psf") {
+            var alpha = 26 + 6 * Math.sin(t * 1.5);
+            ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(24, h - 28); ctx.lineTo(w - 24, h - 28); ctx.stroke();
+            ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 2.8; ctx.beginPath();
+            for (var xf = 0; xf <= w - 48; xf += 2) {
+              var rf = Math.abs(xf - (w - 48) / 2);
+              var yf = (h - 30) - (h - 68) * (0.78 * Math.pow(1 + (rf / alpha) * (rf / alpha), -2.1) + 0.22 * Math.exp(-rf / 72));
+              if (xf === 0) ctx.moveTo(24 + xf, yf); else ctx.lineTo(24 + xf, yf);
+            }
+            ctx.stroke();
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("Empirical Moffat core + exponential UV wing PSF", 24, 22);
+          } else if (foc === "sersic") {
+            var cxs = w / 2, cys = h / 2 + 6;
+            for (var ks = 1; ks <= 6; ks++) {
+              var ps = 1 + 0.05 * Math.sin(t * 1.6 - ks * 0.6);
+              ctx.strokeStyle = ks % 2 ? "rgba(212,149,58," + (0.92 - ks * 0.1) + ")" : "rgba(125,211,252," + (0.8 - ks * 0.08) + ")";
+              ctx.lineWidth = 1.8;
+              ctx.save(); ctx.translate(cxs, cys); ctx.rotate(-0.3 + 0.05 * Math.sin(t));
+              ctx.beginPath(); ctx.ellipse(0, 0, ks * 28 * ps, ks * 14 * ps, 0, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            }
+            ctx.fillStyle = "#f4f2ec"; ctx.beginPath(); ctx.arc(cxs, cys, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("2D Sérsic isophotes · GALFIT forward model", 24, 22);
+          } else if (foc === "voronoi") {
+            var vpts = [];
+            for (var mv = 0; mv < 10; mv++) {
+              vpts.push([w / 2 + Math.cos(t * 0.42 + mv * 0.63) * (75 + (mv % 3) * 48), h / 2 + 8 + Math.sin(t * 0.56 + mv * 1.05) * (38 + (mv % 2) * 26)]);
+            }
+            ctx.strokeStyle = "rgba(125,211,252,0.36)"; ctx.lineWidth = 1.3;
+            for (var v1 = 0; v1 < vpts.length; v1++) {
+              for (var v2 = v1 + 1; v2 < vpts.length; v2++) {
+                var dvx = vpts[v1][0] - vpts[v2][0], dvy = vpts[v1][1] - vpts[v2][1];
+                if (dvx * dvx + dvy * dvy < 14000) { ctx.beginPath(); ctx.moveTo(vpts[v1][0], vpts[v1][1]); ctx.lineTo(vpts[v2][0], vpts[v2][1]); ctx.stroke(); }
+              }
+            }
+            vpts.forEach(function (pt) { ctx.fillStyle = "#d4953a"; ctx.beginPath(); ctx.arc(pt[0], pt[1], 4.2, 0, Math.PI * 2); ctx.fill(); });
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("Voronoi–Delaunay duality & proximity graph", 24, 22);
+          } else if (foc === "nurbs") {
+            var n0 = [36, h - 36], n1 = [w * 0.34, 34 + Math.sin(t * 1.5) * 22], n2 = [w * 0.66, h - 28 - Math.cos(t * 1.3) * 22], n3 = [w - 36, 48];
+            ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(n0[0], n0[1]); ctx.lineTo(n1[0], n1[1]); ctx.lineTo(n2[0], n2[1]); ctx.lineTo(n3[0], n3[1]); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 3.0;
+            ctx.beginPath(); ctx.moveTo(n0[0], n0[1]); ctx.bezierCurveTo(n1[0], n1[1], n2[0], n2[1], n3[0], n3[1]); ctx.stroke();
+            [n0, n1, n2, n3].forEach(function (pt) { ctx.fillStyle = "#d4953a"; ctx.beginPath(); ctx.arc(pt[0], pt[1], 4.8, 0, Math.PI * 2); ctx.fill(); });
+            ctx.fillStyle = "#b2b0ba"; ctx.font = '12px "JetBrains Mono", monospace';
+            ctx.fillText("Control polygon & C² Bézier / NURBS spline", 24, 22);
+          } else if (tr === "series1") {
             // Side-by-side PSF radial curve + breathing 2D isophotes
             var alpha = 22 + 5 * Math.sin(t * 1.5);
             ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 2.4; ctx.beginPath();
