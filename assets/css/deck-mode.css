@@ -59,7 +59,7 @@ footer.cta,
   column-gap: 1.25rem !important;
 }
 
-/* Full-width single horizontal row of pipeline chapter pills above LHS + RHS — fits within screen width, no scroll */
+/* Full-width single horizontal row of pipeline chapter pills above LHS + RHS — fits within screen width, no scroll, NO ellipsis */
 .story-pin > .pipe-strip,
 .story-pin > #pipe-strip,
 .story-pin > #pipe {
@@ -68,8 +68,8 @@ footer.cta,
   flex-wrap: nowrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: clamp(3px, 0.42vw, 6px) !important;
-  padding: 6px 10px !important;
+  gap: clamp(3px, 0.35vw, 6px) !important;
+  padding: 6px 8px !important;
   margin: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -86,12 +86,13 @@ footer.cta,
 .story-pin > #pipe-strip .pipe-pill,
 .story-pin > #pipe .pipe-pill {
   white-space: nowrap !important;
-  flex: 0 1 auto !important;
+  flex: 0 0 auto !important;
   min-width: 0 !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  font-size: clamp(0.66rem, 0.80vw, 0.78rem) !important;
-  padding: 5px clamp(6px, 0.72vw, 11px) !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  letter-spacing: -0.015em !important;
+  font-size: clamp(0.56rem, 0.64vw, 0.74rem) !important;
+  padding: 5px clamp(4px, 0.42vw, 9px) !important;
   border-radius: 999px !important;
 }
 
@@ -458,31 +459,31 @@ button.sec-btn.prim,
 }
 #gallery-s .kpi-band .kpi-item b,
 #gallery-s .kpi-band .kpi-item strong {
-  font-size: 1.56rem !important;
+  font-size: 1.48rem !important;
   line-height: 1.1 !important;
   display: block !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 #gallery-s .kpi-band .kpi-item span {
-  font-size: 0.92rem !important;
+  font-size: 0.88rem !important;
   font-weight: 600 !important;
-  line-height: 1.24 !important;
+  line-height: 1.22 !important;
   margin-top: 0.14rem !important;
   display: block !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 #gallery-s .kpi-band .kpi-item small {
-  font-size: 0.82rem !important;
-  line-height: 1.24 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.22 !important;
   margin-top: 0.08rem !important;
   display: block !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 #gallery-s .sec-foot {
   position: static !important;
