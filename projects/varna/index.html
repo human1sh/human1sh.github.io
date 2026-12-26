@@ -298,11 +298,11 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <p class="hero-hook">How little spectral information can a detector survive on?</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
-      <div><span>Airborne Sensor</span><strong>NASA&ndash;ISRO AVIRIS-NG &middot; 83 VNIR Bands (477&ndash;888&nbsp;nm)</strong></div>
+      <div><span>Airborne Sensor</span><strong>NASA&ndash;ISRO AVIRIS-NG &middot; Full VNIR+SWIR (400&ndash;2450&nbsp;nm)</strong></div>
       <div><span>Tactical Sectors</span><strong>2 Real Indian Flight Lines (Apr 04 &rarr; Apr 15, 2018)</strong></div>
-      <div><span>Downlink &amp; CPU</span><strong>45 Uniform Bands (2.69&times; drift) &middot; 1.51&nbsp;s ACE Tile</strong></div>
+      <div><span>v3.0 ELMM &amp; C++17</span><strong>88.5% Shadow MAE &darr; &middot; 2.89&deg; SAM &middot; 2.64&times; C++17</strong></div>
     </div>
-    <p class="hero-origin">Unclassified Public Airborne Data &middot; Synthetic Olive-Matte Proxy &middot; 6 pytest + ruff verified</p>
+    <p class="hero-origin">Unclassified Public Airborne Data &middot; Synthetic Olive-Matte Proxy &middot; 12 pytest + ruff verified</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -354,6 +354,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
         <tr><td><strong>Real target eval (Primary)</strong></td><td>14 US scenes (13 ABU + HYDICE-urban, 1,560 target px)</td><td><span class='ev-tag'>Real External GT</span></td><td>Blind RX AUC 0.9633 (Pd@1% 0.454); CEM 0.8814 (Pd@1% 0.6535); DualHead 0.8760</td></tr>
         <tr><td><strong>8× band reduction</strong></td><td>190.3 → 24.1 bands (better covariance conditioning)</td><td><span class='ev-tag'>Real External GT</span></td><td>CEM AUC 0.8814 → 0.9117 (Pd@1% 0.628); RX AUC holds 0.9594</td></tr>
         <tr><td><strong>Indian terrain shadow</strong></td><td>2 NASA–ISRO AVIRIS-NG India lines (83 VNIR bands)</td><td><span class='ev-tag ev-tag--sim'>Synthetic Targets</span></td><td>Olive-matte shadow 0.25×: DualHead −0.0028 vs. CEM −0.238 (needs real Indian labels)</td></tr>
+        <tr><td><strong>v3.0 VNIR+SWIR ELMM</strong></td><td>Indian AVIRIS-NG full 400–2450 nm (512×512 tile)</td><td><span class='ev-tag ev-tag--sim'>Synthetic Mixing</span></td><td>0.25× shadow: ELMM cuts target MAE 81.5–88.5% vs. FCLS (ψ MAE 0.012–0.022); 0.0107 RMSE / 2.89° SAM; 2.64× C++17</td></tr>
       </tbody>
     </table>
   </div>
