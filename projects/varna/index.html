@@ -300,7 +300,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
     <div class="hero-brief" aria-label="Mission briefing">
       <div><span>Airborne Sensor</span><strong>NASA&ndash;ISRO AVIRIS-NG &middot; Full VNIR+SWIR (400&ndash;2450&nbsp;nm)</strong></div>
       <div><span>Tactical Sectors</span><strong>2 Real Indian Flight Lines (Apr 04 &rarr; Apr 15, 2018)</strong></div>
-      <div><span>v3.0 ELMM &amp; C++17</span><strong>88.5% Shadow MAE &darr; &middot; 2.89&deg; SAM &middot; 2.64&times; C++17</strong></div>
+      <div><span>ELMM &amp; C++17</span><strong>88.5% Shadow MAE &darr; &middot; 2.89&deg; SAM &middot; 2.64&times; C++17</strong></div>
     </div>
     <p class="hero-origin">Unclassified Public Airborne Data &middot; Synthetic Olive-Matte Proxy &middot; 12 pytest + ruff verified</p>
     <div class="hero-controls">
@@ -354,7 +354,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
         <tr><td><strong>Real target eval (Primary)</strong></td><td>14 US scenes (13 ABU + HYDICE-urban, 1,560 target px)</td><td><span class='ev-tag'>Real External GT</span></td><td>Blind RX AUC 0.9633 (Pd@1% 0.454); CEM 0.8814 (Pd@1% 0.6535); DualHead 0.8760</td></tr>
         <tr><td><strong>8× band reduction</strong></td><td>190.3 → 24.1 bands (better covariance conditioning)</td><td><span class='ev-tag'>Real External GT</span></td><td>CEM AUC 0.8814 → 0.9117 (Pd@1% 0.628); RX AUC holds 0.9594</td></tr>
         <tr><td><strong>Indian terrain shadow</strong></td><td>2 NASA–ISRO AVIRIS-NG India lines (83 VNIR bands)</td><td><span class='ev-tag ev-tag--sim'>Synthetic Targets</span></td><td>Olive-matte shadow 0.25×: DualHead −0.0028 vs. CEM −0.238 (needs real Indian labels)</td></tr>
-        <tr><td><strong>v3.0 VNIR+SWIR ELMM</strong></td><td>Indian AVIRIS-NG full 400–2450 nm (512×512 tile)</td><td><span class='ev-tag ev-tag--sim'>Synthetic Mixing</span></td><td>0.25× shadow: ELMM cuts target MAE 81.5–88.5% vs. FCLS (ψ MAE 0.012–0.022); 0.0107 RMSE / 2.89° SAM; 2.64× C++17</td></tr>
+        <tr><td><strong>VNIR+SWIR ELMM</strong></td><td>Indian AVIRIS-NG full 400–2450 nm (512×512 tile)</td><td><span class='ev-tag ev-tag--sim'>Synthetic Mixing</span></td><td>0.25× shadow: ELMM cuts target MAE 81.5–88.5% vs. FCLS (ψ MAE 0.012–0.022); 0.0107 RMSE / 2.89° SAM; 2.64× C++17</td></tr>
       </tbody>
     </table>
   </div>
@@ -409,14 +409,14 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       <ul>
         <li><strong style="color:var(--box)">Real ground-truth target validation:</strong> Across <strong>14 real human-annotated scenes</strong> (<code>13 ABU AVIRIS</code> + <code>HYDICE-urban</code>, <code>1,560</code> target pixels, zero synthetic labels): blind <code>Global RX</code> hits <strong><code>0.9633</code> macro AUC</strong> but <code>macro Pd@1% = 0.454</code> (worst: <code>0.014</code> on <code>abu-airport-1</code>); <code>Subspace LRX</code> hits <strong><code>0.5286</code> Pd@1%</strong>. Under leak-free 50/50 spatial holdout, <code>CEM</code> hits <strong><code>0.8814</code></strong> and beats shadow-invariant <code>DualHead</code> (<code>0.8760</code>) on <code>11/14</code> unshadowed scenes&mdash;present <code>DualHead</code> as shadow-invariance insurance.</li>
         <li><strong style="color:var(--water)">Proven 4&times; shadow invariance &amp; CFAR:</strong> Unit-sphere <code>Norm-ACE</code> holds exact <strong><code>0.9894</code> AUC</strong> from <code>1.0&times; &rarr; 0.25&times;</code> shadow (while <code>CEM</code> drops <code>0.9900 &rarr; 0.7516</code>); <code>DualHead</code> holds <strong><code>0.9927 &rarr; 0.9899</code></strong>. Cross-sector <code>per_scene_evt</code> cuts CFAR drift <code>3.26&times; &rarr; 0.88&times;</code>.</li>
-        <li><strong style="color:var(--act)">C++17 kernel &amp; contested downlink:</strong> GIL-free C++17 <code>pybind11</code> kernel runs a full <code>512&times;512&times;45</code> tile in <strong><code>341.82 ms</code></strong> (<strong><code>3.46&times;</code></strong> faster than NumPy, <code>4.26e-13</code> max diff; <code>3.79&times;</code> at <code>50k&times;45</code>). 45 uniform bands preserve <code>0.845&ndash;0.912</code> Spearman &rho;.</li>
+        <li><strong style="color:var(--act)">Full VNIR+SWIR ELMM &amp; C++17:</strong> Expanded to full <code>400&ndash;2450 nm</code> Indian <code>AVIRIS-NG</code> with water-vapor masking; illumination-invariant <code>ELMM</code> cuts deep-shadow (<code>0.25&times;</code>) sub-pixel target <code>MAE</code> by <strong><code>81.5&ndash;88.5%</code></strong> vs. classical <code>FCLS</code> (<code>&psi; MAE 0.012&ndash;0.022</code>), reconstructs a full <code>512&times;512</code> tile at <strong><code>0.0107 RMSE / 2.89&deg; SAM</code></strong>, and runs <strong><code>2.64&times;</code></strong> faster in GIL-free C++17 (<code>3.68e-6</code> parity).</li>
       </ul>
     </div>
     <div class="dual-box">
       <h3>Unclassified limits &amp; open work</h3>
       <ul>
         <li><strong>Real targets + honest ablation split:</strong> Counter-camouflage validation runs on 14 public US human-annotated scenes (<code>ABU</code> + <code>HYDICE</code>) with verified zero target-spectrum leakage (disjoint 50/50 split). On unshadowed scenes <code>CEM</code> beats <code>DualHead</code> on <code>11/14</code> scenes (worst <code>DualHead</code> drop: <code>abu-airport-1</code>, <code>&minus;0.082</code> AUC, <code>Pd@1% 0.556 &rarr; 0.069</code>); synthetic olive-matte mixtures are restricted to shadow ablation (<code>1.0&times; &rarr; 0.25&times;</code>).</li>
-        <li><strong>VNIR window &amp; SWIR headroom:</strong> AVIRIS-NG sectors use 83 VNIR bands (477&ndash;888 nm); extending to SWIR (900&ndash;2500 nm) would sharpen paint/fabric contrast against dry soil and senescent vegetation.</li>
+        <li><strong>Full VNIR+SWIR live:</strong> Full <code>400&ndash;2450 nm</code> Indian AVIRIS-NG unmixing is implemented and verified; real human-annotated Indian-terrain tactical ground truth remains open.</li>
         <li><strong>Edge runtime &amp; CI:</strong> Compiled C++17 <code>pybind11</code> kernel verified with exact IEEE-754 parity in GitHub Actions CI + <code>Dockerfile</code>; FPGA/flight-DSP deployment remains future work.</li>
       </ul>
     </div>
@@ -436,7 +436,7 @@ const PROJECT = {
   stats: [
     [0.9633, 4, '', 'Blind RX macro AUC', '14 real ABU + HYDICE scenes ↗', '#sent-3'],
     [0.8814, 4, '', 'CEM holdout AUC', 'DualHead: 0.8760 (50/50 split) ↗', '#sent-3'],
-    [0.9894, 4, '', 'Norm-ACE @ 0.25×', 'Exact 0.0000 shadow drop ↗', '#sent-4'],
+    [88.5, 1, '%', 'ELMM shadow MAE ↓', 'VNIR+SWIR 400–2450 nm · 2.89° SAM ↗', '#ev-canonical-section'],
     [0.88, 2, '×', 'EVT CFAR drift', 'Down from 3.26× raw transfer ↗', '#sent-5'],
     [342, 0, ' ms', 'C++17 512×512×45', '3.46× faster · 4.26e-13 parity ↗', '#sent-7']
   ],
