@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VISTAR: Free ISRO SAR+Optical Water Audit &amp; Drought Screening · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="100% free ISRO stack (LISS-3 + EOS-04 SAR + CartoDEM 30 m) across Bengaluru, Vizianagaram &amp; Anantapur — real 100% cloud-blackout fusion (0.376 IoU vs 0.000 MNDWI), D8 check-dam siting, relative EAC curves &amp; 56 m Cartosat-3 reference benchmark.">
+<title>VISTAR v2.2: Sovereign ISRO GeoFM (DOFA + LoRA), 5 m LISS-4 &amp; Cartosat-3 QA · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="100% sovereign ISRO EO flagship (LISS-3 + EOS-04 SAR + CartoDEM 30 m + 5 m LISS-4 + Cartosat-3): 5-city Indian LULC LOCO (1,053 chips), wavelength-dynamic DOFA GeoFM + LoRA zero-shot 5 m LISS-4 transfer (0.395 mIoU, 0.749 water IoU), 100% cloud-blackout fusion &amp; 56 m Cartosat-3 RPC fix.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -458,7 +458,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
         <div class="deck-body" id="steps"></div>
         <div class="deck-nav">
           <button type="button" id="btn-prev" disabled>&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 11</span>
+          <span class="deck-pos" id="deck-pos">1 / 12</span>
           <button type="button" id="btn-next">Next &rarr;</button>
         </div>
       </aside>
@@ -468,17 +468,17 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 </main>
 
 <section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
-  <h2>Canonical Evidence Summary</h2>
-  <p class="ev-sub">Geometric correction produces a substantial detection improvement; three-city scaling remains inference coverage.</p>
+  <h2>Canonical Evidence Summary (v2.2)</h2>
+  <p class="ev-sub">Sovereign ISRO multi-sensor GeoFM (5 Indian biomes, 1,053 chips) + zero-shot 5.0 m LISS-4 transfer + Cartosat-3 56 m RPC correction.</p>
   <div class="ev-scroll">
     <table class="ev-table">
       <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
       <tbody>
-        <tr><td><strong>Cartosat-3 1.1 m ref.</strong></td><td>Vizianagaram (37 test tiles, 44 GT ponds; 281 basins)</td><td><span class='ev-tag'>Real EO + Self-Audit</span></td><td>56 m RPC fix: AP@50 0.1058 → 0.3834 (CI [0.259–0.550]); 244 active / 14–41 unmapped</td></tr>
-        <tr><td><strong>Area-binned &amp; overlap NMS</strong></td><td>37 held-out Cartosat-3 tiles (IoU=0.50, conf=0.25)</td><td><span class='ev-tag'>Real EO Held-Out</span></td><td>Drop &lt;2.5k m²: P 0.471→<strong>0.552</strong>, F1 0.438 · Native 640: F1 <strong>0.456</strong> · Multi-scale overlap+NMS: <strong>R 0.500 (+13.6 pp), F1 0.468</strong>, large ponds 12/36→<strong>16/36 (44.4%)</strong></td></tr>
-        <tr><td><strong>Bi-temporal LISS-3 (5-day)</strong></td><td>Vizianagaram 2026-12-09 → 12-14 (102,400 px, 24 m)</td><td><span class='ev-tag ev-tag--proxy'>Short-Window Change</span></td><td>5,447 ha water-affected: permanent 1,776 · mapped-state gain 3,501 · drying 69 · seasonal-label 101 (<em>change in mapped classification state over 5 days, not necessarily newly created physical water or monsoon seasonality</em>)</td></tr>
-        <tr><td><strong>Cloud-blackout fusion</strong></td><td>LISS-3 + EOS-04 MRS, zero-shot Bengaluru (Dec 2026)</td><td><span class='ev-tag'>Real EO (zero-shot)</span></td><td>7-ch FusionUNet IoU 0.376 / F1 0.547 vs. MNDWI 0.000</td></tr>
-        <tr><td><strong>3-city drought scaling</strong></td><td>944 km² windows: Bengaluru / Vizianagaram / Anantapur</td><td><span class='ev-tag ev-tag--proxy'>Coverage · No 3-city GT</span></td><td>3,768 / 1,386 / 683 bodies ≥0.5 ha · stress 17.0 / 68.2 / 90.8 (<em>inference coverage; monsoon-vs-summer &amp; 3-city GT pending</em>)</td></tr>
+        <tr><td><strong>Zero-shot 5.0 m LISS-4</strong></td><td>120 clear Bengaluru chips (3-band G/R/NIR, no SWIR, 0.03% cloud)</td><td><span class='ev-tag'>Real ISRO (Zero-Shot)</span></td><td><strong>DOFA Probe mIoU 0.3947</strong> (ECE 0.0764, water 0.741) · <strong>DOFA+LoRA 0.3804</strong> (<strong>water 0.749</strong>, built-up 0.270) · Fixed-ch UNet/RF cannot run</td></tr>
+        <tr><td><strong>5-city LULC LOCO (v2.2)</strong></td><td>1,053 chips · 5 Indian biomes (≥135.1 km gap, 0% WC nodata)</td><td><span class='ev-tag'>Real ISRO + WorldCover</span></td><td>RF 0.3271 (weak Blr water 0.071) · <strong>FusionUNet 0.3083</strong> (0.3495 Blr) · <strong>DOFA+LoRA 0.2881</strong> (<strong>best ECE 0.1220</strong>, 0.2985 #1 neural @ 50% labels)</td></tr>
+        <tr><td><strong>100% Cloud blackout (5-city)</strong></td><td>All 5 Indian biomes, optical bands masked (<code>m_opt = 0</code>)</td><td><span class='ev-tag'>Real EOS-04 + DEM</span></td><td>FusionUNet 0.3025 LULC / <strong>0.3579 WC water</strong> · DOFA+LoRA 0.2926 / 0.3440 (0.174 MNDWI) · DOFA Probe 0.2674 / 0.3498 (0.179 MNDWI) vs MNDWI 0.000</td></tr>
+        <tr><td><strong>Cartosat-3 1.1 m ref.</strong></td><td>Vizianagaram (37 test tiles, 44 GT ponds; 281 basins)</td><td><span class='ev-tag'>Real EO + Self-Audit</span></td><td>56 m RPC fix: AP@50 0.1058 → <strong>0.3834</strong> (CI [0.259–0.550]); overlap NMS R 0.500 / F1 0.468; 244 active / 14–41 unmapped</td></tr>
+        <tr><td><strong>3-city drought scaling</strong></td><td>944 km² windows: Bengaluru / Vizianagaram / Anantapur</td><td><span class='ev-tag ev-tag--proxy'>Coverage · Screening</span></td><td>3,768 / 1,386 / 683 bodies ≥0.5 ha · stress 17.0 / 68.2 / 90.8 (<em>screening index; multi-season monsoon-vs-summer audit pending</em>)</td></tr>
       </tbody>
     </table>
   </div>
@@ -537,11 +537,11 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
       </ul>
     </div>
     <div class="dual-box">
-      <h3>What remains open</h3>
+      <h3>What remains open (honest v2.2 audit)</h3>
       <ul>
-        <li><strong>Single-date scene (30 Oct 2020):</strong> Multi-temporal monsoon vs. summer generalization has not yet been tested.</li>
-        <li><strong>Sparse labels (<code>AP@50 = 0.3834 [0.259–0.550]</code>):</strong> 4-band spectral audit proves <code>14/18 (77.8%)</code> default and <code>41/50 (82.0%)</code> val-cal unmatched boxes hold ≥25% real open water missing from OSM (adj. precision <code>0.882 / 0.888</code>).</li>
-        <li><strong>INT8 blocked &amp; CPU economics:</strong> Quantization dropped <code>&minus;0.0227 AP@50</code> and was auto-rejected; shipped <code>FP32 ONNX</code> at <code>53.51 ms</code> (<code>555.7 km²/min</code>, 400 km² swath in <code>43.2 s</code>).</li>
+        <li><strong>Same-sensor LOCO vs. tree/edge priors:</strong> On same-sensor <code>LISS-3 + EOS-04 + DEM</code>, pixel-wise <code>RF</code> (<code>0.3271</code>) and <code>FusionUNet</code> (<code>0.3083</code>) still edge out <code>DOFA+LoRA</code> (<code>0.2881</code>) due to <code>ViT-B/16</code> patch coarsening (<code>384 m</code> at <code>24 m</code> GSD) and 5-city diversity—though <code>DOFA</code> dominates cross-sensor <code>5.0 m LISS-4</code> zero-shot transfer (<code>0.3947</code>) where fixed-channel models cannot execute.</li>
+        <li><strong>Arid / semi-arid domain shift:</strong> Jaipur (<code>0.2630</code>) and Anantapur (<code>0.2518</code>) lag humid biomes because sparse dry-season tanks and bare soil dominate pixel counts; multi-season monsoon-vs-summer pairs remain next.</li>
+        <li><strong>Cartosat-3 sparse labels &amp; blocked INT8:</strong> <code>14/18 (77.8%)</code> default unmatched boxes hold ≥25% real open water missing from OSM (adj. precision <code>0.882</code>); INT8 quantization lost <code>&minus;0.0227 AP@50</code> and was auto-blocked in favor of <code>53.51 ms</code> FP32 ONNX.</li>
       </ul>
     </div>
   </div>
@@ -555,14 +555,14 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 
 <script>
 const PROJECT = {
-  name: 'VISTAR',
-  lead: 'A detector can fail even when its model works properly—if the image is geometrically misregistered, it inspects the wrong ground. VISTAR finds and corrects a 56 m offset in 1.1 m Cartosat-3 imagery, then extends to free LISS-3 and EOS-04 SAR fusion across three Indian cities.',
+  name: 'VISTAR v2.2',
+  lead: 'Sovereign ISRO optical/SAR EO, Applied GeoFM (DOFA + LoRA), and geometric QA: from fixing a 56 m RPC shift on 1.1 m Cartosat-3 imagery to 5-city Indian LULC (1,053 chips) and zero-shot cross-sensor transfer onto 5.0 m 3-band Bengaluru LISS-4.',
   stats: [
-    [56, 0, ' m', 'map error fixed', '+20 px E, −48 px N · jump to fix ↗', '#sent-3'],
-    [3.6, 1, '×', 'better detection (AP@50)', '0.106 → 0.383 [0.26–0.55] ↗', '#gallery-s'],
-    [77.8, 1, '%', 'FPs with ≥25% real water', '14/18 unmapped · adj P 0.882 ↗', '#gallery-s'],
-    [73.4, 1, '%', 'open-water fill', '95% CI [69.9–76.8%] · 281 basins ↗', '#sent-7'],
-    [53.51, 2, ' ms', 'speed on a plain CPU', '555.7 km²/min · INT8 blocked ↗', '#sent-6']
+    [0.395, 3, '', 'zero-shot 5 m LISS-4 mIoU', 'DOFA Probe · 0.749 water IoU ↗', '#sent-10'],
+    [1053, 0, '', '5-city sovereign ISRO chips', '≥135.1 km LOCO gap · 0% nodata ↗', '#ev-canonical-section'],
+    [56, 0, ' m', 'Cartosat-3 RPC error fixed', 'AP@50 0.106 → 0.383 (3.6×) ↗', '#sent-2'],
+    [0.358, 3, '', '100% cloud blackout water IoU', 'EOS-04+DEM vs 0.000 MNDWI ↗', '#gallery-s'],
+    [53.51, 2, ' ms', 'FP32 ONNX CPU inference', '555.7 km²/min · INT8 blocked ↗', '#sent-5']
   ],
   chapters: [
     { m: 'question', stage: 'Input', stagetech: 'Cartosat-3 + OSM',
@@ -665,65 +665,83 @@ const PROJECT = {
       ],
       jargon: ['Inland parity filter', 'Coastal scenes like Vizianagaram include the Bay of Bengal; removing connected water components >5,000 ha ensures tanks and lakes are compared apples-to-apples across inland cities.'],
       team: 'Scales a single-district benchmark to a reusable nationwide screening index on 100% free ISRO data.' },
-    { m: 'results', stage: 'Benchmarks', stagetech: 'Plots & Curves',
-      h: 'Final AP@50 waterfall, precision & drought summary',
-      plain: 'With every registration, split, QA gate, SAR+optical fusion, and hydrology step shown live, this closing chapter compares the verified AP@50 waterfall and 3-city drought stress side by side.',
-      tech: 'Cartosat-3 (37 held-out tiles, 44 ponds): AP@50 raw 0.1058 → +2D FFT 0.2561 → +512px EO-safe 0.3834. Spectral-audited precision: 0.882 (conf 0.25) / 0.888 (val-cal). Cloud blackout FusionUNet IoU 0.376 vs MNDWI 0.000.',
+    { m: 'geofm', stage: 'GeoFM v2.2', stagetech: 'DOFA + LISS-4',
+      h: '5-city Indian LULC & zero-shot 5.0 m LISS-4 transfer',
+      plain: 'Expanding to 5 contrasting Indian biomes (1,053 chips) with a wavelength-dynamic DOFA foundation model lets the exact same weights transfer zero-shot onto unseen 5.0 m 3-band Bengaluru LISS-4 imagery—hitting 0.395 mIoU and 0.749 water IoU where fixed-channel CNNs cannot even run.',
+      tech: 'Wavelength-dynamic DOFA ViT-B/16 (170/170 official checkpoint keys, multi-layer [2,5,8,11] FPN + LoRA r=8, gated CartoDEM, CE+Soft Dice, symmetric modality dropout) evaluated via 5-fold Leave-One-City-Out (min gap 135.1 km, 0% WorldCover nodata) and zero-shot on 120 clear 5.0 m Bengaluru LISS-4 chips (G/R/NIR, no SWIR).',
       points: [
-        ['Attribution', '2D FFT alignment alone drove +0.1503 AP@50 (2.4×); EO-safe 512 px added +0.1273 (+50%).'],
-        ['3-city screen', 'Drought stress: Bengaluru 17.0 · Vizianagaram 68.2 · Anantapur 90.8 / 100.']
+        ['Zero-shot 5.0 m LISS-4', 'DOFA Probe hits 0.3947 mIoU / 0.0764 ECE (water 0.741, cropland 0.468); DOFA+LoRA hits 0.3804 mIoU and 0.749 water IoU — zero retraining on unseen city + sensor.'],
+        ['Honest 5-city LOCO tradeoff', 'Same-sensor RF (0.3271) & edge FusionUNet (0.3083) edge DOFA+LoRA (0.2881) on 24 m patches, while DOFA+LoRA delivers best calibration (ECE 0.1220) and #1 neural score at 50% labels (0.2985).']
+      ],
+      jargon: ['Wavelength-dynamic GeoFM', 'Instead of fixed RGB/4-band conv filters, DOFA synthesizes patch weights dynamically from each band’s physical center wavelength (µm) — enabling one model to ingest 6-ch LISS-3+SAR, 2-ch SAR-only under clouds, or 3-ch 5.0 m LISS-4 zero-shot.'],
+      team: 'Builds real multi-biome GeoFM infrastructure and honestly documents where foundation models win (cross-sensor zero-shot, calibration) vs. where compact CNNs/RF still lead.' },
+    { m: 'results', stage: 'Benchmarks', stagetech: 'v2.2 Scoreboard',
+      h: 'Final v2.2 GeoFM, LISS-4, cloud-blackout & Cartosat-3 summary',
+      plain: 'From 1.1 m Cartosat-3 geometric repair to 5-city Indian LULC and zero-shot 5.0 m LISS-4 transfer, this closing scoreboard compares every verified v2.2 result side by side.',
+      tech: 'Zero-shot 5 m LISS-4: DOFA Probe 0.3947 / LoRA 0.3804 (0.749 water). 5-city LOCO (1,053 chips): RF 0.3271 · FusionUNet 0.3083 · DOFA+LoRA 0.2881 (ECE 0.1220). 100% cloud blackout: 0.344–0.358 water IoU vs 0.000 MNDWI. Cartosat-3: AP@50 0.1058 → 0.3834.',
+      points: [
+        ['Cross-sensor moat', 'Zero-shot 5.0 m LISS-4 mIoU 0.3947 (+0.749 water IoU) proves wavelength-dynamic transfer on unseen Indian cities and sensors.'],
+        ['Full sovereign stack', 'Cartosat-3 (1.1 m) + LISS-4 (5 m) + LISS-3 (24 m) + EOS-04 SAR + CartoDEM 30 m — 41/41 pytest CI checks passing.']
       ],
       jargon: ['Benchmark chapter', 'Summary bars placed strictly at the end after every mechanism chapter has run.'],
-      team: 'Separates algorithm mechanics from final validation scoreboards.' }
+      team: 'Separates algorithm mechanics from final verified scoreboards across every sensor tier.' }
   ],
   charts: [
-    { t: 'How AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: '37 held-out tiles, 44 ponds: alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%). Final 95% tile-bootstrap CI: [0.2588–0.5497].' },
+    { t: 'Zero-shot 5.0 m 3-band Bengaluru LISS-4 (unseen city & sensor)', k: 'bar', rows: [
+      ['DOFA Frozen Probe (mIoU)', 0.3947, 'act', '0.395'],
+      ['DOFA + LoRA r=8 (mIoU)', 0.3804, 'water', '0.380'],
+      ['DOFA + LoRA Water IoU', 0.7490, 'act', '0.749'],
+      ['DOFA Probe Water IoU', 0.7410, 'water', '0.741'],
+      ['Fixed-ch UNet / RF', 0.000, 'dry', 'N/A (fixed ch)']
+    ], n: '120 clear 5.0 m LISS-4 chips (G/R/NIR, no SWIR, 0.03% cloud). Wavelength-dynamic patch embedding transfers zero-shot with ECE 0.0764.' },
+    { t: '5-City Zero-Shot LOCO LULC mIoU (1,053 chips · 5 biomes)', k: 'bar', rows: [
+      ['RandomForest (pixel-wise)', 0.3271, 'water', '0.327'],
+      ['FusionUNet (<150K edge)', 0.3083, 'act', '0.308'],
+      ['DOFA + LoRA r=8 (best ECE)', 0.2881, 'box', '0.288'],
+      ['DOFA Frozen Probe', 0.2726, 'par', '0.273']
+    ], n: '5-fold Leave-One-City-Out (Anantapur, Bengaluru, Jaipur, Patna, Vizianagaram; min gap 135.1 km). DOFA+LoRA holds best ECE (0.1220) and #1 neural score at 50% labels (0.2985).' },
+    { t: '100% Cloud Blackout Water IoU (5-city LOCO, m_opt = 0)', k: 'bar', rows: [
+      ['FusionUNet (SAR+DEM)', 0.3579, 'act', '0.358'],
+      ['DOFA Probe (SAR+DEM)', 0.3498, 'water', '0.350'],
+      ['DOFA + LoRA (SAR+DEM)', 0.3440, 'box', '0.344'],
+      ['MNDWI optical index', 0.000, 'dry', '0.000']
+    ], n: 'All 5 Indian biomes under complete optical blackout: SAR + gated CartoDEM retains 0.344–0.358 WorldCover water IoU (0.267–0.303 5-class LULC mIoU) while MNDWI collapses to 0.000.' },
+    { t: 'How Cartosat-3 AP@50 grew (waterfall, higher is better)', k: 'waterfall', n: '37 held-out tiles, 44 ponds: alignment alone won +0.1503 (2.4×); EO-safe 512 px added +0.1273 (+50%). Final 95% tile-bootstrap CI: [0.2588–0.5497].' },
     { t: 'Precision: raw OSM vs spectral-audited', k: 'bar', rows: [
       ['Raw OSM (conf 0.25)', 0.471, 'dry', '0.471'],
       ['Adj. w/ unmapped (0.25)', 0.882, 'act', '0.882'],
       ['Raw OSM (val-cal 0.075)', 0.375, 'par', '0.375'],
       ['Adj. w/ unmapped (0.075)', 0.888, 'water', '0.888']
     ], n: '14/18 (77.8%) default FPs and 41/50 (82.0%) val-cal FPs hold ≥25% real open water (NDWI ≥ 0.26, NDVI ≤ 0.18).' },
-    { t: 'False alarms (lower is better)', k: 'bar', rows: [
-      ['Classical colour rule', 207, 'dry', '207'],
-      ['VISTAR (val-cal, conf 0.075)', 50, 'act', '50'],
-      ['VISTAR (default, conf 0.25)', 18, 'water', '18']
-    ], n: 'Across 37 test tiles: 4.1× fewer false alarms at val-calibrated F1 peak (11.5× fewer at default confidence).' },
-    { t: 'Map-to-image water overlap', k: 'bar', rows: [
-      ['Before alignment', 1, 'dry', '1.00×'],
-      ['After 2D FFT', 1.32, 'act', '1.32×']
-    ], n: 'Relative overlap between OSM outlines and Cartosat-3 water masks.' },
-    { t: 'Ponds by condition (281)', k: 'stack', rows: [
+    { t: 'DOFA + LoRA modality ablation (5-city LOCO mIoU)', k: 'bar', rows: [
+      ['LISS-3 + EOS-04 + DEM', 0.2881, 'act', '0.288'],
+      ['LISS-3 optical only', 0.2694, 'water', '0.269'],
+      ['EOS-04 SAR only', 0.2636, 'box', '0.264'],
+      ['LISS-3 + EOS-04 (no DEM)', 0.2625, 'par', '0.263']
+    ], n: 'Symmetric modality dropout + gated CartoDEM adds +2.56 pts over SAR+Optical alone and keeps single-sensor degradation graceful.' },
+    { t: 'Ponds by condition (281 Cartosat-3 basins)', k: 'stack', rows: [
       ['Active ≥40%', 245, 'act'],
       ['Partial 15–40%', 21, 'par'],
       ['Dry <15%', 15, 'dry']
-    ], n: 'Computed directly from basins.js (lakes-data.json). One basin sits right at the 40% rounding boundary vs. the README summary (244/22/15).' },
-    { t: 'Open water (hectares)', k: 'stack', rows: [
-      ['Holding water', 494.7, 'act'],
-      ['Not holding water', 179.2, 'line']
-    ], n: '494.7 of 673.9 ha registered: 73.4% district utilization.' },
-    { t: '100% cloud blackout IoU (real EOS-04 + LISS-3)', k: 'bar', rows: [
-      ['FusionUNet (p=0.40 drop)', 0.376, 'act', '0.376'],
-      ['SAR-only threshold', 0.161, 'water', '0.161'],
-      ['Random Forest (SAR+Opt)', 0.082, 'par', '0.082'],
-      ['MNDWI / Otsu (opt-only)', 0.000, 'dry', '0.000']
-    ], n: 'Zero-shot Bengaluru (Dec 13–17, 2026) under total optical cloud blackout: FusionUNet F1 = 0.547 vs. MNDWI 0.000.' },
+    ], n: 'Computed directly from basins.js (lakes-data.json); 494.7 of 673.9 ha active (73.4% district utilization).' },
     { t: '3-city drought-stress index (0–100, higher = drier)', k: 'bar', rows: [
       ['Bengaluru (3,768 bodies)', 17.0, 'act', '17.0'],
       ['Vizianagaram (1,386 bodies)', 68.2, 'par', '68.2'],
       ['Anantapur (683 bodies)', 90.8, 'dry', '90.8']
     ], n: 'Equal 30.7 × 30.7 km real LISS-3 + CartoDEM 30 m windows (Dec 9–13, 2026); coastal >5,000 ha excluded.' },
-    { t: 'How the tiles were split (251)', k: 'stack', rows: [
-      ['Train', 175, 'water'],
-      ['Validation', 39, 'par'],
-      ['Test', 37, 'act']
-    ], n: 'Whole 5×5 geographic macro-blocks, pytest-verified zero leakage.' }
+    { t: '5-city GeoFM dataset balance (1,053 chips)', k: 'stack', rows: [
+      ['Jaipur', 336, 'par'],
+      ['Anantapur', 220, 'dry'],
+      ['Bengaluru', 189, 'act'],
+      ['Patna', 169, 'water'],
+      ['Vizianagaram', 139, 'box']
+    ], n: 'Strict 5-fold Leave-One-City-Out splits (min inter-city separation 135.1 km, leakage_verified = true, 0% WorldCover nodata).' }
   ],
   hire: [
-    ['Owns the problem end to end', 'From a raw 11-bit satellite scene to a district-level decision report.'],
-    ['Catches silent failures', 'Found the 56 m offset and prevented spatial leakage that would have inflated every score.'],
-    ['Ships for real constraints', 'CPU-only ONNX at 53.51 ms per tile, with an automated CI gate against regressions.'],
-    ['Carries methods across domains', 'Astronomy cross-correlation became a mapping fix — the same habits power DRISHTI and RADAR-HSI.']
+    ['Builds sovereign EO + GeoFM end to end', 'From 11-bit Cartosat-3 RPC repair to 5-biome DOFA + LoRA and zero-shot 5.0 m LISS-4 transfer (41/41 CI tests).'],
+    ['Catches silent failures early', 'Found the 56 m RPC shift, blocked cloudy LISS-4 & DEM voids, and enforced 135 km LOCO separation.'],
+    ['Ships with honest tradeoffs', 'Shows where GeoFMs win (zero-shot cross-sensor, ECE) and where compact CNNs/RF or FP32 ONNX win — blocking regressive INT8.'],
+    ['Carries physics across domains', 'Astronomy cross-correlation became RPC alignment; wavelength-conditioned ViTs unify optical, SAR, and terrain.']
   ],
   ask: 'Building with satellite or sensor data? Let’s talk.',
   links: [
@@ -1167,18 +1185,53 @@ function syncVistarAnim(m) {
         b.val.textContent = (b.stress * ease).toFixed(1);
       });
     });
+  } else if (m === 'geofm') {
+    const panel = mk('g');
+    panel.append(mk('rect', { x: 24, y: 112, width: 552, height: 420, rx: 14, fill: 'rgba(11,11,14,.94)', stroke: 'rgba(125,211,252,.45)', 'stroke-width': 1.4 }));
+    const hdr = mk('text', { x: 48, y: 146, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 700 });
+    hdr.textContent = '11 · DOFA GeoFM + LoRA · 5 BIOMES & 5.0 m LISS-4';
+    const sub = mk('text', { x: 48, y: 168, fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 12.5 });
+    sub.textContent = '1,053 ISRO chips (≥135.1 km LOCO) · 120 clear 5.0 m LISS-4 chips';
+    panel.append(hdr, sub);
+    const items = [
+      ['Zero-shot 5.0 m LISS-4 Water IoU (DOFA+LoRA)', 0.749, 1.0, '#4ade80', '0.749'],
+      ['Zero-shot 5.0 m LISS-4 mIoU (DOFA Probe)', 0.3947, 0.5, '#7dd3fc', '0.395 · ECE 0.076'],
+      ['5-City LOCO mIoU: RF / FusionUNet (24 m)', 0.3271, 0.5, '#fbbf24', '0.327 / 0.308'],
+      ['5-City LOCO mIoU: DOFA+LoRA (best ECE)', 0.2881, 0.5, '#d4953a', '0.288 · ECE 0.122'],
+      ['100% Cloud Blackout Water IoU (SAR+DEM)', 0.3579, 0.5, '#4ade80', '0.344–0.358 vs 0.000']
+    ];
+    const animB = items.map(([lb, v, mx, col, tx], i) => {
+      const y = 204 + i * 60;
+      const t1 = mk('text', { x: 48, y: y - 8, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.8, 'font-weight': 600 });
+      t1.textContent = lb;
+      const tr = mk('rect', { x: 48, y, width: 332, height: 18, rx: 4, fill: 'rgba(255,255,255,0.06)' });
+      const b = mk('rect', { x: 48, y, width: 0, height: 18, rx: 4, fill: col });
+      const t2 = mk('text', { x: 390, y: y + 13, fill: col, 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 });
+      t2.textContent = tx;
+      panel.append(t1, tr, b, t2);
+      return { b, w: Math.round(v / mx * 332) };
+    });
+    const ft = mk('text', { x: 300, y: 508, 'text-anchor': 'middle', fill: '#94a3b8', 'font-family': 'var(--mono)', 'font-size': 12 });
+    ft.textContent = 'Wavelength-dynamic ViT-B/16 (170/170 keys) · Fixed-ch CNNs cannot run on 3-band LISS-4';
+    panel.append(ft);
+    vAnimLayer.append(panel);
+    runVistarAnim(t => {
+      const p = Math.max(0, Math.min(1, t / 0.85));
+      const ease = 1 - Math.pow(1 - p, 3);
+      animB.forEach(x => x.b.setAttribute('width', String(Math.round(x.w * ease))));
+    });
   } else if (m === 'results') {
     const panel = mk('g');
     panel.append(mk('rect', { x: 24, y: 112, width: 552, height: 420, rx: 12, fill: 'rgba(11,11,14,0.92)', stroke: 'rgba(197,161,90,0.42)', 'stroke-width': 1.4 }));
     const hdr = mk('text', { x: 48, y: 146, fill: '#d8c28f', 'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 600 });
-    hdr.textContent = '11 · VERIFIED BENCHMARKS & ABLATION SUMMARY';
+    hdr.textContent = '12 · VISTAR v2.2 VERIFIED BENCHMARKS';
     panel.append(hdr);
     const items = [
-      ['AP@50 Raw → 2D FFT → 512px EO-safe', 0.3834, 0.45, '#4ade80', '0.106 → 0.256 → 0.383'],
-      ['Precision: Raw OSM vs Spectral-Audited', 0.882, 1.0, '#7dd3fc', '0.471 → 0.882'],
-      ['100% Cloud Blackout IoU (EOS-04+LISS-3)', 0.376, 0.5, '#f5c36a', '0.376 vs MNDWI 0.000'],
-      ['3-City Stress: Bengaluru (3,768 bodies)', 17.0, 100, '#4ade80', '17.0 / 100'],
-      ['3-City Stress: Anantapur (683 bodies)', 90.8, 100, '#f87171', '90.8 / 100']
+      ['Zero-Shot 5.0 m LISS-4 (DOFA Probe / Water)', 0.3947, 0.5, '#4ade80', '0.395 mIoU · 0.749 H₂O'],
+      ['5-City LOCO LULC (RF / UNet / DOFA+LoRA)', 0.3271, 0.5, '#7dd3fc', '0.327 / 0.308 / 0.288'],
+      ['100% Cloud Blackout Water IoU (5 Cities)', 0.3579, 0.5, '#f5c36a', '0.358 vs MNDWI 0.000'],
+      ['Cartosat-3 AP@50: Raw → 2D FFT → 512px', 0.3834, 0.45, '#4ade80', '0.106 → 0.256 → 0.383'],
+      ['Cartosat-3 Precision: Raw vs Spectral-Audited', 0.882, 1.0, '#7dd3fc', '0.471 → 0.882']
     ];
     const animB = items.map(([lb, v, mx, col, tx], i) => {
       const y = 186 + i * 62;
@@ -1209,7 +1262,7 @@ function drawStage() {
     return (S.f == 'all' || S.f == stat(f)) && (S.bin < 0 || Math.min(9, Math.floor(f / 10)) == S.bin);
   };
   B.forEach(b => {
-    if (m == 'cities' || m == 'results') {
+    if (m == 'cities' || m == 'geofm' || m == 'results') {
       b.el.style.opacity = 0;
       b.el.style.stroke = 'none';
       b.el.setAttribute('tabindex', -1);
@@ -1277,8 +1330,10 @@ function drawStage() {
     ro.textContent = 'Real CartoDEM 30 m: 20 ranked D8 check-dam sites & 4 relative EAC curves (±7.5 m RMSE proxy caveat).';
   } else if (m == 'cities') {
     ro.textContent = 'Drought stress (0–100): Bengaluru 17.0 (3,768) · Vizianagaram 68.2 (1,386) · Anantapur 90.8 (683 bodies ≥0.5 ha).';
+  } else if (m == 'geofm') {
+    ro.textContent = 'Zero-shot 5.0 m LISS-4: DOFA Probe 0.3947 (ECE 0.0764) · DOFA+LoRA 0.3804 (0.749 water) · 5-city LOCO: RF 0.3271 / UNet 0.3083 / DOFA 0.2881.';
   } else if (m == 'results') {
-    ro.textContent = 'AP@50 0.1058 → 0.3834 · Adj. P 0.882 · Cloud Blackout IoU 0.376 · Anantapur stress 90.8/100.';
+    ro.textContent = 'LISS-4 0.395 mIoU (0.749 water) · 5-city LOCO 0.288–0.327 · Cloud blackout 0.358 · Cartosat-3 AP@50 0.106 → 0.383.';
   } else {
     let a = 0, w = 0, nA = 0, nP = 0, nD = 0;
     B.forEach(b => { const f = fill(b), st = stat(f); a += f * b.w; w += b.w; if (st === 'active') nA++; else if (st === 'partial') nP++; else nD++; });
