@@ -5896,6 +5896,10 @@ html[data-theme="dark"] .p222-card:focus-visible {
   max-height: 220px;
 }
 
+.mw-col--trio .mw-steps {
+  grid-template-columns: 1fr;
+}
+
 .mw-col--flagship {
   border-color: rgba(208, 143, 57, 0.58);
   box-shadow: 0 0 0 1px rgba(208, 143, 57, 0.16);
