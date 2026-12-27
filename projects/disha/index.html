@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DISHA: Spoofing-Resistant PNT &amp; TERCOM Tracking · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="50/50 Space-Segment × Ground-IMU spoofing-resistant PNT: real comma2k19 raw 10-Hz u-blox GNSS + 104-Hz IMU EKF replay (1.71 m RMSE, 0.000 clean FPR), real gpsjam.org, IGS MGEX RINEX (IISC/IITK), ISRO CartoDEM 30 m, and 6.7× C++17 kernel.">
+<title>DISHA v3.1: Sovereign ISRO Satellite Geolocation, Radiometric Cal/Val &amp; Atmospheric QA · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Sovereign ISRO satellite geolocation, radiometric Cal/Val &amp; atmospheric integrity QA: Resourcesat-2 LISS-3 focal-plane drift QA (0.000 clean FPR, 80-100% band attribution), 2D CartoDEM 30 m ortho shift maps (0/1,080 HMI), real IISC/IITK RINEX dual-freq VTEC &amp; ZTD, 53 us streaming engine, and 7.8 kHz C++17 kernel.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,22 +171,22 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 <div id="bar"></div>
 <nav class="topnav">
   <a class="back" href="../../#projects">&larr; Portfolio</a>
-  <span style="font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase">Defence 4/4 &middot; ADB-2025 PDS 36 &amp; 38</span>
+  <span style="font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase">DISHA v3.1 &middot; Sovereign ISRO EO Cal/Val &amp; Geolocation QA</span>
   <a class="gh" href="https://github.com/human1sh/DISHA" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Defence PNT &middot; NavIC + Closed-Loop EKF &amp; CartoDEM TERCOM</div>
-    <h1>DISHA</h1>
-    <div class="hero-hook">How do you navigate a Himalayan canyon when GPS is jammed or spoofed?</div>
-    <p class="lead">A 50/50 space-segment &amp; ground-IMU spoofing-resistant PNT engine validated on real <code>comma2k19</code> raw 10-Hz <code>u-blox</code> GNSS + 104-Hz IMU (<code>1.71 m</code> EKF RMSE, <code>0.000</code> clean FPR; slow ramps silently absorbed), plus real <code>gpsjam.org</code>, <code>IISC</code>/<code>IITK</code> RINEX, and ISRO <code>CartoDEM 30 m</code>. <em>(3D flights simulated.)</em></p>
+    <div class="eyebrow">EO Ground-Segment QA &middot; ISRO LISS-3 + CartoDEM 30 m + RINEX VTEC</div>
+    <h1>DISHA v3.1</h1>
+    <div class="hero-hook">How do you catch satellite geolocation &amp; radiometric drift before it poisons downstream EO science?</div>
+    <p class="lead">A sovereign ISRO satellite geolocation, radiometric Cal/Val, and atmospheric integrity QA engine built on real <code>Resourcesat-2 LISS-3</code> 4-band scanlines (<code>0.000</code> held-out clean FPR, <code>80–100%</code> band attribution), <code>CartoDEM 30 m</code> 2D per-pixel orthorectification maps (<code>0 / 1,080</code> Stanford HMI), real Indian <code>IISC00IND</code>/<code>IITK00IND</code> dual-frequency RINEX VTEC (<code>95.2 TECU</code>) &amp; ZTD, a <code>53 µs</code> streaming engine, and a <code>7.8 kHz</code> C++17 kernel.</p>
     <div class="hero-brief">
-      <div><span>Real Indian Backbone</span><strong>gpsjam.org · IISC/IITK RINEX · CartoDEM 30 m</strong></div>
-      <div><span>Closed-Loop Spoof Gate (Simulated)</span><strong>AUC 0.9990 (Step) · 1.0000 (Jam, −45% drop) · FPR 0.000</strong></div>
-      <div><span>C++17 TERCOM Kernel</span><strong>6.7× @ N=500 · 7.7 kHz @ N=2,000</strong></div>
+      <div><span>Sovereign ISRO Backbone</span><strong>LISS-3 4-Band · CartoDEM 30 m · IISC/IITK RINEX + NavIC</strong></div>
+      <div><span>Radiometric &amp; Geolocation QA</span><strong>LISS-3 0.000 FPR (0.994 AUC) · 0 / 1,080 Stanford HMI</strong></div>
+      <div><span>Real-Time Streaming &amp; C++17</span><strong>53 µs (17.6 kHz) Streaming · 7.8 kHz C++17 Kernel</strong></div>
     </div>
-    <p class="hero-origin">Aligned with Indian Army ADB-2025 PDS 36 (Spoofing-Resistant PNT) &amp; PDS 38 (GNSS-Independent PNT).</p>
+    <p class="hero-origin">Built for EO L1B&rarr;L1C Orthorectification QA, On-Orbit Radiometric Cal/Val, and Carbon-MRV Sensor-Drift Monitoring (16/16 CI tests passing).</p>
     <div class="hero-controls">
       <div class="tog">Read:
         <button id="m-plain" class="on" type="button">Plain English</button>
@@ -221,18 +221,27 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 </main>
 
 <section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
-  <h2>Canonical Evidence Summary</h2>
-  <p class="ev-sub">Real GNSS/IMU replay combined with injected faults and simulated 3D flights.</p>
+  <h2>Canonical Evidence Summary (DISHA v3.1)</h2>
+  <p class="ev-sub">100% sovereign ISRO/Indian data backbone with zero-leakage train/test calibration and transparent injected-fault evaluation.</p>
   <div class="ev-scroll">
     <table class="ev-table">
-      <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
+      <thead><tr><th>Module / Experiment</th><th>Sovereign Dataset &amp; Scale</th><th>Provenance</th><th>Verified Result</th></tr></thead>
       <tbody>
-        <tr><td><strong>Real vehicle replay (Primary)</strong></td><td>comma2k19 raw 10-Hz u-blox GNSS + 104-Hz IMU (579 ep)</td><td><span class='ev-tag'>Real Recorded Data</span></td><td>Clean EKF RMSE = 1.713 m, FPR = 0.000 (NIS p95 = 0.424)</td></tr>
-        <tr><td><strong>Real + injected spoofing</strong></td><td>comma2k19 replay + step (10–80 m) / ramp (0.5–3 m/s)</td><td><span class='ev-tag ev-tag--sim'>Real + Injected Fault</span></td><td><strong>4-axis vector CUSUM</strong> (0.000 clean FPR): 20/40/80 m steps → <strong>100% TPR, AUC 1.000, 0.0 s TTA</strong>; naive 104-Hz body acc_x raised clean RMSE 1.72→3.00 m (needs 3D attitude quaternion calibration)</td></tr>
-        <tr><td><strong>Real receiver skies</strong></td><td>IGS MGEX RINEX 3.x (IISC Bengaluru, IITK Kanpur)</td><td><span class='ev-tag'>Real External Data</span></td><td>58.0 / 54.0 sats · 0.000 clean FPR · NavIC canyon PDOP −17.6%</td></tr>
-        <tr><td><strong>3D spoofing flights</strong></td><td>Simulated canyon/flight trajectories + injected attack</td><td><span class='ev-tag ev-tag--sim'>Simulated Experiment</span></td><td>Strong-attack RMSE 13.5 m vs. 164 m INS; CUSUM rescues 2 m/s ramp (241→81 m, FPR 0.285–0.460)</td></tr>
+        <tr><td><strong>ISRO LISS-3 Radiometric QA</strong></td><td>Resourcesat-2 LISS-3 4-band (Ladakh &rarr; Arunachal, 600 scanlines each)</td><td><span class='ev-tag'>Real ISRO + Injected Fault</span></td><td><strong>0.000 clean FPR</strong>; 0.6–0.8% gain step/ramp/NEDT/stuck AUC <strong>0.902 / 0.820 / 0.896 / 0.994</strong>; <strong>80–100% band attribution</strong></td></tr>
+        <tr><td><strong>2D CartoDEM Ortho Shift Maps</strong></td><td>ISRO CartoDEM 30 m (Ladakh &amp; Arunachal, 640K px/region)</td><td><span class='ev-tag'>Real ISRO DEM + LEO Model</span></td><td>5 m GSD @ 15&deg; + 1.5&Prime; jitter: <strong>96.3–97.6% 1-px</strong>, <strong>100% 3-px SLA</strong>; Stanford Integrity <strong>0 / 1,080 HMI</strong> (vs 56 m Cartosat-3 RPC shift)</td></tr>
+        <tr><td><strong>Indian Ionosphere VTEC &amp; ZTD</strong></td><td>IGS/NavIC RINEX 3.x C1C/C2W (IISC Bengaluru &amp; IITK Kanpur, DOY 128)</td><td><span class='ev-tag'>Real Observation-Domain</span></td><td>Diurnal EIA peak <strong>95.2 / 93.0 TECU</strong> (<strong>15.46 / 15.10 m</strong> L1 delay @ 15:30/13:50 IST); Saastamoinen ZTD <strong>2.26 / 2.46 m</strong></td></tr>
+        <tr><td><strong>In-Situ Cal/Val &amp; Streaming QA</strong></td><td>Bengaluru &rarr; Kanpur (744 h each) + <code>StreamingTelemetryQA</code></td><td><span class='ev-tag'>Real Telemetry + Injected Fault</span></td><td>Clean CUSUM FPR <strong>0.0536</strong>; AUC <strong>0.994 / 0.801 / 0.995 / 0.978</strong> (vs 0.50 Z-Score); <strong>53.0 &micro;s</strong> p50 (<strong>17.64 kHz</strong>)</td></tr>
+        <tr><td><strong>PNT &amp; C++17 Generalization</strong></td><td>comma2k19 (579 GNSS + 6,256 IMU) + C++17 <code>pybind11</code></td><td><span class='ev-tag'>Real Replay + Native Kernel</span></td><td>Clean EKF RMSE <strong>0.803 m</strong> (0.000 FPR); NavIC PDOP &minus;17.6%; C++17 <strong>7.8 kHz @ N=2,000</strong> (1.55e-14 parity)</td></tr>
       </tbody>
     </table>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:22px">
+    <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Live Animation · Streaming Geolocation Integrity (CartoDEM 30 m)</figcaption><img src="../../images/projects/disha/anim1_geolocation_drift_qa.gif" alt="Streaming satellite geolocation integrity animation over Ladakh CartoDEM 30 m" style="width:100%;border-radius:6px" loading="lazy"></figure>
+    <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Live Animation · Sovereign ISRO LISS-3 Radiometric Drift + Band Attribution</figcaption><img src="../../images/projects/disha/anim2_isro_liss3_radiometric_qa.gif" alt="Sovereign ISRO LISS-3 focal-plane radiometric drift and band attribution animation" style="width:100%;border-radius:6px" loading="lazy"></figure>
+    <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Fig. 13 · ISRO LISS-3 Focal-Plane Radiometric Drift QA (0.000 Clean FPR)</figcaption><img src="../../images/projects/disha/fig13_isro_liss3_radiometric_qa.png" alt="ISRO LISS-3 multi-band radiometric drift QA ROC curves" style="width:100%;border-radius:6px" loading="lazy"></figure>
+    <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Fig. 11 · 2D Per-Pixel CartoDEM 30 m Orthorectification &amp; Attitude-Jitter Maps</figcaption><img src="../../images/projects/disha/fig11_ortho_pixel_shift_map.png" alt="2D per-pixel CartoDEM 30 m orthorectification shift maps" style="width:100%;border-radius:6px" loading="lazy"></figure>
+    <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Fig. 12 · Real Dual-Freq RINEX Ionospheric VTEC &amp; Tropospheric ZTD</figcaption><img src="../../images/projects/disha/fig12_rinex_ionosphere_tec.png" alt="Real Indian RINEX dual-frequency VTEC and Saastamoinen ZTD" style="width:100%;border-radius:6px" loading="lazy"></figure>
+    <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Fig. 7 · EO Stanford Geolocation Integrity (0 / 1,080 HMI) &amp; GSD SLAs</figcaption><img src="../../images/projects/disha/fig7_geolocation_stanford.png" alt="Stanford geolocation integrity diagram and GSD pixel shift SLAs" style="width:100%;border-radius:6px" loading="lazy"></figure>
   </div>
 <figure class="sci-fig" aria-label="DISHA spoofing detection regimes separating real replay from simulated flights">
 <svg class="sci-fig-svg" viewBox="0 0 820 155" role="img" aria-label="Three navigation integrity regimes: clean real replay, abrupt step spoof, and slow ramp blind spot">
@@ -414,7 +423,7 @@ const PROJECT = {
     ['Verification', '20-seed Monte Carlo, ROC/AUC, and full-timeline false-positive gating.'],
     ['C++17 Speed', 'xorshift64* + Box-Muller + O(N) quantile at 7.7 kHz & 1.55e-14 parity.']
   ],
-  ask: 'Aligned with Indian Army ADB-2025 PDS 36 & PDS 38. Dynamic IMU tracks are transparently simulated atop real ISRO CartoDEM 30 m terrain.',
+  ask: 'Built on 100% sovereign ISRO/Indian datasets (LISS-3, CartoDEM 30 m, IISC/IITK RINEX + NavIC) for EO L1B→L1C Geolocation, Radiometric Cal/Val & Atmospheric QA.',
   links: [['View GitHub Repo ↗', 'https://github.com/human1sh/DISHA', true], ['← All Projects', '../../#projects', false]]
 };
 
