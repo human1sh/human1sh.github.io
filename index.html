@@ -395,88 +395,84 @@
       </ul>
     </section>
 
-    <!-- Focus & Interest (exact shivanshmalviya.tech/#focus asymmetric 2-column split; zero overlap with Capabilities & Stack) -->
+    <!-- Focus & Interest (aligned to 3 SpaceTech domains: Civil EO, Defence ISR, SciML & Integrity) -->
     <section class="home-section wrap" id="focus" aria-labelledby="focus-heading">
       <div class="focus-split">
         <div class="focus-summary">
           <h2 id="focus-heading" class="focus-main-title">Focus &amp; Interest</h2>
           <span class="flanked-kicker focus-sub-kicker">Where light, physics &amp; decisions meet</span>
-          <p>From observing the universe through telescopes to observing our planet through satellites, my interests centre on understanding what measurements reveal, what distorts them, and whether our conclusions generalise beyond the scenes and conditions on which a model was developed.</p>
+          <p>From observing the universe through telescopes to observing Earth through satellites, my work sits where real measurements break clean assumptions—fixing geometry and distortion first, then building calibrated, operational inference.</p>
         </div>
         <div class="focus-list">
           <div class="focus-item">
-            <h3>What Color Actually Remembers</h3>
-            <p>Every wavelength carries information about the physical processes that produce or modify a signal. From stellar populations and interstellar dust to surface materials, moisture and temperature, I am interested in what spectral measurements reveal about the physical world.</p>
+            <h3>Civil EO &amp; Geometric Truth</h3>
+            <p>A downstream model is only as trustworthy as its pixels. I care about catching RPC shifts, sensor drift, and atmospheric distortion before training—spanning optical geometry, L-band InSAR deformation, and multi-sensor fusion across real Indian scenes.</p>
           </div>
           <div class="focus-item">
-            <h3>Seeing Through Distortion &amp; Noise</h3>
-            <p>Measurements are shaped by the atmosphere, illumination, optics, geometry and sensor noise before they reach us. I am drawn to inverse problems that model these effects explicitly&mdash;recovering meaningful physical information rather than simply treating distortions as noise to remove.</p>
+            <h3>All-Weather ISR &amp; Spectral Physics</h3>
+            <p>Every band carries physical structure—from dual-pol SAR ocean backscatter to VNIR+SWIR reflectance under shadow. I work on physics-grounded detection, sub-pixel unmixing, and deterministic edge engines built for real clutter and bandwidth limits.</p>
           </div>
           <div class="focus-item">
             <h3>Knowing When a Model Doesn&rsquo;t Know</h3>
-            <p>A model&rsquo;s accuracy on familiar data says little about its reliability in unfamiliar conditions. I am interested in uncertainty estimation, out-of-distribution behaviour, false-alarm control and identifying the boundaries beyond which an inference should not be trusted.</p>
+            <p>Accuracy on familiar splits says little about operational trust. I focus on leak-free spatial and out-of-distribution evaluation, honest baselines (including when trees beat PINNs), conformal uncertainty, false-alarm control, and sensor-integrity SLAs.</p>
           </div>
           <div class="focus-item">
-            <h3>From Scientific Curiosity to Field Utility</h3>
-            <p>I enjoy turning loosely defined real-world problems into precise, testable scientific questions. Useful research goes beyond a promising metric: its assumptions, failure modes and practical limits should be understood, whether for public infrastructure, environmental monitoring or defence sensing.</p>
-          </div>
-          <div class="focus-item">
-            <h3>Autonomous Spaceborne Systems</h3>
-            <p>Satellites operate under constrained power, bandwidth and communication windows. As a research direction, I am interested in onboard inference, compact scientific models and autonomous sensing systems that can prioritise observations without relying entirely on ground processing.</p>
+            <h3>From Research Questions to Shipped Systems</h3>
+            <p>I like turning messy real-world problems into testable experiments backed by clean data splits, numerical-parity tests, and compact C++17/ONNX runtimes—usable in production without hiding assumptions or failure modes.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Capabilities & Stack (domain grid covering ~70% viewport, no tabs) -->
+    <!-- Capabilities & Stack (aligned 1-to-1 with 3 SpaceTech domains & 6 projects) -->
     <section class="home-section wrap" id="toolkit" aria-labelledby="transfer-heading">
       <div class="home-heading">
         <h2 id="transfer-heading">Capabilities &amp; Stack</h2>
-        <p>Physics-first methods for interpreting measurements, developing inference systems and evaluating their reliability.</p>
+        <p>Physics-first methods across our three SpaceTech pillars—from raw satellite measurements to calibrated, deployable inference.</p>
       </div>
 
       <div class="cap-grid" id="skills" data-tools="collapsed">
         <article class="skills-card cap-card">
           <span class="cap-idx">01</span>
-          <h4>Active Radar &amp; InSAR</h4>
-          <p class="cap-tagline">Radar processing &middot; Detection &middot; Deformation</p>
-          <p class="cap-methods"><strong>Methods:</strong> Dual-polarisation analysis, CA-/OS-CFAR, speckle-aware detection, Doppler compensation, interferometric phase denoising.</p>
-          <div class="cap-libs"><span>GDAL</span><span>Rasterio</span><span>InSAR</span><span>HDF5</span><span>STAC</span><span>Bhoonidhi</span></div>
+          <h4>Optical EO &amp; Geometric QA</h4>
+          <p class="cap-tagline">Registration &middot; Multi-sensor fusion &middot; Mapping</p>
+          <p class="cap-methods"><strong>Methods:</strong> Sub-pixel 2D FFT RPC shift recovery, polygon-exact water/asset audits, optical-SAR-DEM alignment, and cross-city transfer.</p>
+          <div class="cap-libs"><span>Cartosat-3</span><span>LISS-3</span><span>CartoDEM</span><span>GDAL</span><span>Rasterio</span><span>GeoPandas</span></div>
         </article>
         <article class="skills-card cap-card">
           <span class="cap-idx">02</span>
-          <h4>Hyperspectral &amp; Optical EO</h4>
-          <p class="cap-tagline">Spectral inference &middot; Registration &middot; Material analysis</p>
-          <p class="cap-methods"><strong>Methods:</strong> Spectral unmixing, continuum removal, ACE, CEM and RX anomaly/target detection, sub-pixel FFT registration.</p>
-          <div class="cap-libs"><span>AVIRIS-NG</span><span>LISS-3</span><span>LISS-4</span><span>Sentinel-2</span><span>GeoPandas</span><span>spectral</span></div>
+          <h4>Active Radar &amp; InSAR</h4>
+          <p class="cap-tagline">SAR detection &middot; Tracking &middot; Deformation</p>
+          <p class="cap-methods"><strong>Methods:</strong> Dual-pol CA-/OS-CFAR, AIS association, HTTP Range GUNW streaming, interferometric phase denoising, and Joseph-Kalman filtering.</p>
+          <div class="cap-libs"><span>EOS-04</span><span>NISAR</span><span>xView3</span><span>MintPy</span><span>HDF5</span><span>Bhoonidhi</span></div>
         </article>
         <article class="skills-card cap-card">
           <span class="cap-idx">03</span>
-          <h4>Machine Learning &amp; Detection</h4>
-          <p class="cap-tagline">CNNs &middot; Transformers &middot; PINNs &middot; Tracking</p>
-          <p class="cap-methods"><strong>Methods:</strong> Dual-pol CNNs, U-Net / YOLOv8n, spectral Transformers, PINNs, Kalman filtering and assignment-based tracking.</p>
-          <div class="cap-libs"><span>PyTorch</span><span>JAX</span><span>scikit-learn</span><span>OpenCV</span><span>NumPy</span><span>SciPy</span></div>
+          <h4>Hyperspectral &amp; Spectral Physics</h4>
+          <p class="cap-tagline">Unmixing &middot; Shadow invariance &middot; Anomalies</p>
+          <p class="cap-methods"><strong>Methods:</strong> VNIR+SWIR illumination-invariant ELMM unmixing, continuum removal, RX / ACE / CEM detection, and band-compression ablations.</p>
+          <div class="cap-libs"><span>AVIRIS-NG</span><span>ABU/HYDICE</span><span>LISS-4</span><span>spectral</span><span>SciPy</span><span>NumPy</span></div>
         </article>
         <article class="skills-card cap-card">
           <span class="cap-idx">04</span>
-          <h4>Uncertainty &amp; Evaluation</h4>
-          <p class="cap-tagline">Calibration &middot; OOD &middot; Spatial validation</p>
-          <p class="cap-methods"><strong>Methods:</strong> Spatial holdouts, cross-scene evaluation, split conformal prediction, calibration, bootstrap CIs and false-alarm analysis.</p>
-          <div class="cap-libs"><span>Conformal</span><span>ECE</span><span>BH / FDR</span><span>EVT-GPD</span><span>SHAP</span><span>Permutation</span></div>
+          <h4>ML, Tracking &amp; Scientific ML</h4>
+          <p class="cap-tagline">CNNs &middot; U-Net &middot; PINNs &middot; HistGBR</p>
+          <p class="cap-methods"><strong>Methods:</strong> Dual-pol CNNs, optical-dropout Fusion U-Net, physics-regularized PINNs vs. tree baselines, and Kalman + Hungarian multi-target tracking.</p>
+          <div class="cap-libs"><span>PyTorch</span><span>JAX</span><span>scikit-learn</span><span>OpenCV</span><span>INSAT-3DR</span><span>ERA5</span></div>
         </article>
         <article class="skills-card cap-card">
           <span class="cap-idx">05</span>
-          <h4>Scientific Computing</h4>
-          <p class="cap-tagline">C++17 &middot; ONNX &middot; Numerical parity</p>
-          <p class="cap-methods"><strong>Methods:</strong> C++17 batch kernels, pybind11 integration, ONNX inference, numerical-parity checks and containerized serving.</p>
-          <div class="cap-libs"><span>C++17</span><span>pybind11</span><span>CMake</span><span>ONNX Runtime</span><span>FastAPI</span><span>Docker</span></div>
+          <h4>Calibration, Evals &amp; Integrity QA</h4>
+          <p class="cap-tagline">OOD validation &middot; Conformal &middot; Drift QA</p>
+          <p class="cap-methods"><strong>Methods:</strong> Spatial/OOD holdouts, split conformal bands, ECE, NIS+CUSUM drift detection, Stanford HPL/HMI integrity, and focal-plane Cal/Val.</p>
+          <div class="cap-libs"><span>Conformal</span><span>ECE</span><span>CUSUM</span><span>RINEX</span><span>SHAP</span><span>Bootstrap</span></div>
         </article>
         <article class="skills-card cap-card">
           <span class="cap-idx">06</span>
-          <h4>Observational Astrophysics</h4>
-          <p class="cap-tagline">Photometry &middot; PSF modelling &middot; SED fitting</p>
-          <p class="cap-methods"><strong>Methods:</strong> Empirical PSF modelling, neighbor-safe source photometry, 2D S&eacute;rsic fitting and Bayesian SED analysis.</p>
-          <div class="cap-libs"><span>Astropy</span><span>photutils</span><span>GALFIT</span><span>SExtractor</span><span>Gaia DR3</span><span>LaTeX</span></div>
+          <h4>Edge Systems &amp; Astrophysics</h4>
+          <p class="cap-tagline">C++17 &middot; ONNX &middot; Observational heritage</p>
+          <p class="cap-methods"><strong>Methods:</strong> C++17 / pybind11 kernels, ONNX FP32/INT8 parity, SQLite WAL track stores, FastAPI/Docker, plus empirical PSF &amp; Bayesian SED fitting.</p>
+          <div class="cap-libs"><span>C++17</span><span>pybind11</span><span>ONNX Runtime</span><span>FastAPI</span><span>Docker</span><span>Astropy</span></div>
         </article>
       </div>
       <p class="skills-foot"><button type="button" class="cap-toggle-btn" id="cap-toggle-btn" aria-expanded="false" aria-controls="skills" onclick="const g=document.getElementById('skills');const open=g.dataset.tools==='open';g.dataset.tools=open?'collapsed':'open';this.setAttribute('aria-expanded',String(!open));this.textContent=open?'Show tools & libraries +':'Hide tools & libraries −';">Show tools &amp; libraries +</button> &middot; Workflow &amp; tooling: <strong>Python</strong>, <strong>Bash</strong>, <strong>SQL / SQLite WAL</strong>, <strong>Linux</strong>, <strong>Git</strong>, <strong>CI</strong>, <strong>pytest / ctest</strong>, <strong>QField</strong>.</p>
