@@ -385,21 +385,29 @@
     if (trioDefs.length > 0) {
       trioDefs.forEach(d => bindSteps(d.sec, v => { d.lock = v; }));
       const start = performance.now();
-      function frameTrio(now) {
+      function drawOnce(now) {
         const t = reduced ? 1.2 : (now - start) / 1000;
         const autoStage = reduced ? 0 : Math.floor(t / CYCLE_SEC) % 2;
         trioDefs.forEach(d => {
           const st = d.lock !== null ? d.lock : autoStage;
-          const { w, h } = d.canvas.resize();
-          d.draws[st](d.canvas.ctx, w, h, t);
+          try {
+            const { w, h } = d.canvas.resize();
+            d.draws[st](d.canvas.ctx, w, h, t);
+          } catch (err) {
+            if (window.console) console.error('mission-worlds draw error:', err);
+          }
           highlightList(d.sec, st);
         });
+      }
+      function frameTrio(now) {
+        drawOnce(now);
         if (!reduced) requestAnimationFrame(frameTrio);
       }
-      requestAnimationFrame(frameTrio);
-      if (reduced) {
-        window.addEventListener('resize', () => frameTrio(performance.now()), { passive: true });
+      drawOnce(start);
+      if (!reduced) {
+        requestAnimationFrame(frameTrio);
       }
+      window.addEventListener('resize', () => drawOnce(performance.now()), { passive: true });
       return;
     }
 

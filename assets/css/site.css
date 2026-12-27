@@ -5260,7 +5260,7 @@ body.no-top-bar #projects {
 /* Full-screen Scroll-Driven Mission Chapters — Single-Screen Side-by-Side */
 /* Widen #projects Mission Worlds container to fill full desktop width cleanly */
 #projects > .wrap,
-#projects .mw-showcase {
+#projects.mw-showcase {
   max-width: min(96vw, 1680px) !important;
   width: 100% !important;
   margin-left: auto !important;
@@ -5875,29 +5875,49 @@ html[data-theme="dark"] .p222-card:focus-visible {
 /* Animated 3 x 2 SpaceTech Pillars Layout */
 .mw-pair--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 
 .mw-col--trio {
-  padding: 16px 16px 14px;
+  padding: 20px 20px 18px;
 }
 
 .mw-col--trio h3 {
-  font-size: 1.26rem;
+  font-size: 1.42rem;
 }
 
 .mw-col--trio .mw-ch-lead {
-  font-size: 0.86rem;
-  min-height: 2.6em;
+  font-size: 0.94rem;
+  min-height: 2.8em;
+  margin-bottom: 0.7rem;
 }
 
 .mw-col--trio .mw-canvas {
-  min-height: 175px;
-  max-height: 220px;
+  width: 100%;
+  flex: 0 0 auto;
+  height: clamp(240px, 34vh, 380px);
+  min-height: 240px;
+  max-height: none;
+  aspect-ratio: auto;
+  display: block;
+  margin-bottom: 0.85rem;
 }
 
 .mw-col--trio .mw-steps {
   grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.mw-col--trio .mw-step-link {
+  padding: 11px 14px;
+}
+
+.mw-col--trio .mw-step-title {
+  font-size: 1.06rem;
+}
+
+.mw-col--trio .mw-step small {
+  font-size: 0.84rem;
 }
 
 .mw-col--flagship {
