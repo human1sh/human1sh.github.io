@@ -337,14 +337,35 @@
   }
 
   function init() {
-    const civilSec = document.getElementById('civil-chapter');
-    const defSec = document.getElementById('defence-chapter');
-    const civilC = setupCanvas(document.getElementById('civil-canvas'));
-    const defC = setupCanvas(document.getElementById('defence-canvas'));
-    if (!civilC && !defC) return;
-
-    let civilLock = null;
-    let defLock = null;
+    const trioDefs = [
+      {
+        sec: document.getElementById('civil-eo-chapter'),
+        canvas: setupCanvas(document.getElementById('civil-eo-canvas')),
+        draws: [
+          (ctx, w, h, t) => drawCivil(ctx, w, h, 0, t),    // VISTAR ★
+          (ctx, w, h, t) => drawCivil(ctx, w, h, 1, t),    // SHVAAS
+        ],
+        lock: null,
+      },
+      {
+        sec: document.getElementById('defence-isr-chapter'),
+        canvas: setupCanvas(document.getElementById('defence-isr-canvas')),
+        draws: [
+          (ctx, w, h, t) => drawDefence(ctx, w, h, 0, t),  // RADAR-HSI ★
+          (ctx, w, h, t) => drawDefence(ctx, w, h, 1, t),  // VARNA
+        ],
+        lock: null,
+      },
+      {
+        sec: document.getElementById('climate-qa-chapter'),
+        canvas: setupCanvas(document.getElementById('climate-qa-canvas')),
+        draws: [
+          (ctx, w, h, t) => drawCivil(ctx, w, h, 3, t),    // TRINETRA ★
+          (ctx, w, h, t) => drawDefence(ctx, w, h, 3, t),  // DISHA
+        ],
+        lock: null,
+      },
+    ].filter(d => d.sec && d.canvas);
 
     function bindSteps(sec, setLock) {
       if (!sec) return;
@@ -355,13 +376,44 @@
         el.addEventListener('focusout', () => setLock(null));
       });
     }
-    bindSteps(civilSec, v => { civilLock = v; });
-    bindSteps(defSec, v => { defLock = v; });
 
     function highlightList(sec, stage) {
       if (!sec) return;
       sec.querySelectorAll('.mw-step').forEach((el, i) => el.classList.toggle('is-active', i === stage));
     }
+
+    if (trioDefs.length > 0) {
+      trioDefs.forEach(d => bindSteps(d.sec, v => { d.lock = v; }));
+      const start = performance.now();
+      function frameTrio(now) {
+        const t = reduced ? 1.2 : (now - start) / 1000;
+        const autoStage = reduced ? 0 : Math.floor(t / CYCLE_SEC) % 2;
+        trioDefs.forEach(d => {
+          const st = d.lock !== null ? d.lock : autoStage;
+          const { w, h } = d.canvas.resize();
+          d.draws[st](d.canvas.ctx, w, h, t);
+          highlightList(d.sec, st);
+        });
+        if (!reduced) requestAnimationFrame(frameTrio);
+      }
+      requestAnimationFrame(frameTrio);
+      if (reduced) {
+        window.addEventListener('resize', () => frameTrio(performance.now()), { passive: true });
+      }
+      return;
+    }
+
+    // Legacy 2x4 fallback
+    const civilSec = document.getElementById('civil-chapter');
+    const defSec = document.getElementById('defence-chapter');
+    const civilC = setupCanvas(document.getElementById('civil-canvas'));
+    const defC = setupCanvas(document.getElementById('defence-canvas'));
+    if (!civilC && !defC) return;
+
+    let civilLock = null;
+    let defLock = null;
+    bindSteps(civilSec, v => { civilLock = v; });
+    bindSteps(defSec, v => { defLock = v; });
 
     const start = performance.now();
     function frame(now) {

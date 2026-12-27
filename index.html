@@ -263,99 +263,60 @@
       </div>
     </section>
 
-    <!-- 2 + 2 + 2 SpaceTech Portfolio Architecture -->
+    <!-- Animated 3 x 2 SpaceTech Domains Showcase (1 Flagship per Domain) -->
     <section class="mw-showcase wrap" id="projects" aria-labelledby="projects-heading">
       <div class="mw-head">
         <span class="mw-eyebrow">Physics &middot; Satellite &amp; Multi-Sensor Imagery &middot; Machine Learning</span>
-        <h2 id="projects-heading">Six projects. Full SpaceTech stack.</h2>
-        <p>Two industry-grade flagships lead the core four sensor-physics projects, backed by two specialized studies. Open any card for the case study, ablations, and code.</p>
+        <h2 id="projects-heading">Three SpaceTech domains. Six projects.</h2>
+        <p>One flagship per domain, paired with a complementary physics or QA study. Hover any row to lock its preview; open it for the case study and code.</p>
+      </div>
+      <div class="mw-pair mw-pair--3">
+        <div class="mw-col mw-col--trio mw-col--physics" id="civil-eo-chapter" aria-labelledby="civil-eo-ch-head">
+          <span class="mw-ch-eyebrow">01 &middot; Civil EO &amp; Terrain</span>
+          <h3 id="civil-eo-ch-head">Mapping &amp; deformation.</h3>
+          <p class="mw-ch-lead"><em>Calibrate &middot; Monitor &middot; Measure</em> &mdash; optical geometry and live L-band InSAR.</p>
+          <canvas id="civil-eo-canvas" class="mw-canvas" aria-label="Animated preview cycling between VISTAR RPC pond registration and SHVAAS InSAR interferometric fringes"></canvas>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/vistar/"><span class="mw-step-title">VISTAR <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>56 m RPC fix &middot; 3.6&times; AP@50 &middot; LISS-3 + EOS-04</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/shvaas/"><span class="mw-step-title">SHVAAS</span><small>3 real NISAR AOIs &middot; MintPy 1.6.4 benchmark</small></a></li>
+          </ol>
+        </div>
+
+        <div class="mw-col mw-col--trio mw-col--flagship" id="defence-isr-chapter" aria-labelledby="defence-isr-ch-head">
+          <span class="mw-ch-eyebrow">02 &middot; Defence ISR &amp; Sensing</span>
+          <h3 id="defence-isr-ch-head">All-weather detection.</h3>
+          <p class="mw-ch-lead"><em>Detect &middot; Unmix &middot; Triage</em> &mdash; maritime SAR and airborne hyperspectral.</p>
+          <canvas id="defence-isr-canvas" class="mw-canvas" aria-label="Animated preview cycling between RADAR-HSI maritime radar sweep and VARNA spectral curves"></canvas>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/radar-hsi/"><span class="mw-step-title">RADAR-HSI <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>xView3 F1 0.549 &middot; 350K tracks &middot; 89.7&times; C++17</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/varna/"><span class="mw-step-title">VARNA</span><small>ELMM 88.5% shadow MAE &darr; &middot; AVIRIS-NG &amp; 14 US scenes</small></a></li>
+          </ol>
+        </div>
+
+        <div class="mw-col mw-col--trio mw-col--integrity" id="climate-qa-chapter" aria-labelledby="climate-qa-ch-head">
+          <span class="mw-ch-eyebrow">03 &middot; Climate SciML &amp; Integrity</span>
+          <h3 id="climate-qa-ch-head">Trusted telemetry &amp; evals.</h3>
+          <p class="mw-ch-lead"><em>Model &middot; Evaluate &middot; Verify</em> &mdash; OOD air-quality SciML and geolocation QA.</p>
+          <canvas id="climate-qa-canvas" class="mw-canvas" aria-label="Animated preview cycling between TRINETRA smoke plume stations and DISHA GNSS spoofing drift"></canvas>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/trinetra/"><span class="mw-step-title">TRINETRA <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>4.68M CPCB &middot; HistGBR vs PINN &middot; 90% conformal</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/disha/"><span class="mw-step-title">DISHA <small style="display:inline;color:var(--muted)">v3.1</small></span><small>ISRO LISS-3 Cal/Val &middot; CartoDEM 2D ortho &middot; RINEX VTEC &middot; 0/1,080 HMI</small></a></li>
+          </ol>
+        </div>
       </div>
 
-      <div class="p222-stack">
-        <!-- Row 1: 2 Industry-Grade Flagships -->
-        <div class="p222-row-label">01 &middot; Industry-Grade Flagships</div>
-        <div class="p222-grid">
-          <a class="p222-card p222-card--flagship" href="projects/vistar/">
-            <div class="p222-meta">
-              <span class="p222-badge p222-badge--flagship">&#9733; Flagship &middot; Optical EO</span>
-              <span class="p222-metric">3.6&times; AP@50</span>
-            </div>
-            <h3>VISTAR</h3>
-            <p>2D FFT recovery of a 56 m Cartosat-3 RPC shift, multi-sensor fusion (<code>LISS-3</code> + <code>EOS-04</code> + <code>CartoDEM</code>), and 281-basin polygon QA.</p>
-            <span class="p222-foot">Geometric Calibration &middot; EO QA &middot; 3-City Inference &rarr;</span>
-          </a>
-
-          <a class="p222-card p222-card--flagship" href="projects/radar-hsi/">
-            <div class="p222-meta">
-              <span class="p222-badge p222-badge--flagship">&#9733; Flagship &middot; SAR / ISR</span>
-              <span class="p222-metric">F1 0.549 &middot; 89.7&times;</span>
-            </div>
-            <h3>RADAR-HSI</h3>
-            <p>Dual-pol SAR dark-vessel detection on real <code>xView3-SAR</code> &amp; <code>SSDD</code>, AIS triage, <code>350K</code>-track store, and C++17 CFAR edge engine.</p>
-            <span class="p222-foot">SAR Detection &middot; Tracking &middot; C++17 Edge &rarr;</span>
-          </a>
+      <!-- Collapsed Exploratory & Archive Drawer (all live URLs preserved) -->
+      <details class="p222-archive">
+        <summary>Exploratory prototypes &amp; astrophysics archive <span>(LUMEN &middot; NETRA &middot; KINETIC &middot; AUTO-GASP &middot; UVIT PSF)</span></summary>
+        <div class="p222-archive-grid">
+          <a href="projects/lumen/"><strong>LUMEN</strong><span>Urban nightscapes &amp; radiance-conserving super-resolution (<code>460 &rarr; 4.8 m</code>)</span></a>
+          <a href="projects/netra/"><strong>NETRA (CHAKRA)</strong><span>Terrain-aware radar/EO-IR siting (<code>24.03 ms</code> C++17 viewshed DP)</span></a>
+          <a href="projects/kinetic/"><strong>KINETIC</strong><span>Galaxy outer-disk SFR pipeline (<code>0.366%</code> flux error, IIA)</span></a>
+          <a href="projects/auto-gasp/"><strong>AUTO-GASP</strong><span>Automated galaxy structural decomposition (IIA / <em>AJ</em>)</span></a>
+          <a href="projects/create-uvit-psf/"><strong>create_UVIT_PSF</strong><span>AstroSat/UVIT empirical PSF modeling (IUCAA MS Thesis)</span></a>
+          <a href="projects/cell-pinn/"><strong>CELL-PINN</strong><span>Physics-informed neural PDE prototype</span></a>
         </div>
-        <!-- Row 2: 2 Core Sensor Physics Anchors -->
-        <div class="p222-row-label">02 &middot; Core Sensor Physics</div>
-        <div class="p222-grid">
-          <a class="p222-card" href="projects/varna/">
-            <div class="p222-meta">
-              <span class="p222-badge">Hyperspectral</span>
-              <span class="p222-metric">88.5% Shadow MAE &darr;</span>
-            </div>
-            <h3>VARNA</h3>
-            <p>VNIR+SWIR illumination-invariant <code>ELMM</code> unmixing on NASA-ISRO <code>AVIRIS-NG</code> &amp; 14 <code>ABU/HYDICE</code> scenes with honest clutter bounds.</p>
-            <span class="p222-foot">Spectral Physics &middot; Unmixing &middot; C++17 &rarr;</span>
-          </a>
-
-          <a class="p222-card" href="projects/shvaas/">
-            <div class="p222-meta">
-              <span class="p222-badge">InSAR / Deformation</span>
-              <span class="p222-metric">3 Real NISAR AOIs</span>
-            </div>
-            <h3>SHVAAS</h3>
-            <p>HTTP Range streaming of live 2025&ndash;2026 NASA-ISRO <code>NISAR</code> L-band GUNW HDF5, benchmarked against <code>MintPy 1.6.4</code> with Joseph-Kalman filtering.</p>
-            <span class="p222-foot">Interferometry &middot; Tropospheric Denoising &rarr;</span>
-          </a>
-        </div>
-
-        <!-- Row 3: 2 Space-to-Ground & Integrity Studies -->
-        <div class="p222-row-label">03 &middot; Space-to-Ground &amp; Integrity</div>
-        <div class="p222-grid">
-          <a class="p222-card" href="projects/trinetra/">
-            <div class="p222-meta">
-              <span class="p222-badge">Climate / Air-Q SciML</span>
-              <span class="p222-metric">4.68M Records</span>
-            </div>
-            <h3>TRINETRA</h3>
-            <p><code>CPCB</code> + <code>INSAT-3DR</code> + <code>FIRMS</code> + <code>ERA5</code> OOD benchmark comparing <code>HistGBR</code> vs. <code>PINN</code>, with 90% conformal uncertainty bands.</p>
-            <span class="p222-foot">Scientific ML &middot; OOD Evals &middot; Calibration &rarr;</span>
-          </a>
-
-          <a class="p222-card" href="projects/disha/">
-            <div class="p222-meta">
-              <span class="p222-badge">EO Cal/Val &amp; Geolocation</span>
-              <span class="p222-metric">0 / 1,080 HMI &middot; 0.000 FPR</span>
-            </div>
-            <h3>DISHA v3.1</h3>
-            <p>Sovereign ISRO <code>LISS-3</code> focal-plane radiometric QA (<code>80&ndash;100%</code> band attribution), 2D <code>CartoDEM 30 m</code> ortho shift maps, real <code>IISC</code>/<code>IITK</code> RINEX VTEC, and <code>53 &micro;s</code> streaming QA.</p>
-            <span class="p222-foot">Radiometric Cal/Val &middot; Geolocation QA &middot; C++17 &rarr;</span>
-          </a>
-        </div>
-
-        <!-- Collapsed Exploratory & Archive Drawer (all live URLs preserved) -->
-        <details class="p222-archive">
-          <summary>Exploratory prototypes &amp; astrophysics archive <span>(LUMEN &middot; NETRA &middot; KINETIC &middot; AUTO-GASP &middot; UVIT PSF)</span></summary>
-          <div class="p222-archive-grid">
-            <a href="projects/lumen/"><strong>LUMEN</strong><span>Urban nightscapes &amp; radiance-conserving super-resolution (<code>460 &rarr; 4.8 m</code>)</span></a>
-            <a href="projects/netra/"><strong>NETRA (CHAKRA)</strong><span>Terrain-aware radar/EO-IR siting (<code>24.03 ms</code> C++17 viewshed DP)</span></a>
-            <a href="projects/kinetic/"><strong>KINETIC</strong><span>Galaxy outer-disk SFR pipeline (<code>0.366%</code> flux error, IIA)</span></a>
-            <a href="projects/auto-gasp/"><strong>AUTO-GASP</strong><span>Automated galaxy structural decomposition (IIA / <em>AJ</em>)</span></a>
-            <a href="projects/create-uvit-psf/"><strong>create_UVIT_PSF</strong><span>AstroSat/UVIT empirical PSF modeling (IUCAA MS Thesis)</span></a>
-            <a href="projects/cell-pinn/"><strong>CELL-PINN</strong><span>Physics-informed neural PDE prototype</span></a>
-          </div>
-        </details>
-      </div>
+      </details>
     </section>
 
     <!-- Appointments & Education -->

@@ -5871,3 +5871,51 @@ html[data-theme="dark"] .p222-card:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Animated 3 x 2 SpaceTech Pillars Layout */
+.mw-pair--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mw-col--trio {
+  padding: 16px 16px 14px;
+}
+
+.mw-col--trio h3 {
+  font-size: 1.26rem;
+}
+
+.mw-col--trio .mw-ch-lead {
+  font-size: 0.86rem;
+  min-height: 2.6em;
+}
+
+.mw-col--trio .mw-canvas {
+  min-height: 175px;
+  max-height: 220px;
+}
+
+.mw-col--flagship {
+  border-color: rgba(208, 143, 57, 0.58);
+  box-shadow: 0 0 0 1px rgba(208, 143, 57, 0.16);
+}
+.mw-col--flagship .mw-ch-eyebrow { color: #e5a855; font-weight: 600; }
+.mw-col--flagship .mw-canvas { border-color: rgba(208, 143, 57, 0.45); }
+
+.mw-col--physics { border-color: rgba(125, 211, 252, 0.30); }
+.mw-col--physics .mw-ch-eyebrow { color: #7dd3fc; }
+.mw-col--physics .mw-canvas { border-color: rgba(125, 211, 252, 0.32); }
+
+.mw-col--integrity { border-color: rgba(74, 222, 128, 0.28); }
+.mw-col--integrity .mw-ch-eyebrow { color: #86efac; }
+.mw-col--integrity .mw-canvas { border-color: rgba(74, 222, 128, 0.28); }
+
+@media (max-width: 980px) {
+  .mw-pair--3 {
+    grid-template-columns: 1fr;
+  }
+  .mw-col--trio .mw-ch-lead {
+    min-height: 0;
+  }
+}
