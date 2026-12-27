@@ -5258,14 +5258,14 @@ body.no-top-bar #projects {
 }
 
 /* Full-screen Scroll-Driven Mission Chapters — Single-Screen Side-by-Side */
-/* Widen #projects Mission Worlds container to fill full desktop width cleanly */
+/* Align #projects Mission Worlds container with site-wide 1180px .wrap standard */
 #projects > .wrap,
 #projects.mw-showcase {
-  max-width: min(96vw, 1680px) !important;
-  width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
+  max-width: var(--frame);
+  width: min(var(--frame), 100% - 2 * var(--gutter));
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
 
 .mw-showcase {
