@@ -100,25 +100,57 @@
       ctx.fillRect(0, scanY - 12, w, 24);
       pill(ctx, 'VISTAR · Pond auditing', '#7dd3fc');
     } else if (stage === 1) {
-      // SHVAAS: InSAR interferometric phase fringes over deforming slope
-      const cx = w * 0.52, cy = h * 0.54;
-      for (let r = 1; r <= 8; r++) {
-        const rad = r * Math.min(w, h) * 0.068 + Math.sin(t * 1.3 + r * 0.7) * 3;
-        const hue = 188 + (r % 4) * 26;
-        ctx.strokeStyle = `hsla(${hue}, 80%, 64%, ${0.86 - r * 0.07})`;
-        ctx.lineWidth = 2.4;
+      // SHVAAS: Wrapped-phase InSAR interferogram, topographic contours & persistent scatterers
+      const cx = w * 0.50, cy = h * 0.56;
+      const baseUnit = Math.min(w, h) * 0.056;
+      // Subtle terrain elevation contours
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.09)';
+      ctx.lineWidth = 1;
+      for (let c = 1; c <= 5; c++) {
         ctx.beginPath();
-        ctx.ellipse(cx, cy, rad * 1.45, rad * 0.9, -0.22, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.46, h * 0.52, w * (0.14 + c * 0.085), h * (0.10 + c * 0.072), 0.16, 0, Math.PI * 2);
         ctx.stroke();
       }
-      // Subtle atmospheric drift veil
-      const vx = ((t * 28) % (w + 180)) - 90;
-      const vg = ctx.createRadialGradient(vx, h * 0.45, 8, vx, h * 0.45, 110);
-      vg.addColorStop(0, 'rgba(216, 194, 143, 0.14)');
-      vg.addColorStop(1, 'rgba(216, 194, 143, 0)');
-      ctx.fillStyle = vg;
-      ctx.fillRect(0, 0, w, h);
-      pill(ctx, 'SHVAAS · Ground deformation fringes', '#7dd3fc');
+      // Smooth breathing wrapped-phase interferometric fringes (filled bands + crisp phase edges)
+      const phaseDrift = (t * 0.55) % 1;
+      const fringeCols = ['#0ea5e9', '#22d3ee', '#34d399', '#fbbf24', '#f97316', '#38bdf8'];
+      for (let r = 8; r >= 1; r--) {
+        const rad = (r + phaseDrift * 0.85) * baseUnit;
+        const rx = rad * 1.62;
+        const ry = rad * 0.96;
+        const col = fringeCols[r % fringeCols.length];
+        ctx.fillStyle = `${col}1c`;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = Math.max(0.24, 0.88 - r * 0.075);
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, -0.22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      // Sweeping orbital L-band LOS beam
+      const bx = w * (0.12 + 0.76 * (0.5 + 0.5 * Math.sin(t * 0.52)));
+      const bgBeam = ctx.createLinearGradient(bx, 0, cx, cy);
+      bgBeam.addColorStop(0, 'rgba(125, 211, 252, 0.30)');
+      bgBeam.addColorStop(1, 'rgba(125, 211, 252, 0.02)');
+      ctx.fillStyle = bgBeam;
+      ctx.beginPath();
+      ctx.moveTo(bx - 12, 0); ctx.lineTo(bx + 12, 0);
+      ctx.lineTo(cx + 36, cy + 12); ctx.lineTo(cx - 36, cy - 12);
+      ctx.closePath();
+      ctx.fill();
+      // Persistent Scatterer (PS) monitoring points
+      [[0.36, 0.50, true], [0.50, 0.56, false], [0.60, 0.52, true], [0.46, 0.65, false], [0.67, 0.61, true]].forEach(([sx, sy, stable], i) => {
+        const px = w * sx, py = h * sy;
+        const pulse = 0.5 + 0.5 * Math.sin(t * 2.8 + i * 1.1);
+        ctx.strokeStyle = stable ? `rgba(74, 222, 128, ${0.35 + 0.35 * pulse})` : `rgba(248, 113, 113, ${0.42 + 0.38 * pulse})`;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(px, py, 8 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = stable ? '#4ade80' : '#f87171';
+        ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+      pill(ctx, 'SHVAAS · NISAR InSAR fringes & PS nodes', '#7dd3fc');
     } else if (stage === 2) {
       // LUMEN: Coarse glow resolving into urban night-time streetlamp network
       const cx = w * 0.5, cy = h * 0.54;
@@ -219,45 +251,81 @@
       });
       pill(ctx, 'RADAR-HSI · Maritime radar sweep', '#d8c28f');
     } else if (stage === 1) {
-      // VARNA: Spectral reflectance curves with sweeping wavelength probe & shadow veil
-      const gx = w * 0.10, gw = w * 0.80, gy = h * 0.82, gh = h * 0.48;
-      // Moving shadow band
-      const sx = gx + ((t * 42) % (gw * 0.85));
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
-      ctx.fillRect(sx, gy - gh - 12, gw * 0.18, gh + 18);
-
+      // VARNA: Hyperspectral datacube prism & glowing VNIR+SWIR ELMM unmixing curves
+      const gx = w * 0.08, gw = w * 0.84, gy = h * 0.84, gh = h * 0.40;
+      // Stacked spectral band slices (datacube hint across upper region)
+      const bandCols = ['#38bdf8', '#22d3ee', '#34d399', '#a3e635', '#facc15', '#fb923c', '#f87171'];
+      const scanU = (t * 0.24) % 1;
+      const activeBand = Math.floor(scanU * bandCols.length);
+      bandCols.forEach((col, i) => {
+        const bx = gx + i * (gw / (bandCols.length + 0.4)) + 6;
+        const by = h * 0.20 + (i % 2) * 3;
+        const isAct = i === activeBand;
+        ctx.fillStyle = isAct ? `${col}3d` : `${col}18`;
+        ctx.strokeStyle = isAct ? col : `${col}66`;
+        ctx.lineWidth = isAct ? 1.8 : 1;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + 18);
+        ctx.lineTo(bx + 18, by);
+        ctx.lineTo(bx + gw * 0.105, by);
+        ctx.lineTo(bx + gw * 0.105 - 18, by + 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+      // Soft-edged moving shadow veil
+      const sx = gx + scanU * (gw * 0.82);
+      const sg = ctx.createLinearGradient(sx - 20, 0, sx + gw * 0.24 + 20, 0);
+      sg.addColorStop(0, 'rgba(0,0,0,0)');
+      sg.addColorStop(0.28, 'rgba(0,0,0,0.44)');
+      sg.addColorStop(0.72, 'rgba(0,0,0,0.44)');
+      sg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(gx, gy - gh - 14, gw, gh + 20);
+      // Baseline axis ticks
+      ctx.strokeStyle = 'rgba(216, 194, 143, 0.20)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
       // Background clutter spectrum
-      ctx.strokeStyle = 'rgba(216, 194, 143, 0.78)';
+      ctx.strokeStyle = 'rgba(216, 194, 143, 0.65)';
       ctx.setLineDash([5, 3]);
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.7;
       ctx.beginPath();
-      for (let i = 0; i <= 48; i++) {
-        const u = i / 48;
-        const x = gx + u * gw;
-        const y = gy - (0.28 + 0.08 * Math.sin(u * 9 + t * 0.6)) * gh;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      for (let i = 0; i <= 56; i++) {
+        const u = i / 56;
+        const y = gy - (0.24 + 0.08 * Math.sin(u * 10 + t * 0.7)) * gh;
+        if (i === 0) ctx.moveTo(gx + u * gw, y); else ctx.lineTo(gx + u * gw, y);
       }
       ctx.stroke(); ctx.setLineDash([]);
-
-      // Target spectral signature
+      // Unmixed ELMM target spectrum with luminous fill
+      ctx.beginPath();
+      for (let i = 0; i <= 56; i++) {
+        const u = i / 56;
+        const edge = 0.16 + 0.72 / (1 + Math.exp(-(u - 0.44) * 16)) - 0.22 * Math.exp(-Math.pow((u - 0.76) / 0.07, 2));
+        const y = gy - (edge + 0.025 * Math.sin(u * 16)) * gh;
+        if (i === 0) ctx.moveTo(gx + u * gw, y); else ctx.lineTo(gx + u * gw, y);
+      }
       ctx.strokeStyle = '#4ade80';
       ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      for (let i = 0; i <= 48; i++) {
-        const u = i / 48;
-        const step = u < 0.42 ? 0.18 : 0.18 + 0.70 / (1 + Math.exp(-(u - 0.50) * 18));
-        const x = gx + u * gw;
-        const y = gy - (step + 0.03 * Math.sin(u * 14)) * gh;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
       ctx.stroke();
-
-      // Scanning wavelength probe line
-      const px = gx + ((t * 58) % gw);
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(px, gy - gh - 10); ctx.lineTo(px, gy + 4); ctx.stroke();
-      pill(ctx, 'VARNA · Spectral signature under shadow', '#d8c28f');
+      ctx.lineTo(gx + gw, gy); ctx.lineTo(gx, gy); ctx.closePath();
+      const fg = ctx.createLinearGradient(0, gy - gh, 0, gy);
+      fg.addColorStop(0, 'rgba(74, 222, 128, 0.22)');
+      fg.addColorStop(1, 'rgba(74, 222, 128, 0)');
+      ctx.fillStyle = fg; ctx.fill();
+      // Glowing wavelength probe dot riding the spectrum
+      const probeX = gx + scanU * gw;
+      const probeEdge = 0.16 + 0.72 / (1 + Math.exp(-(scanU - 0.44) * 16)) - 0.22 * Math.exp(-Math.pow((scanU - 0.76) / 0.07, 2));
+      const probeY = gy - (probeEdge + 0.025 * Math.sin(scanU * 16)) * gh;
+      const pg = ctx.createLinearGradient(probeX, gy - gh - 22, probeX, gy);
+      pg.addColorStop(0, 'rgba(125,211,252,0)');
+      pg.addColorStop(0.5, 'rgba(125,211,252,0.55)');
+      pg.addColorStop(1, 'rgba(125,211,252,0.08)');
+      ctx.fillStyle = pg;
+      ctx.fillRect(probeX - 3, gy - gh - 22, 6, gh + 22);
+      ctx.fillStyle = '#7dd3fc';
+      ctx.beginPath(); ctx.arc(probeX, probeY, 4.2, 0, Math.PI * 2); ctx.fill();
+      pill(ctx, 'VARNA · VNIR+SWIR cube & ELMM unmixing', '#d8c28f');
     } else if (stage === 2) {
       // NETRA: Mountain ridge line-of-sight rays vs occluded shadow zones
       const gy = h - 10;
@@ -298,41 +366,57 @@
       ctx.beginPath(); ctx.arc(sx, sy, 11 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
       pill(ctx, 'NETRA · Ridge line-of-sight & blind zones', '#d8c28f');
     } else {
-      // DISHA: True trajectory vs diverging spoofed GNSS track
-      const u = (t % CYCLE_SEC) / CYCLE_SEC;
-      // True track (green solid)
-      ctx.strokeStyle = 'rgba(74, 222, 128, 0.85)';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.08, h * 0.66);
-      ctx.bezierCurveTo(w * 0.34, h * 0.62, w * 0.62, h * 0.60, w * 0.92, h * 0.56);
-      ctx.stroke();
-
-      // Diverging spoofed track (amber/red dashed)
-      ctx.strokeStyle = 'rgba(248, 113, 113, 0.88)';
-      ctx.setLineDash([6, 4]);
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.34, h * 0.63);
-      ctx.bezierCurveTo(w * 0.54, h * 0.56, w * 0.72, h * 0.42, w * 0.90, h * 0.30);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Moving vehicle marker on true track & phantom spoofed marker
-      const tx = w * (0.08 + u * 0.84);
-      const ty = h * (0.66 - u * 0.10);
-      ctx.fillStyle = '#4ade80';
-      ctx.beginPath(); ctx.arc(tx, ty, 4.5, 0, Math.PI * 2); ctx.fill();
-      if (u > 0.31) {
-        const s = (u - 0.31) / 0.69;
-        const fx = w * (0.34 + s * 0.56);
-        const fy = h * (0.63 - s * 0.33);
-        ctx.fillStyle = '#f87171';
-        ctx.beginPath(); ctx.arc(fx, fy, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
-        ctx.beginPath(); ctx.arc(fx, fy, 10 + Math.sin(t * 4) * 3, 0, Math.PI * 2); ctx.stroke();
+      // DISHA v3.1: EO Ortho Grid Correction, Satellite RINEX Arc & Stanford HPL Integrity Ring
+      const u = reduced ? 1 : (0.5 - 0.5 * Math.cos(Math.min(1, ((t % CYCLE_SEC) / 3.4)) * Math.PI));
+      const warp = (1 - u) * 14;
+      const ox = w * 0.12, oy = h * 0.30, ow = w * 0.76, oh = h * 0.54;
+      // Reference orthorectified grid (dashed green once aligned)
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.20)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const gxLine = ox + (ow * i) / 4;
+        ctx.beginPath(); ctx.moveTo(gxLine, oy); ctx.lineTo(gxLine, oy + oh); ctx.stroke();
+        const gyLine = oy + (oh * i) / 4;
+        ctx.beginPath(); ctx.moveTo(ox, gyLine); ctx.lineTo(ox + ow, gyLine); ctx.stroke();
       }
-      pill(ctx, 'DISHA · GNSS spoofing drift', '#d8c28f');
+      // Drifted attitude-jitter grid snapping onto true ortho grid
+      ctx.strokeStyle = u > 0.88 ? 'rgba(74, 222, 128, 0.85)' : 'rgba(248, 113, 113, 0.72)';
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.4;
+      for (let i = 0; i <= 4; i++) {
+        const shiftX = warp * Math.sin(i * 1.4 + t * 0.9);
+        const shiftY = warp * 0.7 * Math.cos(i * 1.1);
+        const gxLine = ox + (ow * i) / 4 + shiftX;
+        ctx.beginPath(); ctx.moveTo(gxLine, oy + shiftY); ctx.lineTo(gxLine - shiftX * 0.4, oy + oh + shiftY); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      // Animated overhead GNSS/EO satellite arc
+      const su = (t * 0.28) % 1;
+      const satX = w * (0.14 + 0.72 * su);
+      const satY = h * (0.26 - 0.14 * Math.sin(su * Math.PI));
+      const rxX = w * 0.50, rxY = h * 0.57;
+      // Ionospheric slant signal ray
+      const rg = ctx.createLinearGradient(satX, satY, rxX, rxY);
+      rg.addColorStop(0, 'rgba(216, 194, 143, 0.55)');
+      rg.addColorStop(1, 'rgba(125, 211, 252, 0.18)');
+      ctx.strokeStyle = rg;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(satX, satY); ctx.lineTo(rxX, rxY); ctx.stroke();
+      // Satellite node
+      ctx.fillStyle = '#d8c28f';
+      ctx.fillRect(satX - 7, satY - 2, 14, 4);
+      ctx.beginPath(); ctx.arc(satX, satY, 3.2, 0, Math.PI * 2); ctx.fill();
+      // Stanford HPL protection circle pulsing around reference ground station
+      const hplR = 24 + (1 - u) * 18 + Math.sin(t * 2.6) * 2.5;
+      ctx.strokeStyle = u > 0.85 ? 'rgba(74, 222, 128, 0.82)' : 'rgba(216, 194, 143, 0.82)';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath(); ctx.arc(rxX, rxY, hplR, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = u > 0.85 ? 'rgba(74, 222, 128, 0.12)' : 'rgba(216, 194, 143, 0.10)';
+      ctx.fill();
+      // Ground station marker
+      ctx.fillStyle = u > 0.85 ? '#4ade80' : '#f5c36a';
+      ctx.beginPath(); ctx.arc(rxX, rxY, 4.2, 0, Math.PI * 2); ctx.fill();
+      pill(ctx, 'DISHA v3.1 · Ortho Cal/Val & HPL integrity', '#d8c28f');
     }
   }
 
