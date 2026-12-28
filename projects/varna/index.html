@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VARNA: Hyperspectral Target Detection Under Shadow &amp; Spectral Shift · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="Real targets on 14 public US ABU/HYDICE scenes (RX AUC 0.9633, Pd@1% 0.454; CEM 0.8814→0.9117 at 8× band cut); under noise σ=0.02, DualHead holds 0.940 vs RX 0.857; synthetic targets on Indian AVIRIS-NG terrain test shadow robustness (−0.003).">
+<title>VARNA v3.0: Hyperspectral Unmixing &amp; Target Detection Under Shadow · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Dual-use hyperspectral unmixing & detection on 2 NASA–ISRO AVIRIS-NG Indian lines (VNIR+SWIR 400–2450 nm ELMM: 88.5% shadow MAE↓, 0.0107 RMSE / 2.89° SAM) and 14 real US ABU/HYDICE scenes (RX AUC 0.9633, CEM 0.8814→0.9117 at 8× band cut).">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,7 +302,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       <div><span>Tactical Sectors</span><strong>2 Real Indian Flight Lines (Apr 04 &rarr; Apr 15, 2018)</strong></div>
       <div><span>ELMM &amp; C++17</span><strong>88.5% Shadow MAE &darr; &middot; 2.89&deg; SAM &middot; 2.64&times; C++17</strong></div>
     </div>
-    <p class="hero-origin">Unclassified Public Airborne Data &middot; Synthetic Olive-Matte Proxy &middot; 12 pytest + ruff verified</p>
+    <p class="hero-origin">Public Airborne AVIRIS-NG (VNIR+SWIR) &amp; 14 US Scenes &middot; Synthetic Shadow Proxy &middot; 15 pytest + ruff verified</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -324,9 +324,9 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
       <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
       <div class="stage">
         
-        <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive VARNA tactical hyperspectral ISR visualization"></svg>
+        <svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Interactive VARNA dual-use hyperspectral unmixing and detection visualization"></svg>
         <div id="ro" aria-live="polite">
-          <span id="ro-left">AVIRIS-NG VNIR (477&ndash;888 nm, 83 bands)</span>
+          <span id="ro-left">AVIRIS-NG VNIR+SWIR (400&ndash;2450 nm) &middot; 14 US Scenes</span>
           <span id="ro-right">Sector A &rarr; Sector B &middot; Unclassified</span>
         </div>
       </div>
@@ -391,7 +391,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="kpi-band" id="stats" aria-label="Headline project metrics"></div>
   <div class="sec-nav sec-foot">
     <a class="sec-btn" href="#sent-7">&larr; Downlink explorer &uarr;</a>
-    <a class="sec-btn prim" href="#dual-use">Doctrine &amp; limits &darr;</a>
+    <a class="sec-btn prim" href="#dual-use">Dual-use &amp; limits &darr;</a>
   </div>
 </section>
 
