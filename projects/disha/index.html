@@ -204,14 +204,14 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
       <div class="pipe-strip" id="pipe"></div>
       <div class="stage">
         
-        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="DISHA spoofing-resistant PNT visualization"></svg>
-        <div id="ro"><span id="ro-left">NavIC + Closed-Loop EKF + TERCOM</span><span id="ro-right">Ladakh &amp; Arunachal CartoDEM</span></div>
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="DISHA EO ground-segment Cal/Val and PNT visualization"></svg>
+        <div id="ro"><span id="ro-left">ISRO LISS-3 QA · 2D CartoDEM Ortho · RINEX VTEC</span><span id="ro-right">Ladakh &amp; Arunachal CartoDEM</span></div>
       </div>
       <div class="deck">
         <div class="deck-body" id="deck-body"></div>
         <div class="deck-nav">
           <button id="btn-prev" type="button">&larr; Prev</button>
-          <span class="deck-pos" id="deck-pos">1 / 11</span>
+          <span class="deck-pos" id="deck-pos">1 / 12</span>
           <button id="btn-next" type="button">Next &rarr;</button>
         </div>
       </div>
@@ -250,8 +250,8 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
   <rect x="18" y="40" width="248" height="96" rx="6" fill="#17171f" stroke="#4ade80" stroke-width="1.2"/>
   <text x="32" y="60" fill="#4ade80" font-size="10" font-weight="600">1. CLEAN REAL BASELINE</text>
   <line x1="32" y1="92" x2="250" y2="92" stroke="#4ade80" stroke-width="2"/>
-  <text x="32" y="114" fill="#d4d4d8" font-size="9">RMSE 1.713 m · FPR 0.000</text>
-  <text x="32" y="128" fill="#a1a1aa" font-size="8">579 episodes · real recorded data</text>
+  <text x="32" y="114" fill="#d4d4d8" font-size="9">RMSE 0.803 m · FPR 0.000</text>
+  <text x="32" y="128" fill="#a1a1aa" font-size="8">579 GNSS + 6,256 IMU · real data</text>
   <rect x="286" y="40" width="248" height="96" rx="6" fill="#17171f" stroke="#d08f39" stroke-width="1.2"/>
   <text x="300" y="60" fill="#f7d89c" font-size="10" font-weight="600">2. ABRUPT STEP (20–80 m)</text>
   <polyline points="300,96 390,96 390,74 518,74" fill="none" stroke="#f7d89c" stroke-width="2"/>
@@ -263,7 +263,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
   <text x="568" y="114" fill="#d4d4d8" font-size="9">CV-only EKF blind spot (0.0% TPR)</text>
   <text x="568" y="128" fill="#a1a1aa" font-size="8">Needs 3D attitude-calibrated IMU</text>
 </svg>
-<figcaption><strong>What is shown:</strong> Visual separation of the clean real <code>comma2k19</code> baseline from injected step and slow-ramp faults. <strong>Notice:</strong> Abrupt steps are caught immediately (100% TPR), while slow ramps remain a blind spot without 3D attitude calibration (naive 104-Hz <code>acc_x</code> drifted clean RMSE 1.72→3.00 m). <strong>Provenance:</strong> Real recorded data (1) and real + injected faults (2–3); 3D spoofing flights are simulated separately.</figcaption>
+<figcaption><strong>What is shown:</strong> Visual separation of the clean real <code>comma2k19</code> baseline (<code>0.803 m</code> EKF RMSE, <code>0.000</code> FPR) from injected step and slow-ramp faults. <strong>Notice:</strong> Abrupt steps are caught immediately (100% TPR), while slow ramps remain a CV-only blind spot without 3D attitude-calibrated IMU propagation. <strong>Provenance:</strong> Real recorded data (1) and real + injected faults (2–3); 3D spoofing flights are simulated separately.</figcaption>
 </figure>
 </section>
 
@@ -333,14 +333,26 @@ const ATTACKS = [
 
 const PROJECT = {
   chapters: [
-    { m: 'gpsjam', stage: 'Threat', stagetech: 'Real gpsjam.org', h: 'Real GNSS interference across India',
-      plain: 'GNSS jamming is no longer hypothetical. Real ADS-B aircraft interference maps over India show up to 103 high-interference hexes and 1,460 degraded flights in a single day — turning blind navigation into a real operational need.',
-      tech: 'Ingests real gpsjam.org H3-res-4 daily datasets across India: 2025-01-15 baseline (64 high hexes, 838/98,166 bad aircraft) rising to 2025-05-10 peak (83 high hexes, 1,445/106,998) and 2025-11-01 (103 high hexes, 1,460/129,407).',
-      points: [['2025-01-15 baseline', '64 high hexes · 838 degraded'], ['2025-05-10 peak', '83 high hexes · 1,445 degraded'], ['2025-11-01 peak', '103 high hexes · 1,460 degraded']],
-      jargon: ['H3-res-4 low-NACp', 'Hexagonal map tiles flagging >10% of aircraft reporting degraded GPS navigation accuracy.'],
-      team: 'Grounded in real open-source Indian airspace telemetry.' },
+    { m: 'radqa', stage: 'LISS-3 QA', stagetech: 'Focal-Plane Cal/Val', h: 'Catching 0.6% focal-plane drift at 0.000 FPR',
+      plain: 'When a satellite flies from bright Ladakh snow onto dark Arunachal forest, raw pixel brightness jumps 500% — drowning tiny 0.6% detector drifts. Monitoring Tap-A vs. Tap-B ratios cancels landcover cleanly so DISHA catches sub-percent radiometric faults with zero clean false alarms.',
+      tech: 'Real Resourcesat-2 LISS-3 4-band (B2–B5) Tap-A/Tap-B scanline ratios: thresholds calibrated strictly on Ladakh (600 scanlines) and frozen zero-leakage onto Arunachal (600 scanlines) achieve 0.0000 clean FPR, 0.902 (step) / 0.820 (ramp) / 0.896 (NEDT) / 0.994 (stuck) AUC, and 80.3–100% exact band attribution.',
+      points: [['Held-out clean FPR', '0.0000 on Arunachal LISS-3 (zero leakage)'], ['DISHA NIS+CUSUM AUC', '0.902 step · 0.820 ramp · 0.896 NEDT · 0.994 stuck'], ['Exact band attribution', '95.9% step · 94.9% ramp · 80.3% NEDT · 100% stuck']],
+      jargon: ['Tap-A / Tap-B ratio', 'Differential readout across paired focal-plane channels that cancels scene albedo while isolating electronic gain drift.'],
+      team: 'Directly models operational ISRO/commercial EO L0→L1C pushbroom radiometric QA.' },
+    { m: 'ortho', stage: '2D Ortho', stagetech: 'CartoDEM + Jitter', h: 'Mapping 2D pixel shifts across 640,000 mountain pixels',
+      plain: 'Even a tiny 1.5-arcsecond spacecraft wobble at 505 km orbit shifts ground pixels by 3.94 meters, and steep Himalayan slopes amplify vertical DEM errors into sideways parallax. DISHA maps exact pixel shifts across 640,000 real CartoDEM pixels to certify 5 m GSD 1-pixel SLAs.',
+      tech: 'Propagates IISC00IND ephemeris (2.48 m P95), LEO 505 km 1.5″ attitude jitter (3.94 m @ 15° off-nadir), and CartoDEM 30 m per-pixel slope parallax: Ladakh (26.2° mean slope) hits 96.3% 1-px / 100% 3-px @ 5 m GSD; Arunachal (28.5°) hits 97.6% 1-px / 100% 3-px; 0 / 1,080 Stanford HMI.',
+      points: [['Ladakh CartoDEM (640k px)', 'P95 0.99 px · 96.3% 1-px · 100% 3-px @ 5 m'], ['Arunachal CartoDEM (640k px)', 'P95 0.99 px · 97.6% 1-px · 100% 3-px @ 5 m'], ['Stanford Geolocation QA', '0 / 1,080 HMI · 95.0–96.1% avail (vs 56 m raw RPC)']],
+      jargon: ['Orthorectification parallax', 'Sideways ground shift induced when off-nadir satellite rays intersect steep terrain elevation errors.'],
+      team: 'Quantifies L1B→L1C geometric SLA compliance pixel by pixel over real Indian terrain.' },
+    { m: 'vtec', stage: 'VTEC & QA', stagetech: 'RINEX + 53 µs Engine', h: 'Extracting Indian ionospheric VTEC & streaming at 17.6 kHz',
+      plain: 'Solar radiation over India charges the upper ionosphere every afternoon, delaying GPS/L1 signals by over 15 meters. DISHA extracts diurnal VTEC directly from real Bengaluru and Kanpur RINEX logs and runs its online drift-QA engine in 53 microseconds per tick.',
+      tech: 'Observation-domain dual-frequency (C1C/C2W) RINEX 3.x extraction (DOY 128, 2025): IISC Bengaluru peaks at 95.2 TECU (15.46 m L1 delay @ 15:30 IST, ZTD 2.260 m) and IITK Kanpur at 93.0 TECU (15.10 m @ 13:50 IST, ZTD 2.461 m). Zero-allocation O(D) StreamingTelemetryQA sustains 53.0 µs p50 (17.64 kHz).',
+      points: [['IISC00IND Bengaluru', '1.7–95.2 TECU · 15.46 m L1 peak · 2.260 m ZTD'], ['IITK00IND Kanpur', '1.8–93.0 TECU · 15.10 m L1 peak · 2.461 m ZTD'], ['StreamingTelemetryQA', '53.0 µs p50 · 75.8 µs p95 · 17.64 kHz pure Python']],
+      jargon: ['Geometry-free VTEC', 'Dual-frequency pseudorange difference (C2W − C1C) isolating dispersive ionospheric electron content from orbit geometry.'],
+      team: 'Pairs observation-domain atmospheric physics with production-speed streaming telemetry QA.' },
     { m: 'rinex', stage: 'RINEX', stagetech: 'IISC & IITK Live', h: 'Parsing real Indian multi-GNSS streams',
-      plain: 'DISHA checks actual satellite receiver streams from Bengaluru (IISC) and Kanpur (IITK) — tracking up to 58 satellites at once with zero false alarms on clean real-world skies.',
+      plain: 'Beneath the EO Cal/Val layer, DISHA parses raw satellite receiver streams from Bengaluru (IISC) and Kanpur (IITK) — tracking up to 58 satellites at once with zero false alarms on clean real-world skies.',
       tech: 'Parses IGS MGEX RINEX 3.x (DOY 128, 2025): IISC (2,880 epochs, ZTD 2.260 m, median 58.0 sats: 9.19 GPS + 6.13 NavIC) and IITK (2,880 epochs, ZTD 2.461 m, 54.0 sats). Clean FPR = 0.0000; injected −45% jam TPR = 1.0000.',
       points: [['IISC Bengaluru', '58.0 sats · ZTD 2.260 m · 0.00 FPR'], ['IITK Kanpur', '54.0 sats · ZTD 2.461 m · 0.00 FPR'], ['Broadcast BRDM', '31 GPS + 4 NavIC (IRNSS)']],
       jargon: ['RINEX 3.x / ZTD', 'Standard raw satellite observation format measuring signal quality and zenith tropospheric delay.'],
@@ -351,64 +363,58 @@ const PROJECT = {
       points: [['Ladakh canyon (18.2°)', 'NavIC 76.0% vs GPS 73.9%'], ['Arunachal canyon (18.3°)', 'NavIC 77.2% vs GPS 74.0%'], ['Median PDOP drop', '−17.6% in both steep valleys']],
       jargon: ['PDOP (Dilution of Precision)', 'Lower PDOP means wider satellite geometry overhead and tighter 3D positioning accuracy.'],
       team: 'Quantifies sovereign NavIC resilience directly on real CartoDEM ridges.' },
-    { m: 'spoof', stage: 'Gate', stagetech: 'Closed-Loop EKF', h: 'Catching step, ramp & jam attacks instantly',
-      plain: 'A clever spoofer slowly pulls your GPS track off course like a drifting boat. DISHA’s closed-loop EKF watches prediction residuals and cuts false alarms after a real attack from 46.7% down to 0.0% (jam) and 8.0% (step/ramp).',
-      tech: 'Closed-loop EKF ↔ TERCOM anchors state and covariance during spoof-hold so returning clean GNSS releases immediately — full-timeline FPR drops 0.467 → 0.000 (jam) / 0.080 (step & ramp).',
-      points: [['STEP attack', 'TPR 1.000 · AUC 0.9990 · 0 s latency'], ['RAMP attack', 'TPR 0.952 · AUC 0.9703 · 9 s latency'], ['JAM attack', 'TPR 1.000 · AUC 1.0000 · 0.000 FPR']],
+    { m: 'spoof', stage: 'EKF Gate', stagetech: 'Closed-Loop + Replay', h: 'Catching step, ramp & jam drift in real time',
+      plain: 'A clever drift or spoof pulls tracks slowly off course like a drifting boat. DISHA’s closed-loop EKF watches prediction residuals on real comma2k19 telemetry (0.803 m clean RMSE, 0.000 FPR) and cuts post-attack false alarms from 46.7% down to 0.0% (jam) and 8.0% (step/ramp).',
+      tech: 'Closed-loop EKF ↔ TERCOM anchors state and covariance during spoof-hold so returning clean GNSS releases immediately; verified on real 10 Hz u-blox + 104 Hz IMU comma2k19 replay (0.803 m clean EKF RMSE, 0.000 FPR).',
+      points: [['comma2k19 real replay', '0.803 m clean RMSE · 0.000 FPR (579 epochs)'], ['STEP / JAM closed-loop', 'TPR 1.000 · AUC 0.999–1.000 · 0 s latency'], ['RAMP rescue (CUSUM)', 'Arunachal AUC 0.385 → 0.969 · 3.0× RMSE cut']],
       jargon: ['Spoof-hold anchoring', 'Prevents the EKF covariance from exploding while GNSS is rejected so clean lock resumes instantly.'],
-      team: 'Cleanly rejects fake coordinates while trusting returning genuine signals.' },
-    { m: 'tercom', stage: 'TERCOM', stagetech: 'CartoDEM Match', h: 'Matching radar altitude against real mountains',
-      plain: 'When GNSS goes dark, a particle filter drops hundreds of candidate dots onto the real CartoDEM 30 m map and compares each dot’s height profile to the aircraft’s altimeter — locking onto the true valley path.',
-      tech: 'Terrain Contour Matching (TERCOM) particle filter evaluates elevation residuals against real ISRO CartoDEM 30 m tiles (geoid corrected: N = −32 m Ladakh, −44 m Arunachal) to bound inertial drift without any radio signals.',
-      points: [['Pure INS drift', '168.9 m RMSE (164.0 ± 21.8 MC)'], ['DISHA EKF+TERCOM', '18.2–18.4 m (13.5 ± 3.2 m MC)'], ['Calibrated P90', '90.0% step/jam · 88.3% ramp']],
-      jargon: ['TERCOM', 'Classic GNSS-independent navigation that matches measured ground elevation shapes to a stored DEM.'],
-      team: 'Zero radio dependency during extended spoofing or jamming windows.' },
-    { m: 'mc', stage: 'Robust', stagetech: '20-Seed Monte Carlo', h: '12.1× lower drift across 20 random flights',
+      team: 'The exact Kalman + NIS + CUSUM core powering both EO Cal/Val and PNT integrity.' },
+    { m: 'tercom', stage: 'TERCOM', stagetech: 'CartoDEM + Geoid', h: 'Matching radar altitude against real mountains',
+      plain: 'When GNSS goes dark, a particle filter drops candidate dots onto the geoid-corrected (−32 to −44 m) CartoDEM 30 m map and compares each dot’s height profile to the altimeter — holding 13.5 m RMSE without any radio signals.',
+      tech: 'Terrain Contour Matching (TERCOM) particle filter applies EGM96 orthometric correction (H = h_WGS84 − N_geoid: −32 m Ladakh, −44 m Arunachal) and evaluates elevation residuals against real ISRO CartoDEM 30 m tiles.',
+      points: [['Pure INS drift', '168.9 m RMSE (164.0 ± 21.8 MC)'], ['DISHA EKF+TERCOM', '18.2–18.4 m (13.5 ± 3.2 m MC)'], ['EGM96 geoid fix', '−32 m Ladakh · −44 m Arunachal · P90 calibrated']],
+      jargon: ['TERCOM + Geoid Fix', 'GNSS-independent elevation matching corrected from WGS-84 ellipsoid height to true orthometric mean sea level.'],
+      team: 'Zero radio dependency during extended spoofing, jamming, or RFI outages.' },
+    { m: 'mc', stage: '20-Seed MC', stagetech: 'Monte Carlo Proof', h: '12.1× lower drift across 20 random flights',
       plain: 'Anyone can get lucky on one simulated flight. Across 20 independent Monte Carlo seeds, pure inertial navigation drifts 164 meters off course — while DISHA holds 13.5 meters with calibrated 90% uncertainty bands.',
       tech: '20-seed Monte Carlo evaluation confirms consistent 12.1× RMSE reduction (164.0 ± 21.8 m INS → 13.5 ± 3.2 m step/jam, 14.1 ± 2.7 m ramp) with σ_h = 8.0 m yielding exact nominal P90 calibration.',
       points: [['Pure INS (20 seeds)', '164.0 ± 21.8 m RMSE'], ['DISHA Step/Jam', '13.5 ± 3.2 m (12.1× lower)'], ['DISHA Ramp', '14.1 ± 2.7 m (11.6× lower)']],
       jargon: ['P90 uncertainty band', 'An honest error circle that contains the true vehicle position ~90% of the time.'],
       team: 'Honest statistical proof rather than cherry-picked single trajectories.' },
-    { m: 'cpp', stage: 'Edge', stagetech: 'C++17 pybind11', h: '7.8 kHz TERCOM particle updates in C++17',
+    { m: 'cpp', stage: 'C++17', stagetech: '7.8 kHz pybind11', h: '7.8 kHz TERCOM particle updates in C++17',
       plain: 'Rewriting the particle filter in C++17 with fast xorshift64* random numbers and O(N) quantiles speeds up N=500 by 5.55× and runs 2,000 particles at 7.8 kHz — with machine-precision parity to NumPy.',
       tech: 'C++17 pybind11 kernel (xorshift64* + Box-Muller + O(N) quantile): N=500 drops 65.79 → 11.86 ms (5.55×); N=2,000 drops 133.08 → 46.17 ms (2.88×, 7.8 kHz); N=5,000 drops 267.21 → 116.05 ms (2.30×), parity 1.554e-14.',
       points: [['N = 500 particles', '65.79 → 11.86 ms (5.55×)'], ['N = 2,000 particles', '133.08 → 46.17 ms (7.8 kHz)'], ['Numerical parity', '1.554e-14 vs Python ref']],
-      jargon: ['O(N) quantile (nth_element)', 'Computes median & P90 bounds in linear time without sorting all particles every step.'],
-      team: 'Real-time embedded readiness for UAV and tactical navigation computers.' },
-    { m: 'attacks', stage: 'Explore', stagetech: 'Attack Inspector', h: 'Compare STEP, RAMP & JAM recovery profiles', snap: true,
+      jargon: ['O(N) quantile (histogram/nth_element)', 'Computes median & P90 bounds in linear time without sorting all particles every step.'],
+      team: 'Real-time embedded readiness for ground-segment and flight navigation computers.' },
+    { m: 'attacks', stage: 'Attacks', stagetech: 'STEP/RAMP/JAM', h: 'Compare STEP, RAMP & JAM recovery profiles', snap: true,
       plain: 'Switch between sudden jumps (STEP), sneaky gradual drift (RAMP), and total signal blackout (JAM). DISHA catches step and jam instantaneously (0 s) and catches stealth ramps within 9 seconds.',
       tech: 'Interactive summary of closed-loop Ladakh CartoDEM spoofing benchmarks across STEP, RAMP, and JAM profiles with ROC AUC, detection latency, and 20-seed MC RMSE.',
       points: [['STEP (0 s)', 'AUC 0.9990 · FPR 0.080 · 13.5 m'], ['RAMP (9 s)', 'AUC 0.9703 · FPR 0.080 · 14.1 m'], ['JAM (0 s)', 'AUC 1.0000 · FPR 0.000 · 13.5 m']],
-      jargon: ['Stealth ramp attack', 'Hardest spoof to catch because position errors grow slowly beneath naive jump thresholds.'],
-      team: 'Click an attack chip below to inspect its exact closed-loop trajectory stats.' },
+      jargon: ['Stealth ramp attack', 'Hardest drift mode to catch because errors grow slowly beneath naive jump thresholds.'],
+      team: 'Click a fault chip below to inspect its exact closed-loop recovery metrics.' },
     { m: 'particles', stage: 'Lab', stagetech: 'Scaling Slider', h: 'Interactive TERCOM particle-scaling curve', x: true,
-      plain: 'Slide particle count from 500 to 5,000 to compare NumPy vs C++17 execution time across 360 filter steps — showing why compiled kernels matter onboard aircraft.',
+      plain: 'Slide particle count from 500 to 5,000 to compare NumPy vs C++17 execution time across 360 filter steps — showing why compiled kernels matter onboard spacecraft and UAVs.',
       tech: 'Measured scaling curve (360 steps) interpolating verified C++17 vs NumPy benchmarks at N = 500, 1,000, 2,000, and 5,000 particles.',
       points: [['N = 500', '11.86 ms C++17 vs 65.79 ms NumPy (5.55×)'], ['N = 1,000', '23.12 ms C++17 vs 88.83 ms NumPy (3.84×)'], ['N = 2,000', '46.17 ms C++17 vs 133.08 ms NumPy (2.88×)'], ['N = 5,000', '116.05 ms C++17 vs 267.21 ms NumPy (2.30×)']],
       jargon: ['Particle density tradeoff', 'More particles handle rougher multi-modal valleys at the cost of linear CPU work.'],
       team: 'Directly grounded in the DISHA C++17 pybind11 benchmark.' },
-    { m: 'geoid', stage: 'Geoid Fix', stagetech: 'EGM96 Offset', h: 'Correcting ellipsoidal vs mountain height',
-      plain: 'GPS reports height above an abstract ellipsoid, while radar terrain maps use true mean sea level. Without the −32 to −44 m geoid fix, altimeter matching locks onto the wrong contour.',
-      tech: 'Orthometric correction H = h_WGS84 − N_geoid aligns barometric/radar AGL readings with CartoDEM 30 m across Ladakh (−32 m) and Arunachal (−44 m).',
-      points: [['Without fix', 'Systematic −32 to −44 m elevation bias skews particle weights.'], ['With geoid fix', 'Clean ridge lock with 13.5 m 20-seed MC RMSE.']],
-      jargon: ['Geoid undulation', 'Difference between the smooth GPS ellipsoid and Earth’s true gravitational sea-level surface.'],
-      team: 'Prevents silent vertical bias in real-world Himalayan TERCOM.' },
-    { m: 'results', stage: 'Benchmarks', stagetech: 'Plots & Curves', h: 'Final benchmark bars & Monte Carlo summary',
-      plain: 'With every navigation and spoofing mechanism shown visually, this closing chapter compares the verified 20-seed RMSE and NumPy vs C++17 latency side by side.',
-      tech: '20-seed Ladakh CartoDEM MC RMSE (Pure INS 164.0 ± 21.8 m vs DISHA Ramp 14.1 ± 2.7 m vs Step/Jam 13.5 ± 3.2 m) and 360-step TERCOM latency (N=500: 11.86 vs 65.79 ms; N=5,000: 116.05 vs 267.21 ms).',
-      points: [['Drift reduction', '12.1× lower RMSE across 20 random flights (HAL = 50 m, 0/1,080 HMI).'], ['C++17 parity', '1.554e-14 max abs diff vs NumPy at 7.8 kHz update rate.']],
-      jargon: ['Benchmark chapter', 'Quantitative plots live strictly at the end after every mechanism chapter has run.'],
-      team: 'Separates algorithm mechanics from final validation bars.' }
+    { m: 'results', stage: 'Benchmarks', stagetech: 'v3.1 Summary', h: 'Final EO Cal/Val & C++17 benchmark summary',
+      plain: 'With every EO Cal/Val, atmospheric, and estimation mechanism shown visually, this closing chapter compares the verified 20-seed RMSE and synced C++17 latency side by side.',
+      tech: '20-seed Ladakh CartoDEM MC RMSE (Pure INS 164.0 ± 21.8 m vs DISHA Ramp 14.1 ± 2.7 m vs Step/Jam 13.5 ± 3.2 m) and 360-step TERCOM latency (N=500: 11.86 vs 65.79 ms; N=5,000: 116.05 vs 267.21 ms) alongside LISS-3 0.000 FPR and 0/1,080 Stanford HMI.',
+      points: [['EO Cal/Val & Ortho', 'LISS-3 0.000 FPR · 96.3–97.6% 1-px @ 5 m · 0/1,080 HMI'], ['C++17 & Streaming', '53.0 µs (17.64 kHz) streaming · 7.8 kHz C++17 (1.55e-14 parity)']],
+      jargon: ['Unified QA architecture', 'One mathematically verified Kalman + NIS + CUSUM backbone spans radiometric, geometric, atmospheric, and PNT QA.'],
+      team: 'Connects every live animation directly to the verified JSON evidence below.' }
   ],
   charts: [
-    { k: 'bar', t: '20-Seed Monte Carlo RMSE (m, lower is better)', rows: [['Pure INS Drift', 164.0, '#f87171', '164.0 ± 21.8 m'], ['DISHA (RAMP)', 14.1, '#fbbf24', '14.1 ± 2.7 m'], ['DISHA (STEP/JAM)', 13.5, '#4ade80', '13.5 ± 3.2 m (12.1× ↓)']], n: 'Real ISRO CartoDEM 30 m terrain; calibrated P90 σ_h = 8.0 m.' },
-    { k: 'bar', t: 'Closed-Loop Spoof Detection ROC AUC (Simulated Attacks)', rows: [['RAMP (9 s lat.)', 0.9703, '#fbbf24', '0.9703'], ['STEP (0 s lat.)', 0.9990, '#d4953a', '0.9990'], ['JAM (−45% drop)', 1.0000, '#4ade80', '1.0000']], n: 'Full-timeline FPR drops 0.467 → 0.000 (jam) / 0.080 (step & ramp). Simulated strong attacks only; gradual/weak attack curves pending.' },
+    { k: 'bar', t: 'ISRO LISS-3 Radiometric Fault AUC (Arunachal Held-Out)', rows: [['Gain Step (+0.6%)', 0.902, '#4ade80', '0.902 (95.9% attr)'], ['Thermal Ramp (+0.8%)', 0.820, '#d4953a', '0.820 (94.9% attr)'], ['NEDT Noise (0.4%)', 0.896, '#7dd3fc', '0.896 (80.3% attr)'], ['Stuck Band', 0.994, '#4ade80', '0.994 (100% attr)']], n: '0.0000 held-out clean FPR vs 0.435–0.543 Rolling Z-Score baseline.' },
+    { k: 'bar', t: '2D CartoDEM 30 m Orthorectification SLA (5 m GSD)', rows: [['Ladakh 1-px SLA', 96.3, '#d4953a', '96.3% (P95 0.99 px)'], ['Arunachal 1-px SLA', 97.6, '#4ade80', '97.6% (P95 0.99 px)'], ['Both 3-px SLA', 100.0, '#7dd3fc', '100.0% (640k px/AOI)']], n: '2.48 m IISC ephemeris + 1.5″ LEO attitude jitter (3.94 m) @ 15° off-nadir.' },
     { k: 'bar', t: 'C++17 TERCOM Latency (360 steps, ms)', rows: [['NumPy N=5,000', 267.21, '#f87171', '267.21 ms'], ['C++17 N=5,000', 116.05, '#d4953a', '116.05 ms (2.30×)'], ['NumPy N=500', 65.79, '#fbbf24', '65.79 ms'], ['C++17 N=500', 11.86, '#4ade80', '11.86 ms (5.55×)']], n: 'N=2,000 runs at 7.8 kHz (46.17 ms); parity 1.554e-14.' },
     { k: 'bar', t: 'Steep Canyon Satellite Retention (%)', rows: [['Ladakh GPS', 73.9, '#94a3b8', '73.9%'], ['Ladakh NavIC', 76.0, '#d4953a', '76.0% (+2.1%)'], ['Arunachal GPS', 74.0, '#94a3b8', '74.0%'], ['Arunachal NavIC', 77.2, '#4ade80', '77.2% (+3.2%)']], n: 'Median PDOP drops −17.6% in both 18.2°–18.3° canyons.' },
-    { k: 'big', t: 'Stanford Integrity (HAL = 50 m)', val: '0 / 1,080 HMI', sub: '91.1% availability · CEP50 7.46–8.22 m · R95 36.89 m · 0 Misleading Info.', n: 'STEP, RAMP & JAM over real Ladakh CartoDEM 30 m (HPL = 1.48 × P90_r).' },
-    { k: 'big', t: 'Real Indian Airspace Peak', val: '103 Hexes', sub: '2025-11-01 gpsjam.org peak: 1,460 / 129,407 degraded aircraft.', n: 'Up from 64 high-interference hexes on 2025-01-15 baseline.' },
-    { k: 'big', t: 'Real RINEX Receiver Integrity', val: '0.0000 FPR', sub: 'IISC (58.0 sats) & IITK (54.0 sats) clean; 1.0000 AUC on injected −45% jam.', n: '2,880 real epochs each from IGS MGEX DOY 128, 2025; jam is a synthetic −45% drop.' },
-    { k: 'bar', t: 'Real Vehicle Replay (comma2k19 10 Hz u-blox + 104 Hz IMU)', rows: [['ENU 1 Hz Step 40 m', 0.9622, '#4ade80', 'AUC .962 (TPR .73)'], ['ENU 1 Hz Step 80 m', 0.9867, '#4ade80', 'AUC .987 (TPR .87)'], ['Raw EKF Step 80 m', 0.4720, '#fbbf24', 'TPR .472 (TTA 0 s)'], ['Raw EKF Ramp 0.5–3 m/s', 0.0000, '#f87171', 'TPR .000 (36.4 m drift)']], n: 'Clean replay: 579 GNSS epochs, 6,256 IMU samples, RMSE 1.713 m, FPR 0.000 (MIT license).' }
+    { k: 'big', t: 'Stanford Geolocation Integrity (HAL = 50 m)', val: '0 / 1,080 HMI', sub: '95.0–96.1% availability · CEP50 6.31–6.48 m @ 15° off-nadir.', n: 'Step offset, gradual drift & RFI outage over real Ladakh CartoDEM 30 m.' },
+    { k: 'big', t: 'Observation-Domain RINEX VTEC', val: '95.2 TECU', sub: 'IISC 15.46 m L1 peak (15:30 IST, ZTD 2.26 m) · IITK 93.0 TECU (15.10 m).', n: 'Extracted directly from real dual-freq C1C/C2W Indian IGS RINEX (DOY 128, 2025).' },
+    { k: 'big', t: 'Streaming Telemetry QA Engine', val: '53.0 µs p50', sub: '17.64 kHz pure Python O(D) · 75.8 µs p95 · 85.9–100% attribution.', n: 'Zero-allocation online Kalman + NIS + Leaky CUSUM + flatline monitor.' },
+    { k: 'bar', t: '20-Seed MC RMSE & Real comma2k19 Generalization', rows: [['Pure INS (20 seeds)', 164.0, '#f87171', '164.0 ± 21.8 m'], ['DISHA RAMP (20 seeds)', 14.1, '#fbbf24', '14.1 ± 2.7 m'], ['DISHA STEP/JAM', 13.5, '#4ade80', '13.5 ± 3.2 m (12.1× ↓)'], ['comma2k19 Clean EKF', 0.803, '#7dd3fc', '0.803 m (0.000 FPR)']], n: 'Real CartoDEM 30 m + real 10 Hz u-blox / 104 Hz IMU comma2k19 (579 epochs).' }
   ],
   stats: [
     [0.000, 3, '', 'LISS-3 Clean FPR', '0.82–0.994 AUC · 80–100% attr.', '#ev-canonical-section'],
@@ -454,22 +460,80 @@ function drawStage() {
   const m = PROJECT.chapters[cur].m;
   for (let y = 135; y <= 515; y += 60) svg.appendChild(mk('line', { x1: 28, y1: y, x2: 572, y2: y, stroke: 'rgba(255,255,255,0.045)' }));
 
-  if (m === 'gpsjam') {
-    drawHud('1 · REAL GPSJAM INDIA', 'Baseline: 64 high hexes', 'May 10: 83 high hexes', 'Nov 1: 103 high hexes', '#f87171');
-    svg.appendChild(mk('rect', { x: 46, y: 150, width: 508, height: 288, rx: 8, fill: '#0c1520', stroke: 'rgba(248,113,113,0.28)' }));
-    const hexes = [[185, 220], [220, 245], [160, 265], [270, 200], [340, 240], [410, 260], [250, 315], [320, 355]];
-    const rings = hexes.map(([x, y], i) => {
-      const r = mk('circle', { cx: x, cy: y, r: 10, fill: 'none', stroke: i < 4 ? '#f87171' : '#fbbf24', 'stroke-width': 2 });
-      svg.appendChild(r);
-      svg.appendChild(mk('circle', { cx: x, cy: y, r: 6, fill: i < 4 ? '#f87171' : '#fbbf24' }));
-      return r;
+  if (m === 'radqa') {
+    drawHud('1 · ISRO LISS-3 RADIOMETRIC QA', 'Held-out FPR: 0.0000', 'B4 NIR Step: 0.902 AUC', 'Attribution: 80.3–100%', '#4ade80');
+    svg.appendChild(mk('rect', { x: 46, y: 150, width: 508, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(74,222,128,0.28)' }));
+    const bands = [
+      { name: 'B2 Green', y: 205, c: '#4ade80', fault: false },
+      { name: 'B3 Red', y: 265, c: '#7dd3fc', fault: false },
+      { name: 'B4 NIR (+0.6%)', y: 325, c: '#f87171', fault: true },
+      { name: 'B5 SWIR', y: 385, c: '#d4953a', fault: false }
+    ];
+    svg.appendChild(mk('rect', { x: 260, y: 162, width: 155, height: 256, fill: 'rgba(248,113,113,0.10)', stroke: 'rgba(248,113,113,0.45)', 'stroke-dasharray': '5 3' }));
+    svg.appendChild(mk('text', { x: 338, y: 180, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12.2, 'font-weight': 600 })).textContent = 'FAULT WINDOW (B4 NIR)';
+    const lines = bands.map(b => {
+      svg.appendChild(mk('text', { x: 58, y: b.y - 10, fill: b.c, 'font-family': 'var(--mono)', 'font-size': 12.2, 'font-weight': 600 })).textContent = b.name;
+      const pl = mk('polyline', { fill: 'none', stroke: b.c, 'stroke-width': b.fault ? 2.8 : 2.0 });
+      svg.appendChild(pl);
+      return { pl, b };
     });
-    svg.appendChild(mk('text', { x: 300, y: 472, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.5 })).textContent = '1,460 / 129,407 aircraft reporting low-NACp on 2025-11-01';
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.0 })).textContent = 'Tap-A/Tap-B ratio cancels 500% terrain swings → isolates 0.6% gain jump';
     startAnim(t => {
-      rings.forEach((r, i) => {
-        const p = (t * 0.8 + i * 0.14) % 1;
-        r.setAttribute('r', (8 + p * 28).toFixed(1)); r.setAttribute('opacity', (1 - p).toFixed(2));
+      lines.forEach(({ pl, b }) => {
+        const pts = [];
+        for (let i = 0; i <= 32; i++) {
+          const x = 58 + i * 15;
+          const inF = b.fault && x >= 260 && x <= 415;
+          const y = b.y + Math.sin(i * 0.8 + t * 2.2) * 3.5 - (inF ? 22 : 0);
+          pts.push(`${x},${y.toFixed(1)}`);
+        }
+        pl.setAttribute('points', pts.join(' '));
       });
+    });
+
+  } else if (m === 'ortho') {
+    drawHud('2 · 2D CARTODEM ORTHO SLA', '1.5″ Jitter → 3.94 m', 'Ladakh: 96.3% 1-px @ 5 m', 'Arunachal: 97.6% 1-px', '#7dd3fc');
+    svg.appendChild(mk('rect', { x: 46, y: 150, width: 508, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
+    svg.appendChild(mk('polygon', { points: '56,418 56,350 155,310 245,342 330,248 430,322 544,296 544,418', fill: 'rgba(125,211,252,0.12)', stroke: '#7dd3fc', 'stroke-width': 2 }));
+    const sat = mk('rect', { x: 240, y: 168, width: 32, height: 14, rx: 3, fill: '#d4953a' });
+    const ray = mk('line', { x1: 256, y1: 182, x2: 330, y2: 248, stroke: '#f5c36a', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' });
+    const dot = mk('circle', { cx: 330, cy: 248, r: 7, fill: '#4ade80' });
+    const readout = mk('text', { x: 300, y: 405, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.4, 'font-weight': 600 });
+    svg.append(ray, sat, dot, readout);
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.0 })).textContent = '640,000 real CartoDEM 30 m pixels/AOI · P95 0.99 px (vs 11.2 px raw RPC)';
+    startAnim(t => {
+      const jit = Math.sin(t * 2.6) * 8;
+      ray.setAttribute('x2', (330 + jit).toFixed(1));
+      dot.setAttribute('cx', (330 + jit).toFixed(1));
+      const px = (0.95 + Math.abs(Math.sin(t * 2.6)) * 0.045).toFixed(2);
+      readout.textContent = `LEO 505 km @ 15° off-nadir · Ground shift: ${px} px (< 1.0 px SLA ✓)`;
+    });
+
+  } else if (m === 'vtec') {
+    drawHud('3 · RINEX VTEC & 53 µs QA', 'IISC Peak: 95.2 TECU', 'L1 Iono Delay: 15.46 m', 'Streaming: 53.0 µs (17.6 kHz)', '#d4953a');
+    svg.appendChild(mk('rect', { x: 46, y: 150, width: 508, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(212,149,58,0.28)' }));
+    const curve = mk('polyline', { fill: 'none', stroke: '#d4953a', 'stroke-width': 3.0 });
+    const peakDot = mk('circle', { r: 7.5, fill: '#f5c36a' });
+    const peakLbl = mk('text', { fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12.6, 'font-weight': 600 });
+    svg.append(curve, peakDot, peakLbl);
+    const pts = [];
+    for (let i = 0; i <= 24; i++) {
+      const x = 66 + (i / 24) * 468;
+      const vtec = 2 + 93.2 * Math.exp(-Math.pow((i - 15.5) / 4.2, 2));
+      const y = 408 - (vtec / 100) * 210;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    curve.setAttribute('points', pts.join(' '));
+    svg.appendChild(mk('text', { x: 300, y: 462, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 13.0 })).textContent = 'Dual-freq C1C/C2W RINEX (IISC & IITK) + 17.64 kHz O(D) StreamingTelemetryQA';
+    startAnim(t => {
+      const hr = (t * 3.5) % 24;
+      const x = 66 + (hr / 24) * 468;
+      const vtec = 2 + 93.2 * Math.exp(-Math.pow((hr - 15.5) / 4.2, 2));
+      const y = 408 - (vtec / 100) * 210;
+      peakDot.setAttribute('cx', x.toFixed(1)); peakDot.setAttribute('cy', y.toFixed(1));
+      peakLbl.setAttribute('x', Math.min(430, Math.max(76, x - 48)).toFixed(1));
+      peakLbl.setAttribute('y', (y - 12).toFixed(1));
+      peakLbl.textContent = `${hr.toFixed(0).padStart(2, '0')}:00 IST · ${vtec.toFixed(1)} TECU`;
     });
 
   } else if (m === 'rinex') {
@@ -509,7 +573,7 @@ function drawStage() {
     });
 
   } else if (m === 'spoof') {
-    drawHud('4 · REAL REPLAY + EKF', 'comma2k19: 1.713 m RMSE', 'Clean FPR: 0.000 (579 ep)', 'Slow ramp: 36.4 m drag', '#fbbf24');
+    drawHud('6 · REAL REPLAY + EKF', 'comma2k19: 0.803 m RMSE', 'Clean FPR: 0.000 (579 ep)', 'Arunachal CUSUM: 0.969 AUC', '#fbbf24');
     svg.appendChild(mk('rect', { x: 46, y: 165, width: 508, height: 255, rx: 8, fill: '#0c1520', stroke: 'rgba(255,255,255,0.16)' }));
     const trueL = mk('polyline', { fill: 'none', stroke: '#4ade80', 'stroke-width': 2.8 });
     const spfL = mk('polyline', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' });
@@ -580,16 +644,16 @@ function drawStage() {
 
   } else if (m === 'cpp') {
     // Live particle batch execution: Python scalar loop vs C++17 contiguous SIMD lanes
-    drawHud('7 · C++17 7.8 kHz KERNEL', 'N=500: 11.86 ms (5.55×)', 'N=2,000: 46.17 ms', 'Parity: 1.554e-14', '#4ade80');
+    drawHud('9 · C++17 7.8 kHz KERNEL', 'N=500: 11.86 ms (5.55×)', 'N=2,000: 46.17 ms', 'Parity: 1.554e-14', '#4ade80');
     svg.appendChild(mk('rect', { x: 46, y: 152, width: 245, height: 262, rx: 8, fill: 'rgba(248,113,113,0.06)', stroke: '#f87171', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 168, y: 178, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = 'PYTHON LOOP (95.47 ms)';
+    svg.appendChild(mk('text', { x: 168, y: 178, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = 'PYTHON LOOP (65.79 ms)';
     const pyDots = [];
     for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
       const d = mk('circle', { cx: 78 + c * 36, cy: 214 + r * 36, r: 7, fill: 'rgba(255,255,255,0.12)' });
       svg.appendChild(d); pyDots.push(d);
     }
     svg.appendChild(mk('rect', { x: 309, y: 152, width: 245, height: 262, rx: 8, fill: 'rgba(74,222,128,0.06)', stroke: '#4ade80', 'stroke-width': 1.5 }));
-    svg.appendChild(mk('text', { x: 431, y: 178, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = 'C++17 SIMD (14.17 ms)';
+    svg.appendChild(mk('text', { x: 431, y: 178, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = 'C++17 KERNEL (11.86 ms)';
     const cppRows = [];
     for (let r = 0; r < 5; r++) {
       const row = [];
@@ -599,7 +663,7 @@ function drawStage() {
       }
       cppRows.push(row);
     }
-    svg.appendChild(mk('text', { x: 300, y: 454, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.4 })).textContent = 'Contiguous float64 particle array processed vector-wide at 7.7 kHz';
+    svg.appendChild(mk('text', { x: 300, y: 454, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13.4 })).textContent = 'Contiguous float64 particle array processed at 7.8 kHz (46.17 ms @ N=2,000)';
     startAnim(t => {
       const pPos = (t * 6.5) % pyDots.length;
       pyDots.forEach((d, i) => {
@@ -649,9 +713,9 @@ function drawStage() {
 
   } else if (m === 'particles') {
     // Live CartoDEM particle density field driven by N slider
-    const cppMs = (14.17 + ((pCount - 500) / 4500) * 153.27).toFixed(1);
-    const pyMs = (95.47 + ((pCount - 500) / 4500) * 256.78).toFixed(1);
-    drawHud('9 · PARTICLE DENSITY LAB', `N = ${pCount} particles`, `C++17: ${cppMs} ms`, `NumPy: ${pyMs} ms`, '#4ade80');
+    const cppMs = (11.86 + ((pCount - 500) / 4500) * 104.19).toFixed(1);
+    const pyMs = (65.79 + ((pCount - 500) / 4500) * 201.42).toFixed(1);
+    drawHud('11 · PARTICLE DENSITY LAB', `N = ${pCount} particles`, `C++17: ${cppMs} ms`, `NumPy: ${pyMs} ms`, '#4ade80');
     svg.appendChild(mk('rect', { x: 48, y: 148, width: 504, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
     svg.appendChild(mk('path', { d: 'M 68 386 L 145 316 L 218 352 L 300 226 L 385 330 L 455 270 L 532 375', fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.5 }));
     const nShow = Math.max(12, Math.round(pCount / 85));
@@ -669,31 +733,15 @@ function drawStage() {
       c.setAttribute('cy', (226 + Math.sin(ang + t * 0.9) * rad * 0.55).toFixed(1));
     }));
 
-  } else if (m === 'geoid') {
-    // CH 10: Continuous ellipsoidal -> orthometric geoid shift over CartoDEM
-    drawHud('10 · GEOID CORRECTION', 'Ladakh: −32 m offset', 'Arunachal: −44 m offset', 'H = h_WGS84 − N_geoid', '#7dd3fc');
-    svg.appendChild(mk('rect', { x: 46, y: 148, width: 508, height: 282, rx: 10, fill: '#0b1520', stroke: 'rgba(125,211,252,0.28)' }));
-    svg.appendChild(mk('path', { d: 'M 64 388 L 160 318 L 250 356 L 340 248 L 430 332 L 536 376', fill: 'none', stroke: '#4ade80', 'stroke-width': 2.6 }));
-    const rawCurve = mk('path', { fill: 'none', stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' });
-    const status = mk('text', { x: 300, y: 408, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 });
-    svg.append(rawCurve, status);
-    svg.appendChild(mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-family': 'var(--mono)', 'font-size': 13.2 })).textContent = 'Green: CartoDEM orthometric profile · Red: shifted WGS-84 track snapping into alignment';
-    startAnim(t => {
-      const s = 0.5 + 0.5 * Math.sin(t * 1.1);
-      const dy = (1 - s) * 44;
-      rawCurve.setAttribute('d', `M 64 ${(388 - dy).toFixed(1)} L 160 ${(318 - dy).toFixed(1)} L 250 ${(356 - dy).toFixed(1)} L 340 ${(248 - dy).toFixed(1)} L 430 ${(332 - dy).toFixed(1)} L 536 ${(376 - dy).toFixed(1)}`);
-      status.textContent = s > 0.85 ? 'LOCKED: Geoid offset applied (0 m vertical bias)' : `Applying −${Math.round(dy)} m geoid undulation…`;
-    });
-
   } else if (m === 'results') {
-    // CH 11: Explicit END-OF-STORY Benchmarks & Monte Carlo Summary
-    drawHud('11 · VERIFIED BENCHMARKS', '20-Seed MC: 12.1× ↓', 'HAL 50 m: 0/1,080 HMI', 'C++17: 5.55× @ N=500', '#c5a15a');
+    // CH 12: Explicit END-OF-STORY Benchmarks & Monte Carlo Summary
+    drawHud('12 · VERIFIED BENCHMARKS', 'LISS-3: 0.000 FPR · 0 HMI', '20-Seed MC: 12.1× ↓', 'C++17: 5.55× @ N=500', '#c5a15a');
     const items = [
       ['Pure INS (20 seeds)', 164.0, 165, '#f87171', '164.0 ± 21.8 m'],
       ['DISHA RAMP (20 seeds)', 14.1, 165, '#fbbf24', '14.1 ± 2.7 m'],
       ['DISHA STEP/JAM', 13.5, 165, '#4ade80', '13.5 ± 3.2 m'],
-      ['NumPy N=5,000 (360 steps)', 352.25, 360, '#f87171', '352.25 ms'],
-      ['C++17 N=5,000 (360 steps)', 167.44, 360, '#4ade80', '167.44 ms (2.1×)']
+      ['NumPy N=5,000 (360 steps)', 267.21, 270, '#f87171', '267.21 ms'],
+      ['C++17 N=5,000 (360 steps)', 116.05, 270, '#4ade80', '116.05 ms (2.30×)']
     ];
     const animB = items.map(([lb, v, mx, c, tx], i) => {
       const y = 164 + i * 56;
