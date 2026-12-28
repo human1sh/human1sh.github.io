@@ -62,43 +62,91 @@
     }
 
     if (stage === 0) {
-      // VISTAR: Pond auditing — drifted map outlines snapping onto true water bodies
-      const phase = reduced ? 1 : (0.5 - 0.5 * Math.cos(Math.min(1, ((t % CYCLE_SEC) / 3.2)) * Math.PI));
-      const dx = 22 * (1 - phase);
-      const dy = -14 * (1 - phase);
-      const ponds = [
-        [0.24, 0.50, 0.095, 0.14, 0.25],
-        [0.50, 0.42, 0.125, 0.17, -0.18],
-        [0.74, 0.60, 0.105, 0.14, 0.35],
-        [0.39, 0.74, 0.075, 0.10, -0.3]
-      ];
-      ponds.forEach(([px, py, rx, ry, rot]) => {
-        const cx = w * px, cy = h * py;
-        // True water body
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, w * rx, h * ry, rot, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
-        // Audit outline snapping into registration
-        ctx.setLineDash([4, 3]);
-        ctx.strokeStyle = phase > 0.92 ? 'rgba(74, 222, 128, 0.9)' : 'rgba(248, 113, 113, 0.8)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.ellipse(cx + dx, cy + dy, w * rx, h * ry, rot, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      });
-      // Soft satellite scan sweep
-      const scanY = ((t * 38) % (h + 30)) - 15;
-      const sg = ctx.createLinearGradient(0, scanY - 12, 0, scanY + 12);
-      sg.addColorStop(0, 'rgba(125,211,252,0)');
-      sg.addColorStop(0.5, 'rgba(125,211,252,0.2)');
-      sg.addColorStop(1, 'rgba(125,211,252,0)');
-      ctx.fillStyle = sg;
-      ctx.fillRect(0, scanY - 12, w, 24);
-      pill(ctx, 'VISTAR · Pond auditing', '#7dd3fc');
+      // VISTAR v3.0: TDI destriping + non-integer PAN↔MX snap + razor-sharp Kurnool PV rows
+      const sweep = reduced ? 0.88 : (0.14 + 0.72 * (0.5 - 0.5 * Math.cos(((t % CYCLE_SEC) / CYCLE_SEC) * Math.PI * 2)));
+      const divX = w * sweep;
+      const snapP = reduced ? 1 : Math.min(1, sweep / 0.78);
+      const driftX = 11 * (1 - snapP);
+      const driftY = -7 * (1 - snapP);
+
+      // Left (Raw striped & slightly blurred LR PV rows)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, divX, h);
+      ctx.clip();
+      const rowStep = Math.max(10, h * 0.085);
+      for (let y = h * 0.16; y < h * 0.9; y += rowStep) {
+        ctx.fillStyle = 'rgba(74, 222, 128, 0.10)';
+        ctx.fillRect(w * 0.08, y, w * 0.84, rowStep * 0.55);
+      }
+      // Vertical TDI detector-column stripes (C2E 1.53x signature)
+      for (let x = 0; x < w; x += 6) {
+        const s = 0.05 + 0.09 * Math.abs(Math.sin(x * 0.43 + 1.1));
+        ctx.fillStyle = (Math.floor(x / 6) % 2 === 0) ? `rgba(248, 113, 113, ${s})` : `rgba(255, 255, 255, ${s * 0.55})`;
+        ctx.fillRect(x, 0, 2.5, h);
+      }
+      // Drifted red/cyan PAN↔MX registration corner boxes
+      ctx.strokeStyle = 'rgba(248, 113, 113, 0.85)';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 3]);
+      ctx.strokeRect(w * 0.16 + driftX, h * 0.25 + driftY, w * 0.24, h * 0.26);
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Right (Destriped, aligned, fused 0.60 m PV solar-panel rows + crisp shadows)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(divX, 0, w - divX, h);
+      ctx.clip();
+      for (let y = h * 0.16; y < h * 0.9; y += rowStep) {
+        // Cast shadow strip
+        ctx.fillStyle = 'rgba(5, 8, 14, 0.58)';
+        ctx.fillRect(w * 0.08, y + rowStep * 0.50, w * 0.84, rowStep * 0.26);
+        // Crisp fused PV table row
+        ctx.fillStyle = 'rgba(74, 222, 128, 0.42)';
+        ctx.fillRect(w * 0.08, y, w * 0.84, rowStep * 0.44);
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.55)';
+        ctx.fillRect(w * 0.08, y, w * 0.84, 1.4);
+      }
+      // Central access road break
+      ctx.fillStyle = 'rgba(212, 149, 58, 0.24)';
+      ctx.fillRect(w * 0.49, h * 0.14, w * 0.032, h * 0.78);
+      // Locked green alignment frame
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.92)';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(w * 0.16, h * 0.25, w * 0.24, h * 0.26);
+      // Corner MTF(f) roll-off mini sparkline
+      const mx0 = w * 0.69, my0 = h * 0.72, mw0 = w * 0.25, mh0 = h * 0.19;
+      ctx.fillStyle = 'rgba(11, 11, 14, 0.82)';
+      ctx.strokeStyle = 'rgba(212, 149, 58, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.fillRect(mx0, my0, mw0, mh0);
+      ctx.strokeRect(mx0, my0, mw0, mh0);
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 16; i++) {
+        const f = i / 16;
+        const mtf = Math.exp(-3.2 * f * f);
+        const px = mx0 + 6 + f * (mw0 - 12);
+        const py = my0 + mh0 - 5 - mtf * (mh0 - 10);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Glowing Wiener/fusion divider beam
+      const bg = ctx.createLinearGradient(divX - 18, 0, divX + 18, 0);
+      bg.addColorStop(0, 'rgba(212, 149, 58, 0)');
+      bg.addColorStop(0.5, 'rgba(212, 149, 58, 0.38)');
+      bg.addColorStop(1, 'rgba(125, 211, 252, 0)');
+      ctx.fillStyle = bg;
+      ctx.fillRect(divX - 18, 0, 36, h);
+      ctx.strokeStyle = '#f5c36a';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(divX, 0); ctx.lineTo(divX, h); ctx.stroke();
+
+      pill(ctx, 'VISTAR v3.0 · MTF & Fusion', '#f5c36a');
     } else if (stage === 1) {
       // SHVAAS: Wrapped-phase InSAR interferogram, topographic contours & persistent scatterers
       const cx = w * 0.50, cy = h * 0.56;
