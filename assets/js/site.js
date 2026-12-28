@@ -254,6 +254,34 @@
   // 8a. Resolve visitor source:
   //     ?ref= / ?utm_source= / ?src= > saved localStorage tag > browser referrer > CV deep-link heuristic > direct
   const params = new URLSearchParams(window.location.search);
+
+  // Self-exclusion toggle: visit /?notrack=1 once to opt out (/?notrack=0 to re-enable).
+  // Also respects GoatCounter's native localStorage.skipgc === "t" and skips automated webdriver browsers.
+  const notrackParam = params.get("notrack");
+  if (notrackParam !== null) {
+    if (notrackParam === "1" || notrackParam === "true") {
+      safeSet(localStorage, "hb-notrack", "1");
+      safeSet(localStorage, "skipgc", "t");
+    } else if (notrackParam === "0" || notrackParam === "false") {
+      try {
+        localStorage.removeItem("hb-notrack");
+        localStorage.removeItem("skipgc");
+      } catch {
+        // Ignore if storage is restricted
+      }
+    }
+    params.delete("notrack");
+    const rem = params.toString();
+    try {
+      history.replaceState({}, "", window.location.pathname + (rem ? `?${rem}` : "") + window.location.hash);
+    } catch {
+      // Ignore if history API is restricted
+    }
+  }
+  const trackingDisabled =
+    safeGet(localStorage, "hb-notrack") === "1" ||
+    safeGet(localStorage, "skipgc") === "t" ||
+    Boolean(window.navigator?.webdriver);
   const incomingRef = params.get("ref") || params.get("utm_source") || params.get("src");
   const savedRef = safeGet(localStorage, "hb-ref");
   const isGenericRef = (r) => !r || r === "direct" || r === "cv-or-deeplink";
@@ -288,9 +316,9 @@
     }
   }
 
-  // 8b. Count repeat sessions
+  // 8b. Count repeat sessions (skip when self-excluded or automated)
   let visitCount = Number(safeGet(localStorage, "hb-visits") || "0");
-  const isNewSession = !safeGet(sessionStorage, "hb-session-counted");
+  const isNewSession = !trackingDisabled && !safeGet(sessionStorage, "hb-session-counted");
   if (isNewSession) {
     visitCount += 1;
     safeSet(localStorage, "hb-visits", String(visitCount));
@@ -298,15 +326,18 @@
   }
 
   // Send resolved source as GoatCounter referrer so it shows under "Top referrers"
-  window.goatcounter = {
-    referrer: () => (visitorRef !== "direct" ? visitorRef : document.referrer),
-  };
+  let gcScript = null;
+  if (!trackingDisabled) {
+    window.goatcounter = {
+      referrer: () => (visitorRef !== "direct" ? visitorRef : document.referrer),
+    };
 
-  const gcScript = document.createElement("script");
-  gcScript.async = true;
-  gcScript.src = "https://gc.zgo.at/count.js";
-  gcScript.dataset.goatcounter = `https://${GOATCOUNTER_SITE}.goatcounter.com/count`;
-  document.head.appendChild(gcScript);
+    gcScript = document.createElement("script");
+    gcScript.async = true;
+    gcScript.src = "https://gc.zgo.at/count.js";
+    gcScript.dataset.goatcounter = `https://${GOATCOUNTER_SITE}.goatcounter.com/count`;
+    document.head.appendChild(gcScript);
+  }
 
   // Queue events fired before count.js finishes loading (fixes fast-click race condition)
   const firedEvents = new Set();
@@ -321,6 +352,7 @@
   };
 
   const trackEvent = (action, once = false) => {
+    if (trackingDisabled) return;
     if (once && firedEvents.has(action)) return;
     if (once) firedEvents.add(action);
     if (window.goatcounter && typeof window.goatcounter.count === "function") {
@@ -330,14 +362,16 @@
     }
   };
 
-  gcScript.addEventListener("load", () => {
-    while (pendingEvents.length) {
-      const action = pendingEvents.shift();
-      if (window.goatcounter && typeof window.goatcounter.count === "function") {
-        sendToGoatCounter(action);
+  if (gcScript) {
+    gcScript.addEventListener("load", () => {
+      while (pendingEvents.length) {
+        const action = pendingEvents.shift();
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          sendToGoatCounter(action);
+        }
       }
-    }
-  });
+    });
+  }
 
   // 8c. Flag return visits (visit 2+)
   if (isNewSession && visitCount > 1) {
@@ -440,7 +474,7 @@
   };
 
   const detectCityAndOrg = async () => {
-    if (safeGet(sessionStorage, "hb-geo-sent")) return;
+    if (trackingDisabled || safeGet(sessionStorage, "hb-geo-sent")) return;
     safeSet(sessionStorage, "hb-geo-sent", "1");
     const slug = (v, fb = "unk") =>
       String(v || fb)
@@ -516,20 +550,22 @@
     trackEvent(`exit-${bucket}-${pageSlug}`, true);
   };
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      visibleSince = Date.now();
-      scheduleMilestones();
-    } else {
-      if (visibleSince !== null) {
-        activeMs += Date.now() - visibleSince;
-        visibleSince = null;
+  if (!trackingDisabled) {
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        visibleSince = Date.now();
+        scheduleMilestones();
+      } else {
+        if (visibleSince !== null) {
+          activeMs += Date.now() - visibleSince;
+          visibleSince = null;
+        }
+        clearMilestoneTimers();
       }
-      clearMilestoneTimers();
-    }
-  });
-  window.addEventListener("pagehide", logExitDwell);
-  scheduleMilestones();
+    });
+    window.addEventListener("pagehide", logExitDwell);
+    scheduleMilestones();
+  }
 
   // Track privacy-safe copy intent (which section a visitor copied text from, never the text)
   document.addEventListener("copy", () => {
