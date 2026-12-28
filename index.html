@@ -25,7 +25,7 @@
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
   <link rel="stylesheet" href="assets/css/site.css?v=20261227d" />
   <script defer src="assets/js/site.js?v=20261223b"></script>
-  <script defer src="assets/js/mission-worlds.js?v=20261228a"></script>
+  <script defer src="assets/js/mission-worlds.js?v=20261228b"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
   <script type="application/ld+json">
   {
@@ -240,23 +240,23 @@
           <aside class="about-stats" aria-label="Core domains">
             <a class="stat-tile" href="projects/vistar/">
               <img class="stat-bg" src="images/projects/cover-vistar.jpg" alt="Cartosat-3 inspired dusk satellite view of farmland and ponds with detection overlays" loading="lazy" />
-              <span class="stat-badge stat-badge--civil">Civil</span>
-              <div class="stat-label">Spectral EO &amp; Assets</div>
+              <span class="stat-badge stat-badge--civil">EO &amp; GeoInt</span>
+              <div class="stat-label">Optical EO &amp; GeoFMs</div>
             </a>
             <a class="stat-tile" href="projects/radar-hsi/">
               <img class="stat-bg" src="images/projects/cover-radar-hsi.jpg" alt="EOS-04 SAR inspired coastline and harbor view with maritime target reticles" loading="lazy" />
-              <span class="stat-badge stat-badge--defence">Defence</span>
-              <div class="stat-label">Maritime ISR</div>
+              <span class="stat-badge stat-badge--defence">Radar &amp; ISR</span>
+              <div class="stat-label">Maritime SAR &amp; Spectral</div>
             </a>
             <a class="stat-tile" href="projects/trinetra/">
               <img class="stat-bg" src="images/projects/cover-trinetra.jpg" alt="MODIS inspired orbital view of northern India smoke corridor and thermal hotspots" loading="lazy" />
-              <span class="stat-badge stat-badge--civil">Civil</span>
+              <span class="stat-badge stat-badge--civil">SciML</span>
               <div class="stat-label">Atmospheric &amp; Hazard EO</div>
             </a>
             <a class="stat-tile" href="projects/disha/">
               <img class="stat-bg" src="images/projects/cover-disha.jpg" alt="Sovereign ISRO CartoDEM 30 m terrain orthorectification and satellite geolocation integrity QA" loading="lazy" />
-              <span class="stat-badge stat-badge--civil">EO QA</span>
-              <div class="stat-label">Geolocation &amp; Cal/Val QA</div>
+              <span class="stat-badge stat-badge--civil">Cal/Val QA</span>
+              <div class="stat-label">Geolocation &amp; Sensor QA</div>
             </a>
           </aside>
         </div>
@@ -288,7 +288,7 @@
           <p class="mw-ch-lead"><em>Detect &middot; Unmix &middot; Triage</em> &mdash; maritime SAR and airborne hyperspectral.</p>
           <canvas id="defence-isr-canvas" class="mw-canvas" aria-label="Animated preview cycling between RADAR-HSI maritime radar sweep and VARNA spectral curves"></canvas>
           <ol class="mw-steps">
-            <li class="mw-step is-active"><a class="mw-step-link" href="projects/radar-hsi/"><span class="mw-step-title">RADAR-HSI <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>xView3 F1 0.549 &middot; 350K tracks &middot; 89.7&times; C++17</small></a></li>
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/radar-hsi/"><span class="mw-step-title">RADAR-HSI <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>xView3 F1 0.549 &middot; 89.7&times; C++17 &middot; 175K/s track store</small></a></li>
             <li class="mw-step"><a class="mw-step-link" href="projects/varna/"><span class="mw-step-title">VARNA</span><small>ELMM 88.5% shadow MAE &darr; &middot; AVIRIS-NG &amp; 14 US scenes</small></a></li>
           </ol>
         </div>
@@ -307,7 +307,7 @@
 
       <!-- Collapsed Exploratory & Archive Drawer (all live URLs preserved) -->
       <details class="p222-archive">
-        <summary>Exploratory prototypes &amp; astrophysics archive <span>(LUMEN &middot; NETRA &middot; KINETIC &middot; AUTO-GASP &middot; UVIT PSF)</span></summary>
+        <summary>Exploratory prototypes &amp; astrophysics archive <span>(LUMEN &middot; NETRA &middot; KINETIC &middot; AUTO-GASP &middot; UVIT PSF &middot; CELL-PINN)</span></summary>
         <div class="p222-archive-grid">
           <a href="projects/lumen/"><strong>LUMEN</strong><span>Urban nightscapes &amp; radiance-conserving super-resolution (<code>460 &rarr; 4.8 m</code>)</span></a>
           <a href="projects/netra/"><strong>NETRA (CHAKRA)</strong><span>Terrain-aware radar/EO-IR siting (<code>24.03 ms</code> C++17 viewshed DP)</span></a>
@@ -341,7 +341,7 @@
             <div class="timeline-title">Independent Researcher</div>
             <div class="timeline-org">Self-Employed &middot; Nagpur, India</div>
             <p class="timeline-desc">Developed independent research prototypes across SAR, hyperspectral imaging, optical EO and physics-informed ML. Focused on reproducible evaluation, uncertainty analysis and efficient C++17/ONNX implementations.</p>
-            <p class="timeline-links"><a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a> &middot; <a class="text-link" href="projects/shvaas/">SHVAAS</a> &middot; <a class="text-link" href="projects/varna/">VARNA</a> &middot; <a class="text-link" href="projects/vistar/">VISTAR</a></p>
+            <p class="timeline-links"><a class="text-link" href="projects/vistar/">VISTAR</a> &middot; <a class="text-link" href="projects/shvaas/">SHVAAS</a> &middot; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a> &middot; <a class="text-link" href="projects/varna/">VARNA</a> &middot; <a class="text-link" href="projects/trinetra/">TRINETRA</a> &middot; <a class="text-link" href="projects/disha/">DISHA</a></p>
           </div>
         </li>
         <li>

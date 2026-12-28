@@ -304,14 +304,14 @@ button.sec-btn.prim,
  */
 #gallery-s {
   scroll-margin-top: 0 !important;
-  height: 100vh !important;
+  height: auto !important;
   min-height: 100vh !important;
-  padding: 58px 22px 16px !important;
+  padding: 60px 22px 24px !important;
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  gap: 0.55rem !important;
+  gap: 0.75rem !important;
 }
 #gallery-s .sec-head {
   margin: 0 !important;
@@ -352,31 +352,31 @@ button.sec-btn.prim,
 /* Uniform figure cards, titles, body text, stat numbers & notes — no dead gap between title/SVG/note */
 #gallery-s .gal figure {
   margin: 0 !important;
-  padding: 0.56rem 0.74rem !important;
+  padding: 0.68rem 0.85rem !important;
   height: 100% !important;
   min-height: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: center !important;
-  gap: 0.34rem !important;
+  justify-content: space-between !important;
+  gap: 0.42rem !important;
   min-width: 0 !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   box-sizing: border-box !important;
 }
 #gallery-s .gal figcaption {
-  font-size: 1.12rem !important;
+  font-size: 1.06rem !important;
   font-weight: 600 !important;
-  line-height: 1.18 !important;
+  line-height: 1.22 !important;
   margin: 0 !important;
   flex-shrink: 0 !important;
   white-space: normal !important;
 }
 #gallery-s .gal figure svg {
-  flex: 1 1 auto !important;
+  flex: 0 0 auto !important;
   width: 100% !important;
   height: auto !important;
-  min-height: 0 !important;
-  max-height: 100% !important;
+  min-height: 76px !important;
+  max-height: none !important;
   max-width: 100% !important;
   margin: 0 !important;
   display: block !important;
@@ -505,11 +505,23 @@ button.sec-btn.prim,
   margin: 0 !important;
   flex-shrink: 0 !important;
 }
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
+  #gallery-s {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 64px 20px 32px !important;
+  }
   #gallery-s .gal,
   #gallery-s .gal:has(> figure:nth-child(8):last-child),
   #gallery-s .gal:has(> figure:nth-child(10)) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: auto !important;
+    flex: none !important;
+  }
+  #gallery-s .gal figure {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0.85rem 1.0rem !important;
   }
   #gallery-s .kpi-band {
     grid-auto-flow: row !important;

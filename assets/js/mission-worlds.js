@@ -470,10 +470,11 @@
       trioDefs.forEach(d => bindSteps(d.sec, v => { d.lock = v; }));
       const start = performance.now();
       function drawOnce(now) {
-        const t = reduced ? 1.2 : (now - start) / 1000;
-        const autoStage = reduced ? 0 : Math.floor(t / CYCLE_SEC) % 2;
+        const t = reduced ? 1.2 : Math.max(0, (now - start) / 1000);
         trioDefs.forEach(d => {
-          const st = d.lock !== null ? d.lock : autoStage;
+          const n = d.draws.length;
+          const autoStage = reduced ? 0 : Math.floor(t / CYCLE_SEC) % n;
+          const st = (d.lock !== null && d.lock >= 0 && d.lock < n) ? d.lock : autoStage;
           try {
             const { w, h } = d.canvas.resize();
             d.draws[st](d.canvas.ctx, w, h, t);

@@ -164,20 +164,20 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
 
 </style>
   <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224i" />
-  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224r" />
+  <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261228b" />
   <script defer src="../../assets/js/deck-mode.js?v=20261224s"></script>
 </head>
 <body>
 <div id="bar"></div>
 <nav class="topnav">
-  <a class="back" href="../../#projects">&larr; Portfolio</a>
+  <a class="back" href="../../#projects">&larr; All projects</a>
   <span style="font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase">DISHA v3.1 &middot; Sovereign ISRO EO Cal/Val &amp; Geolocation QA</span>
   <a class="gh" href="https://github.com/human1sh/DISHA" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">EO Ground-Segment QA &middot; ISRO LISS-3 + CartoDEM 30 m + RINEX VTEC</div>
+    <div class="eyebrow">Scientific ML &amp; Sensor Integrity &middot; EO Ground-Segment Cal/Val &amp; Geolocation QA</div>
     <h1>DISHA v3.1</h1>
     <div class="hero-hook">How do you catch satellite geolocation &amp; radiometric drift before it poisons downstream EO science?</div>
     <p class="lead">A sovereign ISRO satellite geolocation, radiometric Cal/Val, and atmospheric integrity QA engine built on real <code>Resourcesat-2 LISS-3</code> 4-band scanlines (<code>0.000</code> held-out clean FPR, <code>80–100%</code> band attribution), <code>CartoDEM 30 m</code> 2D per-pixel orthorectification maps (<code>0 / 1,080</code> Stanford HMI), real Indian <code>IISC00IND</code>/<code>IITK00IND</code> dual-frequency RINEX VTEC (<code>95.2 TECU</code>) &amp; ZTD, a <code>53 µs</code> streaming engine, and a <code>7.8 kHz</code> C++17 kernel.</p>
@@ -294,11 +294,11 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
   </div>
   <div class="dual-wrap">
     <div class="dual-box">
-      <h3>Defence &amp; Civil Transfer <span class="pill-c">Dual-use</span></h3>
+      <h3>EO Ground-Segment Cal/Val &amp; Dual-Use PNT <span class="pill-c">v3.1</span></h3>
       <ul>
-        <li><strong>GNSS-denied border &amp; UAV navigation:</strong> Closed-loop EKF + CartoDEM TERCOM holds 13.5 m RMS across 20 seeds when jamming or spoofing knocks out GNSS.</li>
-        <li><strong>Sovereign NavIC advantage:</strong> High-elevation geosynchronous NavIC beats MEO GPS by +2.1% to +3.2% retention and cuts median PDOP by −17.6% in steep canyons.</li>
-        <li><strong>Civil aviation &amp; autonomous drones:</strong> Same real-time receiver integrity monitors detect jamming across dense Indian airspace hexes.</li>
+        <li><strong>On-orbit radiometric Cal/Val (ISRO <code>LISS-3</code>):</strong> Monitors Tap-A/Tap-B 4-band focal-plane ratios across real Ladakh &rarr; Arunachal scenes with <code>0.000</code> held-out clean FPR, <code>0.820&ndash;0.994</code> AUC on <code>0.6&ndash;0.8%</code> faults, and <code>80.3&ndash;100%</code> exact band attribution.</li>
+        <li><strong>2D orthorectification &amp; atmospheric QA:</strong> Propagates <code>1.5&Prime;</code> LEO attitude jitter + <code>IISC/IITK</code> RINEX VTEC (<code>95.2 TECU</code>) across <code>640,000</code> real <code>CartoDEM 30 m</code> pixels/region (<code>96.3&ndash;97.6%</code> 1-px @ 5 m GSD, <code>0 / 1,080</code> Stanford HMI).</li>
+        <li><strong>Preserved PNT &amp; streaming core:</strong> Same <code>O(D)</code> Kalman + NIS + Leaky CUSUM engine runs at <code>53.0 &micro;s</code> (<code>17.64 kHz</code>) on telemetry streams, paired with sovereign NavIC canyon geometry (<code>&minus;17.6%</code> PDOP) and a <code>7.8 kHz</code> C++17 <code>TERCOM</code> kernel (<code>13.5 m</code> 20-seed RMSE).</li>
       </ul>
     </div>
     <div class="dual-box">
@@ -369,10 +369,10 @@ const PROJECT = {
       points: [['Pure INS (20 seeds)', '164.0 ± 21.8 m RMSE'], ['DISHA Step/Jam', '13.5 ± 3.2 m (12.1× lower)'], ['DISHA Ramp', '14.1 ± 2.7 m (11.6× lower)']],
       jargon: ['P90 uncertainty band', 'An honest error circle that contains the true vehicle position ~90% of the time.'],
       team: 'Honest statistical proof rather than cherry-picked single trajectories.' },
-    { m: 'cpp', stage: 'Edge', stagetech: 'C++17 pybind11', h: '7.7 kHz TERCOM particle updates in C++17',
-      plain: 'Rewriting the particle filter in C++17 with fast xorshift64* random numbers and O(N) quantiles speeds up N=500 by 6.7× and runs 2,000 particles at 7.7 kHz — with machine-precision parity to NumPy.',
-      tech: 'C++17 pybind11 kernel (xorshift64* + Box-Muller + O(N) quantile): N=500 drops 95.47 → 14.17 ms (6.7×); N=2,000 drops 141.18 → 46.87 ms (3.0×, 7.7 kHz); N=5,000 drops 352.25 → 167.44 ms (2.1×), parity 1.554e-14.',
-      points: [['N = 500 particles', '95.47 → 14.17 ms (6.7×)'], ['N = 2,000 particles', '141.18 → 46.87 ms (7.7 kHz)'], ['Numerical parity', '1.554e-14 vs Python ref']],
+    { m: 'cpp', stage: 'Edge', stagetech: 'C++17 pybind11', h: '7.8 kHz TERCOM particle updates in C++17',
+      plain: 'Rewriting the particle filter in C++17 with fast xorshift64* random numbers and O(N) quantiles speeds up N=500 by 5.55× and runs 2,000 particles at 7.8 kHz — with machine-precision parity to NumPy.',
+      tech: 'C++17 pybind11 kernel (xorshift64* + Box-Muller + O(N) quantile): N=500 drops 65.79 → 11.86 ms (5.55×); N=2,000 drops 133.08 → 46.17 ms (2.88×, 7.8 kHz); N=5,000 drops 267.21 → 116.05 ms (2.30×), parity 1.554e-14.',
+      points: [['N = 500 particles', '65.79 → 11.86 ms (5.55×)'], ['N = 2,000 particles', '133.08 → 46.17 ms (7.8 kHz)'], ['Numerical parity', '1.554e-14 vs Python ref']],
       jargon: ['O(N) quantile (nth_element)', 'Computes median & P90 bounds in linear time without sorting all particles every step.'],
       team: 'Real-time embedded readiness for UAV and tactical navigation computers.' },
     { m: 'attacks', stage: 'Explore', stagetech: 'Attack Inspector', h: 'Compare STEP, RAMP & JAM recovery profiles', snap: true,
@@ -395,15 +395,15 @@ const PROJECT = {
       team: 'Prevents silent vertical bias in real-world Himalayan TERCOM.' },
     { m: 'results', stage: 'Benchmarks', stagetech: 'Plots & Curves', h: 'Final benchmark bars & Monte Carlo summary',
       plain: 'With every navigation and spoofing mechanism shown visually, this closing chapter compares the verified 20-seed RMSE and NumPy vs C++17 latency side by side.',
-      tech: '20-seed Ladakh CartoDEM MC RMSE (Pure INS 164.0 ± 21.8 m vs DISHA Ramp 14.1 ± 2.7 m vs Step/Jam 13.5 ± 3.2 m) and 360-step TERCOM latency (N=500: 14.17 vs 95.47 ms; N=5,000: 167.44 vs 352.25 ms).',
-      points: [['Drift reduction', '12.1× lower RMSE across 20 random flights (HAL = 50 m, 0/1,080 HMI).'], ['C++17 parity', '1.554e-14 max abs diff vs NumPy at 7.7 kHz update rate.']],
+      tech: '20-seed Ladakh CartoDEM MC RMSE (Pure INS 164.0 ± 21.8 m vs DISHA Ramp 14.1 ± 2.7 m vs Step/Jam 13.5 ± 3.2 m) and 360-step TERCOM latency (N=500: 11.86 vs 65.79 ms; N=5,000: 116.05 vs 267.21 ms).',
+      points: [['Drift reduction', '12.1× lower RMSE across 20 random flights (HAL = 50 m, 0/1,080 HMI).'], ['C++17 parity', '1.554e-14 max abs diff vs NumPy at 7.8 kHz update rate.']],
       jargon: ['Benchmark chapter', 'Quantitative plots live strictly at the end after every mechanism chapter has run.'],
       team: 'Separates algorithm mechanics from final validation bars.' }
   ],
   charts: [
     { k: 'bar', t: '20-Seed Monte Carlo RMSE (m, lower is better)', rows: [['Pure INS Drift', 164.0, '#f87171', '164.0 ± 21.8 m'], ['DISHA (RAMP)', 14.1, '#fbbf24', '14.1 ± 2.7 m'], ['DISHA (STEP/JAM)', 13.5, '#4ade80', '13.5 ± 3.2 m (12.1× ↓)']], n: 'Real ISRO CartoDEM 30 m terrain; calibrated P90 σ_h = 8.0 m.' },
     { k: 'bar', t: 'Closed-Loop Spoof Detection ROC AUC (Simulated Attacks)', rows: [['RAMP (9 s lat.)', 0.9703, '#fbbf24', '0.9703'], ['STEP (0 s lat.)', 0.9990, '#d4953a', '0.9990'], ['JAM (−45% drop)', 1.0000, '#4ade80', '1.0000']], n: 'Full-timeline FPR drops 0.467 → 0.000 (jam) / 0.080 (step & ramp). Simulated strong attacks only; gradual/weak attack curves pending.' },
-    { k: 'bar', t: 'C++17 TERCOM Latency (360 steps, ms)', rows: [['NumPy N=5,000', 352.25, '#f87171', '352.25 ms'], ['C++17 N=5,000', 167.44, '#d4953a', '167.44 ms (2.1×)'], ['NumPy N=500', 95.47, '#fbbf24', '95.47 ms'], ['C++17 N=500', 14.17, '#4ade80', '14.17 ms (6.7×)']], n: 'N=2,000 runs at 7.7 kHz (46.87 ms); parity 1.554e-14.' },
+    { k: 'bar', t: 'C++17 TERCOM Latency (360 steps, ms)', rows: [['NumPy N=5,000', 267.21, '#f87171', '267.21 ms'], ['C++17 N=5,000', 116.05, '#d4953a', '116.05 ms (2.30×)'], ['NumPy N=500', 65.79, '#fbbf24', '65.79 ms'], ['C++17 N=500', 11.86, '#4ade80', '11.86 ms (5.55×)']], n: 'N=2,000 runs at 7.8 kHz (46.17 ms); parity 1.554e-14.' },
     { k: 'bar', t: 'Steep Canyon Satellite Retention (%)', rows: [['Ladakh GPS', 73.9, '#94a3b8', '73.9%'], ['Ladakh NavIC', 76.0, '#d4953a', '76.0% (+2.1%)'], ['Arunachal GPS', 74.0, '#94a3b8', '74.0%'], ['Arunachal NavIC', 77.2, '#4ade80', '77.2% (+3.2%)']], n: 'Median PDOP drops −17.6% in both 18.2°–18.3° canyons.' },
     { k: 'big', t: 'Stanford Integrity (HAL = 50 m)', val: '0 / 1,080 HMI', sub: '91.1% availability · CEP50 7.46–8.22 m · R95 36.89 m · 0 Misleading Info.', n: 'STEP, RAMP & JAM over real Ladakh CartoDEM 30 m (HPL = 1.48 × P90_r).' },
     { k: 'big', t: 'Real Indian Airspace Peak', val: '103 Hexes', sub: '2025-11-01 gpsjam.org peak: 1,460 / 129,407 degraded aircraft.', n: 'Up from 64 high-interference hexes on 2025-01-15 baseline.' },
@@ -411,17 +411,17 @@ const PROJECT = {
     { k: 'bar', t: 'Real Vehicle Replay (comma2k19 10 Hz u-blox + 104 Hz IMU)', rows: [['ENU 1 Hz Step 40 m', 0.9622, '#4ade80', 'AUC .962 (TPR .73)'], ['ENU 1 Hz Step 80 m', 0.9867, '#4ade80', 'AUC .987 (TPR .87)'], ['Raw EKF Step 80 m', 0.4720, '#fbbf24', 'TPR .472 (TTA 0 s)'], ['Raw EKF Ramp 0.5–3 m/s', 0.0000, '#f87171', 'TPR .000 (36.4 m drift)']], n: 'Clean replay: 579 GNSS epochs, 6,256 IMU samples, RMSE 1.713 m, FPR 0.000 (MIT license).' }
   ],
   stats: [
-    [12.1, 1, '×', 'Lower 20-Seed RMSE', '164.0 → 13.5 m', '#story'],
-    [0.9990, 4, '', 'Step Spoof AUC', '0 s latency · 1.000 TPR', '#gallery-s'],
-    [17.6, 1, '%', 'PDOP Reduction', 'NavIC vs GPS canyons', '#gallery-s'],
-    [6.7, 1, '×', 'C++17 Speedup', '14.17 ms @ N=500', '#gallery-s'],
-    [103, 0, '', 'Peak Jam Hexes', 'Real gpsjam.org India', '#dual-use']
+    [0.000, 3, '', 'LISS-3 Clean FPR', '0.82–0.994 AUC · 80–100% attr.', '#ev-canonical-section'],
+    [97.6, 1, '%', '5 m 1-px Ortho SLA', 'Arunachal (96.3% Ladakh) · 0 HMI', '#ev-canonical-section'],
+    [95.2, 1, ' TECU', 'Peak RINEX VTEC', '15.46 m L1 · 2.26 m ZTD (IISC)', '#ev-canonical-section'],
+    [53.0, 1, ' µs', 'Streaming QA p50', '17.64 kHz pure Python O(D)', '#ev-canonical-section'],
+    [7.8, 1, ' kHz', 'C++17 TERCOM', '46.17 ms @ N=2,000 · 1.55e-14', '#gallery-s']
   ],
   hire: [
-    ['GNSS / PNT', 'Real gpsjam.org, IGS MGEX RINEX 3.x parsing, and NavIC vs GPS geometry.'],
-    ['Estimation', 'Closed-loop EKF + CartoDEM TERCOM particle filter with calibrated P90.'],
-    ['Verification', '20-seed Monte Carlo, ROC/AUC, and full-timeline false-positive gating.'],
-    ['C++17 Speed', 'xorshift64* + Box-Muller + O(N) quantile at 7.7 kHz & 1.55e-14 parity.']
+    ['EO Radiometric QA', 'Resourcesat-2 LISS-3 4-band Tap-A/Tap-B drift QA (0.000 clean FPR, 80–100% attribution).'],
+    ['Geolocation & Ortho', '2D CartoDEM 30 m parallax + 1.5″ attitude jitter SLA maps (0/1,080 Stanford HMI).'],
+    ['RINEX Atmosphere', 'Observation-domain dual-freq ionospheric VTEC (95.2 TECU) & Saastamoinen ZTD.'],
+    ['Real-Time Systems', '53 µs O(D) streaming QA engine + 7.8 kHz C++17 pybind11 kernel (1.55e-14 parity).']
   ],
   ask: 'Built on 100% sovereign ISRO/Indian datasets (LISS-3, CartoDEM 30 m, IISC/IITK RINEX + NavIC) for EO L1B→L1C Geolocation, Radiometric Cal/Val & Atmospheric QA.',
   links: [['View GitHub Repo ↗', 'https://github.com/human1sh/DISHA', true], ['← All Projects', '../../#projects', false]]
@@ -580,7 +580,7 @@ function drawStage() {
 
   } else if (m === 'cpp') {
     // Live particle batch execution: Python scalar loop vs C++17 contiguous SIMD lanes
-    drawHud('7 · C++17 7.7 kHz KERNEL', 'N=500: 14.17 ms (6.7×)', 'N=2,000: 46.87 ms', 'Parity: 1.554e-14', '#4ade80');
+    drawHud('7 · C++17 7.8 kHz KERNEL', 'N=500: 11.86 ms (5.55×)', 'N=2,000: 46.17 ms', 'Parity: 1.554e-14', '#4ade80');
     svg.appendChild(mk('rect', { x: 46, y: 152, width: 245, height: 262, rx: 8, fill: 'rgba(248,113,113,0.06)', stroke: '#f87171', 'stroke-width': 1.5 }));
     svg.appendChild(mk('text', { x: 168, y: 178, 'text-anchor': 'middle', fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 13.6, 'font-weight': 600 })).textContent = 'PYTHON LOOP (95.47 ms)';
     const pyDots = [];
@@ -687,7 +687,7 @@ function drawStage() {
 
   } else if (m === 'results') {
     // CH 11: Explicit END-OF-STORY Benchmarks & Monte Carlo Summary
-    drawHud('11 · VERIFIED BENCHMARKS', '20-Seed MC: 12.1× ↓', 'HAL 50 m: 0/1,080 HMI', 'C++17: 6.7× @ N=500', '#c5a15a');
+    drawHud('11 · VERIFIED BENCHMARKS', '20-Seed MC: 12.1× ↓', 'HAL 50 m: 0/1,080 HMI', 'C++17: 5.55× @ N=500', '#c5a15a');
     const items = [
       ['Pure INS (20 seeds)', 164.0, 165, '#f87171', '164.0 ± 21.8 m'],
       ['DISHA RAMP (20 seeds)', 14.1, 165, '#fbbf24', '14.1 ± 2.7 m'],
