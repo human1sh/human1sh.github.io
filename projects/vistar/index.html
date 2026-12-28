@@ -354,8 +354,8 @@ const PROJECT = {
         svg.append(poly);
         const sy = 208 + ((t * 56) % 166);
         svg.append(mk('line', { x1: 48, y1: sy, x2: 234, y2: sy, stroke: '#7dd3fc', 'stroke-width': 2.2 }));
-        // Right: ESF overshoot curve + MTF(f) roll-off
-        svg.append(mk('rect', { x: 266, y: 196, width: 288, height: 190, rx: 8, fill: 'rgba(13,13,20,0.9)', stroke: 'rgba(255,255,255,0.16)' }));
+        // Right: ESF overshoot curve + MTF(f) roll-off (curves kept cleanly below legend lines)
+        svg.append(mk('rect', { x: 266, y: 196, width: 288, height: 204, rx: 8, fill: 'rgba(13,13,20,0.9)', stroke: 'rgba(255,255,255,0.16)' }));
         let dEsf = '', dMtf = '';
         const prog = (t * 0.45) % 1;
         for (let i = 0; i <= 40; i++) {
@@ -363,18 +363,18 @@ const PROJECT = {
           const x = 286 + u * 248;
           const step = 1 / (1 + Math.exp(-(u - 0.5) * 14));
           const ring = 0.16 * Math.sin((u - 0.5) * 26) * Math.exp(-Math.pow((u - 0.5) * 6, 2));
-          const yE = 356 - (step + ring) * 116;
+          const yE = 378 - (step + ring) * 102;
           dEsf += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + yE.toFixed(1) + ' ';
           const mtf = Math.exp(-3.4 * u * u);
-          const yM = 356 - mtf * 124;
+          const yM = 378 - mtf * 108;
           dMtf += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + yM.toFixed(1) + ' ';
         }
         svg.append(mk('path', { d: dEsf, fill: 'none', stroke: '#f87171', 'stroke-width': 2.2 }));
         svg.append(mk('path', { d: dMtf, fill: 'none', stroke: '#7dd3fc', 'stroke-width': 2.2 }));
         const sx = 286 + prog * 248;
-        svg.append(mk('line', { x1: sx, y1: 210, x2: sx, y2: 368, stroke: '#d4953a', 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }));
-        const l1 = mk('text', { x: 286, y: 218, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12 }); l1.textContent = 'ESF + ringing overshoot';
-        const l2 = mk('text', { x: 286, y: 236, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 12 }); l2.textContent = 'MTF(f) → Nyquist 0.5 cyc/px';
+        svg.append(mk('line', { x1: sx, y1: 256, x2: sx, y2: 386, stroke: '#d4953a', 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }));
+        const l1 = mk('text', { x: 282, y: 218, fill: '#f87171', 'font-family': 'var(--mono)', 'font-size': 12 }); l1.textContent = 'ESF + ringing overshoot';
+        const l2 = mk('text', { x: 282, y: 239, fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 12 }); l2.textContent = 'MTF(f) → Nyquist 0.5 cyc/px';
         svg.append(l1, l2);
         const cap = mk('text', { x: 300, y: 446, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 13.5 });
         cap.textContent = 'Measured σ_PSF drives both MTF-GLP & Unrolled PGD';
@@ -394,24 +394,24 @@ const PROJECT = {
       hud: ['3 · 11-BIT PTC & SATURATION', 'C3-PAN PTC: R² = +0.820 (g = 0.200)', 'C2E-PAN clips at 2047 DN (eff. 9.97 b)', 'Variance scaled α² into TOA solver', '#4ade80'],
       draw: (svg, mk, t) => {
         svg.append(mk('rect', { x: 48, y: 186, width: 504, height: 262, rx: 10, fill: 'rgba(13,13,20,0.9)', stroke: 'rgba(255,255,255,0.14)' }));
-        // Axis line + growing PTC fit line
+        // Axis line + growing PTC fit line (kept cleanly below stacked legends)
         const p = Math.min(1, 0.25 + 0.75 * ((t * 0.5) % 1.4));
         svg.append(mk('line', { x1: 86, y1: 404, x2: 520, y2: 404, stroke: 'rgba(255,255,255,0.28)' }));
-        svg.append(mk('line', { x1: 86, y1: 404, x2: 86, y2: 214, stroke: 'rgba(255,255,255,0.28)' }));
+        svg.append(mk('line', { x1: 86, y1: 404, x2: 86, y2: 244, stroke: 'rgba(255,255,255,0.28)' }));
         const xEnd = 96 + 330 * Math.min(1, p);
-        const yEnd = 382 - 146 * Math.min(1, p);
-        svg.append(mk('line', { x1: 96, y1: 382, x2: xEnd, y2: yEnd, stroke: '#4ade80', 'stroke-width': 2.8 }));
-        const pts = [[116,374],[152,360],[194,339],[228,325],[272,306],[316,288],[352,272],[394,251]];
+        const yEnd = 386 - 122 * Math.min(1, p);
+        svg.append(mk('line', { x1: 96, y1: 386, x2: xEnd, y2: yEnd, stroke: '#4ade80', 'stroke-width': 2.8 }));
+        const pts = [[116,379],[152,367],[194,350],[228,338],[272,322],[316,307],[352,294],[394,276]];
         pts.forEach(([px, py], i) => {
           const r = 5 + 1.5 * Math.sin(t * 3 + i * 0.8);
           svg.append(mk('circle', { cx: px, cy: py, r: px <= xEnd ? r : 0, fill: '#7dd3fc', stroke: '#0b0b0e', 'stroke-width': 1 }));
         });
         // Pulsing 2047 clipping ceiling
         const op = 0.5 + 0.45 * Math.abs(Math.sin(t * 3));
-        svg.append(mk('line', { x1: 478, y1: 212, x2: 478, y2: 404, stroke: '#f87171', 'stroke-dasharray': '5 4', 'stroke-width': 2.2, opacity: op }));
-        const clipLbl = mk('text', { x: 470, y: 230, 'text-anchor': 'end', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 }); clipLbl.textContent = '2047 DN CLIP (σ⁻²→0)';
-        const r2Lbl = mk('text', { x: 102, y: 232, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 600 }); r2Lbl.textContent = 'Var = σ_r² + g·μ  (R² = +0.820)';
-        svg.append(clipLbl, r2Lbl);
+        svg.append(mk('line', { x1: 478, y1: 244, x2: 478, y2: 404, stroke: '#f87171', 'stroke-dasharray': '5 4', 'stroke-width': 2.2, opacity: op }));
+        const r2Lbl = mk('text', { x: 98, y: 214, fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 }); r2Lbl.textContent = 'Var = σ_r² + g·μ  (R² = +0.820)';
+        const clipLbl = mk('text', { x: 470, y: 236, 'text-anchor': 'end', fill: '#fca5a5', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600 }); clipLbl.textContent = '2047 DN CLIP (σ⁻²→0)';
+        svg.append(r2Lbl, clipLbl);
       }
     },
     {
@@ -480,9 +480,9 @@ const PROJECT = {
           const t2 = mk('text', { x, y: 416, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 12 }); t2.textContent = nm;
           svg.append(t1, t2);
         });
-        const gap = mk('rect', { x: 100, y: 438, width: 400, height: 32, rx: 6, fill: 'rgba(212,149,58,0.14)', stroke: '#d4953a' });
-        const gt = mk('text', { x: 300, y: 459, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12.5 });
-        gt.textContent = 'PAN bandpass R² = 0.856  |  ~14% spectral gap (NOT noise)';
+        const gap = mk('rect', { x: 48, y: 436, width: 504, height: 38, rx: 6, fill: 'rgba(212,149,58,0.14)', stroke: '#d4953a' });
+        const gt = mk('text', { x: 300, y: 460, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12.5 });
+        gt.textContent = 'PAN fit R²=0.856 · ~14% spectral gap (not noise)';
         svg.append(gap, gt);
       }
     },
