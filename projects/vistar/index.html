@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VISTAR v2.2: Sovereign ISRO GeoFM (DOFA + LoRA), 5 m LISS-4 &amp; Cartosat-3 QA · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="100% sovereign ISRO EO flagship (LISS-3 + EOS-04 SAR + CartoDEM 30 m + 5 m LISS-4 + Cartosat-3): 5-city Indian LULC LOCO (1,053 chips), wavelength-dynamic DOFA GeoFM + LoRA zero-shot 5 m LISS-4 transfer (0.395 mIoU, 0.749 water IoU), 100% cloud-blackout fusion &amp; 56 m Cartosat-3 RPC fix.">
+<title>VISTAR v2.2: DOFA GeoFM Adaptation on Sovereign ISRO Imagery, 5 m LISS-4 &amp; Cartosat-3 QA · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Pretrained DOFA adaptation and evaluation on sovereign ISRO imagery (LISS-3 + EOS-04 SAR + CartoDEM 30 m + 5 m LISS-4 + Cartosat-3): 5-city Indian LULC LOCO (1,053 chips), DOFA + LoRA zero-shot 5 m LISS-4 transfer (0.395 mIoU, 0.749 water IoU), 100% cloud-blackout fusion &amp; 56 m Cartosat-3 RPC fix.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -469,7 +469,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 
 <section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
   <h2>Canonical Evidence Summary (v2.2)</h2>
-  <p class="ev-sub">Sovereign ISRO multi-sensor GeoFM (5 Indian biomes, 1,053 chips) + zero-shot 5.0 m LISS-4 transfer + Cartosat-3 56 m RPC correction.</p>
+  <p class="ev-sub">Pretrained DOFA adaptation and evaluation on sovereign ISRO multi-sensor imagery (5 Indian biomes, 1,053 chips) + zero-shot 5.0 m LISS-4 transfer + Cartosat-3 56 m RPC correction.</p>
   <div class="ev-scroll">
     <table class="ev-table">
       <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
@@ -556,7 +556,7 @@ figure .n{font-size:.82rem;color:var(--mute);margin:.4rem 0 0;line-height:1.36}
 <script>
 const PROJECT = {
   name: 'VISTAR v2.2',
-  lead: 'Sovereign ISRO optical/SAR EO, Applied GeoFM (DOFA + LoRA), and geometric QA: from fixing a 56 m RPC shift on 1.1 m Cartosat-3 imagery to 5-city Indian LULC (1,053 chips) and zero-shot cross-sensor transfer onto 5.0 m 3-band Bengaluru LISS-4.',
+  lead: 'Pretrained DOFA GeoFM adaptation & evaluation on sovereign ISRO optical/SAR imagery, plus geometric QA: from fixing a 56 m RPC shift on 1.1 m Cartosat-3 imagery to 5-city Indian LULC (1,053 chips) and zero-shot cross-sensor transfer onto 5.0 m 3-band Bengaluru LISS-4.',
   stats: [
     [0.395, 3, '', 'zero-shot 5 m LISS-4 mIoU', 'DOFA Probe · 0.749 water IoU ↗', '#sent-10'],
     [1053, 0, '', '5-city sovereign ISRO chips', '≥135.1 km LOCO gap · 0% nodata ↗', '#ev-canonical-section'],
@@ -738,7 +738,7 @@ const PROJECT = {
     ], n: 'Strict 5-fold Leave-One-City-Out splits (min inter-city separation 135.1 km, leakage_verified = true, 0% WorldCover nodata).' }
   ],
   hire: [
-    ['Builds sovereign EO + GeoFM end to end', 'From 11-bit Cartosat-3 RPC repair to 5-biome DOFA + LoRA and zero-shot 5.0 m LISS-4 transfer (41/41 CI tests).'],
+    ['Adapts pretrained DOFA on sovereign EO end to end', 'From 11-bit Cartosat-3 RPC repair to 5-biome DOFA + LoRA adaptation and zero-shot 5.0 m LISS-4 transfer (41/41 CI tests).'],
     ['Catches silent failures early', 'Found the 56 m RPC shift, blocked cloudy LISS-4 & DEM voids, and enforced 135 km LOCO separation.'],
     ['Ships with honest tradeoffs', 'Shows where GeoFMs win (zero-shot cross-sensor, ECE) and where compact CNNs/RF or FP32 ONNX win — blocking regressive INT8.'],
     ['Carries physics across domains', 'Astronomy cross-correlation became RPC alignment; wavelength-conditioned ViTs unify optical, SAR, and terrain.']
