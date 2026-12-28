@@ -132,11 +132,11 @@
           <p class="eo-role-line eo-enter eo-enter-2">
             <span class="eo-role-prefix">Focused on</span>
             <span class="eo-role-rotator" id="eo-role-rotator" aria-live="polite">
-              <span class="eo-role-item is-active">SAR &amp; Maritime ISR</span>
-              <span class="eo-role-item">Hyperspectral Detection</span>
-              <span class="eo-role-item">InSAR &amp; Physics-Informed ML</span>
-              <span class="eo-role-item">Sensor-Array Siting</span>
-              <span class="eo-role-item">Edge C++17 &amp; ONNX</span>
+              <span class="eo-role-item is-active">Optical EO &amp; GeoFMs</span>
+              <span class="eo-role-item">SAR &amp; Maritime ISR</span>
+              <span class="eo-role-item">Hyperspectral Imaging</span>
+              <span class="eo-role-item">InSAR &amp; Scientific ML</span>
+              <span class="eo-role-item">Cal/Val &amp; Sensor Integrity</span>
             </span>
           </p>
 
@@ -272,9 +272,9 @@
       </div>
       <div class="mw-pair mw-pair--3">
         <div class="mw-col mw-col--trio mw-col--physics" id="civil-eo-chapter" aria-labelledby="civil-eo-ch-head">
-          <span class="mw-ch-eyebrow">01 &middot; Civil EO &amp; Terrain</span>
+          <span class="mw-ch-eyebrow">01 &middot; Earth Observation &amp; Geospatial Intelligence</span>
           <h3 id="civil-eo-ch-head">Mapping &amp; deformation.</h3>
-          <p class="mw-ch-lead"><em>Calibrate &middot; Monitor &middot; Measure</em> &mdash; optical geometry and live L-band InSAR.</p>
+          <p class="mw-ch-lead"><em>Calibrate &middot; Adapt &middot; Monitor</em> &mdash; optical GeoFMs, geometry and L-band InSAR.</p>
           <canvas id="civil-eo-canvas" class="mw-canvas" aria-label="Animated preview cycling between VISTAR RPC pond registration and SHVAAS InSAR interferometric fringes"></canvas>
           <ol class="mw-steps">
             <li class="mw-step is-active"><a class="mw-step-link" href="projects/vistar/"><span class="mw-step-title">VISTAR <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>DOFA GeoFM &middot; 5 biomes &middot; 5 m LISS-4 &middot; 56 m RPC fix</small></a></li>
@@ -283,8 +283,8 @@
         </div>
 
         <div class="mw-col mw-col--trio mw-col--flagship" id="defence-isr-chapter" aria-labelledby="defence-isr-ch-head">
-          <span class="mw-ch-eyebrow">02 &middot; Defence ISR &amp; Sensing</span>
-          <h3 id="defence-isr-ch-head">All-weather detection.</h3>
+          <span class="mw-ch-eyebrow">02 &middot; Radar, Spectral &amp; Maritime Intelligence</span>
+          <h3 id="defence-isr-ch-head">All-weather sensing.</h3>
           <p class="mw-ch-lead"><em>Detect &middot; Unmix &middot; Triage</em> &mdash; maritime SAR and airborne hyperspectral.</p>
           <canvas id="defence-isr-canvas" class="mw-canvas" aria-label="Animated preview cycling between RADAR-HSI maritime radar sweep and VARNA spectral curves"></canvas>
           <ol class="mw-steps">
@@ -294,9 +294,9 @@
         </div>
 
         <div class="mw-col mw-col--trio mw-col--integrity" id="climate-qa-chapter" aria-labelledby="climate-qa-ch-head">
-          <span class="mw-ch-eyebrow">03 &middot; Climate SciML &amp; Integrity</span>
-          <h3 id="climate-qa-ch-head">Trusted telemetry &amp; evals.</h3>
-          <p class="mw-ch-lead"><em>Model &middot; Evaluate &middot; Verify</em> &mdash; OOD air-quality SciML and geolocation QA.</p>
+          <span class="mw-ch-eyebrow">03 &middot; Scientific ML &amp; Sensor Integrity</span>
+          <h3 id="climate-qa-ch-head">Trusted inference &amp; QA.</h3>
+          <p class="mw-ch-lead"><em>Model &middot; Evaluate &middot; Verify</em> &mdash; OOD SciML, Cal/Val and geolocation QA.</p>
           <canvas id="climate-qa-canvas" class="mw-canvas" aria-label="Animated preview cycling between TRINETRA smoke plume stations and DISHA GNSS spoofing drift"></canvas>
           <ol class="mw-steps">
             <li class="mw-step is-active"><a class="mw-step-link" href="projects/trinetra/"><span class="mw-step-title">TRINETRA <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>4.68M CPCB &middot; HistGBR vs PINN &middot; 90% conformal</small></a></li>
@@ -395,7 +395,7 @@
       </ul>
     </section>
 
-    <!-- Focus & Interest (aligned to 3 SpaceTech domains: Civil EO, Defence ISR, SciML & Integrity) -->
+    <!-- Focus & Interest (aligned to 3 SpaceTech domains: EO & GeoInt, Radar/Spectral/Maritime, SciML & Sensor Integrity) -->
     <section class="home-section wrap" id="focus" aria-labelledby="focus-heading">
       <div class="focus-split">
         <div class="focus-summary">
@@ -405,16 +405,16 @@
         </div>
         <div class="focus-list">
           <div class="focus-item">
-            <h3>Civil EO &amp; Geometric Truth</h3>
-            <p>A downstream model is only as trustworthy as its pixels. I care about catching RPC shifts, sensor drift, and atmospheric distortion before training—spanning optical geometry, L-band InSAR deformation, and multi-sensor fusion across real Indian scenes.</p>
+            <h3>Earth Observation &amp; Geometric Truth</h3>
+            <p>A downstream model is only as trustworthy as its pixels. I care about catching RPC shifts, sensor drift, and atmospheric distortion before training—spanning optical geometry, wavelength-aware GeoFM adaptation (<code>DOFA + LoRA</code>), L-band InSAR deformation, and multi-sensor fusion across real Indian biomes.</p>
           </div>
           <div class="focus-item">
-            <h3>All-Weather ISR &amp; Spectral Physics</h3>
+            <h3>Radar, Spectral &amp; Maritime Physics</h3>
             <p>Every band carries physical structure—from dual-pol SAR ocean backscatter to VNIR+SWIR reflectance under shadow. I work on physics-grounded detection, sub-pixel unmixing, and deterministic edge engines built for real clutter and bandwidth limits.</p>
           </div>
           <div class="focus-item">
-            <h3>Knowing When a Model Doesn&rsquo;t Know</h3>
-            <p>Accuracy on familiar splits says little about operational trust. I focus on leak-free spatial and out-of-distribution evaluation, honest baselines (including when trees beat PINNs), conformal uncertainty, false-alarm control, and sensor-integrity SLAs.</p>
+            <h3>Scientific ML &amp; Sensor Integrity</h3>
+            <p>Accuracy on familiar splits says little about operational trust. I focus on leak-free spatial and out-of-distribution evaluation, honest baselines (including when trees beat PINNs), conformal uncertainty, false-alarm control, and radiometric/geolocation Cal/Val SLAs.</p>
           </div>
           <div class="focus-item">
             <h3>From Research Questions to Shipped Systems</h3>
@@ -434,10 +434,10 @@
       <div class="cap-grid" id="skills" data-tools="collapsed">
         <article class="skills-card cap-card">
           <span class="cap-idx">01</span>
-          <h4>Optical EO &amp; Geometric QA</h4>
-          <p class="cap-tagline">Registration &middot; Multi-sensor fusion &middot; Mapping</p>
-          <p class="cap-methods"><strong>Methods:</strong> Sub-pixel 2D FFT RPC shift recovery, polygon-exact water/asset audits, optical-SAR-DEM alignment, and cross-city transfer.</p>
-          <div class="cap-libs"><span>Cartosat-3</span><span>LISS-3</span><span>CartoDEM</span><span>GDAL</span><span>Rasterio</span><span>GeoPandas</span></div>
+          <h4>Optical EO, GeoFMs &amp; Geometric QA</h4>
+          <p class="cap-tagline">Registration &middot; Foundation models &middot; Multi-sensor fusion</p>
+          <p class="cap-methods"><strong>Methods:</strong> Sub-pixel 2D FFT RPC shift recovery, wavelength-aware GeoFM adaptation (DOFA + LoRA), zero-shot cross-resolution transfer, and polygon-exact asset audits.</p>
+          <div class="cap-libs"><span>DOFA / LoRA</span><span>Cartosat-3</span><span>LISS-3 / 4</span><span>CartoDEM</span><span>GDAL</span><span>Rasterio</span></div>
         </article>
         <article class="skills-card cap-card">
           <span class="cap-idx">02</span>
@@ -597,7 +597,7 @@
     <section class="home-section wrap" id="more-about" aria-labelledby="more-about-heading">
       <div class="home-heading">
         <h2 id="more-about-heading">More About Me</h2>
-        <p>Beyond the eight flagship case studies, most of what fascinates me shares one thread: real-world systems operating under physical constraints, noise, and tight margins&mdash;whether through telescopes, cameras, rhythm, history, or hands-on hardware.</p>
+        <p>Beyond the six flagship case studies, my wider research archive explores one thread: physical systems operating under noise, incomplete observations, and tight computational constraints&mdash;whether through telescopes, cameras, rhythm, history, or hands-on hardware.</p>
       </div>
       <div class="pilot-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));" aria-label="Additional research and personal interests">
         <div class="pilot-card">
