@@ -384,7 +384,7 @@ const PROJECT = {
     { m: 'particles', stage: 'Lab', stagetech: 'Scaling Slider', h: 'Interactive TERCOM particle-scaling curve', x: true,
       plain: 'Slide particle count from 500 to 5,000 to compare NumPy vs C++17 execution time across 360 filter steps — showing why compiled kernels matter onboard aircraft.',
       tech: 'Measured scaling curve (360 steps) interpolating verified C++17 vs NumPy benchmarks at N = 500, 1,000, 2,000, and 5,000 particles.',
-      points: [['N = 500', '14.17 ms C++17 vs 95.47 ms NumPy'], ['N = 1,000', '23.39 ms C++17 vs 91.71 ms NumPy'], ['N = 5,000', '167.44 ms C++17 vs 352.25 ms NumPy']],
+      points: [['N = 500', '11.86 ms C++17 vs 65.79 ms NumPy (5.55×)'], ['N = 1,000', '23.12 ms C++17 vs 88.83 ms NumPy (3.84×)'], ['N = 2,000', '46.17 ms C++17 vs 133.08 ms NumPy (2.88×)'], ['N = 5,000', '116.05 ms C++17 vs 267.21 ms NumPy (2.30×)']],
       jargon: ['Particle density tradeoff', 'More particles handle rougher multi-modal valleys at the cost of linear CPU work.'],
       team: 'Directly grounded in the DISHA C++17 pybind11 benchmark.' },
     { m: 'geoid', stage: 'Geoid Fix', stagetech: 'EGM96 Offset', h: 'Correcting ellipsoidal vs mountain height',
