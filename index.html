@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261227d" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261229a" />
   <script defer src="assets/js/site.js?v=20261228a"></script>
   <script defer src="assets/js/mission-worlds.js?v=20261229a"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
@@ -269,6 +269,16 @@
         <h2 id="projects-heading">Selected Projects</h2>
         <p>Three SpaceTech domains, six projects &mdash; one flagship per domain paired with a complementary physics or QA study. Hover any row to preview.</p>
       </div>
+      <div class="mw-zone-bar" aria-hidden="true">
+        <div class="mw-zone mw-zone--civil">
+          <span>Civil &amp; Scientific EO</span>
+          <small>4 projects &middot; 2 domains</small>
+        </div>
+        <div class="mw-zone mw-zone--defence">
+          <span>Defence ISR</span>
+          <small>2 projects</small>
+        </div>
+      </div>
       <div class="mw-pair mw-pair--3">
         <div class="mw-col mw-col--trio mw-col--physics" id="civil-eo-chapter" aria-labelledby="civil-eo-ch-head">
           <span class="mw-ch-eyebrow">01 &middot; Civil EO &amp; Sensor Physics</span>
@@ -277,7 +287,7 @@
           <canvas id="civil-eo-canvas" class="mw-canvas" aria-label="Animated preview cycling between VISTAR Cartosat registration/fusion and SHVAAS InSAR interferometric fringes"></canvas>
           <ol class="mw-steps">
             <li class="mw-step is-active"><a class="mw-step-link" href="projects/vistar/"><span class="mw-step-title">VISTAR <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>Cartosat-2E/3 &middot; MTF &middot; Unrolled PGD</small></a></li>
-            <li class="mw-step"><a class="mw-step-link" href="projects/shvaas/"><span class="mw-step-title">SHVAAS</span><small>3 real NISAR AOIs &middot; MintPy 1.6.4 benchmark</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/shvaas/"><span class="mw-step-title">SHVAAS</span><small>3 NISAR AOIs &middot; InSAR inference &middot; MintPy 1.6.4</small></a></li>
           </ol>
         </div>
 
@@ -288,7 +298,7 @@
           <canvas id="climate-qa-canvas" class="mw-canvas" aria-label="Animated preview cycling between BHOOMI multi-sensor GeoFM wavelength routing with cloud-to-SAR handoff and DISHA EO geolocation and radiometric Cal/Val QA"></canvas>
           <ol class="mw-steps">
             <li class="mw-step is-active"><a class="mw-step-link" href="projects/bhoomi/"><span class="mw-step-title">BHOOMI <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>Clay v1.5 &middot; Prithvi-EO-2.0 &middot; DOFA &middot; STAC/Zarr/Dask</small></a></li>
-            <li class="mw-step"><a class="mw-step-link" href="projects/disha/"><span class="mw-step-title">DISHA</span><small>LISS-3 Cal/Val &middot; 2D CartoDEM &middot; RINEX &middot; 0/1,080 HMI</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/disha/"><span class="mw-step-title">DISHA</span><small>EO QA &middot; Drift &amp; anomaly &middot; 0/1,080 HMI</small></a></li>
           </ol>
         </div>
 
@@ -299,7 +309,7 @@
           <canvas id="defence-isr-canvas" class="mw-canvas" aria-label="Animated preview cycling between RADAR-HSI maritime radar sweep and VARNA spectral curves"></canvas>
           <ol class="mw-steps">
             <li class="mw-step is-active"><a class="mw-step-link" href="projects/radar-hsi/"><span class="mw-step-title">RADAR-HSI <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>xView3 F1 0.549 &middot; 89.7&times; C++17 &middot; 175K/s track store</small></a></li>
-            <li class="mw-step"><a class="mw-step-link" href="projects/varna/"><span class="mw-step-title">VARNA</span><small>ELMM &minus;88.5% shadow &middot; AVIRIS-NG &middot; 14 US scenes</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/varna/"><span class="mw-step-title">VARNA</span><small>Spectral learning &middot; ELMM &minus;88.5% &middot; 14 US scenes</small></a></li>
           </ol>
         </div>
       </div>
