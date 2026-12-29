@@ -17,6 +17,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:clip}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
@@ -58,7 +60,8 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 .stage,.deck{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:0;backdrop-filter:blur(10px)}
 .deck{display:flex;flex-direction:column;justify-content:space-between}
 .deck-body{flex:1 1 auto;overflow-y:auto}
-.step{display:none}.step.on{display:block}
+.step{display:none;animation:stepIn .35s ease}.step.on{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ch-points{padding-left:1.1rem;list-style:none}
 .ch-points li{position:relative;padding-left:.85rem;border-left:2px solid rgba(125,211,252,.5)}
 .jargon{background:rgba(255,255,255,.045);border-left:3px solid var(--box);border-radius:6px}
@@ -108,7 +111,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 </style>
 <!-- Shared standardized portfolio layout & runtime (do NOT duplicate rules inline) -->
 <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224n" />
-<link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261224n" />
+<link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261229a" />
 <script defer src="../../assets/js/deck-mode.js?v=20261224n"></script>
 </head>
 <body class="pl-mode">
@@ -719,10 +722,17 @@ function drawHud(title, l1, l2, l3, stroke = '#d4953a') {
   g.appendChild(mk('text', { x: 300, y: 122, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 15 })).textContent = l3;
   svg.appendChild(g);
 }
-function renderChapter(idx) {
+function renderChapter(idx, doScroll = false) {
   cur = Math.max(0, Math.min(PROJECT.chapters.length - 1, idx));
   [...pipe.children].forEach((p, i) => p.classList.toggle('on', i === cur));
   [...body.children].forEach((s, i) => s.classList.toggle('on', i === cur));
+  body.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  if (doScroll) {
+    const story = document.getElementById('story');
+    if (story && Math.abs(story.getBoundingClientRect().top) > 12) {
+      story.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
   pos.textContent = `${cur + 1} / ${PROJECT.chapters.length}`;
   btnPrev.disabled = cur === 0;
   btnNext.textContent = cur < PROJECT.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
@@ -740,7 +750,7 @@ function renderChapter(idx) {
 }
 
 pipe.innerHTML = PROJECT.chapters.map((c, i) => `<button type="button" class="pipe-pill${i === 0 ? ' on' : ''}">${c.pill}</button>`).join('');
-[...pipe.children].forEach((b, i) => b.onclick = () => renderChapter(i));
+[...pipe.children].forEach((b, i) => b.onclick = () => renderChapter(i, true));
 body.innerHTML = PROJECT.chapters.map((c, i) => `
   <article class="step${i === 0 ? ' on' : ''}">
     <small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small>
@@ -753,8 +763,14 @@ body.innerHTML = PROJECT.chapters.map((c, i) => `
     <p class="team"><b>What it shows:</b> ${c.team}</p>
   </article>
 `).join('');
-btnPrev.onclick = () => renderChapter(cur - 1);
-btnNext.onclick = () => cur < PROJECT.chapters.length - 1 ? renderChapter(cur + 1) : document.getElementById('gallery-s').scrollIntoView({ behavior: 'smooth' });
+btnPrev.onclick = () => renderChapter(cur - 1, true);
+btnNext.onclick = () => cur < PROJECT.chapters.length - 1 ? renderChapter(cur + 1, true) : document.getElementById('gallery-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (!id) { e.preventDefault(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
+  const el = document.getElementById(id);
+  if (el) { e.preventDefault(); el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+}));
 document.getElementById('bpl').onclick = () => { document.body.className = 'pl-mode'; document.querySelectorAll('.pl').forEach(e => e.style.display = ''); document.querySelectorAll('.te').forEach(e => e.style.display = 'none'); document.getElementById('bpl').classList.add('on'); document.getElementById('bte').classList.remove('on'); };
 document.getElementById('bte').onclick = () => { document.body.className = 'te-mode'; document.querySelectorAll('.pl').forEach(e => e.style.display = 'none'); document.querySelectorAll('.te').forEach(e => e.style.display = ''); document.getElementById('bte').classList.add('on'); document.getElementById('bpl').classList.remove('on'); };
 
