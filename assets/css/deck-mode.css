@@ -329,6 +329,34 @@ button.sec-btn.prim,
   line-height: 1.15 !important;
 }
 
+/* Global zero-spill containment: keep all gallery images, SVGs, and tables inside the allowed page width */
+#gallery-s,
+.ev-band,
+.dual-section,
+.sci-fig,
+#gallery-s .gal,
+#gallery-s .gal figure {
+  max-width: 1180px;
+  box-sizing: border-box;
+}
+#gallery-s .gal,
+#gallery-s .gal figure,
+.sci-fig {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+#gallery-s .gal figure img,
+#gallery-s .gal figure svg,
+.sci-fig img,
+.sci-fig svg {
+  display: block;
+  width: 100%;
+  max-width: 100% !important;
+  height: auto;
+  box-sizing: border-box;
+}
+
 /* Balanced single-page figure grids by exact card count — stretch to fill available viewport height */
 #gallery-s .gal {
   display: grid !important;

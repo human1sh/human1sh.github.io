@@ -468,6 +468,111 @@
     }
   }
 
+  function drawBhoomi(ctx, w, h, t) {
+    bgBase(ctx, w, h, '#0e1922');
+    // Subtle UTM chip grid
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.08)';
+    ctx.lineWidth = 1;
+    const step = Math.max(24, w / 10);
+    for (let x = 0; x < w; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 0; y < h; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    // Dynamic spectral wavelength beams (G, R, NIR, SWIR, C-band SAR) feeding a central GeoFM hub
+    const bands = [
+      ['0.56 µm', '#4ade80', 0.22],
+      ['0.65 µm', '#f87171', 0.36],
+      ['0.82 µm', '#fb923c', 0.50],
+      ['1.63 µm', '#d4953a', 0.64],
+      ['5.4 GHz', '#7dd3fc', 0.78],
+    ];
+    const hubX = w * 0.52, hubY = h * 0.53;
+    const cloudPhase = reduced ? 0.35 : (0.5 - 0.5 * Math.cos(t * 0.9));
+    const cloudy = cloudPhase > 0.52;
+
+    bands.forEach(([label, col, yf], i) => {
+      const sy = h * yf;
+      const sx = w * 0.08;
+      const isSar = i === 4;
+      const dimmed = cloudy && !isSar;
+      ctx.strokeStyle = dimmed ? 'rgba(148,163,184,0.22)' : col;
+      ctx.lineWidth = isSar && cloudy ? 2.6 : 1.5;
+      ctx.setLineDash(dimmed ? [4, 4] : []);
+      ctx.beginPath();
+      ctx.moveTo(sx + 10, sy);
+      ctx.quadraticCurveTo(w * 0.30, sy, hubX - 24, hubY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Moving photon / radar pulse packet
+      if (!dimmed) {
+        const u = ((t * (0.48 + i * 0.05) + i * 0.21) % 1);
+        const px = (1 - u) * (1 - u) * (sx + 10) + 2 * (1 - u) * u * (w * 0.30) + u * u * (hubX - 24);
+        const py = (1 - u) * (1 - u) * sy + 2 * (1 - u) * u * sy + u * u * hubY;
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(px, py, isSar && cloudy ? 4 : 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = dimmed ? 'rgba(180,185,195,0.45)' : col;
+      ctx.font = '600 8.5px ui-monospace, SFMono-Regular, monospace';
+      ctx.fillText(label, sx - 2, sy - 4);
+    });
+
+    // Rolling monsoon cloud mask overlay when cloudy
+    if (cloudy) {
+      const alpha = Math.min(0.42, (cloudPhase - 0.52) * 0.9);
+      ctx.fillStyle = `rgba(210, 224, 240, ${alpha})`;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.ellipse(w * (0.20 + 0.07 * i + Math.sin(t + i) * 0.015), h * (0.34 + 0.08 * (i % 2)), w * 0.12, h * 0.14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Central GeoFM token cube (Clay · Prithvi · DOFA)
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
+    ctx.fillStyle = 'rgba(14, 25, 38, 0.92)';
+    ctx.strokeStyle = cloudy ? '#7dd3fc' : '#d4953a';
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(hubX - 24, hubY - 26, 48, 52);
+    ctx.strokeRect(hubX - 24, hubY - 26, 48, 52);
+    ctx.fillStyle = cloudy ? '#7dd3fc' : '#f5c36a';
+    ctx.font = '700 8.5px ui-monospace, SFMono-Regular, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(cloudy ? 'SAR' : 'GeoFM', hubX, hubY - 4);
+    ctx.fillStyle = '#cfcbc0';
+    ctx.font = '600 7.5px ui-monospace, SFMono-Regular, monospace';
+    ctx.fillText(cloudy ? 'HOLD' : 'ViT', hubX, hubY + 10);
+    ctx.textAlign = 'left';
+
+    // Right: animated chunked STAC/Zarr output tile grid
+    const gx0 = w * 0.69, gy0 = h * 0.28, cell = Math.max(11, Math.min(18, w * 0.048));
+    const palette = ['#2d6a4f', '#b59469', '#d4953a', '#f87171', '#0096c7'];
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const idx = (r * 3 + c * 2) % palette.length;
+        const active = Math.floor(t * 4) % 16 === r * 4 + c;
+        ctx.fillStyle = palette[idx];
+        ctx.globalAlpha = active ? 0.95 : 0.45 + 0.12 * pulse;
+        ctx.fillRect(gx0 + c * (cell + 2), gy0 + r * (cell + 2), cell, cell);
+        if (active) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(gx0 + c * (cell + 2), gy0 + r * (cell + 2), cell, cell);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    // Output connector arrow
+    ctx.strokeStyle = 'rgba(212, 149, 58, 0.72)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(hubX + 24, hubY); ctx.lineTo(gx0 - 6, gy0 + cell * 2 + 2); ctx.stroke();
+
+    pill(ctx, cloudy ? 'BHOOMI · 100% cloud → EOS-04 SAR fallback' : 'BHOOMI v1.0 · Clay · Prithvi · DOFA · Zarr', cloudy ? '#7dd3fc' : '#f5c36a');
+  }
+
   function init() {
     const trioDefs = [
       {
@@ -480,20 +585,20 @@
         lock: null,
       },
       {
+        sec: document.getElementById('climate-qa-chapter'),
+        canvas: setupCanvas(document.getElementById('climate-qa-canvas')),
+        draws: [
+          (ctx, w, h, t) => drawBhoomi(ctx, w, h, t),      // BHOOMI ★
+          (ctx, w, h, t) => drawDefence(ctx, w, h, 3, t),  // DISHA
+        ],
+        lock: null,
+      },
+      {
         sec: document.getElementById('defence-isr-chapter'),
         canvas: setupCanvas(document.getElementById('defence-isr-canvas')),
         draws: [
           (ctx, w, h, t) => drawDefence(ctx, w, h, 0, t),  // RADAR-HSI ★
           (ctx, w, h, t) => drawDefence(ctx, w, h, 1, t),  // VARNA
-        ],
-        lock: null,
-      },
-      {
-        sec: document.getElementById('climate-qa-chapter'),
-        canvas: setupCanvas(document.getElementById('climate-qa-canvas')),
-        draws: [
-          (ctx, w, h, t) => drawCivil(ctx, w, h, 3, t),    // TRINETRA ★
-          (ctx, w, h, t) => drawDefence(ctx, w, h, 3, t),  // DISHA
         ],
         lock: null,
       },

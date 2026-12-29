@@ -25,7 +25,7 @@
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
   <link rel="stylesheet" href="assets/css/site.css?v=20261227d" />
   <script defer src="assets/js/site.js?v=20261228a"></script>
-  <script defer src="assets/js/mission-worlds.js?v=20261228b"></script>
+  <script defer src="assets/js/mission-worlds.js?v=20261229a"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
   <script type="application/ld+json">
   {
@@ -271,18 +271,29 @@
       </div>
       <div class="mw-pair mw-pair--3">
         <div class="mw-col mw-col--trio mw-col--physics" id="civil-eo-chapter" aria-labelledby="civil-eo-ch-head">
-          <span class="mw-ch-eyebrow">01 &middot; Earth Observation &amp; Geospatial Intelligence</span>
+          <span class="mw-ch-eyebrow">01 &middot; Civil EO &amp; Sensor Physics</span>
           <h3 id="civil-eo-ch-head">Mapping &amp; deformation.</h3>
           <p class="mw-ch-lead"><em>Calibrate &middot; Align &middot; Fuse</em> &mdash; VHR sensor physics, unrolled pansharpening and L-band InSAR.</p>
           <canvas id="civil-eo-canvas" class="mw-canvas" aria-label="Animated preview cycling between VISTAR Cartosat registration/fusion and SHVAAS InSAR interferometric fringes"></canvas>
           <ol class="mw-steps">
-            <li class="mw-step is-active"><a class="mw-step-link" href="projects/vistar/"><span class="mw-step-title">VISTAR <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>Cartosat-2E/3 &middot; MTF &middot; Unrolled PGD &middot; Kurnool PV audit</small></a></li>
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/vistar/"><span class="mw-step-title">VISTAR <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>Cartosat-2E/3 &middot; MTF &middot; Unrolled PGD</small></a></li>
             <li class="mw-step"><a class="mw-step-link" href="projects/shvaas/"><span class="mw-step-title">SHVAAS</span><small>3 real NISAR AOIs &middot; MintPy 1.6.4 benchmark</small></a></li>
           </ol>
         </div>
 
+        <div class="mw-col mw-col--trio mw-col--integrity" id="climate-qa-chapter" aria-labelledby="climate-qa-ch-head">
+          <span class="mw-ch-eyebrow">02 &middot; GeoFM &amp; Cal/Val Integrity</span>
+          <h3 id="climate-qa-ch-head">Foundation models &amp; QA.</h3>
+          <p class="mw-ch-lead"><em>Curate &middot; Transfer &middot; Verify</em> &mdash; multi-GeoFM benchmarks, STAC/Zarr and Cal/Val integrity.</p>
+          <canvas id="climate-qa-canvas" class="mw-canvas" aria-label="Animated preview cycling between BHOOMI multi-sensor GeoFM wavelength routing with cloud-to-SAR handoff and DISHA EO geolocation and radiometric Cal/Val QA"></canvas>
+          <ol class="mw-steps">
+            <li class="mw-step is-active"><a class="mw-step-link" href="projects/bhoomi/"><span class="mw-step-title">BHOOMI <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>Clay v1.5 &middot; Prithvi-EO-2.0 &middot; DOFA &middot; STAC/Zarr/Dask</small></a></li>
+            <li class="mw-step"><a class="mw-step-link" href="projects/disha/"><span class="mw-step-title">DISHA</span><small>LISS-3 Cal/Val &middot; 2D CartoDEM &middot; RINEX &middot; 0/1,080 HMI</small></a></li>
+          </ol>
+        </div>
+
         <div class="mw-col mw-col--trio mw-col--flagship" id="defence-isr-chapter" aria-labelledby="defence-isr-ch-head">
-          <span class="mw-ch-eyebrow">02 &middot; Radar, Spectral &amp; Maritime Intelligence</span>
+          <span class="mw-ch-eyebrow">03 &middot; Defence ISR &amp; Maritime</span>
           <h3 id="defence-isr-ch-head">All-weather sensing.</h3>
           <p class="mw-ch-lead"><em>Detect &middot; Unmix &middot; Triage</em> &mdash; maritime SAR and airborne hyperspectral.</p>
           <canvas id="defence-isr-canvas" class="mw-canvas" aria-label="Animated preview cycling between RADAR-HSI maritime radar sweep and VARNA spectral curves"></canvas>
@@ -291,23 +302,13 @@
             <li class="mw-step"><a class="mw-step-link" href="projects/varna/"><span class="mw-step-title">VARNA</span><small>ELMM &minus;88.5% shadow &middot; AVIRIS-NG &middot; 14 US scenes</small></a></li>
           </ol>
         </div>
-
-        <div class="mw-col mw-col--trio mw-col--integrity" id="climate-qa-chapter" aria-labelledby="climate-qa-ch-head">
-          <span class="mw-ch-eyebrow">03 &middot; Scientific ML &amp; Sensor Integrity</span>
-          <h3 id="climate-qa-ch-head">Trusted inference &amp; QA.</h3>
-          <p class="mw-ch-lead"><em>Model &middot; Evaluate &middot; Verify</em> &mdash; OOD SciML, Cal/Val and geolocation QA.</p>
-          <canvas id="climate-qa-canvas" class="mw-canvas" aria-label="Animated preview cycling between TRINETRA smoke plume stations and DISHA EO geolocation and radiometric Cal/Val QA"></canvas>
-          <ol class="mw-steps">
-            <li class="mw-step is-active"><a class="mw-step-link" href="projects/trinetra/"><span class="mw-step-title">TRINETRA <span class="mw-tag" title="Domain flagship">&#9733;</span></span><small>4.68M CPCB &middot; HistGBR vs PINN &middot; 90% conformal</small></a></li>
-            <li class="mw-step"><a class="mw-step-link" href="projects/disha/"><span class="mw-step-title">DISHA</span><small>LISS-3 Cal/Val &middot; 2D CartoDEM &middot; RINEX &middot; 0/1,080 HMI</small></a></li>
-          </ol>
-        </div>
       </div>
 
       <!-- Collapsed Exploratory & Archive Drawer (all live URLs preserved) -->
       <details class="p222-archive">
-        <summary>Exploratory prototypes &amp; astrophysics archive <span>(LUMEN &middot; NETRA &middot; KINETIC &middot; AUTO-GASP &middot; UVIT PSF &middot; CELL-PINN)</span></summary>
+        <summary>Climate SciML, exploratory prototypes &amp; astrophysics archive <span>(TRINETRA &middot; LUMEN &middot; NETRA &middot; KINETIC &middot; AUTO-GASP &middot; UVIT PSF &middot; CELL-PINN)</span></summary>
         <div class="p222-archive-grid">
+          <a href="projects/trinetra/"><strong>TRINETRA</strong><span>Climate SciML &middot; 4.68M CPCB, HistGBR vs PINN, 90% conformal</span></a>
           <a href="projects/lumen/"><strong>LUMEN</strong><span>Urban nightscapes &amp; radiance-conserving super-resolution (<code>460 &rarr; 4.8 m</code>)</span></a>
           <a href="projects/netra/"><strong>NETRA (CHAKRA)</strong><span>Terrain-aware radar/EO-IR siting (<code>24.03 ms</code> C++17 viewshed DP)</span></a>
           <a href="projects/kinetic/"><strong>KINETIC</strong><span>Galaxy outer-disk SFR pipeline (<code>0.366%</code> flux error, IIA)</span></a>
@@ -340,7 +341,7 @@
             <div class="timeline-title">Independent Researcher</div>
             <div class="timeline-org">Self-Employed &middot; Nagpur, India</div>
             <p class="timeline-desc">Developed independent research prototypes across SAR, hyperspectral imaging, optical EO and physics-informed ML. Focused on reproducible evaluation, uncertainty analysis and efficient C++17/ONNX implementations.</p>
-            <p class="timeline-links"><a class="text-link" href="projects/vistar/">VISTAR</a> &middot; <a class="text-link" href="projects/shvaas/">SHVAAS</a> &middot; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a> &middot; <a class="text-link" href="projects/varna/">VARNA</a> &middot; <a class="text-link" href="projects/trinetra/">TRINETRA</a> &middot; <a class="text-link" href="projects/disha/">DISHA</a></p>
+            <p class="timeline-links"><a class="text-link" href="projects/vistar/">VISTAR</a> &middot; <a class="text-link" href="projects/shvaas/">SHVAAS</a> &middot; <a class="text-link" href="projects/bhoomi/">BHOOMI</a> &middot; <a class="text-link" href="projects/disha/">DISHA</a> &middot; <a class="text-link" href="projects/radar-hsi/">RADAR-HSI</a> &middot; <a class="text-link" href="projects/varna/">VARNA</a> &middot; <a class="text-link" href="projects/trinetra/">TRINETRA</a></p>
           </div>
         </li>
         <li>

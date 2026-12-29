@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BHOOMI v1.0: Sovereign Multi-GeoFM Indian EO Benchmark &amp; Cloud-Native Stack · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Leak-free 5-biome free ISRO multi-sensor GeoFM benchmark (Clay v1.5, Prithvi-EO-2.0-300M, DOFA+LoRA vs RandomForest &amp; FusionUNet) with 100% monsoon cloud continuity, zero-shot 5.0 m LISS-4 transfer, STAC 1.0/COG/Zarr v3/Dask, int8 cross-city retrieval &amp; SpotDiff change detection." />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b0b0e;--card:rgba(16,16,20,.9);--line:rgba(255,255,255,.12);
+  --ink:#f4f2ec;--muted:#b2b0ba;--box:#d4953a;--acc:#7dd3fc;--ok:#4ade80;--bad:#f87171;--par:#fbbf24;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Source Sans 3",system-ui,sans-serif;--serif:"STIX Two Text",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:clip}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,11,14,.38) 0%,rgba(11,11,14,.56) 48%,rgba(11,11,14,.74) 100%),
+    url('../../images/projects/cover-bhoomi.jpg') center/cover no-repeat;
+  filter:brightness(.95) saturate(1.12);
+}
+header.hero,main,section.ev-band,section#gallery-s,section.dual-section{position:relative;z-index:1}
+a{color:var(--box);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;border-radius:4px;font-size:.86em;color:var(--ink)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--box));z-index:40}
+.topnav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(11,11,14,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
+.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink);background:rgba(11,11,14,.6);text-decoration:none}
+.topnav a.back:hover{border-color:var(--box);color:var(--box)}
+.topnav a.gh{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+.hero{min-height:100vh;padding:84px 24px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.hero-inner{max-width:960px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(125,211,252,.35);background:rgba(11,11,14,.6);padding:4px 13px;border-radius:999px;margin-bottom:14px;backdrop-filter:blur(6px)}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.02em;margin:0 0 .25rem;line-height:1.02;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.7rem);color:#f5c36a;margin:0 0 1.1rem;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.hero-lead{font-size:1.12rem;max-width:72ch;margin:0 auto 1.5rem;color:rgba(244,242,236,.92);text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left;padding:16px 20px;border-radius:12px;background:rgba(16,16,20,.78);backdrop-filter:blur(8px);border:1px solid var(--line);margin:0 auto 1.15rem;max-width:940px}
+.hero-meta span{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.hero-meta strong{font-size:.93rem;color:var(--ink)}
+.hero-origin{font-family:var(--mono);font-size:.8rem;color:rgba(244,242,236,.82);margin:0 0 1.35rem}
+.hero-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.tog{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.tog button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);cursor:pointer}
+.tog button.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+.hero-hooks{display:inline-flex;flex-wrap:wrap;gap:10px}
+.hero-hooks a{display:inline-flex;align-items:center;gap:6px;padding:.46rem 1.2rem;border-radius:999px;font-family:var(--mono);font-size:.88rem;border:1px solid var(--line);color:var(--ink);background:rgba(11,11,14,.62);text-decoration:none}
+.hero-hooks a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.78rem;color:var(--muted);text-decoration:none}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.story-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+.stage,.deck{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:0;backdrop-filter:blur(10px)}
+.deck{display:flex;flex-direction:column;justify-content:space-between}
+.deck-body{flex:1 1 auto;overflow-y:auto}
+.step{display:none}.step.on{display:block}
+.ch-points{padding-left:1.1rem;list-style:none}
+.ch-points li{position:relative;padding-left:.85rem;border-left:2px solid rgba(125,211,252,.5)}
+.jargon{background:rgba(255,255,255,.045);border-left:3px solid var(--box);border-radius:6px}
+.jargon b{display:block;font-family:var(--mono);font-size:.8rem;color:var(--box);letter-spacing:.04em;margin-bottom:.18rem;text-transform:uppercase}
+.team{border-top:1px dashed var(--line);padding-top:.55rem;color:rgba(244,242,236,.85)}
+.team b{color:var(--acc);font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--line)}
+.deck-nav button{padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--ink);font-family:var(--mono);font-size:.84rem;cursor:pointer}
+.deck-nav button:disabled{opacity:.38;cursor:not-allowed}
+.deck-pos{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.pipe-pill{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,14,.65);color:var(--muted);font-family:var(--mono);cursor:pointer}
+.pipe-pill.on{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
+
+#gallery-s{max-width:1180px;margin:0 auto}
+.gal figure{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0;overflow:hidden;cursor:zoom-in}
+.gal figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+.gal figcaption{font-family:var(--serif);color:var(--ink)}
+.gal .n{color:var(--muted)}
+.kpi-band{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.kpi-band .kpi-item b{font-family:var(--serif);color:var(--box)}
+.sec-btn{display:inline-flex;align-items:center;gap:6px;padding:.38rem 1rem;border-radius:999px;font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);background:rgba(11,11,14,.72);color:var(--ink);text-decoration:none}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec-head h2{font-family:var(--serif);margin:0}
+.dual-section{max-width:1180px;margin:0 auto;padding:72px 22px 96px}
+.dual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.dual-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--box);border-radius:12px;padding:18px 20px;backdrop-filter:blur(10px)}
+.dual-card h3{font-family:var(--serif);margin:0 0 8px}
+.dual-card ul{margin:0;padding-left:1.1rem;color:rgba(244,242,236,.86)}
+.dual-card li{margin-bottom:6px}
+.hire-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.hire-grid div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--box);border-radius:12px;padding:14px 16px;backdrop-filter:blur(10px)}
+.hire-grid h3{font-family:var(--serif);font-size:1.02rem;margin:0 0 6px}
+.hire-grid p{font-size:.89rem;color:rgba(244,242,236,.84);margin:0;line-height:1.42}
+.cta-row{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 22px;backdrop-filter:blur(10px)}
+.cta-row h2{font-family:var(--serif);margin:0;font-size:clamp(1.18rem,2vw,1.45rem)}
+.cta-links{display:flex;flex-wrap:wrap;gap:9px}
+.cta-links a{display:inline-flex;align-items:center;padding:7px 15px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.88rem;text-decoration:none}
+.cta-links a.prim{background:var(--box);border-color:var(--box);color:#0b0b0e}
+#lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,5,8,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:96vw;max-height:92vh;border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+
+@media(max-width:900px){
+  .hero-meta,.dual-grid,.hire-grid{grid-template-columns:1fr}
+  .story-pin{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224n" />
+<link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261229a" />
+<style>
+/* Page-local overrides: ensure wrapped chapter titles & natural-height image gallery with zero overlap */
+.deck-body .step h2{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.18 !important;font-size:clamp(1.26rem,1.9vw,1.62rem) !important}
+#gallery-s{width:100% !important;max-width:1180px !important;height:auto !important;min-height:0 !important;margin:0 auto !important;padding:56px 22px 48px !important;display:flex !important;flex-direction:column !important;gap:18px !important;box-sizing:border-box !important;overflow:hidden !important}
+#gallery-s .gal{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-auto-rows:auto !important;align-items:start !important;gap:16px !important;flex:0 0 auto !important;width:100% !important;max-width:100% !important;min-height:0 !important}
+#gallery-s .gal figure{width:100% !important;max-width:100% !important;height:auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;justify-content:flex-start !important;gap:8px !important;padding:12px !important;overflow:hidden !important;background:var(--card) !important;border:1px solid var(--line) !important;border-radius:12px !important;box-sizing:border-box !important}
+#gallery-s .gal figure:first-child{grid-column:span 2}
+#gallery-s .gal figure img{display:block !important;width:100% !important;max-width:100% !important;height:auto !important;aspect-ratio:16/9 !important;object-fit:contain !important;background:#fff !important;border-radius:6px !important}
+#gallery-s .gal figcaption{font-size:.98rem !important;line-height:1.25 !important;color:var(--ink) !important;margin:0 !important;overflow-wrap:anywhere}
+#gallery-s .gal .n{font-size:.82rem !important;line-height:1.35 !important;color:var(--muted) !important;margin:0 !important;overflow-wrap:anywhere}
+#gallery-s .kpi-band{position:relative !important;z-index:2 !important;width:100% !important;max-width:100% !important;margin-top:8px !important;box-sizing:border-box !important}
+@media(max-width:900px){
+  #gallery-s .gal{grid-template-columns:1fr !important}
+  #gallery-s .gal figure:first-child{grid-column:auto}
+}
+</style>
+<script defer src="../../assets/js/deck-mode.js?v=20261224n"></script>
+</head>
+<body class="pl-mode">
+<div id="bar"></div>
+<nav class="topnav" aria-label="Project navigation">
+  <a class="back" href="../../#projects">&larr; All projects</a>
+  <a class="gh" href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener">GitHub &nearr;</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">GeoFM &amp; Cloud-Native EO &middot; Mini India Earth-Bench</div>
+    <h1>BHOOMI v1.0</h1>
+    <p class="hero-sub">Every foundation model wins a different regime of Indian Earth Observation.</p>
+    <p class="hero-lead">A leak-free, zero-Cartosat-imagery benchmark across <strong>5 contrasting Indian biomes</strong> (<code>1,053</code> free ISRO <code>LISS-3 + EOS-04 SAR + CartoDEM</code> chips + <code>120</code> zero-shot <code>5.0 m</code> 3-band <code>LISS-4</code> chips) comparing <strong>Clay v1.5</strong>, <strong>Prithvi-EO-2.0-300M</strong>, and <strong>DOFA+LoRA</strong> against <code>RandomForest</code> and an edge <code>FusionUNet</code> — packaged in validated <code>STAC 1.0 / COG / Zarr v3 / Dask</code>.</p>
+    <div class="hero-meta">
+      <div><span>Free ISRO Data</span><strong>LISS-3 (24 m) &middot; LISS-4 (5.0 m) &middot; EOS-04 SAR &middot; CartoDEM</strong></div>
+      <div><span>3 GeoFMs Benchmarked</span><strong>Clay v1.5 Large &middot; Prithvi-EO-2.0-300M &middot; DOFA ViT-Base</strong></div>
+      <div><span>Cloud-Native &amp; Verified</span><strong>STAC 1.0 + 140 COGs + Zarr v3 &middot; 0.0 Dask err &middot; 29/29 pytest</strong></div>
+    </div>
+    <p class="hero-origin">5-fold LOCO (&ge;135.1 km gap, 8 leakage guards) &middot; 11 animated chapters &middot; 7 verified figures</p>
+    <div class="hero-controls">
+      <div class="tog" role="group" aria-label="Reading level">
+        <span>Read:</span>
+        <button id="bpl" class="on" type="button">Plain English</button>
+        <button id="bte" type="button">Technical</button>
+      </div>
+      <nav class="hero-hooks" aria-label="Jump to section">
+        <a class="prim" href="#story">Explore the animations &darr;</a>
+        <a href="#ev-canonical-section">Benchmark table &darr;</a>
+      </nav>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story">Scroll to start &darr;</a>
+</header>
+
+<main class="wrap" id="story">
+  <div class="story-shell">
+    <div class="story-pin">
+      <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
+      <div class="stage">
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="Interactive animated BHOOMI v1.0 multi-GeoFM mechanism"></svg>
+      </div>
+      <div class="deck">
+        <div class="deck-body" id="deck-body"></div>
+        <div class="deck-nav">
+          <button id="btn-prev" type="button" disabled>&larr; Prev</button>
+          <span class="deck-pos" id="deck-pos">1 / 11</span>
+          <button id="btn-next" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="ev-band" id="ev-canonical-section" aria-labelledby="ev-title">
+  <h2 id="ev-title">Canonical Evidence Summary — Mini India Earth-Bench (v1.0)</h2>
+  <p class="ev-sub">Every number traces directly to tracked JSON reports (<code>dofa_geofm_eval.json</code>, <code>prithvi_loco_eval.json</code>, <code>clay_loco_eval.json</code>, <code>patch_retrieval_dofa_eval.json</code>, <code>stac_parity_report.json</code>, <code>cloud_native_bench.json</code>) on identical 5-fold <code>LOCO &ge; 135 km</code> splits.</p>
+  <div class="ev-scroll">
+    <table class="ev-table">
+      <thead>
+        <tr>
+          <th>Model / System</th>
+          <th>5-Fold LOCO mIoU &uarr;</th>
+          <th>mF1 &uarr; / ECE &darr;</th>
+          <th>100% Cloud (mIoU / Water)</th>
+          <th>Zero-Shot 5.0 m LISS-4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Clay v1.5 Large</strong> <span class="ev-tag">265/265 keys</span></td>
+          <td><strong>0.3621</strong> (#1 clear)</td>
+          <td><strong>0.4987</strong> / 0.0656</td>
+          <td>0.2969 / 0.3232</td>
+          <td>0.2298 / 0.032 water</td>
+        </tr>
+        <tr>
+          <td><strong>Prithvi-EO-2.0-300M</strong> <span class="ev-tag">0-pads B02/B07</span></td>
+          <td>0.3519 (+2.5 vs RF)</td>
+          <td>0.4858 / <strong>0.0580</strong> (#1)</td>
+          <td>0.2837 / 0.2832</td>
+          <td><em>&mdash; (3 missing HLS bands)</em></td>
+        </tr>
+        <tr>
+          <td><strong>RandomForest</strong> <span class="ev-tag">9-ch bal.</span></td>
+          <td>0.3271</td>
+          <td>0.4598 / 0.1246</td>
+          <td><em>&mdash; (cannot mask)</em></td>
+          <td><em>&mdash; (fixed channels)</em></td>
+        </tr>
+        <tr>
+          <td><strong>FusionUNet</strong> <span class="ev-tag">&lt;150K edge</span></td>
+          <td>0.3083</td>
+          <td>0.4398 / 0.1418</td>
+          <td><strong>0.3025 / 0.3579</strong> (#1)</td>
+          <td><em>&mdash; (fixed channels)</em></td>
+        </tr>
+        <tr>
+          <td><strong>DOFA + LoRA (r=8)</strong> <span class="ev-tag">3.5% train.</span></td>
+          <td>0.2881</td>
+          <td>0.4199 / 0.1220</td>
+          <td>0.2926 / 0.3440</td>
+          <td>0.3804 / <strong>0.749 water</strong></td>
+        </tr>
+        <tr>
+          <td><strong>DOFA Frozen Probe</strong> <span class="ev-tag">3.1% train.</span></td>
+          <td>0.2726</td>
+          <td>0.4016 / 0.1378</td>
+          <td>0.2674 / 0.3498 (#1 MNDWI)</td>
+          <td><strong>0.3947</strong> / 0.741 (ECE <strong>0.076</strong>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="sci-fig">
+    <svg class="sci-fig-svg" viewBox="0 0 820 190" role="img" aria-label="BHOOMI v1.0 multi-sensor GeoFM and cloud-native EO pipeline schematic">
+      <rect x="16" y="34" width="180" height="112" rx="10" fill="rgba(125,211,252,0.10)" stroke="#7dd3fc" stroke-width="1.5"/>
+      <text x="106" y="72" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">1. FREE ISRO DATA</text>
+      <text x="106" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">LISS-3/4 + EOS-04 + DEM</text>
+      <text x="106" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">1,053 + 120 chips &middot; QA</text>
+      <text x="208" y="96" text-anchor="middle" fill="#d4953a" font-size="20">&rarr;</text>
+      <rect x="220" y="34" width="180" height="112" rx="10" fill="rgba(212,149,58,0.10)" stroke="#d4953a" stroke-width="1.5"/>
+      <text x="310" y="72" text-anchor="middle" fill="#d4953a" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">2. STAC / COG / ZARR</text>
+      <text x="310" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">Lazy Xarray / Dask</text>
+      <text x="310" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">140/140 COGs &middot; 0.0 err</text>
+      <text x="412" y="96" text-anchor="middle" fill="#d4953a" font-size="20">&rarr;</text>
+      <rect x="424" y="34" width="180" height="112" rx="10" fill="rgba(74,222,128,0.10)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="514" y="72" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">3. 3-GEOFM LOCO</text>
+      <text x="514" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">Clay &middot; Prithvi &middot; DOFA</text>
+      <text x="514" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">&ge;135 km &middot; ECE 0.058</text>
+      <text x="616" y="96" text-anchor="middle" fill="#d4953a" font-size="20">&rarr;</text>
+      <rect x="628" y="34" width="176" height="112" rx="10" fill="rgba(251,191,36,0.10)" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="716" y="72" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">4. RETRIEVAL &amp; CD</text>
+      <text x="716" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">int8 Lens + SpotDiff</text>
+      <text x="716" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">Water R@5 85% &middot; 3.98&times;</text>
+    </svg>
+    <figcaption><strong>What is shown:</strong> End-to-end BHOOMI v1.0 pipeline from free ISRO Bhoonidhi archives through cloud-native <code>STAC/COG/Zarr</code> packaging to 3-GeoFM <code>LOCO</code> evaluation, monsoon blackout fallback, and cross-city retrieval. <strong>Caveat:</strong> WorldCover 2021 vs 2026 imagery introduces 5-year label drift; Clay&rsquo;s <code>LISS-4</code> water drop reflects normalization &amp; missing-SWIR sensitivity.</figcaption>
+  </figure>
+</section>
+
+<section id="gallery-s" aria-labelledby="gal-title">
+  <div class="sec-head">
+    <h2 id="gal-title">The results in figures</h2>
+  </div>
+  <div class="gal" id="gal-grid"></div>
+  <div class="kpi-band" id="kpi-band"></div>
+  <div class="sec-foot">
+    <a class="sec-btn prim" href="#dual-use">Limitations &amp; team fit &darr;</a>
+  </div>
+</section>
+
+<section class="dual-section" id="dual-use">
+  <div class="sec-head">
+    <h2>Applications &amp; honest limitations</h2>
+    <div class="sec-nav">
+      <a class="sec-btn" href="#gallery-s">&larr; Figures &uarr;</a>
+      <a class="sec-btn" href="#">Top &uarr;</a>
+    </div>
+  </div>
+  <div class="dual-grid">
+    <div class="dual-card">
+      <h3>Real-World EO &amp; Platform Value</h3>
+      <ul>
+        <li><strong>Monsoon-resilient India mapping:</strong> Seamless optical &rarr; <code>EOS-04</code> C-band SAR + <code>CartoDEM</code> handoff retains <code>0.344&ndash;0.358</code> water IoU even when optical bands are 100% blacked out.</li>
+        <li><strong>Model-selection clarity:</strong> Quantifies exact tradeoffs across foundation models (<code>Clay v1.5</code> clear sky, <code>Prithvi-EO-2.0</code> calibration, <code>DOFA</code> cross-sensor <code>LISS-4</code> &amp; minority water retrieval) and <code>&lt;150K</code> edge CNNs.</li>
+        <li><strong>Cloud-native interoperability:</strong> Range-ready <code>STAC 1.0</code> + <code>COG</code> + <code>Zarr v3</code> with lazy <code>Xarray/Dask</code> reads and honest disk/throughput benchmarks vs. monolithic <code>.npz</code>.</li>
+      </ul>
+    </div>
+    <div class="dual-card">
+      <h3>Honest Limitations &amp; Next Steps</h3>
+      <ul>
+        <li><strong>Modest absolute mIoU (0.36 max):</strong> Expected under strict unseen-city <code>LOCO (&ge;135 km)</code>, coarse <code>24 m</code> mixed pixels, <code>1,053</code> chips, and a 5-year gap between <code>WorldCover 2021</code> labels and <code>2026</code> imagery.</li>
+        <li><strong>Clay LISS-4 water collapse (0.032):</strong> Missing SWIR combined with per-chip z-score preprocessing degraded Clay on 3-band <code>5.0 m LISS-4</code> water while <code>DOFA</code> thrived (<code>0.749</code>) — next step: test fixed physical scaling for Clay.</li>
+        <li><strong>Pretrained seasonal CD pair:</strong> <code>SpotDiff</code> verified radiometric normalization on a 5-day Dec revisit (<code>|&Delta;NDVI| 3&times;</code> lower) using <code>tiny</code> weights; swapping in a pre- vs. post-monsoon pair with <code>DOFA_ViT_base</code> completes seasonal CD.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hire-grid">
+    <div><h3>Multi-GeoFM rigor</h3><p>Head-to-head <code>Clay v1.5</code>, <code>Prithvi-EO-2.0</code>, and <code>DOFA+LoRA</code> vs. honest <code>RF</code> and edge <code>FusionUNet</code> baselines.</p></div>
+    <div><h3>Leak-free evaluation</h3><p>5-fold <code>LOCO &ge; 135 km</code>, 8 automated leakage assertions, bootstrap CIs, and pre/post <code>ECE</code> calibration.</p></div>
+    <div><h3>Cloud-native EO stack</h3><p><code>STAC 1.0.0</code>, <code>140/140</code> valid COGs, <code>Zarr v3</code>, lazy <code>Xarray/Dask</code>, <code>0.0</code> parity error, throughput benchmarked.</p></div>
+    <div><h3>Physics QA first</h3><p><code>K_dB=67.14</code> SAR, coastal DEM void masking, EGM96 preserved, and cloud-as-water MNDWI trap caught visually.</p></div>
+  </div>
+  <footer class="cta-row" aria-label="Contact and repository links">
+    <h2>Building GeoFMs, Earth-Bench suites, or cloud-native EO platforms? Let&rsquo;s talk.</h2>
+    <div class="cta-links">
+      <a class="prim" href="mailto:himanshubhisikar@gmail.com">Email Himanshu</a>
+      <a href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener">BHOOMI v1.0 on GitHub &nearr;</a>
+      <a href="../../#projects">All projects</a>
+    </div>
+  </footer>
+</section>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview"><img alt="" /></div>
+
+<script>
+const PROJECT = {
+  chapters: [
+    {
+      pill: '1. Biomes', stage: 'Dataset · 5 Free ISRO Biomes', h: 'Zero paid imagery. Strictly unseen test cities.',
+      plain: 'Instead of mixing random patches from the same city (which lets AI memorize geography), we test every model on a completely unseen Indian city at least 135 km away — using 100% free ISRO cameras, radar, and terrain maps.',
+      tech: '1,053 non-overlapping 224×224 UTM chips (LISS-3 24 m 4-band + EOS-04 MRS 18 m C-band SAR + CartoDEM 30 m + ESA WorldCover 2021) across 5 biomes plus 120 Bengaluru LISS-4 (5.0 m, 3-band) zero-shot chips. 8 automated leakage assertions in verify_loco_splits().',
+      points: [
+        ['5 biomes', 'Anantapur (220), Bengaluru (189), Jaipur (336), Patna (169), Vizianagaram (139) + 120 LISS-4 chips.'],
+        ['No spatial leakage', 'min_intercity_km = 135.1 km, indivisible 3×3 intra-city val blocks, nested 10% ⊆ 50% ⊆ 100% subsets.']
+      ],
+      jargon: ['LOCO (Leave-One-City-Out)', 'Hold out an entire city for testing while training on the other four — ensuring scores measure real geographic generalization, not adjacent-tile memorization.'],
+      team: 'Eliminates the #1 hidden bug in remote-sensing ML benchmarks: spatial train/test leakage.',
+      hud: ['1 · 5-FOLD LOCO DATASET (1,053 + 120)', 'min_intercity_km = 135.1 km · 8 guards', 'LISS-3 (24 m) + EOS-04 + CartoDEM', 'leakage_verified = true', '#7dd3fc'],
+      draw: (svg, mk, t) => {
+        const cities = [
+          [165, 230, 'JAIPUR', '336 · Arid', '#fbbf24'],
+          [385, 260, 'PATNA', '169 · Plains', '#4ade80'],
+          [430, 395, 'VIZIANAGARAM', '139 · Coast', '#7dd3fc'],
+          [245, 390, 'ANANTAPUR', '220 · Deccan', '#fb923c'],
+          [215, 480, 'BENGALURU', '189 + 120 L4', '#d4953a'],
+        ];
+        // India abstract polygon backdrop
+        svg.append(mk('polygon', { points: '125,180 280,175 430,220 495,295 455,410 315,515 205,535 160,440 110,330', fill: 'rgba(125,211,252,0.06)', stroke: 'rgba(125,211,252,0.28)', 'stroke-width': 1.4 }));
+        const heldIdx = Math.floor(t / 1.8) % cities.length;
+        const [hx, hy] = cities[heldIdx];
+        // Separation arcs from held-out city
+        cities.forEach(([cx, cy], i) => {
+          if (i === heldIdx) return;
+          svg.append(mk('line', { x1: hx, y1: hy, x2: cx, y2: cy, stroke: 'rgba(74,222,128,0.45)', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }));
+        });
+        const ringR = 26 + 12 * (0.5 + 0.5 * Math.sin(t * 4));
+        svg.append(mk('circle', { cx: hx, cy: hy, r: ringR, fill: 'none', stroke: '#f87171', 'stroke-width': 2, opacity: 0.75 }));
+        cities.forEach(([cx, cy, nm, sub, col], i) => {
+          const isHeld = i === heldIdx;
+          svg.append(mk('circle', { cx, cy, r: isHeld ? 9 : 6.5, fill: isHeld ? '#f87171' : col, stroke: '#0b0b0e', 'stroke-width': 1.5 }));
+          const t1 = mk('text', { x: cx, y: cy - 14, 'text-anchor': 'middle', fill: isHeld ? '#fca5a5' : '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 700 });
+          t1.textContent = isHeld ? `TEST: ${nm}` : nm;
+          const t2 = mk('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 9.5 });
+          t2.textContent = sub;
+          svg.append(t1, t2);
+        });
+      }
+    },
+    {
+      pill: '2. QA', stage: 'Physics · Sensor-Physics QA', h: 'Four silent satellite traps caught before training',
+      plain: 'Raw satellite data lies if you blindly normalize it. Auditing the real pixels caught coastal elevation holes, blinding radar reflections off buildings, cloudy previews, and white clouds disguised as water.',
+      tech: 'Fixed physical DN scaling + train-fold-only z-score; EOS-04 K_dB=67.14 calibration (14 urban corner-reflector chips >+25 dB rejected); CartoDEM coastal void masking (-498 m Vizianagaram) preserving Patna’s real -12 m EGM96 terrain; LISS-4 swapped to RAF09FEB2025 (0.03% cloud); Anantapur MNDWI cloud-as-water catch.',
+      points: [
+        ['Radar & DEM hygiene', '14 saturated EOS-04 chips rejected; Vizianagaram -498 m void masked without deleting Patna -12 m terrain.'],
+        ['Cloud-as-water catch', 'Visual retrieval audit exposed Anantapur clouds scoring 100% MNDWI water → switched evaluation to WorldCover labels.']
+      ],
+      jargon: ['EGM96 ellipsoidal height', 'Satellite DEMs can validly go slightly below 0 m on flat inland plains like Patna (-12 m) — naive elevation<0 masking silently wipes real farmland.'],
+      team: 'Treats every anomaly as a physical hypothesis, verified visually on real pixels.',
+      hud: ['2 · SENSOR-PHYSICS QA AUDIT', 'EOS-04 K_dB=67.14 · 14 SAR spikes cut', 'Vizianagaram -498 m ≠ Patna -12 m', 'LISS-4 cloud: 97.2% → 0.03% swapped', '#fbbf24'],
+      draw: (svg, mk, t) => {
+        const items = [
+          [42, 186, 'EOS-04 SAR > +25 dB', '14 corner-reflector chips dropped', '#f87171', '#4ade80', 'CALIBRATED'],
+          [310, 186, 'CartoDEM Void Trap', '-498 m masked · -12 m Patna kept', '#fbbf24', '#4ade80', 'EGM96 SAFE'],
+          [42, 344, 'LISS-4 Cloud Pass', '97.2% cloud → RAF09FEB2025 (0.03%)', '#7dd3fc', '#4ade80', 'CLEAR SKY'],
+          [310, 344, 'MNDWI Cloud=Water', 'Anantapur white cloud caught visually', '#f87171', '#7dd3fc', 'WC LABELED'],
+        ];
+        items.forEach(([x, y, title, sub, c1, c2, badge], i) => {
+          const checkOn = ((t * 0.9 + i * 0.4) % 2) > 0.65;
+          svg.append(mk('rect', { x, y, width: 248, height: 132, rx: 10, fill: 'rgba(16,16,24,0.92)', stroke: checkOn ? c2 : c1, 'stroke-width': 1.6 }));
+          const t1 = mk('text', { x: x + 16, y: y + 36, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700 }); t1.textContent = title;
+          const t2 = mk('text', { x: x + 16, y: y + 66, fill: '#cfcbc0', 'font-family': 'Source Sans 3,sans-serif', 'font-size': 13 }); t2.textContent = sub;
+          svg.append(mk('rect', { x: x + 16, y: y + 86, width: 118, height: 26, rx: 13, fill: checkOn ? 'rgba(74,222,128,0.18)' : 'rgba(248,113,113,0.18)', stroke: checkOn ? c2 : c1 }));
+          const t3 = mk('text', { x: x + 75, y: y + 104, 'text-anchor': 'middle', fill: checkOn ? c2 : c1, 'font-family': 'var(--mono)', 'font-size': 10.5, 'font-weight': 700 });
+          t3.textContent = checkOn ? `✓ ${badge}` : 'AUDIT SCAN';
+          svg.append(t1, t2, t3);
+        });
+      }
+    },
+    {
+      pill: '3. Routing', stage: 'Architecture · Dynamic Wavelengths', h: 'How 3 different foundation models ingest Indian sensors',
+      plain: 'Regular neural nets break when a camera changes bands. Prithvi expects 6 fixed bands (so we zero-pad 2 missing ones). Clay and DOFA take the actual light wavelength as input, adapting automatically across cameras.',
+      tech: 'Prithvi-EO-2.0-300M (ViT-L/16, 293/294 keys) zero-pads missing HLS B02/B07. Clay v1.5 Large (ViT-L/8, 265/265 keys) encodes wavelengths + GSD + lat/lon + time. DOFA ViT-Base (pure PyTorch + LoRA r=8 + multi-layer taps [2,5,8,11]) generates patch weights dynamically per wavelength.',
+      points: [
+        ['Fixed-band vs. dynamic', 'Prithvi wins calibration on LISS-3 despite 2 zero-padded slots; cannot run on 3-band LISS-4.'],
+        ['Gated CartoDEM fusion', 'Sigmoid-gated terrain skips add +2.56 mIoU pts to DOFA+LoRA across flat plains vs Deccan hills.']
+      ],
+      jargon: ['Wavelength-conditioned patch embed', 'A tiny hypernetwork generates convolution weights on the fly from each band’s physical micron wavelength — letting one backbone accept 2, 3, 4, or 6+ channels.'],
+      team: 'Matches SatSure 146529’s exact named GeoFM ecosystem (Prithvi & Clay) plus pure-PyTorch DOFA.',
+      hud: ['3 · SENSOR-TO-TOKEN ROUTING', 'Prithvi: 6 fixed HLS (zero-pads B02/B07)', 'Clay v1.5: λ + GSD + lat/lon + time', 'DOFA: dynamic hypernet weights (LoRA r=8)', '#d4953a'],
+      draw: (svg, mk, t) => {
+        const bands = [[72, 220, 'G 0.56 µm', '#4ade80'], [72, 276, 'R 0.65 µm', '#f87171'], [72, 332, 'NIR 0.82 µm', '#fb923c'], [72, 388, 'SWIR 1.63 µm', '#d4953a'], [72, 444, 'SAR 5.4 GHz', '#7dd3fc']];
+        const models = [[370, 214, 'Clay v1.5 Large', '265/265 · λ+GSD', '#023e8a', '#7dd3fc'], [370, 314, 'Prithvi-EO-2.0', '293/294 · 0-pad', '#9a3412', '#fb8500'], [370, 414, 'DOFA + LoRA r=8', 'Hypernet · any-λ', '#155e75', '#22d3ee']];
+        bands.forEach(([x, y, lbl, col], bi) => {
+          svg.append(mk('rect', { x: 26, y: y - 16, width: 122, height: 32, rx: 6, fill: 'rgba(18,18,26,0.92)', stroke: col, 'stroke-width': 1.3 }));
+          const tx = mk('text', { x: 87, y: y + 4, 'text-anchor': 'middle', fill: col, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 700 }); tx.textContent = lbl;
+          svg.append(tx);
+          models.forEach(([mx, my], mi) => {
+            if (bi === 4 && mi === 1) return; // Prithvi takes optical only into ViT
+            svg.append(mk('line', { x1: 148, y1: y, x2: mx - 20, y2: my + 34, stroke: col, 'stroke-width': 1.1, opacity: 0.32 }));
+            const u = (t * (0.45 + bi * 0.08 + mi * 0.05) + bi * 0.17) % 1;
+            const px = 148 + u * (mx - 20 - 148);
+            const py = y + u * (my + 34 - y);
+            svg.append(mk('circle', { cx: px, cy: py, r: 3.1, fill: col }));
+          });
+        });
+        models.forEach(([mx, my, nm, sub, bg, st]) => {
+          svg.append(mk('rect', { x: mx - 20, y: my, width: 220, height: 68, rx: 10, fill: bg, 'fill-opacity': 0.55, stroke: st, 'stroke-width': 1.6 }));
+          const t1 = mk('text', { x: mx + 90, y: my + 30, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700 }); t1.textContent = nm;
+          const t2 = mk('text', { x: mx + 90, y: my + 51, 'text-anchor': 'middle', fill: st, 'font-family': 'var(--mono)', 'font-size': 10.5 }); t2.textContent = sub;
+          svg.append(t1, t2);
+        });
+      }
+    },
+    {
+      pill: '4. LOCO', stage: 'Benchmark · Clear-Sky 24 m', h: 'Clay v1.5 & Prithvi-EO-2.0 decisively beat RandomForest',
+      plain: 'On completely unseen cities, the two large foundation models jump clearly ahead of classic RandomForest and the tiny CNN — and cut probability overconfidence in half.',
+      tech: 'Exact 5-fold LOCO means across 1,053 chips (BalancedCEDiceLoss, gated CartoDEM): Clay v1.5 Large hits 0.3621 mIoU / 0.4987 mF1 (ECE 0.0656), Prithvi-EO-2.0-300M hits 0.3519 / 0.4858 (best ECE 0.0580, 2.1× better than RF 0.1246), beating RF (0.3271), FusionUNet (0.3083), DOFA+LoRA (0.2881), and DOFA Probe (0.2726).',
+      points: [
+        ['Clear-sky #1 & #2', 'Clay v1.5 leads Anantapur (0.380) & Vizianagaram (0.389); Prithvi leads Bengaluru (0.352), Jaipur (0.328) & Patna (0.385).'],
+        ['Honest absolute scale', '0.36 mIoU reflects real 24 m mixed pixels + 5-year WorldCover 2021 vs 2026 label shift across unseen biomes.']
+      ],
+      jargon: ['ECE (Expected Calibration Error)', 'Measures whether a model saying “80% confident” is actually right 80% of the time. Lower ECE (0.058 vs 0.125) means trustworthy uncertainty for downstream decisions.'],
+      team: 'Replaces single-model hype with a calibrated multi-GeoFM leaderboard vs. strong classical baselines.',
+      hud: ['4 · 5-FOLD LOCO CLEAR-SKY mIoU', 'Clay v1.5: 0.3621 (+3.5 vs RF)', 'Prithvi-2.0: 0.3519 (ECE 0.0580 #1)', 'RF: 0.3271 · UNet: 0.3083 · DOFA: 0.2881', '#4ade80'],
+      draw: (svg, mk, t) => {
+        const rows = [
+          ['Clay v1.5 Large', 0.3621, 0.0656, '#023e8a', '#7dd3fc'],
+          ['Prithvi-EO-2.0', 0.3519, 0.0580, '#fb8500', '#fdba74'],
+          ['RandomForest', 0.3271, 0.1246, '#6c757d', '#cbd5e1'],
+          ['FusionUNet <150K', 0.3083, 0.1418, '#94a3b8', '#e2e8f0'],
+          ['DOFA + LoRA r=8', 0.2881, 0.1220, '#0891b2', '#67e8f9'],
+          ['DOFA Probe', 0.2726, 0.1378, '#38bdf8', '#bae6fd'],
+        ];
+        const grow = Math.min(1, t / 1.3);
+        const ease = 1 - Math.pow(1 - grow, 3);
+        rows.forEach(([nm, miou, ece, col, hi], i) => {
+          const y = 186 + i * 58;
+          const tL = mk('text', { x: 34, y: y + 22, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600 }); tL.textContent = nm;
+          svg.append(tL);
+          const bw = (miou / 0.40) * 285 * ease;
+          svg.append(mk('rect', { x: 185, y: y + 4, width: 285, height: 26, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
+          svg.append(mk('rect', { x: 185, y: y + 4, width: bw, height: 26, rx: 5, fill: col }));
+          const tV = mk('text', { x: 193 + bw, y: y + 22, fill: hi, 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 700 }); tV.textContent = miou.toFixed(3);
+          const tE = mk('text', { x: 562, y: y + 22, 'text-anchor': 'end', fill: ece < 0.08 ? '#4ade80' : '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 11 }); tE.textContent = `ECE ${ece.toFixed(3)}`;
+          svg.append(tV, tE);
+        });
+      }
+    },
+    {
+      pill: '5. Modality', stage: 'Ablation · Optical + SAR + DEM', h: 'Symmetric dropout cures optical collapse 5×',
+      plain: 'When a multi-sensor AI trains lazily, it leans on one favorite sensor and breaks if the other disappears. Randomizing which sensor gets masked fixed a 5× collapse — and adding terrain height gave an extra boost.',
+      tech: 'DOFA + LoRA r=8 modality ablation across all 5 LOCO folds: liss3_only jumped 0.0535 → 0.2694 (5× gain via symmetric dropout); eos04_only 0.2636; liss3_eos04 0.2625; liss3_eos04_dem 0.2881 (+2.56 pts from sigmoid-gated CartoDEM skips).',
+      points: [
+        ['5× dropout rescue', 'Symmetric modality dropout eliminated the v2.1 liss3_only failure (0.0535 → 0.2694).'],
+        ['Gated DEM lift', 'Adding CartoDEM elevation & slope lifts DOFA+LoRA +2.56 mIoU pts across hills vs plains.']
+      ],
+      jargon: ['Modality dropout', 'Randomly dropping entire sensor streams (optical OR radar) during training forces balanced representations instead of brittle single-sensor shortcuts.'],
+      team: 'Isolates what every satellite payload contributes instead of blindly concatenating channels.',
+      hud: ['5 · MODALITY ABLATION (DOFA+LoRA)', 'liss3_only: 0.054 → 0.269 (5× gain)', 'eos04_only: 0.264 · liss3+eos04: 0.262', '+ gated CartoDEM: 0.288 (+2.56 pts)', '#7dd3fc'],
+      draw: (svg, mk, t) => {
+        const mods = [
+          ['v2.1 LISS-3 only', 0.0535, '#f87171', 'collapse'],
+          ['v2.2 LISS-3 only', 0.2694, '#fbbf24', '5× fix'],
+          ['EOS-04 SAR only', 0.2636, '#38bdf8', 'all-wx'],
+          ['LISS-3 + EOS-04', 0.2625, '#22d3ee', 'fused'],
+          ['+ gated CartoDEM', 0.2881, '#4ade80', 'best'],
+        ];
+        const ease = 1 - Math.pow(1 - Math.min(1, t / 1.1), 3);
+        mods.forEach(([nm, v, col, tag], i) => {
+          const y = 196 + i * 62;
+          const lbl = mk('text', { x: 30, y: y + 24, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.2, 'font-weight': 600 }); lbl.textContent = nm;
+          svg.append(lbl);
+          const bw = (v / 0.34) * 268 * ease;
+          svg.append(mk('rect', { x: 194, y: y + 6, width: 268, height: 26, rx: 5, fill: 'rgba(255,255,255,0.06)' }));
+          svg.append(mk('rect', { x: 194, y: y + 6, width: bw, height: 26, rx: 5, fill: col }));
+          const tv = mk('text', { x: 202 + bw, y: y + 24, fill: col, 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 700 }); tv.textContent = v.toFixed(3);
+          const tg = mk('text', { x: 564, y: y + 24, 'text-anchor': 'end', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 }); tg.textContent = tag;
+          svg.append(tv, tg);
+        });
+      }
+    },
+    {
+      pill: '6. Labels', stage: 'Data Efficiency · 10% / 50% / 100%', h: 'How models scale when labels are scarce',
+      plain: 'Labeling Indian farmland and water is expensive. Testing each model at 10%, 50%, and 100% of training chips shows RandomForest stays rock-solid with tiny data while DOFA+LoRA peaks around half the labels.',
+      tech: 'Strictly nested 10% ⊆ 50% ⊆ 100% subsets per LOCO fold (dofa_geofm_eval.json): RF 0.326 / 0.316 / 0.327 · FusionUNet 0.289 / 0.293 / 0.308 (+12.7 pts at 10% from D4/multiscale aug) · DOFA Probe 0.229 / 0.283 / 0.273 · DOFA+LoRA 0.201 / 0.299 / 0.288.',
+      points: [
+        ['10% low-label king', 'RF holds 0.326 mIoU on just ~70 chips per fold; FusionUNet jumped +12.7 pts via D4/multi-scale aug.'],
+        ['50% LoRA sweet spot', 'DOFA+LoRA peaks at 0.299 mIoU with 50% labels — highest neural score at half the labeling budget.']
+      ],
+      jargon: ['Nested subset protocol', '10% training chips are strictly contained inside 50%, which are inside 100% — eliminating sampling variance when measuring scaling curves.'],
+      team: 'Guides real-world labeling budgets: when classical tabular features beat neural scaling.',
+      hud: ['6 · LABEL EFFICIENCY (10 / 50 / 100%)', 'RF:          0.326 / 0.316 / 0.327', 'FusionUNet:  0.289 / 0.293 / 0.308', 'DOFA+LoRA:   0.201 / 0.299 / 0.288', '#fbbf24'],
+      draw: (svg, mk, t) => {
+        svg.append(mk('rect', { x: 64, y: 186, width: 472, height: 266, rx: 10, fill: 'rgba(13,15,24,0.9)', stroke: 'rgba(255,255,255,0.16)' }));
+        const xs = [110, 300, 490];
+        const yOf = (v) => 424 - ((v - 0.16) / 0.20) * 204;
+        [0.20, 0.25, 0.30, 0.35].forEach(g => {
+          const gy = yOf(g);
+          svg.append(mk('line', { x1: 82, y1: gy, x2: 520, y2: gy, stroke: 'rgba(255,255,255,0.08)' }));
+          const tl = mk('text', { x: 76, y: gy + 4, 'text-anchor': 'end', fill: '#b2b0ba', 'font-family': 'var(--mono)', 'font-size': 10.5 }); tl.textContent = g.toFixed(2);
+          svg.append(tl);
+        });
+        ['10%', '50%', '100%'].forEach((lb, i) => {
+          const tx = mk('text', { x: xs[i], y: 444, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); tx.textContent = lb;
+          svg.append(tx);
+        });
+        const series = [
+          ['RF', [0.326, 0.316, 0.327], '#94a3b8'],
+          ['UNet', [0.289, 0.293, 0.308], '#4ade80'],
+          ['DOFA+LoRA', [0.201, 0.299, 0.288], '#22d3ee'],
+          ['DOFA Probe', [0.229, 0.283, 0.273], '#fbbf24'],
+        ];
+        const u = Math.min(1, t / 1.4);
+        series.forEach(([nm, vals, col], si) => {
+          const pts = vals.map((v, i) => [xs[i], yOf(v)]);
+          let d = `M${pts[0][0]},${pts[0][1]}`;
+          if (u > 0) d += ` L${pts[0][0] + (pts[1][0] - pts[0][0]) * Math.min(1, u * 2)},${pts[0][1] + (pts[1][1] - pts[0][1]) * Math.min(1, u * 2)}`;
+          if (u > 0.5) d += ` L${pts[1][0] + (pts[2][0] - pts[1][0]) * Math.min(1, (u - 0.5) * 2)},${pts[1][1] + (pts[2][1] - pts[1][1]) * Math.min(1, (u - 0.5) * 2)}`;
+          svg.append(mk('path', { d, fill: 'none', stroke: col, 'stroke-width': 2.6 }));
+          pts.forEach(([px, py]) => svg.append(mk('circle', { cx: px, cy: py, r: 4, fill: col })));
+          const lg = mk('text', { x: 96 + si * 112, y: 486, fill: col, 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 700 }); lg.textContent = `● ${nm}`;
+          svg.append(lg);
+        });
+      }
+    },
+    {
+      pill: '7. Clouds', stage: 'Robustness · 100% Cloud Blackout', h: 'When monsoon clouds blind the camera, radar takes over',
+      plain: 'India disappears under monsoon clouds for months. When we completely black out the optical photo (m_opt = 0), the models automatically pivot onto C-band radar and terrain maps — keeping water mapping alive.',
+      tech: 'Symmetric 30% optical modality dropout during training forces smooth SAR+DEM fallback. At 100% cloud blackout (m_opt=0 across all 5 test cities): FusionUNet 0.3025 mIoU (0.3579 occluded WC water IoU), Clay v1.5 0.2969 (0.3232), DOFA+LoRA 0.2926 (0.3440), Prithvi-EO-2.0 0.2837 (0.2832), DOFA Probe 0.2674 (0.3498, #1 MNDWI 0.1788).',
+      points: [
+        ['Tiny CNN wins blackout', '9-ch FusionUNet (<150K params) tops both occluded LULC mIoU (0.3025) and water IoU (0.3579).'],
+        ['Fixed 5× collapse', 'Symmetric modality dropout lifted DOFA+LoRA liss3_only from 0.0535 → 0.2694 (5× gain).']
+      ],
+      jargon: ['Optical dropout gating', 'Passing the binary clear-sky mask m_opt directly into the network teaches it never to trust zeroed pixels as dark water or shadows.'],
+      team: 'Directly solves India’s #1 operational EO failure mode across agri, flood, and water monitoring.',
+      hud: ['5 · 100% MONSOON CLOUD BLACKOUT', 'UNet: 0.3025 / 0.3579 water (#1)', 'Clay: 0.2969 / 0.3232 · DOFA: 0.2926 / 0.3440', 'Prithvi: 0.2837 / 0.2832', '#7dd3fc'],
+      draw: (svg, mk, t) => {
+        const cx = 60 + ((t * 68) % 520);
+        // Ground water river + land grid
+        svg.append(mk('rect', { x: 46, y: 196, width: 508, height: 248, rx: 10, fill: '#17281e', stroke: 'rgba(255,255,255,0.16)' }));
+        svg.append(mk('path', { d: 'M46,350 Q180,295 300,340 T554,300 L554,365 Q420,405 300,382 T46,396 Z', fill: '#0284c7', opacity: 0.85 }));
+        // Rolling monsoon cloud mask
+        svg.append(mk('ellipse', { cx, cy: 315, rx: 135, ry: 95, fill: 'rgba(218,229,242,0.88)' }));
+        svg.append(mk('ellipse', { cx: cx - 55, cy: 335, rx: 85, ry: 68, fill: 'rgba(195,212,230,0.85)' }));
+        // SAR radar contour piercing straight through cloud
+        svg.append(mk('path', { d: 'M46,350 Q180,295 300,340 T554,300', fill: 'none', stroke: '#38bdf8', 'stroke-width': 3.5, 'stroke-dasharray': '8 5' }));
+        svg.append(mk('path', { d: 'M46,396 Q180,360 300,382 T554,365', fill: 'none', stroke: '#38bdf8', 'stroke-width': 2.5, 'stroke-dasharray': '8 5' }));
+        const t1 = mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 700 });
+        t1.textContent = 'm_opt = 0  →  EOS-04 C-BAND SAR + CartoDEM HOLD WATER MASK';
+        svg.append(t1);
+      }
+    },
+    {
+      pill: '8. LISS-4', stage: 'Cross-Sensor · 24 m → 5.0 m Zero-Shot', h: 'DOFA jumps straight to sharper 3-band LISS-4 — no SWIR',
+      plain: 'Without retraining a single weight, we handed the AI a completely different, 4.8× sharper 3-color camera of Bengaluru with no SWIR band. DOFA kept finding water accurately — while Clay struggled under normalization shift.',
+      tech: 'Zero-shot Bengaluru LISS-4 (RAF09FEB2025, 0.03% cloud, 120 chips, 5.0 m GSD, 3 bands [0.555, 0.650, 0.815 µm]). Fixed-channel RF/FusionUNet cannot run; Prithvi lacks 3 HLS slots. DOFA Probe: 0.3947 mIoU / 0.741 water / ECE 0.0764. DOFA+LoRA: 0.3804 / 0.749 water (ECE 0.2249). Clay v1.5 (per-chip z-score): 0.2298 / 0.032 water.',
+      points: [
+        ['DOFA dominates 3-band', 'Water IoU jumps to 0.741–0.749 across unseen 5.0 m urban lakes with zero LISS-4 training.'],
+        ['Honest Clay caveat', 'Per-chip z-scoring + missing SWIR hurt Clay’s water recall (0.034) — clear normalization sensitivity test.']
+      ],
+      jargon: ['Cross-sensor zero-shot transfer', 'Training on coarse 24 m 4-band satellites and evaluating directly on fine 5.0 m 3-band sensors with no extra labels or retraining.'],
+      team: 'Directly relevant to multi-constellation fleets (Pixxel, Planet, SatSure) mixing changing cameras.',
+      hud: ['6 · ZERO-SHOT 5.0 m 3-BAND LISS-4', 'DOFA Probe: 0.3947 · water 0.741 · ECE 0.076', 'DOFA+LoRA:  0.3804 · water 0.749', 'Clay v1.5:  0.2298 · water 0.032 (z-score)', '#4ade80'],
+      draw: (svg, mk, t) => {
+        const u = 0.5 - 0.5 * Math.cos(t * 1.1);
+        // Left coarse 24m 4x4 grid vs Right sharp 5m 12x12 grid
+        const drawGrid = (x0, y0, n, sz, label, col) => {
+          svg.append(mk('rect', { x: x0 - 4, y: y0 - 4, width: n * sz + 8, height: n * sz + 8, rx: 6, fill: '#11161f', stroke: col, 'stroke-width': 1.5 }));
+          for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+            const dx = (c / n - 0.52), dy = (r / n - 0.5);
+            const isW = dx * dx * 1.2 + dy * dy < 0.075;
+            svg.append(mk('rect', { x: x0 + c * sz + 1, y: y0 + r * sz + 1, width: sz - 2, height: sz - 2, fill: isW ? '#0ea5e9' : ((r + c) % 3 === 0 ? '#2d6a4f' : '#3a4f41') }));
+          }
+          const tx = mk('text', { x: x0 + (n * sz) / 2, y: y0 + n * sz + 26, 'text-anchor': 'middle', fill: col, 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 700 }); tx.textContent = label;
+          svg.append(tx);
+        };
+        drawGrid(56, 212, 4, 42, 'LISS-3 · 24 m · 4-band', '#fbbf24');
+        drawGrid(376, 212, 12, 14, 'LISS-4 · 5.0 m · 3-band', '#4ade80');
+        // Animated transfer pulse arrow
+        const ax = 248 + u * 96;
+        svg.append(mk('line', { x1: 242, y1: 296, x2: 356, y2: 296, stroke: '#7dd3fc', 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }));
+        svg.append(mk('circle', { cx: ax, cy: 296, r: 6, fill: '#4ade80' }));
+        const mid = mk('text', { x: 299, y: 274, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); mid.textContent = '0-SHOT';
+        svg.append(mid);
+        const cap = mk('text', { x: 300, y: 468, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 12.5 });
+        cap.textContent = '4.8× finer GSD · NO SWIR · RF & UNet cannot execute';
+        svg.append(cap);
+      }
+    },
+    {
+      pill: '9. STAC/Zarr', stage: 'Data Layer · Cloud-Native EO', h: 'STAC 1.0, valid COGs & Zarr v3 — zero-error parity',
+      plain: 'Instead of forcing teams to download giant zip files, BHOOMI packages chips in modern cloud-friendly formats so anyone can discover metadata instantly and fetch just one small tile at a time.',
+      tech: 'Pure-JSON STAC 1.0.0 catalog + 140/140 tiled DEFLATE COGs with internal overviews + Zarr v3 chunked cube + lazy Dask-backed rioxarray/xarray loader. Verified max_abs_err = 0.0 across all 7 assets vs source .npz. Honest Pareto benchmark on 20 chips: NPZ 110.2 chips/s (9.14 MB) vs Zarr v3 16.88 ms/chunk (10.69 MB) vs STAC+COG+Dask 54.26 ms (12.57 MB).',
+      points: [
+        ['Exact numerical parity', 'Zero rounding or dtype drift (max_abs_err = 0.0) across optical, SAR, DEM, slope, valid, water & LULC.'],
+        ['Honest trade-off', 'Zarr v3 is 3.7× faster than COG for ML chunk reads; STAC+COG enables catalog search & HTTP range reads.']
+      ],
+      jargon: ['STAC + COG + Zarr', 'The modern EO data trio: STAC catalogs what exists, COGs let servers stream small map windows, and Zarr packs arrays into fast ML-ready chunks.'],
+      team: 'Directly hits SatSure 146531’s exact Geo Stack bar: Xarray, Dask, Rasterio, Zarr.',
+      hud: ['7 · CLOUD-NATIVE EO STACK', 'STAC 1.0.0 · 140/140 COGs · Zarr v3', 'Lazy Dask parity: max_abs_err = 0.0', 'NPZ 110 c/s · Zarr 16.9 ms · COG 54.3 ms', '#7dd3fc'],
+      draw: (svg, mk, t) => {
+        const active = Math.floor(t * 2.2) % 16;
+        // Left: STAC JSON card
+        svg.append(mk('rect', { x: 42, y: 204, width: 152, height: 184, rx: 8, fill: 'rgba(14,22,34,0.92)', stroke: '#7dd3fc', 'stroke-width': 1.5 }));
+        const stLines = ['STAC 1.0.0', '{ id: chip_01,', '  gsd: 24.0,', '  λ: [0.56..1.6],', '  loco: fold_2,', '  cloud: 0.003,', '  assets: COG }'];
+        stLines.forEach((ln, i) => {
+          const tx = mk('text', { x: 56, y: 236 + i * 22, fill: i === 0 ? '#7dd3fc' : '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': i === 0 ? 12 : 10.2, 'font-weight': i === 0 ? 700 : 400 });
+          tx.textContent = ln;
+          svg.append(tx);
+        });
+        // Right: 4x4 chunked Zarr v3 / COG tile cube with laser highlight
+        const gx0 = 286, gy0 = 204, cell = 44;
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+          const on = (r * 4 + c) === active;
+          svg.append(mk('rect', { x: gx0 + c * (cell + 4), y: gy0 + r * (cell + 4), width: cell, height: cell, rx: 4, fill: on ? 'rgba(74,222,128,0.55)' : 'rgba(2,132,199,0.22)', stroke: on ? '#4ade80' : '#38bdf8', 'stroke-width': on ? 2.2 : 1 }));
+        }
+        const ar = Math.floor(active / 4), ac = active % 4;
+        const tx = gx0 + ac * (cell + 4) + cell / 2, ty = gy0 + ar * (cell + 4) + cell / 2;
+        svg.append(mk('line', { x1: 194, y1: 296, x2: tx, y2: ty, stroke: '#4ade80', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
+        const cap = mk('text', { x: 300, y: 454, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700 });
+        cap.textContent = 'RANGE READ 112×112 CHUNK · max_abs_err = 0.0';
+        svg.append(cap);
+      }
+    },
+    {
+      pill: '10. Search', stage: 'Zero-Shot · int8 Lens Retrieval', h: 'Cross-city similarity search shrunk 3.98× in int8',
+      plain: 'Click a salt lake in Jaipur and instantly retrieve matching Ganges river braids in Patna — with every embedding shrunk nearly 4× smaller into single signed bytes.',
+      tech: 'ByteQuantizedPatchIndex (Lens-style int8 + optional SVD top-1 bias strip, exclude-city enforced over all 1,053 chips): DOFA ViT-Base (768-D, 3.98× smaller, 3.23 MB → 813 KB) hits R@1 57.3% / R@5 85.1% / WorldCover water R@5 85.0% (beats 68-D physical descriptor on rare water: 85.0% vs 81.7%; physical leads broad R@1 75.7% / R@5 92.7% at 0.23 ms/query).',
+      points: [
+        ['Nuanced retrieval win', 'Handcrafted physics wins broad land-cover search (92.7% R@5), while DOFA wins minority water (85.0% vs 81.7%).'],
+        ['Byte-quantized RAM', '3.98× smaller int8 lookup (813 KB for 1,053 DOFA ViT-Base chips) keeps cross-city queries at 2.3–4.3 ms CPU.']
+      ],
+      jargon: ['int8 byte quantization', 'Rounds each float32 embedding coordinate to one signed byte (-127..127) with a per-chip scale — cutting index RAM nearly 4× with minimal ranking drift.'],
+      team: 'Zero-training operational search directly over verified cross-biome embeddings.',
+      hud: ['10 · CROSS-CITY int8 PATCH RETRIEVAL', 'DOFA Water R@5: 85.0% (3.98× smaller)', 'Physical R@5:   92.7% (0.23 ms CPU)', 'exclude-city enforced · 1,053 chips', '#d4953a'],
+      draw: (svg, mk, t) => {
+        svg.append(mk('rect', { x: 46, y: 266, width: 120, height: 120, rx: 10, fill: 'rgba(14,165,233,0.28)', stroke: '#7dd3fc', 'stroke-width': 2 }));
+        const q1 = mk('text', { x: 106, y: 318, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 700 }); q1.textContent = 'QUERY';
+        const q2 = mk('text', { x: 106, y: 342, 'text-anchor': 'middle', fill: '#7dd3fc', 'font-family': 'var(--mono)', 'font-size': 10.5 }); q2.textContent = 'Jaipur · Lake';
+        svg.append(q1, q2);
+        const hits = [['Patna · River', 0.86], ['Patna · Braid', 0.83], ['Patna · Delta', 0.81], ['Patna · Reach', 0.74]];
+        hits.forEach(([nm, sc], i) => {
+          const y = 188 + i * 74;
+          const u = (t * 0.75 + i * 0.22) % 1;
+          svg.append(mk('line', { x1: 166, y1: 326, x2: 332, y2: y + 26, stroke: '#4ade80', 'stroke-width': 1.4, opacity: 0.45 }));
+          svg.append(mk('circle', { cx: 166 + u * (332 - 166), cy: 326 + u * (y + 26 - 326), r: 3.4, fill: '#4ade80' }));
+          svg.append(mk('rect', { x: 332, y, width: 222, height: 52, rx: 8, fill: 'rgba(20,28,34,0.92)', stroke: '#4ade80', 'stroke-width': 1.3 }));
+          const t1 = mk('text', { x: 348, y: y + 31, fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 12 }); t1.textContent = `#${i + 1} ${nm}`;
+          const t2 = mk('text', { x: 540, y: y + 31, 'text-anchor': 'end', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 700 }); t2.textContent = `${sc.toFixed(2)}`;
+          svg.append(t1, t2);
+        });
+        const cap = mk('text', { x: 300, y: 492, 'text-anchor': 'middle', fill: '#f5c36a', 'font-family': 'var(--mono)', 'font-size': 12 });
+        cap.textContent = '3.23 MB fp32  →  813 KB int8 (3.98× compression)';
+        svg.append(cap);
+      }
+    },
+    {
+      pill: '11. SpotDiff', stage: 'Bi-Temporal · Change Detection', h: 'Cross-orbit radiometric matching cuts fake change 3×',
+      plain: 'Before asking an AI what changed between two satellite dates, we align their brightness so adjacent orbits do not trigger false alarms — cutting fake vegetation drift 3× on real Indian passes.',
+      tech: 'Multi-scale sliding-window cosine DOFA feature-difference (SpotDiff-style) + cloud-gated EOS-04 |Δσ⁰_dB| fallback on overlapping Vizianagaram LISS-3 (p104 09-Dec → p105 14-Dec-2026, EPSG:32644↔32645, 99.6% valid). Robust p5–p95 linear gain/offset normalization drops |ΔNDVI| 0.149 → 0.050 (3×), |ΔMNDWI| 0.175 → 0.134, and untrained-tiny SpotDiff 0.0044 → 0.0003 (identity max 5e-8).',
+      points: [
+        ['Honest short-baseline test', 'Same-season 5-day revisit verifies geometry, zero-change invariance, and cross-orbit atmospheric drift removal.'],
+        ['Cloud-gated SAR fallback', 'When optical pixels are clouded (m_opt = 0), change detection shifts smoothly onto |Δσ⁰_dB|.']
+      ],
+      jargon: ['p5–p95 radiometric matching', 'Linearly aligns t₂ band gain & offset to t₁ on interior robust quantiles — suppressing view-angle/haze bias without erasing real local change.'],
+      team: 'Pairs foundation-model feature differencing with classical remote-sensing radiometric discipline.',
+      hud: ['11 · SPOTDIFF BI-TEMPORAL CD CHECK', 'Vizianagaram p104 → p105 (5-day, 99.6%)', '|ΔNDVI|: 0.149 → 0.050 (3× cleaner)', 'Identity self-diff max = 5e-8', '#4ade80'],
+      draw: (svg, mk, t) => {
+        const s = 0.5 - 0.5 * Math.cos(t * 1.1);
+        const divX = 96 + s * 408;
+        // t1 vs t2 aligned frame
+        svg.append(mk('rect', { x: 46, y: 204, width: 508, height: 214, rx: 10, fill: '#18242e', stroke: 'rgba(255,255,255,0.18)', 'stroke-width': 1.4 }));
+        // Raw noisy orange side vs normalized clean teal side
+        svg.append(mk('rect', { x: 46, y: 204, width: Math.max(0, divX - 46), height: 214, rx: 10, fill: 'rgba(251,146,60,0.28)' }));
+        svg.append(mk('rect', { x: divX, y: 204, width: Math.max(0, 554 - divX), height: 214, rx: 10, fill: 'rgba(56,189,248,0.16)' }));
+        // Moving divider bar
+        svg.append(mk('line', { x1: divX, y1: 196, x2: divX, y2: 426, stroke: '#4ade80', 'stroke-width': 2.6 }));
+        // Fake drift speckles left
+        for (let i = 0; i < 24; i++) {
+          const sx = 64 + ((i * 37) % 180);
+          const sy = 224 + ((i * 53) % 174);
+          if (sx < divX - 6) svg.append(mk('circle', { cx: sx, cy: sy, r: 4, fill: '#fb923c', opacity: 0.72 }));
+        }
+        // Clean reservoir contour
+        svg.append(mk('ellipse', { cx: 360, cy: 312, rx: 52, ry: 34, fill: '#0284c7', stroke: '#4ade80', 'stroke-width': 2 }));
+        const lRaw = mk('text', { x: 112, y: 454, 'text-anchor': 'middle', fill: '#fb923c', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); lRaw.textContent = 'RAW |ΔNDVI|=0.149';
+        const lFix = mk('text', { x: 462, y: 454, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); lFix.textContent = 'MATCHED |ΔNDVI|=0.050';
+        const lId = mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 12 }); lId.textContent = 'SpotDiff tiny self-diff max = 5e-8 · seasonal T4 notebook ready';
+        svg.append(lRaw, lFix, lId);
+      }
+    }
+  ],
+  figures: [
+    { src: '../../images/projects/bhoomi/28_multigeofm_earthbench.webp', title: '1. Mini India Earth-Bench (4-Panel Hero)', note: 'Clay v1.5 clear-sky #1, Prithvi ECE #1, UNet cloud #1, DOFA LISS-4 #1.' },
+    { src: '../../images/projects/bhoomi/27_patch_retrieval_grid.webp', title: '2. Cross-City Patch Retrieval (1,053 Chips)', note: 'Jaipur salt lake → Patna Ganges braids; Bengaluru forest → 4/4 Vizianagaram.' },
+    { src: '../../images/projects/bhoomi/24_dofa_qualitative_and_liss4.webp', title: '3. Clear vs. 100% Cloud & 5.0 m LISS-4', note: 'Qualitative 24 m SAR fallback and zero-shot 5.0 m 3-band Bengaluru transfer.' },
+    { src: '../../images/projects/bhoomi/22_dofa_loco_lulc.webp', title: '4. Per-City LOCO mIoU (95% CI) & ECE', note: 'Spatial independence ≥135 km; Bengaluru RF water collapse vs. neural.' },
+    { src: '../../images/projects/bhoomi/23_dofa_cloud_and_label_ablation.webp', title: '5. Label Efficiency & 0–100% Cloud Sweep', note: 'Symmetric modality dropout fixed liss3_only collapse 0.054 → 0.269.' },
+    { src: '../../images/projects/bhoomi/26_cloud_native_bench.webp', title: '6. Cloud-Native Storage Benchmark', note: 'Honest disk/throughput/latency Pareto: NPZ vs. Zarr v3 vs. STAC+COG+Dask.' },
+    { src: '../../images/projects/bhoomi/25_bitemporal_dofa_cd.webp', title: '7. Radiometrically Matched Bi-Temporal LISS-3', note: 'p5–p95 matching cuts Vizianagaram cross-orbit |ΔNDVI| 3× (0.149 → 0.050).' }
+  ],
+  kpis: [
+    ['0.3621', 'Clay v1.5 LOCO mIoU', '+3.5 pts vs RandomForest'],
+    ['0.0580', 'Prithvi-EO-2.0 ECE', '2.1× better than RF'],
+    ['0.749', 'DOFA LISS-4 Water', 'Zero-shot 5.0 m 3-band'],
+    ['85.0%', 'DOFA Water R@5', '3.98× int8 compression'],
+    ['0.0', 'STAC/Dask Parity Err', '140/140 COGs · Zarr v3']
+  ]
+};
+
+const svg = document.getElementById('stage-svg');
+const pipe = document.getElementById('pipe-strip');
+const body = document.getElementById('deck-body');
+const pos = document.getElementById('deck-pos');
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur = 0, rafId = 0, t0 = performance.now();
+
+function mk(tag, attrs = {}) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+function drawHud(title, l1, l2, l3, stroke = '#d4953a') {
+  const g = mk('g', { id: 'stage-hud' });
+  g.appendChild(mk('rect', { x: 24, y: 12, width: 552, height: 136, rx: 10, fill: 'rgba(11,11,14,0.94)', stroke, 'stroke-width': 1.4 }));
+  g.appendChild(mk('text', { x: 300, y: 38, 'text-anchor': 'middle', fill: stroke, 'font-family': 'var(--mono)', 'font-size': 16, 'font-weight': 700 })).textContent = title;
+  g.appendChild(mk('text', { x: 300, y: 66, 'text-anchor': 'middle', fill: '#f4f2ec', 'font-family': 'var(--mono)', 'font-size': 15.2 })).textContent = l1;
+  g.appendChild(mk('text', { x: 300, y: 94, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 14.5 })).textContent = l2;
+  g.appendChild(mk('text', { x: 300, y: 122, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 14.5 })).textContent = l3;
+  svg.appendChild(g);
+}
+function renderChapter(idx) {
+  cur = Math.max(0, Math.min(PROJECT.chapters.length - 1, idx));
+  [...pipe.children].forEach((p, i) => p.classList.toggle('on', i === cur));
+  [...body.children].forEach((s, i) => s.classList.toggle('on', i === cur));
+  pos.textContent = `${cur + 1} / ${PROJECT.chapters.length}`;
+  btnPrev.disabled = cur === 0;
+  btnNext.textContent = cur < PROJECT.chapters.length - 1 ? 'Next \u2192' : 'Figures \u2193';
+  cancelAnimationFrame(rafId);
+  t0 = performance.now();
+  const ch = PROJECT.chapters[cur];
+  const tick = (now) => {
+    const t = RM ? 2.6 : Math.max(0, (now - t0) * 0.001);
+    svg.innerHTML = '';
+    ch.draw(svg, mk, t);
+    drawHud(...ch.hud);
+    if (!RM) rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
+}
+
+pipe.innerHTML = PROJECT.chapters.map((c, i) => `<button type="button" class="pipe-pill${i === 0 ? ' on' : ''}">${c.pill}</button>`).join('');
+[...pipe.children].forEach((b, i) => b.onclick = () => renderChapter(i));
+body.innerHTML = PROJECT.chapters.map((c, i) => `
+  <article class="step${i === 0 ? ' on' : ''}">
+    <small>Chapter ${i + 1} of ${PROJECT.chapters.length}</small>
+    <span class="stage-chip">${c.stage}</span>
+    <h2>${c.h}</h2>
+    <p class="pl">${c.plain}</p>
+    <p class="te" style="display:none">${c.tech}</p>
+    <ul class="ch-points">${c.points.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>
+    <div class="jargon"><b>${c.jargon[0]}</b>${c.jargon[1]}</div>
+    <p class="team"><b>What it shows:</b> ${c.team}</p>
+  </article>
+`).join('');
+btnPrev.onclick = () => renderChapter(cur - 1);
+btnNext.onclick = () => cur < PROJECT.chapters.length - 1 ? renderChapter(cur + 1) : document.getElementById('gallery-s').scrollIntoView({ behavior: 'smooth' });
+document.getElementById('bpl').onclick = () => { document.body.className = 'pl-mode'; document.querySelectorAll('.pl').forEach(e => e.style.display = ''); document.querySelectorAll('.te').forEach(e => e.style.display = 'none'); document.getElementById('bpl').classList.add('on'); document.getElementById('bte').classList.remove('on'); };
+document.getElementById('bte').onclick = () => { document.body.className = 'te-mode'; document.querySelectorAll('.pl').forEach(e => e.style.display = 'none'); document.querySelectorAll('.te').forEach(e => e.style.display = ''); document.getElementById('bte').classList.add('on'); document.getElementById('bpl').classList.remove('on'); };
+
+const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+document.getElementById('gal-grid').innerHTML = PROJECT.figures.map(f =>
+  `<figure><img src="${f.src}" alt="${f.title}" loading="lazy" /><figcaption>${f.title}</figcaption><p class="n">${f.note}</p></figure>`
+).join('');
+document.querySelectorAll('#gal-grid img').forEach(img => {
+  img.onclick = () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); };
+});
+lb.onclick = () => lb.classList.remove('open');
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+document.getElementById('kpi-band').innerHTML = PROJECT.kpis.map(([b, s, sm]) => `<div class="kpi-item"><b>${b}</b><span>${s}</span><small>${sm}</small></div>`).join('');
+
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('bar').style.width = pct.toFixed(1) + '%';
+}, { passive: true });
+renderChapter(0);
+</script>
+</body>
+</html>
