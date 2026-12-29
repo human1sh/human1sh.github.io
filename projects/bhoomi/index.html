@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>BHOOMI v1.0: Sovereign Multi-GeoFM Indian EO Benchmark &amp; Cloud-Native Stack · Himanshu Abhay Bhisikar</title>
-<meta name="description" content="Leak-free 5-biome free ISRO multi-sensor GeoFM benchmark (Clay v1.5, Prithvi-EO-2.0-300M, DOFA+LoRA vs RandomForest &amp; FusionUNet) with 100% monsoon cloud continuity, zero-shot 5.0 m LISS-4 transfer, STAC 1.0/COG/Zarr v3/Dask, int8 cross-city retrieval &amp; SpotDiff change detection." />
+<title>BHOOMI v1.0: Indian EO Benchmark for Multi-GeoFM Evaluation &amp; Cloud-Native Data Infrastructure · Himanshu Abhay Bhisikar</title>
+<meta name="description" content="Leak-free 5-biome free ISRO multi-sensor benchmark evaluating third-party open-weights GeoFMs (Clay v1.5, Prithvi-EO-2.0-300M, DOFA+LoRA) vs RandomForest &amp; FusionUNet, with 100% monsoon cloud continuity, zero-shot LISS-4 (5.0 m product grid, ~5.8 m native GSD), STAC 1.0/COG/Zarr v3/Dask, int8 cross-city retrieval &amp; SpotDiff change detection." />
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -141,13 +141,13 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
     <div class="eyebrow">GeoFM &amp; Cloud-Native EO &middot; Mini India Earth-Bench</div>
     <h1>BHOOMI v1.0</h1>
     <p class="hero-sub">Every foundation model wins a different regime of Indian Earth Observation.</p>
-    <p class="hero-lead">A leak-free, zero-Cartosat-imagery benchmark across <strong>5 contrasting Indian biomes</strong> (<code>1,053</code> free ISRO <code>LISS-3 + EOS-04 SAR + CartoDEM</code> chips + <code>120</code> zero-shot <code>5.0 m</code> 3-band <code>LISS-4</code> chips) comparing <strong>Clay v1.5</strong>, <strong>Prithvi-EO-2.0-300M</strong>, and <strong>DOFA+LoRA</strong> against <code>RandomForest</code> and an edge <code>FusionUNet</code> — packaged in validated <code>STAC 1.0 / COG / Zarr v3 / Dask</code>.</p>
+    <p class="hero-lead">A leak-free, zero-Cartosat-imagery Indian EO benchmark across <strong>5 contrasting biomes</strong> (<code>1,053</code> free ISRO <code>LISS-3 + EOS-04 SAR + CartoDEM</code> chips + <code>120</code> zero-shot 3-band <code>LISS-4</code> chips on a <code>5.0 m</code> UTM grid, <code>~5.8 m</code> native GSD) evaluating third-party open-weights GeoFMs — <strong>Clay v1.5</strong>, <strong>Prithvi-EO-2.0-300M</strong>, and <strong>DOFA+LoRA</strong> — against <code>RandomForest</code> and an edge <code>FusionUNet</code>, packaged in validated <code>STAC 1.0 / COG / Zarr v3 / Dask</code>. <em>(Sovereign refers to the free ISRO data &amp; benchmark infrastructure, not model provenance.)</em></p>
     <div class="hero-meta">
-      <div><span>Free ISRO Data</span><strong>LISS-3 (24 m) &middot; LISS-4 (5.0 m) &middot; EOS-04 SAR &middot; CartoDEM</strong></div>
-      <div><span>3 GeoFMs Benchmarked</span><strong>Clay v1.5 Large &middot; Prithvi-EO-2.0-300M &middot; DOFA ViT-Base</strong></div>
+      <div><span>Free ISRO Data</span><strong>LISS-3 (24 m) &middot; LISS-4 (5.0 m grid*) &middot; EOS-04 SAR &middot; CartoDEM</strong></div>
+      <div><span>Open-Weights GeoFMs</span><strong>Clay v1.5 Large &middot; Prithvi-EO-2.0-300M &middot; DOFA ViT-Base</strong></div>
       <div><span>Cloud-Native &amp; Verified</span><strong>STAC 1.0 + 140 COGs + Zarr v3 &middot; 0.0 Dask err &middot; 29/29 pytest</strong></div>
     </div>
-    <p class="hero-origin">5-fold LOCO (&ge;135.1 km gap, 8 leakage guards) &middot; 11 animated chapters &middot; 7 verified figures</p>
+    <p class="hero-origin">*LISS-4 native sensor GSD is ~5.8 m; Bhoonidhi orthorectified UTM product chips are on a 5.0 m grid &middot; 5-fold LOCO (&ge;135.1 km gap, 8 leakage guards)</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -193,7 +193,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
           <th>5-Fold LOCO mIoU &uarr;</th>
           <th>mF1 &uarr; / ECE &darr;</th>
           <th>100% Cloud (mIoU / Water)</th>
-          <th>Zero-Shot 5.0 m LISS-4</th>
+          <th>Zero-Shot LISS-4 (5.0 m grid)</th>
         </tr>
       </thead>
       <tbody>
@@ -297,11 +297,12 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
       </ul>
     </div>
     <div class="dual-card">
-      <h3>Honest Limitations &amp; Next Steps</h3>
+      <h3>Honest Limitations &amp; Next Research Milestones</h3>
       <ul>
         <li><strong>Modest absolute mIoU (0.36 max):</strong> Expected under strict unseen-city <code>LOCO (&ge;135 km)</code>, coarse <code>24 m</code> mixed pixels, <code>1,053</code> chips, and a 5-year gap between <code>WorldCover 2021</code> labels and <code>2026</code> imagery.</li>
-        <li><strong>Clay LISS-4 water collapse (0.032):</strong> Missing SWIR combined with per-chip z-score preprocessing degraded Clay on 3-band <code>5.0 m LISS-4</code> water while <code>DOFA</code> thrived (<code>0.749</code>) — next step: test fixed physical scaling for Clay.</li>
-        <li><strong>Pretrained seasonal CD pair:</strong> <code>SpotDiff</code> verified radiometric normalization on a 5-day Dec revisit (<code>|&Delta;NDVI| 3&times;</code> lower) using <code>tiny</code> weights; swapping in a pre- vs. post-monsoon pair with <code>DOFA_ViT_base</code> completes seasonal CD.</li>
+        <li><strong>Scope &amp; non-claims (no SSL/VLM yet):</strong> <code>BHOOMI v1.0</code> is a multi-GeoFM <em>evaluation benchmark and cloud-native stack</em> using third-party open-weights models (<code>Clay</code>, <code>Prithvi</code>, <code>DOFA</code>). It does <strong>not</strong> yet include self-supervised pretraining (<code>MAE/DINO</code>) or a VLM evaluation.</li>
+        <li><strong>Clay LISS-4 water collapse (0.032):</strong> Missing SWIR plus per-chip z-score preprocessing degraded Clay on 3-band <code>LISS-4</code> (<code>5.0 m</code> UTM grid, <code>~5.8 m</code> native GSD) while <code>DOFA</code> held <code>0.749</code> water IoU.</li>
+        <li><strong>Next research milestones:</strong> (1) <em>Cross-season &amp; cross-sensor robustness</em> (pre- vs. post-monsoon <code>LISS-3 + EOS-04</code> with <code>DOFA_ViT_base</code> + fixed physical scaling for <code>Clay</code>); (2) <em>SSL adaptation</em> under strict spatial <code>LOCO</code> splits; (3) <em>VLM semantic interpretation</em>, evaluated separately from pixel-level segmentation.</li>
       </ul>
     </div>
   </div>
@@ -329,7 +330,7 @@ const PROJECT = {
     {
       pill: '1. Biomes', stage: 'Dataset · 5 Free ISRO Biomes', h: 'Zero paid imagery. Strictly unseen test cities.',
       plain: 'Instead of mixing random patches from the same city (which lets AI memorize geography), we test every model on a completely unseen Indian city at least 135 km away — using 100% free ISRO cameras, radar, and terrain maps.',
-      tech: '1,053 non-overlapping 224×224 UTM chips (LISS-3 24 m 4-band + EOS-04 MRS 18 m C-band SAR + CartoDEM 30 m + ESA WorldCover 2021) across 5 biomes plus 120 Bengaluru LISS-4 (5.0 m, 3-band) zero-shot chips. 8 automated leakage assertions in verify_loco_splits().',
+      tech: '1,053 non-overlapping 224×224 UTM chips (LISS-3 24 m 4-band + EOS-04 MRS 18 m C-band SAR + CartoDEM 30 m + ESA WorldCover 2021) across 5 biomes plus 120 Bengaluru LISS-4 (3-band, 5.0 m UTM product grid; ~5.8 m native GSD) zero-shot chips. 8 automated leakage assertions in verify_loco_splits().',
       points: [
         ['5 biomes', 'Anantapur (220), Bengaluru (189), Jaipur (336), Patna (169), Vizianagaram (139) + 120 LISS-4 chips.'],
         ['No spatial leakage', 'min_intercity_km = 135.1 km, indivisible 3×3 intra-city val blocks, nested 10% ⊆ 50% ⊆ 100% subsets.']
@@ -574,7 +575,7 @@ const PROJECT = {
     {
       pill: '8. LISS-4', stage: 'Cross-Sensor · 24 m → 5.0 m Zero-Shot', h: 'DOFA jumps straight to sharper 3-band LISS-4 — no SWIR',
       plain: 'Without retraining a single weight, we handed the AI a completely different, 4.8× sharper 3-color camera of Bengaluru with no SWIR band. DOFA kept finding water accurately — while Clay struggled under normalization shift.',
-      tech: 'Zero-shot Bengaluru LISS-4 (RAF09FEB2025, 0.03% cloud, 120 chips, 5.0 m GSD, 3 bands [0.555, 0.650, 0.815 µm]). Fixed-channel RF/FusionUNet cannot run; Prithvi lacks 3 HLS slots. DOFA Probe: 0.3947 mIoU / 0.741 water / ECE 0.0764. DOFA+LoRA: 0.3804 / 0.749 water (ECE 0.2249). Clay v1.5 (per-chip z-score): 0.2298 / 0.032 water.',
+      tech: 'Zero-shot Bengaluru LISS-4 (RAF09FEB2025, 0.03% cloud, 120 chips, 5.0 m UTM product grid / ~5.8 m native GSD, 3 bands [0.555, 0.650, 0.815 µm]). Fixed-channel RF/FusionUNet cannot run; Prithvi lacks 3 HLS slots. DOFA Probe: 0.3947 mIoU / 0.741 water / ECE 0.0764. DOFA+LoRA: 0.3804 / 0.749 water (ECE 0.2249). Clay v1.5 (per-chip z-score): 0.2298 / 0.032 water.',
       points: [
         ['DOFA dominates 3-band', 'Water IoU jumps to 0.741–0.749 across unseen 5.0 m urban lakes with zero LISS-4 training.'],
         ['Honest Clay caveat', 'Per-chip z-scoring + missing SWIR hurt Clay’s water recall (0.034) — clear normalization sensitivity test.']
@@ -723,7 +724,7 @@ const PROJECT = {
   kpis: [
     ['0.3621', 'Clay v1.5 LOCO mIoU', '+3.5 pts vs RandomForest'],
     ['0.0580', 'Prithvi-EO-2.0 ECE', '2.1× better than RF'],
-    ['0.749', 'DOFA LISS-4 Water', 'Zero-shot 5.0 m 3-band'],
+    ['0.749', 'DOFA LISS-4 Water', 'Zero-shot 5.0 m grid (~5.8 m)'],
     ['85.0%', 'DOFA Water R@5', '3.98× int8 compression'],
     ['0.0', 'STAC/Dask Parity Err', '140/140 COGs · Zarr v3']
   ]
