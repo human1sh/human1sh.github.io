@@ -243,6 +243,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
     <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Fig. 12 · Real Dual-Freq RINEX Ionospheric VTEC &amp; Tropospheric ZTD</figcaption><img src="../../images/projects/disha/fig12_rinex_ionosphere_tec.png" alt="Real Indian RINEX dual-frequency VTEC and Saastamoinen ZTD" style="width:100%;border-radius:6px" loading="lazy"></figure>
     <figure style="margin:0;padding:12px"><figcaption style="font-size:.95rem">Fig. 7 · EO Stanford Geolocation Integrity (0 / 1,080 HMI) &amp; GSD SLAs</figcaption><img src="../../images/projects/disha/fig7_geolocation_stanford.png" alt="Stanford geolocation integrity diagram and GSD pixel shift SLAs" style="width:100%;border-radius:6px" loading="lazy"></figure>
   </div>
+  <h3 style="margin:28px 0 8px;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;color:#f7d89c">Cross-Domain PNT Generalization (Same EKF / CUSUM Engine on Real comma2k19 Telemetry)</h3>
 <figure class="sci-fig" aria-label="DISHA spoofing detection regimes separating real replay from simulated flights">
 <svg class="sci-fig-svg" viewBox="0 0 820 155" role="img" aria-label="Three navigation integrity regimes: clean real replay, abrupt step spoof, and slow ramp blind spot">
   <rect x="0" y="0" width="820" height="155" rx="8" fill="#0d0d11"/>
@@ -263,7 +264,7 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;overflow-wrap:any
   <text x="568" y="114" fill="#d4d4d8" font-size="9">CV-only EKF blind spot (0.0% TPR)</text>
   <text x="568" y="128" fill="#a1a1aa" font-size="8">Needs 3D attitude-calibrated IMU</text>
 </svg>
-<figcaption><strong>What is shown:</strong> Visual separation of the clean real <code>comma2k19</code> baseline (<code>0.803 m</code> EKF RMSE, <code>0.000</code> FPR) from injected step and slow-ramp faults. <strong>Notice:</strong> Abrupt steps are caught immediately (100% TPR), while slow ramps remain a CV-only blind spot without 3D attitude-calibrated IMU propagation. <strong>Provenance:</strong> Real recorded data (1) and real + injected faults (2–3); 3D spoofing flights are simulated separately.</figcaption>
+<figcaption><strong>What is shown (Cross-Domain PNT Benchmark):</strong> The same <code>O(D)</code> Kalman + NIS + CUSUM integrity core evaluated on real recorded <code>comma2k19</code> 10-Hz GNSS + 104-Hz IMU telemetry (<code>0.803 m</code> EKF RMSE, <code>0.000</code> FPR) alongside injected step and slow-ramp faults. <strong>Notice:</strong> Abrupt steps are caught immediately (100% TPR), while slow ramps remain a CV-only blind spot without 3D attitude-calibrated IMU propagation. <strong>Provenance:</strong> Real recorded data (1) and real + injected faults (2–3); 3D spoofing flights are simulated separately.</figcaption>
 </figure>
 </section>
 

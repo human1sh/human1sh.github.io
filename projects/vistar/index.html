@@ -129,7 +129,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
     <p class="hero-lead">Real on-orbit payload forensics, isotropic Wiener destriping, non-integer <code>PAN&harr;MX</code> registration, and a 2-step unrolled inverse-variance Bayesian pansharpening solver across 3 real ISRO Cartosat scenes — capped by a full-scene Kurnool Solar Park PV-array audit.</p>
     <div class="hero-meta">
       <div><span>3 Real ISRO Scenes</span><strong>Cartosat-3 (0.28 m) &middot; Cartosat-2E (0.60 m) &middot; Kurnool C2E-M (0.60 m)</strong></div>
-      <div><span>Hackathon Spine</span><strong>BAH 2025 PS12 &middot; SIH 2023 BIQA &middot; SIH26166 &middot; SIH26175 &middot; SIH1738</strong></div>
+      <div><span>Calibration &amp; Fusion</span><strong>PTC &middot; Slanted-Edge MTF &middot; Wiener TDI &middot; Unrolled PGD &middot; Blind IQA</strong></div>
       <div><span>Prototype Runtime</span><strong>177 KB ONNX FP32 &middot; 21.3 ms CPU &middot; 14/14 offline pytest</strong></div>
     </div>
     <p class="hero-origin">Exact non-integer adjoint verified (2.67:1 &amp; 3.93:1) &middot; 11 interactive chapters &middot; 15 real-pixel figures</p>
@@ -490,7 +490,7 @@ const PROJECT = {
       }
     },
     {
-      pill: '6. Align', stage: 'SIH26166 · Boresight Snap', h: 'Non-integer PAN↔MX sub-pixel registration',
+      pill: '6. Align', stage: 'Alignment · Boresight Snap', h: 'Non-integer PAN↔MX sub-pixel registration',
       plain: 'Sharp B&W and blurry color cameras don’t share an integer zoom ratio (3.93:1 on C3, 2.67:1 on C2E). Matching edges in frequency space snaps both grids together down to fractions of a pixel.',
       tech: 'Center-aligned non-integer resampling + gradient-magnitude 2D FFT phase correlation across NW/NE/SW/SE quadrants exposes DEM=False C3 boresight (2.00 MX px / 2.20 m) vs ORTHO C2E (0.11 MX px / 0.18 m). Band-to-band: <0.05 px (C3), ≤0.082 px (C2E).',
       points: [
@@ -520,7 +520,7 @@ const PROJECT = {
       }
     },
     {
-      pill: '7. Fusion', stage: 'BAH 2025 PS12 · Unrolled PGD', h: '2-step inverse-variance Bayesian fusion solver',
+      pill: '7. Fusion', stage: 'Reconstruction · Unrolled PGD', h: '2-step inverse-variance Bayesian fusion solver',
       plain: 'Our tiny AI solver isn’t a black box: it knows the camera’s measured blur, ignores maxed-out 2047 white pixels, refines the sharp photo twice against real physics, and locks average brightness mathematically.',
       tech: 'UnrolledBayesianFusionNet runs 2 PGD data-consistency iterations with exact separable non-integer adjoint (⟨Ax,y⟩=⟨x,Aᵀy⟩ verified), PTC variance weights (W_PAN=0 at DN≥2047), compact proximal denoiser, and hard mean-flux lock. Exported to 177 KB ONNX FP32 (21.33 ms CPU, diff 1.91e-6).',
       points: [
@@ -582,7 +582,7 @@ const PROJECT = {
       }
     },
     {
-      pill: '9. BIQA', stage: 'SIH 2023 · Blind IQA vs QNR', h: 'Catching sharpening halos hidden from QNR',
+      pill: '9. BIQA', stage: 'Quality Audit · Blind IQA vs QNR', h: 'Catching sharpening halos hidden from QNR',
       plain: 'When there is no ground-truth sharp photo, standard blind scores (QNR) can look spotless even while edges ring with artificial halos. Our physics check catches overshoot directly along sharp edges.',
       tech: 'Compares textbook QNR=(1−D_λ)(1−D_s) against step-edge ringing overshoot (% outside local 3×3 bicubic envelope) on real Kurnool NRSC C2E-MERGED vs measured MTF-GLP & Gram-Schmidt.',
       points: [
@@ -614,7 +614,7 @@ const PROJECT = {
       }
     },
     {
-      pill: '10. Solar', stage: 'SIH26175 · Kurnool PV Audit', h: 'Kurnool Solar Park geometry & PV audit',
+      pill: '10. Solar', stage: 'Asset Audit · Kurnool PV Array', h: 'Kurnool Solar Park geometry & PV audit',
       plain: 'Scanning the entire 12×12 km Kurnool scene automatically located ~1,508 ha of utility solar panels, measured exact 6.40 m East–West row spacing, recovered 1.39 m table heights from shadows, and proved 0.60 m fusion resolves 2.2× sharper rows than 1.60 m color imagery.',
       tech: 'Level-0 coarse FFT+low-NDVI scan (71/485 cells) measures ~1,508 ha (3,725 ac; published park ~2,400 ha), pitch 6.40 m (6.54 m hero, +0.0° E–W, SNR 458×), gaps 12.0%, h=L·tan(37.67°)=1.39 m (parallax 0.078 m). Transect: LR 1.6 m (11 rows, mod. 0.163) vs MTF-GLP 0.6 m (12 rows, mod. 0.360).',
       points: [

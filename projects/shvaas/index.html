@@ -287,14 +287,14 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
   <div class="wrap">
     <div class="eyebrow">EO &amp; Geospatial Intelligence &middot; InSAR Deformation &amp; CCD &middot; Sense &rarr; Estimate &rarr; Trust &rarr; Decide</div>
     <h1 id="p-name">SHVAAS</h1>
-    <p class="hero-hook">Can we remove atmospheric delay without removing ground motion?</p>
+    <p class="hero-hook">Zero-swath live NISAR L-band streaming, diagnostic atmospheric correction &amp; C++17 Kalman alerting.</p>
     <p class="lead" id="p-lead"></p>
     <div class="hero-brief" aria-label="Mission briefing">
       <div><span>Sensor / Stack</span><strong>NASA&ndash;ISRO NISAR L-band GUNW + CartoDEM 30&nbsp;m + LISS-4 (5.8&nbsp;m)</strong></div>
       <div><span>Live AOIs</span><strong>Joshimath &middot; Delhi-NCR &middot; Langtang/Rasuwa (&lt;25&nbsp;MB local)</strong></div>
       <div><span>Edge Runtime</span><strong>C++17 Joseph-Kalman (34.2&times;–149.3&times;, 3,559&nbsp;km&sup2;/s) &middot; ONNX FP32</strong></div>
     </div>
-    <p class="hero-origin">13 pytest + C++17 ctest verified &middot; Zero-swath-download HTTP Range streaming &middot; Independent GNSS validation pending</p>
+    <p class="hero-origin">2,307&times; HTTP Range egress reduction (&lt;25 MB local) &middot; 13 pytest + C++17 ctest verified &middot; Contemp. GNSS validation pending</p>
     <div class="hero-controls">
       <div class="tog" role="group" aria-label="Reading level">
         <span>Read:</span>
@@ -338,16 +338,16 @@ figure .n{font-size:.84rem;color:var(--mute);margin:.58rem 0 0;line-height:1.4;m
 
 <section class="ev-band" id="ev-canonical-section" aria-label="Canonical evidence table">
   <h2>Canonical Evidence Summary</h2>
-  <p class="ev-sub">Improvement is terrain-dependent; independent GNSS validation remains pending.</p>
+  <p class="ev-sub">Zero-swath NISAR streaming &amp; C++17 Joseph-Kalman throughput paired with a terrain-regime diagnostic against MintPy 1.6.4 (contemporaneous GNSS pending).</p>
   <div class="ev-scroll">
     <table class="ev-table">
       <thead><tr><th>Experiment / Config</th><th>Dataset &amp; Scale</th><th>Provenance</th><th>Baseline vs. Verified Result</th></tr></thead>
       <tbody>
-        <tr><td><strong>Live NISAR vs. MintPy</strong></td><td>Langtang / Joshimath / Delhi-NCR (2025–2026 GUNW)</td><td><span class='ev-tag ev-tag--sim'>Real SAR · GNSS validation pending</span></td><td>Langtang −39.3% (13.13 vs 21.62 mm); Joshimath +7.9% (worse); Delhi +6.9% (worse)</td></tr>
+        <tr><td><strong>Zero-swath streaming &amp; C++17</strong></td><td>3 live NISAR AOIs (2,789.9 km²) → LISS-4 (5.8 m) cue</td><td><span class='ev-tag'>Real Imagery + Native</span></td><td>2,307× egress cut (&lt;25 MB); 3,559 km²/s C++17 Joseph-Kalman (34.2×–149.3×, 0 PSD fail); 91.0% top-1 / 76.1% top-5 optical saved</td></tr>
+        <tr><td><strong>Diagnostic Tropo vs. MintPy</strong></td><td>Langtang / Joshimath / Delhi-NCR (2025–2026 GUNW)</td><td><span class='ev-tag ev-tag--sim'>Real SAR · GNSS pending</span></td><td>Terrain-regime split: PINN wins steep Langtang −39.3% (13.13 vs 21.62 mm); classical MintPy wins Joshimath (+7.9%) &amp; flat Delhi (+6.9%)</td></tr>
         <tr><td><strong>Published-rate envelope</strong></td><td>Joshimath &amp; Delhi-NCR (outputs/published_rate_comparison.json)</td><td><span class='ev-tag ev-tag--proxy'>Literature Envelope</span></td><td>Joshimath p5/p95 [−127.3, +25.0] mm/yr (consistent w/ [−89, +94] PSInSAR); Kapashera −15.7±9.4 mm/yr</td></tr>
         <tr><td><strong>Public GNSS availability</strong></td><td>UNR/NGL IGS20/IN catalog across all 3 AOIs (unr_gnss_audit.json)</td><td><span class='ev-tag ev-tag--proxy'>Station Audit</span></td><td>0 public NGL stations in Joshimath/Langtang; 4 sparse/non-overlapping in Delhi-NCR (DELH n=14, LIAA 2018–2021)</td></tr>
-        <tr><td><strong>Signal survival check</strong></td><td>Injected 40 mm deformation ablation</td><td><span class='ev-tag ev-tag--sim'>Synthetic Injection</span></td><td>1-pass denoiser attenuated peak (47.5% Joshimath / 79.3% Langtang); 2-pass mask fixes</td></tr>
-        <tr><td><strong>Tip-and-cue efficiency</strong></td><td>NISAR SAR → ISRO LISS-4 (5.8 m) optical cue</td><td><span class='ev-tag'>Real Imagery</span></td><td>91.0% (top-1) / 76.1% (top-5) optical tasking area saved · 2,307× egress reduction</td></tr>
+        <tr><td><strong>Signal survival check</strong></td><td>Injected 40 mm deformation ablation</td><td><span class='ev-tag ev-tag--sim'>Synthetic Injection</span></td><td>1-pass denoiser attenuated peak (47.5% Joshimath / 79.3% Langtang); 2-pass anomaly-masked refit doubles Joshimath L2 retention (34.0% → 70.3%)</td></tr>
       </tbody>
     </table>
   </div>
