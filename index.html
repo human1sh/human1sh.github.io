@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261229a" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261230b" />
   <script defer src="assets/js/site.js?v=20261228a"></script>
   <script defer src="assets/js/mission-worlds.js?v=20261230a"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
@@ -156,7 +156,7 @@
 
           <!-- Exact 6 existing contacts & socials preserved on one line -->
           <div class="eo-socials eo-enter eo-enter-4" aria-label="Contact &amp; profiles">
-            <a class="dfm-social-link" href="assets/Himanshu_Bhisikar_CV.pdf?v=20261230a" target="_blank" rel="noopener noreferrer">
+            <a class="dfm-social-link" href="assets/Himanshu_Bhisikar_CV.pdf?v=20261230b" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
               <span>CV</span>
             </a>
@@ -230,9 +230,17 @@
             <p class="about-now-card"><span class="now-tag">Oct 2026 – Present</span><strong>Geospatial &amp; EO Consultant (Municipal Corporation &middot; India):</strong> Developing satellite and GIS workflows on ISRO data for urban planning&mdash;solar streetlight siting, property-card registration, and vacant-land audits for parks and gardens.</p>
             <p class="about-line" id="availability"><strong>Research interests &amp; direction:</strong> Exploring <strong>Applied Scientist</strong> and <strong>Research Scientist</strong> opportunities across physical inference, Earth observation, radar remote sensing, sensor fusion and intelligent sensing systems (civil and defence).</p>
 
+            <ul class="proof-strip" aria-label="Verified credentials">
+              <li><strong>BS-MS Physics</strong> · IISER Pune</li>
+              <li><strong>4+ yrs R&amp;D</strong> · IIA · IUCAA · IIT Indore</li>
+              <li><a href="https://doi.org/10.1007/s12038-023-00382-y" target="_blank" rel="noopener noreferrer"><strong>Published</strong> · <em>J. Biosci.</em> (2024)</a></li>
+              <li><strong>1st-Author</strong> · Under Review, <em>Astronomical Journal</em></li>
+              <li><strong>100% Real Sensor Data</strong> · ISRO · NISAR · AVIRIS-NG</li>
+            </ul>
+
             <p class="hero-cta">
               <a class="button" href="#projects">See projects</a>
-              <a class="button button-outline" href="assets/Himanshu_Bhisikar_CV.pdf?v=20261230a" target="_blank" rel="noopener noreferrer">Download CV</a>
+              <a class="button button-outline" href="assets/Himanshu_Bhisikar_CV.pdf?v=20261230b" target="_blank" rel="noopener noreferrer">Download CV</a>
               <a class="hero-text-cta" href="#contact">Work with me &rarr;</a>
             </p>
           </div>
@@ -241,22 +249,22 @@
             <a class="stat-tile" href="projects/vistar/">
               <img class="stat-bg" src="images/projects/cover-vistar.jpg" alt="Cartosat-3 inspired dusk satellite view of farmland and ponds with detection overlays" loading="lazy" />
               <span class="stat-badge stat-badge--civil">Optical &amp; EO</span>
-              <div class="stat-label">Multi-Sensor Fusion</div>
+              <div class="stat-label">Sensor Physics &amp; Fusion</div>
+            </a>
+            <a class="stat-tile" href="projects/bhoomi/">
+              <img class="stat-bg" src="images/projects/cover-bhoomi.jpg" alt="Multi-biome Indian Earth Observation foundation model benchmark and STAC cloud-native stack" loading="lazy" />
+              <span class="stat-badge stat-badge--civil">GeoFMs &amp; STAC</span>
+              <div class="stat-label">Indian Earth-Bench</div>
             </a>
             <a class="stat-tile" href="projects/radar-hsi/">
               <img class="stat-bg" src="images/projects/cover-radar-hsi.jpg" alt="EOS-04 SAR inspired coastline and harbor view with maritime target reticles" loading="lazy" />
               <span class="stat-badge stat-badge--defence">Radar &amp; SAR</span>
-              <div class="stat-label">Detection &amp; Tracking</div>
+              <div class="stat-label">Maritime ISR &amp; C++17</div>
             </a>
             <a class="stat-tile" href="projects/varna/">
               <img class="stat-bg" src="images/projects/cover-varna.jpg" alt="AVIRIS-NG hyperspectral airborne scan lines with VNIR to SWIR spectral signatures" loading="lazy" />
               <span class="stat-badge stat-badge--defence">Hyperspectral</span>
-              <div class="stat-label">Spectral Inversion</div>
-            </a>
-            <a class="stat-tile" href="projects/shvaas/">
-              <img class="stat-bg" src="images/projects/cover-shvaas.jpg" alt="NASA-ISRO NISAR L-band InSAR interferometric deformation fringes over Himalayan terrain" loading="lazy" />
-              <span class="stat-badge stat-badge--civil">Interferometry</span>
-              <div class="stat-label">Time-Series Filtering</div>
+              <div class="stat-label">VNIR+SWIR Inversion</div>
             </a>
           </aside>
         </div>
@@ -267,8 +275,15 @@
     <section class="mw-showcase wrap" id="projects" aria-labelledby="projects-heading">
       <div class="home-heading">
         <h2 id="projects-heading">Selected Projects</h2>
-        <p>Three SpaceTech domains, six projects &mdash; a flagship and companion each. Hover to preview.</p>
+        <p>Three core flagship systems (<strong>&#9733;</strong>), each paired with a domain-specialist companion. Hover to preview.</p>
       </div>
+      <nav class="hm-fasttrack" aria-label="Hiring-manager fast-track by role">
+        <span class="hm-ft-label">Start by track:</span>
+        <a class="hm-ft-pill" href="projects/bhoomi/"><span>GeoFM &amp; EO Data Science</span><strong>BHOOMI &#9733; &rarr;</strong></a>
+        <a class="hm-ft-pill" href="projects/vistar/"><span>Optical Payload &amp; Cal/Val</span><strong>VISTAR &#9733; &rarr;</strong></a>
+        <a class="hm-ft-pill" href="projects/radar-hsi/"><span>SAR &amp; Defence ISR</span><strong>RADAR-HSI &#9733; &rarr;</strong></a>
+        <a class="hm-ft-pill" href="projects/disha/"><span>Ground-Segment QA / GNC</span><strong>DISHA &rarr;</strong></a>
+      </nav>
       <div class="mw-zone-bar" aria-hidden="true">
         <div class="mw-zone mw-zone--civil">
           <span>Civil &amp; Scientific EO</span>
