@@ -22,9 +22,9 @@ html{scroll-behavior:smooth}
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(11,11,14,.38) 0%,rgba(11,11,14,.56) 48%,rgba(11,11,14,.74) 100%),
+    linear-gradient(180deg,rgba(11,11,14,.52) 0%,rgba(11,11,14,.68) 48%,rgba(11,11,14,.84) 100%),
     url('../../images/projects/cover-bhoomi.jpg') center/cover no-repeat;
-  filter:brightness(.95) saturate(1.12);
+  filter:brightness(.76) saturate(1.12);
 }
 header.hero,main,section.ev-band,section#gallery-s,section.dual-section{position:relative;z-index:1}
 a{color:var(--box);text-decoration:none}
@@ -112,7 +112,8 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 <link rel="stylesheet" href="../../assets/css/ev-reference.css?v=20261224n" />
 <link rel="stylesheet" href="../../assets/css/deck-mode.css?v=20261229a" />
 <style>
-/* Page-local overrides: ensure wrapped chapter titles & natural-height image gallery with zero overlap */
+/* Page-local overrides: ensure wrapped chapter titles, full-height SVG schematic & natural-height image gallery with zero overlap */
+.sci-fig-svg{display:block !important;width:100% !important;height:auto !important;aspect-ratio:820/190 !important}
 .deck-body .step h2{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.18 !important;font-size:clamp(1.26rem,1.9vw,1.62rem) !important}
 #gallery-s{width:100% !important;max-width:1180px !important;height:auto !important;min-height:0 !important;margin:0 auto !important;padding:56px 22px 48px !important;display:flex !important;flex-direction:column !important;gap:18px !important;box-sizing:border-box !important;overflow:hidden !important}
 #gallery-s .gal{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-auto-rows:auto !important;align-items:start !important;gap:16px !important;flex:0 0 auto !important;width:100% !important;max-width:100% !important;min-height:0 !important}
@@ -213,17 +214,17 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
         </tr>
         <tr>
           <td><strong>Prithvi-EO-2.0-300M</strong> <span class="ev-tag">0-pads B02/B07</span></td>
-          <td>0.3519 (+2.5 vs RF)</td>
+          <td>0.3519 (+2.5 pts vs RF)</td>
           <td>0.4858 / 0.0580</td>
           <td>0.2837 / 0.2832</td>
           <td><em>&mdash; (3 missing HLS bands)</em></td>
         </tr>
         <tr>
           <td><strong>DOFA SSL Probe (InfoNCE)</strong> <span class="ev-tag">v1.1 · 3.98&times; O2S</span></td>
-          <td>0.3123 (vs 0.3222 frz.)</td>
+          <td>0.3123 <em>(vs 0.3222 ctrl*)</em></td>
           <td>0.4435 / 0.1114</td>
-          <td>0.2917 (+0.97 vs frz.)</td>
-          <td>0.3199 / 0.700 (+6.3 vs frz.)</td>
+          <td>0.2917 (+0.97 pts vs ctrl*)</td>
+          <td>0.3199 / 0.700 (+6.3 pts vs ctrl*)</td>
         </tr>
         <tr>
           <td><strong>RandomForest</strong> <span class="ev-tag">9-ch bal.</span></td>
@@ -271,14 +272,14 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
       <rect x="424" y="34" width="180" height="112" rx="10" fill="rgba(74,222,128,0.10)" stroke="#4ade80" stroke-width="1.5"/>
       <text x="514" y="72" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">3. 3-GEOFM LOCO</text>
       <text x="514" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">Clay &middot; Prithvi &middot; DOFA</text>
-      <text x="514" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">&ge;135 km &middot; ECE 0.058</text>
+      <text x="514" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">&ge;135 km &middot; ECE 0.0391</text>
       <text x="616" y="96" text-anchor="middle" fill="#d4953a" font-size="20">&rarr;</text>
       <rect x="628" y="34" width="176" height="112" rx="10" fill="rgba(251,191,36,0.10)" stroke="#fbbf24" stroke-width="1.5"/>
       <text x="716" y="72" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">4. RETRIEVAL &amp; CD</text>
       <text x="716" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">int8 Lens + SpotDiff</text>
       <text x="716" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">Water R@5 85% &middot; 3.98&times;</text>
     </svg>
-    <figcaption><strong>What is shown:</strong> End-to-end BHOOMI pipeline from free ISRO Bhoonidhi archives through cloud-native <code>STAC/COG/Zarr</code> packaging to 3-GeoFM <code>LOCO</code> evaluation, monsoon blackout fallback, flood/vigor probes, and cross-city retrieval. <strong>Caveat:</strong> WorldCover 2021 vs 2026 imagery introduces 5-year label drift; Clay&rsquo;s <code>LISS-4</code> water drop reflects normalization &amp; missing-SWIR sensitivity.</figcaption>
+    <figcaption><strong>What is shown:</strong> End-to-end BHOOMI pipeline from free ISRO Bhoonidhi archives through cloud-native <code>STAC/COG/Zarr</code> packaging to 3-GeoFM <code>LOCO</code> evaluation, monsoon blackout fallback, flood/vigor probes, and cross-city retrieval. <strong>Caveat:</strong> WorldCover 2021 vs 2026 imagery introduces 5-year label drift; Clay&rsquo;s <code>LISS-4</code> water drop reflects normalization &amp; missing-SWIR sensitivity. <em>*Paired SSL control (<code>dofa_ssl_loco_eval.json</code>) is 0.3222 clear / 0.2820 cloud / 0.637 LISS-4 water, distinct from the standalone <code>DOFA Frozen Probe</code> run below.</em></figcaption>
   </figure>
 </section>
 
@@ -306,7 +307,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
       <h3>Real-World EO &amp; Platform Value</h3>
       <ul>
         <li><strong>Monsoon-resilient India mapping:</strong> Seamless optical &rarr; <code>EOS-04</code> C-band SAR + <code>CartoDEM</code> handoff retains <code>0.344&ndash;0.358</code> water IoU even when optical bands are 100% blacked out.</li>
-        <li><strong>Model-selection clarity:</strong> Quantifies exact tradeoffs across foundation models (<code>Clay v1.5</code> clear sky, <code>Prithvi-EO-2.0</code> calibration, <code>DOFA</code> cross-sensor <code>LISS-4</code> &amp; minority water retrieval) and <code>&lt;150K</code> edge CNNs.</li>
+        <li><strong>Model-selection clarity:</strong> Quantifies exact tradeoffs across foundation models (<code>Clay v1.5</code> clear sky &amp; calibration, <code>Prithvi-EO-2.0</code> strong #2 fixed-band baseline, <code>DOFA</code> cross-sensor <code>LISS-4</code> &amp; minority water retrieval) and <code>&lt;150K</code> edge CNNs.</li>
         <li><strong>Cloud-native interoperability:</strong> Range-ready <code>STAC 1.0</code> + <code>COG</code> + <code>Zarr v3</code> with lazy <code>Xarray/Dask</code> reads and honest disk/throughput benchmarks vs. monolithic <code>.npz</code>.</li>
       </ul>
     </div>
@@ -314,7 +315,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
       <h3>Honest Limitations &amp; Next Research Milestones</h3>
       <ul>
         <li><strong>Modest absolute mIoU (0.37 max):</strong> Expected under strict unseen-city <code>LOCO (&ge;135 km)</code>, coarse <code>24 m</code> mixed pixels, <code>1,053</code> chips, and a 5-year gap between <code>WorldCover 2021</code> labels and <code>2026</code> imagery.</li>
-        <li><strong>Cloud-scale engineering &amp; RS probes:</strong> Adds <code>Zarr v3</code> chunk sweep (<code>1&times;4&times;56&times;56</code> <code>258.4 ms</code> &rarr; <code>4&times;4&times;112&times;112</code> <code>32.8 ms</code> full read; <code>1&times;4&times;224&times;224</code> <code>11.4 ms</code> window), local <code>dask.distributed</code> (<code>11.68 chips/s</code>), sharded PyTorch <code>IterableDataset</code> (<code>12.11 chips/s</code>), <code>SHA-256</code> manifest versioning (<code>140/140</code> verified), inundation proxy under 100% cloud blackout (<code>EOS-04+DEM AUC 0.904</code>; multimodal clear <code>0.931</code>), zero-optical cropland NDVI-vigor regression (<code>Ridge R&sup2; 0.611 / &rho; 0.800 &gt; HistGBR</code>), <code>DOS1</code> vs. <code>p5&ndash;p95</code> harmonization, <code>CartoDEM &gamma;&sup0;</code> RTC audit, and offline GEE <code>STAC 1.0</code> exporter schema.</li>
+        <li><strong>Cloud-scale engineering &amp; RS probes:</strong> Adds <code>Zarr v3</code> chunk sweep (<code>1&times;4&times;56&times;56</code> <code>258.4 ms</code> &rarr; <code>4&times;4&times;112&times;112</code> <code>32.8 ms</code> full read; <code>1&times;4&times;224&times;224</code> <code>11.4 ms</code> window), local <code>dask.distributed</code> (<code>11.68 chips/s</code>), sharded PyTorch <code>IterableDataset</code> (<code>12.11 chips/s</code>), <code>SHA-256</code> manifest versioning (<code>140/140</code> verified), inundation proxy under 100% cloud blackout (<code>EOS-04+DEM AUC 0.904</code>; multimodal clear <code>0.931</code>), zero-optical cropland NDVI-vigor regression (<code>Ridge R&sup2; 0.611 / &rho; 0.800 &gt; HistGBR</code>), <code>DOS1</code> vs. <code>p5&ndash;p95</code> harmonization, <code>CartoDEM γ⁰</code> RTC audit, and offline GEE <code>STAC 1.0</code> exporter schema.</li>
         <li><strong>SSL &amp; VLM scope:</strong> Adds leak-free <strong>SAR&ndash;optical InfoNCE SSL adaptation</strong> (<code>O2S R@1 3.98&times;</code>, <code>S2O R@5 3.76&times;</code> on unseen cities, <code>+0.97</code> cloud blackout, <code>+6.3</code> LISS-4 water vs. frozen baseline). Dense patch-level SSL (<code>MAE/DINO</code>) and <strong>VLM evaluation</strong> are <strong>not</strong> yet completed.</li>
         <li><strong>Falsified Clay LISS-4 hypothesis:</strong> Switching <code>Clay</code> from per-chip z-score to leak-free fold physical scaling boosted <code>LISS-3</code> (<code>mIoU 0.3655</code>, <strong>#1 <code>ECE 0.0391</code></strong>) but made <code>LISS-4</code> <em>worse</em> (<code>0.2298 &rarr; 0.1609</code>, water <code>0.032 &rarr; 0.016</code>), proving genuine cross-sensor / missing-SWIR / <code>GSD=5.0</code> sensitivity.</li>
         <li><strong>Next research milestones:</strong> (1) <em>Seasonal CD</em> (pre- vs. post-monsoon <code>LISS-3 + EOS-04</code> with <code>DOFA_ViT_base</code>); (2) <em>Dense patch-level SSL</em> + lower unfrozen LoRA LR to remove the <code>-0.99 pt</code> clear-sky tradeoff; (3) <em>VLM semantic interpretation</em>, evaluated separately from segmentation.</li>
@@ -418,11 +419,11 @@ const PROJECT = {
       plain: 'Regular neural nets break when a camera changes bands. Prithvi expects 6 fixed bands (so we zero-pad 2 missing ones). Clay and DOFA take the actual light wavelength as input, adapting automatically across cameras.',
       tech: 'Prithvi-EO-2.0-300M (ViT-L/16, 293/294 keys) zero-pads missing HLS B02/B07. Clay v1.5 Large (ViT-L/8, 265/265 keys) encodes wavelengths + GSD + lat/lon + time. DOFA ViT-Base (pure PyTorch + LoRA r=8 + multi-layer taps [2,5,8,11]) generates patch weights dynamically per wavelength.',
       points: [
-        ['Fixed-band vs. dynamic', 'Prithvi wins calibration on LISS-3 despite 2 zero-padded slots; cannot run on 3-band LISS-4.'],
+        ['Fixed-band vs. dynamic', 'Clay v1.5 (fold phys.) wins clear-sky calibration (ECE 0.0391 vs Prithvi 0.0580); Prithvi cannot run on 3-band LISS-4.'],
         ['Gated CartoDEM fusion', 'Sigmoid-gated terrain skips add +2.56 mIoU pts to DOFA+LoRA across flat plains vs Deccan hills.']
       ],
       jargon: ['Wavelength-conditioned patch embed', 'A tiny hypernetwork generates convolution weights on the fly from each band’s physical micron wavelength — letting one backbone accept 2, 3, 4, or 6+ channels.'],
-      team: 'Matches SatSure 146529’s exact named GeoFM ecosystem (Prithvi & Clay) plus pure-PyTorch DOFA.',
+      team: 'Covers open-weights GeoFMs (Clay v1.5, Prithvi-EO-2.0) alongside dynamic wavelength-conditioned DOFA.',
       hud: ['3 · SENSOR-TO-TOKEN ROUTING', 'Prithvi: 6 fixed HLS (zero-pads B02/B07)', 'Clay v1.5: λ + GSD + lat/lon + time', 'DOFA: dynamic hypernet weights (LoRA r=8)', '#d4953a'],
       draw: (svg, mk, t) => {
         const bands = [[72, 220, 'G 0.56 µm', '#4ade80'], [72, 276, 'R 0.65 µm', '#f87171'], [72, 332, 'NIR 0.82 µm', '#fb923c'], [72, 388, 'SWIR 1.63 µm', '#d4953a'], [72, 444, 'SAR 5.4 GHz', '#7dd3fc']];
@@ -451,17 +452,17 @@ const PROJECT = {
     {
       pill: '4. LOCO', stage: 'Benchmark · Clear-Sky 24 m', h: 'Clay v1.5 & Prithvi-EO-2.0 decisively beat RandomForest',
       plain: 'On completely unseen cities, the two large foundation models jump clearly ahead of classic RandomForest and the tiny CNN — and cut probability overconfidence in half.',
-      tech: 'Exact 5-fold LOCO means across 1,053 chips (BalancedCEDiceLoss, gated CartoDEM): Clay v1.5 Large hits 0.3621 mIoU / 0.4987 mF1 (ECE 0.0656), Prithvi-EO-2.0-300M hits 0.3519 / 0.4858 (best ECE 0.0580, 2.1× better than RF 0.1246), beating RF (0.3271), FusionUNet (0.3083), DOFA+LoRA (0.2881), and DOFA Probe (0.2726).',
+      tech: 'Exact 5-fold LOCO means across 1,053 chips (BalancedCEDiceLoss, gated CartoDEM): Clay v1.5 Large (fold phys., v1.1) hits 0.3655 mIoU / 0.4994 mF1 (#1 ECE 0.0391, 3.2× better than RF 0.1246); z-score hits 0.3621 (ECE 0.0656); Prithvi-EO-2.0-300M hits 0.3519 / 0.4858 (ECE 0.0580), beating RF (0.3271), FusionUNet (0.3083), DOFA+LoRA (0.2881), and DOFA Probe (0.2726).',
       points: [
         ['Clear-sky #1 & #2', 'Clay v1.5 leads Anantapur (0.380) & Vizianagaram (0.389); Prithvi leads Bengaluru (0.352), Jaipur (0.328) & Patna (0.385).'],
-        ['Honest absolute scale', '0.36 mIoU reflects real 24 m mixed pixels + 5-year WorldCover 2021 vs 2026 label shift across unseen biomes.']
+        ['Honest absolute scale', '0.37 mIoU reflects real 24 m mixed pixels + 5-year WorldCover 2021 vs 2026 label shift across unseen biomes.']
       ],
-      jargon: ['ECE (Expected Calibration Error)', 'Measures whether a model saying “80% confident” is actually right 80% of the time. Lower ECE (0.058 vs 0.125) means trustworthy uncertainty for downstream decisions.'],
+      jargon: ['ECE (Expected Calibration Error)', 'Measures whether a model saying “80% confident” is actually right 80% of the time. Lower ECE (0.039 vs 0.125) means trustworthy uncertainty for downstream decisions.'],
       team: 'Replaces single-model hype with a calibrated multi-GeoFM leaderboard vs. strong classical baselines.',
-      hud: ['4 · 5-FOLD LOCO CLEAR-SKY mIoU', 'Clay v1.5: 0.3621 (+3.5 vs RF)', 'Prithvi-2.0: 0.3519 (ECE 0.0580 #1)', 'RF: 0.3271 · UNet: 0.3083 · DOFA: 0.2881', '#4ade80'],
+      hud: ['4 · 5-FOLD LOCO CLEAR-SKY mIoU', 'Clay v1.5 (phys.): 0.3655 (#1 ECE 0.0391)', 'Prithvi-2.0: 0.3519 (ECE 0.0580)', 'RF: 0.3271 · UNet: 0.3083 · DOFA: 0.2881', '#4ade80'],
       draw: (svg, mk, t) => {
         const rows = [
-          ['Clay v1.5 Large', 0.3621, 0.0656, '#023e8a', '#7dd3fc'],
+          ['Clay v1.5 (phys.)', 0.3655, 0.0391, '#023e8a', '#7dd3fc'],
           ['Prithvi-EO-2.0', 0.3519, 0.0580, '#fb8500', '#fdba74'],
           ['RandomForest', 0.3271, 0.1246, '#6c757d', '#cbd5e1'],
           ['FusionUNet <150K', 0.3083, 0.1418, '#94a3b8', '#e2e8f0'],
@@ -570,7 +571,7 @@ const PROJECT = {
       ],
       jargon: ['Optical dropout gating', 'Passing the binary clear-sky mask m_opt directly into the network teaches it never to trust zeroed pixels as dark water or shadows.'],
       team: 'Directly solves India’s #1 operational EO failure mode across agri, flood, and water monitoring.',
-      hud: ['5 · 100% MONSOON CLOUD BLACKOUT', 'UNet: 0.3025 / 0.3579 water (#1)', 'Clay: 0.2969 / 0.3232 · DOFA: 0.2926 / 0.3440', 'Prithvi: 0.2837 / 0.2832', '#7dd3fc'],
+      hud: ['7 · 100% MONSOON CLOUD BLACKOUT', 'UNet: 0.3025 / 0.3579 water (#1)', 'Clay: 0.2969 / 0.3232 · DOFA: 0.2926 / 0.3440', 'Prithvi: 0.2837 / 0.2832', '#7dd3fc'],
       draw: (svg, mk, t) => {
         const cx = 60 + ((t * 68) % 520);
         // Ground water river + land grid
@@ -597,7 +598,7 @@ const PROJECT = {
       ],
       jargon: ['Cross-sensor zero-shot transfer', 'Training on coarse 24 m 4-band satellites and evaluating directly on fine 5.0 m 3-band sensors with no extra labels or retraining.'],
       team: 'Directly relevant to multi-constellation fleets (Pixxel, Planet, SatSure) mixing changing cameras.',
-      hud: ['6 · ZERO-SHOT 5.0 m 3-BAND LISS-4', 'DOFA Probe: 0.3947 · water 0.741 · ECE 0.076', 'DOFA+LoRA:  0.3804 · water 0.749', 'Clay v1.5:  0.2298 · water 0.032 (z-score)', '#4ade80'],
+      hud: ['8 · ZERO-SHOT 5.0 m 3-BAND LISS-4', 'DOFA Probe: 0.3947 · water 0.741 · ECE 0.076', 'DOFA+LoRA:  0.3804 · water 0.749', 'Clay v1.5:  0.2298 · water 0.032 (z-score)', '#4ade80'],
       draw: (svg, mk, t) => {
         const u = 0.5 - 0.5 * Math.cos(t * 1.1);
         // Left coarse 24m 4x4 grid vs Right sharp 5m 12x12 grid
@@ -633,8 +634,8 @@ const PROJECT = {
         ['Honest trade-off', 'Zarr v3 is 3.7× faster than COG for ML chunk reads; STAC+COG enables catalog search & HTTP range reads.']
       ],
       jargon: ['STAC + COG + Zarr', 'The modern EO data trio: STAC catalogs what exists, COGs let servers stream small map windows, and Zarr packs arrays into fast ML-ready chunks.'],
-      team: 'Directly hits SatSure 146531’s exact Geo Stack bar: Xarray, Dask, Rasterio, Zarr.',
-      hud: ['7 · CLOUD-NATIVE EO STACK', 'STAC 1.0.0 · 140/140 COGs · Zarr v3', 'Lazy Dask parity: max_abs_err = 0.0', 'NPZ 110 c/s · Zarr 16.9 ms · COG 54.3 ms', '#7dd3fc'],
+      team: 'Implements the modern cloud-native EO stack end to end: STAC 1.0, COG, Zarr v3, Xarray, Dask & Rasterio.',
+      hud: ['9 · CLOUD-NATIVE EO STACK', 'STAC 1.0.0 · 140/140 COGs · Zarr v3', 'Lazy Dask parity: max_abs_err = 0.0', 'NPZ 110 c/s · Zarr 16.9 ms · COG 54.3 ms', '#7dd3fc'],
       draw: (svg, mk, t) => {
         const active = Math.floor(t * 2.2) % 16;
         // Left: STAC JSON card
@@ -720,8 +721,8 @@ const PROJECT = {
         }
         // Clean reservoir contour
         svg.append(mk('ellipse', { cx: 360, cy: 312, rx: 52, ry: 34, fill: '#0284c7', stroke: '#4ade80', 'stroke-width': 2 }));
-        const lRaw = mk('text', { x: 112, y: 454, 'text-anchor': 'middle', fill: '#fb923c', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); lRaw.textContent = 'RAW |ΔNDVI|=0.149';
-        const lFix = mk('text', { x: 462, y: 454, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); lFix.textContent = 'MATCHED |ΔNDVI|=0.050';
+        const lRaw = mk('text', { x: 112, y: 454, 'text-anchor': 'middle', fill: '#fb923c', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); lRaw.textContent = 'RAW |ΔNDVI| = 0.149';
+        const lFix = mk('text', { x: 462, y: 454, 'text-anchor': 'middle', fill: '#4ade80', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700 }); lFix.textContent = 'MATCHED |ΔNDVI| = 0.050';
         const lId = mk('text', { x: 300, y: 486, 'text-anchor': 'middle', fill: '#cfcbc0', 'font-family': 'var(--mono)', 'font-size': 12 }); lId.textContent = 'SpotDiff tiny self-diff max = 5e-8 · seasonal T4 notebook ready';
         svg.append(lRaw, lFix, lId);
       }
