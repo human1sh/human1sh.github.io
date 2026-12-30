@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>BHOOMI v1.1: Indian EO Benchmark for Multi-GeoFM Evaluation, Cross-Modal SSL &amp; Cloud-Native Data Infrastructure · Himanshu Abhay Bhisikar</title>
+<title>BHOOMI: Indian EO Benchmark for Multi-GeoFM Evaluation, Cross-Modal SSL &amp; Cloud-Native Data Infrastructure · Himanshu Abhay Bhisikar</title>
 <meta name="description" content="Leak-free 5-biome free ISRO multi-sensor benchmark evaluating third-party open-weights GeoFMs (Clay v1.5, Prithvi-EO-2.0-300M, DOFA+LoRA) vs RandomForest &amp; FusionUNet, with 100% monsoon cloud continuity, zero-shot LISS-4 (5.0 m product grid, ~5.8 m native GSD), STAC 1.0/COG/Zarr v3/Dask, int8 cross-city retrieval &amp; SpotDiff change detection." />
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261215a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -139,13 +139,13 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 <header class="hero">
   <div class="hero-inner">
     <div class="eyebrow">GeoFM &amp; Cloud-Native EO &middot; Mini India Earth-Bench</div>
-    <h1>BHOOMI v1.1</h1>
+    <h1>BHOOMI</h1>
     <p class="hero-sub">Every foundation model wins a different regime of Indian Earth Observation.</p>
     <p class="hero-lead">A leak-free, zero-Cartosat-imagery Indian EO benchmark across <strong>5 contrasting biomes</strong> (<code>1,053</code> free ISRO <code>LISS-3 + EOS-04 SAR + CartoDEM</code> chips + <code>120</code> zero-shot 3-band <code>LISS-4</code> chips on a <code>5.0 m</code> UTM grid, <code>~5.8 m</code> native GSD) evaluating third-party open-weights GeoFMs — <strong>Clay v1.5</strong>, <strong>Prithvi-EO-2.0-300M</strong>, and <strong>DOFA+LoRA</strong> — against <code>RandomForest</code> and an edge <code>FusionUNet</code>, packaged in validated <code>STAC 1.0 / COG / Zarr v3 / Dask</code>. <em>(Sovereign refers to the free ISRO data &amp; benchmark infrastructure, not model provenance.)</em></p>
     <div class="hero-meta">
       <div><span>Free ISRO Data</span><strong>LISS-3 (24 m) &middot; LISS-4 (5.0 m grid*) &middot; EOS-04 SAR &middot; CartoDEM</strong></div>
       <div><span>Open-Weights GeoFMs</span><strong>Clay v1.5 Large &middot; Prithvi-EO-2.0-300M &middot; DOFA ViT-Base</strong></div>
-      <div><span>Cloud-Native &amp; Verified</span><strong>STAC 1.0 + 140 COGs + Zarr v3 &middot; 0.0 Dask err &middot; 29/29 pytest</strong></div>
+      <div><span>Cloud-Native &amp; Verified</span><strong>STAC 1.0 + 140 COGs + Zarr v3 &middot; SHA-256 &middot; 38/38 pytest</strong></div>
     </div>
     <p class="hero-origin">*LISS-4 native sensor GSD is ~5.8 m; Bhoonidhi orthorectified UTM product chips are on a 5.0 m grid &middot; 5-fold LOCO (&ge;135.1 km gap, 8 leakage guards)</p>
     <div class="hero-controls">
@@ -168,7 +168,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
     <div class="story-pin">
       <div class="pipe-strip" id="pipe-strip" role="tablist" aria-label="Jump to pipeline stage"></div>
       <div class="stage">
-        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="Interactive animated BHOOMI v1.0 multi-GeoFM mechanism"></svg>
+        <svg id="stage-svg" viewBox="0 0 600 600" role="img" aria-label="Interactive animated BHOOMI multi-GeoFM mechanism"></svg>
       </div>
       <div class="deck">
         <div class="deck-body" id="deck-body"></div>
@@ -183,8 +183,8 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 </main>
 
 <section class="ev-band" id="ev-canonical-section" aria-labelledby="ev-title">
-  <h2 id="ev-title">Canonical Evidence Summary — Mini India Earth-Bench (v1.1)</h2>
-  <p class="ev-sub">Every number traces directly to tracked JSON reports (<code>dofa_geofm_eval.json</code>, <code>prithvi_loco_eval.json</code>, <code>clay_loco_eval.json</code>, <code>clay_loco_phys_eval.json</code>, <code>dofa_ssl_loco_eval.json</code>, <code>patch_retrieval_dofa_eval.json</code>, <code>stac_parity_report.json</code>, <code>cloud_native_bench.json</code>) on identical 5-fold <code>LOCO &ge; 135 km</code> splits.</p>
+  <h2 id="ev-title">Canonical Evidence Summary — Mini India Earth-Bench</h2>
+  <p class="ev-sub">Every number traces directly to tracked JSON reports (<code>dofa_geofm_eval.json</code>, <code>prithvi_loco_eval.json</code>, <code>clay_loco_eval.json</code>, <code>clay_loco_phys_eval.json</code>, <code>dofa_ssl_loco_eval.json</code>, <code>flood_disaster_bench.json</code>, <code>phenology_yield_proxy_eval.json</code>, <code>atm_corr_rtc_qa.json</code>, <code>cloud_native_bench.json</code>) on identical 5-fold <code>LOCO &ge; 135 km</code> splits.</p>
   <div class="ev-scroll">
     <table class="ev-table">
       <thead>
@@ -257,7 +257,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
     </table>
   </div>
   <figure class="sci-fig">
-    <svg class="sci-fig-svg" viewBox="0 0 820 190" role="img" aria-label="BHOOMI v1.0 multi-sensor GeoFM and cloud-native EO pipeline schematic">
+    <svg class="sci-fig-svg" viewBox="0 0 820 190" role="img" aria-label="BHOOMI multi-sensor GeoFM and cloud-native EO pipeline schematic">
       <rect x="16" y="34" width="180" height="112" rx="10" fill="rgba(125,211,252,0.10)" stroke="#7dd3fc" stroke-width="1.5"/>
       <text x="106" y="72" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">1. FREE ISRO DATA</text>
       <text x="106" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">LISS-3/4 + EOS-04 + DEM</text>
@@ -278,7 +278,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
       <text x="716" y="96" text-anchor="middle" fill="#f4f2ec" font-family="Source Sans 3,sans-serif" font-size="12.5">int8 Lens + SpotDiff</text>
       <text x="716" y="116" text-anchor="middle" fill="#b2b0ba" font-family="JetBrains Mono,monospace" font-size="10.5">Water R@5 85% &middot; 3.98&times;</text>
     </svg>
-    <figcaption><strong>What is shown:</strong> End-to-end BHOOMI v1.0 pipeline from free ISRO Bhoonidhi archives through cloud-native <code>STAC/COG/Zarr</code> packaging to 3-GeoFM <code>LOCO</code> evaluation, monsoon blackout fallback, and cross-city retrieval. <strong>Caveat:</strong> WorldCover 2021 vs 2026 imagery introduces 5-year label drift; Clay&rsquo;s <code>LISS-4</code> water drop reflects normalization &amp; missing-SWIR sensitivity.</figcaption>
+    <figcaption><strong>What is shown:</strong> End-to-end BHOOMI pipeline from free ISRO Bhoonidhi archives through cloud-native <code>STAC/COG/Zarr</code> packaging to 3-GeoFM <code>LOCO</code> evaluation, monsoon blackout fallback, flood/vigor probes, and cross-city retrieval. <strong>Caveat:</strong> WorldCover 2021 vs 2026 imagery introduces 5-year label drift; Clay&rsquo;s <code>LISS-4</code> water drop reflects normalization &amp; missing-SWIR sensitivity.</figcaption>
   </figure>
 </section>
 
@@ -314,7 +314,8 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
       <h3>Honest Limitations &amp; Next Research Milestones</h3>
       <ul>
         <li><strong>Modest absolute mIoU (0.37 max):</strong> Expected under strict unseen-city <code>LOCO (&ge;135 km)</code>, coarse <code>24 m</code> mixed pixels, <code>1,053</code> chips, and a 5-year gap between <code>WorldCover 2021</code> labels and <code>2026</code> imagery.</li>
-        <li><strong>v1.1 SSL &amp; VLM scope:</strong> <code>BHOOMI v1.1</code> adds leak-free <strong>SAR&ndash;optical InfoNCE SSL adaptation</strong> (<code>O2S R@1 3.98&times;</code>, <code>S2O R@5 3.76&times;</code> on unseen cities, <code>+0.97</code> cloud blackout, <code>+6.3</code> LISS-4 water vs. frozen baseline). Dense patch-level SSL (<code>MAE/DINO</code>) and <strong>VLM evaluation</strong> are <strong>not</strong> yet completed.</li>
+        <li><strong>Cloud-scale engineering &amp; RS probes:</strong> Adds <code>Zarr v3</code> chunk sweep (<code>1&times;4&times;56&times;56</code> <code>258.4 ms</code> &rarr; <code>4&times;4&times;112&times;112</code> <code>32.8 ms</code> full read; <code>1&times;4&times;224&times;224</code> <code>11.4 ms</code> window), local <code>dask.distributed</code> (<code>11.68 chips/s</code>), sharded PyTorch <code>IterableDataset</code> (<code>12.11 chips/s</code>), <code>SHA-256</code> manifest versioning (<code>140/140</code> verified), inundation proxy under 100% cloud blackout (<code>EOS-04+DEM AUC 0.904</code>; multimodal clear <code>0.931</code>), zero-optical cropland NDVI-vigor regression (<code>Ridge R&sup2; 0.611 / &rho; 0.800 &gt; HistGBR</code>), <code>DOS1</code> vs. <code>p5&ndash;p95</code> harmonization, <code>CartoDEM &gamma;&sup0;</code> RTC audit, and offline GEE <code>STAC 1.0</code> exporter schema.</li>
+        <li><strong>SSL &amp; VLM scope:</strong> Adds leak-free <strong>SAR&ndash;optical InfoNCE SSL adaptation</strong> (<code>O2S R@1 3.98&times;</code>, <code>S2O R@5 3.76&times;</code> on unseen cities, <code>+0.97</code> cloud blackout, <code>+6.3</code> LISS-4 water vs. frozen baseline). Dense patch-level SSL (<code>MAE/DINO</code>) and <strong>VLM evaluation</strong> are <strong>not</strong> yet completed.</li>
         <li><strong>Falsified Clay LISS-4 hypothesis:</strong> Switching <code>Clay</code> from per-chip z-score to leak-free fold physical scaling boosted <code>LISS-3</code> (<code>mIoU 0.3655</code>, <strong>#1 <code>ECE 0.0391</code></strong>) but made <code>LISS-4</code> <em>worse</em> (<code>0.2298 &rarr; 0.1609</code>, water <code>0.032 &rarr; 0.016</code>), proving genuine cross-sensor / missing-SWIR / <code>GSD=5.0</code> sensitivity.</li>
         <li><strong>Next research milestones:</strong> (1) <em>Seasonal CD</em> (pre- vs. post-monsoon <code>LISS-3 + EOS-04</code> with <code>DOFA_ViT_base</code>); (2) <em>Dense patch-level SSL</em> + lower unfrozen LoRA LR to remove the <code>-0.99 pt</code> clear-sky tradeoff; (3) <em>VLM semantic interpretation</em>, evaluated separately from segmentation.</li>
       </ul>
@@ -330,7 +331,7 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
     <h2>Building GeoFMs, Earth-Bench suites, or cloud-native EO platforms? Let&rsquo;s talk.</h2>
     <div class="cta-links">
       <a class="prim" href="mailto:himanshubhisikar@gmail.com">Email Himanshu</a>
-      <a href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener">BHOOMI v1.0 on GitHub &nearr;</a>
+      <a href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener">BHOOMI on GitHub &nearr;</a>
       <a href="../../#projects">All projects</a>
     </div>
   </footer>
@@ -733,8 +734,11 @@ const PROJECT = {
     { src: '../../images/projects/bhoomi/24_dofa_qualitative_and_liss4.webp', title: '4. Clear vs. 100% Cloud & 5.0 m LISS-4', note: 'Qualitative 24 m SAR fallback and zero-shot 5.0 m-grid 3-band Bengaluru transfer.' },
     { src: '../../images/projects/bhoomi/22_dofa_loco_lulc.webp', title: '5. Per-City LOCO mIoU (95% CI) & ECE', note: 'Spatial independence ≥135 km; Bengaluru RF water collapse vs. neural.' },
     { src: '../../images/projects/bhoomi/23_dofa_cloud_and_label_ablation.webp', title: '6. Label Efficiency & 0–100% Cloud Sweep', note: 'Symmetric modality dropout fixed liss3_only collapse 0.054 → 0.269.' },
-    { src: '../../images/projects/bhoomi/26_cloud_native_bench.webp', title: '7. Cloud-Native Storage Benchmark', note: 'Honest disk/throughput/latency Pareto: NPZ vs. Zarr v3 vs. STAC+COG+Dask.' },
-    { src: '../../images/projects/bhoomi/25_bitemporal_dofa_cd.webp', title: '8. Radiometrically Matched Bi-Temporal LISS-3', note: 'p5–p95 matching cuts Vizianagaram cross-orbit |ΔNDVI| 3× (0.149 → 0.050).' }
+    { src: '../../images/projects/bhoomi/26_cloud_native_bench.webp', title: '7. Cloud-Native, Chunk Sweep & Streaming', note: 'NPZ vs Zarr v3 vs STAC+COG+Dask, Zarr chunk sweep (32.8 ms full / 11.4 ms window), dask.distributed & SHA-256 manifest.' },
+    { src: '../../images/projects/bhoomi/25_bitemporal_dofa_cd.webp', title: '8. Radiometrically Matched Bi-Temporal LISS-3', note: 'p5–p95 matching cuts Vizianagaram cross-orbit |ΔNDVI| 3× (0.149 → 0.050).' },
+    { src: '../../images/projects/bhoomi/30_flood_disaster_bench.webp', title: '9. Inundation / Disaster-Mapping Probe', note: '5-fold LOCO WorldCover water proxy under 100% cloud blackout: MNDWI collapses (AUC 0.500), EOS-04+DEM holds 0.904, clear multimodal 0.931.' },
+    { src: '../../images/projects/bhoomi/31_phenology_yield_proxy.webp', title: '10. All-Weather Cropland Vigor (Yield Proxy)', note: '1,021 chips, zero optical input: EOS-04+DEM Ridge hits R² 0.611 / ρ 0.800, beating HistGBR (0.602) on unseen biomes.' },
+    { src: '../../images/projects/bhoomi/32_atm_corr_rtc_qa.webp', title: '11. DOS1 vs p5–p95 & SAR γ⁰ RTC Audit', note: 'DOS1 cuts cross-biome Wasserstein-1 shift & lifts NDVI Cohen’s d in 4/5 biomes; CartoDEM γ⁰ p95 up to 0.19 dB.' }
   ],
   kpis: [
     ['0.3655', 'Clay v1.5 LOCO mIoU', '+3.8 pts vs RandomForest'],

@@ -146,7 +146,7 @@
       ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(divX, 0); ctx.lineTo(divX, h); ctx.stroke();
 
-      pill(ctx, 'VISTAR v3.0 · MTF & Fusion', '#f5c36a');
+      pill(ctx, 'VISTAR · MTF & Fusion', '#f5c36a');
     } else if (stage === 1) {
       // SHVAAS: Wrapped-phase InSAR interferogram, topographic contours & persistent scatterers
       const cx = w * 0.50, cy = h * 0.56;
@@ -464,7 +464,7 @@
       // Ground station marker
       ctx.fillStyle = u > 0.85 ? '#4ade80' : '#f5c36a';
       ctx.beginPath(); ctx.arc(rxX, rxY, 4.2, 0, Math.PI * 2); ctx.fill();
-      pill(ctx, 'DISHA v3.1 · Ortho Cal/Val & HPL integrity', '#d8c28f');
+      pill(ctx, 'DISHA · Ortho Cal/Val & HPL integrity', '#d8c28f');
     }
   }
 
@@ -570,7 +570,7 @@
     ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(hubX + 24, hubY); ctx.lineTo(gx0 - 6, gy0 + cell * 2 + 2); ctx.stroke();
 
-    pill(ctx, cloudy ? 'BHOOMI · 100% cloud → EOS-04 SAR fallback' : 'BHOOMI v1.0 · Clay · Prithvi · DOFA · Zarr', cloudy ? '#7dd3fc' : '#f5c36a');
+    pill(ctx, cloudy ? 'BHOOMI · 100% cloud → EOS-04 SAR fallback' : 'BHOOMI · Clay · Prithvi · DOFA · Zarr', cloudy ? '#7dd3fc' : '#f5c36a');
   }
 
   function init() {
