@@ -3468,23 +3468,22 @@ html.is-track-filtered main > .home-section {
 
 .journey-dock {
   position: fixed;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
+  right: 20px;
+  bottom: 18px;
   z-index: 50;
   pointer-events: auto;
-  transition: opacity 1000ms var(--ease-out) 280ms, transform 1000ms var(--ease-out) 280ms;
+  transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
 }
 
 .journey-dock--top {
   bottom: auto;
-  top: 20px;
+  top: 16px;
   transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
 }
 
 .journey-dock--top.is-hidden {
   opacity: 0;
-  transform: translate(-50%, -8px);
+  transform: translateY(-8px);
   pointer-events: none;
 }
 
@@ -3501,43 +3500,47 @@ html.is-intro-typing .dfm-actions {
 
 html.is-intro-typing .journey-dock {
   opacity: 0;
-  transform: translate(-50%, 8px);
+  transform: translateY(8px);
   pointer-events: none;
 }
 
 .journey-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 18px;
+  gap: 6px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 74%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   text-decoration: none;
-  color: var(--ink);
-  transition: color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  color: var(--muted);
+  opacity: 0.85;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out), opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 
 .journey-link:hover {
-  color: var(--primary);
-  transform: translateY(-2px);
+  color: var(--ink);
+  border-color: var(--primary);
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
 .journey-dock--top .journey-link:hover {
-  transform: translateY(2px);
+  transform: translateY(1px);
 }
 
 .journey-label {
-  font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-family: var(--mono);
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.02em;
   line-height: 1.15;
 }
 
 .journey-arrow {
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-size: 0.86rem;
   color: var(--primary);
   line-height: 1;
 }
