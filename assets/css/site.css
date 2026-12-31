@@ -6076,7 +6076,7 @@ html[data-theme="dark"] .p222-card:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Researcher UX: Center-left floating rail (desktop >=1200px) / slim top bar (<1200px) */
+/* Researcher UX: Center-left floating rail (+30% scale on desktop >=1200px) / slim top bar (<1200px) */
 .quick-jump-nav {
   position: fixed;
   top: 50%;
@@ -6086,41 +6086,45 @@ html[data-theme="dark"] .p222-card:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 2px;
-  width: 120px;
-  padding: 10px 8px;
-  border-radius: 14px;
+  gap: 3px;
+  width: 156px;
+  padding: 13px 10px;
+  border-radius: 16px;
   background: rgba(11, 11, 14, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+  opacity: 0.84;
   transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+.quick-jump-nav:hover {
+  opacity: 1;
 }
 .quick-jump-nav.is-hidden {
   opacity: 0;
   pointer-events: none;
-  transform: translate(-14px, -50%);
+  transform: translate(-16px, -50%);
 }
 .quick-jump-nav a {
   font-family: var(--mono);
-  font-size: 0.71rem;
-  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+  letter-spacing: 0.015em;
   color: var(--muted);
   text-decoration: none;
-  padding: 6px 9px;
-  border-radius: 7px;
+  padding: 8px 12px;
+  border-radius: 8px;
   border-left: 2px solid transparent;
   white-space: nowrap;
   transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 .quick-jump-nav a.qj-top {
-  font-size: 0.68rem;
-  color: rgba(178, 176, 186, 0.78);
-  padding-bottom: 7px;
-  margin-bottom: 3px;
+  font-size: 0.86rem;
+  color: rgba(178, 176, 186, 0.82);
+  padding-bottom: 9px;
+  margin-bottom: 4px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 7px 7px 0 0;
+  border-radius: 8px 8px 0 0;
 }
 .quick-jump-nav a:hover,
 .quick-jump-nav a.is-active {
@@ -6130,14 +6134,14 @@ html[data-theme="dark"] .p222-card:focus-visible {
 .quick-jump-nav a.is-active {
   color: var(--primary);
   border-left-color: var(--primary);
-  background: rgba(212, 149, 58, 0.1);
+  background: rgba(212, 149, 58, 0.11);
 }
 .quick-jump-nav a.qj-cv {
-  margin-top: 6px;
+  margin-top: 8px;
   text-align: center;
   border-left: none;
-  background: rgba(212, 149, 58, 0.15);
-  border: 1px solid rgba(212, 149, 58, 0.42);
+  background: rgba(212, 149, 58, 0.16);
+  border: 1px solid rgba(212, 149, 58, 0.45);
   color: var(--primary);
   font-weight: 600;
 }
@@ -6152,12 +6156,36 @@ html[data-theme="dark"] .p222-card:focus-visible {
     display: none !important;
   }
   body.no-top-bar #main > section.wrap:not(#top) {
-    width: min(var(--frame), calc(100% - 172px)) !important;
+    width: min(var(--frame), calc(100% - 212px)) !important;
     max-width: var(--frame) !important;
-    margin-left: calc(148px + max(0px, (100% - 172px - var(--frame)) / 2)) !important;
+    margin-left: calc(188px + max(0px, (100% - 212px - var(--frame)) / 2)) !important;
     margin-right: 24px !important;
     box-sizing: border-box;
   }
+}
+
+/* Match Publications typography cleanly with Appointments & Focus */
+body.no-top-bar #publications .home-heading p {
+  font-size: 14.5px !important;
+  line-height: 1.45 !important;
+}
+body.no-top-bar #publications .citation-title {
+  font-size: 16.5px !important;
+  line-height: 1.32 !important;
+}
+body.no-top-bar #publications .citation-authors {
+  font-size: 14px !important;
+  line-height: 1.42 !important;
+}
+body.no-top-bar #publications .citation-venue {
+  font-size: 13.8px !important;
+  line-height: 1.44 !important;
+}
+body.no-top-bar #publications .citations li {
+  padding: 10px 0 !important;
+}
+body.no-top-bar #publications .pub-group-label {
+  margin: 1.05rem 0 0.45rem !important;
 }
 
 /* Below 1200px: collapse rail into a slim horizontal top bar with safe scroll-margin-top */
