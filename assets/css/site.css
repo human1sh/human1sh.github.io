@@ -6268,6 +6268,7 @@ html[data-theme="dark"] .p222-card:focus-visible {
   body.no-top-bar #notes,
   body.no-top-bar #contact,
   body.no-top-bar #more-about {
+    min-height: 100vh !important;
     padding-top: 64px !important;
     padding-bottom: 40px !important;
     justify-content: flex-start !important;
