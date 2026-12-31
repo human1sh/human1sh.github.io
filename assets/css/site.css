@@ -6076,55 +6076,66 @@ html[data-theme="dark"] .p222-card:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Researcher UX: fade-in top jump nav, recent updates strip & publication artifact/BibTeX pills */
+/* Researcher UX: Center-left floating rail (desktop >=1200px) / slim top bar (<1200px) */
 .quick-jump-nav {
   position: fixed;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
   z-index: 65;
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 2px;
-  padding: 5px 8px;
-  border-radius: 999px;
+  width: 120px;
+  padding: 10px 8px;
+  border-radius: 14px;
   background: rgba(11, 11, 14, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
   transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-  max-width: calc(100vw - 24px);
-  overflow-x: auto;
-  scrollbar-width: none;
 }
-.quick-jump-nav::-webkit-scrollbar { display: none; }
 .quick-jump-nav.is-hidden {
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -10px);
+  transform: translate(-14px, -50%);
 }
 .quick-jump-nav a {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   letter-spacing: 0.02em;
   color: var(--muted);
   text-decoration: none;
-  padding: 5px 10px;
-  border-radius: 999px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border-left: 2px solid transparent;
   white-space: nowrap;
-  transition: color 0.18s ease, background 0.18s ease;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.quick-jump-nav a.qj-top {
+  font-size: 0.68rem;
+  color: rgba(178, 176, 186, 0.78);
+  padding-bottom: 7px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px 7px 0 0;
 }
 .quick-jump-nav a:hover,
 .quick-jump-nav a.is-active {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
 }
 .quick-jump-nav a.is-active {
   color: var(--primary);
+  border-left-color: var(--primary);
+  background: rgba(212, 149, 58, 0.1);
 }
 .quick-jump-nav a.qj-cv {
-  margin-left: 4px;
+  margin-top: 6px;
+  text-align: center;
+  border-left: none;
   background: rgba(212, 149, 58, 0.15);
   border: 1px solid rgba(212, 149, 58, 0.42);
   color: var(--primary);
@@ -6133,6 +6144,65 @@ html[data-theme="dark"] .p222-card:focus-visible {
 .quick-jump-nav a.qj-cv:hover {
   background: var(--primary);
   color: #0b0b0e;
+}
+
+/* Reserve clean left rail lane on desktop so every section fits strictly inside its allowed width */
+@media (min-width: 1200px) {
+  .journey-dock--top {
+    display: none !important;
+  }
+  body.no-top-bar #main > section.wrap:not(#top) {
+    width: min(var(--frame), calc(100% - 172px)) !important;
+    max-width: var(--frame) !important;
+    margin-left: calc(148px + max(0px, (100% - 172px - var(--frame)) / 2)) !important;
+    margin-right: 24px !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Below 1200px: collapse rail into a slim horizontal top bar with safe scroll-margin-top */
+@media (max-width: 1199px) {
+  .journey-dock--top {
+    display: none !important;
+  }
+  .quick-jump-nav {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    max-width: calc(100vw - 20px);
+    padding: 5px 8px;
+    border-radius: 999px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .quick-jump-nav::-webkit-scrollbar { display: none; }
+  .quick-jump-nav.is-hidden {
+    transform: translate(-50%, -10px);
+  }
+  .quick-jump-nav a {
+    border-left: none;
+    border-radius: 999px;
+    padding: 5px 9px;
+  }
+  .quick-jump-nav a.qj-top {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 5px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px 0 0 999px;
+    padding-right: 10px;
+    margin-right: 2px;
+  }
+  .quick-jump-nav a.qj-cv {
+    margin-top: 0;
+    margin-left: 4px;
+  }
+  body.no-top-bar #main > section:not(#top) {
+    scroll-margin-top: 56px !important;
+  }
 }
 
 .recent-news {

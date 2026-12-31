@@ -1046,7 +1046,7 @@
 
     if (quickNav) {
       quickNav.classList.toggle("is-hidden", isFirst);
-      var mapId = curr.id === "focus" || curr.id === "toolkit" ? "appointments" : (curr.id === "more-about" ? "contact" : curr.id);
+      var mapId = curr.id === "more-about" ? "contact" : curr.id;
       for (var q = 0; q < quickLinks.length; q++) {
         quickLinks[q].classList.toggle("is-active", quickLinks[q].getAttribute("data-jump") === mapId);
       }
