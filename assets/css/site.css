@@ -6260,11 +6260,17 @@ html[data-theme="dark"] .p222-card:focus-visible {
   body.no-top-bar #projects .mw-col {
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
-    padding: 22px 22px !important;
+    justify-content: flex-start !important;
+    padding: 18px 20px !important;
   }
   body.no-top-bar #projects .mw-canvas {
-    height: clamp(190px, 24vh, 250px) !important;
+    flex: 1 1 auto !important;
+    min-height: 235px !important;
+    height: clamp(235px, 31vh, 330px) !important;
+    margin-block: 10px 14px !important;
+  }
+  body.no-top-bar #projects .mw-steps {
+    margin-top: auto !important;
   }
   body.no-top-bar #appointments {
     padding-top: 64px !important;
