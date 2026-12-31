@@ -6066,11 +6066,11 @@ html[data-theme="dark"] .p222-card:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Cinematic Chapter-Dots Rail (desktop >=1024px: minimal dots at rest, bold labels revealed on hover) */
+/* Cinematic Chapter-Dots Rail (desktop >=1024px: minimal dots at rest, bold 0.84rem labels on hover, 188px width) */
 .quick-jump-nav {
   position: fixed;
   top: 50%;
-  left: 16px;
+  left: 14px;
   transform: translateY(-50%);
   z-index: 70;
   display: flex;
@@ -6089,11 +6089,11 @@ html[data-theme="dark"] .p222-card:focus-visible {
   transition: width 0.26s var(--ease-out), border-radius 0.26s var(--ease-out), background 0.22s ease, padding 0.22s ease, opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
 .quick-jump-nav:hover {
-  width: 196px;
-  padding: 14px 12px;
+  width: 188px;
+  padding: 13px 11px;
   border-radius: 16px;
   background: rgba(11, 11, 14, 0.94);
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(212, 149, 58, 0.36);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58);
 }
 .quick-jump-nav.is-hidden {
@@ -6104,10 +6104,10 @@ html[data-theme="dark"] .p222-card:focus-visible {
 .quick-jump-nav a {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   width: 100%;
   font-family: var(--mono);
-  font-size: 1rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--muted);
@@ -6175,29 +6175,30 @@ html[data-theme="dark"] .p222-card:focus-visible {
   color: #0b0b0e;
 }
 
-/* Left-side top (Prev) & bottom (Next) journey docks — matched cleanly to 196px hovered rail width */
+/* Left-side top (Prev) & bottom (Next) journey docks — exact 188px width & 0.84rem font matching hovered rail */
 .journey-dock {
-  left: 16px !important;
+  left: 14px !important;
   right: auto !important;
   bottom: 18px !important;
 }
 .journey-dock--top {
-  left: 16px !important;
+  left: 14px !important;
   right: auto !important;
   top: 14px !important;
   bottom: auto !important;
 }
 .journey-link {
-  width: 196px !important;
-  max-width: 196px !important;
+  width: 188px !important;
+  max-width: 188px !important;
   box-sizing: border-box !important;
   justify-content: space-between !important;
-  padding: 10px 14px !important;
+  padding: 9px 13px !important;
   gap: 8px !important;
   border-radius: 999px !important;
+  border: 1px solid rgba(212, 149, 58, 0.42) !important;
 }
 .journey-label {
-  font-size: 0.78rem !important;
+  font-size: 0.84rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.01em !important;
   white-space: nowrap !important;
@@ -6205,12 +6206,19 @@ html[data-theme="dark"] .p222-card:focus-visible {
   text-overflow: ellipsis !important;
 }
 .journey-arrow {
-  font-size: 0.98rem !important;
+  font-size: 0.96rem !important;
   flex: 0 0 auto !important;
 }
 
-/* Desktop >=1024px: unified section title baseline, spacious Focus cards, 1-col Publications, in-section footer */
+/* Desktop >=1024px: reserve guaranteed >=220px left clearance so hovered 188px rail (14..202px) NEVER overlaps main text */
 @media (min-width: 1024px) {
+  body.no-top-bar #main > section.wrap:not(#top) {
+    width: min(var(--frame), calc(100% - 244px)) !important;
+    max-width: var(--frame) !important;
+    margin-left: max(220px, calc((100% - min(var(--frame), 100% - 244px)) / 2)) !important;
+    margin-right: 24px !important;
+    box-sizing: border-box !important;
+  }
   body.no-top-bar #projects {
     min-height: 100vh !important;
     display: flex !important;
