@@ -6195,7 +6195,15 @@ html[data-theme="dark"] .p222-card:focus-visible {
   padding: 8px 11px !important;
   gap: 6px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(212, 149, 58, 0.42) !important;
+  opacity: 1 !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--primary) !important;
+  background: rgba(212, 149, 58, 0.14) !important;
+  box-shadow: 0 0 20px rgba(212, 149, 58, 0.24) !important;
+}
+.journey-link:hover {
+  background: rgba(212, 149, 58, 0.24) !important;
+  box-shadow: 0 0 24px rgba(212, 149, 58, 0.36) !important;
 }
 .journey-label {
   font-size: 0.78rem !important;
@@ -6208,13 +6216,6 @@ html[data-theme="dark"] .p222-card:focus-visible {
 .journey-arrow {
   font-size: 0.9rem !important;
   flex: 0 0 auto !important;
-}
-.journey-dock.is-on-splash .journey-link {
-  opacity: 1 !important;
-  color: var(--ink) !important;
-  border-color: var(--primary) !important;
-  background: rgba(212, 149, 58, 0.14) !important;
-  box-shadow: 0 0 22px rgba(212, 149, 58, 0.28) !important;
 }
 @keyframes navArrowBob {
   0%, 100% { transform: translateY(0); }
