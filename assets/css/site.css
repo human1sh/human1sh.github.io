@@ -6066,19 +6066,19 @@ html[data-theme="dark"] .p222-card:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Cinematic Chapter-Dots Rail (desktop >=1024px: minimal dots at rest, bold 0.84rem labels on hover, 188px width) */
+/* Cinematic Chapter-Dots Rail (desktop >=1024px: minimal dots at rest, compact 152px bold 0.78rem menu on hover) */
 .quick-jump-nav {
   position: fixed;
   top: 50%;
-  left: 14px;
+  left: 12px;
   transform: translateY(-50%);
   z-index: 70;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  width: 34px;
-  padding: 12px 8px;
+  gap: 5px;
+  width: 32px;
+  padding: 11px 7px;
   border-radius: 999px;
   background: rgba(11, 11, 14, 0.56);
   backdrop-filter: blur(10px);
@@ -6086,15 +6086,15 @@ html[data-theme="dark"] .p222-card:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
   overflow: hidden;
-  transition: width 0.26s var(--ease-out), border-radius 0.26s var(--ease-out), background 0.22s ease, padding 0.22s ease, opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  transition: width 0.24s var(--ease-out), border-radius 0.24s var(--ease-out), background 0.22s ease, padding 0.22s ease, opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
 .quick-jump-nav:hover {
-  width: 188px;
-  padding: 13px 11px;
-  border-radius: 16px;
+  width: 152px;
+  padding: 11px 9px;
+  border-radius: 14px;
   background: rgba(11, 11, 14, 0.94);
   border-color: rgba(212, 149, 58, 0.36);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58);
 }
 .quick-jump-nav.is-hidden {
   opacity: 0;
@@ -6104,16 +6104,16 @@ html[data-theme="dark"] .p222-card:focus-visible {
 .quick-jump-nav a {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   width: 100%;
   font-family: var(--mono);
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--muted);
   text-decoration: none;
-  padding: 5px 4px;
-  border-radius: 8px;
+  padding: 4px 4px;
+  border-radius: 7px;
   white-space: nowrap;
   transition: color 0.18s ease, background 0.18s ease;
 }
@@ -6175,38 +6175,38 @@ html[data-theme="dark"] .p222-card:focus-visible {
   color: #0b0b0e;
 }
 
-/* Left-side top (Prev) & bottom (Next) journey docks — exact 188px width & 0.84rem font matching hovered rail */
+/* Left-side top (Prev) & bottom (Next) journey docks — exact 152px width & 0.78rem font matching hovered rail */
 .journey-dock {
-  left: 14px !important;
+  left: 12px !important;
   right: auto !important;
   bottom: 18px !important;
 }
 .journey-dock--top {
-  left: 14px !important;
+  left: 12px !important;
   right: auto !important;
   top: 14px !important;
   bottom: auto !important;
 }
 .journey-link {
-  width: 188px !important;
-  max-width: 188px !important;
+  width: 152px !important;
+  max-width: 152px !important;
   box-sizing: border-box !important;
   justify-content: space-between !important;
-  padding: 9px 13px !important;
-  gap: 8px !important;
+  padding: 8px 11px !important;
+  gap: 6px !important;
   border-radius: 999px !important;
   border: 1px solid rgba(212, 149, 58, 0.42) !important;
 }
 .journey-label {
-  font-size: 0.84rem !important;
+  font-size: 0.78rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.01em !important;
+  letter-spacing: 0.005em !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
 .journey-arrow {
-  font-size: 0.96rem !important;
+  font-size: 0.9rem !important;
   flex: 0 0 auto !important;
 }
 .journey-dock.is-on-splash .journey-link {
@@ -6227,13 +6227,19 @@ html[data-theme="dark"] .p222-card:focus-visible {
   .journey-dock.is-on-splash .journey-arrow { animation: none; }
 }
 
-/* Desktop >=1024px: reserve guaranteed >=220px left clearance so hovered 188px rail (14..202px) NEVER overlaps main text */
+/* Desktop >=1024px: reserve 176px left rail gutter directly on main#main so hovered 152px rail (12..164px) NEVER overlaps ANY section (including #top) */
 @media (min-width: 1024px) {
-  body.no-top-bar #main > section.wrap:not(#top) {
-    width: min(var(--frame), calc(100% - 244px)) !important;
+  body.no-top-bar main#main {
+    padding-left: 176px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+  body.no-top-bar #main > section.wrap:not(#top),
+  body.no-top-bar .eo-splash-inner {
+    width: min(var(--frame), 100%) !important;
     max-width: var(--frame) !important;
-    margin-left: max(220px, calc((100% - min(var(--frame), 100% - 244px)) / 2)) !important;
-    margin-right: 24px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
     box-sizing: border-box !important;
   }
   body.no-top-bar #projects {
