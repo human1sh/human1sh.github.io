@@ -6088,8 +6088,7 @@ html[data-theme="dark"] .p222-card:focus-visible {
   overflow: hidden;
   transition: width 0.26s var(--ease-out), border-radius 0.26s var(--ease-out), background 0.22s ease, padding 0.22s ease, opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
-.quick-jump-nav:hover,
-.quick-jump-nav:focus-within {
+.quick-jump-nav:hover {
   width: 196px;
   padding: 14px 12px;
   border-radius: 16px;
@@ -6118,8 +6117,7 @@ html[data-theme="dark"] .p222-card:focus-visible {
   white-space: nowrap;
   transition: color 0.18s ease, background 0.18s ease;
 }
-.quick-jump-nav:hover a,
-.quick-jump-nav:focus-within a {
+.quick-jump-nav:hover a {
   padding: 6px 9px;
 }
 .quick-jump-nav .qj-dot {
@@ -6136,8 +6134,7 @@ html[data-theme="dark"] .p222-card:focus-visible {
   transition: opacity 0.2s ease, transform 0.2s ease;
   pointer-events: none;
 }
-.quick-jump-nav:hover .qj-text,
-.quick-jump-nav:focus-within .qj-text {
+.quick-jump-nav:hover .qj-text {
   opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
@@ -6191,22 +6188,62 @@ html[data-theme="dark"] .p222-card:focus-visible {
   bottom: auto !important;
 }
 
-/* Desktop >=1024px: keep #about untouched (reverted), unify #focus 2x2 cards & 1-col #publications */
+/* Desktop >=1024px: keep #about untouched (reverted), unify #focus 2x2 cards, 1-col #publications & trim #projects/#appointments/#contact to fit 1 page */
 @media (min-width: 1024px) {
+  body.no-top-bar #projects {
+    padding-top: 38px !important;
+    padding-bottom: 42px !important;
+  }
+  body.no-top-bar #projects .home-heading {
+    margin-bottom: 10px !important;
+  }
+  body.no-top-bar #projects .hm-fasttrack {
+    margin: 0 0 10px !important;
+    padding: 7px 12px !important;
+  }
+  body.no-top-bar #projects .mw-canvas {
+    height: 165px !important;
+  }
+  body.no-top-bar #projects .mw-col {
+    padding-block: 14px !important;
+  }
+  body.no-top-bar #appointments {
+    padding-top: 40px !important;
+    padding-bottom: 44px !important;
+  }
+  body.no-top-bar #appointments .home-heading {
+    margin-bottom: 10px !important;
+  }
+  body.no-top-bar #appointments .timeline {
+    gap: 8px 14px !important;
+  }
+  body.no-top-bar #appointments .timeline li {
+    padding: 8px 13px !important;
+  }
+  body.no-top-bar #contact {
+    padding-top: 42px !important;
+    padding-bottom: 46px !important;
+  }
+  body.no-top-bar #contact .pilot-card {
+    padding: 16px 18px !important;
+  }
   body.no-top-bar #focus,
   body.no-top-bar #publications {
-    padding-top: 48px !important;
-    padding-bottom: 56px !important;
+    padding-top: 44px !important;
+    padding-bottom: 50px !important;
   }
   body.no-top-bar #focus .home-heading,
   body.no-top-bar #publications .home-heading {
-    margin-bottom: 16px !important;
+    margin-bottom: 14px !important;
   }
   body.no-top-bar #publications .citations {
     display: block !important;
   }
   body.no-top-bar #publications .citations li {
-    padding: 8px 0 8px 42px !important;
+    padding: 8px 0 8px 46px !important;
+  }
+  body.no-top-bar #publications .citations li::before {
+    top: 10px !important;
   }
 }
 
