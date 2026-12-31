@@ -1045,10 +1045,24 @@
     }
 
     if (quickNav) {
-      quickNav.classList.toggle("is-hidden", isFirst);
+      quickNav.classList.remove("is-hidden");
       var mapId = curr.id === "more-about" ? "contact" : curr.id;
       for (var q = 0; q < quickLinks.length; q++) {
         quickLinks[q].classList.toggle("is-active", quickLinks[q].getAttribute("data-jump") === mapId);
+      }
+    }
+
+    if (dock) {
+      dock.classList.toggle("is-on-splash", isFirst);
+    }
+
+    if (window.history && window.history.replaceState) {
+      var targetUrl = isFirst
+        ? (window.location.pathname + window.location.search)
+        : (window.location.pathname + window.location.search + "#" + curr.id);
+      var currentUrl = window.location.pathname + window.location.search + window.location.hash;
+      if (currentUrl !== targetUrl) {
+        window.history.replaceState(null, "", targetUrl);
       }
     }
   }

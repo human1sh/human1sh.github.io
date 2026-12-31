@@ -6209,6 +6209,23 @@ html[data-theme="dark"] .p222-card:focus-visible {
   font-size: 0.96rem !important;
   flex: 0 0 auto !important;
 }
+.journey-dock.is-on-splash .journey-link {
+  opacity: 1 !important;
+  color: var(--ink) !important;
+  border-color: var(--primary) !important;
+  background: rgba(212, 149, 58, 0.14) !important;
+  box-shadow: 0 0 22px rgba(212, 149, 58, 0.28) !important;
+}
+@keyframes navArrowBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+.journey-dock.is-on-splash .journey-arrow {
+  animation: navArrowBob 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-dock.is-on-splash .journey-arrow { animation: none; }
+}
 
 /* Desktop >=1024px: reserve guaranteed >=220px left clearance so hovered 188px rail (14..202px) NEVER overlaps main text */
 @media (min-width: 1024px) {
@@ -6327,7 +6344,17 @@ html[data-theme="dark"] .p222-card:focus-visible {
   min-height: 220px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start !important;
+}
+.focus-card .cap-idx {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.84rem !important;
+  line-height: 1.2 !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #c5a15a;
+  margin: 0 0 10px !important;
 }
 .focus-card h3 {
   font-family: var(--serif);
@@ -6405,8 +6432,9 @@ body.no-top-bar #publications .pub-actions {
   margin: 0 0 8px !important;
 }
 #toolkit .cap-card h4 {
-  font-size: 20px !important;
+  font-size: 18px !important;
   line-height: 1.28 !important;
+  min-height: 1.28em !important;
   margin: 0 0 8px !important;
 }
 #toolkit .cap-card .cap-tagline {
