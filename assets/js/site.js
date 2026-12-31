@@ -988,6 +988,8 @@
   var topDock = document.getElementById("journey-top-dock");
   var topLinkEl = document.getElementById("journey-top-link");
   var topLabelEl = document.getElementById("journey-top-label");
+  var quickNav = document.getElementById("quick-jump-nav");
+  var quickLinks = quickNav ? Array.prototype.slice.call(quickNav.querySelectorAll("a[data-jump]")) : [];
 
   var sections = [
     { id: "top", title: "Home", nextLabel: "About me" },
@@ -1039,6 +1041,14 @@
         topLinkEl.href = "#" + prev.id;
         topLabelEl.textContent = prev.title;
         topDock.classList.remove("is-hidden");
+      }
+    }
+
+    if (quickNav) {
+      quickNav.classList.toggle("is-hidden", isFirst);
+      var mapId = curr.id === "focus" || curr.id === "toolkit" ? "appointments" : (curr.id === "more-about" ? "contact" : curr.id);
+      for (var q = 0; q < quickLinks.length; q++) {
+        quickLinks[q].classList.toggle("is-active", quickLinks[q].getAttribute("data-jump") === mapId);
       }
     }
   }

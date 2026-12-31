@@ -23,8 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>(function(){try{localStorage.setItem("hb-theme","dark");}catch(e){}document.documentElement.setAttribute("data-theme","dark");})();</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261230c" />
-  <script defer src="assets/js/site.js?v=20261228a"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261231a" />
+  <script defer src="assets/js/site.js?v=20261231a"></script>
   <script defer src="assets/js/mission-worlds.js?v=20261230a"></script>
   <script defer src="assets/js/satellite-stage.js?v=20261222d"></script>
   <script type="application/ld+json">
@@ -83,6 +83,17 @@
 </head>
 <body class="no-top-bar">
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sleek fade-in jump nav (hidden on splash, reveals on scroll) -->
+  <nav class="quick-jump-nav is-hidden" id="quick-jump-nav" aria-label="Quick section navigation">
+    <a href="#about" data-jump="about">About</a>
+    <a href="#projects" data-jump="projects">Projects</a>
+    <a href="#appointments" data-jump="appointments">Experience</a>
+    <a href="#publications" data-jump="publications">Pubs &amp; Data</a>
+    <a href="#notes" data-jump="notes">Notes</a>
+    <a href="#contact" data-jump="contact">Contact</a>
+    <a class="qj-cv" href="assets/Himanshu_Bhisikar_CV.pdf?v=20261230d" target="_blank" rel="noopener noreferrer">CV &#8599;</a>
+  </nav>
 
   <!-- Top-center previous section dock (hidden on splash) -->
   <nav class="journey-dock journey-dock--top is-hidden" id="journey-top-dock" aria-label="Previous section">
@@ -237,6 +248,16 @@
               <li><strong>1st-Author</strong> · Under Review, <em>Astronomical Journal</em></li>
               <li><a href="https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench" target="_blank" rel="noopener noreferrer"><strong>HF Dataset</strong> · <code>BHOOMI-India-EO-Bench</code> ↗</a></li>
             </ul>
+
+            <div class="recent-news" aria-label="Recent updates">
+              <span class="recent-news-label">Recent Updates</span>
+              <ul>
+                <li><time>Dec 2026</time><span>Released <a href="https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench" target="_blank" rel="noopener noreferrer"><strong>BHOOMI-India-EO-Bench v1.2</strong></a> (1,053 + 120 ISRO chips, STAC 1.0.0) on Hugging Face.</span></li>
+                <li><time>Dec 2026</time><span>Approved SAR unit-conversion transforms (<code>PowerToDecibel</code> / <code>DecibelToPower</code>) in <a href="https://github.com/torchgeo/torchgeo/issues/3689" target="_blank" rel="noopener noreferrer"><strong>TorchGeo #3689</strong></a> <em>(in progress)</em>.</span></li>
+                <li><time>Oct 2026</time><span>Started Geospatial &amp; EO consulting for an Indian municipal corporation (&gt;200 km&sup2;, 6.7K+ QField work orders).</span></li>
+                <li><time>2026</time><span>First-author SDSS/BOSS relic-galaxy manuscript under review at <em>The Astronomical Journal</em>.</span></li>
+              </ul>
+            </div>
 
             <p class="hero-cta">
               <a class="button" href="#projects">See projects</a>
@@ -504,11 +525,11 @@
       <p class="skills-foot"><button type="button" class="cap-toggle-btn" id="cap-toggle-btn" aria-expanded="false" aria-controls="skills" onclick="const g=document.getElementById('skills');const open=g.dataset.tools==='open';g.dataset.tools=open?'collapsed':'open';this.setAttribute('aria-expanded',String(!open));this.textContent=open?'Show tools & libraries +':'Hide tools & libraries −';">Show tools &amp; libraries +</button> &middot; Workflow &amp; tooling: <strong>Python</strong>, <strong>Bash</strong>, <strong>SQL / SQLite WAL</strong>, <strong>Linux</strong>, <strong>Git</strong>, <strong>CI</strong>, <strong>pytest / ctest</strong>, <strong>QField</strong>.</p>
     </section>
 
-    <!-- Publications -->
+    <!-- Publications, Datasets & Open Source -->
     <section class="home-section wrap" id="publications" aria-labelledby="papers-heading">
       <div class="home-heading">
-        <h2 id="papers-heading">Selected Publications &amp; Manuscripts</h2>
-        <p><a class="text-link" href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar profile ↗</a></p>
+        <h2 id="papers-heading">Publications, Datasets &amp; Open Source</h2>
+        <p><a class="text-link" href="https://scholar.google.com/citations?hl=en&user=XubJ6pIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a> &middot; <a class="text-link" href="https://huggingface.co/human1sh" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a> &middot; <a class="text-link" href="https://orcid.org/0000-0001-9477-1057" target="_blank" rel="noopener noreferrer">ORCID ↗</a></p>
       </div>
 
       <h3 class="pub-group-label">Peer-reviewed publications</h3>
@@ -518,10 +539,21 @@
           <p class="citation-authors">Milind Watve, <strong>Himanshu Bhisikar</strong>, et al.</p>
           <p class="citation-venue">
             <cite>Journal of Biosciences</cite>, Vol. 49, Article 10 (2024) ·
-            <span class="pub-badge">Published</span> ·
-            <a href="https://doi.org/10.1007/s12038-023-00382-y" target="_blank" rel="noopener noreferrer">DOI ↗</a> ·
-            <a href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            <span class="pub-badge">Published</span>
           </p>
+          <div class="pub-actions">
+            <a class="pub-pill" href="https://doi.org/10.1007/s12038-023-00382-y" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            <a class="pub-pill" href="https://github.com/human1sh/Gray-Immunity-model" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            <details class="bib-toggle"><summary class="pub-pill">BibTeX</summary><pre class="bib-pre">@article{watve2024gray,
+  title   = {Epidemiology: Gray immunity model gives qualitatively different predictions},
+  author  = {Watve, Milind and Bhisikar, Himanshu and others},
+  journal = {Journal of Biosciences},
+  volume  = {49},
+  pages   = {10},
+  year    = {2024},
+  doi     = {10.1007/s12038-023-00382-y}
+}</pre></details>
+          </div>
         </li>
       </ul>
 
@@ -535,22 +567,45 @@
         <li>
           <p class="citation-title">Deciphering the young star-forming regions in NGC 4571: A UVIT-DECaLS-ALMA study</p>
           <p class="citation-authors"><strong>H. A. Bhisikar</strong>, Kanak Saha, Chayan Mondal</p>
-          <p class="citation-venue"><span class="pub-badge">In preparation</span> · MS Thesis extension (<a href="assets/Himanshu_A_Bhisikar_Thesis.pdf" target="_blank" rel="noopener noreferrer">Thesis PDF ↗</a>)</p>
+          <p class="citation-venue"><span class="pub-badge">In preparation</span> · MS Thesis extension</p>
+          <div class="pub-actions">
+            <a class="pub-pill" href="assets/Himanshu_A_Bhisikar_Thesis.pdf" target="_blank" rel="noopener noreferrer">Thesis PDF ↗</a>
+          </div>
         </li>
       </ul>
 
-      <h3 class="pub-group-label">Open benchmarks &amp; datasets</h3>
+      <h3 class="pub-group-label">Open benchmarks, datasets &amp; open source</h3>
       <ul class="citations" style="list-style:none;padding-left:0">
         <li>
           <p class="citation-title"><a href="https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench" target="_blank" rel="noopener noreferrer">BHOOMI-India-EO-Bench: 5-Biome Indian Earth Observation Multi-GeoFM Benchmark &amp; STAC 1.0.0 Catalog</a></p>
-          <p class="citation-authors"><strong>Himanshu Abhay Bhisikar</strong></p>
+          <p class="citation-authors"><strong>H. A. Bhisikar</strong></p>
           <p class="citation-venue">
-            <cite>Hugging Face Datasets</cite> (2026) ·
-            <span class="pub-badge">Open Dataset</span> ·
-            <a href="https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a> ·
-            <a href="projects/bhoomi/">Interactive Walkthrough</a> ·
-            <a href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            <cite>Hugging Face Datasets</cite> (2026, v1.2 · 1,053 + 120 chips · MIT) ·
+            <span class="pub-badge">Open Dataset</span>
           </p>
+          <div class="pub-actions">
+            <a class="pub-pill pub-pill--gold" href="https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+            <a class="pub-pill" href="projects/bhoomi/">Case Study</a>
+            <a class="pub-pill" href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            <details class="bib-toggle"><summary class="pub-pill">BibTeX</summary><pre class="bib-pre">@dataset{bhisikar2026bhoomi,
+  title     = {BHOOMI-India-EO-Bench: 5-Biome Indian Earth Observation Multi-GeoFM Benchmark},
+  author    = {Bhisikar, Himanshu Abhay},
+  year      = {2026},
+  publisher = {Hugging Face},
+  url       = {https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench}
+}</pre></details>
+          </div>
+        </li>
+        <li>
+          <p class="citation-title"><a href="https://github.com/torchgeo/torchgeo/issues/3689" target="_blank" rel="noopener noreferrer">TorchGeo — SAR Intensity-Unit Transforms (<code>PowerToDecibel</code> &amp; <code>DecibelToPower</code>)</a></p>
+          <p class="citation-authors"><strong>H. A. Bhisikar</strong> (upstream contribution to <code>torchgeo/torchgeo</code>)</p>
+          <p class="citation-venue">
+            <cite>TorchGeo</cite> (<code>torchgeo/transforms/sar.py</code>) ·
+            <span class="pub-badge">Contribution in progress</span>
+          </p>
+          <div class="pub-actions">
+            <a class="pub-pill" href="https://github.com/torchgeo/torchgeo/issues/3689" target="_blank" rel="noopener noreferrer">Issue #3689 ↗</a>
+          </div>
         </li>
       </ul>
     </section>

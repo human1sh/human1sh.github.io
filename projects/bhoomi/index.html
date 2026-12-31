@@ -32,8 +32,10 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;border-radius:4px;font-size:.86em;color:var(--ink)}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--box));z-index:40}
 .topnav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(11,11,14,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
-.topnav a.back,.topnav a.gh{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink);background:rgba(11,11,14,.6);text-decoration:none}
-.topnav a.back:hover{border-color:var(--box);color:var(--box)}
+.topnav a.back,.topnav a.gh,.topnav a.hf{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);color:var(--ink);background:rgba(11,11,14,.6);text-decoration:none}
+.topnav-actions{display:inline-flex;align-items:center;gap:8px}
+.topnav a.back:hover,.topnav a.hf:hover{border-color:var(--box);color:var(--box)}
+.topnav a.hf{border-color:rgba(125,211,252,.45);color:var(--acc)}
 .topnav a.gh{background:var(--box);border-color:var(--box);color:#0b0b0e;font-weight:700}
 
 .hero{min-height:100vh;padding:84px 24px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
@@ -134,7 +136,10 @@ code{font-family:var(--mono);background:rgba(255,255,255,.07);padding:1px .35em;
 <div id="bar"></div>
 <nav class="topnav" aria-label="Project navigation">
   <a class="back" href="../../#projects">&larr; All projects</a>
-  <a class="gh" href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener">GitHub &nearr;</a>
+  <div class="topnav-actions">
+    <a class="hf" href="https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench" target="_blank" rel="noopener">Hugging Face &nearr;</a>
+    <a class="gh" href="https://github.com/human1sh/BHOOMI" target="_blank" rel="noopener">GitHub &nearr;</a>
+  </div>
 </nav>
 
 <header class="hero">
